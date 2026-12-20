@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-00a2255d-7fa7-4f4f-ac8a-e429f1196e95",
   "kind": "deadline",
   "title": "Directive (EU) 2024/2853, limitation and expiry (arts. 16 and 17): a three-year limitation period for claims, running from the day the injured person became aware or should reasonably have become aware of the damage, the defectiveness and the identity of the liable operator, with national rules on suspension and interruption kept; the right to compensation expires ten years after the defective product was placed on the market or put into service, or after a substantially modified product was made available or put into service, unless proceedings were started; 25 years where latent personal injury prevented proceedings within ten years; the directive binds the member states and no Belgian transposing act was found on 9 December 2026",
@@ -161,6 +161,7 @@
     "As of 9 December 2026 no Belgian act transposing the directive was found (source belgian-product-liability-transposition-2024-2853, EXISTENCE_UNCONFIRMED). Until Belgium amends them, Civil Code Book 6 arts. 6.41-6.53 remain the Belgian text on product liability (see lk-b7caf01a-9431-4fe8-98c4-e3f31cd57102 and lk-be18b731-4734-456b-b56a-167beb541261); amendments to Book 6 after the archived consolidation were not verified. The effect of a late transposition (for example interpretation of Book 6 in line with the directive) was not researched.",
     "Recital 58 adds that updates or upgrades that are not a substantial modification do not restart the expiry period. The interplay with old Civil Code art. 2277ter, to which Book 6 art. 6.52 refers, was not read.",
     "For Flie: no behaviour; Flie computes no limitation or expiry periods. A company that keeps installation records in Flie as possible evidence may weigh these periods when it sets its own retention periods under Settings → Record retention; Flie sets no default.",
+    "LR5 improvement 2026-12-16: split into lk-49bef67b-6517-4524-a27f-b1f96cfb454f (art. 16 limitation period) and lk-91a2c06b-3964-4cce-9513-d3ec1a8db823 (art. 17 expiry period with the 25-year derogation) after two blind Opus initial reviews (run-lr5-opus-w10-017c-a and -b, package lp-017ce9faa8b3b0a3979222b6) found the record compound; the successors also state that the member states are the addressees. The original text is kept for history and must not be used.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -171,14 +172,13 @@
       "report": "docs/legal-knowledge/research-results/p1-071-075-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-600e2dda-9c52-4d23-9743-554e20fddcca",
-    "propositionSha256": "4a9806e22ecfeb445401b1df2d66b1b4ae9e68bacfcfc9a1a894fa0856226fb7",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: arts. 16 and 17 and recitals 57 and 58 of Directive (EU) 2024/2853 were read in full with arts. 2, 21, 22 and 24 and Civil Code art. 6.52; a quote of art. 6.52 § 1 was added for the ten-year comparison. It is the text Belgium must transpose, not Belgian law in force: the proposition says so, and a construction company meets it as installer, modifier or distributor of products once Belgian law follows."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the art. 16 limitation period and the art. 17 expiry period, which have different triggers and consequences; two blind Opus initial reviews (run-lr5-opus-w10-017c-a and -b, package lp-017ce9faa8b3b0a3979222b6), 16 December 2026. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-49bef67b-6517-4524-a27f-b1f96cfb454f",
+      "lk-91a2c06b-3964-4cce-9513-d3ec1a8db823"
+    ]
   }
 }

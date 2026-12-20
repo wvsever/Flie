@@ -1,0 +1,659 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-685089817f9a23556a9476b0",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w7-6850-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "6a06c1119add1f91db77a0e15ac57f52729457b6",
+  "startedAt": "2026-12-16T00:15:10Z",
+  "completedAt": "2026-12-16T00:17:15Z",
+  "assigned": [
+    "lk-7141ed83-1e1d-417f-b4fd-8a06bcb3710a",
+    "lk-75dc0740-d5c4-41b7-accb-00db6cd27b2d",
+    "lk-776f7191-26d8-44e7-9830-186e8c9e38c8",
+    "lk-794f37c9-aa17-490b-9e13-e82b9633f68a",
+    "lk-7c0a6e9e-5550-49d9-92c5-4e21baeb1ed4",
+    "lk-81389cd7-8777-46cc-98e1-5074811f14f6",
+    "lk-9aa426a2-98b5-4166-bc66-de0000eb4e86",
+    "lk-b14924dc-b55b-4512-b2b2-c4c7be5bf123",
+    "lk-b47e7091-d861-4f74-9d4f-d4ac0e95dcc5",
+    "lk-b4ca452e-8c8a-4aac-95e8-e483073d0252"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-7141ed83-1e1d-417f-b4fd-8a06bcb3710a",
+      "inputSha256": "e16b187f38410084be86164978d31e377d2dc6de486ffc365ff7b691b448a179",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record bundles four independently amendable rules with different actors and triggers: the controller's notification to the supervisory authority (art. 33(1), (3), (4)), the processor's duty to inform the controller (art. 33(2)), the controller's duty to document every breach regardless of notification (art. 33(5)) and the communication to data subjects for high-risk breaches (art. 34). Art. 34 is only partly represented: its content requirement (34(2)), the exceptions of 34(3)(b) and (c) (with the public-communication substitute) and the supervisory authority's power under 34(4) are absent, although the title presents it as part of the rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4", "e8", "e9", "e10"],
+          "proposedCorrection": "Split into: (a) controller notification to the authority under art. 33(1), (3), (4) with the risk exception and reasons for delay; (b) processor informs controller without undue delay (art. 33(2)); (c) controller documents all breaches (art. 33(5)); (d) communication to data subjects under art. 34 with 34(2) content, all three 34(3) exceptions including the public-communication substitute in (c), and 34(4). Link the successors.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1e69cc2be1cae2969d876645",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-11b195d896464807a0ace355",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-19b6a4e03c497e3a68b91599",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b152b696e2d6fae2ea671dd5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8731bbc619450c4968f23b57",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36f235da62bfe09e1ad6619e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88594c3fbec7935b4036125b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Later amendments and corrigenda of Regulation (EU) 2016/679 after the archived OJ L 119 text (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "e16b187f38410084be86164978d31e377d2dc6de486ffc365ff7b691b448a179",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The GDPR applies directly to a Belgian construction company as controller of its workers', clients' and subcontractors' personal data.",
+        "blind": true
+      },
+      "notes": "Art. 33 content correctly stated against the archived Dutch text (72 hours, risk exception, reasons for delay, phased information, documentation). Compound with art. 34 and the processor duty; split. Later amendments to the GDPR were not verified (none archived)."
+    },
+    {
+      "propositionId": "lk-75dc0740-d5c4-41b7-accb-00db6cd27b2d",
+      "inputSha256": "852dd89a1ff0dc65e94d9f435b5dfc4daa43d0bcf1020072033eb72aa679ffed",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Belgium has used art. 9(4): art. 9 of the archived law of 30 July 2018 (privacy-act-2018) requires a controller processing genetic, biometric or health data to designate the categories of persons with access and their role, keep that list available to the supervisory authority and bind those persons to confidentiality. The record says member states may add conditions and that the act was not read, although it is archived and binding for a Belgian employer.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Replace the \"not read\" limitation with a reference to privacy-act-2018 art. 9 (or a separate Belgian proposition) stating the three additional measures for genetic, biometric and health data.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4b70cc6be82d8b3f882186c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f77bb0579d13b221203b05dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-badb9f7c819a6271f9a94245",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f2240b8152a5e63d28971b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8731bbc619450c4968f23b57",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36f235da62bfe09e1ad6619e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88594c3fbec7935b4036125b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-51b9166e8eaa7a00ef48f5c4",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Later amendments and corrigenda of Regulation (EU) 2016/679 after the archived OJ L 119 text (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "852dd89a1ff0dc65e94d9f435b5dfc4daa43d0bcf1020072033eb72aa679ffed",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The GDPR applies directly to a Belgian construction company as controller of its workers', clients' and subcontractors' personal data.",
+        "blind": true
+      },
+      "notes": "Art. 9(1) prohibition and the cited 9(2)(a), (b), (f), (h) and 9(3) exceptions match the text; exception list is marked non-exhaustive. Recital 51 is used as interpretive aid and agrees with art. 4(14)."
+    },
+    {
+      "propositionId": "lk-776f7191-26d8-44e7-9830-186e8c9e38c8",
+      "inputSha256": "e5d8fce1fe3b471389fe9ae1da3d2d5df957b728f38688cea1f97cc111ff1f71",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The list of erasure grounds is presented as complete but omits art. 17(1)(c) second limb (objection to direct marketing under art. 21(2), which needs no balancing, unlike \"an objection succeeds\") and art. 17(1)(f) (data collected for information society services offered to a child under art. 8(1)). Both have low construction relevance.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add the art. 21(2) objection and the art. 17(1)(f) ground, or mark the list as non-exhaustive.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5691c121954097f46f094f30",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-05e2187f5be3d8b0aa06f50b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a35241fbf868851479181db0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b92227810ee17702c9d9d9c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8731bbc619450c4968f23b57",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36f235da62bfe09e1ad6619e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88594c3fbec7935b4036125b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Later amendments and corrigenda of Regulation (EU) 2016/679 after the archived OJ L 119 text (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "e5d8fce1fe3b471389fe9ae1da3d2d5df957b728f38688cea1f97cc111ff1f71",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The GDPR applies directly to a Belgian construction company as controller of its workers', clients' and subcontractors' personal data.",
+        "blind": true
+      },
+      "notes": "Art. 17(1)-(3) checked; exceptions correctly flagged as non-exhaustive."
+    },
+    {
+      "propositionId": "lk-794f37c9-aa17-490b-9e13-e82b9633f68a",
+      "inputSha256": "59bccdaa6b84e54c7c95e0bcfb332cd9ced43b05e3cbad78908ec0b7a40f8130",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5348d796a151a33d4e8b3b57",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ece6a8190f5e740abea91e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49768bc868be2156160767e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e4c8431a6095df0542cdb189",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8731bbc619450c4968f23b57",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36f235da62bfe09e1ad6619e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88594c3fbec7935b4036125b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Later amendments and corrigenda of Regulation (EU) 2016/679 after the archived OJ L 119 text (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "59bccdaa6b84e54c7c95e0bcfb332cd9ced43b05e3cbad78908ec0b7a40f8130",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The GDPR applies directly to a Belgian construction company as controller of its workers', clients' and subcontractors' personal data.",
+        "blind": true
+      },
+      "notes": "All art. 13(1)-(2) items, 13(3) and 13(4) represented; the double \"d)\" lettering in the archived text is correctly noted."
+    },
+    {
+      "propositionId": "lk-7c0a6e9e-5550-49d9-92c5-4e21baeb1ed4",
+      "inputSha256": "df56ef5cc8bffe39607df710f5ba7a8d17c78d280fcdd67d785b1bbf25981f6e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 14(5)(b) also covers cases where informing would render impossible or seriously impair the objectives of the processing, and art. 14(4) (information before further processing for another purpose) is not represented, unlike the parallel art. 13(3) in lk-794f37c9.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Add the \"seriously impair the objectives\" limb to the 14(5)(b) exception and a condition for art. 14(4).",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-49768bc868be2156160767e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e4c8431a6095df0542cdb189",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf71cfd6f749f4a82d74391f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11aab8da75cc8971a38d9694",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-194e1dc808954ffe655edc85",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8731bbc619450c4968f23b57",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36f235da62bfe09e1ad6619e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88594c3fbec7935b4036125b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Later amendments and corrigenda of Regulation (EU) 2016/679 after the archived OJ L 119 text (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "df56ef5cc8bffe39607df710f5ba7a8d17c78d280fcdd67d785b1bbf25981f6e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The GDPR applies directly to a Belgian construction company as controller of its workers', clients' and subcontractors' personal data.",
+        "blind": true
+      },
+      "notes": "Art. 14 timing alternatives and 14(5) exceptions match the text."
+    },
+    {
+      "propositionId": "lk-81389cd7-8777-46cc-98e1-5074811f14f6",
+      "inputSha256": "054f16b4a6c91c8884cab3f8648d3c8780ca4fe0a199bfe945f2cb7473b627d5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b44294a4bd25253feb1360a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1dc638bf19173ffe0ea61d07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-418f012b73025b0112a69a73",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8731bbc619450c4968f23b57",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36f235da62bfe09e1ad6619e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88594c3fbec7935b4036125b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Later amendments and corrigenda of Regulation (EU) 2016/679 after the archived OJ L 119 text (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "054f16b4a6c91c8884cab3f8648d3c8780ca4fe0a199bfe945f2cb7473b627d5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The GDPR applies directly to a Belgian construction company as controller of its workers', clients' and subcontractors' personal data.",
+        "blind": true
+      },
+      "notes": "Art. 79 forum rules and public-authority carve-out match the text."
+    },
+    {
+      "propositionId": "lk-9aa426a2-98b5-4166-bc66-de0000eb4e86",
+      "inputSha256": "41cf66c3d2b14c73b6efe380ec7b748adb59d81a87a6322e10a5a1ff1aead944",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The action enumerates the clauses the art. 28(3) contract must contain but omits art. 28(3)(f): the processor must assist the controller in complying with arts. 32 to 36 (security, breach notification and communication, DPIA, prior consultation). It also omits from (h) the duty to make available all information needed to demonstrate compliance and the processor's duty to inform the controller immediately of an instruction it considers infringing. A company using this record to check a hosting or identity provider's processing agreement would accept a contract that lacks a mandatory clause, which bears directly on the breach-notification flow.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e8"],
+          "proposedCorrection": "Add to the action: assist the controller with obligations under arts. 32 to 36, taking into account the nature of processing and information available; make available all information necessary to demonstrate compliance; inform the controller immediately if an instruction infringes data-protection law. Cite art. 28(3)(f) and (h) with its second subparagraph from passages p-a49fd9d7e5a32a30ccf7a8c4 and p-00b7082649a96f33f9f045e0.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 28(10) (a processor that determines purposes and means in breach of the regulation is considered a controller) is a separate legal consequence, not an exception to the controller's contracting duty; the sub-processor rules of art. 28(2) and (4) bind the processor rather than the controller. Keeping the contractual regime together is defensible, but art. 28(10) should be its own record or a GRAPH link.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e11"],
+          "proposedCorrection": "Move art. 28(10) to a separate proposition or note, and label the art. 28(2)/(4) conditions as processor obligations.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a4e8e5f0dc60acd06cca0e6a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a49fd9d7e5a32a30ccf7a8c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00b7082649a96f33f9f045e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac1e0bd09f2cf3701e730d06",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8731bbc619450c4968f23b57",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36f235da62bfe09e1ad6619e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88594c3fbec7935b4036125b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3f3e2f2648859e54cbd8418",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Later amendments and corrigenda of Regulation (EU) 2016/679 after the archived OJ L 119 text (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "41cf66c3d2b14c73b6efe380ec7b748adb59d81a87a6322e10a5a1ff1aead944",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The GDPR applies directly to a Belgian construction company as controller of its workers', clients' and subcontractors' personal data.",
+        "blind": true
+      },
+      "notes": "Art. 28(1)-(4), (9), (10) checked; recital 81 verified in the archived HTML. Mandatory clause 28(3)(f) missing."
+    },
+    {
+      "propositionId": "lk-b14924dc-b55b-4512-b2b2-c4c7be5bf123",
+      "inputSha256": "cf76e4267256e5638076202221f09cf68399c9d4ec7d81099dabc01855bcca68",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1dc638bf19173ffe0ea61d07",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-418f012b73025b0112a69a73",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-247c4ba1cbed0f826fd3b9ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8731bbc619450c4968f23b57",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36f235da62bfe09e1ad6619e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88594c3fbec7935b4036125b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Later amendments and corrigenda of Regulation (EU) 2016/679 after the archived OJ L 119 text (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "cf76e4267256e5638076202221f09cf68399c9d4ec7d81099dabc01855bcca68",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The GDPR applies directly to a Belgian construction company as controller of its workers', clients' and subcontractors' personal data.",
+        "blind": true
+      },
+      "notes": "Art. 80(1)-(2) match the text; Belgian art. 220 privacy-act conditions (legal personality, three years of activity) checked in the archive and correctly referenced via the linked proposition."
+    },
+    {
+      "propositionId": "lk-b47e7091-d861-4f74-9d4f-d4ac0e95dcc5",
+      "inputSha256": "9ed98a9e547dec5ba6d158222c461be996ce9a5c0fa027df5694f5fedb5c7005",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Ground (b) also covers steps taken at the data subject's request before entering into a contract (relevant to job applicants and quotations), and the second subparagraph of art. 6(1) excludes ground (f) for public authorities performing their tasks; the legitimate-interest ground also stresses the case of a child. None is reflected.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e6"],
+          "proposedCorrection": "Add the pre-contractual limb to ground (b) and note the art. 6(1) second-subparagraph exclusion.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-228b43cb954c8193860f462e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa7cda433e75185e5ca8c828",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b600878d9da485606fb7400",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8731bbc619450c4968f23b57",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36f235da62bfe09e1ad6619e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88594c3fbec7935b4036125b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ce6d20ddd6225878b309727",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53b5d18ab59c4fdd4354edd7",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Later amendments and corrigenda of Regulation (EU) 2016/679 after the archived OJ L 119 text (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "9ed98a9e547dec5ba6d158222c461be996ce9a5c0fa027df5694f5fedb5c7005",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The GDPR applies directly to a Belgian construction company as controller of its workers', clients' and subcontractors' personal data.",
+        "blind": true
+      },
+      "notes": "Art. 6(1) and 6(3) correctly stated; recital 47 used as interpretive aid only."
+    },
+    {
+      "propositionId": "lk-b4ca452e-8c8a-4aac-95e8-e483073d0252",
+      "inputSha256": "6fa86eb031d6645dfb896e4e3220bd92101b6fc33846040e9d95a721f9212dd7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-00b7082649a96f33f9f045e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac1e0bd09f2cf3701e730d06",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d97c35d47d756abe699d14d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ae2aeb2f8358322e056d7f10",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e69cc2be1cae2969d876645",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11b195d896464807a0ace355",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8731bbc619450c4968f23b57",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36f235da62bfe09e1ad6619e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88594c3fbec7935b4036125b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Later amendments and corrigenda of Regulation (EU) 2016/679 after the archived OJ L 119 text (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "6fa86eb031d6645dfb896e4e3220bd92101b6fc33846040e9d95a721f9212dd7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The GDPR applies directly to a Belgian construction company as controller of its workers', clients' and subcontractors' personal data.",
+        "blind": true
+      },
+      "notes": "Arts. 29 and 32(4) state the same duty and are correctly combined."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.8,
+      "detail": "run once by the orchestrator at 6a06c1119add1f91db77a0e15ac57f52729457b6 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.7,
+      "detail": "run once by the orchestrator at 6a06c1119add1f91db77a0e15ac57f52729457b6 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  }
+}

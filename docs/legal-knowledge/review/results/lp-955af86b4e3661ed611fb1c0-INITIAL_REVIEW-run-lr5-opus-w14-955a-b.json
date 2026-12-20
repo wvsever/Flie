@@ -1,0 +1,601 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-955af86b4e3661ed611fb1c0",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w14-955a-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "2c34eac2223138238beb5168c694bb3c7e12ad1a",
+  "startedAt": "2026-12-16T10:59:59Z",
+  "completedAt": "2026-12-16T11:03:21Z",
+  "assigned": [
+    "lk-490a6f73-3365-4d57-982e-7c2f09d66f73",
+    "lk-49f9aa4e-775d-43c0-9f1d-1e344fc80f90",
+    "lk-4e3d8b9b-0aa4-4be8-9410-f202f464bc0e",
+    "lk-70f10500-b052-48d8-abb9-aaa47da89cef",
+    "lk-7807b663-3b08-4768-997a-bc91aacc326b",
+    "lk-7e93aa8b-de37-4004-b965-2ad849022154",
+    "lk-82f0edcc-1a02-44c3-b45d-36398fe86dc3",
+    "lk-86a57bd3-b162-4802-890d-6788f9fc1cbd",
+    "lk-9047bf29-c6ba-420c-8609-79c2e8075e31",
+    "lk-94307ac6-7940-423b-8bad-ac8f807a4cf3"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-490a6f73-3365-4d57-982e-7c2f09d66f73",
+      "inputSha256": "9cc79bc76099ec9cd9eef0ca6c0e1ebc152a3ea49cbc97fab3a6dba081ce1afc",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "The maxima and the mandatory full work week are statutory: art. 51 par. 2 first para. and par. 3 first para. of the Act of 3 July 1978 (Justel text updated to 15 June 2026) and, for PC 124, arts. 3 and 4 of the royal decree of 30 July 2010 (in force 3 September 2010: full work week before a new regime once 4 weeks or 3 months are reached); the record rests only on RVA leaflet E21 (INSTRUCTION) and its first limitation says the underlying law 'was not re-read', although the binding text is archived. Guidance must not lead a normative record when the binding text exists.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Cite RD 30 July 2010 arts. 3 and 4 (p-f433197792a43328bd0072b8, p-3d3e89c08df0e2067bb0d40b) and art. 51 par. 2-3 and par. 5 of the Act (p-d3080e58279770367262458f) as lead evidence for the maxima, the full work week and the new notice on extension; keep 'nothing to do when work resumes' and the 'new timely communication' wording as E21 guidance. Replace the stale limitation that the underlying law was not re-read; keep the E21 statements as guidance only, marked as such.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "RD 30 July 2010 art. 4 third para. caps a partial-work regime of less than one work week per two weeks at 4 weeks when the working week has fewer than two working days, and art. 4 fourth para. sets no legal maximum for regimes of at least 3 days a week (the 12-month end date is RVA practice).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add the 4-week cap for the two-week pattern without two working days and state that regimes of at least 3 days a week have no legal maximum."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-32cbec45529fd8e9af412372",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1975136a24302829b5c280c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe98225187c2166cd187ef44",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c951b3ea754e0deebe715131",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42619382434cd9ab831386a3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9cc79bc76099ec9cd9eef0ca6c0e1ebc152a3ea49cbc97fab3a6dba081ce1afc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "E21 and RD 30 July 2010 apply to employers and blue-collar workers of PC 124 (construction).",
+        "blind": true
+      },
+      "notes": "Content agrees with art. 51 and RD 30 July 2010; blocking point is that binding text exists but the record rests on guidance only."
+    },
+    {
+      "propositionId": "lk-49f9aa4e-775d-43c0-9f1d-1e344fc80f90",
+      "inputSha256": "663a442018ea2926e391b1fef7c9bd064aae3a953ab3ccc0d1b6cfdb6455cf68",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "The monthly first-day communication is a statutory duty: art. 51 par. 3quater first para. of the Act of 3 July 1978 (electronic, every calendar month), with the exemption in its third para. when a communication under art. 49 par. 2 first para. or art. 50 third para. was already made in the month; the timing (first day, next working day, or at the earliest the fifth working day before) is art. 1ter first para. of the royal decree of 14 November 2011 as replaced by the RD of 3 February 2014 (in force 23 March 2014). The record rests only on RVA leaflet E21 (INSTRUCTION) and its first limitation says the underlying law 'was not re-read', although the binding text is archived; the action is framed as 'RVA guidance' only, which understates a legal obligation. The consequence for non-compliance (normal wage, art. 51 par. 7 third and fourth para.) is not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Lead with art. 51 par. 3quater (p-d3080e58279770367262458f) and RD 14 November 2011 art. 1ter first para. (p-8b3d3ff67afd7f8765687dd0); keep as E21 guidance only the 'working day' definition, the Saturday-to-Monday tolerance, the 7-calendar-day acceptance of the application and the ordering with the prior communication; add a limitation that the RD 2011 consolidation is updated only to 20 July 2016. Replace the stale limitation that the underlying law was not re-read; keep the E21 statements as guidance only, marked as such.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-317e39eb9ea6fd7012be9267",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-879fd3386b558db11de6aacb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b94043747b83f4b4627daf4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6192ceebe48e6b2049b26f85",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-adc99e681fb677fe9434cb8e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "663a442018ea2926e391b1fef7c9bd064aae3a953ab3ccc0d1b6cfdb6455cf68",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction (PC 124) employer placing blue-collar workers in economic temporary unemployment; art. 51 par. 3quater applies to all art. 51 suspensions.",
+        "blind": true
+      },
+      "notes": "Timing matches RD 14 November 2011 art. 1ter; obligation must be rebased on the Act and the decree."
+    },
+    {
+      "propositionId": "lk-4e3d8b9b-0aa4-4be8-9410-f202f464bc0e",
+      "inputSha256": "0f559c74737b6b37d6ddbd2f0fa0871bbbe0b83d8ed4ef6582eb066230a17853",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "Art. 51 par. 5 of the Act of 3 July 1978 obliges the employer, whenever it increases the originally planned unemployment days or moves from partial work to full suspension, to comply again with par. 1 or 2 (for PC 124: the notice of RD 30 July 2010 art. 2 and the same-day electronic communication to the RVA of art. 51 par. 1 third para.); art. 51 par. 6 first para. counts the duration as stated in the notice, which grounds the 'respect the original end date' condition. the record rests only on RVA leaflet E21 (INSTRUCTION) and its first limitation says the underlying law 'was not re-read', although the binding text is archived. The exclusion of the works council is E21's reading (par. 5 refers to par. 1 or 2, not to the par. 2bis information) and should be marked as such.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Cite art. 51 par. 5 and par. 6 first para. (p-d3080e58279770367262458f, p-1b253d1764db47c90e70bbce) and RD 30 July 2010 art. 2 (p-5f875f1ea355f55e1ae571d2) as lead evidence; keep the works-council exclusion and the example as E21 guidance. Replace the stale limitation that the underlying law was not re-read; keep the E21 statements as guidance only, marked as such.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-63c7ca546754f59b2ac35c1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a01b3700fdaa97870e42bb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37d9747fe69ddd0976ce9f89",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0f559c74737b6b37d6ddbd2f0fa0871bbbe0b83d8ed4ef6582eb066230a17853",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "E21 and art. 51 par. 5 apply to PC 124 construction employers with an announced economic-unemployment regime.",
+        "blind": true
+      },
+      "notes": "Content consistent with art. 51 par. 5-6; binding text must lead."
+    },
+    {
+      "propositionId": "lk-70f10500-b052-48d8-abb9-aaa47da89cef",
+      "inputSha256": "4fa0d410a7191e9f3c6e9717bf76ca9e8fa55b6a3953dfbf73deea9fb85db0d4",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "The assimilated days are defined by art. 1 of the royal decree of 3 May 1999 (absences-resumption-royal-decree-1999, in force 1 August 1999), a closed list of nine categories referring to art. 51 par. 2 first para., par. 3 first para. and par. 6 second para. of the Act. The record is a definition but cites only E21 ('onder andere'); the limitation compares the decree but it is not evidence, so the action and conditions rest on guidance while the binding text is archived. The extension of the work week by non-assimilated days is E21's statement only.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Lead with RD 3 May 1999 art. 1 (p-135d07756544afe1390a6762) and list its nine categories (including technical disruption under art. 49, paid job-search absence, full career break and strike days not from a direct conflict with the employer); keep the non-assimilation of bad weather and collective holiday closure and the extension rule as E21 guidance, noting that they follow from absence in art. 1, not from an express rule.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dca1d6ef6a9302e068dd84c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed2e092912f2bf98eebfe2cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-773d1caacfb580480dead188",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4fa0d410a7191e9f3c6e9717bf76ca9e8fa55b6a3953dfbf73deea9fb85db0d4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to PC 124 construction employers completing the mandatory work week under art. 51 and RD 30 July 2010.",
+        "blind": true
+      },
+      "notes": "E21 agrees with RD 3 May 1999 art. 1; binding list must lead."
+    },
+    {
+      "propositionId": "lk-7807b663-3b08-4768-997a-bc91aacc326b",
+      "inputSha256": "e0906c799db5e9fae2e315cf12938229d775a3ad1f6dd5cd9eea7787c526ee50",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The binding rule is art. 42bis of the royal decree of 25 November 1991 (inserted by RD 7 July 2022, in force 1 July 2022; amended by the Act of 18 July 2025, art. 113, from 1 March 2026; Justel text to 14 October 2026): full-time and voluntary part-time workers who become temporarily unemployed are admitted 'met vrijstelling van wachttijd'. It exempts from the waiting period only, not from all admissibility conditions (e.g. art. 43 for foreign workers still applies), and it is not limited to economic reasons. The record copies E21's broader 'no admissibility conditions' wording and says whether the measure remains in force was not verified, although the current consolidated decree is archived.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Rebase on RD 25 November 1991 art. 42bis (p-7dbdcf88602cf0cecf45196f): state an exemption from the waiting period for workers who become temporarily unemployed, in force from 1 July 2022 and amended from 1 March 2026; keep other admissibility and compensability conditions; mark E21's 'no admissibility conditions' as guidance wording.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ee2db0e5cc7af81b70ab3567",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f54da206ca9853b954ccb77b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e365ffeb9fcee294e3099d9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e0906c799db5e9fae2e315cf12938229d775a3ad1f6dd5cd9eea7787c526ee50",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction workers placed in temporary unemployment are covered by art. 42bis; benefit entitlement is decided by RVA and payment institutions.",
+        "blind": true
+      },
+      "notes": "Binding text exists and is narrower than the leaflet wording."
+    },
+    {
+      "propositionId": "lk-7e93aa8b-de37-4004-b965-2ad849022154",
+      "inputSha256": "4d7011bcee401875082cb73ba471a428e8fb4d7de508c37c4f0c922db0c031fa",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "The monthly declaration has a binding basis in the archived royal decree of 25 November 1991: art. 137 par. 1, 2 b) (employer hands over on its own initiative a 'bewijs van tijdelijke werkloosheid' stating the unemployment hours after the end of the month, for suspensions under arts. 49, 50, 51 or 77/4) and art. 138bis par. 1 (electronic transmission of those data under the Act of 24 February 2003). the record rests only on RVA leaflet E21 (INSTRUCTION) and its first limitation says the underlying law 'was not re-read', although the binding text is archived; ASR scenario 5 is the electronic form of that certificate.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Lead with RD 25 November 1991 art. 137 par. 1, 2 b) (p-03f9c371ff57b0670446cdde) and art. 138bis par. 1 (p-b5bba7cf68e41e6eaae4606b); keep the scenario names, the agency rule, one per month and automatic forwarding as E21 guidance.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The ASR scenario 2 on a change of factor Q or S is a separate trigger and declaration, not a condition of the monthly scenario 5.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Move the scenario 2 statement to its own record or to limitations."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a42a60bcfe9dbc152f0f14db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9607fbe840456fc2f8e159e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-196dc0018b5d52c865b674d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8fc32d3a07b756e99463e99a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8eb4836635779f3cbf047c73",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c32fb329a34283647e0ab8c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-629c0ca711e62f962f1efa17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed711ae820276c04beac6130",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22baf4f3e276a11adec8eb5f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63c7ca546754f59b2ac35c1c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4d7011bcee401875082cb73ba471a428e8fb4d7de508c37c4f0c922db0c031fa",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction employer (or agency) with blue-collar workers in temporary unemployment under art. 51.",
+        "blind": true
+      },
+      "notes": "Binding basis found in RD 1991 arts. 137-138bis."
+    },
+    {
+      "propositionId": "lk-82f0edcc-1a02-44c3-b45d-36398fe86dc3",
+      "inputSha256": "7f933cbb65dc28245f7b8ec9f084539b0df4beb8654640e09fd564a978d08b2b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "The rule is art. 51 par. 7 second para. of the Act of 3 July 1978: an employer that does not respect the duration limits set by or under par. 1, par. 2 first para. and par. 3 first para., or notified by the employer, must pay the normal wage for the period beyond those limits (for PC 124 the limits are RD 30 July 2010 arts. 3-4). the record rests only on RVA leaflet E21 (INSTRUCTION) and its first limitation says the underlying law 'was not re-read', although the binding text is archived.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Cite art. 51 par. 7 second para. (p-1b253d1764db47c90e70bbce) and RD 30 July 2010 arts. 3-4 as lead evidence; keep the 4-week example as E21 guidance. Replace the stale limitation that the underlying law was not re-read; keep the E21 statements as guidance only, marked as such.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-721501c151b1ae1bc1e0eba2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-542663dd427f5ca786dac4aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-952318851cef910f43b921f3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7f933cbb65dc28245f7b8ec9f084539b0df4beb8654640e09fd564a978d08b2b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 construction employer running an art. 51 economic-unemployment regime.",
+        "blind": true
+      },
+      "notes": "E21 matches art. 51 par. 7 second para.; binding text must lead."
+    },
+    {
+      "propositionId": "lk-86a57bd3-b162-4802-890d-6788f9fc1cbd",
+      "inputSha256": "1cf10475a7727929fa0728dfc3e3f38b205be7d9bace86f0bd329cf07733f6cb",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "For PC 124 the fund exception is in fact triggered: the PC 124 agreement of 5 February 2026 on supplementary unemployment allowances and the legal allowance (in force 1 October 2025 to 30 September 2027, replacing the agreement of 26 June 2023; made generally binding by RD 22 October 2026, Gazette 12 November 2026) has Constructiv's payment institutions pay the art. 51 par. 8 legal allowance (art. 13-14: included in the vergoeding-bouw/vorstvergoeding for card holders, otherwise EUR 2 a day up to 60 days per service year); the employer pays only for days Constructiv does not cover, on a certificate (art. 14 c), and Constructiv recovers from the employer above 24-day thresholds with EUR 15/30 surcharges for economic days (art. 15). The record presents an employer payment duty with an abstract exception; art. 51 par. 8 itself is archived but not cited.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "In the EUR 2 successor, cite art. 51 par. 8 (p-1b253d1764db47c90e70bbce) and the PC 124 CAO of 5 February 2026 arts. 13-15 (p-ab474cfd3cc8fbfc187a0722, p-2278a1d7feb7f14b6f3e023d, p-5d3e6c0d481ab798eb129a96); state that in construction Constructiv pays the legal allowance, the employer pays residual days and reimburses above the thresholds; record the binding date of the royal decree as verified only from its publication and leave the retroactive effect unknown unless confirmed.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Two independent rules from different instruments are combined: the EUR 2 minimum supplement of art. 51 par. 8 of the Act of 3 July 1978 and the additional allowance (EUR 5.20 indexed, EUR 4,155 and 27-day thresholds) introduced by the Act of 5 November 2023, each with its own trigger, amount and exceptions.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Split into one record for the art. 51 par. 8 supplement (bound to the PC 124 CAO) and one guidance-only record for the 2023 additional allowance, which stays limited because the Act of 5 November 2023 is not archived and whether the PC 124 fund covers it is unknown.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f5d704cd7d3c28466829bd67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a72719a96ed494a959daa741",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-849ce54bc54a0f3f69f90fb4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Act of 5 November 2023 on various provisions (Belgian Gazette 23 November 2023): not archived; the additional allowance, its amounts and thresholds rest on E21 only."
+      ],
+      "attestation": {
+        "propositionSha256": "1cf10475a7727929fa0728dfc3e3f38b205be7d9bace86f0bd329cf07733f6cb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction (PC 124) employers and blue-collar workers in economic temporary unemployment; the PC 124 CAO of 5 February 2026 governs who pays.",
+        "blind": true
+      },
+      "notes": "Exception triggered by the PC 124 CAO; compound record."
+    },
+    {
+      "propositionId": "lk-9047bf29-c6ba-420c-8609-79c2e8075e31",
+      "inputSha256": "13d4ef887518848c5d7bb4ec3eb7f243f88b307cdb0e849df942daefce6e92fe",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "Ending a notice is governed by art. 51 par. 6 of the Act of 3 July 1978: the duration counts as stated in the notice (first para.); the employer may end the notice by posting or individual notice to the workers and reinstating full work at least seven days before the expiry of the periods set by or under par. 1, par. 2 first para. and par. 3 first para., and the communication must reach the RVA in the forms of par. 2 fifth para. (second para.). the record rests only on RVA leaflet E21 (INSTRUCTION) and its first limitation says the underlying law 'was not re-read', although the binding text is archived. E21's 'no period, but before resumption' is guidance and is not reconciled with the par. 2 fifth para. reference (same-day electronic communication).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4", "e5"],
+          "proposedCorrection": "Lead with art. 51 par. 6 (p-1b253d1764db47c90e70bbce, p-d3080e58279770367262458f); keep the recall without RVA notice and the 'no period' statement as E21 guidance and record the possible tension with par. 2 fifth para. as unresolved. Replace the stale limitation that the underlying law was not re-read; keep the E21 statements as guidance only, marked as such.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Recalling workers (no RVA notice, end date still binding) and formally ending the regime (notice plus 7-day rule) are distinct triggers.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4"],
+          "proposedCorrection": "Consider separate records or state clearly that the action covers two alternatives."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2a01b3700fdaa97870e42bb3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37d9747fe69ddd0976ce9f89",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32cbec45529fd8e9af412372",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a42a60bcfe9dbc152f0f14db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9607fbe840456fc2f8e159e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-196dc0018b5d52c865b674d1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "13d4ef887518848c5d7bb4ec3eb7f243f88b307cdb0e849df942daefce6e92fe",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 construction employer with a running art. 51 regime.",
+        "blind": true
+      },
+      "notes": "Binding art. 51 par. 6 archived but not cited."
+    },
+    {
+      "propositionId": "lk-94307ac6-7940-423b-8bad-ac8f807a4cf3",
+      "inputSha256": "e9a7110da88ce5588a1260d80e624eb6c506d8ddfe08254156ab166fdd022e29",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The binding rule is art. 1ter third para. of the royal decree of 14 November 2011 (inserted by RD 3 February 2014, in force 23 March 2014) with art. 3bis: the employer 'kan' cancel the communication within a window from the fifth working day before to the working day after the first day of actual suspension. The record's action states a duty to cancel 'as soon as possible' from E21 and its timing is labelled as the leaflet's legal requirement; the limitations recognise the decree but it is not evidence, so the normative claim still rests on guidance. The wage consequence (e4) has its legal basis in art. 51 par. 7 third and fourth para., not cited.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Lead with RD 14 November 2011 art. 1ter third para. and art. 3bis (p-8b3d3ff67afd7f8765687dd0, p-0eddaaf67c2a9466f937f0ee) as a possibility within the window; keep 'as soon as possible', the bad-faith/repetition test and the application's later acceptance as E21 guidance; move the E53 statement from conditions to limitations.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6fda79f093db22b6cfdd918e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7805b5c1e393608015f088e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30a68822a125482d957c63d2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-96d91d7f23590f907fd8068e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a1e5dc2b3996a89d0b84e31",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b28b09a7b7649dae4b80ae2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e9a7110da88ce5588a1260d80e624eb6c506d8ddfe08254156ab166fdd022e29",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 construction employer that sent a first-effective-day communication under art. 51 par. 3quater.",
+        "blind": true
+      },
+      "notes": "Decree is acknowledged in limitations but the modality and evidence still follow guidance."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.5,
+      "detail": "run once by the orchestrator at 2c34eac2223138238beb5168c694bb3c7e12ad1a for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 5.7,
+      "detail": "run once by the orchestrator at 2c34eac2223138238beb5168c694bb3c7e12ad1a for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

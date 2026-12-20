@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-6343b0bb-38aa-4515-a593-1b54bf0b67c0",
   "kind": "deadline",
   "title": "Brussels road works ordinance art. 82: each road manager appoints a sanctioning official (not one of the supervising officials) who, after inviting the offender to submit written defences within fifteen working days, decides on and sets the administrative fine by reasoned decision sent by registered post and entered in the IT system; no fine can be imposed more than five years after the facts (the invitation interrupts limitation); the offender may appeal to the civil court by petition within two months of notification, which suspends the decision",
@@ -116,7 +116,8 @@
     "Archived Justel consolidation (Dutch text) of the Brussels ordinance of 3 May 2018 on road works sites (bouwplaatsen op de openbare weg; SHA-256 4b17bfff…). The archive shows general entry into force on 1 October 2019 with listed exceptions; amendments after the archive date and the text in force on 9 December 2026 were not verified.",
     "The payment deadline is in art. 83 (separate proposition).",
     "The extracted Justel text replaces some characters (§, °, diacritics) with U+FFFD; quotations keep the extracted characters. Check wording against the authentic Moniteur belge publication or the French text.",
-    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist.",
+    "LR5 improvement 2026-12-16: two blind Opus initial reviews (run-lr5-opus-w21-f64c-a and -b, package lp-f64cc47fcd1d3a09e15da830, 16 December 2026) found this record compound; it joined the sanctioning official and decision procedure (art. 82, §§ 1-2), the five-year limitation (§ 3) and the offender's appeal to the civil court (§ 4). It is split into atomic successors (art. 82, §§ 1-2; § 3; and § 4): lk-2bca9bb8-9d62-4799-bf80-dc71f1478ff2, lk-64532bee-ebd3-4ccb-9f8b-ce7e90e98aba, lk-8c3fa507-23b0-41b3-be3e-b8ed8fd81cbf. This record is kept unchanged as history and must not be used as a rule."
   ],
   "secondOpinions": [
     {
@@ -126,14 +127,14 @@
       "report": "docs/legal-knowledge/research-results/p1-096-100-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "5acb2afcd4b2d6c97db27d60b1d2fe6b60b714d8d4f2187b9a13739efc46db68",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: read art. 82 of the Brussels road works ordinance in full; the sanctioning official, the fifteen-working-day defence, the five-year limit and the two-month appeal are quoted as written. It applies to a company that carries out or orders works on a Brussels public road."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the sanctioning official and decision procedure (art. 82, §§ 1-2), the five-year limitation (§ 3) and the offender's appeal to the civil court (§ 4); two blind Opus initial reviews (run-lr5-opus-w21-f64c-a and -b, package lp-f64cc47fcd1d3a09e15da830, 16 December 2026). Original meaning and history are kept.",
+    "successorIds": [
+      "lk-2bca9bb8-9d62-4799-bf80-dc71f1478ff2",
+      "lk-64532bee-ebd3-4ccb-9f8b-ce7e90e98aba",
+      "lk-8c3fa507-23b0-41b3-be3e-b8ed8fd81cbf"
+    ]
   }
 }

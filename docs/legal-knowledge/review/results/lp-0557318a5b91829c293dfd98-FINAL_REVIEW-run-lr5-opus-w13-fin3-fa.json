@@ -1,0 +1,603 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-0557318a5b91829c293dfd98",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w13-fin3-fa",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "df1d5895da9ffd4af19ca324f84a37f90da04a43",
+  "startedAt": "2026-12-16T09:13:12Z",
+  "completedAt": "2026-12-16T09:15:13Z",
+  "assigned": [
+    "lk-360e8c70-bb26-4032-b9ab-c765572483aa",
+    "lk-4e7d799b-c34e-4eda-a0b1-d1ad905e1f47",
+    "lk-8684cd8d-38b4-495e-b402-3198394edfeb"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-360e8c70-bb26-4032-b9ab-c765572483aa",
+      "inputSha256": "7c91adc4d82aed775f99736a7881e398c4626f1a74444354eb4b29c9cd7bcaf7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/2",
+          "explanation": "The earlier level 4 amounts (EUR 600-7,000 criminal, EUR 300-3,500 administrative) come from art. 101 as replaced by art. 45 of the Act of 15 May 2024, in force 1 July 2024 (published 21 June 2024; ordinary commencement, Justel header 1 July 2024). 'For offences before that date' has no lower bound, so for § 1, 1° offences before 1 July 2024 it overstates the amounts (the earlier art. 101 version applied, not stated here).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e24", "e25"],
+          "proposedCorrection": "Say 'For offences from 1 July 2024 to 31 August 2026 the art. 101 of the Act of 15 May 2024 gave ...; earlier periods are not stated here.'",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "Art. 64 of the Act of 16 March 2026 (archived NL and FR Gazette texts and the Justel text) lists art. 43 but not art. 44, while Justel's footnotes give art. 43 11 April 2026 and art. 44 1 September 2026, the reverse of the published list. The record correctly lets the Act lead, but it could add that the ordinary commencement is the tenth day after publication (11 April 2026, under the Act of 31 May 1961, not archived) and that no erratum to art. 64 is archived or was checked, so the arts. 106-107 paragraph's start date stays limited. Not blocking: the date affects only the optional extra penalties.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8", "e10", "e17", "e26", "e27", "e28"],
+          "proposedCorrection": "Add to the art. 44 timing claim: 'ordinary commencement would be 11 April 2026 (tenth day after publication; Act of 31 May 1961 not archived); Justel gives the reverse dates for arts. 43 and 44, and no erratum to art. 64 is archived; the start date is therefore stated as limited.'"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7e5e295e69f8604d06978951",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e1fdb8648d43005aefa4b8c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac363ed9af0e03996bd29793",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-524633bdeaddcac3d434997f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ef0043927d3f7c727093a05",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af1e4ee61fa5e68faa6b8c3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff956e1f5040ea3564f20762",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a82d57cfa4ba78d7371d4f6a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6542167a0c20fcb63ebddfd8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2609d9a6aa28741b18f1bf4b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65b7ad063f5d0db8646f82b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b6a4a42c1f6f347364582ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-77d9dbf6581a389801c339c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ed616d21d3cf9c0e780426d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4811a4c5cfef356930d93b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-234ba989cb0cc89c608d26d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6b3771e06703926feb5c48b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-439bc5a4d1330db3b847801d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4411f702b33e46aecdc7e7e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb028193f1b787890a08092b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6839a807225a75185772b38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d393b8e0105220cbd08e9584",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fec251b6d4ba6ab18f130cd2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45d3115ff5c697601d5570b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5914a66e502a7134388b09ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5d5cfd0758a573963a998bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2af3c7ea6c46fcd72dd5ed20",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89eb1a6ac3e921f13e3a70a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffcd467d4bd7204ab2e43494",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d0586e79d3bb6823797130b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-18e6e5f2c74ca7c2aeed4e4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-739c3b86722262f5c7dc1e2f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1fa7b17269a71bb96f79837b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c879b15785bfd6e695a37a1d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d65a1f4731be8238e6669c1e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea19893cef3279d9efdff27b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0dae10462ccb2b0a3afa26ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00f773a032c2b6193c2246fb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d97319f38c895d12f3f6b4c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bb23cd1cacfc6600a04d000",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da6e4b6519e4f893e2a7c741",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-058b79be5daa37c466aee68e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-621b43109fb78ab91e91603b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e1f8f4f0c2455479839cf89",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7cf06b95c45c28833e9e9114",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83ad9f25bc8520b71280633d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc4f4db8d34368ff74f1a662",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c2949054e5580e3964ee3b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bbd8cffdf2a533225d752d53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-feadb1c9ce4a0198e7e06eca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-adddcd9d69ae5f908379cd55",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f6ed655a6ff0835a3969c7e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-34adafa647783ac63b78aaa4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ae8874e7bd71226e0701f79",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb1643e119db2f18ea0fb3c0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3bfbe3fe8b109295ddffa6c5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 31 May 1961 on languages and publication of laws (ordinary commencement rule; not archived)",
+        "Any erratum to art. 64 of the Act of 16 March 2026 (none archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "7c91adc4d82aed775f99736a7881e398c4626f1a74444354eb4b29c9cd7bcaf7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 182 § 1, 1° binds any employer posting employees to Belgium, including foreign construction subcontractors working for a Belgian construction company that is the client under art. 183.",
+        "blind": true
+      },
+      "notes": "Verified art. 182 § 1, 1°, the per-employee multiplication, art. 101 (Act of 16 March 2026 art. 21, in force 1 September 2026 via art. 64 and Book I art. 38 as amended), art. 101/1 (Act of 15 May 2024 art. 46/138, amended by art. 22), art. 102, the 2,5 opdecimes, the 2013 trainee history and the Limosa royal decree art. 1 exclusions against the archived texts. Legal-person arithmetic (24,000-576,000) checked. One rule per record after the split. No DEPENDS_ON or EXCEPTION_TO edges."
+    },
+    {
+      "propositionId": "lk-4e7d799b-c34e-4eda-a0b1-d1ad905e1f47",
+      "inputSha256": "4e5d7215f9c2e13e07b1200680459b5b39a1b85e9c35f73c256a4ae67058c7d5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-feeb96f57e1fc807057b47d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0cdaf297960b780ba2c8398b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46c0052a3dd4d3e67ad3d1b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6ff6a29780dc041bb94340f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c91bbd6631bd448a4cfb83a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de461527ff030cc0d5f9a92b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-31b3de92-7fbe-44c4-9fdb-0d9155dd9983": "91d5d7750a94587a0545e83df6a50e40853c581a3365d1335183ce96be1aa8b9"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4e5d7215f9c2e13e07b1200680459b5b39a1b85e9c35f73c256a4ae67058c7d5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book I title 4 health surveillance applies generally to employers and workers under art. I.1-2 and I.4-1, including construction employers with workers under health surveillance.",
+        "blind": true
+      },
+      "notes": "Quote of art. I.4-32 § 4 matches the archived Justel consolidation (update to 3 June 2026; § 4 last replaced by royal decree of 14 May 2019, in force 21 June 2019). Art. I.1-3, 6° confirms 'algemene directie TWW' = Toezicht op het Welzijn op het Werk of the FPS Employment. The two powers of § 4 share actor and trigger in one sentence and the record explains this; acceptable atomicity. Dependency lk-31b3de92 digest recomputed with scripts/legal-review.py proposition_digest and matches the bundle."
+    },
+    {
+      "propositionId": "lk-8684cd8d-38b4-495e-b402-3198394edfeb",
+      "inputSha256": "26b6910397d6eae4f0ffb58170838ced2b215efbf36a0731a216e4b4996934d1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "Art. 64 of the Act of 16 March 2026 (archived NL and FR Gazette texts and the Justel text) lists art. 43 but not art. 44, while Justel's footnotes give art. 43 11 April 2026 and art. 44 1 September 2026, the reverse of the published list. The record correctly lets the Act lead, but it could add that the ordinary commencement is the tenth day after publication (11 April 2026, under the Act of 31 May 1961, not archived) and that no erratum to art. 64 is archived or was checked, so the arts. 106-107 paragraph's start date stays limited. Not blocking: the date affects only the optional extra penalties.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8", "e10", "e17", "e26", "e27", "e28"],
+          "proposedCorrection": "Add to the art. 44 timing claim: 'ordinary commencement would be 11 April 2026 (tenth day after publication; Act of 31 May 1961 not archived); Justel gives the reverse dates for arts. 43 and 44, and no erratum to art. 64 is archived; the start date is therefore stated as limited.'"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e1fdb8648d43005aefa4b8c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac363ed9af0e03996bd29793",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-524633bdeaddcac3d434997f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ef0043927d3f7c727093a05",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af1e4ee61fa5e68faa6b8c3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff956e1f5040ea3564f20762",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a82d57cfa4ba78d7371d4f6a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6542167a0c20fcb63ebddfd8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2609d9a6aa28741b18f1bf4b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65b7ad063f5d0db8646f82b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b6a4a42c1f6f347364582ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-77d9dbf6581a389801c339c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ed616d21d3cf9c0e780426d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4811a4c5cfef356930d93b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-234ba989cb0cc89c608d26d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6b3771e06703926feb5c48b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-439bc5a4d1330db3b847801d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4411f702b33e46aecdc7e7e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb028193f1b787890a08092b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6839a807225a75185772b38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d393b8e0105220cbd08e9584",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fec251b6d4ba6ab18f130cd2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45d3115ff5c697601d5570b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5914a66e502a7134388b09ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5d5cfd0758a573963a998bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2af3c7ea6c46fcd72dd5ed20",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89eb1a6ac3e921f13e3a70a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffcd467d4bd7204ab2e43494",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d0586e79d3bb6823797130b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-18e6e5f2c74ca7c2aeed4e4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-739c3b86722262f5c7dc1e2f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1fa7b17269a71bb96f79837b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c879b15785bfd6e695a37a1d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d65a1f4731be8238e6669c1e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea19893cef3279d9efdff27b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0dae10462ccb2b0a3afa26ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00f773a032c2b6193c2246fb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d97319f38c895d12f3f6b4c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bb23cd1cacfc6600a04d000",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da6e4b6519e4f893e2a7c741",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-058b79be5daa37c466aee68e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-621b43109fb78ab91e91603b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e1f8f4f0c2455479839cf89",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7cf06b95c45c28833e9e9114",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-adddcd9d69ae5f908379cd55",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f6ed655a6ff0835a3969c7e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-34adafa647783ac63b78aaa4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ae8874e7bd71226e0701f79",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb1643e119db2f18ea0fb3c0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3bfbe3fe8b109295ddffa6c5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 31 May 1961 on languages and publication of laws (ordinary commencement rule; not archived)",
+        "Any erratum to art. 64 of the Act of 16 March 2026 (none archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "26b6910397d6eae4f0ffb58170838ced2b215efbf36a0731a216e4b4996934d1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 182 § 1, 4° binds any employer whose declared posting to Belgium is extended, including foreign construction subcontractors working for Belgian construction companies.",
+        "blind": true
+      },
+      "notes": "Verified art. 95 of the Act of 15 May 2024 inserting § 1, 4° (Act published 21 June 2024, in force 1 July 2024), so the earlier art. 101 amounts claimed (art. 45 of the same Act, also 1 July 2024) cover the whole pre-1 September 2026 life of 4°. Sanction amounts, art. 101/1, art. 102 and opdecimes checked as for the sibling. One rule per record. No DEPENDS_ON or EXCEPTION_TO edges."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 11.2,
+      "detail": "run once by the orchestrator at df1d5895da9ffd4af19ca324f84a37f90da04a43 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.6,
+      "detail": "run once by the orchestrator at df1d5895da9ffd4af19ca324f84a37f90da04a43 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  }
+}

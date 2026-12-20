@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-736012fd-ae5c-44d4-9dba-e18267830f79",
   "kind": "obligation",
   "title": "VLAREMA art. 5.3.3.5 §§ 1-3 (version from 8 April 2024): a building material must fulfil a construction function and, when used on or in the soil, be clearly distinguishable from the soil visually and on plan; non-shaped building material is used according to the VLAREBO art. 171 list unless the raw material declaration or the delivery note of recycled aggregates says otherwise; building materials may not be used to raise ground or backfill excavations unless the declaration allows it, and temporary site constructions must be removed before handover unless reused as building material on the site",
@@ -92,6 +92,7 @@
   ],
   "quantities": [],
   "limitations": [
+    "LR5 improvement 2026-12-16: split into lk-de315ef9-8f4d-42a7-9df0-ddb57e4644bb (§ 1), lk-a31a7353-7b8d-46e0-b9fc-a2c73f1a2c26 (§ 2), lk-19a211c0-07b7-41f8-8364-9f1c29a6fb9a (§ 3 al. 1, a prohibition) and lk-e99da31f-e1ae-4043-886c-f0a4aed1c71b (§ 3 al. 2).",
     "Archived Codex Vlaanderen open-data consolidation of VLAREMA (flemish-vlarema-2012, SHA-256 b36642e6…ab20b5a); art. 5.3.3.5 is shown in its version 'vanaf 2024-04-08'. VLAREBO art. 171 was not read for this proposition.",
     "For Flie: a site could carry an office reminder to remove temporary site roads of recycled material before the planned handover date; Flie must not decide whether an application is allowed.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
@@ -104,14 +105,15 @@
       "report": "docs/legal-knowledge/research-results/p1-116-120-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "0524fb0660bb294c478cbcb523d62adacfad256656f873ca14d5e09a82f6998d",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: VLAREMA art. 5.3.3.5 §§ 1 to 3 (version from 8 April 2024) were read and the quotes match. It applies to a contractor that places building materials and temporary site roads."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound of four independently amendable rules of VLAREMA art. 5.3.3.5 §§ 1-3.",
+    "successorIds": [
+      "lk-de315ef9-8f4d-42a7-9df0-ddb57e4644bb",
+      "lk-a31a7353-7b8d-46e0-b9fc-a2c73f1a2c26",
+      "lk-19a211c0-07b7-41f8-8364-9f1c29a6fb9a",
+      "lk-e99da31f-e1ae-4043-886c-f0a4aed1c71b"
+    ]
   }
 }

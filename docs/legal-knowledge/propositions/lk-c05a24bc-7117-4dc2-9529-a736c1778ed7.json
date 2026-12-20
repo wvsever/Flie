@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-c05a24bc-7117-4dc2-9529-a736c1778ed7",
   "kind": "obligation",
   "title": "Brussels Planning Code arts. 177 § 2, 3°, and 189/1: permits that include acts and works on roads and public space (any intervention on marking, equipment or layout) must comply with the regulatory provisions of the regional and municipal mobility plans unless a derogation is allowed, and the delegated official must consult Brussels Mobility on such applications",
@@ -74,6 +74,7 @@
     "Mobility plans adopted under the ordinance of 13 October 2023 (reference updated in force 24 December 2023, per the Justel note); the plans themselves were not read. Whether a particular road works job needs an urban planning permit at all (art. 98 § 1, 2°/1 and the exemption decree) is a separate question.",
     "Separate from the Brussels road works coordination rules (ordinance of 3 May 2018), which govern the execution of works on public roads.",
     "The extractor renders the paragraph and degree signs (§, °) and some accented letters as U+FFFD; the quotes keep the extracted characters. Check the original before relying on the exact wording.",
+    "LR5 improvement 2026-12-16: split into lk-8271c641-bf03-4391-a216-6d2b2ff2c02c and lk-cfe26579-a09c-42a8-9621-a45ddd3f75b3 because a blind Opus initial review pair (run-lr5-opus-w21-97ea-a and -b, package lp-97ea8894074056870669813f) found it joined the art. 189/1 conformity rule with the art. 177 § 2, 3° consultation duty of the delegated official. This record keeps its original text and history and is no longer the active statement of these rules.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "secondOpinions": [
@@ -84,14 +85,13 @@
       "report": "docs/legal-knowledge/research-results/p1-096-100-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "8a66c227a59f0394457dfc42380be9fba4afa1611bb445cfef67d05149c5c24a",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: read CoBAT arts. 189/1, 177 and 126 § 11; compliance with the mobility plans, the consultation of Brussels Mobility and the derogation it must approve are quoted as written. It applies to a company whose permit includes works on roads or public space."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record; a blind Opus initial review (run-lr5-opus-w21-97ea-b: SPLIT; review -a passed with a minor atomicity finding) found it joined the art. 189/1 conformity rule (all permitting authorities) with the art. 177 § 2, 3° consultation duty of the delegated official. Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-8271c641-bf03-4391-a216-6d2b2ff2c02c",
+      "lk-cfe26579-a09c-42a8-9621-a45ddd3f75b3"
+    ]
   }
 }

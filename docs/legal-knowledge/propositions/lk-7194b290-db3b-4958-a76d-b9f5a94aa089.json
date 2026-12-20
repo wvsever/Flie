@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-7194b290-db3b-4958-a76d-b9f5a94aa089",
   "kind": "obligation",
   "title": "Besluit Vlaamse Codex Wonen art. 5.47/1 §§ 3-6 (version from 26 September 2025): a housing company (woonmaatschappij) may receive a subsidy of 30% of the market rent, for 27 years, for a project of new build, rebuild, partial rebuild, grondige renovatie or major energy renovation into conventioned rental dwellings; its application through the Projectportaal includes the urban-planning permit (at most six years old for an unbuilt project), the deeds of provisional acceptance or its own approval of the works, the EPCs for a grondige renovatie and, once available, the EPC at construction",
@@ -136,7 +136,8 @@
     "Archived Codex Vlaanderen consolidation of the Besluit Vlaamse Codex Wonen van 2021 (SHA-256 01d95548…); art. 5.47/1 is shown in its version from 26 September 2025 (version ID 1530695). Whether these versions are still in force on 9 December 2026, and any later amendment, was not verified.",
     "§§ 1-2 of art. 5.47/1 (VMSW financing by progress of the works and the annual investment cap) are outside this batch and were not analysed; §§ 7-8 (payment from the first lease, suspension) are in this batch but concern the landlord and were not made into propositions.",
     "Flie may keep the provisional-acceptance record of a social-housing job; it must not state that the housing company's subsidy conditions are met.",
-    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist.",
+    "LR5 improvement 2026-12-16: split into lk-20043840-a06e-4288-8f76-35de90bd680b (§ 3 subsidy, amount, 27-year term from the first lease, indexation), lk-1538b56c-b665-457d-a475-b8f2539825c1 (§ 4 application in principle and definitive application), lk-cc3e35f5-3deb-4298-be9b-2013895a6288 (§ 5 direct definitive application) and lk-af8a9495-4132-45eb-a9c0-4722c2601c2d (§ 6 EPC at construction) after two blind Opus initial reviews (run-lr5-opus-w10-293f-a and -b, package lp-293f638e940b6c3fb7033550) found that this record joined the subsidy and its application procedures, omitted the start of the 27-year term and applied the six-year permit age, which § 4, 3° limits to new build, rebuild, partial rebuild and major energy renovation, to every unbuilt project. This record keeps its text and history and should not be used on its own."
   ],
   "secondOpinions": [
     {
@@ -146,5 +147,15 @@
       "report": "docs/legal-knowledge/research-results/p1-106-110-review.md"
     }
   ],
-  "review": null
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the § 3 subsidy with the separate application tracks of §§ 4 and 5 and the § 6 EPC delivery of art. 5.47/1, and applying the six-year permit age to every unbuilt project; two blind Opus initial reviews (run-lr5-opus-w10-293f-a and -b, 16 December 2026) found them separate. Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-20043840-a06e-4288-8f76-35de90bd680b",
+      "lk-1538b56c-b665-457d-a475-b8f2539825c1",
+      "lk-cc3e35f5-3deb-4298-be9b-2013895a6288",
+      "lk-af8a9495-4132-45eb-a9c0-4722c2601c2d"
+    ]
+  }
 }

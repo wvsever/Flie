@@ -1,0 +1,636 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-9ce79074794b7f90bf5e5716",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w5-9ce7-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "406361ec2ca900b30289fa3c43c186668127a4a4",
+  "startedAt": "2026-12-15T21:12:53Z",
+  "completedAt": "2026-12-15T21:16:03Z",
+  "assigned": [
+    "lk-02ac03a7-a9e6-4d9a-aeb8-0ea53d99161f",
+    "lk-2e5e6485-b5a7-4df9-b55b-1865f640cce7",
+    "lk-3ddf9ab8-e5b4-4660-aa9e-28b8768b073e",
+    "lk-6253dc63-19ac-4932-a764-d0196ec083a6",
+    "lk-783f2b62-4941-4511-ad1e-85980b5cb46f",
+    "lk-8bb6576f-b951-46df-8d1e-95e647f9642d",
+    "lk-9fd3a4b1-5167-4688-8543-c442a54f1a42",
+    "lk-a2a114e3-a0bc-4a78-bc64-ae9740ef35fc",
+    "lk-a67a7e79-18ab-4b84-90b7-ff16961afdae",
+    "lk-ada25ef4-a08f-494c-80dc-be2e32dcc419"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-02ac03a7-a9e6-4d9a-aeb8-0ea53d99161f",
+      "inputSha256": "f8ae2c76ca16f4f88a84591a20f655dd9075e3214126a2d445837859150d367c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-fdf2ce7316bba6137763f077",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fc0aaca927fbc8b5f4dff6fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e15622da899b89f61213a29e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5d2ba8323fb1f221156eb11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d49270db3ca4b5057e0bfde8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-171ee1c36c0f8e620f575e22",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b6c2f79ad0abb1af2a06fa9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0dfd1161ca3a35b7d6807793",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54b2cfe404c28d8510163ee1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd872e07c798716436ee401d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c8a0e262b41672c13b6e87c5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f8ae2c76ca16f4f88a84591a20f655dd9075e3214126a2d445837859150d367c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The judgment confirms the Order of Architects can sue over unlawful architecture practice, a risk signal for construction companies doing design work in Belgium.",
+        "blind": true
+      },
+      "notes": "Operative part (both interpretations), B.5.2, B.6.2 and B.6.4 match the archived Gazette extract; art. 2 of the 1963 Act still holds the interpreted sentence. Reference record framed as standing only, not merits."
+    },
+    {
+      "propositionId": "lk-2e5e6485-b5a7-4df9-b55b-1865f640cce7",
+      "inputSha256": "ee4e4f8fc32f881661994bd5c4f927bd28a773a986b437be24a668f502df292c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Art. 3 § 1, 5°/1 of the Materials Decree (version from 20 August 2026, applying to the whole decree) defines asbestos-containing materials to include suspected asbestos materials (5°/2) unless valid sampling and analysis show with certainty that there is no asbestos. Art. 33/1 § 2 uses 'asbesthoudende materialen' and 'asbesthoudende dak- en gevelbekleding', so both the three cumulative conditions and the outright ban on enclosing or covering cladding also apply to suspected materials that have not been cleared by sampling. The record omits this, although the sibling record on art. 33/1 § 1 (lk-783f2b62) includes it; a contractor reading this record could cover suspected cladding without sampling.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e5"],
+          "proposedCorrection": "Add a condition with evidence from art. 3 § 1, 5°/1, b) and 5°/2 (passages p-ad1f9981b8ee2565b67030a9 and p-38fbca2c18b9de426f196c14): suspected asbestos materials count as asbestos-containing unless valid sampling and analysis show their absence with certainty, so the ban on covering cladding applies to suspected cladding too.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The permitted purposes are defined terms in art. 3 § 2 (applying to section 6 of chapter 3): 8°/1 risicobeheersmaatregel is a temporary measure aimed at obtaining a low risk pending removal of the material, and 10°/1 veilig beheer means, for low-risk materials, measures to keep that status. Without them the record can be read as allowing permanent encapsulation as an alternative to removal.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the definitions of art. 3 § 2, 8°/1 and 10°/1 as conditions: enclosure as a risk-control measure is temporary pending removal; as safe management it serves to keep low-risk materials low-risk.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0a10013468a3d2270fcb8979",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53edace37665231e73ef188a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f2742eb930416eb13e0b2686",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ee4e4f8fc32f881661994bd5c4f927bd28a773a986b437be24a668f502df292c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Materials Decree provision on asbestos in constructions, read with its definitions; relevant to Belgian construction companies working on Flemish buildings.",
+        "blind": true
+      },
+      "notes": "Quotes match art. 33/1 § 2 (version 20 July 2024). Open MAJOR: suspected-material definition of art. 3 § 1, 5°/1 (from 20 August 2026) not applied."
+    },
+    {
+      "propositionId": "lk-3ddf9ab8-e5b4-4660-aa9e-28b8768b073e",
+      "inputSha256": "5041f3a591d6aa3f31ecfb5de32ca84ddb181c59f0189ccd38174959628cf042",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The easily-accessible condition quotes only the first sentence of art. 3 § 2, 3°; the second sentence says materials covered by another material (other than paint, coating, wallpaper, plastic or textile) are not easily accessible unless the cover can be removed without damaging it. The record also does not state the risk-building-year definition (art. 3 § 2, 2°: built in 2000 or earlier, public underground transit and distribution infrastructure excluded) or that suspected materials count as asbestos-containing unless sampling clears them (art. 3 § 1, 5°/1, b).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Quote the second sentence of art. 3 § 2, 3°, and add the art. 3 § 2, 2° and art. 3 § 1, 5°/1 definitions as conditions.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1695d1d56088b08b369c0eb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3a8858c022a9b9afa35c2fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11c10d61c47262718d29be17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32df2c1b2328b7b230b4999b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a06740228cef90a730b76c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20488a47ae988cacdc628ca9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f5bf045fae89160643411c2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "5041f3a591d6aa3f31ecfb5de32ca84ddb181c59f0189ccd38174959628cf042",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Materials Decree provision on asbestos in constructions, read with its definitions; relevant to Belgian construction companies working on Flemish buildings.",
+        "blind": true
+      },
+      "notes": "Art. 33/5 duty, 2034 date, both postponement powers and the certificate-as-proof rule match the text. Only a MINOR definitional gap."
+    },
+    {
+      "propositionId": "lk-6253dc63-19ac-4932-a764-d0196ec083a6",
+      "inputSha256": "7cee07b9db30d16c86de0102accc17ef8c4526e6df885a7f178340944f3c4fe2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The record does not give the risk-building-year definition (art. 3 § 2, 2°), the definitions of laag risico (5°/1) and veilig beheer (10°/1) that the asbestos-safe state relies on, or that suspected materials count as asbestos-containing unless sampling clears them (art. 3 § 1, 5°/1, b).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e8"],
+          "proposedCorrection": "Add these definitions as conditions with their passages.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a3a8858c022a9b9afa35c2fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-11c10d61c47262718d29be17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea4e504bb2ce073e195b53db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32df2c1b2328b7b230b4999b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a06740228cef90a730b76c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20488a47ae988cacdc628ca9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f5bf045fae89160643411c2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7cee07b9db30d16c86de0102accc17ef8c4526e6df885a7f178340944f3c4fe2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Materials Decree provision on asbestos in constructions, read with its definitions; relevant to Belgian construction companies working on Flemish buildings.",
+        "blind": true
+      },
+      "notes": "Art. 33/6 duty, 2040 date, keep-safe duty and all five items of art. 3 § 2, 1°/1, a) match the text; art. 33/6 has no postponement power."
+    },
+    {
+      "propositionId": "lk-783f2b62-4941-4511-ad1e-85980b5cb46f",
+      "inputSha256": "61b930ffe8f05f237d0690e9f73be86fc971bd20b5f0baab2b13f9e95e51121d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6750b5c8f3566f8848f36b59",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a10013468a3d2270fcb8979",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53edace37665231e73ef188a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c2da223b17177e19e138b40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad1f9981b8ee2565b67030a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38fbca2c18b9de426f196c14",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "61b930ffe8f05f237d0690e9f73be86fc971bd20b5f0baab2b13f9e95e51121d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Materials Decree provision on asbestos in constructions, read with its definitions; relevant to Belgian construction companies working on Flemish buildings.",
+        "blind": true
+      },
+      "notes": "Art. 33/1 § 1 (version 20 July 2024) quoted fully; suspected-material definition of art. 3 § 1, 5°/1 correctly applied; no exception found."
+    },
+    {
+      "propositionId": "lk-8bb6576f-b951-46df-8d1e-95e647f9642d",
+      "inputSha256": "6475de4dfcd063bfb31fd1c27ea4dd3428e779b4a50506e8ee22ab31646960ae",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1496d40caa27fc9423a72a3e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df31ddd13966776167cf8d82",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5395501a0c36ea077ffdb09e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6475de4dfcd063bfb31fd1c27ea4dd3428e779b4a50506e8ee22ab31646960ae",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Materials Decree provision on asbestos in constructions, read with its definitions; relevant to Belgian construction companies working on Flemish buildings.",
+        "blind": true
+      },
+      "notes": "Art. 33/2 (version 27 April 2019) quoted in full. It uses 'asbestcement', not the defined 'asbesthoudende materialen', so the suspected-material definition does not obviously extend it; no exception found."
+    },
+    {
+      "propositionId": "lk-9fd3a4b1-5167-4688-8543-c442a54f1a42",
+      "inputSha256": "2eb2fde6a3f885b664221957d07dfbaa9526866a12ccf9f8adc08c0540b20373",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The Flemish government has used its power to exclude categories: VLAREMA art. 5.4.2 (archived flemish-vlarema-2012, version from 8 April 2024 with no end date, passage p-a7e51d92849ecc4672494e6d) says the owner of an accessible construction with a risk building year need not hold a valid asbestos inventory certificate if its ground area is under 20 m² (the sum of the ground areas where there are several such constructions; ground area is the vertical projection of the roof measured at the outside), except where it forms part of a larger accessible construction of 20 m² or more. The record lists only art. 33/13 as an exclusion and says the exclusion power was not checked, so it overstates the 2031 duty for small constructions such as sheds and garages.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add an exception with evidence from VLAREMA art. 5.4.2 (p-a7e51d92849ecc4672494e6d): no certificate is needed for accessible constructions with a risk building year whose total ground area is under 20 m², unless part of a larger accessible construction of 20 m² or more; update the limitation accordingly.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The art. 33/13 exclusion uses the defined term of art. 3 § 2, 7° (an accessible construction of public utility with a mainly technical function among civil engineering works and line infrastructure), which is not given, so the exclusion's reach is unclear.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add the art. 3 § 2, 7° definition to the exception.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-53edace37665231e73ef188a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2742eb930416eb13e0b2686",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77080107dadecb8e56d55df3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32df2c1b2328b7b230b4999b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a06740228cef90a730b76c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20488a47ae988cacdc628ca9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34b476e993da8e10c26da20c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db7a66cccb115aec2bc30ff3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1fbeaa2e5d078467a56a9830",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f5bf045fae89160643411c2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2eb2fde6a3f885b664221957d07dfbaa9526866a12ccf9f8adc08c0540b20373",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Materials Decree provision on asbestos in constructions, read with its definitions; relevant to Belgian construction companies working on Flemish buildings.",
+        "blind": true
+      },
+      "notes": "Dates (31 Dec 2031; co-owners 31 Dec 2026), postponement powers, art. 33/13 and definitions match. Open MAJOR: VLAREMA art. 5.4.2 under-20 m² exclusion missing."
+    },
+    {
+      "propositionId": "lk-a2a114e3-a0bc-4a78-bc64-ae9740ef35fc",
+      "inputSha256": "79c9e8807fef3cc592b0f659c4512650aebc30b1d644d79bdd0dc72c6826dd2d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The power to let an internal prevention adviser or environmental coordinator draw up the inventory has been used: VLAREMA art. 5.4.11 (version from 8 April 2024, passage p-b6afa4bd3bca577e25da6973) allows it for the part of an accessible construction owned or operated by the employer where it employs workers, if the person holds a personal certificate as asbestos inventory expert, acts as employee of the owner or operator, and the employer is registered with a recognised asbestos certification body. The record also omits that the access right must be exercised reasonably and proportionately (art. 33/10 § 3, fourth paragraph). The record names two actors (expert and owner); acceptable as one procedure.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Add the three cumulative conditions of VLAREMA art. 5.4.11 to the exception and the reasonable-and-proportionate limit on access as a condition.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d8e8a95dbbba338147d70b70",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03d61f300d5f95510b8f16e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8bfaa42af3d6895e8bd790d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "79c9e8807fef3cc592b0f659c4512650aebc30b1d644d79bdd0dc72c6826dd2d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Materials Decree provision on asbestos in constructions, read with its definitions; relevant to Belgian construction companies working on Flemish buildings.",
+        "blind": true
+      },
+      "notes": "Quotes match art. 33/10 § 3 (version 20 July 2024). MINOR only: VLAREMA art. 5.4.11 conditions and the proportionality limit on access."
+    },
+    {
+      "propositionId": "lk-a67a7e79-18ab-4b84-90b7-ff16961afdae",
+      "inputSha256": "fee4d4f3ea5f8c9cb6fff688ad48b2cb76a0c3a85340a0a729c81694baa9fc47",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "One record bundles independently amendable clauses with different actors and consequences of the annex 15 model: (1) the eighteen-month permit deadline with the government's consent and termination by law per location (art. I.4) and of the agreement with refund of the superficies fee (art. II.13); (2) the government's right to terminate where the permit requires essential design changes; (3) the thirty-year superficies term (art. II.4); (4) the duty to build to the approved programme, ABSW 2003 and the selected offer; (5) the ban on other buildings and the consent requirement for altering, demolishing or removing (art. II.6). The 'exceptions' field holds a prohibition, not an exception. The record's kind 'deadline' fits only (1).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Split into: a deadline record for the eighteen-month permit term and its consequences (arts. I.4, II.13); a record for the termination right on essential design changes; a record for the superficies term; an obligation for building to programme, ABSW 2003 and offer; a prohibition for other buildings and for altering, demolishing or removing without prior written consent.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The model recites art. 5.7, last paragraph, of the Besluit Vlaamse Codex Wonen van 2021 as its basis, but the archived consolidation shows art. 5.7 only as '...' in its version from 1 January 2023; whether the model still has a legal basis or is used for new agreements is uncertain and should be stated.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State in the limitations that art. 5.7 appears emptied in the 2023 consolidation and the model may apply only to agreements already concluded.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7a4324e9ea3f96e805f2346b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-674cc16749106a1a0060cca7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-93568c9ec5da83c77d1a5a7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e973f38134c3216c7e601059",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-725d2157b002d4105adf39bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b117551270db96968a55a15",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03fb812d7c3bd2dc5881d35e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89797df1d785c9958e01581e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-623cf50d690949522905ec66",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-526277255a9ba11ce1360c0b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "ABSW 2003 performance specification",
+        "Royal decree of 26 September 1996 (AAV art. 20 § 2)"
+      ],
+      "attestation": {
+        "propositionSha256": "fee4d4f3ea5f8c9cb6fff688ad48b2cb76a0c3a85340a0a729c81694baa9fc47",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds a construction company only as private partner under a PPP agreement concluded on the annex 15 model; clauses are contractual, not general law.",
+        "blind": true
+      },
+      "notes": "Quotes match annex 15 (version 1 January 2021). Compound record; split recommended."
+    },
+    {
+      "propositionId": "lk-ada25ef4-a08f-494c-80dc-be2e32dcc419",
+      "inputSha256": "202c7f9c715013f24ae268b4cff119a6333f4d0f5abcd39d7785c39204342a24",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-fdb7bda90f0afd18a1d9ff4b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6045dc1b167827d842be17bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37b0d7ae9d0766fd91440178",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c2da223b17177e19e138b40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad1f9981b8ee2565b67030a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38fbca2c18b9de426f196c14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32df2c1b2328b7b230b4999b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "202c7f9c715013f24ae268b4cff119a6333f4d0f5abcd39d7785c39204342a24",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Materials Decree provision on asbestos in constructions, read with its definitions; relevant to Belgian construction companies working on Flemish buildings.",
+        "blind": true
+      },
+      "notes": "Art. 12 § 4 (version 18 July 2022) and art. 3 § 1, 5°/1 and 5°/2 (version 20 August 2026) quoted correctly; no VLAREMA provision found that specifies these measures."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 10.6,
+      "detail": "run once by the orchestrator at 406361ec2ca900b30289fa3c43c186668127a4a4 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.9,
+      "detail": "run once by the orchestrator at 406361ec2ca900b30289fa3c43c186668127a4a4 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 32
+  }
+}

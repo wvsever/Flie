@@ -1,0 +1,1039 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-4a689bbb35039915d1db2cc8",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w14-g8-fa",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "849c84d9cb3edb115c061b17f6879f45ceac9b48",
+  "startedAt": "2026-12-16T11:36:52Z",
+  "completedAt": "2026-12-16T11:39:44Z",
+  "assigned": [
+    "lk-995285c7-8619-456b-9b7d-3b1b3dd1ce1a",
+    "lk-b7d28f99-a30a-4e86-8c76-54406e0d40ae",
+    "lk-e3751165-e778-47a2-9358-f6c71dd9d46f",
+    "lk-f17070ca-a6af-4c75-80d4-8355a94c6d34",
+    "lk-5cc8baa7-45fa-4bec-b0ba-b8e393623055",
+    "lk-c158fddb-cc9f-4ff8-8615-b082d706c479",
+    "lk-9e084cd6-adbe-47bd-971f-faa71e0311ae",
+    "lk-a63db3cc-dbc8-4edc-ac6d-055db10894d4",
+    "lk-d3ce7f2e-784b-4c65-9126-5a303469df53",
+    "lk-dddd6e0b-0229-4550-b9a4-4a9eab49c802",
+    "lk-f3313f0f-9669-470b-8c32-3079d474ae23",
+    "lk-fb4a76d0-a38d-42a9-ad64-4f392a61caf1"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-995285c7-8619-456b-9b7d-3b1b3dd1ce1a",
+      "inputSha256": "08157d805a389465d90f5eb28f129588d47b83a8aea4dcc1ab838b44bbfeeafe",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/limitations/1",
+          "explanation": "Art. 138bis, section 1, of the unemployment royal decree (archived, same source, passage p-b5bba7cf68e41e6eaae4606b; inserted by RD 20 January 2017 in force 8 February 2017, amended by RD 9 July 2024 from 1 January 2025) obliges the employer to transmit by electronic technique the data on the documents of art. 137, sections 1 and 2 (the certificate of temporary unemployment of section 1, 2deg, b, is not among the exclusions) and to give the insured person immediately a copy of that electronic communication. The record says the legal basis for the electronic ASR replacing the paper certificate was not found in legal-sources and is unknown, presents the electronic declaration and the worker's copy only as RVA guidance, and words the action as handing over a certificate. Binding text that is archived must lead.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e8", "e9", "e1", "e4"],
+          "rootCause": "MISSING_CONTEXT",
+          "proposedCorrection": "Cite art. 138bis, section 1 (first and third paragraphs, with the exclusions of the second paragraph) and state the duty as: after the end of the month the employer transmits electronically the data of the certificate of temporary unemployment (hours of unemployment) and immediately gives the worker a copy; keep only the ASR scenario 5 name, code 5.2 and the one-ASR-per-month practice as E29/T79 guidance; delete the limitation saying the legal basis is unknown and record the Act of 24 February 2003 as not archived."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0b9ae8025705010d443c2273",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03f9c371ff57b0670446cdde",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa5594792b199fce636e992f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba5839325e790f008a2bc06b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef02f57890546e6dcefb4705",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b8aa990b25ee391b40ffc84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68d0583eb0d463241ceed67e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27ed32f6dd14c9cd6dd0c06f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14a9959fb7eb3282c9fff514",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5aafbe7c4992e3984758d13d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea09e9f3f7c411ac05b9cfd2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-05c6a2eb389e35a2ba2bd8c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d35827c6b2e802af8e9836b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Act of 24 February 2003 on the modernisation of social-security management and electronic communication (not archived; governs the mode of the electronic transmission under art. 138bis)"
+      ],
+      "attestation": {
+        "propositionSha256": "08157d805a389465d90f5eb28f129588d47b83a8aea4dcc1ab838b44bbfeeafe",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Temporary-unemployment formalities apply to Belgian construction employers (PC 124) and their manual workers; Flie only records hours and never files.",
+        "blind": true
+      },
+      "notes": "Art. 137, section 1, 2deg, b, is read correctly (actor, after the end of the month, on the employer's own initiative), but art. 138bis of the same decree makes the electronic transmission and the worker's copy binding law; the record wrongly treats them as guidance with an unknown legal basis."
+    },
+    {
+      "propositionId": "lk-b7d28f99-a30a-4e86-8c76-54406e0d40ae",
+      "inputSha256": "9d9c9986497863876646a02939f23a70a21dbad47d0ea47f62ef8b71722781ca",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 71, fifth paragraph, of the same decree says that a worker employed by a PC 124 (construction) employer must always comply with the art. 71 obligations, whether or not an actual suspension under art. 49, 50, 51 or 77/4 took place. The record puts the leaflet's 'no sending in a month without temporary unemployment' next to the binding text without mentioning this construction-specific paragraph.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10", "e8"],
+          "rootCause": "MISSING_CONTEXT",
+          "proposedCorrection": "Add a limitation quoting art. 71, fifth paragraph, and say that it requires construction workers to keep the card in every month, while the leaflet's statement that no card need be sent in a month without temporary unemployment remains guidance (art. 71 frames the duties as conditions for receiving benefits)."
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Since 1 January 2025 art. 71ter, section 4, makes the electronic application compulsory for the temporarily unemployed worker ('moet ... naleven via een elektronische toepassing'); 'and uses the electronic application' in the actor and 'using the electronic control card' in the title read as optional.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "rootCause": "OTHER",
+          "proposedCorrection": "Say that the temporarily unemployed worker claiming benefits under arts. 106-108 must use the electronic application (section 4, from 1 January 2025)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d2f1e064e42830a43ce243e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87c7db0c17cf41ba5492a5b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f661ed3f874831db8177a53d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84d1dd5a1ed0dfc0fe0f572e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-23a1eafc9d2c02dcd0e8482a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1fafe2f78a23b33d5b92142d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ffb5255801e443eb5c5b9d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-abafb40a2209717c34271210",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4fdcdf90640109a55df1fce4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a3d3f651e9cf1d40bd62d8a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-498ce041f338fe5296ad8de3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9bb41f7d2dc08ffc6be9322",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9d9c9986497863876646a02939f23a70a21dbad47d0ea47f62ef8b71722781ca",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 71ter, section 4, binds every temporarily unemployed worker claiming benefits, including PC 124 construction workers; Flie does not send cards.",
+        "blind": true
+      },
+      "notes": "Art. 71ter, sections 2 and 4, checked: confirmation at the earliest on the penultimate working day, the two exceptions and the working-day definition are correctly stated; the guidance is labelled as guidance."
+    },
+    {
+      "propositionId": "lk-e3751165-e778-47a2-9358-f6c71dd9d46f",
+      "inputSha256": "29692d990ebf634a12286d52f7b4c506ac4c28e286573d5acf1999b299fe9611",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8be670a9a4bfd16086a6af7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14098c14dd502a9c0e98ccc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00f7f97073566f20f03da580",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f76744394b2b52d6650bacea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4dca780e033145e94c78620e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b3d3ff67afd7f8765687dd0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-41f0efbc4df12e0456c37f51",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74474ce5c59477fc2d4308b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-455845fada78637380d28b52",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "29692d990ebf634a12286d52f7b4c506ac4c28e286573d5acf1999b299fe9611",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Bad-weather suspension under art. 50 is used by construction employers for manual workers; the advance-notice option applies to them.",
+        "blind": true
+      },
+      "notes": "Art. 1bis of the RD of 14 November 2011 (wording of RD 3 February 2014, in force 23 March 2014) and art. 50, third paragraph, checked; the E29 example is kept as guidance. Later amendments of the 2011 decree after its 2016 consolidation remain unverified as the record says."
+    },
+    {
+      "propositionId": "lk-f17070ca-a6af-4c75-80d4-8355a94c6d34",
+      "inputSha256": "6e5b8b7e1d98ac7a4589c39881f60b10e469359e079380ca2b304de95c91722e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8be670a9a4bfd16086a6af7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14098c14dd502a9c0e98ccc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00f7f97073566f20f03da580",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f76744394b2b52d6650bacea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4dca780e033145e94c78620e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b3d3ff67afd7f8765687dd0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-41f0efbc4df12e0456c37f51",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74474ce5c59477fc2d4308b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-455845fada78637380d28b52",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6e5b8b7e1d98ac7a4589c39881f60b10e469359e079380ca2b304de95c91722e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Monthly first-day bad-weather notice binds construction employers of manual workers under art. 50.",
+        "blind": true
+      },
+      "notes": "Art. 50, third and fifth paragraphs (the training-plan sentence is not in force) and art. 1bis of the RD of 14 November 2011 checked; the leaflet's second-working-day reading is correctly bounded as guidance."
+    },
+    {
+      "propositionId": "lk-5cc8baa7-45fa-4bec-b0ba-b8e393623055",
+      "inputSha256": "0157c7944457f1529101aa54121e12448a6a85e6ce75be2d8ba81ee28ff8fc18",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record combines at least five independently amendable rules with different triggers, deadlines, addressees and sanctions: the suspension with seven days' normal pay (art. 49, section 1, first to third paragraphs), the first-working-day notice to the RVA, the six-day list, the fourth-day information to the works council or union delegation, and the monthly first-day notice of section 2 with the RD of 14 November 2011, art. 1, plus two different sanctions. The individual statements are accurate against the archived text (including the paragraph count for the section 2 cross-reference), but one record cannot be applied or kept current as one rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e5", "e7", "e15"],
+          "rootCause": "COMPOUND",
+          "proposedCorrection": "Retain this record as SPLIT and create atomic successors: (1) suspension and seven days' normal pay with the art. 27 first day and the replacement-work exception; (2) first-working-day electronic notice and six-day list with the six-day pay sanction; (3) works council / union delegation information by the fourth day; (4) monthly first-day notice under section 2 and RD 14 November 2011 art. 1, with the same-month exemption and the section 2 last-paragraph sanction; keep the DEPENDS_ON links on the relevant successors."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-93573d772f2e6fac88e0339b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8be670a9a4bfd16086a6af7f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14098c14dd502a9c0e98ccc2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b253d1764db47c90e70bbce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1480a7883b2375ca735b67a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9de24ea6979143c8b227761a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f9920b1d692f59a3ec504fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f76744394b2b52d6650bacea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4dca780e033145e94c78620e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-5773e314-e4ff-483e-a247-4d7e4060ecfb": "a0162e8244fb2f8f8ec53191ed20c85f2e8cbd79f799e341e32cbb98ce51b9bc",
+        "lk-f7cb768c-bbd0-4c04-a624-bc6afec56219": "96abb5f38bf529dbccb76d1e51f3804e70864345db63941577371694e20bb617"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0157c7944457f1529101aa54121e12448a6a85e6ce75be2d8ba81ee28ff8fc18",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Technical-disruption suspension under art. 49 applies to manual workers of construction employers.",
+        "blind": true
+      },
+      "notes": "Content verified against art. 49 and RD 14 November 2011 art. 1; the only blocking defect is atomicity."
+    },
+    {
+      "propositionId": "lk-c158fddb-cc9f-4ff8-8615-b082d706c479",
+      "inputSha256": "18ad75e405d9332fe4628aad7bd3661d68069d59fcdf163f30f28a5804613aa7",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record combines the suspensive effect of bad weather (art. 50, first paragraph, with the art. 51bis prerequisite), the monthly first-day notice and its window (art. 50, third paragraph; RD 14 November 2011 art. 1bis), the duty to tell the worker when work resumes, and the normal-wage sanction with its definition (art. 50, last paragraph; RD 3 May 1999). These have different triggers and consequences and duplicate separate records in this package (lk-f17070ca, lk-e3751165 for the notice window, lk-a63db3cc for the normal wage).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e4", "e6", "e10", "e13"],
+          "rootCause": "COMPOUND",
+          "proposedCorrection": "Retain as SPLIT: keep a record for the suspensive effect (work impossible, worker warned not to come, art. 51bis prerequisite) and a separate record for the duty to warn the worker that work resumes; point to the existing atomic records for the monthly notice, the advance option and the normal-wage sanction instead of restating them."
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "The same-month exemption (art. 50, fifth paragraph) is an exception to the notice duty but is listed as a condition of the suspension.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "rootCause": "OTHER",
+          "proposedCorrection": "Move it to exceptions of the notice successor."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8be670a9a4bfd16086a6af7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14098c14dd502a9c0e98ccc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00f7f97073566f20f03da580",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b253d1764db47c90e70bbce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1480a7883b2375ca735b67a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9de24ea6979143c8b227761a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f76744394b2b52d6650bacea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4dca780e033145e94c78620e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b3d3ff67afd7f8765687dd0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35347c55252aeb07af5a9e2c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8299b4540343c7ce4c2921ec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9a720149dbb3562e262ba60",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-56619d5f-c887-43d4-827d-4817ea504a58": "616f9d7215e0eeadc9c02a0a6308c093c7263079c17be373cec6beb1e1db710d",
+        "lk-a63db3cc-dbc8-4edc-ac6d-055db10894d4": "9a2f1f2a9cf5eb53f5543091799efd6315a3f7f226122e882356bd259c0c4f4c",
+        "lk-f7cb768c-bbd0-4c04-a624-bc6afec56219": "96abb5f38bf529dbccb76d1e51f3804e70864345db63941577371694e20bb617"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "18ad75e405d9332fe4628aad7bd3661d68069d59fcdf163f30f28a5804613aa7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Bad-weather suspension under art. 50 applies to construction manual workers.",
+        "blind": true
+      },
+      "notes": "Statements checked against art. 50, art. 51bis, RD 14 November 2011 art. 1bis and RD 3 May 1999 and are accurate; blocking defect is atomicity and duplication."
+    },
+    {
+      "propositionId": "lk-9e084cd6-adbe-47bd-971f-faa71e0311ae",
+      "inputSha256": "18114ad4abf83a6a7c762a58fe44a28c3951a076299b31d1c46375747c5e1130",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title says '7 days full, then capped', but for the combined failure of art. 51, section 7, fourth paragraph, art. 2 of the decree gives fourteen days at full normal wage before the cap; the title alone overstates the single scale. Also, art. 2 names expressly the employer that fails 'artikel 51, section 7, eerste en derde lid', so its application to the combined failure is the text, not 'our' reading.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e8", "e12"],
+          "rootCause": "OTHER",
+          "proposedCorrection": "Title: '... 7 days full then capped (art. 1); 14 days full then capped where both notice and monthly communication fail (art. 2)'; drop 'is ours' from the exception."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6c6b76ed41ce718d7db95f45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72bb3360559ae8b088937b7e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1987e33ea5989f40f4481755",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad04da36f1ab1ed76026bcbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7efe7040072c97d8690e0a87",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f335ebb50353caef4f52e16",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efe0fea9da9f85170e17e22f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d3080e58279770367262458f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b253d1764db47c90e70bbce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1480a7883b2375ca735b67a7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00f7f97073566f20f03da580",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "18114ad4abf83a6a7c762a58fe44a28c3951a076299b31d1c46375747c5e1130",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Economic unemployment of manual workers under art. 51 is used by construction employers; the decree defines the sanction wage.",
+        "blind": true
+      },
+      "notes": "Arts. 1-3 of the RD of 3 May 1999 (NUMAC 1999012341) and art. 51, section 7, of the Act checked; triggers, late-communication limit and exemption are correct."
+    },
+    {
+      "propositionId": "lk-a63db3cc-dbc8-4edc-ac6d-055db10894d4",
+      "inputSha256": "9a2f1f2a9cf5eb53f5543091799efd6315a3f7f226122e882356bd259c0c4f4c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-35347c55252aeb07af5a9e2c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8299b4540343c7ce4c2921ec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9a720149dbb3562e262ba60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d58d48e9283405b15862a02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7bf94eeb64e80ef78a8dd5e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a24ed7b704ece09c4bf9986e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8be670a9a4bfd16086a6af7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14098c14dd502a9c0e98ccc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00f7f97073566f20f03da580",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9a2f1f2a9cf5eb53f5543091799efd6315a3f7f226122e882356bd259c0c4f4c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Bad-weather suspension of construction manual workers; the decree defines the sanction wage for a missed monthly notice.",
+        "blind": true
+      },
+      "notes": "RD of 3 May 1999 (NUMAC 1999012344) arts. 1-2 and art. 50 third and last paragraphs checked; correctly limited to the sanction case."
+    },
+    {
+      "propositionId": "lk-d3ce7f2e-784b-4c65-9126-5a303469df53",
+      "inputSha256": "273b59e5f59213d3f6e489e0bb7e1168750ca5c62c75e3b8c30de93eabf09f0e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5effa6e734fa5c29ae711643",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1821d77703706ca86a182768",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ea0384af18cd8360f326108",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-686e0d4654cc8d01c4c7e3dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b3d3ff67afd7f8765687dd0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f6f20f1d4d1cabc6038cdb5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4898a6b9595ce88a1bdb7642",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4dca780e033145e94c78620e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0eddaaf67c2a9466f937f0ee",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "273b59e5f59213d3f6e489e0bb7e1168750ca5c62c75e3b8c30de93eabf09f0e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction employer with white-collar employees that uses art. 77/4 as an undertaking in difficulty.",
+        "blind": true
+      },
+      "notes": "Art. 77/4, section 1/1 (in force 1 October 2012; training-plan sentence 'onbepaald') and RD 14 November 2011 arts. 1ter, 2 and 3 checked; the 1ter window via the art. 51 section 3quater reference is properly flagged as a reading; scope prerequisites are noted with links."
+    },
+    {
+      "propositionId": "lk-dddd6e0b-0229-4550-b9a4-4a9eab49c802",
+      "inputSha256": "b597885b5104759ddbfee611a8c2ab2f3fdba68eca08d59319a40b8d0636cf3c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/5",
+          "explanation": "The works council or union delegation communication of art. 77/4, section 2, has its own addressee and, unlike the section 1 formalities, is not tied to the section 6 seven-day wage sanction; the record keeps it with a stated reason, which is acceptable but would be cleaner as its own record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e16"],
+          "rootCause": "COMPOUND",
+          "proposedCorrection": "Optionally move the section 2 communication to its own record and link it, noting that the section 6, first paragraph, sanction refers only to the section 1 formalities."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5effa6e734fa5c29ae711643",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1821d77703706ca86a182768",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ea0384af18cd8360f326108",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f63bd577f538984da202973d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b626b711710a1c2f2d0d2670",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebcc86185fdf1645bbd7ddd7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54af684b8b726a4b28a82c59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2283e975524e2307e200a4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-feb3ba863fa5dda3151d40d2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a219d4181e6e7494907924a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0106a7dc2c31f62a0b3d9246",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8858110aa775d2c61cb167d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec8dff3b18adb7a8e4c803ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2844a3f9a986b4692d4b41ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-686e0d4654cc8d01c4c7e3dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b3d3ff67afd7f8765687dd0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f6f20f1d4d1cabc6038cdb5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4898a6b9595ce88a1bdb7642",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0eddaaf67c2a9466f937f0ee",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-82ec12e6-02c4-4fa3-9109-c4fef915a7e7": "75670ce9a52f23b3d8800cd9e01038c7583d437af124eae7b497222f9848d1c6",
+        "lk-90154822-981e-45d2-9d0f-77e692284e3f": "91d57697d99e424223bdb95c8d9df62a74a2357a26eee2f963fb93bf8247c2be",
+        "lk-c9ff8169-3b29-4874-bd8d-1ceee0d67c42": "816ed985cf18fb0260b9d7b3889de3276c59b8b22953f3045c87d9871dc24623",
+        "lk-e0ee7ef8-7827-41a5-baa3-666cf6022180": "84023200e531010ec93ef69c3075c0df93b806a871d65742e6c4ec45e82acd69"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b597885b5104759ddbfee611a8c2ab2f3fdba68eca08d59319a40b8d0636cf3c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction employer with white-collar employees that meets the art. 77/1 conditions.",
+        "blind": true
+      },
+      "notes": "Art. 77/4 sections 1, 2, 4 with arts. 77/1, 77/3, 77/5, 77/7 and 30quinquies checked; posted and individual notice contents, seven-day timing, same-day RVA communication and scope are correct."
+    },
+    {
+      "propositionId": "lk-f3313f0f-9669-470b-8c32-3079d474ae23",
+      "inputSha256": "ae166c26c91ec8bfc9154eac6253812c3d63db6720c64f756c694cead32e4116",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-55984d81235f1030631f69e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eacdd6aefb9520adadf08bc7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b773abc0e2296a577a06ce7c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1736148401d4666772e026de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3cd1c4f2e4f5d73b731d9123",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6462d1c68e3c9eee452dbe72",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb0a4d615f797411e7b73f28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e394a853d1b4101fa69f29bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38f684ecab8236f9d7563090",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd2879d87bdfeadaf9b78fa6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-167348023427a3cf703009b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54f8269b87e24bd6cb4fc540",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0eddaaf67c2a9466f937f0ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c2b4a63e0c2d0bf2160597fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fee328b92d7c5a5035965fb8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b1bfffb7a7b5e088efa6abf5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a3dbcd594f92ad947f4fee2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-713c6184f191a935599c90f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7207acb34779fd684049f3ff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-edad90725cd8ffb85a807f43",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ae166c26c91ec8bfc9154eac6253812c3d63db6720c64f756c694cead32e4116",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical PC 124 construction rule, repealed from 1 October 2012; the record states that it is historical only.",
+        "blind": true
+      },
+      "notes": "RD 13 March 2011 arts. 1-4, amendment by art. 4 of RD 14 November 2011 (in force 30 November 2011) and repeal by art. 6 of RD 20 September 2012 (art. 7: 1 October 2012) checked."
+    },
+    {
+      "propositionId": "lk-fb4a76d0-a38d-42a9-ad64-4f392a61caf1",
+      "inputSha256": "a634ed2db35a1a33ba1846955ecc7d7e1d94d8834ba23725d3e7628e475f41ce",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2b414d13ba3c8d114aa4c723",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74b2983a37aeb1a97e5d37f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e1b317f43f114b740cfd560b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68463ed5995582570f8cc08d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b9d784ee296c1515f31e12b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aec7793199330205ea199cbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce04b1587e2c6c7ba1095a3a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2e23de1f99482586f80ad717",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ecf8d6fe3b0810663b0d6d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aaca73633bd0c594d0a9885b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d02693866e6fd6015d86aa28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-720d476872879c25be56962e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a5298f5f76e3e046bbf545e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-746162a0c9474b2ef944a6ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7be01f6da141a5e6107f0ad2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29dcde44c655e801fa4cba10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37e70d16c9e564d609779d3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-90d9f928caf5e92a5115033c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f25afb6117ae18f7e10ebd5f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-52f5a3edfb216d840a7eefbe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36a9cc3e736c8903030147ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3ad05756a53178d34f9bc2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-384076158ee5caffb9ca3388",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7af872a5b2e30a00d83a99b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a634ed2db35a1a33ba1846955ecc7d7e1d94d8834ba23725d3e7628e475f41ce",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Generally binding PC 124 agreement covering construction employers and manual workers.",
+        "blind": true
+      },
+      "notes": "RD 22 October 2026 (Gazette 12 November 2026), annex art. 1, 7 and arts. 19, 32 and 33 of the Act of 5 December 1968 checked; binding effect from 12 November 2025 correctly derived; scope article, duration and replaced agreement verified."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 11.6,
+      "detail": "run once by the orchestrator at 849c84d9cb3edb115c061b17f6879f45ceac9b48 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.8,
+      "detail": "run once by the orchestrator at 849c84d9cb3edb115c061b17f6879f45ceac9b48 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 38
+  }
+}

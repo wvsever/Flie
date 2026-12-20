@@ -1,0 +1,415 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-4a689bbb35039915d1db2cc8",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w14-g8-fix",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "70b2c4cd17fee14582c9c2adb0199ff1388d555a",
+  "startedAt": "2026-12-16T11:44:04Z",
+  "completedAt": "2026-12-16T11:55:17Z",
+  "assigned": [
+    "lk-995285c7-8619-456b-9b7d-3b1b3dd1ce1a",
+    "lk-5cc8baa7-45fa-4bec-b0ba-b8e393623055",
+    "lk-c158fddb-cc9f-4ff8-8615-b082d706c479"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-995285c7-8619-456b-9b7d-3b1b3dd1ce1a",
+      "inputSha256": "08157d805a389465d90f5eb28f129588d47b83a8aea4dcc1ab838b44bbfeeafe",
+      "outputSha256": "3aa6f8975abb8f266be9f583c5e26e798f7586ae813b53579b3a4b40612d40c0",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus a f1] Art. 138bis, section 1, of the unemployment royal decree (archived, same source, passage p-b5bba7cf68e41e6eaae4606b; inserted by RD 20 January 2017 in force 8 February 2017, amended by RD 9 July 2024 from 1 January 2025) obliges the employer to transmit by electronic technique the data on the documents of art. 137, sections 1 and 2 (the certificate of temporary unemployment of section 1, 2deg, b, is not among the exclusions) and to give the insured person immediately a copy of that electronic communication. The record says the legal basis for the electronic ASR replacing the paper certificate was not found in legal-sources and is unknown, presents the electronic declaration and the worker's copy only as RVA guidance, and words the action as handing over a certificate. Binding text that is archived must lead.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7", "e8", "e9", "e1", "e4"],
+          "rootCause": "MISSING_CONTEXT",
+          "proposedCorrection": "Cite art. 138bis, section 1 (first and third paragraphs, with the exclusions of the second paragraph) and state the duty as: after the end of the month the employer transmits electronically the data of the certificate of temporary unemployment (hours of unemployment) and immediately gives the worker a copy; keep only the ASR scenario 5 name, code 5.2 and the one-ASR-per-month practice as E29/T79 guidance; delete the limitation saying the legal basis is unknown and record the Act of 24 February 2003 as not archived.",
+          "resolutionNote": "Verified: art. 138bis, section 1, first to third paragraphs, obliges the employer, its appointee or agent to transmit electronically the data of the art. 137, sections 1 and 2, documents (the certificate of temporary unemployment is not among the exclusions) and to give the insured person immediately a copy. Art. 138bis now leads the action, actor and timing (e10 to e16), with its 2017 and 2024 wording dates; the limitation calling the legal basis unknown was replaced by one naming the unarchived Act of 24 February 2003; ASR scenario 5, code 5.2 and one ASR per month stay as E29/T79 guidance; the expired 2024 transitional regime is noted.",
+          "resolutionEvidence": [
+            "p-b5bba7cf68e41e6eaae4606b",
+            "p-03f9c371ff57b0670446cdde",
+            "p-88dc21c9f1afd68c8a069119",
+            "p-65314ef2051f38a3b72de3a2"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[Opus b f1] The record says the legal basis for the electronic ASR replacing the paper certificate was not found in legal-sources and is unknown, and states the electronic filing and the worker's copy only as RVA guidance. Art. 138bis, section 1, of the same archived unemployment royal decree (inserted by royal decree of 20 January 2017, in force 8 February 2017; reference to art. 137, sections 1 and 2, as amended by royal decree of 9 July 2024 from 1 January 2025) obliges the employer to transmit the data of the art. 137, section 1, documents by electronic means under the Act of 24 February 2003 and to give the insured person immediately a copy of that electronic communication. Binding text exists and must lead; the action ('give the worker a certificate') misstates the current duty and the limitation is wrong.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7", "e9"],
+          "proposedCorrection": "Add art. 138bis, section 1, first and third paragraphs (passage p-b5bba7cf68e41e6eaae4606b) as evidence; state that the art. 137, section 1, 2°, b) certificate data are transmitted electronically by the employer and a copy is given to the worker immediately (binding); keep only the ASR scenario 5 naming, code 5.2 and the one-ASR-per-month practice as RVA guidance; delete the limitation that the legal basis is unknown.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. 138bis, section 1, first to third paragraphs, obliges the employer, its appointee or agent to transmit electronically the data of the art. 137, sections 1 and 2, documents (the certificate of temporary unemployment is not among the exclusions) and to give the insured person immediately a copy. Art. 138bis now leads the action, actor and timing (e10 to e16), with its 2017 and 2024 wording dates; the limitation calling the legal basis unknown was replaced by one naming the unarchived Act of 24 February 2003; ASR scenario 5, code 5.2 and one ASR per month stay as E29/T79 guidance; the expired 2024 transitional regime is noted.",
+          "resolutionEvidence": [
+            "p-b5bba7cf68e41e6eaae4606b",
+            "p-03f9c371ff57b0670446cdde",
+            "p-88dc21c9f1afd68c8a069119",
+            "p-65314ef2051f38a3b72de3a2"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0b9ae8025705010d443c2273",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03f9c371ff57b0670446cdde",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa5594792b199fce636e992f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba5839325e790f008a2bc06b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef02f57890546e6dcefb4705",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b8aa990b25ee391b40ffc84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68d0583eb0d463241ceed67e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27ed32f6dd14c9cd6dd0c06f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14a9959fb7eb3282c9fff514",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5aafbe7c4992e3984758d13d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea09e9f3f7c411ac05b9cfd2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-05c6a2eb389e35a2ba2bd8c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d35827c6b2e802af8e9836b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5bba7cf68e41e6eaae4606b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88dc21c9f1afd68c8a069119",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65314ef2051f38a3b72de3a2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 24 February 2003 on the modernisation of social-security management and electronic communication (not archived)"
+      ],
+      "notes": "LR5 improvement 2026-12-16: art. 138bis of the same decree now leads; guidance labelled."
+    },
+    {
+      "propositionId": "lk-5cc8baa7-45fa-4bec-b0ba-b8e393623055",
+      "inputSha256": "0157c7944457f1529101aa54121e12448a6a85e6ce75be2d8ba81ee28ff8fc18",
+      "outputSha256": "25dd78e5beb8204ad1e2ae7effe5cab7a0c45f3512b2c8cf13a308de0f5c7cc8",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] The record combines at least five independently amendable rules with different triggers, deadlines, addressees and sanctions: the suspension with seven days' normal pay (art. 49, section 1, first to third paragraphs), the first-working-day notice to the RVA, the six-day list, the fourth-day information to the works council or union delegation, and the monthly first-day notice of section 2 with the RD of 14 November 2011, art. 1, plus two different sanctions. The individual statements are accurate against the archived text (including the paragraph count for the section 2 cross-reference), but one record cannot be applied or kept current as one rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e5", "e7", "e15"],
+          "rootCause": "COMPOUND",
+          "proposedCorrection": "Retain this record as SPLIT and create atomic successors: (1) suspension and seven days' normal pay with the art. 27 first day and the replacement-work exception; (2) first-working-day electronic notice and six-day list with the six-day pay sanction; (3) works council / union delegation information by the fourth day; (4) monthly first-day notice under section 2 and RD 14 November 2011 art. 1, with the same-month exemption and the section 2 last-paragraph sanction; keep the DEPENDS_ON links on the relevant successors.",
+          "resolutionNote": "Split into five atomic successors: suspension and seven days' wage with the art. 27 first day and the replacement-work exception (lk-6e09bd43); first-working-day and six-day communications with the six-day sanction (lk-9f951b8b); director's refusal and wage for the whole suspension (lk-7823248d); works-council information by the fourth day (lk-3c3205df); sanction of the monthly first-day communication under section 2 with its exemption (lk-fc92807d). The monthly window is not restated: lk-fc92807d depends on lk-5773e314 (royal decree of 14 November 2011, art. 1). Each successor states the scope (arts. 47, 2 and 1, third paragraph) and the entry-into-force footnotes; the art. 51bis DEPENDS_ON link is kept on the suspension successor.",
+          "resolutionEvidence": [
+            "p-8be670a9a4bfd16086a6af7f",
+            "p-c07aba28dc0d33e9d4439f3f",
+            "p-1d0dee33366a42aeb74f36e9",
+            "p-13de1ec00a8c82ac093a302b",
+            "p-1480a7883b2375ca735b67a7",
+            "p-f76744394b2b52d6650bacea"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] One record states at least four independently amendable rules of art. 49 with different triggers, deadlines, addressees and sanctions: (1) suspension with seven days' normal pay and the replacement-work exception (section 1, first to third paragraphs); (2) the first-working-day notice and six-day list to the RVA with the six-day wage sanction (fourth, fifth and eighth paragraphs); (3) the works-council communication by the fourth day (ninth paragraph); (4) the monthly first-day notice of section 2 with its royal-decree window, same-month exemption and section 1, seventh-paragraph sanction. The legal readings themselves (paragraph count, art. 1 of the royal decree of 14 November 2011) check out against the archived texts.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e5", "e7", "e15"],
+          "proposedCorrection": "Split into atomic records: (a) technical disruption suspends the contract with seven days' normal pay, interrupted day counted, lost on refusal of replacement work; (b) first-working-day notice and six-day list to the RVA with the six-day sanction; (c) works council or union delegation informed by the fourth day; (d) monthly first-day notice (section 2) with the art. 1 window, exemption and sanction. Keep the DEPENDS_ON links on the records they concern.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into five atomic successors: suspension and seven days' wage with the art. 27 first day and the replacement-work exception (lk-6e09bd43); first-working-day and six-day communications with the six-day sanction (lk-9f951b8b); director's refusal and wage for the whole suspension (lk-7823248d); works-council information by the fourth day (lk-3c3205df); sanction of the monthly first-day communication under section 2 with its exemption (lk-fc92807d). The monthly window is not restated: lk-fc92807d depends on lk-5773e314 (royal decree of 14 November 2011, art. 1). Each successor states the scope (arts. 47, 2 and 1, third paragraph) and the entry-into-force footnotes; the art. 51bis DEPENDS_ON link is kept on the suspension successor.",
+          "resolutionEvidence": [
+            "p-8be670a9a4bfd16086a6af7f",
+            "p-c07aba28dc0d33e9d4439f3f",
+            "p-1d0dee33366a42aeb74f36e9",
+            "p-13de1ec00a8c82ac093a302b",
+            "p-1480a7883b2375ca735b67a7",
+            "p-f76744394b2b52d6650bacea"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-93573d772f2e6fac88e0339b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8be670a9a4bfd16086a6af7f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14098c14dd502a9c0e98ccc2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b253d1764db47c90e70bbce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1480a7883b2375ca735b67a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9de24ea6979143c8b227761a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f9920b1d692f59a3ec504fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f76744394b2b52d6650bacea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4dca780e033145e94c78620e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c07aba28dc0d33e9d4439f3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d0dee33366a42aeb74f36e9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13de1ec00a8c82ac093a302b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-5773e314-e4ff-483e-a247-4d7e4060ecfb": "a0162e8244fb2f8f8ec53191ed20c85f2e8cbd79f799e341e32cbb98ce51b9bc",
+        "lk-f7cb768c-bbd0-4c04-a624-bc6afec56219": "96abb5f38bf529dbccb76d1e51f3804e70864345db63941577371694e20bb617"
+      },
+      "unreadSources": [
+        "Royal decree setting the conditions of the RVA director's refusal to recognise a technical disruption (not identified)",
+        "Versions of the royal decree of 14 November 2011 after the Justel update of 20 July 2016"
+      ],
+      "notes": "LR5 improvement 2026-12-16: SPLIT into five art. 49 successors; monthly window reused from lk-5773e314.",
+      "successorIds": [
+        "lk-6e09bd43-bdd9-45c7-ab8e-9228361e0b03",
+        "lk-9f951b8b-0e76-472d-a2ee-a0c01df27704",
+        "lk-7823248d-f82c-451b-a357-277e5dd9182c",
+        "lk-3c3205df-d0b1-4d97-a559-66fc9e84750b",
+        "lk-fc92807d-2576-445a-a9fe-c919678c198a"
+      ]
+    },
+    {
+      "propositionId": "lk-c158fddb-cc9f-4ff8-8615-b082d706c479",
+      "inputSha256": "18ad75e405d9332fe4628aad7bd3661d68069d59fcdf163f30f28a5804613aa7",
+      "outputSha256": "1b1868ac894a0e504074aaa98888cbea9c24af92a76ac967200e120e3bdf917b",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] The record combines the suspensive effect of bad weather (art. 50, first paragraph, with the art. 51bis prerequisite), the monthly first-day notice and its window (art. 50, third paragraph; RD 14 November 2011 art. 1bis), the duty to tell the worker when work resumes, and the normal-wage sanction with its definition (art. 50, last paragraph; RD 3 May 1999). These have different triggers and consequences and duplicate separate records in this package (lk-f17070ca, lk-e3751165 for the notice window, lk-a63db3cc for the normal wage).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e4", "e6", "e10", "e13"],
+          "rootCause": "COMPOUND",
+          "proposedCorrection": "Retain as SPLIT: keep a record for the suspensive effect (work impossible, worker warned not to come, art. 51bis prerequisite) and a separate record for the duty to warn the worker that work resumes; point to the existing atomic records for the monthly notice, the advance option and the normal-wage sanction instead of restating them.",
+          "resolutionNote": "Split into two atomic successors: the suspensive effect of bad weather with the King's definition power and the art. 51bis prerequisite (lk-c864a32d, DEPENDS_ON lk-f7cb768c) and the duty to warn the worker when work resumes (lk-52e54d13). The monthly communication, its window, advance option and exemption and the normal-wage sanction are not restated: they belong to the existing records lk-f17070ca, lk-e3751165, lk-56619d5f, lk-676e6a33 and lk-a63db3cc, named in the successors and in the lifecycle reason.",
+          "resolutionEvidence": [
+            "p-14098c14dd502a9c0e98ccc2",
+            "p-1480a7883b2375ca735b67a7",
+            "p-c07aba28dc0d33e9d4439f3f",
+            "p-1d0dee33366a42aeb74f36e9",
+            "p-13de1ec00a8c82ac093a302b"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "[Opus a f2] The same-month exemption (art. 50, fifth paragraph) is an exception to the notice duty but is listed as a condition of the suspension.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7"],
+          "rootCause": "OTHER",
+          "proposedCorrection": "Move it to exceptions of the notice successor.",
+          "resolutionNote": "The same-month exemption is no longer stated as a condition of the suspension: it is an exception to the monthly communication and stays in lk-f17070ca (exceptions) and lk-56619d5f; neither successor lists it as a condition.",
+          "resolutionEvidence": ["p-14098c14dd502a9c0e98ccc2"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] The record combines the suspension rule of art. 50, first paragraph, with art. 51bis, the employer's monthly first-day communication (third paragraph and art. 1bis of the royal decree of 14 November 2011), the duty to tell the worker when work resumes (fourth paragraph) and the normal-wage sanction with the royal decree of 3 May 1999 definition. The monthly communication and its window duplicate lk-f17070ca and lk-e3751165 in this same package, and the sanction duplicates lk-a63db3cc; the readings are accurate but the record is not one rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e4", "e6", "e10", "e13"],
+          "proposedCorrection": "Keep this record as the suspension rule: bad weather suspends a manual worker's contract where work is impossible and the worker was told not to present himself, after all full catch-up rest days (art. 51bis), and the worker is told when work resumes. Move the monthly communication, its window and exemption, and the normal-wage sanction to (or reference) lk-f17070ca, lk-e3751165 and lk-a63db3cc instead of restating them.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into two atomic successors: the suspensive effect of bad weather with the King's definition power and the art. 51bis prerequisite (lk-c864a32d, DEPENDS_ON lk-f7cb768c) and the duty to warn the worker when work resumes (lk-52e54d13). The monthly communication, its window, advance option and exemption and the normal-wage sanction are not restated: they belong to the existing records lk-f17070ca, lk-e3751165, lk-56619d5f, lk-676e6a33 and lk-a63db3cc, named in the successors and in the lifecycle reason.",
+          "resolutionEvidence": [
+            "p-14098c14dd502a9c0e98ccc2",
+            "p-1480a7883b2375ca735b67a7",
+            "p-c07aba28dc0d33e9d4439f3f",
+            "p-1d0dee33366a42aeb74f36e9",
+            "p-13de1ec00a8c82ac093a302b"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8be670a9a4bfd16086a6af7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14098c14dd502a9c0e98ccc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00f7f97073566f20f03da580",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b253d1764db47c90e70bbce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1480a7883b2375ca735b67a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9de24ea6979143c8b227761a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f76744394b2b52d6650bacea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4dca780e033145e94c78620e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b3d3ff67afd7f8765687dd0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35347c55252aeb07af5a9e2c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8299b4540343c7ce4c2921ec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9a720149dbb3562e262ba60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c07aba28dc0d33e9d4439f3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d0dee33366a42aeb74f36e9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13de1ec00a8c82ac093a302b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-56619d5f-c887-43d4-827d-4817ea504a58": "616f9d7215e0eeadc9c02a0a6308c093c7263079c17be373cec6beb1e1db710d",
+        "lk-a63db3cc-dbc8-4edc-ac6d-055db10894d4": "9a2f1f2a9cf5eb53f5543091799efd6315a3f7f226122e882356bd259c0c4f4c",
+        "lk-f7cb768c-bbd0-4c04-a624-bc6afec56219": "96abb5f38bf529dbccb76d1e51f3804e70864345db63941577371694e20bb617"
+      },
+      "unreadSources": [
+        "Royal decree on the proof of bad weather and any royal decree defining bad weather under art. 50, second paragraph (not read)"
+      ],
+      "notes": "LR5 improvement 2026-12-16: SPLIT into two art. 50 successors; communication and sanction reused from existing records.",
+      "successorIds": [
+        "lk-c864a32d-4bb8-4d51-abe8-40c7b63222b1",
+        "lk-52e54d13-5186-4829-b12f-bd72434efa10"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 8143 propositions; warnings only on unrelated records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "exit 0; 0 errors, 0 cycles, 19 warnings none on these records or their successors"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w14/stage-fix/run-lr5-opus-w14-g8-fix",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  }
+}

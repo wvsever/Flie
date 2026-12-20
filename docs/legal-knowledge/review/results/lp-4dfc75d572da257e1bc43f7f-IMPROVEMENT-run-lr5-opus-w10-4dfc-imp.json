@@ -1,0 +1,732 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-4dfc75d572da257e1bc43f7f",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w10-4dfc-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "ae74eaf348e2f29f3ffa4682175cd15d2265f640",
+  "startedAt": "2026-12-16T03:16:48Z",
+  "completedAt": "2026-12-16T03:27:30Z",
+  "assigned": [
+    "lk-a9ce7f43-bdbe-4444-aef8-95df8cf1c717",
+    "lk-b2ef6fd4-3161-41b4-b65a-624d09ea7830",
+    "lk-b93b0dce-e4fa-4463-9ce4-dc10fd16015f",
+    "lk-bcf01f3e-67fa-4d33-9a00-8553989ccadc",
+    "lk-cf77edfe-ac73-412e-beb4-0255c2b882e3",
+    "lk-d626c736-0065-4664-bf0a-78f6a80de9c4",
+    "lk-d88fc745-93ff-4101-8a8c-4db10ba9586f"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-a9ce7f43-bdbe-4444-aef8-95df8cf1c717",
+      "inputSha256": "c8ff9e15428f642ba8277af37e9fdea935765849ea9762322d7eb484384a80f0",
+      "outputSha256": "fba6ffb6863147a93815a7a63efc088ce0dd8235557b63fc95a598ef1812c507",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-lr5-opus-w10-4dfc-a f1] The amending Act of 9 February 2024 (W 2024-02-09/19), which inserted arts. VI.81/1, VI.90/1 and VI.91/1 § 3, is not archived; any transitional rule for contracts concluded before 31 March 2024 is unknown and is not stated.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a limitation that transitional provisions of the Act of 9 February 2024 were not read and application to contracts concluded before 31 March 2024 is unknown.",
+          "resolutionNote": "Confirmed: the inserting Act of 9 February 2024 is not archived. Each successor now states in timing that its transitional provisions are unknown and that application to contracts concluded before 31 March 2024 is unknown.",
+          "resolutionEvidence": [
+            "p-a40a20fe3610be396ca8f5f3",
+            "p-973bc229c44a534bfe2858a2",
+            "p-33928fffd760cb8a5204a764"
+          ],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w10-4dfc-b f1] The record combines three independently amendable scope provisions with different triggers and consequences: art. VI.81/1 (unfair-terms chapter 6 of Title 3 applies to associations with 75% or more non-professional shares), art. VI.90/1 (tacit-renewal chapter 9 applies to the same associations) and art. VI.91/1 § 3 (the B2B Title 3/1 applies to associations with more than 25% professional shares). The B2B extension has a different trigger and leads to a different regime.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e4", "e5"],
+          "proposedCorrection": "Split into at least two records: (a) arts. VI.81/1 and VI.90/1 (or one per article) for the consumer-side extension; (b) art. VI.91/1 § 3 for the B2B title extension. Link them as related scope rules.",
+          "resolutionNote": "Confirmed against archived arts. VI.81/1, VI.90/1 and VI.91/1 par. 3: three separately inserted scope provisions (W 2024-02-09/19 arts. 19, 21 and 22) extending three different regimes. Split into lk-47096dfb-4378-4964-9d74-22a0592bdea5 (VI.81/1, Chapter 6), lk-a022330b-2e4e-42cc-8ede-127c68b6860f (VI.90/1, Chapter 9) and lk-f3a2e667-6616-4dfa-9879-69300bb46639 (VI.91/1 par. 3, Title 3/1, with its par. 1 and par. 2 exclusions for financial services and public procurement), cross-referenced in limitations.",
+          "resolutionEvidence": [
+            "p-a40a20fe3610be396ca8f5f3",
+            "p-973bc229c44a534bfe2858a2",
+            "p-33928fffd760cb8a5204a764",
+            "p-6d8df4f7a057398820f3eded"
+          ],
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus run-lr5-opus-w10-4dfc-b f2] These are scope (application) rules, not duties of the contracting enterprise; 'Applies the ... chapter' as the enterprise's action misstates modality. The title's 'treated like consumers' is broader than the text, which extends only the two named chapters.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e4"],
+          "proposedCorrection": "Phrase as a definition/scope rule: 'Chapter 6 (and separately chapter 9) of Title 3 also applies to contracts between an enterprise and ...'; drop 'treated like consumers'.",
+          "resolutionNote": "Confirmed: the articles say 'Dit hoofdstuk / Deze titel is ook van toepassing'. The successors are worded as scope rules ('Scope rule, not a duty'), drop 'treated like consumers' and state that only the named chapter or title is extended.",
+          "resolutionEvidence": [
+            "p-a40a20fe3610be396ca8f5f3",
+            "p-973bc229c44a534bfe2858a2",
+            "p-33928fffd760cb8a5204a764"
+          ],
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1e12d050dea5da0f095509d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a40a20fe3610be396ca8f5f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff61b3eb2a97056e4bad30b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cd624a594323484348e4f2e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-973bc229c44a534bfe2858a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d8df4f7a057398820f3eded",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33928fffd760cb8a5204a764",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f6a9eae3ff6fcaf681a8230a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "successorIds": [
+        "lk-47096dfb-4378-4964-9d74-22a0592bdea5",
+        "lk-a022330b-2e4e-42cc-8ede-127c68b6860f",
+        "lk-f3a2e667-6616-4dfa-9879-69300bb46639"
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette and French text of the Code of Economic Law after the Justel update of 4 August 2026",
+        "Act of 9 February 2024 (W 2024-02-09/19), transitional provisions",
+        "Act of 4 April 2019 (W 2019-04-04/53), transitional provisions"
+      ],
+      "notes": "Split; successor digests: lk-47096dfb-4378-4964-9d74-22a0592bdea5 2ceaf07d60812a08b1f2148b0985b110b5e64995fe7608c1383be94121cf94d4; lk-a022330b-2e4e-42cc-8ede-127c68b6860f f4ccb477e372f7392dd0d7fc6fb9a7e41e3b5ba8b75eee98873f274580391b81; lk-f3a2e667-6616-4dfa-9879-69300bb46639 16c937f5538f4285eef4016e57f83d2e81ecbb1fb3cd94fbbe4c23cdb0753bcd."
+    },
+    {
+      "propositionId": "lk-b2ef6fd4-3161-41b4-b65a-624d09ea7830",
+      "inputSha256": "5d5f35c80015920e105e99b2060fbd83686798a4c09015c41a5bfb9975c40be4",
+      "outputSha256": "ef463b803e1eaa4d767b70fa8f83304063170cf589ce8c746fea65c5ea379c17",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w10-4dfc-a f1] The record combines three independently amendable duties with distinct triggers: the form of the renewal clause (§ 1, in force), the consumer's termination right after renewal (§ 2, in force) and the pre-renewal warning duty (§ 1/1, inserted by W 2026-04-20/10, commencing only on 1 May 2027). A future duty with its own commencement date and amending Act must not share a record with current duties.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e4", "e6", "e7"],
+          "proposedCorrection": "Split into (a) clause form and content (§ 1 second and third paragraphs), (b) termination after tacit renewal with notice of at most two months (§ 2), and (c) the warning at least 15 days before the objection deadline from 1 May 2027 (§ 1/1), linked by successor edges.",
+          "resolutionNote": "Confirmed against archived art. VI.91: par. 1 second and third paragraphs (clause form, since 31 May 2014), par. 2 (consumer termination right, insurance reference amended 2018) and par. 1/1 (warning, inserted by W 2026-04-20/10, in force 1 May 2027) are separate rules with different actors and dates. Split into lk-d33cef2a-fe1b-4a6d-9b5b-9c1af271b080 (par. 1), lk-8c8d5da7-21ed-45ca-8bd7-255cb1ea9330 (par. 2) and lk-3f226855-2631-4a74-9d28-62ea568e3d9f (par. 1/1, DEPENDS_ON the par. 1 record for the objection deadline). Each states the par. 1 first-paragraph scope, the King's par. 3 exemption power and the VI.90/1 extension.",
+          "resolutionEvidence": ["p-6d8df4f7a057398820f3eded", "p-973bc229c44a534bfe2858a2"],
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-lr5-opus-w10-4dfc-a f2] Transitional effect of the Act of 20 April 2026 on contracts concluded before 1 May 2027 is not archived and not stated.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "State in the § 1/1 successor that application to existing contracts is unknown.",
+          "resolutionNote": "Confirmed: the Act of 20 April 2026 is not archived. The par. 1/1 successor lk-3f226855-2631-4a74-9d28-62ea568e3d9f states that application to contracts concluded before 1 May 2027 is unknown, and that whether the par. 3 exemption power covers par. 1/1 is unknown.",
+          "resolutionEvidence": ["p-6d8df4f7a057398820f3eded"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w10-4dfc-b f1] Three independently amendable rules with different actors and triggers are combined: § 1 second and third paragraphs (the enterprise's formatting and content duty for the renewal clause), § 2 (the consumer's right to terminate after renewal with at most two months' notice; actor is the consumer) and § 1/1 (a separate enterprise warning duty inserted by W 2026-04-20/10, not in force until 1 May 2027). Mixing a future duty into a current obligation record also blurs its legal force.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e4", "e6", "e7"],
+          "proposedCorrection": "Split into: (a) § 1 clause formatting/content duty (in force); (b) § 2 consumer termination right after tacit renewal; (c) § 1/1 pre-renewal warning duty, commencing 1 May 2027, contracts of one month or less excluded.",
+          "resolutionNote": "Same finding as reviewer a f1; resolved by the same split into lk-d33cef2a-fe1b-4a6d-9b5b-9c1af271b080, lk-8c8d5da7-21ed-45ca-8bd7-255cb1ea9330 and lk-3f226855-2631-4a74-9d28-62ea568e3d9f; the par. 2 record names the consumer as actor and the par. 1/1 record keeps the one-month exclusion and the 1 May 2027 start.",
+          "resolutionEvidence": ["p-6d8df4f7a057398820f3eded"],
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-lr5-opus-w10-4dfc-b f2] Art. VI.90/1 extends chapter 9 to associations of co-owners with 75% or more non-professional shares; not mentioned.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation referring to art. VI.90/1.",
+          "resolutionNote": "Confirmed: art. VI.90/1 extends Chapter 9 to associations of co-owners with 75 percent or more non-professional lots; each successor names it with a link to lk-a022330b-2e4e-42cc-8ede-127c68b6860f.",
+          "resolutionEvidence": ["p-973bc229c44a534bfe2858a2"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-973bc229c44a534bfe2858a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d8df4f7a057398820f3eded",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-33928fffd760cb8a5204a764",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "successorIds": [
+        "lk-d33cef2a-fe1b-4a6d-9b5b-9c1af271b080",
+        "lk-8c8d5da7-21ed-45ca-8bd7-255cb1ea9330",
+        "lk-3f226855-2631-4a74-9d28-62ea568e3d9f"
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette and French text of the Code of Economic Law after the Justel update of 4 August 2026",
+        "Act of 20 April 2026 (W 2026-04-20/10), transitional provisions",
+        "Royal decrees under art. VI.91 par. 3"
+      ],
+      "notes": "Split; successor digests: lk-d33cef2a-fe1b-4a6d-9b5b-9c1af271b080 e246c026b0661d56879b9806c9a178d7bd5a5049a226d7dc4323630a0913195b; lk-8c8d5da7-21ed-45ca-8bd7-255cb1ea9330 22b4f520e97046233424fc47aa573407633e6bffd1204755b51e476d86f6b62a; lk-3f226855-2631-4a74-9d28-62ea568e3d9f cfbc1f62206619de86985b4cc0692ec6cc44509d166e66920bef01dc6c93f0c2."
+    },
+    {
+      "propositionId": "lk-b93b0dce-e4fa-4463-9ce4-dc10fd16015f",
+      "inputSha256": "b8399c5a147cad6e4d706732ec35a9e0f47c28688fcc9f76fe498fd6afee1414",
+      "outputSha256": "6b2b49a51beaa9376b376e9081f21ae164991f9db6efe0b76999aecb5a869cc6",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-lr5-opus-w10-4dfc-a f1] The price-indication rule of art. XII.6 § 2 is a separate duty triggered when the service refers to prices, not a condition of the § 1 information duty.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Move the § 2 rule from conditions to the action (or a separate record) and state its own trigger.",
+          "resolutionNote": "Confirmed: par. 2 is a separate duty triggered when the service refers to prices. It is now its own record lk-0cab3e77-2133-46df-bcf5-621b873f1f3a with that trigger as a condition; the par. 1 record lk-ffc5337b-3612-4f00-8eb2-2aa566cb0c14 no longer carries it.",
+          "resolutionEvidence": ["p-be812b72efb768f28ca6592f"],
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus run-lr5-opus-w10-4dfc-b f1] Art. XII.6 § 2 (services that refer to prices must state them clearly and say whether tax and delivery costs are included) is a separate duty with its own trigger, but it is recorded as a 'condition' of the § 1 identification duty. Read as a condition, it wrongly suggests the § 1 duty applies only where the service refers to prices.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e7"],
+          "proposedCorrection": "Remove § 2 from conditions and title; keep this record for § 1 and create a separate record for § 2 (price indication by information society services), or state it as a second independent duty.",
+          "resolutionNote": "Confirmed against archived art. XII.6: par. 1 (identification information) and par. 2 (price indication, 'without prejudice to' other price rules) are separate duties. Split into lk-ffc5337b-3612-4f00-8eb2-2aa566cb0c14 (par. 1, now listing all items 1 to 8) and lk-0cab3e77-2133-46df-bcf5-621b873f1f3a (par. 2). Both quote the art. I.18 definitions of information society service and provider, which resolves the earlier unread I.18.",
+          "resolutionEvidence": ["p-be812b72efb768f28ca6592f", "p-3f6edba020192e7c75d858ca"],
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-lr5-opus-w10-4dfc-b f2] Title 1 of Book XII does not apply to taxes, data-protection matters, cartel law, notarial activities, court representation or gambling (art. XII.1 § 2); art. XII.10 lets non-consumer parties derogate only from § 1 8°. The scope exclusions are not recorded (none concerns construction).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add art. XII.1 § 2 as scope limitation.",
+          "resolutionNote": "Confirmed: art. XII.1 par. 2 excludes taxes, data-protection matters, cartel law, certain notarial activities, court representation and gambling; art. XII.10 allows non-consumers to derogate from par. 1, 8 and disapplies it for contracts concluded exclusively by e-mail. Both are added as exceptions to lk-ffc5337b-3612-4f00-8eb2-2aa566cb0c14, and XII.1 par. 2 to lk-0cab3e77-2133-46df-bcf5-621b873f1f3a.",
+          "resolutionEvidence": ["p-43d183af5b03b7124d602785", "p-1440707e4810ba6952d54a3a"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3c1f283ae12edd36b6b863a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be812b72efb768f28ca6592f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13b574d039c612fb065158b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f6edba020192e7c75d858ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43d183af5b03b7124d602785",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1440707e4810ba6952d54a3a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "successorIds": [
+        "lk-ffc5337b-3612-4f00-8eb2-2aa566cb0c14",
+        "lk-0cab3e77-2133-46df-bcf5-621b873f1f3a"
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette and French text of the Code of Economic Law after the Justel update of 4 August 2026",
+        "Act of 15 December 2013 (W 2013-12-15/51), transitional provisions"
+      ],
+      "notes": "Split; successor digests: lk-ffc5337b-3612-4f00-8eb2-2aa566cb0c14 45693e04915621948417166d660062ac1beb4101d0c06ea16f5886a52767af33; lk-0cab3e77-2133-46df-bcf5-621b873f1f3a 9ed68a4f415f3871f380fa00096059370896b00e4ce3724a523bd908bfa707c5."
+    },
+    {
+      "propositionId": "lk-bcf01f3e-67fa-4d33-9a00-8553989ccadc",
+      "inputSha256": "e27413db93668c9f3d86eaf2895839e50c5d1b7e810163c894b3577ee34e1448",
+      "outputSha256": "126326f467ae1dfb80216dc6f3ff0042a35febc3b6577d46f730b4ea27ae9bb4",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w10-4dfc-a f1] Two independent duties with different triggers are combined: the confirmation of every concluded distance contract on a durable medium (§ 7) and the express-request-and-acknowledgement requirement when the consumer wants services to start within the withdrawal period (§ 8), which carries its own consequences (arts. VI.51 § 3 and VI.53 1°).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Split into (a) confirmation on a durable medium (§ 7, including the VI.45 information unless already given and, where applicable, the VI.53 13° confirmation) and (b) express request and acknowledgement before early start (§ 8), linked by successor edges.",
+          "resolutionNote": "Confirmed against archived art. VI.46: par. 7 (confirmation, since 31 May 2014) and par. 8 (express request before early start, replaced by W 2022-05-08/01, in force 28 May 2022) have different triggers. Split into lk-f2fc2792-cd1c-4de6-9a52-138532668e7b (par. 7) and lk-99cfb7f5-e416-4cc3-99ed-5933ade71222 (par. 8, with its payment-obligation and withdrawal-period conditions; consequences in VI.51 and VI.53 referenced). Both state the Chapter 2 exclusions of art. VI.44/2 and the Section 2 scope of art. VI.44/4 (from 14 August 2026).",
+          "resolutionEvidence": [
+            "p-f7c4804c10787c0c09983f33",
+            "p-0b5f32578c84bcbf56762c5b",
+            "p-d7075bb4c2744bd5b5d01845"
+          ],
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w10-4dfc-a f2] § 7 b) (confirmation of the consumer's prior express consent and acknowledgement under art. VI.53 13°, digital content) is omitted from the confirmation content.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Mention § 7 b) in the confirmation successor.",
+          "resolutionNote": "Confirmed: par. 7 b) requires, where applicable, confirmation of the consent and acknowledgement under art. VI.53, 13. Added to the action of lk-f2fc2792-cd1c-4de6-9a52-138532668e7b.",
+          "resolutionEvidence": ["p-f7c4804c10787c0c09983f33"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w10-4dfc-b f1] Two independently amendable duties with different triggers are combined: § 7 (confirmation of every concluded distance contract on a durable medium) and § 8 (only where the consumer wants services to start during the withdrawal period and must pay: require an express request and acknowledgement). § 8 was replaced separately in 2022.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e4"],
+          "proposedCorrection": "Split into (a) art. VI.46 § 7 confirmation duty and (b) art. VI.46 § 8 express-request duty for early start; link (b) to arts. VI.51 § 3-4 and VI.53 1°.",
+          "resolutionNote": "Same finding as reviewer a f1; resolved by the split into lk-f2fc2792-cd1c-4de6-9a52-138532668e7b and lk-99cfb7f5-e416-4cc3-99ed-5933ade71222.",
+          "resolutionEvidence": ["p-f7c4804c10787c0c09983f33"],
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w10-4dfc-b f2] § 7 also sets 'uiterlijk bij de levering van de goederen' for sales contracts and requires the confirmation to include, where applicable, the consent and acknowledgement under art. VI.53 13°; the action mentions only services.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the goods-delivery deadline and § 7 b).",
+          "resolutionNote": "Confirmed: par. 7 sets 'uiterlijk bij de levering van de goederen' for goods and par. 7 b). The action of lk-f2fc2792-cd1c-4de6-9a52-138532668e7b now quotes and states both.",
+          "resolutionEvidence": ["p-f7c4804c10787c0c09983f33"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6b486450fa2c0652d6ea10fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7c4804c10787c0c09983f33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-048ca0d4969ab32f1fcc952e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b5f32578c84bcbf56762c5b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7075bb4c2744bd5b5d01845",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "successorIds": [
+        "lk-f2fc2792-cd1c-4de6-9a52-138532668e7b",
+        "lk-99cfb7f5-e416-4cc3-99ed-5933ade71222"
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette and French text of the Code of Economic Law after the Justel update of 4 August 2026",
+        "Acts of 8 May 2022 (W 2022-05-08/01) and 19 July 2026 (W 2026-07-19/05), transitional provisions"
+      ],
+      "notes": "Split; successor digests: lk-f2fc2792-cd1c-4de6-9a52-138532668e7b 999f586a290b1c4352b20d76ecee72e42338773dd58c1a2712a8518bcd9f53ed; lk-99cfb7f5-e416-4cc3-99ed-5933ade71222 0546be423952a365de7b6937b0910c5b1673ca78a22246443041f593a3c6a07f."
+    },
+    {
+      "propositionId": "lk-cf77edfe-ac73-412e-beb4-0255c2b882e3",
+      "inputSha256": "49fc66e43d32e0e42d1a2549253c1675a8bbae5321bb73684c457e1499999880",
+      "outputSha256": "4c65d63dacebfeb9ace1d06431e628961ff0c80dfea63e8e02d058cb789388a3",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w10-4dfc-a f1] The title states without qualification that terms letting the enterprise unilaterally raise the price are unfair in consumer contracts. Under art. VI.83 2°, in contracts of indefinite duration such terms are unfair only if the consumer has no right to terminate without cost, with a reasonable period, before the new price applies; the absolute ban in 3° applies to fixed-term contracts. Title and action therefore overstate the rule for indefinite-duration contracts such as periodic maintenance.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e7"],
+          "proposedCorrection": "Limit the price rule to fixed-term contracts (3°) and state the 2° rule for indefinite-duration contracts separately, including the 2° second-paragraph exceptions (indexation; interest-rate clauses for financial services).",
+          "resolutionNote": "Confirmed against archived art. VI.83: 2 (indefinite duration) bans the terms only where the consumer has no right to terminate without cost within a reasonable period before the new price applies; 3 (fixed term) bans them even with a termination option. The 2 rule is now lk-451e4c8f-408d-4e62-bb30-b21ad337aef9 with its second-paragraph exceptions (indexation; financial-services interest rate); the 3 rule is lk-bee4e823-269e-4c17-a3d6-8029d726e33c, limited to fixed-term contracts with the exceptions applied by 3, second paragraph.",
+          "resolutionEvidence": ["p-3483f830e4948e179052468c"],
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w10-4dfc-a f2] Three separate, independently amendable black-list items with different triggers are combined: price fixing or unilateral price/condition change (3°, with 2°), change of essential characteristics (4°) and unilateral setting or change of the delivery term (5°).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e5", "e6"],
+          "proposedCorrection": "Split into one record per item (2°, 3°, 4°, 5°) with successor edges.",
+          "resolutionNote": "Confirmed: 2, 3, 4 and 5 are separate black-list items. Split into lk-451e4c8f-408d-4e62-bb30-b21ad337aef9 (2), lk-bee4e823-269e-4c17-a3d6-8029d726e33c (3), lk-813c0e2a-3258-4e1b-b6e1-6910b74b1d90 (4) and lk-77388d61-b5d9-4795-a027-cb7a1c99e457 (5). Each states the VI.84 par. 1 consequence (void; contract survives) and the VI.81/1 extension in limitations.",
+          "resolutionEvidence": ["p-3483f830e4948e179052468c", "p-1ea7fd15eeb8bcc636c91285"],
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w10-4dfc-a f3] Item 4° also covers characteristics essential for the use the consumer intends, where that use was communicated and accepted or reasonably foreseeable; the action mentions only characteristics essential for the consumer.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the intended-use limb of 4°.",
+          "resolutionNote": "Confirmed: 4 also covers characteristics essential for the use the consumer intends, where communicated and accepted or reasonably foreseeable. Quoted in full in lk-813c0e2a-3258-4e1b-b6e1-6910b74b1d90.",
+          "resolutionEvidence": ["p-3483f830e4948e179052468c"],
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w10-4dfc-b f1] The title limits the unfairness of changing essential characteristics (4°) and the delivery term (5°) to grounds 'depending only on its will'. That qualifier exists only in 2° and 3°; 4° covers any reserved right to change essential characteristics and 5° any unilateral setting or change of the delivery term. The title also cites 2°-5° while the action covers only 3°-5°, and omits that fixing the price at delivery (3°) is itself unfair.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e6", "e7"],
+          "proposedCorrection": "Retitle per rule without the 'only on its will' qualifier for 4° and 5°, and align the cited items with the action.",
+          "resolutionNote": "Confirmed: the 'depending only on its will' qualifier is in 2 and 3 only. The successors for 4 (lk-813c0e2a-3258-4e1b-b6e1-6910b74b1d90) and 5 (lk-77388d61-b5d9-4795-a027-cb7a1c99e457) have no such qualifier and say so; the 3 successor lk-bee4e823-269e-4c17-a3d6-8029d726e33c states that fixing the price at delivery is itself unfair; each title cites only its own item.",
+          "resolutionEvidence": ["p-3483f830e4948e179052468c"],
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f5",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w10-4dfc-b f2] Art. VI.83 3°, 4° and 5° are separate, independently amendable blacklist items with distinct triggers (price/conditions in fixed-term contracts; essential characteristics; delivery term).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e5", "e6"],
+          "proposedCorrection": "Split into one record per item (3° with the indexation exception; 4°; 5°), and record 2° separately if needed.",
+          "resolutionNote": "Same finding as reviewer a f2; resolved by the split into lk-451e4c8f-408d-4e62-bb30-b21ad337aef9, lk-bee4e823-269e-4c17-a3d6-8029d726e33c, lk-813c0e2a-3258-4e1b-b6e1-6910b74b1d90 and lk-77388d61-b5d9-4795-a027-cb7a1c99e457.",
+          "resolutionEvidence": ["p-3483f830e4948e179052468c"],
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f6",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus run-lr5-opus-w10-4dfc-b f3] The indexation exception applies only to 2° and, by the second paragraph of 3°, to 3°; it does not apply to 4° or 5°.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Scope the exception to 3° (and 2°).",
+          "resolutionNote": "Confirmed: the indexation exception is attached only to the 2 (lk-451e4c8f-408d-4e62-bb30-b21ad337aef9) and 3 (lk-bee4e823-269e-4c17-a3d6-8029d726e33c) records; the 4 and 5 records state that it does not apply.",
+          "resolutionEvidence": ["p-3483f830e4948e179052468c"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ff61b3eb2a97056e4bad30b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3483f830e4948e179052468c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-04689b33130c7635a24141f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ea7fd15eeb8bcc636c91285",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "successorIds": [
+        "lk-451e4c8f-408d-4e62-bb30-b21ad337aef9",
+        "lk-bee4e823-269e-4c17-a3d6-8029d726e33c",
+        "lk-813c0e2a-3258-4e1b-b6e1-6910b74b1d90",
+        "lk-77388d61-b5d9-4795-a027-cb7a1c99e457"
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette and French text of the Code of Economic Law after the Justel update of 4 August 2026"
+      ],
+      "notes": "Split; successor digests: lk-451e4c8f-408d-4e62-bb30-b21ad337aef9 ecc1c1b4ced2f911f1ec4e97912e175c4bb354b6bcceec3d6e5be5ab67b5d2d6; lk-bee4e823-269e-4c17-a3d6-8029d726e33c 50c8e673a2c70e05e7a9c3fc4bc71a0c0377620324636ce0687c412dead6e486; lk-813c0e2a-3258-4e1b-b6e1-6910b74b1d90 572da2db74da13d38f3e1ab359c8032977f89d4905e673e6ebaa11296301a529; lk-77388d61-b5d9-4795-a027-cb7a1c99e457 d9b286cb38d5d300971308c18213d85e92efa7b50d4cc19ddf6e26a217cb2ff0."
+    },
+    {
+      "propositionId": "lk-d626c736-0065-4664-bf0a-78f6a80de9c4",
+      "inputSha256": "caf991b44cf6b0a21e5c64364c0fdb7b9ab6c61f660afe572d4d2ca6d9a8cad7",
+      "outputSha256": "065a515b8e17ad08636e245ecde646310c77a742e0604af3326ec2fd3594726d",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w10-4dfc-a f1] The record bundles at least five independently amendable rules with different triggers: written proof against the author (§ 1 second paragraph), express setting of remuneration, scope and duration per mode of exploitation (§ 1 fourth paragraph), nullity for unknown forms of exploitation (§ 1 sixth paragraph), the limit for future works (§ 2) and the employee/commissioned-work regime (§ 3), plus the mandatory nature (art. XI.167/6).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Split into separate records for (a) written proof, (b) express terms per mode of exploitation, (c) nullity for unknown forms, (d) future works, and (e) the commissioned-work regime of § 3 second and third paragraphs (with the employee regime as its own record or explicit limitation), each noting art. XI.167/6.",
+          "resolutionNote": "Confirmed against archived art. XI.167 and XI.167/6: the paragraphs are separately amended (W 2022-06-19/03 art. 4) and have different consequences. Split into lk-164b87c7-bfbd-43ba-b96f-eeb7e0a2d81c (par. 1 second paragraph, proof against the author), lk-c8dd987b-551c-4930-bcc2-3ea594dae6a9 (par. 1 third paragraph, restrictive interpretation and object transfer, kept from the original's condition), lk-24f9f5cc-556c-419f-81a6-c91b3cc0247d (par. 1 fourth paragraph, per-mode terms), lk-8be57fc8-eaf4-423b-81fb-fcb2bdadc12d (par. 1 sixth paragraph, nullity), lk-c3301086-5185-43af-b64d-f4f8ec1b7d4a (par. 2, future works) and lk-88cbc0f5-4bc4-4562-a179-8d6b48f53b71 (par. 3 second and third paragraphs, commissioned works, EXCEPTION_TO the per-mode, nullity and future-works records). The employee regime stays in the existing lk-f985e2d6-3b27-4d4d-9bf3-4854afcccf20. Each notes XI.167/6 and the unknown transitional rules of the 2022 Act.",
+          "resolutionEvidence": ["p-553d4ab3628f061ff4b3e3c3", "p-a87f52802d4aa10f5e07cfe3"],
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w10-4dfc-b f1] Art. XI.167 §§ 1-3 holds several independently amendable rules with different consequences: proof in writing against the author (§ 1 second paragraph), express remuneration, scope and duration per mode (§ 1 fourth paragraph), nullity for unknown forms (§ 1 sixth paragraph), limits for future works (§ 2) and the employee/commissioned-work regime that disapplies § 1 fourth to sixth paragraphs and § 2 (§ 3). The 2022 Act amended these separately.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e4", "e5", "e6", "e8"],
+          "proposedCorrection": "Split into: (a) written proof against the author; (b) per-mode express terms; (c) nullity of transfers for unknown forms; (d) future works; (e) commissioned works (and employees) exception, linked as EXCEPTION_TO (b)-(d).",
+          "resolutionNote": "Same finding as reviewer a f1; resolved by the same split, with lk-88cbc0f5-4bc4-4562-a179-8d6b48f53b71 carrying EXCEPTION_TO edges to lk-24f9f5cc-556c-419f-81a6-c91b3cc0247d, lk-8be57fc8-eaf4-423b-81fb-fcb2bdadc12d and lk-c3301086-5185-43af-b64d-f4f8ec1b7d4a.",
+          "resolutionEvidence": ["p-553d4ab3628f061ff4b3e3c3"],
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f3",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w10-4dfc-b f2] 'Ten aanzien van de auteur worden alle contracten schriftelijk bewezen' is a rule of evidence against the author, not an obligation to record the transfer in writing.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Phrase as an evidence rule.",
+          "resolutionNote": "Confirmed: 'Ten aanzien van de auteur worden alle contracten schriftelijk bewezen' is a rule of evidence. lk-164b87c7-bfbd-43ba-b96f-eeb7e0a2d81c is recorded as a definition-type rule and says it is not a requirement that the contract be in writing to exist.",
+          "resolutionEvidence": ["p-553d4ab3628f061ff4b3e3c3"],
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e35ad3d33ff697a9944c7565",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-553d4ab3628f061ff4b3e3c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d119447efe3cdd8b4085ac34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a87f52802d4aa10f5e07cfe3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d3428f59f6ccf91b30eca45",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "successorIds": [
+        "lk-164b87c7-bfbd-43ba-b96f-eeb7e0a2d81c",
+        "lk-c8dd987b-551c-4930-bcc2-3ea594dae6a9",
+        "lk-24f9f5cc-556c-419f-81a6-c91b3cc0247d",
+        "lk-8be57fc8-eaf4-423b-81fb-fcb2bdadc12d",
+        "lk-c3301086-5185-43af-b64d-f4f8ec1b7d4a",
+        "lk-88cbc0f5-4bc4-4562-a179-8d6b48f53b71"
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette and French text of the Code of Economic Law after the Justel update of 4 August 2026",
+        "Act of 19 June 2022 (W 2022-06-19/03), transitional provisions"
+      ],
+      "notes": "Split; successor digests: lk-164b87c7-bfbd-43ba-b96f-eeb7e0a2d81c 37749db2bd6e1fe5e6c91d3a296988311e48ad88340f570dba81c80053080671; lk-c8dd987b-551c-4930-bcc2-3ea594dae6a9 51015eb3f1a025489d70bfbcab427e5604855630740d6ed5d16f92bc9ac7029c; lk-24f9f5cc-556c-419f-81a6-c91b3cc0247d c8024a460a0bd1ccc84d3c99b48dd74e74fd567a5bc8fae3408d370481ab666b; lk-8be57fc8-eaf4-423b-81fb-fcb2bdadc12d 11e83c5001068a47cdf7f4265ce414480c4c2a4e55fb8b6bde69ebc90b2aed20; lk-c3301086-5185-43af-b64d-f4f8ec1b7d4a 84ef79540fcec7a209d8cb0a30eccf84e2b1f7bd6f4050b780fb4911f8337375; lk-88cbc0f5-4bc4-4562-a179-8d6b48f53b71 83a0fb12c1fd80ecdb6b128dfb1b23ed377fd6cb28fb67786189ba326b19ab19."
+    },
+    {
+      "propositionId": "lk-d88fc745-93ff-4101-8a8c-4db10ba9586f",
+      "inputSha256": "e1e919f451910388d1d49336da86636d1e65e386ce47fc9886b429a93d8514f8",
+      "outputSha256": "09b78e549db6461290ecce1d30c80d0ea7a1bb51af2411fd5f64113544176ad8",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w10-4dfc-a f1] Four separate exclusions from the art. VI.67 withdrawal right with different factual triggers and their own conditions are combined: 14° (construction of new buildings and substantial conversion), 8° (urgent repairs requested by the consumer, with its own carve-back), 1° (services fully performed after express consent and acknowledgement) and 3° (goods made to specification). Each is independently amendable and relevant to a different situation for a construction company.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e5", "e6"],
+          "proposedCorrection": "Split into one exception record per item (14°, 8°, 1°, 3°), each with an EXCEPTION_TO edge to the VI.67 withdrawal-right record (lk-a44e4890-285f-4c21-b672-bd07dcd46028).",
+          "resolutionNote": "Confirmed against archived art. VI.73: 14, 8, 1 (replaced by W 2022-05-08/01, in force 28 May 2022) and 3 are separate exclusions. Split into lk-4f018d4c-b3a2-4b93-95a5-3890b3843e10 (14), lk-03087b5d-8db7-44fa-9814-c928b4d74179 (8, with its carve-back for extras), lk-a0c7b213-d40c-47e5-8084-2c55d44c7e48 (1, with the payment-obligation qualifier) and lk-65c6b1eb-bcaf-4a5e-8e99-770ad0e38118 (3), each EXCEPTION_TO the VI.67 withdrawal right lk-a44e4890-285f-4c21-b672-bd07dcd46028, and each stating the Chapter 3 exclusions of arts. VI.63/1 and VI.66 par. 1.",
+          "resolutionEvidence": [
+            "p-8e598df035314ef254f43f61",
+            "p-1ec90dd67be181151bc14ea9",
+            "p-65502869e973baea7c45e924",
+            "p-eb21379f0360e6394b80a747"
+          ],
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-lr5-opus-w10-4dfc-a f2] The duty to tell the consumer that no withdrawal right exists (art. VI.64 § 1 10°) is the enterprise's information duty, not a condition of the exception.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Move it to limitations or a dependency on the VI.64 record.",
+          "resolutionNote": "Confirmed: art. VI.64 par. 1, 10 is a separate information duty. Moved to limitations in every successor with a reference to lk-c2bbe524-2668-4e03-b520-33d2b4285f01.",
+          "resolutionEvidence": ["p-1c4549321d079c17dc2a3431"],
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w10-4dfc-b f1] Four independent exclusions of art. VI.73 with distinct triggers (1° fully performed services, 3° goods made to specification, 8° urgent repairs requested by the consumer with its own counter-exception, 14° construction of new buildings and substantial conversion) are combined in one exception record; each can be amended or applied on its own.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e5", "e6"],
+          "proposedCorrection": "Split into one exception record per item (at least 14°, 8°, 1° and 3°), each as EXCEPTION_TO the art. VI.67 withdrawal right.",
+          "resolutionNote": "Same finding as reviewer a f1; resolved by the split into lk-4f018d4c-b3a2-4b93-95a5-3890b3843e10, lk-03087b5d-8db7-44fa-9814-c928b4d74179, lk-a0c7b213-d40c-47e5-8084-2c55d44c7e48 and lk-65c6b1eb-bcaf-4a5e-8e99-770ad0e38118.",
+          "resolutionEvidence": ["p-8e598df035314ef254f43f61"],
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f4",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus run-lr5-opus-w10-4dfc-b f2] The art. VI.64 § 1 10° information duty is a separate enterprise duty, not a condition of the exclusion. In 1° the express consent and acknowledgement are required only where the contract imposes a payment obligation on the consumer.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7", "e5"],
+          "proposedCorrection": "Move the VI.64 reference to limitations and add the payment-obligation qualifier to 1°.",
+          "resolutionNote": "Confirmed: the VI.64 reference is moved to limitations, and the 1 successor lk-a0c7b213-d40c-47e5-8084-2c55d44c7e48 states the consent and acknowledgement only as a condition where the contract places a payment obligation on the consumer.",
+          "resolutionEvidence": ["p-8e598df035314ef254f43f61", "p-1c4549321d079c17dc2a3431"],
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9705091efaebe8b9f3f9b9b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e598df035314ef254f43f61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ec90dd67be181151bc14ea9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65502869e973baea7c45e924",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c4549321d079c17dc2a3431",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1573eae39ef6933e42bf803b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eb21379f0360e6394b80a747",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "successorIds": [
+        "lk-4f018d4c-b3a2-4b93-95a5-3890b3843e10",
+        "lk-03087b5d-8db7-44fa-9814-c928b4d74179",
+        "lk-a0c7b213-d40c-47e5-8084-2c55d44c7e48",
+        "lk-65c6b1eb-bcaf-4a5e-8e99-770ad0e38118"
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette and French text of the Code of Economic Law after the Justel update of 4 August 2026",
+        "Act of 8 May 2022 (W 2022-05-08/01), transitional provisions",
+        "Directive 2011/83/EU (recital 26)"
+      ],
+      "notes": "Split; successor digests: lk-4f018d4c-b3a2-4b93-95a5-3890b3843e10 42871f1fd951f174c3e8bbf4a5602dbddd43d221f1cc3715375d93e24690c611; lk-03087b5d-8db7-44fa-9814-c928b4d74179 fa4901fee889df4f50125cf3be031dc20ecfeb30bd511219ea571dee8c0c8adb; lk-a0c7b213-d40c-47e5-8084-2c55d44c7e48 4f01a9aa3d4bf080f4e896f87048cc02103bcd0b1fd52552a4d8c7eeec13fdbb; lk-65c6b1eb-bcaf-4a5e-8e99-770ad0e38118 c1dfbe0ac8f9125acd6de22eaeec51c776bb676a6517e3f4d4e108c3d934a076."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 11
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w10/stage-imp/run-lr5-opus-w10-4dfc-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "notes": "No GPT-6.2 result mentions any assigned ID. No typed relationship in any unassigned record targets a split original. Not assigned and left unchanged: lk-a44e4890, lk-a49141bb and lk-c2bbe524 of the same package; the four VI.73 successors carry EXCEPTION_TO edges to lk-a44e4890-285f-4c21-b672-bd07dcd46028."
+}

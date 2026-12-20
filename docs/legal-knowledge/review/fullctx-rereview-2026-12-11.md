@@ -2,7 +2,7 @@
 
 [Back to review index](README.md) · [Second spot-check](passed-spot-check-2-2026-12-11.md) · [Legal context bundle (ADR 0059)](../../adr/0059-legal-context-bundle.md)
 
-Status: PC 124 and withholding complete on 12 December 2026 (seven waves); the other factory-ready P0 records in progress, one PR per wave. The two spot-checks of already-passed records found that about 3% to 8% of factory-ready P0 records still had a MAJOR error, almost always because another provision of the same or a linked instrument changes the rule. This re-review gives every factory-ready P0 record of the PC 124 and withholding registers that the spot-checks did not cover (738 records in 82 packages of up to 10, grouped by register and primary source) two more blind Opus FINAL_REVIEW sessions. Each reviewer gets the standard bundle plus the full legal context of `scripts/legal-context.py --proposition <id> --budget 40000` for every record, and is told what the spot-checks found. Every MAJOR is corrected by an Opus improver in its own git worktree and re-reviewed by two blind Opus sessions with the same context. Runs are logged with variant `full-context` in [runs/lr5-fullctx-2026-12-11.jsonl](runs/lr5-fullctx-2026-12-11.jsonl).
+Status: complete on 15 December 2026. PC 124 and withholding in seven waves (12 December 2026), the other factory-ready P0 records in six more waves (15 December 2026), one PR per wave or group of waves. The two spot-checks of already-passed records found that about 3% to 8% of factory-ready P0 records still had a MAJOR error, almost always because another provision of the same or a linked instrument changes the rule. This re-review gives every factory-ready P0 record of the PC 124 and withholding registers that the spot-checks did not cover (738 records in 82 packages of up to 10, grouped by register and primary source) two more blind Opus FINAL_REVIEW sessions. Each reviewer gets the standard bundle plus the full legal context of `scripts/legal-context.py --proposition <id> --budget 40000` for every record, and is told what the spot-checks found. Every MAJOR is corrected by an Opus improver in its own git worktree and re-reviewed by two blind Opus sessions with the same context. Runs are logged with variant `full-context` in [runs/lr5-fullctx-2026-12-11.jsonl](runs/lr5-fullctx-2026-12-11.jsonl).
 
 ## Results by wave
 
@@ -128,6 +128,12 @@ From 12 December 2026 the same method covers the 503 other factory-ready P0 reco
 |---|---:|---:|---:|---:|---|
 | 8 | 10 (accidents at work, PC 124 deposit notices, RSVZ withholding, presence-registration bill and decrees, recovery circulars, cleaning presence registration, temporary unemployment, Check in and out at work) | 100 | 5 (5.0%) | 0 | all 5 pass two blind re-reviews; 100 of 100 factory-ready |
 | 9 | 10 (posting of workers, PC 124 travel, stamps and worker-category agreements, Labour Act working time and maternity, flexi-jobs, construction self-employment criteria, camera surveillance and internet monitoring agreements, PC 124 working-time agreement of 2005) | 100 | 7 (7.0%) | 2 (lk-dd168b5d, lk-47edbfc0) | all 7, and one CORRECT-only minor record, pass two blind re-reviews; 100 of 100 factory-ready |
+| 10 | 10 (PC 124 rest days, training and certificate repayment, ready-mixed concrete and Saturday deliveries, posting of workers, art. 30bis works definition, public procurement execution rules of 2013, subcontracting chains, cleaning and maintenance presence registration) | 100 | 8 (8.0%) | 2 (lk-1edf4a87, lk-32d255b2) | all 8, four CORRECT-only minor records and three dependent records pass two blind re-reviews; 100 of 100 factory-ready |
+| 11 | 10 (presence registration in the Welfare Act and the royal decree of 2014, Regulation 987/2009, site facilities of annex III, royal decree of 2007, self-employed withholding, Social Penal Code sanctions, Dimona, public procurement) | 100 | 3 (3.0%) | 1 (lk-c3a2db6e) | all 3 and one CORRECT-only minor record pass two blind re-reviews, that record after a third correction; 100 of 100 factory-ready |
+| 12 | 10 (removal-sector withholding, Wage Protection Act, presence-registration scope, Codex on well-being at work: young workers, work equipment, health surveillance, psychosocial risks, first aid, reintegration) | 100 | 2 (2.0%) | 0 | both pass two blind re-reviews; 100 of 100 factory-ready |
+| 13 | 1 (Codex work equipment and psychosocial rules, road and rail overtime ceiling) | 3 | 0 | 0 | 3 of 3 factory-ready |
+
+Total for the other factory-ready P0 records: 25 of 503 records (5.0%, 95% Wilson interval 3.4% to 7.2%). Over all 1,241 factory-ready P0 records re-reviewed with the full context: 81 (6.5%, 5.3% to 8.0%).
 
 ### Wave 8 defects
 
@@ -154,4 +160,36 @@ All five miss another provision of the same or a linked instrument. The rate is 
 | lk-06028ed3 (camera surveillance agreement no. 68) | SCOPE | Said the camera act does not apply to workplace cameras; its art. 3/1 applies both laws when one purpose is theft prevention | Limitation corrected |
 
 All seven miss another provision of the same or a linked instrument. A CORRECT disposition with only a minor finding (lk-946a6365, the stamp exemption is for EU-established employers only) was also corrected and re-reviewed.
+
+### Wave 10 defects
+
+| Record | Code | Defect | Fix |
+|---|---|---|---|
+| lk-64b2c2dc (PC 124 repayment of certificate costs on leaving) | AUTHORITY | Stated full repayment under art. 59 of the PC 124 agreement of 26 June 2023 as settled; art. 22bis of the Employment Contracts Act sets conditions and a degressive cap for training clauses, and the statute ranks above the agreement | Effect bounded as *unknown* with both readings |
+| lk-ec04a31e (PC 124 ready-mixed concrete, full 8-hour day) | EXCEPTIONS | Missed art. 4bis § 4 of agreement 80435 as replaced by 96323: shorter days of at least 6 hours above a 24-hour pot, with the unions' agreement | Exception added |
+| lk-4aae1a0a (Posting Act art. 5) | EXCEPTIONS | Applied the travel, meal and lodging limitation for the whole posting; § 2 extends the duty after 12 (or 18) months | Limited to the first 12 or 18 months |
+| lk-f63431b6 (works under art. 30bis, 2013 definition) | CURRENCY | Said the consolidated text still has the 2013 wording; the Act of 21 December 2018 added ready-mixed concrete from 1 April 2019 | Marked historical, 2019 change added |
+| lk-1edf4a87 (release of the services bond) | MODALITY | Said the bond "may" be released; art. 33 of the 2013 decree makes release mandatory within 15 days, and art. 25 § 6 sets no bond below EUR 50,000 | Duty, deadline and threshold added |
+| lk-ebb90f10 (subcontractor whole-share ban) | COVERAGE | Gave only the 0.2% daily penalty; Social Penal Code art. 184/1/3 adds a level 4 sanction | Sanction added |
+| lk-32d255b2 (cleaning and maintenance presence registration) | SCOPE | Applied the duty to any cleaning or maintenance site; art. 22, 2° of the Programme Act of 2022 defines the activity narrowly | Definition added as condition |
+| lk-9cd6ce49 (cleaning exclusion from construction registration) | EXCEPTIONS | Same missing definition for the exclusion | Definition added |
+
+All eight miss another provision of the same or a linked instrument. Four CORRECT dispositions with only minor findings (lk-07faa13f, lk-20b9db32, lk-4b5f52e6, lk-7f5f1785) were also corrected, and three records that depend on changed records (lk-506b6c2c, lk-f7c2908a, lk-361c2a69) were re-reviewed. The improver bounded lk-64b2c2dc rather than recording a register conflict, because it turns on which rule ranks higher, not on sources that disagree about a value.
+
+### Wave 11 defects
+
+| Record | Code | Defect | Fix |
+|---|---|---|---|
+| lk-c3a2db6e (reliance on other entities' capacities, Public Procurement Act art. 78) | CONDITIONS | Presented reliance as unconditional; art. 73 of the royal decree of 18 April 2017 requires the entity to perform the works for experience criteria, proof of resources, checks and replacement | Conditions added, link to lk-e99bbc5f |
+| lk-e31ab330 (cleaning and maintenance IN and OUT registration) | CURRENCY | Said everyone registers breaks; since 11 April 2026 (Act of 16 March 2026, art. 60) natural-person employers and contractors register only arrival and departure | Groups distinguished |
+| lk-2551526e (Social Penal Code art. 132) | CURRENCY | Listed the 1 January 2027 changes incompletely (Programme Act of 30 May 2026, arts. 124 to 127) | Missing changes added |
+
+A CORRECT-only minor record, lk-b24fd1c2 (agency workers' presence registration), needed three corrections: the first left out the 2027 online-application derogation, the second claimed a conflict with RSZ guidance that art. 31quinquies does not support (the conflict was briefly added to the open-question register and withdrawn in the same change), and the third passed both blind re-reviews.
+
+### Wave 12 defects
+
+| Record | Code | Defect | Fix |
+|---|---|---|---|
+| lk-0cc9c0fd (wage assignment by authentic deed) | EXCEPTIONS | Missed art. VII.147/2 § 1 of the Code of Economic Law: arts. 27 to 35 of the Wage Protection Act apply to assignments under mortgage credit | Exception added |
+| lk-ed6caa74 (royal decree of 2014, art. 16) | SCOPE | No EUR 500,000 site threshold (Welfare Act art. 31bis § 2) | Condition, title and link added |
 

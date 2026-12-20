@@ -1,0 +1,526 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-37ac26ec640cd01d3b0f9a03",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w10-37ac-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "ae74eaf348e2f29f3ffa4682175cd15d2265f640",
+  "startedAt": "2026-12-16T03:16:49Z",
+  "completedAt": "2026-12-16T03:26:22Z",
+  "assigned": [
+    "lk-afb3d2b8-af9f-4999-b641-c770ad23b1e4",
+    "lk-c23b6f79-dd90-4c3d-972d-6ee23c450fae",
+    "lk-ccf8efdf-6448-45cc-bf90-e29fc3fd436b",
+    "lk-e0904a91-7b6c-4027-b321-0b7dd601d5ca"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; warnings only for unrelated records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "exit 0; 0 errors"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w10/stage-imp/run-lr5-opus-w10-37ac-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  },
+  "items": [
+    {
+      "propositionId": "lk-afb3d2b8-af9f-4999-b641-c770ad23b1e4",
+      "inputSha256": "d303ce76930bb71d63271665f9d450668dbf8e5c5bb38b76e608d00a76247752",
+      "outputSha256": "a8eb0dd0a39f1dc63c0f1d88bc06de29a70105e9787215261831ce98d4170b22",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The record bundles three independently amendable regimes of art. 76 with different triggers and opposite consequences: § 3 (open/restricted procedures and final tenders: mandatory nullity, no discretion), § 4 (negotiated procedures at or above the EU threshold, non-final tenders: nullity unless the documents allow regularisation before negotiation) and § 5 (negotiated procedures below the EU threshold: the authority chooses nullity or regularisation), plus the general § 2 rule. Mandatory nullity and discretionary regularisation in one record cannot be applied as one rule and a reader must reconstruct the branch from the procedure and the estimated value.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e4", "e7", "e8"],
+          "proposedCorrection": "Split into (a) § 1-§ 2 definition and no nullity for non-substantial irregularities without the § 1 third-paragraph effects (all procedures); (b) § 3 open/restricted procedures and final tenders: mandatory nullity; (c) § 4 negotiated procedures at or above the EU threshold; (d) § 5 negotiated procedures below the EU threshold. Keep the Report to the King as explanatory context only.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified against consolidated art. 76: §§ 2, 3, 4 and 5 have different triggers and consequences. Split into four successors (§§ 1-2, § 3, § 4, § 5), binding text first, the Report only as explanation.",
+          "resolutionEvidence": ["p-fdf16eb5138a13f1a6b9b87a"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus a f2] Art. 76 § 4 second paragraph: in negotiated procedures at or above the EU threshold, a non-final tender with several non-substantial irregularities having the § 1 effects must be given the opportunity to regularise before negotiations start; the record does not state this, and § 4/§ 5 apply without prejudice to art. 39 § 7 second paragraph of the Act (competitive dialogue).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add the mandatory regularisation offer of § 4 second paragraph and the art. 39 § 7 reservation to the § 4 successor.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The § 4 successor states the mandatory regularisation offer for cumulated non-substantial irregularities before negotiations and the art. 39 § 7 second-paragraph reservation (Act text quoted); § 5 successor carries the same reservation.",
+          "resolutionEvidence": ["p-fdf16eb5138a13f1a6b9b87a", "p-6ccaf7d49c986667ef4e434f"]
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f3] The binding duty in art. 76 is on the contracting authority (verify regularity, declare null / allow regularisation); 'Avoid substantial irregularities' as a tenderer action is a practical inference, not the text.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Make the contracting authority the actor and describe the tenderer as the affected party.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Successors name the contracting authority as actor and the tenderer as affected party.",
+          "resolutionEvidence": ["p-fdf16eb5138a13f1a6b9b87a"]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f4] Art. 4 § 3 of the decree (read in the consolidated text) applies only arts. 6, 7 and 124 to low-value contracts under art. 92 of the Act of 17 June 2016 (estimated value below EUR 30,000 excl. VAT, archived Act), so this article does not apply to them; the generic limitation does not say so.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Add to limitations/exceptions: does not apply to low-value public contracts (art. 92 Act of 17 June 2016, estimated value below EUR 30,000 excl. VAT; RD 18 April 2017 art. 4 § 3).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. 4 § 3 of the consolidated decree applies only arts. 6, 7 and 124 to low-value contracts and art. 92 of the Act sets the EUR 30,000 limit. Each successor states the exclusion with evidence; a scope note was added to the original.",
+          "resolutionEvidence": ["p-75eaaf94e46e3ca9e5eb684e", "p-a87745043ee071a5a07da9ba"]
+        },
+        {
+          "id": "f5",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] The record joins four independently amendable paragraphs of art. 76 with different triggers and consequences: § 2 (only non-substantial irregularities: no nullity, all procedures), § 3 (open and restricted procedures and final tenders: mandatory nullity), § 4 (negotiated procedures at or above the EU threshold, non-final tenders: nullity unless the documents allow regularisation, mandatory offer to regularise cumulated non-substantial irregularities before negotiation) and § 5 (negotiated procedures below the threshold: the authority chooses nullity or regularisation). The actor, trigger (procedure type and value) and consequence differ per paragraph.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e7", "e8"],
+          "proposedCorrection": "Split into successors per paragraph: (a) § 2 no nullity for non-substantial irregularities that even cumulated have no § 1 effect; (b) § 3 mandatory nullity in open/restricted procedures and for final tenders, including cumulated non-substantial irregularities; (c) § 4 above-threshold negotiated procedures; (d) § 5 below-threshold negotiated procedures; each citing the operative consolidated art. 76 text first and the Report only as explanation, with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same as a/f1: split per paragraph with successor edges (SPLIT_FROM, DEPENDS_ON on the §§ 1-2 successor).",
+          "resolutionEvidence": ["p-fdf16eb5138a13f1a6b9b87a"]
+        },
+        {
+          "id": "f6",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f2] Condition 1 states generally that several non-substantial irregularities with § 1 effects can lead to nullity. Under § 4, second paragraph, the authority must first give the tenderer the opportunity to regularise them before negotiations, and under § 5 it chooses between nullity and regularisation; § 4 also lets the documents exclude regularisation of named substantial irregularities, and §§ 4 and 5 are without prejudice to art. 39 § 7, second paragraph, of the Act.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7", "e8"],
+          "proposedCorrection": "State the cumulated non-substantial rule per procedure in the split successors and add the documents' power to exclude regularisation and the art. 39 § 7 reservation.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The cumulated non-substantial rule is stated per procedure in the §§ 3, 4 and 5 successors; the documents' power to exclude regularisation and the art. 39 § 7 reservation are in the § 4 successor.",
+          "resolutionEvidence": ["p-fdf16eb5138a13f1a6b9b87a", "p-6ccaf7d49c986667ef4e434f"]
+        },
+        {
+          "id": "f7",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus b f3] Art. 4 of the decree limits its scope to contracts under Title 2 of the Act of 17 June 2016 and, by art. 4 § 3, applies only arts. 6, 7 and 124 to low-value contracts (art. 92 of the Act); name that exclusion in the limitations so a small construction company does not read the rule as applying to every public order.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Add the art. 4 § 3 low-value exclusion to the limitations.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. 4 § 3 of the consolidated decree applies only arts. 6, 7 and 124 to low-value contracts and art. 92 of the Act sets the EUR 30,000 limit. Exclusion stated in every successor.",
+          "resolutionEvidence": ["p-75eaaf94e46e3ca9e5eb684e", "p-a87745043ee071a5a07da9ba"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fdf16eb5138a13f1a6b9b87a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e55f12792d9673e25aef12d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8c548ebb2ecea4f8ac8f918",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a96a09939909dcc51e95bd1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75eaaf94e46e3ca9e5eb684e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a87745043ee071a5a07da9ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ccaf7d49c986667ef4e434f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f3d2d98d91bc5050790b0f1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 18 April 2017 art. 11 and the EU thresholds in force for a given notice",
+        "Royal decree of 18 April 2017 art. 125"
+      ],
+      "successorIds": [
+        "lk-45c254fc-a039-4a8f-b2b5-39aa9fe4b4f3",
+        "lk-f02c16d6-1c7b-4e73-8145-64e39878ac98",
+        "lk-26bb5aa7-c354-46c9-8e29-29d9f23e7923",
+        "lk-5453f950-f852-4b32-a392-3f14beb5f092"
+      ],
+      "notes": "LR5 improvement 2026-12-16: split into lk-45c254fc-a039-4a8f-b2b5-39aa9fe4b4f3 (349d0d9fb476aedf141227156847037ad6228224c6d9ba52c800aee0f932a815), lk-f02c16d6-1c7b-4e73-8145-64e39878ac98 (78c7bac4d1bed8f078bf77de374c440bc9a15d7ff4c9cc307f4f5f30a3be6500), lk-26bb5aa7-c354-46c9-8e29-29d9f23e7923 (d1b8d0dfc70b1671f409121ab63563660d5048b0b1b74fe30ef8416e4a827dac), lk-5453f950-f852-4b32-a392-3f14beb5f092 (7195abf9046722eb2ea6cc7bb4f63ea36ed4e6a9708a6071e8cfb3954348120e); original marked SPLIT, review cleared."
+    },
+    {
+      "propositionId": "lk-c23b6f79-dd90-4c3d-972d-6ee23c450fae",
+      "inputSha256": "668068bebdd7c36348c1048ec10ce312e5dc077168601ca50f6872e91bc79b59",
+      "outputSha256": "dacc89df4011a4c0a539f5df3d6a6a61ecad2167fbc615e2fe93e909a26ce97b",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus a f1] The last paragraph of art. 29 was replaced by RD 15 April 2018 art. 31 (in force 28 April 2018): tender amounts are evaluated including VAT only when VAT is a cost for the contracting authority. The record keeps the superseded 2017 rule in the title and quantities (labelled as 2017 text) and gives the current rule only in limitations.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Drop the superseded evaluation rule from title and quantities, or state the current rule (evaluation including VAT only where VAT is a cost for the authority, from 28 April 2018) with the 2017 rule as history.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Verified: consolidated art. 29 last paragraph was replaced by RD 15 April 2018 art. 31 (in force 28 April 2018). Title and quantities now state the in-force rule quoted from the consolidated text; the 2017 rule is kept only as dated history in timing.",
+          "resolutionEvidence": ["p-558f45c8982da0e896bf2c75"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f2] Art. 4 § 3 of the decree (read in the consolidated text) applies only arts. 6, 7 and 124 to low-value contracts under art. 92 of the Act of 17 June 2016 (estimated value below EUR 30,000 excl. VAT, archived Act), so this article does not apply to them; the generic limitation does not say so.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add to limitations/exceptions: does not apply to low-value public contracts (art. 92 Act of 17 June 2016, estimated value below EUR 30,000 excl. VAT; RD 18 April 2017 art. 4 § 3).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. 4 § 3 of the consolidated decree applies only arts. 6, 7 and 124 to low-value contracts and art. 92 of the Act sets the EUR 30,000 limit. Added as an exception with evidence.",
+          "resolutionEvidence": ["p-75eaaf94e46e3ca9e5eb684e", "p-a87745043ee071a5a07da9ba"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus b f1] The title and quantities state the 2017 rule that tender amounts are evaluated including VAT. The consolidated text shows that the last paragraph of art. 29 was replaced by the royal decree of 15 April 2018, art. 31 (in force 28 April 2018): amounts are evaluated including VAT only where VAT is a cost for the contracting authority. A superseded rule is carried as part of the proposition while the in-force wording is only mentioned in a limitation, so the record would mislead on how a tender is compared today.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Drop the 2017 evaluation rule from the title and quantities, or replace it by the in-force wording quoted from the consolidated text (public-procurement-award-royal-decree-2017-04-18, art. 29 last paragraph, inserted by KB 2018-04-15/01 art. 31, in force 28 April 2018) with versionStart, keeping the 2017 sentence only as a dated historical note.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Same as a/f1: in-force wording quoted (e11) with the amendment marker (e12); 2017 sentence kept as dated history.",
+          "resolutionEvidence": ["p-558f45c8982da0e896bf2c75"]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus b f2] Art. 4 of the decree limits its scope to contracts under Title 2 of the Act of 17 June 2016 and, by art. 4 § 3, applies only arts. 6, 7 and 124 to low-value contracts (art. 92 of the Act); name that exclusion in the limitations so a small construction company does not read the rule as applying to every public order.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the art. 4 § 3 low-value exclusion to the limitations.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. 4 § 3 of the consolidated decree applies only arts. 6, 7 and 124 to low-value contracts and art. 92 of the Act sets the EUR 30,000 limit. Added as an exception with evidence.",
+          "resolutionEvidence": ["p-75eaaf94e46e3ca9e5eb684e", "p-a87745043ee071a5a07da9ba"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f46705aa4b420b041c171e86",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-932fa6f41f13f017f18a57fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-558f45c8982da0e896bf2c75",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75eaaf94e46e3ca9e5eb684e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a87745043ee071a5a07da9ba",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-16: in-force art. 29 evaluation rule stated, 2017 rule kept as history, low-value exclusion added; review cleared."
+    },
+    {
+      "propositionId": "lk-ccf8efdf-6448-45cc-bf90-e29fc3fd436b",
+      "inputSha256": "83b29c4d4d16c1553940c7607ec266186749db805c57c96a57ae6593b4daa5f6",
+      "outputSha256": "34863cf3735d41d72026539ea8c73f3bc607b31a4d38171150ca93d91a7e29b7",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] Two articles with different scope are merged: art. 58 (binding period of 90 days, general chapter, all procedures except the negotiated procedure without prior publication) and art. 89 (procedure after expiry, in Title 2, open or restricted procedure only). The title states the art. 89 procedure without that Title 2 limitation, so title and actor suggest it applies to every procedure (SELF_CONTAINED probe).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e6", "e17", "e18"],
+          "proposedCorrection": "Split into (a) art. 58 binding period and voluntary extension; (b) art. 89 procedure after expiry, limited in the title to the open and restricted procedure.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified: art. 58 has no procedure limit beyond the negotiated procedure without prior publication; art. 89 stands in Title 2 (between the Title 2 and Title 3 headings). Split into art. 58 and art. 89 successors; the art. 89 title names the open or restricted procedure.",
+          "resolutionEvidence": [
+            "p-6503e330f660f2f9672f0439",
+            "p-d4098faa31547e11ba4b77cc",
+            "p-fdf16eb5138a13f1a6b9b87a"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f2] Art. 89 applies only where the period expires without conclusion and the contracting authority does not at that stage apply art. 85 of the Act (decision not to award); this condition is omitted.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e17"],
+          "proposedCorrection": "Add the art. 85 Act condition to the art. 89 successor.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 89 successor states the art. 85 Act condition (Act text quoted).",
+          "resolutionEvidence": ["p-d4098faa31547e11ba4b77cc", "p-900799538a30e357ad98befe"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f3] Art. 4 § 3 of the decree (read in the consolidated text) applies only arts. 6, 7 and 124 to low-value contracts under art. 92 of the Act of 17 June 2016 (estimated value below EUR 30,000 excl. VAT, archived Act), so this article does not apply to them; the generic limitation does not say so.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add to limitations/exceptions: does not apply to low-value public contracts (art. 92 Act of 17 June 2016, estimated value below EUR 30,000 excl. VAT; RD 18 April 2017 art. 4 § 3).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. 4 § 3 of the consolidated decree applies only arts. 6, 7 and 124 to low-value contracts and art. 92 of the Act sets the EUR 30,000 limit. Exclusion stated in both successors.",
+          "resolutionEvidence": ["p-75eaaf94e46e3ca9e5eb684e", "p-a87745043ee071a5a07da9ba"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] Arts. 58 and 89 are separate rules with different scope, trigger and actor. Art. 58 (Title 1, Chapter 11) binds every tenderer for ninety days in all procedures except the negotiated procedure without prior publication. Art. 89 stands in Title 2 and applies only to award in the open or restricted procedure; its trigger is expiry of the (extended) period without conclusion and its actor is the contracting authority. The combined title presents the art. 89 re-confirmation procedure as if it followed every binding period.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e6", "e17", "e18"],
+          "proposedCorrection": "Split into (a) art. 58 binding period, documents' other period, voluntary extension, not for the negotiated procedure without prior publication; (b) art. 89 procedure after expiry in the open or restricted procedure, with its own scope in the title.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same as a/f1.",
+          "resolutionEvidence": ["p-6503e330f660f2f9672f0439", "p-d4098faa31547e11ba4b77cc"]
+        },
+        {
+          "id": "f5",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f2] Art. 89 applies only if the authority does not at that stage apply art. 85 of the Act (decision not to award); and where the award is on price alone, the revision under the fourth paragraph, 2°, may concern only the tender price. Both are omitted.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e17"],
+          "proposedCorrection": "Add the art. 85 Act condition and the price-only limit to the art. 89 successor.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 89 successor states the art. 85 condition and the price-only limit of the revision (last paragraph).",
+          "resolutionEvidence": ["p-d4098faa31547e11ba4b77cc", "p-900799538a30e357ad98befe"]
+        },
+        {
+          "id": "f6",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus b f3] Art. 4 of the decree limits its scope to contracts under Title 2 of the Act of 17 June 2016 and, by art. 4 § 3, applies only arts. 6, 7 and 124 to low-value contracts (art. 92 of the Act); name that exclusion in the limitations so a small construction company does not read the rule as applying to every public order.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the art. 4 § 3 low-value exclusion to the limitations.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. 4 § 3 of the consolidated decree applies only arts. 6, 7 and 124 to low-value contracts and art. 92 of the Act sets the EUR 30,000 limit. Exclusion stated in both successors.",
+          "resolutionEvidence": ["p-75eaaf94e46e3ca9e5eb684e", "p-a87745043ee071a5a07da9ba"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bf6f28a6a8367d7c61f2b66a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d97c364d1a82ef78506f3bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6469f8094a125e606d2490a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6503e330f660f2f9672f0439",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4098faa31547e11ba4b77cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-900799538a30e357ad98befe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75eaaf94e46e3ca9e5eb684e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a87745043ee071a5a07da9ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f3d2d98d91bc5050790b0f1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "successorIds": [
+        "lk-6ef5ab27-9b92-49f9-9e28-e83f100f3d2b",
+        "lk-23d34aa9-36c0-4043-b12d-8c297d4f1af7"
+      ],
+      "notes": "LR5 improvement 2026-12-16: split into lk-6ef5ab27-9b92-49f9-9e28-e83f100f3d2b (b7c1ec15e0f7e8fb95cb58af7eb76dccb0cd9ca69fe69afb6d4cc456758943fe), lk-23d34aa9-36c0-4043-b12d-8c297d4f1af7 (152e06208a1fef9872189566a5e20e01041d94f714736b3d6eb01bf907d3f6ad); original marked SPLIT, review cleared."
+    },
+    {
+      "propositionId": "lk-e0904a91-7b6c-4027-b321-0b7dd601d5ca",
+      "inputSha256": "4ffeb31e265f1f7a1ed3e0dbf097ef92650625237f1b3022e2c463876392347a",
+      "outputSha256": "da83127484a826baa77c7d7248620cbff68e7fc10c5103a93b7c126bd9e27930",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] Combines art. 86 § 1 (corrected quantities), § 2 (unpriced item) and part of § 4 (ranking); acceptable as one article on correction of tenders but § 4 first paragraph (accepted increases apply to all tenderers for ranking) and the option to ignore abnormal prices in L and X are omitted.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e11"],
+          "proposedCorrection": "Mention § 4 first paragraph or state that it is not covered.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Resolved by the split: the § 4 successor states the first paragraph (accepted increases carried into all bills for ranking) and the § 2 successor the option to disregard abnormal prices for L and X; § 3 is recorded as not covered.",
+          "resolutionEvidence": ["p-aef13f29d4e06ee3940a841a", "p-6cfa39dc41e3f81151c43f23"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f2] Art. 4 § 3 of the decree (read in the consolidated text) applies only arts. 6, 7 and 124 to low-value contracts under art. 92 of the Act of 17 June 2016 (estimated value below EUR 30,000 excl. VAT, archived Act), so this article does not apply to them; the generic limitation does not say so.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add to limitations/exceptions: does not apply to low-value public contracts (art. 92 Act of 17 June 2016, estimated value below EUR 30,000 excl. VAT; RD 18 April 2017 art. 4 § 3).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. 4 § 3 of the consolidated decree applies only arts. 6, 7 and 124 to low-value contracts and art. 92 of the Act sets the EUR 30,000 limit. Exclusion stated in every successor.",
+          "resolutionEvidence": ["p-75eaaf94e46e3ca9e5eb684e", "p-a87745043ee071a5a07da9ba"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] The record joins three independent mechanisms of art. 86 with different triggers and consequences: § 1 checking and rectifying quantities a tenderer corrected (with the lump-sum and unverifiable presumed-quantity rules), § 2 an item left unpriced (authority may reject the tender as irregular or complete it with P = L x Y / X), and § 4 the asymmetric treatment of accepted increases and reductions for ranking. § 3 (gaps filled under art. 79 § 2, 3°, formula S) is not covered although it sits between them.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e7", "e8", "e12"],
+          "proposedCorrection": "Split into (a) § 1 rectification of corrected quantities; (b) § 2 unpriced item: rejection or completion by formula, with L, X and Y defined and the abnormal-price exclusion; (c) § 4 ranking effect of accepted increases and reductions; each stating it applies in the open or restricted procedure (Title 2); link § 3 or mark it uncovered.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified against consolidated art. 86: §§ 1, 2 and 4 are separate mechanisms. Split into three successors, each placed in Title 2 with evidence; § 5 is carried in the §§ 1 and 4 successors; § 3 is marked uncovered in the § 1 successor's limitations.",
+          "resolutionEvidence": ["p-aef13f29d4e06ee3940a841a", "p-6cfa39dc41e3f81151c43f23"]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus b f2] Art. 4 of the decree limits its scope to contracts under Title 2 of the Act of 17 June 2016 and, by art. 4 § 3, applies only arts. 6, 7 and 124 to low-value contracts (art. 92 of the Act); name that exclusion in the limitations so a small construction company does not read the rule as applying to every public order.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the art. 4 § 3 low-value exclusion to the limitations.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. 4 § 3 of the consolidated decree applies only arts. 6, 7 and 124 to low-value contracts and art. 92 of the Act sets the EUR 30,000 limit. Exclusion stated in every successor.",
+          "resolutionEvidence": ["p-75eaaf94e46e3ca9e5eb684e", "p-a87745043ee071a5a07da9ba"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e743ca28a421677b76e584e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a573553528185350b3f12f59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a40f7f7c0c7e8a550959f46",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8143afc60d9cd3d7226b6b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aef13f29d4e06ee3940a841a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6cfa39dc41e3f81151c43f23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75eaaf94e46e3ca9e5eb684e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a87745043ee071a5a07da9ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f3d2d98d91bc5050790b0f1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "successorIds": [
+        "lk-2143b7bb-998a-40a1-aac4-b8cfecdb0669",
+        "lk-226e218f-272b-4540-9535-1e4324b60b94",
+        "lk-6aeab10e-21cb-410a-8e4b-b60cfb86092b"
+      ],
+      "notes": "LR5 improvement 2026-12-16: split into lk-2143b7bb-998a-40a1-aac4-b8cfecdb0669 (ae688b3a88cdc90e9dd5063fc9f8aef82449b241ce3e91a99c1112eafd11980f), lk-226e218f-272b-4540-9535-1e4324b60b94 (9bda699c1acabfaa1d41469e3cc630e0d3e5dacc288a35cc604546f11bc4ebd9), lk-6aeab10e-21cb-410a-8e4b-b60cfb86092b (bb8dd65751ce1552ce9c8247b5525c58486ee06242676da062f416baccc9a98b); original marked SPLIT, review cleared."
+    }
+  ]
+}

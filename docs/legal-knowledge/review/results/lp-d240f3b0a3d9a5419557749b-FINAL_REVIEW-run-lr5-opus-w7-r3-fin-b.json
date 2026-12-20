@@ -1,0 +1,116 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-d240f3b0a3d9a5419557749b",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w7-r3-fin-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "70c91f4e4180204ff413a180c2a8996f1e7d4655",
+  "startedAt": "2026-12-16T00:57:46Z",
+  "completedAt": "2026-12-16T00:58:45Z",
+  "assigned": ["lk-a28c7b32-8402-48b8-84e7-77998113d30d"],
+  "items": [
+    {
+      "propositionId": "lk-a28c7b32-8402-48b8-84e7-77998113d30d",
+      "inputSha256": "7776f7d9551efa924dd667b00e56f2531fc3f2bf278da284440deae32c70f4b9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The archived Justel page of Book 8 lists its amending acts: the act of 28 March 2024 (art. 8.25) and the act of 22 July 2026, published 23 September 2026 (arts. 8.11 and 8.35). None amends art. 8.1. The limitations still say that later amendments were not checked and that force after 29 March 2024 is unknown, which understates what the archived text shows.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "State that the archived Justel amendment list (up to the act of 22 July 2026) shows no amendment of art. 8.1, and keep only amendments not yet listed in the archive as unknown.",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitation states that art. 8.2 keeps the definitions outside the supplementary character of Book 8, then refers to 'the separate proposition on art. 8.9'. Art. 8.9 is a different rule, so the pointer is unclear. The art. 8.2 statement itself is correct (p-12617943993343293eab3349).",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Refer to the record on art. 8.2, or quote art. 8.2 ('Behoudens de in dit boek opgenomen definities ...') and drop the art. 8.9 pointer.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-43dd546d1aa7c650edafa7c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cba0ef3347d569e175c31ff0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3318ae33ffca77bf31a5a82c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12617943993343293eab3349",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32913bb9dd897ef5dec3d905",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d03cf6d4da045900a87c2d27",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03bb769e7e8e017a42b50c74",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-f73bc961f64324137555f06d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        { "passageId": "p-31287c6048bc3d563ae7b3bd", "outcome": "CONTEXT_ONLY" }
+      ],
+      "dependencyDigests": {
+        "lk-06fbea06-e6de-4830-a49d-6fa645542488": "0b76d5ac4fe460b31d2b1bc0c932c8f9616ded49f2265c52cf50d951a0ac3394"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7776f7d9551efa924dd667b00e56f2531fc3f2bf278da284440deae32c70f4b9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book 8 of the Civil Code is the general Belgian law of evidence and its definitions of writing, signature and private deed apply to a Belgian construction company's signed documents and records.",
+        "blind": true
+      },
+      "notes": "All ten quotations match the archived art. 8.1 and eIDAS art. 25 text. The four definitions (1-4) are kept together because 3 and 4 build on 1 and 2, and they are one amendable article; this is an acceptable non-split. The DEPENDS_ON link to the eIDAS record is correct, and the dependency digest was recomputed with legal-review.py proposition_digest and matches. In force since 1 November 2020. The archived amendment list shows no change to art. 8.1."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 11.1,
+      "detail": "run once by the orchestrator at 70c91f4e4180204ff413a180c2a8996f1e7d4655 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.3,
+      "detail": "run once by the orchestrator at 70c91f4e4180204ff413a180c2a8996f1e7d4655 for the wave"
+    }
+  ],
+  "effort": { "toolCalls": 12 }
+}

@@ -1,0 +1,819 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-209801bc84507e1f2521203b",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w14-2098-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "2c34eac2223138238beb5168c694bb3c7e12ad1a",
+  "startedAt": "2026-12-16T10:59:29Z",
+  "completedAt": "2026-12-16T11:03:36Z",
+  "assigned": [
+    "lk-10bfa891-38fc-45d1-8197-ad9b8544843e",
+    "lk-11ed7d68-ff3b-4b48-9219-54200676283f",
+    "lk-31cb6313-9bcf-4014-a376-e54a1fa8383d",
+    "lk-46324cef-6b91-4dcf-a04c-cf2e72078f71",
+    "lk-56619d5f-c887-43d4-827d-4817ea504a58",
+    "lk-5773e314-e4ff-483e-a247-4d7e4060ecfb",
+    "lk-5faf40a4-f323-467b-9632-b78afd09f78b",
+    "lk-63945f78-47ed-4a7e-9ada-9d76aeb107b2",
+    "lk-828acfbf-cd50-49b5-8a61-60ee315a557c",
+    "lk-c7485b53-e114-4f85-a32a-6d1af727f898"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-10bfa891-38fc-45d1-8197-ad9b8544843e",
+      "inputSha256": "dcd968e3d43903a218bd70d65e7c37df618c84f1ba1c25cbf072436a5274a333",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The binding text that states this sanction is archived and read: art. 51, § 7, fourth paragraph, of the Act of 3 July 1978 (e5, e6) and art. 2 of the royal decree of 3 May 1999 (e11: seven days normal wage, the following seven days normal wage, then normal wage capped at the unemployment wage ceiling). The record still leads with the RVA leaflet E21 (title, actor and action 'according to the RVA guidance') and puts the law only in a condition. In the quantities the leaflet-only element 'capped wage for the rest of the month' is stated alongside the legal 7 + 7 days without being marked as guidance; the decree has no month limit and the Act limits the duty on late compliance to the period before the communication (e6).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6", "e11", "e4"],
+          "proposedCorrection": "Retitle and restate actor/action from art. 51, § 7, fourth paragraph, of the Act and art. 2 of the royal decree of 3 May 1999: an employer that complies neither with the notification formalities of § 7, first paragraph (§§ 1, 2 and 5) nor with the monthly first-day communication of § 3quater pays normal wage for 7 days from the first day of actual suspension, normal wage for the next 7 days of actual suspension, then normal wage capped at the unemployment wage ceiling for further days of actual suspension; on late compliance with § 3quater only the period before the communication. Mark 'for the rest of the month' and 'a premature communication equals none' as RVA guidance (E21) only.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 51, § 3quater, third paragraph, of the Act exempts the employer from the monthly first-day communication where, in the same calendar month, a communication was already made for the worker under art. 49, § 2, first paragraph, or art. 50, third paragraph; in that case there is no § 3quater failure and the cumulative sanction does not arise. Not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the § 3quater, third paragraph, exemption as an exception (cite p-d3080e58279770367262458f).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-01cf067b73faa0c2a08d2e3b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee2db0e5cc7af81b70ab3567",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f54da206ca9853b954ccb77b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3080e58279770367262458f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b253d1764db47c90e70bbce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1480a7883b2375ca735b67a7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24ff689884090c6293b2da58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4d16087473c60ef80c6e9091",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96f2fd1f660ca49c6a139648",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-524144880a6043c368bc9a6a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3624729bfc897cf1b9fdc2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e1284fecd2c3c20e13fb78f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f43e47e11619447b8acc12d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ae2e016edb0232bc65faaac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72bb3360559ae8b088937b7e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1987e33ea5989f40f4481755",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-efe0fea9da9f85170e17e22f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "dcd968e3d43903a218bd70d65e7c37df618c84f1ba1c25cbf072436a5274a333",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "RVA leaflet E21 is specific to construction (PC 124) manual workers, and art. 51, § 7 of the Act of 3 July 1978 with the royal decree of 3 May 1999 applies to PC 124 employers using economic suspension.",
+        "blind": true
+      },
+      "notes": "Substance confirmed by art. 51, § 7, fourth paragraph, of the Act and art. 2 of the royal decree of 3 May 1999 (7 + 7 days normal wage, then capped wage). Rule must be restated with the law leading; leaflet only for the month limit and the premature-equals-none reading."
+    },
+    {
+      "propositionId": "lk-11ed7d68-ff3b-4b48-9219-54200676283f",
+      "inputSha256": "9373c5534f5081943111daa915210af52c731938875bf6030d56722ff8de330e",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "One record bundles independently amendable rules with different legal bases: (a) no economic unemployment on public holidays/substitute days, with wage due (public-holiday legislation); (b) none on days for which wage or guaranteed day wage is owed (art. 27 and the late-communication sanctions); (c) none on days the worker normally does not work; (d) full catch-up rest days must first be granted (art. 51bis of the Act); (e) unemployment only for a full working day. Each has its own trigger and source.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e7"],
+          "proposedCorrection": "Split into separate records: public holidays; days with wage/guaranteed day wage owed; normal inactivity days; catch-up rest first (law-led, art. 51bis); full-day-only rule (guidance). Keep this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The catch-up rest rule is binding law that is archived: art. 51bis, first paragraph, of the Act of 3 July 1978 allows suspension under arts. 49, 50 and 51 only once the worker has been granted all full catch-up rest days due under arts. 16 and 26bis of the Labour Act of 16 March 1971 and art. 11 of the Public Holidays Act of 4 January 1974. The record cites only the leaflet for it and omits art. 51bis, second paragraph (where art. 20bis of the Labour Act applies, suspension is postponed as long as the worker's performance exceeds the average weekly working time over the preceding period; the employer may grant full rest days to meet it). The leaflet's 'flexible working arrangements' sentence is its paraphrase of that paragraph.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "In the successor on catch-up rest, cite art. 51bis of the Act (employment-contracts-act-1978) as the leading evidence, including its second and third paragraphs; mark the leaflet's exemptions (less than a full day; working-time-reduction rest) as RVA guidance consistent with the law's list of rest days.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0c32fb329a34283647e0ab8c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-629c0ca711e62f962f1efa17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed711ae820276c04beac6130",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9373c5534f5081943111daa915210af52c731938875bf6030d56722ff8de330e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "RVA leaflet E21 addresses construction employers placing manual workers in economic temporary unemployment; art. 51bis of the Act of 3 July 1978 applies to them.",
+        "blind": true
+      },
+      "notes": "Compound guidance record; art. 51bis of the Act (archived) is binding for the catch-up-rest rule and must lead that part."
+    },
+    {
+      "propositionId": "lk-31cb6313-9bcf-4014-a376-e54a1fa8383d",
+      "inputSha256": "30f15d4a3237150ed5511cc77b25589771ecc135711a0e01d4e7b15383255d90",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The first limitation says the underlying law 'was not re-read'; the Act and the unemployment royal decree are archived. A search of art. 169 of the royal decree of 25 November 1991 (recovery from the unemployed, with a carve-out for invalid suspensions in bankruptcy cases) found no employer repayment rule, which supports leaving the basis unknown.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "State that the Act, the royal decree of 25 November 1991 (art. 169) and the ministerial decree were searched without finding the employer-repayment basis.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f54da206ca9853b954ccb77b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e365ffeb9fcee294e3099d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f5d704cd7d3c28466829bd67",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Legal basis of the employer's repayment of wrongly paid temporary-unemployment benefits from 1 July 2022 (not identified in legal-sources/)"
+      ],
+      "attestation": {
+        "propositionSha256": "30f15d4a3237150ed5511cc77b25589771ecc135711a0e01d4e7b15383255d90",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "RVA leaflet E21 is specific to construction employers placing manual workers in economic temporary unemployment.",
+        "blind": true
+      },
+      "notes": "Correctly framed as RVA guidance; quotes exact. Legal basis of the employer repayment mechanism from 1 July 2022 not found in the archived Act, unemployment royal decree (art. 169 covers recovery from the unemployed) or ministerial decree; record already says it is unidentified. Wage payment and benefit repayment are kept together as one RVA mechanism with the net-withholding link; justified non-split."
+    },
+    {
+      "propositionId": "lk-46324cef-6b91-4dcf-a04c-cf2e72078f71",
+      "inputSha256": "7079e68c6c55c8b903a41d3d613812be64795da228888b654451f539a9783ec6",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The action states the leaflet's reading that the notice is given by posting or by individual notice as a free choice. The binding art. 2 of the royal decree of 30 July 2010 (e6, e7), now only a condition, ties the form to the situation: posting when all workers of the undertaking or of a site are made unemployed collectively, a written document handed to the worker when only some are, sent by post to a worker absent with good reason. The record therefore leads with guidance that differs from the law in force.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e6", "e7"],
+          "proposedCorrection": "Restate the action from art. 2 of the royal decree of 30 July 2010 (posting for collective unemployment of all workers of the undertaking or a site; written document per worker otherwise; by post for a justified absentee) and art. 5 (start date, end date and dates of unemployment). Keep the leaflet only as RVA guidance on electronic equivalents.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "Art. 5 of the royal decree of 30 July 2010 (applying art. 51, § 1, of the Act) requires the start date, the end date and the dates of unemployment. The leaflet's further items (worker identity, number of days) come from art. 51, § 2, third paragraph, which applies only where no § 1 royal decree exists; for PC 124 they are guidance.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4", "e5"],
+          "proposedCorrection": "Mark identity and number of days as leaflet content, not required by the PC 124 decree.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cc9f4cdbf33852efefc37292",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b32c028bee5ade25dd75966d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f14f9e3c41b72a728682eb51",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fecb8f4028c1505df531d50f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9caaef7af09dd9cb99d5bb2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5f875f1ea355f55e1ae571d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f433197792a43328bd0072b8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7079e68c6c55c8b903a41d3d613812be64795da228888b654451f539a9783ec6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The royal decree of 30 July 2010 applies to employers and manual workers under PC 124 (art. 1) and governs their economic-unemployment notice.",
+        "blind": true
+      },
+      "notes": "Binding rule (royal decree of 30 July 2010, arts. 2 and 5) is archived and conflicts with the guidance-led action; law must lead."
+    },
+    {
+      "propositionId": "lk-56619d5f-c887-43d4-827d-4817ea504a58",
+      "inputSha256": "ccbc7d5cb88e472cd148fbad37a528f8b706ac8ec945bb121e1f5327c18f0af3",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 50 of the Act of 3 July 1978, the provision the communication implements (actor cites it), exempts the employer from this monthly communication where, in the same calendar month, a communication was already made for the worker under art. 49, § 2, first paragraph, or art. 51, § 3quater, first paragraph. The record states the communication as due on the first bad-weather day of every month without this exemption, so it overstates when the duty applies.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the exception from art. 50 of the Act (employment-contracts-act-1978, passage p-14098c14dd502a9c0e98ccc2): no bad-weather communication is due for a worker for whom a technical-disruption (art. 49, § 2) or economic first-day (art. 51, § 3quater) communication was already made in the same calendar month.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f76744394b2b52d6650bacea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4dca780e033145e94c78620e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b3d3ff67afd7f8765687dd0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Versions of the royal decree of 14 November 2011 after 20 July 2016 (if any)"
+      ],
+      "attestation": {
+        "propositionSha256": "ccbc7d5cb88e472cd148fbad37a528f8b706ac8ec945bb121e1f5327c18f0af3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Bad-weather suspension under art. 50 of the Act of 3 July 1978 is used by construction employers for manual workers; the royal decree of 14 November 2011 applies to all employers.",
+        "blind": true
+      },
+      "notes": "Timing and data list match art. 1bis as amended by the royal decree of 3 February 2014 (in force 23 March 2014). Exemption in art. 50 of the Act omitted."
+    },
+    {
+      "propositionId": "lk-5773e314-e4ff-483e-a247-4d7e4060ecfb",
+      "inputSha256": "3728be8ace69d58daca99282b6a440fd0049336761b55db51fef301c5cd986e4",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 49, § 2, of the Act of 3 July 1978 (the obligation this article implements) exempts the employer from the monthly communication where, in the same calendar month, a communication was already made for the worker under art. 50, third paragraph, or art. 51, § 3quater, first paragraph. The record omits it, and its limitation says art. 49 was not read although it is archived.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Read art. 49 of the Act (p-8be670a9a4bfd16086a6af7f) and add the § 2 exemption; also note or link the wage consequence that § 2 attaches to a missing or late communication (by reference to § 1), and update the limitation.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2f9920b1d692f59a3ec504fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f76744394b2b52d6650bacea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4dca780e033145e94c78620e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Versions of the royal decree of 14 November 2011 after 20 July 2016 (if any)"
+      ],
+      "attestation": {
+        "propositionSha256": "3728be8ace69d58daca99282b6a440fd0049336761b55db51fef301c5cd986e4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Technical-disruption suspension under art. 49 of the Act of 3 July 1978 can be used by construction employers for manual workers; the royal decree of 14 November 2011 applies to all employers.",
+        "blind": true
+      },
+      "notes": "Timing and data match art. 1 as amended by the royal decree of 3 February 2014. Art. 49 of the Act is archived and was read here; its exemption is missing."
+    },
+    {
+      "propositionId": "lk-5faf40a4-f323-467b-9632-b78afd09f78b",
+      "inputSha256": "2809c9ea724274a3c6445938e1410b0fdf1bfeee63479d64c437264641886705",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The record combines the employer's duty to communicate through RVA's electronic form with authentication (art. 2, first and second paragraphs) and RVA's own duty to notify the named workers through the eBox (art. 2, third paragraph, inserted separately by the royal decree of 12 July 2016, in force 1 August 2016). Different actor and an independently amended provision; the RVA duty is also wrongly presented as a condition of the employer's obligation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e4"],
+          "proposedCorrection": "Split: (1) employer electronic communication via RVA's form and identification procedure, with the receipt and unique communication number (art. 2, first, second and fourth paragraphs); (2) RVA notifies the named workers of the content (and any cancellation) through the eBox, from 1 August 2016 (art. 2, third paragraph).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 3 of the same decree lets the electronic communication be replaced by registered letter or fax in three cases; it is covered by lk-c7485b53-e114-4f85-a32a-6d1af727f898 but not linked.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Link lk-c7485b53-e114-4f85-a32a-6d1af727f898 as the art. 3 exception to the employer-communication successor.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8b3d3ff67afd7f8765687dd0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f6f20f1d4d1cabc6038cdb5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4898a6b9595ce88a1bdb7642",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-713c6184f191a935599c90f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7207acb34779fd684049f3ff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-edad90725cd8ffb85a807f43",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Versions of the royal decree of 14 November 2011 after 20 July 2016 (if any)"
+      ],
+      "attestation": {
+        "propositionSha256": "2809c9ea724274a3c6445938e1410b0fdf1bfeee63479d64c437264641886705",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The royal decree of 14 November 2011 governs all RVA temporary-unemployment communications, including those of construction employers.",
+        "blind": true
+      },
+      "notes": "Each claim matches art. 2 of the royal decree as amended by the royal decree of 12 July 2016 (in force 1 August 2016), but the record joins an employer duty and an RVA duty."
+    },
+    {
+      "propositionId": "lk-63945f78-47ed-4a7e-9ada-9d76aeb107b2",
+      "inputSha256": "c70272339eb1a88efc4aec6ffa88df73385b8daa3b4506bb75ffe7991a5cb6e2",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "One record holds the channel obligation (electronic, with the art. 3 registered-letter cases), the modification/cancellation periods per communication type (with three competing readings), the bar on changing the start date, the strike communication duty (art. 137, § 6 of the unemployment royal decree per the page), and the agency-worker routing. These have different triggers, actors (temporary-work agency) and sources and are independently amendable.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e4", "e5", "e6", "e13", "e24"],
+          "proposedCorrection": "Split into: electronic channel (law-led: arts. 49, § 2, 50, third paragraph, 51, § 3quater of the Act and art. 2 of the royal decree, with art. 3 exception linked to lk-c7485b53-e114-4f85-a32a-6d1af727f898); cancellation of the economic first-day communication (art. 1ter, third paragraph, of the decree, with the portal's 15th-of-the-month as tool guidance); modification/cancellation of other communications (guidance only); strike communications; agency-worker communications sent by the agency (guidance).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Title and action state the portal guidance ('must be sent electronically ... corrections until the 15th of the following month') as the rule, while the binding texts are archived and read: the Act requires electronic communication (e7) and the royal decree allows registered letter/fax in three cases (e8-e12) and limits cancellation of the economic first-day communication to the working day after the first day (e13). The title's '15th of the following month' contradicts the decree for that communication.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e7", "e8", "e13"],
+          "proposedCorrection": "Let the Act and the royal decree lead the successors; keep the portal's 15th-of-the-month limit only as what the application accepts (guidance), as the E21 leaflet itself explains (e21, e22).",
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-416eebb3c2f5bf7d4e103543",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-176c5ce6ad8e789febd0358c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b1e199092d29a1b4b1fdea4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d9eda2380390bbf5bbf14fb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a5753c657a672bea6fa677c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b77aa3e2a1ccc5d0c6f311c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba19dab183b29b6ad449355b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8be670a9a4bfd16086a6af7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14098c14dd502a9c0e98ccc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00f7f97073566f20f03da580",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f6f20f1d4d1cabc6038cdb5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4898a6b9595ce88a1bdb7642",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0eddaaf67c2a9466f937f0ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4dca780e033145e94c78620e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b3d3ff67afd7f8765687dd0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96d91d7f23590f907fd8068e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a1e5dc2b3996a89d0b84e31",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b28b09a7b7649dae4b80ae2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4fc6a66836e3d7c504111b6f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eafef34c59b4076e9712c491",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7a4cc34a52d574f644e79f51",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6dd9e315468013acf0b11661",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24822126d46e3a60e76bb320",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b60fa64225da59b4314b0ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d85170f89f2b8ab76549a53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bee40374eae31705453c6eef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ea5fb3808ad512fe6d6ee5b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-69c96aa6378c10ec3c0517a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df4125aab0e21d5fca4f23e9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01a6584d7b2c5399bc6bfdbb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a7bd96d43fa2dc0e29d245f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6f199ef465ac7dab5c0c951",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bdd25333dcb1e2e038f7fce3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6168bb8b8fde9df59a521ba9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f9b6005548c8288d53bd6a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-695d02adcbf06db865d8387b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d2db1d2dda511cbaf56be9d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c70272339eb1a88efc4aec6ffa88df73385b8daa3b4506bb75ffe7991a5cb6e2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The portal and RVA pages cover temporary-unemployment communications of all employers, including construction employers; the royal decree of 14 November 2011 and arts. 49-51 of the Act apply to them.",
+        "blind": true
+      },
+      "notes": "Conflicts are recorded carefully, but guidance leads where the binding Act and royal decree are archived, and the record joins several separate rules."
+    },
+    {
+      "propositionId": "lk-828acfbf-cd50-49b5-8a61-60ee315a557c",
+      "inputSha256": "7c178e1944ff2c537f160dfd720a24760fc56493ab5945e9294ba225b9eceac5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitations say who pays after day 7 is not stated in a saved text, but not that the legal basis of the benefit refusal itself (the record's main claim) was not identified in the archived royal decree of 25 November 1991 or ministerial decree of 26 November 1991.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add a limitation that the benefit-refusal and good-faith late-communication rule rests on the RVA leaflet alone; its legal basis was not identified in the archived unemployment regulations.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0cd27a55f138d1f736f7f73b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7409ced06e3d8766489f8aa1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bda9b565efe97f1b53d31553",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cbf4b2dab619d9bb01f3816c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e47bc3d693e96bef540935f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-40af4459f3f4f55f4d45f3a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00f7f97073566f20f03da580",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3080e58279770367262458f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b253d1764db47c90e70bbce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1480a7883b2375ca735b67a7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Binding basis for refusing temporary-unemployment benefits when the prior communication is missing (not identified in legal-sources/)"
+      ],
+      "attestation": {
+        "propositionSha256": "7c178e1944ff2c537f160dfd720a24760fc56493ab5945e9294ba225b9eceac5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The French E21 leaflet concerns PC 124 employers placing manual workers in economic temporary unemployment, and art. 51, § 7 of the Act applies to them.",
+        "blind": true
+      },
+      "notes": "Clearly framed as RVA guidance on benefit refusal; quotes exact; the Act's § 7 reading (wage after day 7 only where both sets of provisions are breached) is correct. No binding text for the refusal of benefits was found in the archived unemployment royal decree or ministerial decree."
+    },
+    {
+      "propositionId": "lk-c7485b53-e114-4f85-a32a-6d1af727f898",
+      "inputSha256": "95714f067b41940d13aa33bf69a35812c5510f2b8786d80b234a9aa91c03684e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3f6f20f1d4d1cabc6038cdb5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4898a6b9595ce88a1bdb7642",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0eddaaf67c2a9466f937f0ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a1e5dc2b3996a89d0b84e31",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b28b09a7b7649dae4b80ae2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6dd9e315468013acf0b11661",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2aea03c43ccae46db27f9e11",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Versions of the royal decree of 14 November 2011 after 20 July 2016 (if any)"
+      ],
+      "attestation": {
+        "propositionSha256": "95714f067b41940d13aa33bf69a35812c5510f2b8786d80b234a9aa91c03684e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 3 of the royal decree of 14 November 2011 applies to all employers making temporary-unemployment communications, including construction employers.",
+        "blind": true
+      },
+      "notes": "All three cases, the 24-month look-back and exemption, the required particulars and fax equivalence match art. 3, §§ 1-2 (as amended by the royal decree of 20 September 2012). E53 is correctly marked as guidance."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.5,
+      "detail": "run once by the orchestrator at 2c34eac2223138238beb5168c694bb3c7e12ad1a for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 5.7,
+      "detail": "run once by the orchestrator at 2c34eac2223138238beb5168c694bb3c7e12ad1a for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 34
+  }
+}

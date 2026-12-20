@@ -1,0 +1,901 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-db35dd2f880d411c849b77b4",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w14-db35-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "86da769f73af76a42867233a7350944efa4dce1d",
+  "startedAt": "2026-12-16T11:09:24Z",
+  "completedAt": "2026-12-16T11:29:45Z",
+  "assigned": [
+    "lk-0412bd98-513a-485d-9df8-28d51d93fe78",
+    "lk-0d025ab7-e37b-42cc-904a-a2aba105cfc3",
+    "lk-1a94a080-13f3-45a2-936a-665733eec6a4",
+    "lk-1e9523d1-4694-455c-a232-b6ab3d90b8b3",
+    "lk-e601ee75-24df-42a2-840a-de58cd3b8162",
+    "lk-e632ade7-0feb-42ef-800d-b927f381e9c9",
+    "lk-ecca8dbe-f091-47f9-ab08-c772da9457b6",
+    "lk-f3387721-ca1e-49bd-8b0f-1f50b19c408a"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0412bd98-513a-485d-9df8-28d51d93fe78",
+      "inputSha256": "e4209e149943593f013ac3451342ab7d4090f0c6e346e465bd3472c838c5d8e1",
+      "outputSha256": "e548148090d22028677dd4c4c1e0d81f04ee4987abec3e192e3972dba16227cf",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] The binding texts are archived and read: art. 50, third and last paragraphs, of the Act of 3 July 1978 (normal wage for the days of actual suspension if the communication is not made; if made late, only for the period before it), RD 3 May 1999 art. 1 (7 days normal wage from the first day of actual suspension, then the capped normal wage for the days actually suspended) and RD 14 Nov 2011 art. 1bis (earliest the working day before). The action still states the leaflet's version: capped wage 'for the rest of the month' (the law limits it to days of actual suspension) and 'no right to benefits for that month', which no read binding text states. The discrepancy is only buried in a limitation; binding text must lead.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Restate the action from art. 50 last para and RD 3 May 1999 art. 1 (normal wage 7 days, then capped normal wage for days of actual suspension); state that a communication earlier than art. 1bis allows does not meet art. 50, third para (reading); keep 'rest of the month', 'counts as none' and 'no benefits for that month' explicitly as RVA E29 statements in a condition or limitation.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Verified in the archived texts: art. 50, last paragraph, limits the wage to the days of actual suspension (late: only before the communication) and RD 3 May 1999 art. 1 gives seven days' normal wage then the capped normal wage for days of actual suspension. Split: successor lk-b00f1931 leads with these texts and labels 'rest of the month' as E29 wording; lk-d68541fe keeps the premature-communication consequence as guidance with art. 1bis as its boundary.",
+          "resolutionEvidence": [
+            "p-14098c14dd502a9c0e98ccc2",
+            "p-8299b4540343c7ce4c2921ec",
+            "p-4dca780e033145e94c78620e"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f2] Combines the premature-communication definition, the loss of benefits, the employer wage liability and a duty to cancel a mistaken communication (the latter is lk-20aa9b7a's subject).",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Keep the wage liability as the main claim; move the cancellation duty out or reference lk-20aa9b7a.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into the statutory wage liability (lk-b00f1931) and the RVA premature-communication practice (lk-d68541fe); the cancellation duty is left to lk-20aa9b7a and only cross-referenced.",
+          "resolutionEvidence": ["p-14098c14dd502a9c0e98ccc2", "p-e076038a353ee8d1ba96128b"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus a f3] First limitation says the statutory rules were not read, contradicted by the 2026-12-08 limitation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Drop or update the stale sentence.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "The original's stale statement is marked superseded in its LR5 line; the successors carry no 'law not read' limitation.",
+          "resolutionEvidence": ["p-14098c14dd502a9c0e98ccc2"]
+        },
+        {
+          "id": "f4",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] Binding texts are archived and govern the sanction: art. 50, last paragraph, Employment Contracts Act (employer not complying with the third paragraph pays the normal wage for the days of actual suspension; if late, only for the period before the communication) and RD 3 May 1999 (normal-wage-bad-weather), art. 1 (normal wage for 7 days from the first day of actual suspension, then capped normal wage for the days of actual suspension). The action instead states the leaflet's wording ('capped wage for the rest of the month') as the obligation; neither law text limits it to the month or extends it to non-suspended days. The binding text is archived in legal-sources/ and must lead; the record leads with RVA guidance and keeps a stale limitation saying the statutory rules were not read.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e5", "e6"],
+          "proposedCorrection": "Lead the action with art. 50 last paragraph ECA and RD 3 May 1999 art. 1 (days of actual suspension; 7 days normal wage then capped); keep 'rest of the month' only as the RVA's wording, labelled guidance.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Same as the other reviewer's f1: successor lk-b00f1931 leads with art. 50, last paragraph, and RD 3 May 1999 art. 1 (days of actual suspension); E29's 'rest of the month' is kept only as labelled guidance and the binding text prevails.",
+          "resolutionEvidence": ["p-14098c14dd502a9c0e98ccc2", "p-8299b4540343c7ce4c2921ec"]
+        },
+        {
+          "id": "f5",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f2] The record combines three independently amendable rules: the employer wage sanction (statutory), the RVA's treatment of a premature communication as none with loss of benefits for the month (guidance only; RD 14 Nov 2011 art. 1bis only fixes the earliest moment, the working day before), and a duty to cancel a mistaken premature communication (guidance; duplicates lk-20aa9b7a).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Split: (1) statutory wage sanction for missing communication; (2) RVA practice: premature communication treated as none / no benefits for the month (guidance, conflict-free but unverified in law); drop the cancellation duty here and link lk-20aa9b7a.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split as proposed: statutory wage sanction (lk-b00f1931) and RVA practice that a premature communication counts as none with no benefits for the month (lk-d68541fe, guidance, legal basis unknown); cancellation duty not restated, lk-20aa9b7a linked.",
+          "resolutionEvidence": [
+            "p-14098c14dd502a9c0e98ccc2",
+            "p-8299b4540343c7ce4c2921ec",
+            "p-e076038a353ee8d1ba96128b"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f3] Prematurity threshold ('more than 1 working day before') should cite RD 14 Nov 2011 art. 1bis (earliest on the working day before the first day, only if the employer knows with certainty).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Cite rva-communications-royal-decree-2011 art. 1bis for the timing boundary.",
+          "resolutionNote": "The prematurity boundary in lk-d68541fe (and the timing condition in lk-b00f1931) now cites RD 14 Nov 2011 art. 1bis.",
+          "resolutionEvidence": ["p-4dca780e033145e94c78620e"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-14098c14dd502a9c0e98ccc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8299b4540343c7ce4c2921ec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9a720149dbb3562e262ba60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4dca780e033145e94c78620e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e076038a353ee8d1ba96128b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Binding basis (if any) for the RVA's treatment of a premature bad-weather communication as none with loss of benefits for the month (not located in the unemployment royal decree of 25 November 1991)"
+      ],
+      "notes": "Split into the statutory wage liability (Act art. 50 last paragraph; RD 3 May 1999 art. 1) and the RVA premature-communication practice (guidance); original kept as history with lifecycle SPLIT and review null.",
+      "successorIds": [
+        "lk-b00f1931-0547-4f75-9e3d-87eb37df6710",
+        "lk-d68541fe-80fb-4f67-b7e8-208569b741d5"
+      ]
+    },
+    {
+      "propositionId": "lk-0d025ab7-e37b-42cc-904a-a2aba105cfc3",
+      "inputSha256": "46a98850b87754f0f0490386fe0059d5faac6985a5f01bb0171dff14e78a1c0f",
+      "outputSha256": "cc310ccbfb7e6d2c04dc9204fd5c808e0f62bc5e55204f31dd7911d4b04f0cec",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] The binding basis is archived: art. 42bis of the royal decree of 25 November 1991 (inserted by RD 7 July 2022, in force 1 July 2022; reference to art. 30 since 1 March 2026 by the Act of 18 July 2025). It admits with exemption from the waiting period the full-time worker and the voluntary part-time worker who becomes temporarily unemployed, and certain apprentices (art. 27, 2°, c). The record says the statute was not read and states the leaflet's blanket rule for every temporarily unemployed worker, which overgeneralises the binding scope.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Lead with art. 42bis (full-time and voluntary part-time workers, and the apprentices it names) as evidence; keep E29 as guidance; remove the 'statutory basis not read' limitation.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Verified: art. 42bis (inserted by RD 7 July 2022, in force 1 July 2022; art. 30 reference by the Act of 18 July 2025, art. 113, in force 1 March 2026) admits full-time and voluntary part-time workers who become temporarily unemployed, and the apprentices of art. 27, 2°, c, without waiting period. The record now leads with it; E29 is kept as guidance for the ordinary conditions; the 'statutory basis not read' limitations are removed.",
+          "resolutionEvidence": ["p-7dbdcf88602cf0cecf45196f", "p-1b00c3cf5b71c9cf9f27a4af"]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] Binding text is archived: unemployment RD 25 Nov 1991 art. 42bis (as amended by Act 18 July 2025 art. 113, in force 1 March 2026) admits the full-time worker and the voluntary part-time worker who become temporarily unemployed with exemption from the waiting period (derogating from arts. 30 and 33), plus certain apprentices (art. 27, 2°, c). The record states it from leaflet E29 only and says the statutory basis was not read. The binding text is archived in legal-sources/ and must lead; the record leads with RVA guidance and keeps a stale limitation saying the statutory rules were not read.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Lead with RD 25 Nov 1991 art. 42bis (version in force from 1 March 2026); keep E29 as confirming guidance.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Record rebuilt on art. 42bis of the unemployment royal decree (version with the art. 30 reference in force from 1 March 2026); E29 kept only as confirming guidance.",
+          "resolutionEvidence": ["p-7dbdcf88602cf0cecf45196f"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus b f2] The actor 'worker put on temporary unemployment' is broader than art. 42bis, which names full-time workers, voluntary part-time workers and specified apprentices; other categories (e.g. involuntary part-time workers) are not shown to be covered.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Restrict the actor to the categories of art. 42bis, first and second paragraphs; state other categories as not verified.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Actor restricted to the categories art. 42bis names; other categories (for example involuntary part-time workers) stated as not established.",
+          "resolutionEvidence": ["p-7dbdcf88602cf0cecf45196f"]
+        },
+        {
+          "id": "f4",
+          "code": "RELEVANCE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus b f3] Benefit entitlement is a worker/RVA matter with no employer action; context only for Flie, correctly noted. The ordinary conditions (e.g. jobseeker registration after 3 months from 1 March 2026, context passage) are not traced to law.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Keep as context; optionally link the jobseeker-registration record.",
+          "resolutionNote": "Kept as context for Flie (no employer duty); the ordinary conditions stay labelled guidance with their basis not traced. The jobseeker-registration point is outside the passages this record cites and is not added.",
+          "resolutionEvidence": ["p-7dbdcf88602cf0cecf45196f"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7dbdcf88602cf0cecf45196f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b00c3cf5b71c9cf9f27a4af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3885de1362b61c73ddb90346",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Legal basis of the ordinary entitlement conditions named by E29 (fitness for work, secondary activity) not traced"
+      ],
+      "notes": "Rebuilt in place on art. 42bis of the unemployment royal decree; actor narrowed to the categories it names; E29 kept as guidance."
+    },
+    {
+      "propositionId": "lk-1a94a080-13f3-45a2-936a-665733eec6a4",
+      "inputSha256": "771364c59797aa8a7e11c61b8195a3d777462e5987150104dab0026ab0565b55",
+      "outputSha256": "ed9e300d8e019444c5d5c3a3d28074d953b763730a2edb9a2713cc8d6fd74199",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus a f1] Timing is evidenced only by E29 although RD 14 Nov 2011 art. 1bis gives the same three moments and art. 50, third para, the exemption (also after an art. 49 § 2 technical-breakdown communication). The office of the 'operating seat' is guidance: the decree names the office of the place where the undertaking is established only for the registered-letter route.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add art. 1bis and art. 50 third para as evidence; mark the operating-seat reading as RVA practice.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Successor lk-b9698699 cites art. 1bis and art. 50, third paragraph (exemption after an art. 49 § 2 or art. 51 § 3quater communication); the operating-seat addressee is a limitation labelled as the RVA's reading of the registered-letter office of art. 3.",
+          "resolutionEvidence": [
+            "p-4dca780e033145e94c78620e",
+            "p-14098c14dd502a9c0e98ccc2",
+            "p-4898a6b9595ce88a1bdb7642"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus a f2] First limitation says the statutory rules were not read, contradicted by the second-reader limitation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Update the stale sentence.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Stale 'not read' statement superseded in the original's LR5 line; successors have none.",
+          "resolutionEvidence": ["p-4dca780e033145e94c78620e"]
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "[Opus b f1] The deadline is set by binding texts that are archived: art. 50, third paragraph, ECA (monthly electronic communication of the first day of actual suspension; exemption after an art. 49 §2 or art. 51 §3quater communication in the same month) and RD 14 Nov 2011 art. 1bis (first day, next working day, or the working day before if the employer knows with certainty). The record leads with E29 and its first limitation still says the statutory rules were not read, contradicting the second-reader note. The binding text is archived in legal-sources/ and must lead; the record leads with RVA guidance and keeps a stale limitation saying the statutory rules were not read.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e5", "e6", "e13"],
+          "proposedCorrection": "Lead timing and exemption with ECA art. 50 third paragraph and RD 14 Nov 2011 art. 1bis; keep working-day definition, Saturday tolerance, substitute-holiday and bridge-day handling as RVA practice (guidance) in separate, clearly labelled claims; remove the stale limitation.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Split: lk-b9698699 states the deadline and exemption from art. 50, third paragraph, and RD 14 Nov 2011 art. 1bis (wording of RD 3 Feb 2014, in force 23 March 2014); calendar practice moved to lk-2a1daf11 as guidance.",
+          "resolutionEvidence": ["p-14098c14dd502a9c0e98ccc2", "p-4dca780e033145e94c78620e"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f2] Title is 'when to send' but the action states a different rule (addressee: RVA office of the operating seat, guidance; for electronic communications RD 2011 art. 2 prescribes the electronic address, the office of the place of establishment only matters for the registered-letter alternative of art. 3). Addressee, per-worker duty, deadline, working-day calendar practice and exemption are bundled.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Make the action the timing rule; move the addressee claim to the addressee record (or drop it) and keep calendar practice as separate guidance records.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "The successor's action is the timing rule; the addressee is moved to a limitation (RVA reading; the decree names the office of the place of establishment only for the registered-letter route, art. 3) and the working-day, Saturday, substitute-holiday and bridge-day practice is a separate guidance record (lk-2a1daf11).",
+          "resolutionEvidence": [
+            "p-4dca780e033145e94c78620e",
+            "p-3f6f20f1d4d1cabc6038cdb5",
+            "p-4898a6b9595ce88a1bdb7642"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-14098c14dd502a9c0e98ccc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4dca780e033145e94c78620e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-41f0efbc4df12e0456c37f51",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-455845fada78637380d28b52",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Split into the binding deadline and exemption (Act art. 50 third paragraph; RD 14 Nov 2011 art. 1bis) and the RVA calendar practice (guidance).",
+      "successorIds": [
+        "lk-b9698699-68c1-4f00-9d7c-fccdad640d62",
+        "lk-2a1daf11-6b87-4c55-a3da-f96ab6639c9e"
+      ]
+    },
+    {
+      "propositionId": "lk-1e9523d1-4694-455c-a232-b6ab3d90b8b3",
+      "inputSha256": "3bbea7297423e471da762ce647d0eefb53e279c52326def2346b4c3a4c15dd01",
+      "outputSha256": "1dbc26f50ac5069049539fd2a3c25fb3fdbc92a92a81a82c65bc067cca17731d",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] The action bundles independently amendable obligations with different legal bases: the monthly first-effective-day communication (art. 50 third para, RD 14 Nov 2011 arts. 1bis-3), the ASR scenario 2 and ASR scenario 5 declarations (unemployment regulation, not read), the agency-worker allocation and the electronic channel with its registered-letter exceptions; it overlaps lk-1a94a080.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Split into: (a) the monthly communication and its electronic channel with the three registered-letter cases of RD 14 Nov 2011 art. 3 as exceptions; (b) ASR scenario 2; (c) ASR scenario 5; (d) agency-worker allocation (guidance).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into four: lk-2cfff338 (electronic channel and acknowledgement, art. 50 third paragraph and RD 14 Nov 2011 arts. 2-3, with the three registered-letter cases as exceptions), lk-7185aca2 (ASR scenario 2), lk-fc475247 (ASR scenario 5) and lk-d1f728f0 (agency workers, guidance). The timing is not restated; it is lk-b9698699.",
+          "resolutionEvidence": [
+            "p-14098c14dd502a9c0e98ccc2",
+            "p-3f6f20f1d4d1cabc6038cdb5",
+            "p-4898a6b9595ce88a1bdb7642",
+            "p-03f9c371ff57b0670446cdde",
+            "p-b5bba7cf68e41e6eaae4606b"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus a f2] The electronic acknowledgement with a unique communication number is legislation (RD 14 Nov 2011 art. 2, last para), not only E53 guidance; the electronic duty is art. 50 third para of the Act.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Cite art. 2 and art. 3 of the 2011 decree as evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "lk-2cfff338 cites RD 14 Nov 2011 art. 2 (form and acknowledgement with a unique communication number) and art. 3, and art. 50, third paragraph, for the electronic duty.",
+          "resolutionEvidence": [
+            "p-3f6f20f1d4d1cabc6038cdb5",
+            "p-4898a6b9595ce88a1bdb7642",
+            "p-14098c14dd502a9c0e98ccc2"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] One record bundles at least five independently amendable rules with different actors and sources: monthly first-day communication (ECA art. 50 third paragraph, RD 14 Nov 2011 arts. 1bis-3), ASR scenario 2, ASR scenario 5, agency-worker formalities by the temporary-work agency, and the electronic channel with registered-letter exceptions.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e5"],
+          "proposedCorrection": "Split per formality and per actor (employer/mandatary vs temporary-work agency); link existing timing and channel records rather than restating them.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split per formality and per actor as proposed (employer channel; ASR 2; ASR 5; temporary-work agency), with links to the timing and channel records instead of restating them.",
+          "resolutionEvidence": [
+            "p-14098c14dd502a9c0e98ccc2",
+            "p-3f6f20f1d4d1cabc6038cdb5",
+            "p-4898a6b9595ce88a1bdb7642",
+            "p-03f9c371ff57b0670446cdde",
+            "p-b5bba7cf68e41e6eaae4606b"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus b f2] The electronic channel and its exceptions are binding law (ECA art. 50 third paragraph; RD 14 Nov 2011 art. 2 electronic form/address and art. 3 registered letter or fax in three cases), archived but not cited; the record leads with E29/E53 and keeps the limitation that the statutory rules were not read. The legal basis of the ASR scenario 2/5 duties was not identified. The binding text is archived in legal-sources/ and must lead; the record leads with RVA guidance and keeps a stale limitation saying the statutory rules were not read.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8", "e11", "e16"],
+          "proposedCorrection": "Cite ECA art. 50 and RD 14 Nov 2011 arts. 1bis, 2 and 3 for the communication and channel; mark the ASR duties as guidance with the statutory basis unknown.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Channel and exceptions now cite art. 50, third paragraph, and RD 14 Nov 2011 arts. 2 and 3. For the ASR duties a binding basis was found in the archive and leads: unemployment royal decree art. 137, § 1, 2°, b) and c) (with art. 133, § 1, 4°, a) to c)) and art. 138bis, § 1 (electronic transmission); equating them with ASR scenarios 2 and 5 is stated as a reading. The agency-worker allocation stays guidance with its basis unknown.",
+          "resolutionEvidence": [
+            "p-3f6f20f1d4d1cabc6038cdb5",
+            "p-4898a6b9595ce88a1bdb7642",
+            "p-03f9c371ff57b0670446cdde",
+            "p-b5bba7cf68e41e6eaae4606b",
+            "p-4119770423d9dea987d8737e"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-14098c14dd502a9c0e98ccc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f6f20f1d4d1cabc6038cdb5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4898a6b9595ce88a1bdb7642",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03f9c371ff57b0670446cdde",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5bba7cf68e41e6eaae4606b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4119770423d9dea987d8737e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef02f57890546e6dcefb4705",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b8aa990b25ee391b40ffc84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-497d9c520481d2ddae055b14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7a4cc34a52d574f644e79f51",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96d91d7f23590f907fd8068e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a1e5dc2b3996a89d0b84e31",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b28b09a7b7649dae4b80ae2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 24 July 1987 on temporary work (agency as employer) not re-read",
+        "Art. 138 of the unemployment royal decree (management committee models) not re-read"
+      ],
+      "notes": "Split into four: electronic channel with registered-letter cases, ASR scenario 2 and ASR scenario 5 (both now on unemployment RD arts. 137 and 138bis), and agency-worker allocation (guidance).",
+      "successorIds": [
+        "lk-2cfff338-7a51-4521-bad5-fc154b2d8825",
+        "lk-7185aca2-ee13-4646-99b3-a0a22dd653ab",
+        "lk-fc475247-8bca-4fc1-9851-6c55a7740ae9",
+        "lk-d1f728f0-da12-4725-82bb-07e0645daa61"
+      ]
+    },
+    {
+      "propositionId": "lk-e601ee75-24df-42a2-840a-de58cd3b8162",
+      "inputSha256": "7dea3683bef5efd19ed3e4cd3532f18ffee0dcbc39e9c9ddd02979a83bbae8f0",
+      "outputSha256": "da8c851322ef09528614e16c8e9550a549f4d672950afe5638f1c00e20e24fc7",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] The content list is binding law: RD 14 Nov 2011 art. 1ter, second para (and for PC 124 RD 13 March 2011 art. 3 as amended by RD 14 Nov 2011 art. 4); the record cites only E21 and says the law was not re-read. The site A/B and allotment rules remain RVA practice.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add art. 1ter as leading evidence; keep the site-choice rules labelled guidance.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Action now led by RD 14 Nov 2011 art. 1ter, second paragraph; site A/B, missing house number and several-workplaces rules kept as E21 guidance. Not followed: RD 13 March 2011 art. 3 is not cited as current law because it was repealed by RD 20 Sept 2012 art. 6, in force 1 October 2012 (art. 7); recorded as a timing claim.",
+          "resolutionEvidence": [
+            "p-8b3d3ff67afd7f8765687dd0",
+            "p-e394a853d1b4101fa69f29bc",
+            "p-38f684ecab8236f9d7563090"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] The required content is set by archived binding text: RD 14 Nov 2011 art. 1ter, second paragraph (employer name, address, enterprise number; worker name, first name, social security number; first day of suspension in the month; full address of the place where the worker would normally have worked), and for PC 124 RD 13 March 2011 arts. 2-3 as amended by RD 14 Nov 2011 art. 4. The action is stated 'according to the RVA guidance' and the limitations cite other texts as not re-read. The binding text is archived in legal-sources/ and must lead; the record leads with RVA guidance and keeps a stale limitation saying the statutory rules were not read.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Lead the action with RD 14 Nov 2011 art. 1ter and RD 13 March 2011 art. 3 (as amended); keep the site A/site B, missing house number and several-workplaces rules as RVA guidance.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Action led by art. 1ter, second paragraph (four items verified), with art. 51 § 3quater for the actor; E21 kept as guidance conditions; stale 'not re-read' phrase removed. The proposed citation of RD 13 March 2011 arts. 2-3 is not followed: that decree was repealed from 1 October 2012 (RD 20 Sept 2012 arts. 6 and 7), which the record now states.",
+          "resolutionEvidence": [
+            "p-8b3d3ff67afd7f8765687dd0",
+            "p-d3080e58279770367262458f",
+            "p-e394a853d1b4101fa69f29bc",
+            "p-38f684ecab8236f9d7563090"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8b3d3ff67afd7f8765687dd0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d3080e58279770367262458f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e394a853d1b4101fa69f29bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38f684ecab8236f9d7563090",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b42100cef2453c86a912c3d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0da92a8ff4344910937764e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Rebuilt in place on RD 14 Nov 2011 art. 1ter, second paragraph; reviewers' RD 13 March 2011 citation not followed (repealed from 1 October 2012)."
+    },
+    {
+      "propositionId": "lk-e632ade7-0feb-42ef-800d-b927f381e9c9",
+      "inputSha256": "e133212aba6bbfd6b9baf7e71b369c2af3f17d364674f9ed4c5d79f0a205b08c",
+      "outputSha256": "5ae6e5ec4d3ea95f4232e4fbc8f94c7a5b3785ada6caeb52c20249f8bc034bfc",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] The action and timing state the paper C3.2A-bouw hand-out as a current monthly obligation, while the read binding texts end it: MD 9 July 2024 repealed MD 1991 arts. 83-86bis from 1 January 2025 (confirmed in the consolidated MD, 'Opgeheven ... Inwerkingtreding 01-01-2025'), RD 9 July 2024 replaced art. 71ter § 4 and kept the old rules only in the art. 7 transition up to 30 June 2025 (movable to at most 31 December 2025); only PC 327-type workshops are excluded (art. 6). The record negates its own rule in 'exceptions', so a consumer reading kind/action/timing gets a non-existent duty.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Recast as historical: the main claim states the current law (no employer paper-card hand-out duty for PC 124; worker uses the electronic eC3.2 under art. 71ter § 4) with the paper-card rules as a historical rule valid until the end of the transition (30 June 2025, at the latest 31 December 2025, Minister's decision unknown); or supersede by the electronic-card record.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Verified RD 9 July 2024 arts. 2, 6, 7 and MD 9 July 2024 art. 1 (consolidated MD art. 83: 'Opgeheven ... Inwerkingtreding 01-01-2025'). Split: lk-ab0b53ae states the paper-card hand-out as historical (lifecycle HISTORICAL), with the current rule (art. 71ter § 4 electronic application) and the art. 7 transition (conditional permissions to 30 June 2025, at the latest 31 December 2025; Minister's decision unknown) led by the decrees.",
+          "resolutionEvidence": [
+            "p-a207500da48dcebe32b0579d",
+            "p-ce4dbde25e4ffa6388fe6d64",
+            "p-65314ef2051f38a3b72de3a2",
+            "p-812fe9f7a409deebd81e398c",
+            "p-7651352ca4f49745a1861ccb"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f2] New-hire, DIMONA dummy-number and duplicate rules are separate procedures; the eC3.2 DIMONA dummy numbers may still be current and should not be buried in a historical record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Move the eC3.2 DIMONA dummy-number point to its own guidance record if kept.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "DIMONA dummy-number practice moved to its own guidance record lk-93840ebb with its currency left open; new-hire and duplicate paper-card rules stay in the historical record.",
+          "resolutionEvidence": ["p-dbe8f50729c751c6e899bbb3", "p-ad82bdd618fcca0120e2e2fd"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] The action states as a present employer obligation (kind obligation) a paper-card duty that binding law ended for construction: RD 9 July 2024 (art. 2 replacing RD 1991 art. 71ter §4; art. 7 transition to 30 June 2025, at the latest 31 December 2025; art. 6 excludes only the sheltered/custom-work joint committee) and MD 9 July 2024 repealing MD 1991 arts. 83-86bis from 1 January 2025. The binding text is cited only in an exception while E21 leads the action.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e10", "e11", "e12", "e15", "e16"],
+          "proposedCorrection": "Restate as a historical rule (valid until the end of the 2025 transition) led by RD 9 July 2024 and MD 9 July 2024; state the current rule (no paper card C3.2A-bouw for PC 124; worker uses eC3.2) from the decree.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Restated as a historical rule led by RD 9 July 2024 and MD 9 July 2024 (lk-ab0b53ae, lifecycle HISTORICAL), with the current electronic rule from art. 71ter § 4 and the PC 327-type exclusion of art. 6 only.",
+          "resolutionEvidence": [
+            "p-a207500da48dcebe32b0579d",
+            "p-ce4dbde25e4ffa6388fe6d64",
+            "p-65314ef2051f38a3b72de3a2",
+            "p-812fe9f7a409deebd81e398c"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f2] The DIMONA dummy numbers 1212/1313 for eC3.2 users concern a separate, possibly still current DIMONA practice (guidance only), mixed into an obsolete paper-card obligation together with the duplicate rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Split the DIMONA dummy-number practice into its own guidance record with its own currency check; keep the paper-card duplicates in the historical record.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split: DIMONA dummy numbers 1212/1313 are now lk-93840ebb (guidance E21; the DIMONA card-number item rests on art. 137 § 4, repealed from 1 January 2025 by RD 9 July 2024 art. 3, 4°; current status unknown).",
+          "resolutionEvidence": [
+            "p-dbe8f50729c751c6e899bbb3",
+            "p-ad82bdd618fcca0120e2e2fd",
+            "p-65314ef2051f38a3b72de3a2"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a207500da48dcebe32b0579d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce4dbde25e4ffa6388fe6d64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65314ef2051f38a3b72de3a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad82bdd618fcca0120e2e2fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-812fe9f7a409deebd81e398c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e36fd19f5dd32cc86834555",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7651352ca4f49745a1861ccb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e6b2de4d256618583b2681ed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac6a5c83c6e711fb917beb0c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dbe8f50729c751c6e899bbb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd831696a1c73c66baea3c4e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-19e5256b50b51aca19071ddd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-512bd9c3e22b6cf653a665d0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Former wording of MD 26 Nov 1991 arts. 83-86bis and RD art. 137 § 1, 2°, a) and § 4",
+        "Ministerial decision (if any) moving the 30 June 2025 transition date",
+        "Current RSZ/ONSS DIMONA instructions on card or dummy numbers"
+      ],
+      "notes": "Split into the historical paper-card duty led by the 2024 decrees (lifecycle HISTORICAL) and the DIMONA dummy-number practice (guidance, currency unknown).",
+      "successorIds": [
+        "lk-ab0b53ae-b003-43e4-92b3-6a6495a75517",
+        "lk-93840ebb-18f3-471a-9239-648fb316e55e"
+      ]
+    },
+    {
+      "propositionId": "lk-ecca8dbe-f091-47f9-ab08-c772da9457b6",
+      "inputSha256": "ca693a77af1c3f664c336c6dd8d06eb840dfd047e77c80297fb9d68f297a7885",
+      "outputSha256": "a9d52cb33ad4a4ebbbf1aab5ab62ecd7327deebb43d3ee5e749b0c91c0777fe5",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f1] For PC 124 the regime is set under art. 51 § 1 (royal decree), whose third para carries the same-day electronic communication duty; the condition attributes it to § 2 (the default regime) and quotes § 2's sentence.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Cite § 1, third para, for construction or say both §§ 1 and 2 carry the duty.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "The PC 124 prior communication is now cited from art. 51, § 1, third paragraph (new evidence), with § 2, fifth paragraph, described as the default regime only; PC 124 regime under § 1 shown by RD 30 July 2010 art. 1.",
+          "resolutionEvidence": ["p-00f7f97073566f20f03da580", "p-9caaef7af09dd9cb99d5bb2b"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus a f2] Limitations still say the provision was 'not identified' and the law 'not re-read', superseded by the 2026-12-09 follow-up.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Remove the stale sentences.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Stale limitations ('not identified', 'not re-read') removed; the dated 2026-12-09 follow-up is kept as history with its art. 1ter pointer corrected.",
+          "resolutionEvidence": ["p-d3080e58279770367262458f"]
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] ECA art. 51 §7, first paragraph (archived) leads the sanction but is placed in a condition while the action is stated 'according to the RVA guidance'. The statute contains no 'unless regularised' exception; the regularisation routes (RVA postponing the start date, cancel and resend) are RVA practice presented as exceptions to a statutory wage sanction.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Lead the action with art. 51 §7 first paragraph; recast the regularisation routes as RVA practice whose effect is that the formalities are met for the new start date, not as an exception to the statute.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Action and actor now led by art. 51, § 7, first paragraph (seven days' normal wage); the regularisation routes are moved from exceptions to conditions labelled RVA practice whose effect is that the formalities are met for the postponed or new start date, with the statement that the Act has no regularisation exception.",
+          "resolutionEvidence": ["p-d3080e58279770367262458f", "p-00f7f97073566f20f03da580"]
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f2] For PC 124 the regime is set under art. 51 §1 (royal decree), whose third paragraph carries the same-day electronic communication; §2 applies only absent a §1 regime. Citing §2 (e6) for construction is the wrong paragraph, with the same wording.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Cite art. 51 §1, third paragraph, for construction.",
+          "resolutionNote": "Cites art. 51, § 1, third paragraph, for construction; § 2 kept only as the default-regime parallel.",
+          "resolutionEvidence": [
+            "p-00f7f97073566f20f03da580",
+            "p-9caaef7af09dd9cb99d5bb2b",
+            "p-5f875f1ea355f55e1ae571d2"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-00f7f97073566f20f03da580",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d3080e58279770367262458f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9caaef7af09dd9cb99d5bb2b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f875f1ea355f55e1ae571d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2beb41e3c7d6a06c1d4bfdd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3e367fa1e8324ea1b56dd6c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Definition of 'normaal loon' for art. 51, § 7, first paragraph (not found)"
+      ],
+      "notes": "Rebuilt in place on art. 51 § 7 first paragraph and § 1 third paragraph; regularisation recast as RVA practice; stale limitations removed."
+    },
+    {
+      "propositionId": "lk-f3387721-ca1e-49bd-8b0f-1f50b19c408a",
+      "inputSha256": "effaa46e59643feacfbe463887e84758f8e8a7d3df9719304e66d61fc3a3882d",
+      "outputSha256": "7e1feddba56917a0c876ee26dbde0d74dc80f171056168a344dba29a28dc5177",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] 'Via web or batch' omits the three binding cases in which a registered letter to the unemployment office may replace the electronic communication (RD 14 Nov 2011 art. 3 § 1); the operating-seat reading and entity matching are RVA practice.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add art. 3 § 1 as exception and label the operating-seat and matching rules as RVA practice.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Successor lk-77a585db adds RD 14 Nov 2011 art. 3 § 1 (three registered-letter cases) and § 2 (fax) as exceptions; the operating-seat reading and the entity matching are labelled RVA practice.",
+          "resolutionEvidence": ["p-4898a6b9595ce88a1bdb7642", "p-afcd76718bb8a85014002b65"]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] Channel and addressee are set by archived binding text: ECA art. 51 §3quater; RD 14 Nov 2011 art. 2 (electronic communication to the address and form fixed by the RVA management committee) and art. 3 (registered letter or fax to the office of the place where the undertaking is established in three cases); PC 124 RD 13 March 2011 art. 3 as amended. The action states guidance ('web or batch to the unemployment office of the operating seat') and omits the statutory registered-letter alternatives; 'operating seat' is the RVA's reading. The binding text is archived in legal-sources/ and must lead; the record leads with RVA guidance and keeps a stale limitation saying the statutory rules were not read.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e4"],
+          "proposedCorrection": "Lead with RD 14 Nov 2011 arts. 2-3 and the PC 124 decree; keep 'operating seat, not registered office' and entity matching as RVA practice.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "lk-77a585db leads with art. 51, § 3quater, and RD 14 Nov 2011 arts. 2-3; 'operating seat, not registered office' and web/batch are labelled RVA practice. The proposed citation of the PC 124 royal decree of 13 March 2011 art. 3 is not followed: it was repealed from 1 October 2012 (RD 20 Sept 2012 arts. 6-7), stated in a limitation.",
+          "resolutionEvidence": [
+            "p-d3080e58279770367262458f",
+            "p-3f6f20f1d4d1cabc6038cdb5",
+            "p-4898a6b9595ce88a1bdb7642",
+            "p-e394a853d1b4101fa69f29bc"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f2] Channel, addressee, entity matching (same KBO number and postcode) as a benefit condition, and the seat-move procedure are distinct rules bundled into one obligation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Split channel/addressee (law) from entity-matching and seat-move practice (guidance).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split as proposed: channel and addressee (law, lk-77a585db) and entity matching with the seat-move procedure (guidance, lk-1e599b10, legal basis unknown).",
+          "resolutionEvidence": [
+            "p-3f6f20f1d4d1cabc6038cdb5",
+            "p-4898a6b9595ce88a1bdb7642",
+            "p-afcd76718bb8a85014002b65"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d3080e58279770367262458f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f6f20f1d4d1cabc6038cdb5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4898a6b9595ce88a1bdb7642",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b3d3ff67afd7f8765687dd0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-afcd76718bb8a85014002b65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf681c608af3d252897385fe",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Binding basis (if any) of the RVA's entity-matching requirement for benefits (not found)"
+      ],
+      "notes": "Split into the binding channel with registered-letter cases (Act art. 51 § 3quater; RD 14 Nov 2011 arts. 2-3) and the RVA entity-matching and seat-move practice (guidance).",
+      "successorIds": [
+        "lk-77a585db-2929-49bd-b54a-4e1c55d2857a",
+        "lk-1e599b10-e94e-45be-a7d2-15d35a854478"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; no error for the assigned records or their successors"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w14/stage-imp/run-lr5-opus-w14-db35-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 50
+  }
+}

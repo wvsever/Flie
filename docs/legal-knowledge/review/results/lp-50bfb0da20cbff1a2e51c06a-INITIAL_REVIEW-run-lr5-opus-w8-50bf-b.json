@@ -1,0 +1,670 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-50bfb0da20cbff1a2e51c06a",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w8-50bf-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "86905295058f173b5e03006be6e2356b38405997",
+  "startedAt": "2026-12-16T01:09:05Z",
+  "completedAt": "2026-12-16T01:12:15Z",
+  "assigned": [
+    "lk-04d46482-78cb-4698-bada-1a88e1ab91dc",
+    "lk-20fdcc56-ce42-4057-807e-322f59266859",
+    "lk-2928359a-caf4-4c31-990c-69e26a6c9ffa",
+    "lk-32889860-54a3-4ce6-9144-7fe8bef704bc",
+    "lk-360bef21-eb84-495e-b2e5-418eebb527c7",
+    "lk-55b655d1-a9f9-4c56-9c17-617d93224ba7",
+    "lk-87beb1df-83aa-4dc1-ab8b-8edf4a5fd535",
+    "lk-9b78df9f-d95e-4981-b399-aa71ee17fcc7",
+    "lk-d0f07ffa-df76-4c30-a0ca-c5223fd30a1b",
+    "lk-fdca32d6-5665-49d0-aff7-d1cba01f51fc"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-04d46482-78cb-4698-bada-1a88e1ab91dc",
+      "inputSha256": "096f5be07bf5c46d13cdcdac67580d3dc7ac7895ce638312e40b5269dd1598bc",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record combines two independent rules with different actors and triggers: retention of the archived health file by the medical surveillance department for at least fifteen years after the worker leaves surveillance (art. I.4-89 §§ 1-3), and the occupational physician's transfer of the core data, with consent, to the GMD doctor or a named doctor when the worker leaves the undertaking (art. I.4-92 § 5, inserted by the law of 5 May 2019). Separate articles, actors and triggers are independently amendable.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4", "e7", "e8"],
+          "proposedCorrection": "Split into (a) art. I.4-89 retention by the department (15 years minimum, then destroy or hand over on timely request; longer Code periods end with transfer to the TWW directorate) and (b) art. I.4-92 § 5 transfer by the occupational physician on the worker leaving the undertaking, subject to the worker's consent; link successors.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. I.4-91 (destruction and transfer under conditions fully guaranteeing medical secrecy) and art. I.4-93 (closed envelope, sent under the physician's sole responsibility) are context passages that govern how the destruction/hand-over and transfer are done; they are not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Mention arts. I.4-91 and I.4-93 as linked modalities in the successor records.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bb617b144e325f8bd9b87a46",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35550366a06e290a841c1d65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d936436c0bc00df7769b18d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68a71fa76244633685081055",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa5b2c7742de9646d1d53509",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6726c54116487a3b49bc4ac6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "096f5be07bf5c46d13cdcdac67580d3dc7ac7895ce638312e40b5269dd1598bc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book I title 4 of the Code applies to every employer under the Well-being Act, including construction employers, but these duties bind the medical surveillance department and the occupational physician, not the employer.",
+        "blind": true
+      },
+      "notes": "Text of arts. I.4-89 and I.4-92 § 5 correctly rendered; two distinct actors and triggers combined."
+    },
+    {
+      "propositionId": "lk-20fdcc56-ce42-4057-807e-322f59266859",
+      "inputSha256": "070e735d50990e8500f6a32f352de560181b1acf06e212061456e104a0e36104",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "Drawing up and keeping the lists (art. I.4-5) and sending an (adapted) copy to the occupational physician at least once a year after the Committee's concurring advice (art. I.4-7 § 1) are separate obligations with a distinct trigger and precondition, in separate articles. The record presents the annual transmission as timing of the list-keeping duty. Art. I.4-6 § 1 adds a separate annual transmission of the § 1, 1° list with the physician's written advice and Committee consultation, which the record does not distinguish.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e6", "e7"],
+          "proposedCorrection": "Split into (a) art. I.4-5: lists drawn up and kept from the risk analysis, contents of the name lists, attached to the annual action plan; (b) art. I.4-7: after the Committee's concurring advice, at least annual copy of the adapted lists to the occupational physician, purpose per § 2. Note art. I.4-6 as a related separate record.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Context arts. I.4-6 § 2 (no removal or change of the surveillance name list without agreement of the physician and the Committee; disagreement to the TWW medical inspector) and I.4-8 (lists kept at least five years, paper or electronic, consultable by the Committee and inspectors) are directly relevant to an office feature in Flie and are not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Mention arts. I.4-6 § 2 and I.4-8 in limitations or link separate records.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The content of the name lists (name, sex, birth date, last compulsory assessment) is a content requirement, not a condition of the obligation; e4/e5 do not quote name and sex.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Move the list content to the action and quote § 2 items 1° to 4°.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9ede12bc7b82b80db8e001f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b67d2651638e52f1dd8b7916",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd53e9e897146fc1b798c328",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da1ee6b096403a7244460249",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a90c90f8f573fecc04505a9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "070e735d50990e8500f6a32f352de560181b1acf06e212061456e104a0e36104",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book I title 4 applies to every employer whose workers hold safety functions or specific-risk activities, which is common for construction employers.",
+        "blind": true
+      },
+      "notes": "Wording of arts. I.4-5 and I.4-7 correctly rendered; the annual transmission after Committee advice is a separate obligation."
+    },
+    {
+      "propositionId": "lk-2928359a-caf4-4c31-990c-69e26a6c9ffa",
+      "inputSha256": "4f5688c34ed58df55c78b8b687f8bd69154f4ad321b0f7d65fc3b1613e4be8a9",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Art. VII.1-11 contains two rules with distinct triggers: retention of the art. VII.1-10 name list at the department's head office (ten years after end of exposure, thirty years after the last known exposure in the five listed cases), and the department's duty, when it ceases its activities, to warn the TWW directorate at least three months in advance so it can decide on the list's destination. The cessation notice is triggered by a different event and is independently amendable.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e4", "e5"],
+          "proposedCorrection": "Split the three-month cessation notice into its own record (it parallels art. I.4-90 and art. VI.3-30, second paragraph) and keep this record to the retention periods.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "Only case 1° (persistent or latent infections) is quoted; cases 2° to 5° named in the title are not evidenced.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Quote or paraphrase with evidence all five cases of art. VII.1-11, second paragraph.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4a7c418b2750113797b2d824",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da06249398f2b0290dc7ce3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-939f778ab5a640532927e9c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4953087724ae13c214291915",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4f5688c34ed58df55c78b8b687f8bd69154f4ad321b0f7d65fc3b1613e4be8a9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Title VII.1 applies to employers whose workers may be exposed to biological agents (for example sewer or demolition work); the duty binds the medical surveillance department of the employer's prevention service.",
+        "blind": true
+      },
+      "notes": "Retention periods and the five listed thirty-year cases match art. VII.1-11; the cessation notice is a separate rule."
+    },
+    {
+      "propositionId": "lk-32889860-54a3-4ce6-9144-7fe8bef704bc",
+      "inputSha256": "15634fcc160fd8e1c7040476af7f517bd76508cbbba3bb61c7383c54f56134ab",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The record does not state the entry into force: Programme Act art. 77 sets a date fixed by the King and at the latest 1 July 2024; the consolidated KB no. 38 notes art. 23bis/2 in force 1 July 2024. Art. 78 § 2 gave a transitional deadline (end of the semester of entry into force) for helpers already active, now spent. Art. 17bis § 1quater (Programme Act art. 66) sets an administrative fine of EUR 500 to 4,000 per infringement.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add in force since 1 July 2024 (consolidated KB no. 38), mention the spent transitional rule of art. 78 § 2 and the art. 17bis § 1quater sanction in limitations, and cite the consolidated KB no. 38 text as the current wording.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8f6c836319f6e8f6c5f0ddba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c7e2fe3480e3f5880bc0977",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32de81438d077ea09ae78c5d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-05ed469a1c177d64c9678e04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-251a10bf29056645443db409",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree fixing the entry into force of Programme Act 2023 chapter (art. 77) - not archived; 1 July 2024 taken from consolidated KB no. 38 notes",
+        "French text of the Programme Act of 22 December 2023 in the Belgian Official Gazette"
+      ],
+      "attestation": {
+        "propositionSha256": "15634fcc160fd8e1c7040476af7f517bd76508cbbba3bb61c7383c54f56134ab",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to self-employed persons performing art. 30bis § 1, 1°, a) works, i.e. construction, including self-employed subcontractors of a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Art. 23bis/2 wording verified in the Programme Act and in the consolidated KB no. 38 (in force 1 July 2024)."
+    },
+    {
+      "propositionId": "lk-360bef21-eb84-495e-b2e5-418eebb527c7",
+      "inputSha256": "ab96f9ed4da0736bcb3646fdcfb007867a01e30ae7b940db0c2626cbfad7ab1a",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record combines distinct actors and triggers: the employer's duty to arrange prior and periodic assessments (art. VI.2-14, 1°), the occupational physician's determination of individual measures (2°) and extension of surveillance to similarly exposed workers after an abnormality or exceeded biological limit, with repetition of the risk analysis (3°), the worker's information, review and access rights (5° to 7°), and the medical department's forty-year retention of the health file in derogation from art. I.4-89 (art. VI.2-15). Worker access to results is recorded as a condition, which it is not.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e4", "e5", "e6", "e8"],
+          "proposedCorrection": "Split at least into: (a) employer: prior and periodic health assessment while exposure lasts (biomonitoring possible); (b) physician: individual measures and surveillance of similarly exposed workers after an abnormality or exceeded biological limit, with renewed risk analysis; (c) worker rights (information, review, access); (d) art. VI.2-15: department keeps the health file forty years after exposure ends. Link successors.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title speaks only of carcinogen exposure, whereas art. VI.2-14 since 2017 and 2023 covers carcinogenic, mutagenic, reprotoxic agents and agents with endocrine-disrupting properties; the actor text is correct.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Align the title with the agent categories of art. VI.2-14.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ec0f5cff2481a90453a33911",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-10817723deb81a53ce24b859",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de3a89441c9c9081c213697a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aef756fd49661ab3563aaa0f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ab96f9ed4da0736bcb3646fdcfb007867a01e30ae7b940db0c2626cbfad7ab1a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Title VI.2 applies to employers whose workers may be exposed to carcinogenic, mutagenic, reprotoxic or endocrine-disrupting agents, e.g. crystalline silica or diesel exhaust on construction sites.",
+        "blind": true
+      },
+      "notes": "Wording correct; the record bundles seven items of art. VI.2-14 with the art. VI.2-15 retention derogation and several actors."
+    },
+    {
+      "propositionId": "lk-55b655d1-a9f9-4c56-9c17-617d93224ba7",
+      "inputSha256": "805704f373482ccf19539072304ff71e31032514cc8aa87a45bc492fcdf4c42f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "Entry into force (Programme Act art. 77: date fixed by the King, at the latest 1 July 2024; consolidated KB no. 38: in force 1 July 2024), the spent transitional deadline of art. 78 § 1 and the fine of art. 17bis § 1ter (EUR 500 to 4,000, directors jointly liable) are not stated. The second condition (possible extension to other sectors) is an enabling power, not a condition of the obligation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Add in force since 1 July 2024, move the sector-extension clause to limitations and mention art. 17bis § 1ter and the spent art. 78 § 1 transition.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8e9d9e45ea7351d0d4b4997a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f6c836319f6e8f6c5f0ddba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c7e2fe3480e3f5880bc0977",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree fixing the entry into force of Programme Act 2023 chapter (art. 77) - not archived; 1 July 2024 taken from consolidated KB no. 38 notes",
+        "French text of the Programme Act of 22 December 2023 in the Belgian Official Gazette"
+      ],
+      "attestation": {
+        "propositionSha256": "805704f373482ccf19539072304ff71e31032514cc8aa87a45bc492fcdf4c42f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to companies subject to Belgian corporate or non-resident tax that perform art. 30bis § 1, 1°, a) works, which covers Belgian construction companies with working partners.",
+        "blind": true
+      },
+      "notes": "Art. 23bis/1 wording verified in the Programme Act and in the consolidated KB no. 38 (in force 1 July 2024); the RSVZ self-registration power of 11 June 2026 is noted in limitations."
+    },
+    {
+      "propositionId": "lk-87beb1df-83aa-4dc1-ab8b-8edf4a5fd535",
+      "inputSha256": "2e7021c378113963b219477312e67f9995980ce7e9ea97404a396a79d7404121",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Art. VI.3-30 contains two rules with distinct triggers: forty-year retention of the art. VI.3-29 register at the department's head office, and the department's duty to warn the TWW directorate at least three months before ceasing its activities so the directorate can decide on the register's destination. The cessation notice has a different trigger and is independently amendable.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Split the cessation notice into its own record and keep this record to the forty-year retention.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6f9bfd2f974e9dedc6fcd9aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8808cecd99e27bdd8f338f8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3784ba13d733dcb1df145c15",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2e7021c378113963b219477312e67f9995980ce7e9ea97404a396a79d7404121",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Title VI.3 (asbestos) applies to employers whose workers may be exposed to asbestos, notably in demolition and renovation; the retention duty binds the medical surveillance department.",
+        "blind": true
+      },
+      "notes": "Forty-year retention and three-month notice match art. VI.3-30; two triggers combined."
+    },
+    {
+      "propositionId": "lk-9b78df9f-d95e-4981-b399-aa71ee17fcc7",
+      "inputSha256": "f537a4a7f446641919918709fbcd37155e63f6e1e8e2a8f920f4eb77b826c8fa",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "The record joins art. VII.1-49 (health file for each worker under surveillance; thirty-year retention by the medical surveillance department for agents that may cause the art. VII.1-11 infections, in derogation from art. I.4-89) and art. VII.1-51 (the employer must offer vaccination to non-immune workers where the risk analysis shows exposure to agents for which an effective vaccine exists). Different actors (department v. employer), triggers and consequences; the actor text merges them.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Split into (a) art. VII.1-49 health file and thirty-year retention by the department; (b) art. VII.1-51 employer offers vaccination, conditional on the risk analysis showing (possible) exposure to agents with an available effective vaccine and the worker not yet being immune; link art. VII.1-52 (information on hiring and before exposure).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The vaccination trigger (risk analysis shows workers are or may be exposed to agents with an effective vaccine; worker not yet immune) is placed in the action while conditions is empty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "State the risk-analysis and non-immunity conditions explicitly in the successor record.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5eb214faff556db0a27447cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d93a0b286a35991a08a52128",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a5cf78abec58b1bcd51278fb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4d9d480c2a96d2593c6ad8b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-671dc2d07d03b1cb94306e9b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f537a4a7f446641919918709fbcd37155e63f6e1e8e2a8f920f4eb77b826c8fa",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Title VII.1 applies to employers whose risk analysis shows possible exposure to biological agents, which can occur in construction (e.g. sewer works).",
+        "blind": true
+      },
+      "notes": "Two articles with different actors and triggers combined."
+    },
+    {
+      "propositionId": "lk-d0f07ffa-df76-4c30-a0ca-c5223fd30a1b",
+      "inputSha256": "1f30567f5d0fbff91031c57ccba5daef07e360b4b84ee50952adde8961c11c60",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record combines several independently amendable rules with different actors: the default allocation of IP rights and licence to the contracting authority (art. 19 § 1, incl. acquisition of designs, models and emblems, and non-invocability § 2), know-how (art. 20), the contractor's duty to safeguard the authority's rights (art. 23, first paragraph), the contractor's guarantee on photographs and portrait consents (art. 23, third paragraph) and the mutual indemnity of whichever party ignored a third party's rights, capped at the contract amount (art. 23, fourth paragraph). The actor 'Contractors (and contracting authorities)' and the action merge them.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Split into: (a) art. 19 default IP allocation and licence (authority); (b) art. 20 know-how; (c) art. 23, third paragraph, contractor's non-infringement and portrait-consent guarantee (the part relevant to Flie photos); (d) art. 23, fourth paragraph, indemnity by the party that ignored third-party rights, capped at the contract amount unless the documents say otherwise, without prejudice to art. 30 KB classical sectors / art. 38 special sectors. Link successors.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The archived consolidation is updated to 16 September 2024; later amendments were not checked. Arts. 19-23 carry only the 2017 amendments in the archive.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Keep the currency limitation and recheck the Justel consolidation before validation.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4477ef7fd71466da1de0d397",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72f858379ebd54c048069198",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07c143c6f40d39fe27c78851",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1c19927a12833de2901fe94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3f09a888d8c27f78b560df0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69caf12d51d45a23f170f7ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4478b77541cf4ed08354d09",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments to the royal decree of 14 January 2013 after 16 September 2024 (no later consolidation archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "1f30567f5d0fbff91031c57ccba5daef07e360b4b84ee50952adde8961c11c60",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to Belgian construction companies performing public works contracts within the scope of the royal decree of 14 January 2013 (art. 5: estimated amount of at least EUR 30,000, subject to art. 6 exclusions), and only as far as the contract documents do not derogate.",
+        "blind": true
+      },
+      "notes": "Wording of arts. 19, 20 and 23 correctly rendered; the record bundles default IP allocation, know-how, contractor guarantee and mutual indemnity."
+    },
+    {
+      "propositionId": "lk-fdca32d6-5665-49d0-aff7-d1cba01f51fc",
+      "inputSha256": "b7c8652f66f187c81e4888b4cfdac1ade3512dfe3e4d27ac9de17dc1b483653d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 23bis/3 of KB no. 38 (inserted by Programme Act art. 71) was amended by the law of 30 May 2026, art. 144, in force 11 June 2026 (consolidated KB no. 38): the King now determines the conditions and modalities 'of the data processing', and a new paragraph empowers the RSVZ itself to register and update working-partner and helper data in the KBO when the company or self-employed person failed to do so. The record presents the 2023 wording as the current RSVZ rule without this amendment, although its own limitations ask for later amendments to be checked.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "State that art. 23bis/3 was amended with effect from 11 June 2026 (law of 30 May 2026, art. 144, as shown in the consolidated KB no. 38), add the RSVZ power to register missing data itself, and update the condition wording; record the amending law as unread.",
+          "rootCause": "STALE_VERSION"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title attributes RSVZ access to the Code of Economic Law amendment; the access and cross-matching power is in KB no. 38 art. 23bis/3 (Programme Act art. 71), a different instrument. The timing array is empty although all amendments entered into force on 1 July 2024 (Programme Act art. 77; consolidated notes). e1 quotes only 6° while the action also relies on 7° (helper).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e6"],
+          "proposedCorrection": "Reword the title ('Programme Act 2023 amends the Code of Economic Law ... and KB no. 38 gives RSVZ access') or split the art. 71 part; add the 1 July 2024 entry into force; quote 7° as well.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-32de81438d077ea09ae78c5d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05ed469a1c177d64c9678e04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-251a10bf29056645443db409",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1820897ac300fb643116e4ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7043d9dea75fdcabad26bf39",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9456777709dcfcc56f039770",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9a192b1149e2e4c883e550f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c7e2fe3480e3f5880bc0977",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree fixing the entry into force of Programme Act 2023 chapter (art. 77) - not archived; 1 July 2024 taken from consolidated KB no. 38 notes",
+        "French text of the Programme Act of 22 December 2023 in the Belgian Official Gazette",
+        "Law of 30 May 2026 (W 2026-05-30/01), art. 144 - amending act not archived; effect read in consolidated KB no. 38"
+      ],
+      "attestation": {
+        "propositionSha256": "b7c8652f66f187c81e4888b4cfdac1ade3512dfe3e4d27ac9de17dc1b483653d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies and self-employed subcontractors performing art. 30bis works are registered entities whose working partners and helpers are recorded in the KBO under these provisions.",
+        "blind": true
+      },
+      "notes": "CEL amendments (arts. 72-76) correctly described; the RSVZ access provision is KB no. 38 art. 23bis/3, since amended."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.8,
+      "detail": "run once by the orchestrator at 86905295058f173b5e03006be6e2356b38405997 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.2,
+      "detail": "run once by the orchestrator at 86905295058f173b5e03006be6e2356b38405997 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}

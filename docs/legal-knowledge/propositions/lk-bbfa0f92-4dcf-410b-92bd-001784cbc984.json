@@ -1,0 +1,99 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-bbfa0f92-4dcf-410b-92bd-001784cbc984",
+  "kind": "obligation",
+  "title": "Brussels Planning Code art. 175/7 (in force since 1 September 2019): for a project subject to an impact study (annex A projects, art. 175/2), the cost of the study is borne by the applicant, and the contract between the applicant and the consultant must respect the decisions taken by the steering committee under art. 175/5 or by the Government under art. 175/6",
+  "jurisdiction": "BE-BRU",
+  "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "brussels-planning-code-cobat-2004",
+      "sourceSha256": "35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9",
+      "passageId": "p-754fb07bdfe30a1d30ba2061",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De kosten van de effectenstudie komen ten laste van de aanvrager."
+    },
+    {
+      "id": "e2",
+      "sourceId": "brussels-planning-code-cobat-2004",
+      "sourceSha256": "35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9",
+      "passageId": "p-754fb07bdfe30a1d30ba2061",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "In de overeenkomst tussen de aanvrager en de opdrachthouder moeten de beslissingen die overeenkomstig artikel [1 175/5]1, of artikel [1 175/6]1, zijn genomen, worden nageleefd."
+    },
+    {
+      "id": "e3",
+      "sourceId": "brussels-planning-code-cobat-2004",
+      "sourceSha256": "35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9",
+      "passageId": "p-fd21d0f870a35125a2327abb",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Voor de projecten vermeld in bijlage A van dit Wetboek is een effectenstudie vereist."
+    },
+    {
+      "id": "e4",
+      "sourceId": "brussels-planning-code-cobat-2004",
+      "sourceSha256": "35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9",
+      "passageId": "p-754fb07bdfe30a1d30ba2061",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "(1)<Ingevoegd bij ORD 2017-11-30/19, art. 116, 025; Inwerkingtreding : 01-09-2019>"
+    }
+  ],
+  "actor": {
+    "text": "The permit applicant whose project is subject to an impact study.",
+    "evidenceIds": ["e1", "e3"]
+  },
+  "action": {
+    "text": "Bears the cost of the impact study, and must respect, in its contract with the consultant, the decisions of the steering committee (art. 175/5) or the Government (art. 175/6).",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [
+    {
+      "text": "The project is subject to an impact study: projects listed in annex A of the Code (art. 175/2).",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Archived Justel consolidation of the Brussels Planning Code (BWRO/CoBAT, ordinance of 9 April 2004) in Dutch, SHA-256 35ad18cc…, text updated to 27 October 2026; the passages carry no version ID. Whether the quoted wording is still in force on 16 December 2026, later amendments and the equally authentic French text (not archived) were not verified.",
+    "The steering committee's decision (art. 175/5) and the study's minimum contents (art. 175/8) are separate records (same split).",
+    "LR5 improvement 2026-12-16: split from the compound record lk-b0124cbe-1a39-4fda-b0ef-06b14d42c9cf, which two blind Opus initial reviews (run-lr5-opus-w21-e9d2-a and -b) (package lp-e9d22bbacab6ad015033bfa6) found bundled separate rules; this record states the applicant's cost burden and contract duty under art. 175/7. Quotations re-checked against the archived text. The original keeps its text and history.",
+    "The extractor renders the paragraph and degree signs (§, °) and some accented letters as U+FFFD; the quotes keep the extracted characters. Check the original before relying on the exact wording.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "authorityType": "LEGISLATION",
+  "legalValidity": {
+    "verifiedOn": "2026-12-16",
+    "entryIntoForce": {
+      "status": "KNOWN",
+      "value": "2019-09-01",
+      "evidenceIds": ["e4"],
+      "note": "Inserted by ORD 2017-11-30/19, art. 116, per the Justel note."
+    }
+  },
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-b0124cbe-1a39-4fda-b0ef-06b14d42c9cf",
+      "evidenceIds": ["e1"],
+      "note": "Atomic successor: art. 175/7 (applicant bears the cost; contract respects the decisions)."
+    },
+    {
+      "type": "DEPENDS_ON",
+      "target": "lk-d10a5c87-8c07-4a60-9b74-d1321434d7e8",
+      "evidenceIds": ["e2"],
+      "note": "The contract must respect the steering committee's decisions taken under art. 175/5."
+    }
+  ],
+  "review": null
+}

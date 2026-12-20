@@ -1,0 +1,94 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-c44906d9-1436-42f2-8b95-92a145de3ec7",
+  "kind": "reference",
+  "title": "ORES technical requirement, sheet G-04 version 07 (November 2021), operator connection condition, not law: only the low-voltage electrical equipment needed for lighting is allowed in the meter room; it is ATEX and at least IP54, and the room is well lit",
+  "jurisdiction": "BE-WAL",
+  "regulatoryIds": [
+    "REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46",
+    "REG-632154b9-1590-46b5-90ea-d48b126b1246"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "ores-gas-meter-room-g04",
+      "sourceSha256": "63b4f71ded30fb7e64ec5d0519b2268712a3a93572aec12e279b9efc043f4874",
+      "passageId": "p-0074ca14a0f1fada6ebdc238",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Ce document est valable pour un immeuble comprenant au moins 10 logements ou commerces dis-"
+    },
+    {
+      "id": "e2",
+      "sourceId": "ores-gas-meter-room-g04",
+      "sourceSha256": "63b4f71ded30fb7e64ec5d0519b2268712a3a93572aec12e279b9efc043f4874",
+      "passageId": "p-0074ca14a0f1fada6ebdc238",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "tincts et dont le comptage de la consommation de gaz se fait via des compteurs distincts."
+    },
+    {
+      "id": "e3",
+      "sourceId": "ores-gas-meter-room-g04",
+      "sourceSha256": "63b4f71ded30fb7e64ec5d0519b2268712a3a93572aec12e279b9efc043f4874",
+      "passageId": "p-326ac67e985281f9b39e2c44",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Seul le matériel électrique basse tension nécessaire à l’éclairage est admis dans le local. Il doit être ATEX et avoir un"
+    },
+    {
+      "id": "e4",
+      "sourceId": "ores-gas-meter-room-g04",
+      "sourceSha256": "63b4f71ded30fb7e64ec5d0519b2268712a3a93572aec12e279b9efc043f4874",
+      "passageId": "p-326ac67e985281f9b39e2c44",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "indice de protection IP54 au minimum. Le local doit être bien éclairé."
+    }
+  ],
+  "actor": {
+    "text": "ORES, as distribution system operator, sets this as a technical condition for connecting the building's gas meters; the sheet addresses the developer (maître d'ouvrage) who requests the connection.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "action": {
+    "text": "Only the low-voltage electrical equipment needed for lighting is admitted in the room; it is ATEX and has a protection rating of at least IP54; the room is well lit.",
+    "evidenceIds": ["e3", "e4"]
+  },
+  "conditions": [
+    {
+      "text": "Sheet scope (the operator's own wording, not a legal scope): a building with at least 10 distinct dwellings or shops whose gas consumption is metered with separate meters.",
+      "evidenceIds": ["e1", "e2"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "Protection rating at least IP54.",
+      "evidenceIds": ["e4"]
+    }
+  ],
+  "limitations": [
+    "Split in LR5 from lk-881c85ba-575a-4fef-896d-6300ef72825e; passages p-0074ca14a0f1fada6ebdc238 and p-326ac67e985281f9b39e2c44 of sheet G-04.",
+    "Source: ORES (Walloon distribution system operator) technical sheet G-04 'Préparation du local technique pour 10 compteurs et plus', version 07 of November 2021, as archived (SHA-256 63b4f71d…4874; TECHNICAL_SPEC). It applies, as far as it applies at all, to connections to the ORES gas distribution network, not to Flanders, Brussels or other Walloon operators. Whether this version is still the one ORES applies on 16 December 2026 was not verified; ORES may impose other or additional measures.",
+    "Legal force: this is the network operator's technical requirement for connecting to its network, not a legal obligation. The archived ORES gas connection regulation (ores-gas-connection-regulation-2014, as approved by the CWaPE management committee on 24 April 2014; itself an operator document) says that the technical prescriptions of the distribution system operator also apply to that regulation; whether sheet G-04 is such a prescription, and how far it binds a developer through the connection request or contract, is not stated in the archived texts and stays unknown. No law or regulation making G-04 mandatory was identified. Do not present it as a legal duty or retrieve it as one.",
+    "Fire-safety rules for the building as such (federal basic standards of 7 July 1994, regional rules) are separate and were not read for this record.",
+    "For Flie: at most a checklist item an office user could attach to a site's gas connection request; Flie never states that a meter room complies.",
+    "LR5 improvement 2026-12-16: split from lk-881c85ba-575a-4fef-896d-6300ef72825e after two blind Opus initial reviews (run-lr5-opus-w12-5985-a and -b, package lp-59850a9bfec060d375866b53) found it compound and framed as a legal obligation of the developer 'and in practice its contractors'; this record states the electrical equipment and lighting of the room only, as an operator connection requirement (kind 'reference'), drops the contractor inference and states that the requirement's binding force is unknown. Quotations re-checked against the archived sheet.",
+    "Research proposition only, not legal advice and not an executable rule; it does not establish that a company, building, work or person is covered, nor that anyone complies. Empty arrays do not establish the absence of conditions or exceptions."
+  ],
+  "authorityType": "TECHNICAL_SPEC",
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-881c85ba-575a-4fef-896d-6300ef72825e",
+      "evidenceIds": ["e3"],
+      "note": "Atomic successor: the electrical equipment and lighting of the room."
+    }
+  ],
+  "review": null
+}

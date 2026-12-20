@@ -1,0 +1,599 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-85c350137ba32233ebff8e1d",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w15-85c3-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "1cb8ca1542c2c0337434bcfe34f43f3767f77c87",
+  "startedAt": "2026-12-16T12:43:01Z",
+  "completedAt": "2026-12-16T12:45:55Z",
+  "assigned": [
+    "lk-0039a617-357b-4042-8062-0cc9b51403fe",
+    "lk-3691f42e-f556-40b2-a0a9-1c94070b1e29",
+    "lk-619c8837-a564-4965-909c-52318a047e40",
+    "lk-6da8e97e-1165-4022-873b-e67a73a71ffc",
+    "lk-8659edb3-2f01-4f72-ad55-65078dd96266",
+    "lk-985397d7-adcd-46e0-9be8-75e76514e407",
+    "lk-ab054304-95f8-4a0c-bf06-5ed5f10ee800",
+    "lk-c11ee2b7-9c98-4fec-93d2-335594655ebc",
+    "lk-d5c114f0-b082-438b-b34c-d15747e36503",
+    "lk-ea62d999-2c8d-4467-9ac4-79a4b6fcd11d"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0039a617-357b-4042-8062-0cc9b51403fe",
+      "inputSha256": "a4335f55b7af48d0b24df78b887e27d8079c3c2218eb478dc05d1832cfc6ff14",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The record combines the employer ASR scenario 2 guidance, the agency actor rule and long non-operative context on worker applications and Q/S definitions; it is legible but heavier than one rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e8", "e35"],
+          "proposedCorrection": "At the next edit, move the non-operative worker-application context and Q/S definitions to limitations or the related records.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-879fd3386b558db11de6aacb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1d35ac24e49240a85eda1f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64c719cdb0e952b9cd0d51e9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a42a60bcfe9dbc152f0f14db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4119770423d9dea987d8737e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03f9c371ff57b0670446cdde",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5bba7cf68e41e6eaae4606b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deff2d08edc2fe25eacb98e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cbed162168a88bd458e9c8fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-09073563713e41f1113ce950",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "a4335f55b7af48d0b24df78b887e27d8079c3c2218eb478dc05d1832cfc6ff14",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Employers in PC 124 placing workers in economic temporary unemployment must handle ASR scenario 2 and the art. 137 certificate data.",
+        "blind": true
+      },
+      "notes": "Checked against archived RD 25 Nov 1991 arts. 99, 133 (incl. the Flemish-region variant), 137 and 138bis (138bis ref to art. 137 §§1-2 in force 1 Jan 2025) and MD art. 87. Guidance is labelled; binding text stated correctly; d)-only case kept UNKNOWN."
+    },
+    {
+      "propositionId": "lk-3691f42e-f556-40b2-a0a9-1c94070b1e29",
+      "inputSha256": "b451fa92f7aa2682aed7115908870a13a100840500cd5ea99c3f46a5e5f8b4e7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The operative action states the E21 paper control card C3.2A-bouw duties as current worker obligations without a validity end. Under RD 9 July 2024 arts. 2, 6 and 7 (in force 1 Jan 2025) temporarily unemployed workers must meet art. 71 duties electronically; the paper-card regime survived only under the art. 7 §§2-3 transition until 30 June 2025 (at the latest 31 Dec 2025), and only PC 327 is excluded. On 16 Dec 2026 these paper-card duties do not apply to a construction employer; the correction sits only in an exception and limitations.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e9", "e10", "e11", "e13", "e14"],
+          "proposedCorrection": "Bound the action, condition and exception on paper cards to the period before 1 January 2025 (or the end of the art. 7 transition for those who used it) in the title, action and versionEnd, state the current rule as art. 71ter §4 (electronic application, see lk-d5c114f0-b082-438b-b34c-d15747e36503), or supersede this record by that one.",
+          "rootCause": "STALE_VERSION"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The historical paper-card duties had a binding basis in RD art. 71 first paragraph (possession, indelible entries before activity, presentation, transmission), which is archived; the record cites only guidance for them.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Cite RD art. 71 first paragraph as the historical legal basis and keep E21 as guidance.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f19f75b0b9a7b0f32915d0ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-317e39eb9ea6fd7012be9267",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-19e5256b50b51aca19071ddd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-512bd9c3e22b6cf653a665d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a207500da48dcebe32b0579d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65314ef2051f38a3b72de3a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce4dbde25e4ffa6388fe6d64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-812fe9f7a409deebd81e398c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e36fd19f5dd32cc86834555",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "b451fa92f7aa2682aed7115908870a13a100840500cd5ea99c3f46a5e5f8b4e7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction workers on temporary unemployment were subject to the paper C3.2A-bouw card regime before 1 January 2025.",
+        "blind": true
+      },
+      "notes": "Paper-card regime is historical for PC 124; the record needs explicit temporal bounding."
+    },
+    {
+      "propositionId": "lk-619c8837-a564-4965-909c-52318a047e40",
+      "inputSha256": "4eef69ac527b7caf893571b2c75097881048fcc6fdce17f7b2ce54f1903435c6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-030838670f60b112233c3da5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42a4c22da02b9d712d7d5688",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "4eef69ac527b7caf893571b2c75097881048fcc6fdce17f7b2ce54f1903435c6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "SIOD construction checklist examples of temporary-unemployment infringements concern construction employers.",
+        "blind": true
+      },
+      "notes": "Reference to guidance, correctly labelled and quoted; non-exhaustive; no legal claim made."
+    },
+    {
+      "propositionId": "lk-6da8e97e-1165-4022-873b-e67a73a71ffc",
+      "inputSha256": "cbcd27b1d35f0986ea31024c64c91cdbf9c63893eff67bd87fe10f3c9eabb329",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The condition and a limitation say the art. 133 hypotheses are not resolved and were not checked, but RD art. 133 §1 4° a) to d) is archived and in force; the MD art. 87 3° cross-reference is to those cases.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Name the hypotheses as RD art. 133 §1 4° a)-d) (with the ex officio filing by the payment institution for b)/d)-only cases) and drop the stale 'not checked' limitation.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-deff2d08edc2fe25eacb98e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-912127301f9f5b88179381ec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7651352ca4f49745a1861ccb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a184e0c63e53578afa298e08",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03f9c371ff57b0670446cdde",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "cbcd27b1d35f0986ea31024c64c91cdbf9c63893eff67bd87fe10f3c9eabb329",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Temporarily unemployed construction workers apply for benefits with C3.2 forms or the electronic equivalent; the employer supplies the certificate data.",
+        "blind": true
+      },
+      "notes": "MD art. 87 3° and final paragraph read; electronic-transmission exception correctly stated; MD chapter XVI repeal from 1 Jan 2025 correct."
+    },
+    {
+      "propositionId": "lk-8659edb3-2f01-4f72-ad55-65078dd96266",
+      "inputSha256": "df2edc11f06182534c29a4c53ed800e9cccb6b33189c07397d11023962b5eb17",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-88da1d317f85b3d1a10bb0d3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "df2edc11f06182534c29a4c53ed800e9cccb6b33189c07397d11023962b5eb17",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction workers placed in temporary unemployment under the 1978 Act fall within MD art. 34.",
+        "blind": true
+      },
+      "notes": "MD art. 34 wording replaced by Programme Act 18 July 2025 art. 197, in force 1 March 2026; delegation RD art. 59 checked; French text confirms a new three-month period after two weeks' full resumption."
+    },
+    {
+      "propositionId": "lk-985397d7-adcd-46e0-9be8-75e76514e407",
+      "inputSha256": "6f561213ff471ec703de1dd1fd37113b5139b1a06b5dbf1798a5bb9b59949dd8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "The record cites RD art. 118 §3 as the legal basis for revising the calculation base when an art. 133 §1 4° application is required, but omits its third paragraph: the revision does not apply where, cumulatively, the worker resumed work after 30 June 2000 aged at least 45, the earlier base is higher than the last wage, and the application does not follow a voluntary reduction of weekly working time. The T66 guidance also mentions the 45+ choice. The review triggers are therefore stated too broadly.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e13", "e14"],
+          "proposedCorrection": "Add the art. 118 §3 third-paragraph exception (quote from the archived RD) to exceptions, and note the T66 45+ choice as guidance.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The record says the Dutch T66 says 'the same in clear words' as art. 133 §1 4° a). The statute uses an interruption of at least 36 calendar months in benefit receipt; T66 uses more than 36 months without temporary unemployment. The binding text controls; the guidance is not identical.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e15", "e19"],
+          "proposedCorrection": "Say the guidance paraphrase differs (more than 36 months / no temporary unemployment) and that art. 133 §1 4° a) governs.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "explanation": "Wage basis, monthly ceiling, review triggers, apprentice flat rate and the daily min/max table from another RVA page are combined.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e17", "e18"],
+          "proposedCorrection": "Move the daily min/max amounts to a separate record or limitation.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a42cb8f40f594f94bb255e67",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03dbadce8be447883e897db5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7806dc2c2ce4e8daa6f9909",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-812e7d89a3f267fa8b08755e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4119770423d9dea987d8737e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00019d76a3ae26aff251f2b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96f2fd1f660ca49c6a139648",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "6f561213ff471ec703de1dd1fd37113b5139b1a06b5dbf1798a5bb9b59949dd8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Explains the benefit basis of construction workers on temporary unemployment, relevant for employer/fund supplements.",
+        "blind": true
+      },
+      "notes": "RD arts. 111, 113, 114 §6 (as replaced by Programme Act 2025 art. 169, from 1 March 2026), 118 §3 and 133 read."
+    },
+    {
+      "propositionId": "lk-ab054304-95f8-4a0c-bf06-5ed5f10ee800",
+      "inputSha256": "192627de938e37f71ea57d15ea67ca3e73add5c0e575a82099dcffaf24ff6992",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a0e0627ebf739fc0a4dc3ffc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45ec64ecdcf1d9b6961944c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88da1d317f85b3d1a10bb0d3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc3750937ef31ef23af1cefa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e3eec33325796ce02194f1cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f55d861bce5b7cd2f26e957c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "192627de938e37f71ea57d15ea67ca3e73add5c0e575a82099dcffaf24ff6992",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Temporarily unemployed construction workers are within RD arts. 57 and 59 and MD arts. 34-35.",
+        "blind": true
+      },
+      "notes": "RD arts. 57-59 and MD chapter VII arts. 33-38bis read (NL and FR); arts. 36-38 concern fully unemployed persons as stated."
+    },
+    {
+      "propositionId": "lk-c11ee2b7-9c98-4fec-93d2-335594655ebc",
+      "inputSha256": "d2d23db1c2da2d31d63253d444fc98f5b8dddc30d6d67f725953635d831b70e7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-cc3750937ef31ef23af1cefa",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "d2d23db1c2da2d31d63253d444fc98f5b8dddc30d6d67f725953635d831b70e7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to construction workers required to register under MD art. 34.",
+        "blind": true
+      },
+      "notes": "MD art. 35 (in force 1 Sept 2022) quoted correctly; conditional on art. 34."
+    },
+    {
+      "propositionId": "lk-d5c114f0-b082-438b-b34c-d15747e36503",
+      "inputSha256": "6ce3fdbf4470ac1d47620f87c43190099989fad713be87bd4e0493090344c321",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action still leads with E21's 'from the first unemployment day', which art. 71 fifth paragraph displaces for PC 124 workers (duties apply always); the correction appears only in a condition.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e10", "e11"],
+          "proposedCorrection": "Lead the action with art. 71ter §4 and art. 71 fifth paragraph; keep E21's start wording as guidance context only.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "Art. 71ter §2 third paragraph (applied by §4) lets the worker confirm electronically at the earliest on the penultimate working day of the month, with exceptions; art. 71ter §3 (notice when electronic entry is impossible) also applies and the §2 second-paragraph personnel-register exemption does not apply to temporarily unemployed workers.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Add the statutory confirmation timing and the §3 fallback notice, and note that the personnel-register exemption is excluded by §4.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-69425b5636551174b110db5d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23a1eafc9d2c02dcd0e8482a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1fafe2f78a23b33d5b92142d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-19e5256b50b51aca19071ddd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-512bd9c3e22b6cf653a665d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-87c7db0c17cf41ba5492a5b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9751d0a51633fe1f252ccadd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a207500da48dcebe32b0579d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65314ef2051f38a3b72de3a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce4dbde25e4ffa6388fe6d64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-812fe9f7a409deebd81e398c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e36fd19f5dd32cc86834555",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "6ce3fdbf4470ac1d47620f87c43190099989fad713be87bd4e0493090344c321",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction workers on temporary unemployment must meet control duties electronically since 1 January 2025.",
+        "blind": true
+      },
+      "notes": "RD arts. 71 and 71ter §§1-4 and RD/MD of 9 July 2024 arts. 1-7 read; binding text present and correct."
+    },
+    {
+      "propositionId": "lk-ea62d999-2c8d-4467-9ac4-79a4b6fcd11d",
+      "inputSha256": "afa57caeffc090c5c363ecb6b94d077be584a81925b6c42ee6b615117e7aab63",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The record states 60%/65% for every temporarily unemployed worker and that art. 114 §6 makes no distinction, but omits the statutory exceptions in the same article: art. 114 §6 third paragraph (worker receiving the income-guarantee allowance: reference allowance divided by 26) and art. 114 §7 (apprentice whose apprenticeship contract is suspended: the flat amount of art. 124 first paragraph for under-18s; art. 115 not applicable). Apprentices are an E21 category in construction, so the percentages give a wrong amount for them.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e8", "e9"],
+          "proposedCorrection": "Add exceptions quoting art. 114 §6 third paragraph and art. 114 §7 of the archived RD (wording in force from 1 March 2026 under Programme Act 18 July 2025 art. 169), and limit the action to workers other than these.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "Art. 114 as now worded was replaced by Programme Act 18 July 2025 art. 169 with effect from 1 March 2026; the 1 January 2024 start comes from guidance only.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Note the current statutory wording's commencement (1 March 2026) and keep 1 January 2024 as guidance-sourced.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-77a5d4c15cc277916d26ea88",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ecf16a498c0cdbb2d4e503f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03dbadce8be447883e897db5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-52df1ab2bf9c1103f723d2b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00019d76a3ae26aff251f2b4",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "afa57caeffc090c5c363ecb6b94d077be584a81925b6c42ee6b615117e7aab63",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Explains benefit levels of construction workers on temporary unemployment, relevant to supplements.",
+        "blind": true
+      },
+      "notes": "RD art. 114 §§6-7 and annex III nr. 79.2.2 (26.75%) read and confirmed."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.8,
+      "detail": "run once by the orchestrator at 1cb8ca1542c2c0337434bcfe34f43f3767f77c87 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.3,
+      "detail": "run once by the orchestrator at 1cb8ca1542c2c0337434bcfe34f43f3767f77c87 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

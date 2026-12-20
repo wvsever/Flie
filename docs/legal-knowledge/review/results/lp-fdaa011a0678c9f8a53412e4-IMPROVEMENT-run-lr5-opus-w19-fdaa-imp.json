@@ -1,0 +1,450 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-fdaa011a0678c9f8a53412e4",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w19-fdaa-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "56737b2c03c0b5fcdd5035aaef0c069936a91cdf",
+  "startedAt": "2026-12-16T17:49:27Z",
+  "completedAt": "2026-12-16T17:55:33Z",
+  "assigned": [
+    "lk-d0d3230a-93fc-4d61-af26-68042c0197e9",
+    "lk-d51349c2-0acb-4fcc-ab76-850a2ff2b215",
+    "lk-e00f8af6-e41e-43e1-9533-45225bc65b26",
+    "lk-ed9def83-1338-43e6-b900-539fe0271a47",
+    "lk-ef94152b-f3af-4198-bba0-ca99287bef19"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 8218 propositions; no error; no warning for the assigned records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w19/stage-imp/run-lr5-opus-w19-fdaa-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 31
+  },
+  "items": [
+    {
+      "propositionId": "lk-d0d3230a-93fc-4d61-af26-68042c0197e9",
+      "inputSha256": "70ece716873622582bb6e0eabedcd4ef5878644ccde824cc47a93675160ec2ca",
+      "outputSha256": "399b8435fc900b34614537a06f2edc32d4606315c94c39db88d83ab397ef256d",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] VLAREBO art. 21 (version 1494946, in force since 12 February 2024), second paragraph, excludes from the risk-installation concept installations closed before 11 February 1946, temporary installations (DABM art. 5.1.1, 11°), mobile or movable installations (art. 5.1.1, 10°), functional paving with waste on top of existing soil, and installations within remediation works covered by the conformity certificate; the record's exceptions array is empty and the condition only says 'scope and historical rubric exceptions must match'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add an exceptions entry citing VLAREBO art. 21, second paragraph (at least temporary and mobile installations, which matter for construction sites), and name arts. 61/62 as the operative periodic-investigation provisions.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in VLAREBO art. 21 version 1494946 (from 2024-02-12, no end and no future version archived), passage p-b564b7b32e629bfb1133cd69: the second paragraph excludes installations closed before 11 February 1946, temporary (DABM art. 5.1.1, 11°) and mobile or movable (10°) installations or activities, functional paving with distinguishable waste on existing soil, and installations within remediation works whose conformity certificate counts as notification or permit. Added as an exceptions entry (e8, e10-e14) and the art. 21 first-paragraph 1°/2° scope split as a condition. Annex I footnotes (1) and (4) (passage p-4b62adab5e717eb82d53e244, same wording in the consolidated Annex I version 1356683) added: the VLAREM I rubric explanations, remarks and exceptions as in force on 31 May 2015 apply correspondingly. VLAREBO art. 61 (version 1310285, from 2017-02-23, no end; passage p-30d19601cf2c99135f1bf068) is cited as the operative ten-yearly duty for Annex I category B.",
+          "resolutionEvidence": [
+            "p-b564b7b32e629bfb1133cd69",
+            "p-4b62adab5e717eb82d53e244",
+            "p-30d19601cf2c99135f1bf068"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f1] VLAREBO art. 21 (version 1494946, from 12 February 2024), second paragraph, excludes from the risk-installation concept installations closed before 11 February 1946, temporary and mobile installations or activities (DABM art. 5.1.1, 10° and 11°), functional paving with waste and installations covered by a remediation-project conformity certificate; the record's conditions mention only historical rubric exceptions and do not name these instrument-level exclusions, which matter for mobile construction installations.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add to conditions or limitations: 'Not a risk installation where VLAREBO art. 21, second paragraph, applies (closed before 11 February 1946, temporary or mobile installation or activity, functional paving with waste, installation under a remediation-project conformity certificate).'",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in VLAREBO art. 21 version 1494946 (from 2024-02-12, no end and no future version archived), passage p-b564b7b32e629bfb1133cd69: the second paragraph excludes installations closed before 11 February 1946, temporary (DABM art. 5.1.1, 11°) and mobile or movable (10°) installations or activities, functional paving with distinguishable waste on existing soil, and installations within remediation works whose conformity certificate counts as notification or permit. Added as an exceptions entry (e8, e10-e14) and the art. 21 first-paragraph 1°/2° scope split as a condition. Annex I footnotes (1) and (4) (passage p-4b62adab5e717eb82d53e244, same wording in the consolidated Annex I version 1356683) added: the VLAREM I rubric explanations, remarks and exceptions as in force on 31 May 2015 apply correspondingly. VLAREBO art. 61 (version 1310285, from 2017-02-23, no end; passage p-30d19601cf2c99135f1bf068) is cited as the operative ten-yearly duty for Annex I category B.",
+          "resolutionEvidence": [
+            "p-b564b7b32e629bfb1133cd69",
+            "p-4b62adab5e717eb82d53e244",
+            "p-30d19601cf2c99135f1bf068"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3aef641f254c64256eea8db5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (Annex I footnotes (2)-(4) apply its notes and exceptions to the historical rubrics): not archived"
+      ],
+      "notes": "Both blind reviews (PASS, one MINOR each) agree on the substance; per the orchestrator the twin records lk-f62dcc4d and lk-f659e0fc carry the same defect as MAJOR, so the fix follows the wave-18 twin pattern (lk-1516d83e). The classification row (rubric, description, category, legend) was re-verified unchanged; no relationship was added; no duplicate active record for this rubric was found."
+    },
+    {
+      "propositionId": "lk-d51349c2-0acb-4fcc-ab76-850a2ff2b215",
+      "inputSha256": "792ba77bae43bcebab6ff0c48e492fb2508b8784615927e91686f175cd9a6aa9",
+      "outputSha256": "4d97641598a20a18d0a0819520138a6f2939d5e7c9761c3cd5a217d358bf9f98",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] VLAREBO art. 21 (version 1494946, in force since 12 February 2024), second paragraph, excludes from the risk-installation concept installations closed before 11 February 1946, temporary installations (DABM art. 5.1.1, 11°), mobile or movable installations (art. 5.1.1, 10°), functional paving with waste on top of existing soil, and installations within remediation works covered by the conformity certificate; the record's exceptions array is empty and the condition only says 'scope and historical rubric exceptions must match'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add an exceptions entry citing VLAREBO art. 21, second paragraph (at least temporary and mobile installations, which matter for construction sites), and name arts. 61/62 as the operative periodic-investigation provisions.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in VLAREBO art. 21 version 1494946 (from 2024-02-12, no end and no future version archived), passage p-b564b7b32e629bfb1133cd69: the second paragraph excludes installations closed before 11 February 1946, temporary (DABM art. 5.1.1, 11°) and mobile or movable (10°) installations or activities, functional paving with distinguishable waste on existing soil, and installations within remediation works whose conformity certificate counts as notification or permit. Added as an exceptions entry (e8, e10-e14) and the art. 21 first-paragraph 1°/2° scope split as a condition. Annex I footnotes (1) and (4) (passage p-4b62adab5e717eb82d53e244, same wording in the consolidated Annex I version 1356683) added: the VLAREM I rubric explanations, remarks and exceptions as in force on 31 May 2015 apply correspondingly. VLAREBO art. 61 (version 1310285, from 2017-02-23, no end; passage p-30d19601cf2c99135f1bf068) is cited as the operative ten-yearly duty for Annex I category B.",
+          "resolutionEvidence": [
+            "p-b564b7b32e629bfb1133cd69",
+            "p-4b62adab5e717eb82d53e244",
+            "p-30d19601cf2c99135f1bf068"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f1] VLAREBO art. 21 (version 1494946, from 12 February 2024), second paragraph, excludes from the risk-installation concept installations closed before 11 February 1946, temporary and mobile installations or activities (DABM art. 5.1.1, 10° and 11°), functional paving with waste and installations covered by a remediation-project conformity certificate; the record's conditions mention only historical rubric exceptions and do not name these instrument-level exclusions, which matter for mobile construction installations.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add to conditions or limitations: 'Not a risk installation where VLAREBO art. 21, second paragraph, applies (closed before 11 February 1946, temporary or mobile installation or activity, functional paving with waste, installation under a remediation-project conformity certificate).'",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in VLAREBO art. 21 version 1494946 (from 2024-02-12, no end and no future version archived), passage p-b564b7b32e629bfb1133cd69: the second paragraph excludes installations closed before 11 February 1946, temporary (DABM art. 5.1.1, 11°) and mobile or movable (10°) installations or activities, functional paving with distinguishable waste on existing soil, and installations within remediation works whose conformity certificate counts as notification or permit. Added as an exceptions entry (e8, e10-e14) and the art. 21 first-paragraph 1°/2° scope split as a condition. Annex I footnotes (1) and (4) (passage p-4b62adab5e717eb82d53e244, same wording in the consolidated Annex I version 1356683) added: the VLAREM I rubric explanations, remarks and exceptions as in force on 31 May 2015 apply correspondingly. VLAREBO art. 61 (version 1310285, from 2017-02-23, no end; passage p-30d19601cf2c99135f1bf068) is cited as the operative ten-yearly duty for Annex I category B.",
+          "resolutionEvidence": [
+            "p-b564b7b32e629bfb1133cd69",
+            "p-4b62adab5e717eb82d53e244",
+            "p-30d19601cf2c99135f1bf068"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3aef641f254c64256eea8db5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (Annex I footnotes (2)-(4) apply its notes and exceptions to the historical rubrics): not archived",
+        "Flemish decree of 8 May 2009 on the deep subsurface (art. 2, 2°, as in force on 31 May 2015): not archived"
+      ],
+      "notes": "Both blind reviews (PASS, one MINOR each) agree on the substance; per the orchestrator the twin records lk-f62dcc4d and lk-f659e0fc carry the same defect as MAJOR, so the fix follows the wave-18 twin pattern (lk-1516d83e). The classification row (rubric, description, category, legend) was re-verified unchanged; no relationship was added; no duplicate active record for this rubric was found. Footnote (2) also added because the rubric description cites the decree of 8 May 2009, which is not archived; its definition stays unverified."
+    },
+    {
+      "propositionId": "lk-e00f8af6-e41e-43e1-9533-45225bc65b26",
+      "inputSha256": "5c985948d874faade5ff0868a5d87ca157343c1ea299b6333f1ae9f1f6d283d7",
+      "outputSha256": "8374d374540b0545d75dd96fb5ab6f176caffb3f687f86ed3bd9c8ef6766167d",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] VLAREBO art. 21 (version 1494946, in force since 12 February 2024), second paragraph, excludes from the risk-installation concept installations closed before 11 February 1946, temporary installations (DABM art. 5.1.1, 11°), mobile or movable installations (art. 5.1.1, 10°), functional paving with waste on top of existing soil, and installations within remediation works covered by the conformity certificate; the record's exceptions array is empty and the condition only says 'scope and historical rubric exceptions must match'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add an exceptions entry citing VLAREBO art. 21, second paragraph (at least temporary and mobile installations, which matter for construction sites), and name arts. 61/62 as the operative periodic-investigation provisions.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in VLAREBO art. 21 version 1494946 (from 2024-02-12, no end and no future version archived), passage p-b564b7b32e629bfb1133cd69: the second paragraph excludes installations closed before 11 February 1946, temporary (DABM art. 5.1.1, 11°) and mobile or movable (10°) installations or activities, functional paving with distinguishable waste on existing soil, and installations within remediation works whose conformity certificate counts as notification or permit. Added as an exceptions entry (e8, e10-e14) and the art. 21 first-paragraph 1°/2° scope split as a condition. Annex I footnotes (1) and (4) (passage p-4b62adab5e717eb82d53e244, same wording in the consolidated Annex I version 1356683) added: the VLAREM I rubric explanations, remarks and exceptions as in force on 31 May 2015 apply correspondingly. VLAREBO art. 61 (version 1310285, from 2017-02-23, no end; passage p-30d19601cf2c99135f1bf068) is cited as the operative ten-yearly duty for Annex I category B.",
+          "resolutionEvidence": [
+            "p-b564b7b32e629bfb1133cd69",
+            "p-4b62adab5e717eb82d53e244",
+            "p-30d19601cf2c99135f1bf068"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f1] VLAREBO art. 21 (version 1494946, from 12 February 2024), second paragraph, excludes from the risk-installation concept installations closed before 11 February 1946, temporary and mobile installations or activities (DABM art. 5.1.1, 10° and 11°), functional paving with waste and installations covered by a remediation-project conformity certificate; the record's conditions mention only historical rubric exceptions and do not name these instrument-level exclusions, which matter for mobile construction installations.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add to conditions or limitations: 'Not a risk installation where VLAREBO art. 21, second paragraph, applies (closed before 11 February 1946, temporary or mobile installation or activity, functional paving with waste, installation under a remediation-project conformity certificate).'",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in VLAREBO art. 21 version 1494946 (from 2024-02-12, no end and no future version archived), passage p-b564b7b32e629bfb1133cd69: the second paragraph excludes installations closed before 11 February 1946, temporary (DABM art. 5.1.1, 11°) and mobile or movable (10°) installations or activities, functional paving with distinguishable waste on existing soil, and installations within remediation works whose conformity certificate counts as notification or permit. Added as an exceptions entry (e8, e10-e14) and the art. 21 first-paragraph 1°/2° scope split as a condition. Annex I footnotes (1) and (4) (passage p-4b62adab5e717eb82d53e244, same wording in the consolidated Annex I version 1356683) added: the VLAREM I rubric explanations, remarks and exceptions as in force on 31 May 2015 apply correspondingly. VLAREBO art. 61 (version 1310285, from 2017-02-23, no end; passage p-30d19601cf2c99135f1bf068) is cited as the operative ten-yearly duty for Annex I category B.",
+          "resolutionEvidence": [
+            "p-b564b7b32e629bfb1133cd69",
+            "p-4b62adab5e717eb82d53e244",
+            "p-30d19601cf2c99135f1bf068"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6c42be50ae432ae1e943743f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65bea184d5d14c0141525a99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-068d7820ee369a04e469000a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (Annex I footnotes (2)-(4) apply its notes and exceptions to the historical rubrics): not archived"
+      ],
+      "notes": "Both blind reviews (PASS, one MINOR each) agree on the substance; per the orchestrator the twin records lk-f62dcc4d and lk-f659e0fc carry the same defect as MAJOR, so the fix follows the wave-18 twin pattern (lk-1516d83e). The classification row (rubric, description, category, legend) was re-verified unchanged; no relationship was added; no duplicate active record for this rubric was found."
+    },
+    {
+      "propositionId": "lk-ed9def83-1338-43e6-b900-539fe0271a47",
+      "inputSha256": "dd9bb4b182e23e1e80ee85f48cf5b1b7c9821e7dbd8e9c9b5cb25e0a03825f4a",
+      "outputSha256": "cada5ba1597d0c0cc674bb1a61512283e675875b80a0795de369f128184a21e0",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] VLAREBO art. 21 (version 1494946, in force since 12 February 2024), second paragraph, excludes from the risk-installation concept installations closed before 11 February 1946, temporary installations (DABM art. 5.1.1, 11°), mobile or movable installations (art. 5.1.1, 10°), functional paving with waste on top of existing soil, and installations within remediation works covered by the conformity certificate; the record's exceptions array is empty and the condition only says 'scope and historical rubric exceptions must match'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add an exceptions entry citing VLAREBO art. 21, second paragraph (at least temporary and mobile installations, which matter for construction sites), and name arts. 61/62 as the operative periodic-investigation provisions.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in VLAREBO art. 21 version 1494946 (from 2024-02-12, no end and no future version archived), passage p-b564b7b32e629bfb1133cd69: the second paragraph excludes installations closed before 11 February 1946, temporary (DABM art. 5.1.1, 11°) and mobile or movable (10°) installations or activities, functional paving with distinguishable waste on existing soil, and installations within remediation works whose conformity certificate counts as notification or permit. Added as an exceptions entry (e8, e10-e14) and the art. 21 first-paragraph 1°/2° scope split as a condition. Annex I footnotes (1) and (4) (passage p-4b62adab5e717eb82d53e244, same wording in the consolidated Annex I version 1356683) added: the VLAREM I rubric explanations, remarks and exceptions as in force on 31 May 2015 apply correspondingly. VLAREBO art. 62 in the version in force since 2026-12-06 (1553778, passage p-7c728a530bf1d49eef8e78a9; it replaced version 1310286, which ended 2026-12-05) is cited as the operative twenty-yearly duty; it keeps the Annex I 'Categorie' A reference and the twenty-year period and only changes the VLAREM column reference to DABM column 8.",
+          "resolutionEvidence": [
+            "p-b564b7b32e629bfb1133cd69",
+            "p-4b62adab5e717eb82d53e244",
+            "p-7c728a530bf1d49eef8e78a9"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f1] VLAREBO art. 21 (version 1494946, from 12 February 2024), second paragraph, excludes from the risk-installation concept installations closed before 11 February 1946, temporary and mobile installations or activities (DABM art. 5.1.1, 10° and 11°), functional paving with waste and installations covered by a remediation-project conformity certificate; the record's conditions mention only historical rubric exceptions and do not name these instrument-level exclusions, which matter for mobile construction installations.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add to conditions or limitations: 'Not a risk installation where VLAREBO art. 21, second paragraph, applies (closed before 11 February 1946, temporary or mobile installation or activity, functional paving with waste, installation under a remediation-project conformity certificate).'",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in VLAREBO art. 21 version 1494946 (from 2024-02-12, no end and no future version archived), passage p-b564b7b32e629bfb1133cd69: the second paragraph excludes installations closed before 11 February 1946, temporary (DABM art. 5.1.1, 11°) and mobile or movable (10°) installations or activities, functional paving with distinguishable waste on existing soil, and installations within remediation works whose conformity certificate counts as notification or permit. Added as an exceptions entry (e8, e10-e14) and the art. 21 first-paragraph 1°/2° scope split as a condition. Annex I footnotes (1) and (4) (passage p-4b62adab5e717eb82d53e244, same wording in the consolidated Annex I version 1356683) added: the VLAREM I rubric explanations, remarks and exceptions as in force on 31 May 2015 apply correspondingly. VLAREBO art. 62 in the version in force since 2026-12-06 (1553778, passage p-7c728a530bf1d49eef8e78a9; it replaced version 1310286, which ended 2026-12-05) is cited as the operative twenty-yearly duty; it keeps the Annex I 'Categorie' A reference and the twenty-year period and only changes the VLAREM column reference to DABM column 8.",
+          "resolutionEvidence": [
+            "p-b564b7b32e629bfb1133cd69",
+            "p-4b62adab5e717eb82d53e244",
+            "p-7c728a530bf1d49eef8e78a9"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0bb9f624e3c974ca2b55b4a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e114546b40af6dafc01fc0d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-19ec668b8dd7e3f32ed9153f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (Annex I footnotes (2)-(4) apply its notes and exceptions to the historical rubrics): not archived"
+      ],
+      "notes": "Both blind reviews (PASS, one MINOR each) agree on the substance; per the orchestrator the twin records lk-f62dcc4d and lk-f659e0fc carry the same defect as MAJOR, so the fix follows the wave-18 twin pattern (lk-1516d83e). The classification row (rubric, description, category, legend) was re-verified unchanged; no relationship was added; no duplicate active record for this rubric was found."
+    },
+    {
+      "propositionId": "lk-ef94152b-f3af-4198-bba0-ca99287bef19",
+      "inputSha256": "2c4d4f7a92a33cf9cef1b7691a55c1627caade21e91b1ab2f63d32df1eb5142b",
+      "outputSha256": "c57b44f28d95276fcac0b80548530836a0ac7d0dc3a50ca84200d84621135506",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] VLAREBO art. 21 (version 1494946, in force since 12 February 2024), second paragraph, excludes from the risk-installation concept installations closed before 11 February 1946, temporary installations (DABM art. 5.1.1, 11°), mobile or movable installations (art. 5.1.1, 10°), functional paving with waste on top of existing soil, and installations within remediation works covered by the conformity certificate; the record's exceptions array is empty and the condition only says 'scope and historical rubric exceptions must match'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add an exceptions entry citing VLAREBO art. 21, second paragraph (at least temporary and mobile installations, which matter for construction sites), and name arts. 61/62 as the operative periodic-investigation provisions.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in VLAREBO art. 21 version 1494946 (from 2024-02-12, no end and no future version archived), passage p-b564b7b32e629bfb1133cd69: the second paragraph excludes installations closed before 11 February 1946, temporary (DABM art. 5.1.1, 11°) and mobile or movable (10°) installations or activities, functional paving with distinguishable waste on existing soil, and installations within remediation works whose conformity certificate counts as notification or permit. Added as an exceptions entry (e8, e10-e14) and the art. 21 first-paragraph 1°/2° scope split as a condition. Annex I footnotes (1) and (4) (passage p-4b62adab5e717eb82d53e244, same wording in the consolidated Annex I version 1356683) added: the VLAREM I rubric explanations, remarks and exceptions as in force on 31 May 2015 apply correspondingly. Category O has no periodic duty under arts. 61-62; that is stated as a pointer only.",
+          "resolutionEvidence": ["p-b564b7b32e629bfb1133cd69", "p-4b62adab5e717eb82d53e244"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f1] VLAREBO art. 21 (version 1494946, from 12 February 2024), second paragraph, excludes from the risk-installation concept installations closed before 11 February 1946, temporary and mobile installations or activities (DABM art. 5.1.1, 10° and 11°), functional paving with waste and installations covered by a remediation-project conformity certificate; the record's conditions mention only historical rubric exceptions and do not name these instrument-level exclusions, which matter for mobile construction installations.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add to conditions or limitations: 'Not a risk installation where VLAREBO art. 21, second paragraph, applies (closed before 11 February 1946, temporary or mobile installation or activity, functional paving with waste, installation under a remediation-project conformity certificate).'",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in VLAREBO art. 21 version 1494946 (from 2024-02-12, no end and no future version archived), passage p-b564b7b32e629bfb1133cd69: the second paragraph excludes installations closed before 11 February 1946, temporary (DABM art. 5.1.1, 11°) and mobile or movable (10°) installations or activities, functional paving with distinguishable waste on existing soil, and installations within remediation works whose conformity certificate counts as notification or permit. Added as an exceptions entry (e8, e10-e14) and the art. 21 first-paragraph 1°/2° scope split as a condition. Annex I footnotes (1) and (4) (passage p-4b62adab5e717eb82d53e244, same wording in the consolidated Annex I version 1356683) added: the VLAREM I rubric explanations, remarks and exceptions as in force on 31 May 2015 apply correspondingly. Category O has no periodic duty under arts. 61-62; that is stated as a pointer only.",
+          "resolutionEvidence": ["p-b564b7b32e629bfb1133cd69", "p-4b62adab5e717eb82d53e244"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4c26cbbf4b8071721c8ef43e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57d6aa2d8ec269ac464ec189",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e4eade3c2e83b957d11b808d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (Annex I footnotes (2)-(4) apply its notes and exceptions to the historical rubrics): not archived"
+      ],
+      "notes": "Both blind reviews (PASS, one MINOR each) agree on the substance; per the orchestrator the twin records lk-f62dcc4d and lk-f659e0fc carry the same defect as MAJOR, so the fix follows the wave-18 twin pattern (lk-1516d83e). The classification row (rubric, description, category, legend) was re-verified unchanged; no relationship was added; no duplicate active record for this rubric was found."
+    }
+  ]
+}

@@ -1,0 +1,552 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-293f638e940b6c3fb7033550",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w10-293f-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "ae74eaf348e2f29f3ffa4682175cd15d2265f640",
+  "startedAt": "2026-12-16T03:16:48Z",
+  "completedAt": "2026-12-16T03:27:51Z",
+  "assigned": [
+    "lk-7194b290-db3b-4958-a76d-b9f5a94aa089",
+    "lk-d96207e3-47d8-42da-b8e7-db575758c725",
+    "lk-eff63446-0ece-49de-ba12-e35e7a7cf48b",
+    "lk-ff8353eb-d786-4c3f-afae-d46744de8718"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-7194b290-db3b-4958-a76d-b9f5a94aa089",
+      "inputSha256": "75a16f0543345771f63fa89056155b2fcfa81f7c7604c9a9361c8a674b9a8ccc",
+      "outputSha256": "cb62b1edaae696266dcd043adc17649e86eb2716806ff024946a71ad398a7e19",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w10-293f-a f1] The record combines two independently amendable rules of art. 5.47/1: the ministerial subsidy itself (discretionary 'kan', within budget credits, 30% of market rent, 27 years, eligible project types, § 3) and the housing company's application and document duties (§§ 4-6: principle application, final application within five years, permit age, deeds of provisional acceptance, EPCs). They have different modality (entitlement/discretion vs filing obligation) and different triggers; the kind 'obligation' fits only the second.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8", "e9"],
+          "proposedCorrection": "Split into (a) a financial/entitlement record for § 3 (discretionary subsidy within budget credits, 30% of the market rent determined by the agency's estimation model, 27 years counted from the entry into force of the first lease of a dwelling in the project, annual indexation) and (b) an obligation record for §§ 4-6 (documents and deadlines of the principle and final applications through the Projectportaal and the later EPC at construction).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Confirmed in art. 5.47/1 (version 1530695): § 3 grants a discretionary subsidy within budget credits, while §§ 4, 5 and 6 set separate application tracks and an EPC delivery duty with their own triggers. Split into lk-20043840-a06e-4288-8f76-35de90bd680b (§ 3, financial), lk-1538b56c-b665-457d-a475-b8f2539825c1 (§ 4), lk-cc3e35f5-3deb-4298-be9b-2013895a6288 (§ 5) and lk-af8a9495-4132-45eb-a9c0-4722c2601c2d (§ 6); each states scope (Codex art. 4.42 §§ 1 and 4), what is out of scope and the unknown transitional position.",
+          "resolutionEvidence": [
+            "p-8dd752881562e2fb4969e3d2",
+            "p-b2cd5d1f368c7139696587d8",
+            "p-05528fb9d30e33cb8802c28a",
+            "p-68982e5d1b88febc895be375",
+            "p-70446060632a1244e16507da"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus run-lr5-opus-w10-293f-a f2] The six-year maximum age of the permit (§ 4, 3°) applies only to new build, rebuild, partial rebuild or major energy renovation, not to a grondige renovatie; the condition states it for every unbuilt project.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Limit the six-year permit condition to the project types listed in § 4, 3°.",
+          "resolutionNote": "Confirmed: § 4, 3° limits the six-year permit age to new build, rebuild, partial rebuild and major energy renovation; the § 4 successor says so and notes no permit age for a grondige renovatie or for the § 5 track.",
+          "resolutionEvidence": ["p-b2cd5d1f368c7139696587d8", "p-05528fb9d30e33cb8802c28a"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "[Opus run-lr5-opus-w10-293f-a f3] The 27-year term runs from the entry into force of the first lease concluded for a dwelling of the project; the start point is missing.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add the start point of the 27-year term.",
+          "resolutionNote": "The § 3 successor states that the 27 years run from the entry into force of the first lease for a dwelling of the project.",
+          "resolutionEvidence": ["p-8dd752881562e2fb4969e3d2"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w10-293f-b f1] The record joins the substantive subsidy entitlement of art. 5.47/1 § 3 (discretionary ministerial subsidy within budget credits, 30% of market rent, 27 years running from the first lease, project types) with the separate application procedures of § 4 (application in principle for an unbuilt project, then a definitive application within five years), § 5 (direct definitive application for a fully habitable project) and § 6 (EPC at construction). These have different triggers and documents and are independently amendable; e.g. the six-year permit age applies only to the § 4 application in principle and only to new build, rebuild, partial rebuild and major energy renovation, not to the § 5 application or to a grondige renovatie.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e4", "e5", "e7", "e8", "e9"],
+          "proposedCorrection": "Split into (a) the § 3 subsidy entitlement (30% of market rent under the art. 5.111 estimation model, 27 years from the entry into force of the first lease, eligible project types, letting under part 10, within budget credits, annual indexation) and (b) the application documents per track (§ 4 in principle plus definitive application within five years; § 5 completed project; § 6 EPC at construction), stating the six-year permit limit only for the § 4 application in principle and the listed project types.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same as a/f1: split into the § 3 subsidy and one successor per application track (§ 4, § 5) and the § 6 EPC delivery; the six-year permit age is stated only in the § 4 successor and only for the listed project types.",
+          "resolutionEvidence": [
+            "p-8dd752881562e2fb4969e3d2",
+            "p-b2cd5d1f368c7139696587d8",
+            "p-05528fb9d30e33cb8802c28a",
+            "p-68982e5d1b88febc895be375"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "[Opus run-lr5-opus-w10-293f-b f2] The 27-year term runs from the entry into force of the first lease concluded for a dwelling of the project; the record states the term without its start.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add 'counted from the entry into force of the first lease between the housing company and a tenant of a conventioned dwelling of the project'.",
+          "resolutionNote": "Same as a/f3: start of the 27-year term added in the § 3 successor.",
+          "resolutionEvidence": ["p-8dd752881562e2fb4969e3d2"]
+        },
+        {
+          "id": "f6",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w10-293f-b f3] The definitive application under § 4 is filed 'bij het agentschap' without the text naming the Projectportaal; only the application in principle (§ 4) and the § 5 application are expressly made via the Projectportaal.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Say the § 4 application in principle and the § 5 application go through the Projectportaal.",
+          "resolutionNote": "Confirmed: § 4 names the Projectportaal only for the application in principle and § 5 for its application; the definitive § 4 application is filed 'bij het agentschap'. The § 4 successor states this as a condition.",
+          "resolutionEvidence": ["p-b2cd5d1f368c7139696587d8", "p-05528fb9d30e33cb8802c28a"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-604611f2af038687e2c91510",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8dd752881562e2fb4969e3d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b2cd5d1f368c7139696587d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05528fb9d30e33cb8802c28a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68982e5d1b88febc895be375",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe03cd4569d24403cd5ed74b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-04b8d8cab42cd11a3d122b5b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70446060632a1244e16507da",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "successorIds": [
+        "lk-20043840-a06e-4288-8f76-35de90bd680b",
+        "lk-1538b56c-b665-457d-a475-b8f2539825c1",
+        "lk-cc3e35f5-3deb-4298-be9b-2013895a6288",
+        "lk-af8a9495-4132-45eb-a9c0-4722c2601c2d"
+      ],
+      "unreadSources": [
+        "Energiebesluit van 19 november 2010, art. 1.1.1 § 2 (definitions 46/2°, 47/2°, 50°, 110°) and art. 9.2.11 (EPC at construction): not read",
+        "Besluit Vlaamse Codex Wonen art. 5.47/8 (grondige renovatie) and Vlaamse Codex Wonen art. 5.111 (estimation model): not read",
+        "Amending decree producing the version of 26 September 2025 and any transitional provision: not archived separately"
+      ]
+    },
+    {
+      "propositionId": "lk-d96207e3-47d8-42da-b8e7-db575758c725",
+      "inputSha256": "af38e3514d79fe769eafedd1ad8eb9146e6eb012118b6a5b8c37f5c9ca00486c",
+      "outputSha256": "cfa093246718b9743066ed6fa5e35f821a5ba7d97794549f0326861c6d089e74",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w10-293f-a f1] Art. XVI.4 § 3 applies to every undertaking whose consumer dispute is not resolved within a reasonable time under art. XVI.3, not only to undertakings bound to out-of-court resolution: it requires the undertaking to say whether it is bound to or willing to use out-of-court resolution, with the competent entity's details and, if that entity is not qualified, the Consumer Ombudsman Service's details. The title ('An undertaking bound to ... must ... and when a complaint stays unresolved must ...') and the action ('Where it is bound ...') make the § 3 duty depend on being bound, which would wrongly exclude most construction firms that are not bound to any ADR scheme.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Split into (a) the § 1-2 disclosure duty of an undertaking bound to out-of-court resolution (information, entity contact details and website, repeated on its website and in its general terms where applicable) and (b) the § 3 duty of any undertaking, when a consumer dispute is not resolved within a reasonable time under art. XVI.3, to inform the consumer on its own initiative, in writing or on another durable medium, whether it is bound or willing to use out-of-court resolution, naming the competent entity, whether it is qualified and, if not, the Consumer Ombudsman Service's contact details. Keep the § 4 burden of proof as a condition of both.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Confirmed: § 3 addresses 'de onderneming' without the bound-to-ADR condition of § 1 and requires it to say whether it is bound or willing. Split into lk-cbb67386-b115-4279-83b3-a1cab49fe0e4 (§§ 1-2, bound undertaking) and lk-f84bd07f-425d-4b4d-b865-02c48614bf3c (§ 3, any undertaking, with the art. XVI.3 trigger); § 4 proof kept as a condition of both; art. I.19 definitions added.",
+          "resolutionEvidence": [
+            "p-f83418f0ad020a68b910c4bf",
+            "p-dac090bb612c628e4e235156",
+            "p-6665efdb0307821166abeb74"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w10-293f-a f2] The record joins two triggers (being bound to ADR; an unresolved dispute) with different actors' scope; see f1.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e4"],
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Resolved by the split described in a/f1: one trigger per successor.",
+          "resolutionEvidence": ["p-f83418f0ad020a68b910c4bf"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w10-293f-b f1] Art. XVI.4 § 3 applies to every undertaking whose consumer dispute is not resolved within a reasonable time under art. XVI.3, not only to undertakings bound to out-of-court resolution: it must state whether it is bound or willing to use out-of-court resolution, name the competent entity and whether it is qualified, and otherwise give the Consumer Ombudsman's details. The title ('An undertaking bound to ... must say so ... and when a complaint stays unresolved must ...') restricts the § 3 duty to bound undertakings, so a construction firm not bound to ADR would wrongly conclude it owes no written notice.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Split into (a) § 1-2: an undertaking bound to out-of-court resolution informs consumers clearly, with how to obtain details and the qualified entity's contact details and website, repeated where applicable on its website and in its general terms; and (b) § 3: any undertaking, when a consumer dispute is not resolved within a reasonable time under art. XVI.3, on its own initiative gives in writing or on another durable medium the §§ 1-2 information and states whether it is bound or willing to use ADR, with the competent entity, whether it is qualified and, if not, the Consumer Ombudsman's contact details. Keep the § 4 proof duty as a note.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Same as a/f1.",
+          "resolutionEvidence": ["p-f83418f0ad020a68b910c4bf", "p-dac090bb612c628e4e235156"]
+        },
+        {
+          "id": "f4",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "explanation": "[Opus run-lr5-opus-w10-293f-b f2] 'No platform link is owed' after the repeal of Regulation 524/2013 is an inference; the archived Code still cites art. 14. Keep it as a limitation, not a condition.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e10", "e11", "e12"],
+          "proposedCorrection": "Move to limitations and phrase as an interpretation.",
+          "resolutionNote": "The ODR-platform point is now a limitation in both successors, phrased as an interpretation that the archived Code still cites art. 14 of the repealed Regulation.",
+          "resolutionEvidence": ["p-f83418f0ad020a68b910c4bf", "p-751f1b223270e64b59ee7bdb"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dac090bb612c628e4e235156",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f83418f0ad020a68b910c4bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-51a9e6359ff32a10e3ddfc7d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43ff5ea5724839653ba6ff32",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-751f1b223270e64b59ee7bdb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4217a5e6c544dd383cec162f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c6e6bd6be906efe8845d61a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6665efdb0307821166abeb74",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "successorIds": [
+        "lk-cbb67386-b115-4279-83b3-a1cab49fe0e4",
+        "lk-f84bd07f-425d-4b4d-b865-02c48614bf3c"
+      ],
+      "unreadSources": []
+    },
+    {
+      "propositionId": "lk-eff63446-0ece-49de-ba12-e35e7a7cf48b",
+      "inputSha256": "88d40f1e8970eade83209ee5b2084b91e2010a17ead39d77c90befd3b87c68b6",
+      "outputSha256": "c21af0ff288f985f7557073e632c2b27a6429ffe73b43f96f16e31c56cd2d701",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus run-lr5-opus-w10-293f-a f1] The fines are stated as EUR 26-10,000 (level 2) and EUR 26-25,000 (level 3) and the limitations leave the multiplier unchecked. Art. XV.69 applies Book I of the Criminal Code to Code of Economic Law offences, and from 1 September 2026 the new Criminal Code Book I art. 78 § 1 reads a penalty in a special law that is not described as a level 1-8 penalty as a Criminal Code level, and fixes the minimum and maximum fine as the amount in the special law multiplied by 8 (for facts before entry into force, the opdeciemen applicable at the time of the facts). The record therefore misstates the fine range applicable to facts after 1 September 2026 and does not mention the conversion.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e11", "e12"],
+          "proposedCorrection": "State the art. XV.70 amounts as the base amounts and add that, for facts from 1 September 2026, Criminal Code Book I art. 78 § 1 multiplies the minimum and maximum by 8 (EUR 208-80,000 for level 2; EUR 208-200,000 for level 3) and converts the penalty to a Criminal Code level; for earlier facts the opdeciemen of the Act of 5 March 1952 apply. Record as unknown how art. 78 applies to the turnover-based alternative maximum (4% or 6%) and to the Code's own sanction levels.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Confirmed: art. XV.69 applies Book I of the Criminal Code; Criminal Code art. 78 § 1 (in force 1 September 2026 under art. 38 of the Act of 29 February 2024) reads a special-law fine above EUR 25 as level 1 and multiplies the minimum and maximum by 8, opdeciemen for earlier facts. Both successors give the nominal XV.70 amount and this reading (EUR 208-80,000; EUR 208-200,000), with the application to the Code's own level scale and to the turnover ceiling and EUR 2 million cap left unknown, as in the sibling records lk-16c4a987-5270-4fab-9b7c-ac2ec14e8f88 and lk-34df206e-03fe-46a5-a774-3825e0055d61.",
+          "resolutionEvidence": [
+            "p-2c025f9cf55afa75c207eb8e",
+            "p-f0803676ea34e8a468ce19c1",
+            "p-60e437bbe9db01a9118aaf24",
+            "p-bab0aa799dbf90193488db04"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus run-lr5-opus-w10-293f-a f2] Art. XV.78 (level 3 for continuing after refusal or deletion) is a separate sanction rule with its own trigger and is placed as a condition of the XV.77 record; it also omits XV.78, 2° and the sealing measure.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8", "e9", "e10"],
+          "proposedCorrection": "Move art. XV.78 to its own record or mark it clearly as a separate rule.",
+          "resolutionNote": "Art. XV.78 moved to its own successor lk-77c6bebf-408a-40f9-b172-16d5a54fe615 with point 2° and the sealing measure.",
+          "resolutionEvidence": ["p-21ac27d6fb1bbf52375d036e"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w10-293f-b f1] The record combines two penalty articles with different levels and offences (art. XV.77 level 2: unregistered KBO activity or establishment unit, knowingly false KBO request, breaches of arts. III.74-III.77 and III.81; art. XV.78 level 3: activity after refusal or deletion), each independently amendable; XV.78 is placed under 'conditions' although it is a separate offence.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e8"],
+          "proposedCorrection": "Split into separate records for XV.77 (perhaps grouped by KBO registration offences versus information-duty breaches) and XV.78, each linked to the obligation it sanctions.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-aaf46c7f-2408-48af-8de0-a0e24f39813d (art. XV.77) and lk-77c6bebf-408a-40f9-b172-16d5a54fe615 (art. XV.78). Art. XV.77 is kept as one record: one article with one sanction level and one list of offences; points 4° to 6° are now listed.",
+          "resolutionEvidence": ["p-9100c36f23c18fa73bb439f3", "p-21ac27d6fb1bbf52375d036e"]
+        },
+        {
+          "id": "f4",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus run-lr5-opus-w10-293f-b f2] The fine ranges are presented as the applicable amounts (EUR 26-10,000 / 26-25,000) without the general criminal-law reading. From 1 September 2026 Criminal Code Book I art. 78 § 1 (Act of 29 February 2024) governs penalties in special laws not expressed as Criminal Code levels 1-8: a maximum fine above EUR 25 is read as a level-1 penalty and the minimum and maximum special-law amounts are multiplied by 8, while for facts before entry into force the opdeciemen of the Act of 5 March 1952 apply. Art. XV.69 makes Book I of the Criminal Code applicable. The record says only that the surcharge multiplier was not checked, so the amounts are stale/incomplete for facts from 1 September 2026.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e11", "e12"],
+          "proposedCorrection": "State the XV.70 amounts as the base amounts and add: for facts from 1 September 2026, read under Criminal Code art. 78 (amounts x 8, level-1 Criminal Code penalty); for earlier facts, plus opdeciemen; whether the turnover-based ceiling survives the conversion is unknown. Drop the 'not checked' wording.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Same as a/f1; the 'not checked' wording is replaced by the art. 78 reading.",
+          "resolutionEvidence": [
+            "p-2c025f9cf55afa75c207eb8e",
+            "p-f0803676ea34e8a468ce19c1",
+            "p-60e437bbe9db01a9118aaf24",
+            "p-bab0aa799dbf90193488db04"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus run-lr5-opus-w10-293f-b f3] XV.78 2° (continuing a prohibited activity three days after a final judgment) and the sealing measure are omitted.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8"],
+          "resolutionNote": "XV.78, 2° and the sealing measure are in the XV.78 successor.",
+          "resolutionEvidence": ["p-21ac27d6fb1bbf52375d036e"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1ee5255265893412c20fad10",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9100c36f23c18fa73bb439f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21ac27d6fb1bbf52375d036e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e077bc5c3297e02887ebf28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf1b7c17010c3a6f2ba98d78",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b844882c0869616b4a7374e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3212e2bc6c3863da6aea2233",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00b4f282c2ab4d0867afe357",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-409edcbf7e062856dc7ad7db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44641bc4b9ac36fbd24eb59b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60e437bbe9db01a9118aaf24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bab0aa799dbf90193488db04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71dcf1325456ea3fb3f61659",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c025f9cf55afa75c207eb8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "successorIds": [
+        "lk-aaf46c7f-2408-48af-8de0-a0e24f39813d",
+        "lk-77c6bebf-408a-40f9-b172-16d5a54fe615"
+      ],
+      "unreadSources": [
+        "Code of Economic Law arts. III.30, III.32 and III.51: not analysed",
+        "Act of 5 March 1952 on opdeciemen: rates for facts before 1 September 2026 not computed"
+      ]
+    },
+    {
+      "propositionId": "lk-ff8353eb-d786-4c3f-afae-d46744de8718",
+      "inputSha256": "9812ba3a589a57802428158b35651bb4408ba92a325ece574db9adc66ee61f61",
+      "outputSha256": "915b0b410e1038ee7bb3b414b0705a8a48bbb1e6b5b9985d23d95c36a549cb96",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus run-lr5-opus-w10-293f-a f1] Art. VI.71 § 4, 1° also frees the consumer from costs when the enterprise failed to give the withdrawal information of art. VI.64 § 1, 7° and 9°; only the missing-request limb is stated.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add the alternative limb (a) of art. VI.71 § 4, 1°.",
+          "resolutionNote": "Both limbs of art. VI.71 § 4, 1° (missing withdrawal information of VI.64 § 1, 7° and 9°, or no express request) are stated in lk-0b88140c-cf0d-47de-8be1-e70cda6ad6b9.",
+          "resolutionEvidence": ["p-92adad804eed7cc165cff70c"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-lr5-opus-w10-293f-b f1] Art. VI.73, 14° excludes the withdrawal right for off-premises contracts concerning the construction of new buildings and the substantial conversion of existing buildings. For those contracts there is no withdrawal period, so the express-request-on-durable-medium rule of art. VI.65 § 2, second subparagraph, and the no-cost consequence of art. VI.71 § 4 do not bite. This is the core construction case and the record (and its Flie note on recording a private customer's request to start work) omits it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Add an exception: no withdrawal right, hence no express-request requirement or VI.71 § 4 consequence, for off-premises contracts concerning the construction of new buildings and substantial conversion of existing buildings (art. VI.73, 14°); other renovation and repair contracts remain covered.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed: art. VI.73, 14° excludes the withdrawal right for contracts concerning the construction of new buildings and the substantial conversion of existing buildings. The express-request successor states it as an exception (and the urgent-repair exclusion of VI.73, 8°), with the reading that the request regime and VI.71 §§ 3-4 then do not bite; the information and copy successors note that VI.73, 14° does not lift their form duties. 'Substantial conversion' is left undefined.",
+          "resolutionEvidence": ["p-8e598df035314ef254f43f61", "p-19a6cad51a92b5b1c757de61"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w10-293f-b f2] Three independently amendable duties of art. VI.65 (§ 1 information on paper or durable medium; § 2 first subparagraph copy or confirmation of the contract; § 2 second subparagraph express request and acknowledgement before services start in the withdrawal period) are combined with the art. VI.71 § 4 cost consequence of another article.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Split into a VI.65 § 1-2 information/copy record and a record on starting services during the withdrawal period (VI.65 § 2 second subparagraph with the VI.71 §§ 3-4 consequences).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-c5b64db3-ec87-43cd-b5d3-df08ca162007 (§ 1), lk-9137c46e-2ee6-4922-8e1c-fcd1e217c4ca (§ 2, first subparagraph) and lk-0b88140c-cf0d-47de-8be1-e70cda6ad6b9 (§ 2, second subparagraph with the VI.71 §§ 3-4 consequences); each states the chapter 3 exclusions of arts. VI.63/1 and VI.66 and the 2014 and 2022 commencement dates.",
+          "resolutionEvidence": [
+            "p-19a6cad51a92b5b1c757de61",
+            "p-92adad804eed7cc165cff70c",
+            "p-65502869e973baea7c45e924",
+            "p-eb21379f0360e6394b80a747"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus run-lr5-opus-w10-293f-b f3] VI.71 § 4, 1° also frees the consumer from costs where the enterprise failed to give the withdrawal information of art. VI.64 § 1, 7° and 9°; and under § 3 a consumer who made the express request and then withdraws pays a proportionate amount.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "resolutionNote": "Both VI.71 § 4, 1° limbs and the § 3 proportionate payment are stated in the express-request successor.",
+          "resolutionEvidence": ["p-92adad804eed7cc165cff70c"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1573eae39ef6933e42bf803b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-19a6cad51a92b5b1c757de61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb21379f0360e6394b80a747",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-726448d68da9af4d4b143b3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-92adad804eed7cc165cff70c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9705091efaebe8b9f3f9b9b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e598df035314ef254f43f61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef3e957016008f2336def534",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65502869e973baea7c45e924",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "successorIds": [
+        "lk-c5b64db3-ec87-43cd-b5d3-df08ca162007",
+        "lk-9137c46e-2ee6-4922-8e1c-fcd1e217c4ca",
+        "lk-0b88140c-cf0d-47de-8be1-e70cda6ad6b9"
+      ],
+      "unreadSources": [
+        "Code of Economic Law arts. I.1, I.8 (definitions) and VI.68 (extended withdrawal period): not read"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 7768 propositions; no warning for the assigned records or their successors"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "exit 0; 0 errors"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w10/stage-imp/run-lr5-opus-w10-293f-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

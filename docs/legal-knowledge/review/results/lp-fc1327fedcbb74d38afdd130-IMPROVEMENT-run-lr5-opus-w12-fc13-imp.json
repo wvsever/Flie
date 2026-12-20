@@ -1,0 +1,390 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-fc1327fedcbb74d38afdd130",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w12-fc13-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "c9d6ecd569395b2ac4697ad9a3f857b67d3e5915",
+  "startedAt": "2026-12-16T07:10:28Z",
+  "completedAt": "2026-12-16T07:18:28Z",
+  "assigned": [
+    "lk-0c7e4bd4-193e-40b8-ab8c-e782117b38cc",
+    "lk-47ed0478-ac66-4afc-aa97-2d08cd088bc0",
+    "lk-b4b5aa98-98f9-4845-ad8b-2e992222db1f"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0c7e4bd4-193e-40b8-ab8c-e782117b38cc",
+      "inputSha256": "31ccb5c7177e6ed99f554a3ecbfdcedef0554994247bea1fd52be06eb5aace9d",
+      "outputSha256": "913bddb8bef3eee1dcd925b308c47e551e0c12b2cd0644f17567c2dcf2813fc4",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] Every evidence item is the Flemish government web page (guidance); the duty is stated as law from it although the binding texts are archived: Foreign Workers Act art. 12/4 (Flemish Region version), § 1, second to sixth paragraphs, and Flemish Government decree of 7 December 2018 arts. 79/1 (version from 16 October 2026), 79/2 and 79/3. The binding text differs from the page: art. 79/1, 1°, a) requires proof of the right of residence or residence permit of more than three months in the EEA state or Switzerland, not 'valid residence of at least three months'; 1°, c) refers to the foreign institution's document stating its social security legislation stays applicable (with the receipt of its application sufficing at the start of the service), and 2° covers employment with an employer or a user of a service established in Belgium and professional-card activity, with Dimona or Limosa 'in voorkomend geval'. The actor in law is the principal, contractor and intermediate contractor for a direct (sub)contractor belonging to the risk sectors of art. 79/3.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e4", "e5", "e6", "e7", "e8", "e9", "e10"],
+          "proposedCorrection": "Rebase the record on Act art. 12/4 (Flemish Region) and decree arts. 79/1-79/3 as leading evidence, quote the decree's data list per situation in its own wording (residence right or permit of more than three months; foreign social-security document or receipt of its application; Dimona or Limosa where applicable), name the principal, contractor and intermediate contractor as actors, and keep the web page only as guidance in limitations.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Verified: Act art. 12/4 § 1 (Flemish Region, version with notes (4) in force 1 January 2026 and (5) in force 19 July 2026) and decree arts. 79/1 (from 16 October 2026), 79/2 and 79/3 are archived and now lead: actor is the principal, contractor and intermediate contractor whose direct (sub)contractor is in a risk sector; action quotes the art. 79/1 data per situation in its own wording (residence right or permit of more than three months; foreign institution's document; Dimona or Limosa 'in voorkomend geval'); the page is kept as guidance only.",
+          "resolutionEvidence": [
+            "e13",
+            "e14",
+            "e19",
+            "e20",
+            "e21",
+            "e22",
+            "e23",
+            "e24",
+            "e25",
+            "e26",
+            "e28",
+            "p-8c702c801b37e52b62548619",
+            "p-77d8f49baec78312743d6538",
+            "p-72f712f823b504f7509df339"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "[Opus a f2] 'Documents must be present before the works start' comes only from the web page. The Act requires the due diligence 'bij de aanstelling van hun rechtstreekse onderaannemer' (at the appointment of the direct subcontractor); the decree mentions the start of the service only for the alternative of the receipt of the social security document application (art. 79/1, last paragraph). The page's timing is stated as a legal deadline without binding support.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e11"],
+          "proposedCorrection": "State the binding trigger (at the appointment of the direct (sub)contractor, Act art. 12/4 § 1) and the art. 79/1 last-paragraph rule for the receipt; record the page's 'before the works start' only as guidance.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Timing now states the binding trigger 'bij de aanstelling' (Act art. 12/4 § 1, second paragraph, 2°) and the art. 79/1 last-paragraph receipt rule; 'before the works start' is labelled page guidance.",
+          "resolutionEvidence": ["e14", "e27", "e11", "p-8c702c801b37e52b62548619"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f3] Exceptions array is empty although the neighbouring passages (and binding art. 79/3 with art. 30bis § 9 of the Act of 27 June 1969) exclude small works (under EUR 30,000 without subcontractor or under EUR 5,000 with one subcontractor, per the page) and the request-and-report duty of art. 79/2 (report to the Flemish Social Inspection when data are missing) is not mentioned.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the risk-sector limitation and the threshold exclusions from art. 79/3 and its references, or link to the records holding them; mention the art. 79/2 reporting step or link its record.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Risk-sector condition from decree art. 79/3, 1° (with the 16 October 2026 addition of the declaration and § 9 conditions, amendment decree of 4 September 2026 art. 2) added; the § 9 thresholds stay unread and the page's EUR 30,000 / 5,000 figures are named as guidance; the art. 79/2 reporting step is added to timing.",
+          "resolutionEvidence": [
+            "e30",
+            "e31",
+            "e29",
+            "p-d2d85550f04da41c7c3c66ad",
+            "p-3bf9b0d4b847b8a67d89ca2b"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] Every evidence item is the Flemish government web page (guidance), yet the record is an obligation whose action reproduces the page's list. The binding text is archived and in force: Foreign Workers Act art. 12/4 § 1 (Flemish Region version, in force 1 January 2026) and Flemish Government decree of 7 December 2018 art. 79/1 (version from 16 October 2026) and 79/2. It differs from the page: (a) for service provision from an EEA state/Switzerland the decree requires proof of the right of residence or a residence permit of more than three months in that state, not 'at least three months' valid residence'; (b) Limosa proof is required only where the activity is a posting within art. 138 of the Programme Law of 27 December 2006, not 'unless exempt'; (c) the foreign social security certificate may be replaced by the receipt of its application only where the certificate is not present at the start of the service; (d) the decree's second situation covers employment by a Belgium-established employer or user of a service, with Dimona or Limosa 'in voorkomend geval'; (e) the Act requires due diligence 'bij de aanstelling' of the direct (sub)contractor, while 'before the works start' comes from the page only. The limitations note some of this, but the operative fields still state the guidance as law.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Rebase actor, action, conditions and timing on Act art. 12/4 § 1 (Flemish Region) and decree arts. 79/1-79/2 with their own quotes (principal, contractor and intermediate contractor; direct (sub)contractor in a risk sector of art. 79/3; the data per situation as worded in art. 79/1; the receipt rule of its last paragraph; 'bij de aanstelling'). Keep the page only as secondary guidance and mark the page-only elements (e.g. 'before the works start', five-year retention) as guidance.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Same as a/f1: rebased on Act art. 12/4 § 1 and decree arts. 79/1-79/2 with their quotes; Limosa only for a posting within Programme Act art. 138; receipt only where the document is absent at the start of the service; Belgian-employer/user situation as in 79/1, 2°; 'bij de aanstelling' as trigger; page-only elements ('before the works start', authenticity test, five-year retention) marked guidance.",
+          "resolutionEvidence": [
+            "e14",
+            "e19",
+            "e21",
+            "e23",
+            "e26",
+            "e27",
+            "e28",
+            "p-8c702c801b37e52b62548619",
+            "p-77d8f49baec78312743d6538"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f2] Exceptions is empty although the due-diligence duty has binding limits: Act art. 12/4 § 1, last paragraph (Flemish Region, in force 1 January 2026) excludes a principal who is a natural person engaging a contractor for exclusively private purposes; decree art. 79/3, 1° defines the construction risk sector as works of art. 30bis § 1, 1° of the Act of 27 June 1969 'met behoud van de toepassing van de voorwaarden, vermeld in artikel 30bis, §9' (the page's EUR 30,000 / EUR 5,000 thresholds), and the duty applies only where the direct (sub)contractor belongs to a risk sector. A company could apply the duty where it does not apply, or miss that it does.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add exceptions/conditions from Act art. 12/4 § 1 (private-purpose natural-person principal excluded; duty only where the direct contractor is in a risk sector) and decree art. 79/3, 1° (works of art. 30bis § 1, 1°, subject to the art. 30bis § 9 conditions), noting that the § 9 thresholds themselves are in a text not read here.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Exceptions now hold the private natural-person principal exclusion (Act art. 12/4 § 1, last paragraph), the prior-knowledge rule and the receipt rule; conditions hold the risk-sector limitation and decree art. 79/3, 1° (works of art. 30bis § 1, 1°, from 16 October 2026 subject to the declaration and § 9 conditions; before that without them). The § 9 thresholds stay unread.",
+          "resolutionEvidence": [
+            "e16",
+            "e15",
+            "e27",
+            "e14",
+            "e30",
+            "e31",
+            "p-17de30dafa592b7fe1c5fd10",
+            "p-d2d85550f04da41c7c3c66ad"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a238f423b0536478a5aa5230",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-433c767615bfc25c251aabfd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d585e418e35e2c84c2c4023e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef676b2ea64de4f81607ef58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7d5f3c68138073aadf9aa48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f95bd1ddaefa0ebb428c49dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3a4c5eb5badcd45fcf4789a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13db2417f640c3b6fba77605",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-634a153e1d0b03d9ec88ec35",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78fbcd76e7e7ca52d4a9e20e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f96f22644bdd902bb6d1be4d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 27 June 1969 art. 30bis § 9 and its implementing decrees (thresholds referred to by decree art. 79/3, 1°)",
+        "Flemish decree of 27 June 2025 (known only through the Justel consolidation of the Act)",
+        "Brussels and Walloon chain-liability rules (not examined)"
+      ],
+      "notes": "Rebased on Act of 30 April 1999 art. 12/4 § 1 (Flemish Region) and decree of 7 December 2018 arts. 79/1-79/3; Vlaanderen.be page kept as guidance only; exceptions and risk-sector condition added; review set to null."
+    },
+    {
+      "propositionId": "lk-47ed0478-ac66-4afc-aa97-2d08cd088bc0",
+      "inputSha256": "344ad6009b9fa0f93518ec0952aef84246a1d6290fb1d72bf4a14a312e8b72dc",
+      "outputSha256": "823123ca8ba7068752459088f03f65dc203f6a3562f7c86c407a5590d98f358c",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f1] The record presents SSC.11 as applying to any employee or self-employed person posted between Belgium and the UK, but the TCA's own scope provisions limit the Protocol: art. 489(1) applies it only to persons legally residing in a Member State or the United Kingdom, and art. 490 only to situations between one or more Member States and the UK (not purely internal ones). For a construction company posting third-country nationals this legal-residence condition is material and is omitted.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e5"],
+          "proposedCorrection": "Add as conditions TCA art. 489(1) (legal residence in a Member State or the UK) and art. 490 (cross-border situations between Member States and the UK), citing the archived consolidation passages of Heading Four Title I.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified TCA art. 489(1) and art. 490(1)-(2) in the archived consolidation and added them as the first condition (legal residence; cross-border situations only).",
+          "resolutionEvidence": [
+            "e14",
+            "e15",
+            "e16",
+            "p-1c9a25ec4cbe51e9849058ac",
+            "p-252edc0d5b1e411233d2ca45"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus a f2] The limitation says the Withdrawal Agreement is not archived; it is archived (eu-uk-withdrawal-agreement-2020). Persons in a cross-border situation at the end of the transition period remain under its Part Two Title III rather than the Protocol; the limitation should point to it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Replace 'not archived' by a reference to the archived Withdrawal Agreement and state that persons covered by its Part Two Title III fall under that regime.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "The Withdrawal Agreement is archived (eu-uk-withdrawal-agreement-2020); the limitation is corrected and an exception cites arts. 30(2) and 31(1) of Part Two, Title III, noting that the TCA text read does not itself state how the regimes interact.",
+          "resolutionEvidence": [
+            "e17",
+            "e18",
+            "p-b63506483f286fafb0aa698d",
+            "p-cae00c84c9661a6b2ccdc6f3"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9abec6e7bd7703c160a6a06b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-676dfe51b2609f38befaa07f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-549a2613ae7da64a34c653d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78f8ae2b05674944bfcf93ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1beef7e60270d8b898018cb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5553230904e7b504df9150b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-565bdec9d93e0daf0b056752",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c64cb0300239955d89aa40c9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Specialised Committee Decision No 1/2021 (Annex SSC-8 update) as separately published",
+        "EUR-Lex consolidation of the TCA of 1 January 2027 (not archived)"
+      ],
+      "notes": "Added TCA arts. 489(1) and 490 scope conditions and the Withdrawal Agreement Title III exception; corrected the 'not archived' limitation; review set to null."
+    },
+    {
+      "propositionId": "lk-b4b5aa98-98f9-4845-ad8b-2e992222db1f",
+      "inputSha256": "e648a54c6fb8094dceffb5f88013c00ffee82ac63a49f97e44f4f959ef7dbb54",
+      "outputSha256": "288750558ad0faabfc4fa8a0525e3516ac22cd5179b619f4ff80aacee4f43678",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus a f1] Art. 5 § 4 (category recognition includes other categories three classes lower, e.g. D includes E and G) and the other § 2 and § 3 inclusions (B-B1, C-C1, C-C5, E-E1, F-F2, E1-C1, P2-P1/P3/S1) are not mentioned; the record lists only examples, which the title signals with 'e.g.'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the § 4 cross-category inclusions at three classes lower, at least for D (E and G), or state that only examples are given.",
+          "resolutionNote": "Successor lk-d503fbef lists every § 2-4 inclusion, including the § 4 cross-category inclusions three classes lower (B: A, E, G; C: G; D: E, G; E: D, G).",
+          "resolutionEvidence": ["p-b0475991d20727321c4f6f28"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] One record combines (1) the classification of works into categories and subcategories (art. 4), (2) which recognitions include other (sub)categories (art. 5 §§ 2-5), (3) the permission to perform complementary works of another (sub)category unless the specifications say otherwise (art. 5 § 6) and (4) the rule for classifying a mixed contract by its largest price share and the bidder's recognition in only one of several equal categories (art. 5 § 7). These have different actors (Minister/authority, contractor, contracting authority) and consequences and are independently amendable; the 'definition' kind fits only (1).",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Split into: a definition of the categories/subcategories (art. 4, with the Minister's power to specify them); a rule on included recognitions (art. 5 §§ 2-5, listing all inclusions, including § 4 cross-category inclusions at three classes lower, and the provisional-recognition exclusion); a permission for complementary works (art. 5 § 6); and a classification rule for mixed contracts (art. 5 § 7). Retain this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into four atomic successors as proposed: lk-179c31cc (art. 4 definition, with the Minister's specification), lk-d503fbef (art. 5 §§ 1-5 inclusions with the provisional-recognition exclusion), lk-439671e0 (art. 5 § 6 complementary works, unless the specifications say otherwise) and lk-674bdbbf (art. 5 § 7 mixed contracts); each has a SPLIT_FROM edge and the original is SPLIT.",
+          "resolutionEvidence": ["p-85ea68078574425bbafe21d2", "p-b0475991d20727321c4f6f28"]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus b f2] The inclusion list gives only examples; art. 5 § 4 (e.g. D includes E and G three classes lower) and the other § 2 inclusions are not stated, so the title's 'except as listed' cannot be checked from the record.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "List all inclusions of art. 5 §§ 2-4 in the successor record.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same as a/f1: all inclusions of §§ 2-4 listed in successor lk-d503fbef.",
+          "resolutionEvidence": ["p-b0475991d20727321c4f6f28"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-328b055768ac116ca7d63218",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85ea68078574425bbafe21d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e944906e54cb2543939638b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-335e54240ac92ba2409639a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7bb3664b2bfbfea8c5a2a3b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e63a032f929af840b4ffe0d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b0475991d20727321c4f6f28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c57399be7bde42f5907c3027",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Ministerial specification of the categories and subcategories (art. 4, 'door de Minister nader worden bepaald')"
+      ],
+      "notes": "LR5 improvement 2026-12-16: split into lk-179c31cc (art. 4), lk-d503fbef (art. 5 §§ 1-5), lk-439671e0 (art. 5 § 6) and lk-674bdbbf (art. 5 § 7); original kept as SPLIT with a dated limitation; review set to null.",
+      "successorIds": [
+        "lk-179c31cc-632e-4450-b034-90f2ee0ca8ba",
+        "lk-d503fbef-5ad6-4c33-9ad7-39c73ec1d823",
+        "lk-439671e0-d0e5-4b78-9545-22cec7548306",
+        "lk-674bdbbf-d294-497f-ad2c-d9bd0db1e300"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; no error and no warning for the assigned records or their successors"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "exit 0"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w12/stage-imp/run-lr5-opus-w12-fc13-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 42
+  }
+}

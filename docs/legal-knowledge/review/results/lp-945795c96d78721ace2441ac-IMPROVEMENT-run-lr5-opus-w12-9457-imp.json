@@ -1,0 +1,254 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-945795c96d78721ace2441ac",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w12-9457-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "c9d6ecd569395b2ac4697ad9a3f857b67d3e5915",
+  "startedAt": "2026-12-16T07:10:27Z",
+  "completedAt": "2026-12-16T07:14:20Z",
+  "assigned": [
+    "lk-117a0f69-e9a0-4bcc-b968-2650d1b4a468",
+    "lk-2542192b-616d-48ce-aa0a-c893107bb971"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-117a0f69-e9a0-4bcc-b968-2650d1b4a468",
+      "inputSha256": "0b31eeac106308debbfdf01f7e15833e3e28fc2754278da1e5e09940e3ebeb34",
+      "outputSha256": "77613f3be1e365584f269766512bd275e4fc96583316fab43d3e7c63c2fbceb8",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus a f1] The record states the penalty as 6 months to 3 years and/or EUR 600-6,000 without any effective period. Flemish art. 16 applies Book 1 of the Criminal Code to these offences, and from 1 September 2026 (Act of 29 February 2024, art. 38) the new Criminal Code art. 78 reads a special-law penalty with a maximum of one to three years' imprisonment as a level-2 penalty, multiplies the special-law fine amounts by 8 (with surcharges applying only to facts before entry into force) and changes attempt and mitigating-circumstance rules. The quantity therefore reflects only the pre-1 September 2026 reading and is stale for current facts.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Keep the Flemish nominal amounts as the text of art. 12/1, but add a timing entry and limitation: for facts from 1 September 2026 the penalty is read under Criminal Code Book I art. 78 (criminal-code-book-1-introduction-act-2024-02-29, art. 78 §1 7° and second paragraph): level-2 penalty, fine range = nominal amount x 8; for earlier facts the nominal amounts are increased by the surcharges in force at the time. Cite art. 16_VLAAMS_GEWEST as the link applying Book 1.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Verified: Flemish art. 16 applies Book 1; Criminal Code art. 78, §1, 7° reads a maximum of one to three years as level 2, second paragraph multiplies special-law fines by 8 except for facts before entry into force (then opdeciemen), §6 caps at the special-law penalty; art. 38 sets entry into force on 1 September 2026. Added quantities and timing with these readings; the nominal amounts are labelled as statutory, not payable; how the 100x cap combines with x8 is stated as unknown.",
+          "resolutionEvidence": [
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "p-2c025f9cf55afa75c207eb8e",
+            "p-f0803676ea34e8a468ce19c1"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus a f2] Flemish art. 14 (doubling of the maximum on recidivism within five years) and art. 12/1, §2 (special confiscation) are not mentioned.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Mention art. 14_VLAAMS_GEWEST recidivism doubling and the confiscation of art. 12/1, §2 in limitations.",
+          "resolutionNote": "Added Flemish art. 14 (doubling on recidivism within five years) and art. 12/1, §2 (special confiscation) to the quantities.",
+          "resolutionEvidence": ["e11", "e12"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus b f1] The record states the fine as EUR 600 to 6,000 with no reading rule. Flemish art. 16 of the Act makes Book 1 of the Criminal Code applicable, and from 1 September 2026 the new Criminal Code Book 1 art. 78 (Act of 29 February 2024, archived) reads a special-law penalty of up to three years' imprisonment as a level 2 penalty and multiplies the statutory fine amounts by 8 (EUR 4,800 to 48,000 per foreign national, subject to the 100x cap), except for facts before its entry into force, where the criminal surcharges (opdeciemen) of the Act of 5 March 1952 apply. Stating the nominal amounts as the payable fine understates the exposure eightfold and the record is silent on the in-force reading.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Keep the statutory text but add to quantities/timing: amounts are nominal; for facts from 1 September 2026 read under Criminal Code Book 1 art. 78 (level 2 penalty; fine x8 = EUR 4,800-48,000 per foreign national before the 100x cap); for earlier facts the opdeciemen of the Act of 5 March 1952 apply. Cite the archived criminal-code-book-1-introduction-act-2024-02-29 and Flemish art. 16 of the Act.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Same fix as a/f1: level-2 reading, fine x8 (EUR 4,800-48,000 per foreign national) from 1 September 2026, surcharges for earlier facts; the combination with the 100x cap is left unknown rather than guessed.",
+          "resolutionEvidence": [
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "p-2c025f9cf55afa75c207eb8e"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus b f2] Flemish art. 14 of the Act allows the maximum penalty of arts. 12 to 12/4 to be doubled for a repeat offence within five years; not mentioned.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a limitation noting Flemish art. 14 (recidivism within five years: maximum doubled).",
+          "resolutionNote": "Added Flemish art. 14 recidivism doubling.",
+          "resolutionEvidence": ["e11", "p-abdea403be94c5b826efaefa"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a1fd2f9dda44f223e287c4cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f6cd773b23bae6b9ca9835e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-abdea403be94c5b826efaefa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a6e1377e8647755f16c613a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c025f9cf55afa75c207eb8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgisch Staatsblad authentic publications (Justel/Codex consolidations read instead)",
+        "Act of 30 April 1999 arts. 12/5 and 12/6 (additional penalties) not analysed",
+        "Criminal Code Book I art. 36 (level-2 penalty ranges) not quoted in this record"
+      ],
+      "notes": "Findings verified against the archived texts and resolved; formal review set to null for re-review."
+    },
+    {
+      "propositionId": "lk-2542192b-616d-48ce-aa0a-c893107bb971",
+      "inputSha256": "c66e62d12ac31e81a527f414b12256b25fb10f27df7a046bb4cbc2b9092e08ec",
+      "outputSha256": "a3d23425ad8ff2651be5e32f2565c1f7b4607b8d42ad2e7e0f882acabd9bc04f",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing/1",
+          "explanation": "[Opus a f1] The record presents the art. 6 wording as taking effect on 1 January 2026, but the archived consolidated Act (foreign-workers-act-1999, art. 12/4_VLAAMS_GEWEST footnote 4 and the 'toekomstig recht' version) shows that art. 12/4, §1, second paragraph, 2° was replaced by the Flemish decree of 27 June 2025 (DVR 2025-06-27/09, art. 3) with effect from the same date, 1 January 2026, and amended again by the decree of 19 June 2026 (art. 2, from 19 July 2026). Under that wording the due-diligence condition applies only when the direct contractor or subcontractor belongs to the risk sectors or activities, the principal is added and a natural-person principal acting for private purposes is excluded. The 2023 wording of 2° (due diligence regardless of sector) therefore never applied as such; only the reason for the principal's addition is noted in the actor text.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e12", "e13"],
+          "proposedCorrection": "Add a timing entry and limitation: the 2023 wording of art. 12/4, §1, second paragraph, 2° was replaced with effect from 1 January 2026 by the decree of 27 June 2025 (not archived; known from the Justel consolidated Act), which limits due diligence to risk-sector direct (sub)contractors, adds the principal and excludes private natural-person principals; the decree of 19 June 2026 added 'or activities' and the power to set extra conditions (from 19 July 2026). Point to the consolidated art. 12/4 record for the rule in force.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived Justel consolidation: art. 12/4_VLAAMS_GEWEST 'TOEKOMSTIG RECHT' shows §1, second paragraph, 2° replaced by DVR 2025-06-27/09, art. 3 (in force 1 January 2026; due diligence only if the direct (sub)contractor belongs to the risk sectors, principal added, private natural-person principals excluded) and amended by DVR 2026-06-19/09, art. 2 (or -activities; extra conditions; 19 July 2026). Added a timing entry and limitation; the decree of 27 June 2025 is stated as not archived; the record now says it describes the amendment, not the rule in force.",
+          "resolutionEvidence": [
+            "e17",
+            "e18",
+            "e19",
+            "e20",
+            "e21",
+            "p-8c702c801b37e52b62548619",
+            "p-17de30dafa592b7fe1c5fd10"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f2] Art. 6 also extends the predicate offences to art. 12/1, §1 and to self-employed foreign nationals (art. 22, 1° of the decree of 15 October 2021), keeps liability where the party knew in advance, allows proof of knowledge by any means and multiplies the fine; the action omits these.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "List these changes briefly in the action or limitations.",
+          "resolutionNote": "Action now lists the extension of predicate offences (art. 12/1, §1 and art. 22, 1° of the 2021 decree), liability despite the conditions where the party knew beforehand, proof by any means and the per-worker fine.",
+          "resolutionEvidence": ["e14", "e15", "e16"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] Art. 12/4, §1, second paragraph, 2° as inserted by art. 6 was replaced by the decree of 27 June 2025 (art. 3; Justel marker in force 1 January 2026, shown as 'toekomstig recht') and amended by the archived decree of 19 June 2026 (art. 2; Justel in force 19 July 2026). In that version the due-diligence condition applies only where the direct (sub)contractor belongs to the risk sectors or activities the Flemish Government sets, the principal is added, private-purpose natural-person principals are excluded and the report is made in the manner the Government sets. Art. 6 itself entered into force only on 1 January 2026, the same day, so the 2023 wording the record presents as the operative rule (due diligence for every direct subcontractor) may never have applied unchanged. The record mentions only the principal addition.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e12", "e13"],
+          "proposedCorrection": "Add to timing/limitations: the 2023 second paragraph, 2° was replaced by the decree of 27 June 2025 (not archived; Justel: from 1 January 2026) and amended by the decree of 19 June 2026 (archived, art. 2), limiting due diligence to risk sectors or activities set by the Flemish Government (arts. 79/1-79/3 of the government decree of 7 December 2018) and adding the principal; point readers to the consolidated art. 12/4 record for the operative rule and state the overlap on 1 January 2026 as unresolved where Justel's 'future law' label leaves the date uncertain.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Same fix as a/f1; the overlap on 1 January 2026 and Justel's 'future law' label are stated, with doubt whether the 2023 wording of 2° ever applied.",
+          "resolutionEvidence": ["e17", "e18", "e19", "e20", "e21", "p-8c702c801b37e52b62548619"]
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b f2] Art. 6, 1°, 4° and 5° also extend the predicate offences in §§1-3 to art. 12/1, §1 of the Act and art. 22, 1° of the decree of 15 October 2021 (foreign self-employed), and let inspectors prove knowledge by any means instead of the art. 12/7 notification; the summary omits these changes.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Mention the extension of predicate offences and the change in proof of knowledge, or state that the record covers only art. 6, 2° and 3°.",
+          "resolutionNote": "Same as a/f2.",
+          "resolutionEvidence": ["e14", "e15", "e16", "p-0724e43c5aaba6361f3440eb"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0724e43c5aaba6361f3440eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4850a00d0dfa9caa77eaaab2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c607e6fe65e626959511db39",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dfcdc5f09b1e6b0f24f24440",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-84d487f67eab8f1fb546a962",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c7a94324071413467302c5e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c702c801b37e52b62548619",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17de30dafa592b7fe1c5fd10",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgisch Staatsblad authentic publications (Justel/Codex consolidations read instead)",
+        "Flemish decree of 27 June 2025 (DVR 2025-06-27/09) - not archived; read only via the Justel consolidated Act"
+      ],
+      "notes": "Findings verified against the archived texts and resolved; formal review set to null for re-review."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; no warning for the assigned records"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}

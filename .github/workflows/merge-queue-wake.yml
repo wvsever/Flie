@@ -12,7 +12,9 @@ name: Flie merge queue wake-up
 # Labels written by the queue (workflow token) start no workflow.
 on:
   pull_request:
-    types: [labeled, unlabeled, ready_for_review, converted_to_draft, reopened]
+    types: [labeled, unlabeled, ready_for_review, converted_to_draft, reopened, synchronize]
+  pull_request_review:
+    types: [submitted, dismissed]
   workflow_run:
     workflows: [CI]
     types: [completed]
@@ -23,12 +25,19 @@ jobs:
   wake:
     if: >-
       (github.event_name == 'workflow_run' && github.event.workflow_run.head_repository.full_name == github.repository) ||
+      (github.event_name == 'pull_request_review' && github.event.pull_request.base.ref == 'main' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      contains(github.event.pull_request.labels.*.name, 'queue:ready') &&
+      github.event.pull_request.draft == false) ||
       (github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'main' &&
       github.event.pull_request.head.repo.full_name == github.repository && (
         ((github.event.action == 'labeled' || github.event.action == 'unlabeled') &&
-          (github.event.label.name == 'queue:ready' || github.event.label.name == 'queue:priority')) ||
+          (github.event.label.name == 'queue:ready' || ((github.event.label.name == 'queue:priority' ||
+            (github.event.action == 'unlabeled' && github.event.label.name == 'queue:blocked')) &&
+            contains(github.event.pull_request.labels.*.name, 'queue:ready')))) ||
         ((github.event.action == 'ready_for_review' || github.event.action == 'converted_to_draft' ||
-          github.event.action == 'reopened') && contains(github.event.pull_request.labels.*.name, 'queue:ready'))))
+          github.event.action == 'reopened' || github.event.action == 'synchronize') &&
+          contains(github.event.pull_request.labels.*.name, 'queue:ready'))))
     # Only relevant jobs enter this group; keep the active router running. A
     # replacement pending router re-reads the whole durable queue.
     concurrency:
@@ -44,15 +53,34 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           EVENT: ${{ github.event_name }}
+          CI_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          CI_HEAD: ${{ github.event.workflow_run.head_sha }}
         run: |
           set -euo pipefail
           # Never trust a stale cached event: read queue membership from GitHub.
           # An unrelated CI completion must not start a worker when there is no work.
           if [[ "$EVENT" == workflow_run ]]; then
-            if members=$(gh api --paginate "repos/${GITHUB_REPOSITORY}/pulls?state=open&base=main&per_page=100" --jq '.[] | select((.draft == false and any(.labels[]; .name == "queue:ready")) or (.head.ref | startswith("merge-queue/group/"))) | .number'); then
+            if members=$(gh api --paginate "repos/${GITHUB_REPOSITORY}/pulls?state=open&base=main&per_page=100" --jq '.[] | select((.draft == false and any(.labels[]; .name == "queue:ready")) or (.head.ref | startswith("merge-queue/group/"))) | [.head.ref, .head.sha] | @tsv'); then
               if [[ -z "$members" ]]; then
                 echo "No queued PR or integration group."
                 exit 0
+              fi
+              # Ignore unrelated or superseded source CI. Main completion still
+              # wakes a nonempty queue; incomplete event data fails open.
+              if [[ -n "$CI_BRANCH" && "$CI_BRANCH" != main && "$CI_HEAD" =~ ^[0-9a-f]{40}$ ]]; then
+                matched=false
+                complete=true
+                while IFS=$'\t' read -r branch sha; do
+                  if [[ -z "$branch" || ! "$sha" =~ ^[0-9a-f]{40}$ ]]; then
+                    complete=false
+                  elif [[ "$branch" == "$CI_BRANCH" && "$sha" == "$CI_HEAD" ]]; then
+                    matched=true
+                  fi
+                done <<<"$members"
+                if [[ "$complete" == true && "$matched" == false ]]; then
+                  echo "CI completion is not for a current queued head."
+                  exit 0
+                fi
               fi
             fi
           fi

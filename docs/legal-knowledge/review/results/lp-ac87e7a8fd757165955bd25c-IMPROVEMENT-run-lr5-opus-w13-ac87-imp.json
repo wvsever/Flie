@@ -1,0 +1,936 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ac87e7a8fd757165955bd25c",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w13-ac87-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "6b963f0648b0bee510f7d5fe94d3ba97b39fbf66",
+  "startedAt": "2026-12-16T08:23:44Z",
+  "completedAt": "2026-12-16T08:36:04Z",
+  "assigned": [
+    "lk-0393a23b-7f1b-493c-850a-2df217395d3d",
+    "lk-0d20bd67-a5a6-449a-b193-8618cb802d34",
+    "lk-39faef93-3381-4c7b-913d-b8d620f0baeb",
+    "lk-4bde2fc1-593a-466c-8eb6-6e8ba4f6f8b7",
+    "lk-d9e9f59b-ccab-489b-a71f-905a9bbcb03b"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0393a23b-7f1b-493c-850a-2df217395d3d",
+      "inputSha256": "6b67af113187b419a5da29f8d142ee6c218a17874a04e5d649fa48dbc30d365c",
+      "outputSha256": "05cc9db9e367ed8deed78a06cc61c74da4825f4b5ebe06683100cbec3c141c58",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f1] The § 8 confiscation rule applies to any infringement of art. 175/1 (\"een inbreuk op dit artikel\"), not only § 4, and was separately amended by art. 40 of the Act of 16 March 2026; it is filed as a condition of the § 4 offence.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9", "e10"],
+          "proposedCorrection": "Present § 8 as an additional penalty for all art. 175/1 infringements (or a separate record) rather than as a condition of § 4.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "§ 8 moved to its own successor lk-08d5c510-3240-4c45-9283-a1fc1e33abac, which states that it applies to 'an infringement of this article', i.e. every offence of art. 175/1; the § 4 successor lk-f16ee46e-cb3d-465e-95c1-0557d2ba8f50 no longer carries it.",
+          "resolutionEvidence": ["p-7259d61187c678bb189301f8", "p-c4cf88d6c1847ef827d3c09a"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f1] The confiscation rule of art. 175/1 § 8 is a separate, independently amendable provision (amended on its own by art. 40 of the Act of 16 March 2026) that applies to every infringement of art. 175/1 (§§ 1-7), not only § 4. Folding it into the § 4 prohibition as a 'condition' mis-scopes it and makes the § 4 record carry the § 8 commencement conflict that does not concern § 4 at all.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9", "e10", "e15", "e16"],
+          "proposedCorrection": "Keep this record to § 4 (offences 1° to 4°, level 4, multiplication per worker, arts. 106-107, the exceptions to 1°). Move § 8 with its timing claims, the two readings and the parliamentary-document notes to a successor record on confiscation under art. 175/1 as a whole, and link it.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split: lk-f16ee46e-cb3d-465e-95c1-0557d2ba8f50 keeps § 4 (offences 1° to 4°, exceptions to 1°, level 4 with amounts before and from 1 September 2026, multiplication, arts. 106-107); lk-08d5c510-3240-4c45-9283-a1fc1e33abac holds § 8 for every infringement of art. 175/1 with the art. 40 commencement and the parliamentary-document notes. Verified: § 8 reads 'een inbreuk op dit artikel' and art. 40 amends § 8 only.",
+          "resolutionEvidence": [
+            "p-7259d61187c678bb189301f8",
+            "p-c4cf88d6c1847ef827d3c09a",
+            "p-3dc249a2725f0d541799a702"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "[Opus b f2] Under D-047877e9 the default is the value of the legal instrument in force; the Justel footnote is an annotation, not such a value. The record says 'neither is chosen here' although art. 64 of the Act as published gives 1 September 2026.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e17", "e18", "e22", "e23", "e25", "e26", "e11"],
+          "proposedCorrection": "In the successor § 8 record, state 1 September 2026 as the default from art. 64 and keep the Justel 11 April 2026 footnote only as a documented annotation (documentation-only conflict, no behaviour depends on it).",
+          "rootCause": "OTHER",
+          "resolutionNote": "The § 8 successor records 1 September 2026 as the commencement of art. 40 (art. 64 of the Act as published in Dutch and French, with arts. 38 and 119 of the Acts of 29 February 2024), as settled in conflict row 45 of Q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d, and keeps the Justel 11 April 2026 footnote only as an annotation.",
+          "resolutionEvidence": [
+            "p-439bc5a4d1330db3b847801d",
+            "p-da6e4b6519e4f893e2a7c741",
+            "p-b42050dde83407abf7153e9a",
+            "p-f0803676ea34e8a468ce19c1",
+            "p-ce2ef0664a868b7435acb04e"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-080bfe5d5561dd63a7104d8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c4cf88d6c1847ef827d3c09a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7259d61187c678bb189301f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3dc249a2725f0d541799a702",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-439bc5a4d1330db3b847801d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e1f8f4f0c2455479839cf89",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c09a79238398da6e5d2ca6f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a49e10e02db9d0186b9bbc5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da6e4b6519e4f893e2a7c741",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b42050dde83407abf7153e9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce2ef0664a868b7435acb04e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffae6cee12c09f5842d4f6ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5981529c13b260b829cf4b96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9150a26dcc0ea1e74492e740",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-93a52ff3e41fc4de4ab74d4c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87409514cfd67d4856253dd1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a50be700ab1cb0f7ee5a9947",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9e74c2d81c3275faa7d35f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b3e9fb3204eae90b121b252",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12fb34c15d2f400d87943b06",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f10b2e8e8d5e642e1c4f0c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e28083e4864339b59fe43dac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b15169ea56955cad0bea9079",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7318c7c430fc47838fdbad75",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b26ee2f13237428cbb3bc235",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7dcf95969f68b56caaf0f8d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6c7165a56aea8639121a0f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16f7053000cdd5533d811b5a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b6b3771e06703926feb5c48b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4411f702b33e46aecdc7e7e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-621b43109fb78ab91e91603b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7cf06b95c45c28833e9e9114",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b97025ed96caa27b486549d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-922a420d48d23b665acd5022",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cadc4fa3dfa0aa4d45863fcf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bb23cd1cacfc6600a04d000",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-058b79be5daa37c466aee68e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6dca19d3f9c02c42c6481a61",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5af8cbf5fe5f587f85776a44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb028193f1b787890a08092b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6839a807225a75185772b38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14a936265b358b337e8dfd43",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9bc665e10ac9ddfedf6f95ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eb3b4d2f89fb2ab8cff84adb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-41892b541e344a8b71eb9d39",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f77abb1497df4747c36be76a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b32e55337e0d5bc673244098",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-55cceee9ef6c832f5df1914d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4de691d1154f36a30910883b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a2462e3c84ca472e6c18716a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8eabb8f56e0a34714ade81a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b343692eb316e53cad31e55",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a7d89f8ab36a64229a39271",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c9f63e75bb62e812f2cec5b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-712237b4291288ef03dd4b0e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 9 May 2018 on the employment of foreign nationals in a specific residence situation (not archived)",
+        "Criminal Code arts. 42 and 53 (not read)"
+      ],
+      "successorIds": [
+        "lk-f16ee46e-cb3d-465e-95c1-0557d2ba8f50",
+        "lk-08d5c510-3240-4c45-9283-a1fc1e33abac"
+      ],
+      "notes": "LR5 improvement 2026-12-16: split into lk-f16ee46e-cb3d-465e-95c1-0557d2ba8f50 (45daccca1300), lk-08d5c510-3240-4c45-9283-a1fc1e33abac (d40693c4b475); the original gets lifecycle SPLIT, a dated limitation and review null."
+    },
+    {
+      "propositionId": "lk-0d20bd67-a5a6-449a-b193-8618cb802d34",
+      "inputSha256": "cf2b2c1aa079c57b29a51f57eef57b5bd5a7e2b7a13fe944c567a54cdecefb23",
+      "outputSha256": "4236a19ec7d4a16a85a8e63b386805ad287f347bd8d182c52d8d7d050af10b0c",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus a f1] The record combines the civil consequences of art. 31 §§ 2-4 of the Act of 24 July 1987 with the criminal offence of art. 177 § 1 of the Social Penal Code, a different instrument with its own actors, sanction level, level-4 concurrence rule (replaced by art. 41 of the Act of 16 March 2026) and amendment history. The criminal sanction is not a condition of the civil consequences.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e6", "e7", "e8"],
+          "proposedCorrection": "Keep this record to art. 31 §§ 2-4 and move art. 177 § 1 (level 3, multiplication per worker, level 4 on concurrence, arts. 106-107) to its own record linked to this one.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split: lk-c9cfd6bf-5183-4246-9ecf-eecba72072f4 keeps art. 31 §§ 2-4 of the Temporary Work Act; lk-65f2be19-bbf7-4a0c-903a-cbd2f23f668b records art. 177 § 1 of the Social Penal Code (level 3, level 4 on concurrence as replaced by art. 41 of the Act of 16 March 2026 with the 2024 wording and the commencement note, multiplication, arts. 106-107, amounts before and from 1 September 2026).",
+          "resolutionEvidence": [
+            "p-8f81190847ad6cfd750ffd4d",
+            "p-40c68aff2b8d81cb2c1407ab",
+            "p-16f7053000cdd5533d811b5a",
+            "p-8184bccf7bed2fd4073a8422"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f2] The trigger is a breach of art. 31 § 1; the record does not point to the § 1 carve-outs (well-being obligations and instructions under a detailed written agreement are not exercise of authority) or the art. 32 derogation for authorised or notified making-available, which decide whether the consequences arise.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add a reference to art. 31 § 1 second to fourth paragraphs and art. 32 (or link records that hold them) so the trigger is not read without its exceptions.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The art. 31 successor now states the art. 31 § 1 carve-outs (well-being obligations; detailed written instructions agreement) and the art. 32 § 1 and 32bis § 1 derogations as exceptions, with a DEPENDS_ON edge to the § 1 prohibition lk-45ef0346-b226-421a-89c4-8ce468b4e970.",
+          "resolutionEvidence": [
+            "p-8f81190847ad6cfd750ffd4d",
+            "p-598b965f8dfca25343727884",
+            "p-85756fcbde62f72ba8d52384"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus a f3] Level 3 from 1 September 2026 also includes a probation penalty, a work penalty and an advantage-based fine (art. 101 as replaced); the limitation lists only the criminal and administrative fines.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Say 'among other alternatives' or list them.",
+          "resolutionNote": "The art. 177 successor quotes the level 3 amounts and states that level 3 consists of one of several penalties, naming the other options of art. 101.",
+          "resolutionEvidence": [
+            "p-ff956e1f5040ea3564f20762",
+            "p-a82d57cfa4ba78d7371d4f6a",
+            "p-5ed616d21d3cf9c0e780426d"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus b f1] The criminal sanction of Social Penal Code art. 177 § 1 is a separate rule in another instrument, with its own amendment history (its second paragraph was replaced by art. 41 of the Act of 16 March 2026), and it is not a condition of the civil consequences of Temporary Work Act art. 31 §§ 2-4. Recording it as a 'condition' is a COMPOUND record and a LOGIC error.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e6", "e7", "e8"],
+          "proposedCorrection": "Remove the art. 177 § 1 claim and the level 3 amounts from this record and record them in a separate prohibition record for SPC art. 177 § 1 (with the level 3 / level 4 amounts before and from 1 September 2026), linked to this record.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same as Opus a f1: the art. 177 § 1 claim and amounts are in lk-65f2be19-bbf7-4a0c-903a-cbd2f23f668b, linked from the art. 31 successor's limitations.",
+          "resolutionEvidence": ["p-40c68aff2b8d81cb2c1407ab", "p-d4472a81cd6f482bc4426fad"]
+        },
+        {
+          "id": "f5",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus b f2] § 4 joint and several liability has a further actor (the person who made the workers available) and is independently amendable from the deemed contract of § 3; consider a separate record or an explicit justified non-split.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Either split § 4 into its own record or add a note explaining why §§ 2-4 stay together as one consequence set.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Justified non-split recorded in lk-c9cfd6bf-5183-4246-9ecf-eecba72072f4: §§ 2 to 4 share one trigger (breach of § 1) and § 4 liability attaches to the contract deemed by § 3.",
+          "resolutionEvidence": ["p-8f81190847ad6cfd750ffd4d"]
+        },
+        {
+          "id": "f6",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f3] The trigger 'in breach of § 1' depends on the carve-outs in art. 31 § 1 (well-being obligations; written instructions agreement) and the permitted making-available of art. 32; the record kind is 'exception' but states consequences and lists no exceptions.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation pointing to art. 31 § 1 second to fourth paragraphs and art. 32 as what determines whether § 1 is breached, and use kind 'obligation' or another fitting kind.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The successor uses kind 'obligation' and lists the art. 31 § 1 carve-outs and arts. 32/32bis as what decides whether § 1 is breached.",
+          "resolutionEvidence": ["p-8f81190847ad6cfd750ffd4d", "p-598b965f8dfca25343727884"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8f81190847ad6cfd750ffd4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-40c68aff2b8d81cb2c1407ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-acc7202f65e79283de2c099b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-598b965f8dfca25343727884",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5bb754ac3f4b194bdb74a5a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a45f30e899b7009a64b5439f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Implementing royal decrees and NAR/PC 322 collective agreements under the Act of 24 July 1987"
+      ],
+      "successorIds": [
+        "lk-c9cfd6bf-5183-4246-9ecf-eecba72072f4",
+        "lk-65f2be19-bbf7-4a0c-903a-cbd2f23f668b"
+      ],
+      "notes": "LR5 improvement 2026-12-16: split into lk-c9cfd6bf-5183-4246-9ecf-eecba72072f4 (f4c01feed5f9), lk-65f2be19-bbf7-4a0c-903a-cbd2f23f668b (7eefc4fc77a4); the original gets lifecycle SPLIT, a dated limitation and review null."
+    },
+    {
+      "propositionId": "lk-39faef93-3381-4c7b-913d-b8d620f0baeb",
+      "inputSha256": "2c430229032da5c253559607ffcf4af83dab51931c6b1c739236df703107a3fa",
+      "outputSha256": "68a576d879ea735e828a1cbc518f8acfe634c73e7020e1da18e9e2ccbdaddf26",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus a f1] Art. 182 § 1 (employer, appointee or agent; level 4; RSZ declaration and extension declaration; multiplication per employee; arts. 106-107) and § 2 (posted self-employed person; level 3; RSVZ declaration; no multiplication sentence) are distinct offences with different actors, sanction levels and amendment histories, combined in one record and one title.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e9", "e10"],
+          "proposedCorrection": "Split into one record for art. 182 § 1, 1° and 4° (employer) and one for § 2 (posted self-employed person), each with its own level and amounts.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split: lk-576886d9-cf63-4480-ae23-9ce3b7f0d55a (§ 1, 1° and 4°, employer, level 4, multiplication per employee, arts. 106-107 with the art. 44 commencement note, surcharges) and lk-7f738cbc-ab0f-4cb5-8546-3f273c6abc9f (§ 2, posted self-employed person, level 3 with amounts before and from 1 September 2026, no multiplication sentence).",
+          "resolutionEvidence": [
+            "p-ac363ed9af0e03996bd29793",
+            "p-524633bdeaddcac3d434997f",
+            "p-9ef0043927d3f7c727093a05"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f2] The offence only arises where a declaration is required; the exemptions of the Limosa royal decree of 20 March 2007 art. 2 (and Programme Act art. 138) are not linked.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Link the record holding the declaration exemptions.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Both successors now point, in limitations, to the records of the Limosa royal decree exclusions (art. 1 for employees, art. 2 and the art. 3 risk sectors for self-employed) and of the declaration duties; no typed edge was added because art. 182 refers to the implementing decrees only generally.",
+          "resolutionEvidence": ["p-ac363ed9af0e03996bd29793", "p-9ef0043927d3f7c727093a05"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus b f1] Art. 182 § 1 (employer, appointee or agent; RSZ declaration; level 4; fine multiplied per employee; arts. 106-107) and § 2 (posted self-employed person; RSVZ declaration; level 3; no multiplication sentence) have distinct actors, triggers and sanctions and are independently amendable. One record states both.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e9", "e10"],
+          "proposedCorrection": "Keep § 1, 1° and 4° (employer) in this record and move § 2 (posted self-employed person, level 3, RSVZ) with its level 3 amounts to a successor record; shorten the title accordingly.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same as Opus a f1.",
+          "resolutionEvidence": ["p-ac363ed9af0e03996bd29793", "p-9ef0043927d3f7c727093a05"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e1fdb8648d43005aefa4b8c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac363ed9af0e03996bd29793",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-524633bdeaddcac3d434997f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ef0043927d3f7c727093a05",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a82d57cfa4ba78d7371d4f6a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65b7ad063f5d0db8646f82b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ed616d21d3cf9c0e780426d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4811a4c5cfef356930d93b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-439bc5a4d1330db3b847801d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fec251b6d4ba6ab18f130cd2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5d5cfd0758a573963a998bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffcd467d4bd7204ab2e43494",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-739c3b86722262f5c7dc1e2f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d65a1f4731be8238e6669c1e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00f773a032c2b6193c2246fb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da6e4b6519e4f893e2a7c741",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e1f8f4f0c2455479839cf89",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc4f4db8d34368ff74f1a662",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bbd8cffdf2a533225d752d53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e5e295e69f8604d06978951",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af1e4ee61fa5e68faa6b8c3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff956e1f5040ea3564f20762",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6542167a0c20fcb63ebddfd8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2609d9a6aa28741b18f1bf4b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b6a4a42c1f6f347364582ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-77d9dbf6581a389801c339c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-234ba989cb0cc89c608d26d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b6b3771e06703926feb5c48b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4411f702b33e46aecdc7e7e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb028193f1b787890a08092b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6839a807225a75185772b38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d393b8e0105220cbd08e9584",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45d3115ff5c697601d5570b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5914a66e502a7134388b09ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2af3c7ea6c46fcd72dd5ed20",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89eb1a6ac3e921f13e3a70a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d0586e79d3bb6823797130b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-18e6e5f2c74ca7c2aeed4e4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1fa7b17269a71bb96f79837b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c879b15785bfd6e695a37a1d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea19893cef3279d9efdff27b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0dae10462ccb2b0a3afa26ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d97319f38c895d12f3f6b4c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bb23cd1cacfc6600a04d000",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-058b79be5daa37c466aee68e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-621b43109fb78ab91e91603b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7cf06b95c45c28833e9e9114",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83ad9f25bc8520b71280633d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c2949054e5580e3964ee3b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-feadb1c9ce4a0198e7e06eca",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "successorIds": [
+        "lk-576886d9-cf63-4480-ae23-9ce3b7f0d55a",
+        "lk-7f738cbc-ab0f-4cb5-8546-3f273c6abc9f"
+      ],
+      "notes": "LR5 improvement 2026-12-16: split into lk-576886d9-cf63-4480-ae23-9ce3b7f0d55a (8b0d97d9b5ad), lk-7f738cbc-ab0f-4cb5-8546-3f273c6abc9f (cc2fb3192db3); the original gets lifecycle SPLIT, a dated limitation and review null."
+    },
+    {
+      "propositionId": "lk-4bde2fc1-593a-466c-8eb6-6e8ba4f6f8b7",
+      "inputSha256": "41b0f15f60b88a67d69d383b8bb62bb4455d8cc8c1390dbb52f7fd9edd7414d5",
+      "outputSha256": "6bb921f9969518e6fb4604a50b1ce0c24621ae0efbe76c86738ad88085e5e83b",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/2",
+          "explanation": "[Opus a f1] The § 6 offence (main and intermediate contractor for an indirect subcontractor) and the § 7 offence (principal for its contractor or a subcontractor further down) are separate level-4 offences with different actors and a knowledge requirement, but are filed as a condition of the § 5 contractor offence. The principal's liability is directly relevant to construction clients and should not be hidden in another actor's record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e12", "e13", "e15", "e16"],
+          "proposedCorrection": "Remove § 6 and § 7 from the conditions and record each as its own proposition (or at least as related records linked by graph edges).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-4b18ce0b-0b31-4d8a-9ede-9b15e819a705 (§ 5 with written-declaration exemption and knowledge counter-exception), lk-d18cfc2f-c4d5-4811-938d-a38e7ae7cd63 (§ 6, main and intermediate contractor, prior knowledge, no declaration exemption) and lk-44dd32de-289f-4fc3-8d23-1192991b1eb6 (§ 7, principal, 1° and 2° kept together with a justification); each states the § 2 infringement with the forgery rule and the level 4 amounts before and from 1 September 2026.",
+          "resolutionEvidence": [
+            "p-7318c7c430fc47838fdbad75",
+            "p-b7ea3f7df8b65fd48581e85b",
+            "p-b26ee2f13237428cbb3bc235",
+            "p-82ed5ec555cd77f3c576b183"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/2",
+          "explanation": "[Opus b f1] The third 'condition' states art. 175/1 § 6 (main and intermediate contractor for an indirect subcontractor) and § 7 (principal), which are distinct actors and triggers with a knowledge requirement and no written-declaration exemption. They are not conditions of the § 5 contractor liability; a reader could take them as limiting § 5.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e12", "e13", "e15", "e16"],
+          "proposedCorrection": "Remove the § 6 and § 7 claim from this record and record § 6 and § 7 as their own records (or one each), linked to this § 5 record.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same as Opus a f1.",
+          "resolutionEvidence": [
+            "p-7318c7c430fc47838fdbad75",
+            "p-b7ea3f7df8b65fd48581e85b",
+            "p-b26ee2f13237428cbb3bc235"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-82ed5ec555cd77f3c576b183",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7318c7c430fc47838fdbad75",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b7ea3f7df8b65fd48581e85b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b26ee2f13237428cbb3bc235",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e28083e4864339b59fe43dac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b15169ea56955cad0bea9079",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4cf88d6c1847ef827d3c09a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7259d61187c678bb189301f8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 9 May 2018 on the employment of foreign nationals in a specific residence situation (not archived)",
+        "Art. 49/2 Social Penal Code notification (not re-read)"
+      ],
+      "successorIds": [
+        "lk-4b18ce0b-0b31-4d8a-9ede-9b15e819a705",
+        "lk-d18cfc2f-c4d5-4811-938d-a38e7ae7cd63",
+        "lk-44dd32de-289f-4fc3-8d23-1192991b1eb6"
+      ],
+      "notes": "LR5 improvement 2026-12-16: split into lk-4b18ce0b-0b31-4d8a-9ede-9b15e819a705 (428a0f871050), lk-d18cfc2f-c4d5-4811-938d-a38e7ae7cd63 (60df8cd6f88c), lk-44dd32de-289f-4fc3-8d23-1192991b1eb6 (e581aa37351f); the original gets lifecycle SPLIT, a dated limitation and review null."
+    },
+    {
+      "propositionId": "lk-d9e9f59b-ccab-489b-a71f-905a9bbcb03b",
+      "inputSha256": "0d243a03840ed1c503121e50bb5c176c9cf07d9beea8d87eac5a09b4076c056c",
+      "outputSha256": "2fcf5cbb0c5aaf8288d3028bf0684aeaa689474903f4b2b344ac66641d3bc428",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f1] Art. 6octies is a separate, unlimited exemption for a different actor (employers of drivers in road transport) and is the subject of the record's title, yet it is filed as a condition of the art. 6quater exemption, which it is not; read as a condition it misstates the logic of art. 6quater.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e9", "e10"],
+          "proposedCorrection": "Keep this record to arts. 6quater and 6septies (or merge with lk-c4b16ab1) and record art. 6octies as its own exemption.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-8c27d1a8-d5e6-47ed-a9f4-2a3795623cae (art. 6octies, employers established abroad under chapter IIbis and art. 6ter employing drivers in road-transport activities, no period, DEPENDS_ON the Posting Act art. 2, 5° definition) and lk-7900d094-3693-4679-955c-7bebb1d6eaf1 (arts. 6quater and 6septies with the road-transport exclusion and the twelve-month period).",
+          "resolutionEvidence": [
+            "p-4eba4fa6ee3364e37106d347",
+            "p-b04323817756abfdd55d3f4b",
+            "p-ba0f2772ec9c9232b3a3ee76",
+            "p-8e68d695bc29f708a419597f"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus a f2] The 6quater and 6septies claims duplicate lk-c4b16ab1-699a-455c-933d-455f0c233db2.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Merge the overlapping claims into one record.",
+          "resolutionNote": "The 6quater/6septies successor lk-7900d094-3693-4679-955c-7bebb1d6eaf1 still overlaps lk-c4b16ab1-699a-455c-933d-455f0c233db2, which was not assigned to this improvement; merging needs that record. The overlap is stated in both successors' limitations."
+        },
+        {
+          "id": "f3",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f1] Art. 6octies is a separate exemption for a different actor (road-transport employers of drivers) with a different consequence (all chapter II documents, no period, no individual-account exception). It is recorded as a 'condition' of the art. 6quater exemption, which it is not: 6quater does not apply to those employers at all. The title also bundles 6octies.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e9", "e10", "e3"],
+          "proposedCorrection": "Move art. 6octies into its own record (actor, exemption, in force 11 July 2022), keep only the exclusion sentence here, and retitle.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same as Opus a f1; the title of each successor names only its own article(s).",
+          "resolutionEvidence": ["p-4eba4fa6ee3364e37106d347", "p-b04323817756abfdd55d3f4b"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b f2] The 6quater/6septies part duplicates lk-c4b16ab1-699a-455c-933d-455f0c233db2, which covers the same rule with the twelve-month period.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e5"],
+          "proposedCorrection": "After the split, merge the remaining 6quater/6septies claims with lk-c4b16ab1-699a-455c-933d-455f0c233db2 or mark one as superseded.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same as Opus a f2: the merge with lk-c4b16ab1-699a-455c-933d-455f0c233db2 needs that unassigned record."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b04323817756abfdd55d3f4b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba0f2772ec9c9232b3a3ee76",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4eba4fa6ee3364e37106d347",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e68d695bc29f708a419597f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c99ccdd889dd94338146e3a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7a296d10f012ecd0391c386",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-509c0bca5ea367f578f531a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2721b2268f7c34ea0c131f7d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 19 June 2022 (not archived; dates from Justel footnotes)",
+        "Royal decree No. 5 art. 6quinquies (not read)"
+      ],
+      "successorIds": [
+        "lk-8c27d1a8-d5e6-47ed-a9f4-2a3795623cae",
+        "lk-7900d094-3693-4679-955c-7bebb1d6eaf1"
+      ],
+      "notes": "LR5 improvement 2026-12-16: split into lk-8c27d1a8-d5e6-47ed-a9f4-2a3795623cae (d2878717d653), lk-7900d094-3693-4679-955c-7bebb1d6eaf1 (03f5d5cb287c); the original gets lifecycle SPLIT, a dated limitation and review null."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 8002 propositions"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "8002 records, 0 errors, 0 cycles"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w13/stage-imp/run-lr5-opus-w13-ac87-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "notes": "No typed relationship of an unassigned record points at a split original. Unassigned records that mention the originals in text: lk-13331255, lk-22741d4b, lk-36a0ac7a, lk-68807b89, lk-7617a483, lk-95e303d4, lk-ad11ec94, lk-c4b16ab1; the open-question register row 45 of Q-e694eb3e links lk-0393a23b."
+}

@@ -1,0 +1,574 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-51f56700dad27fb6d14ed164",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w16-51f5-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "5d53cacf2fbde0de775ac92ea3991a8c1c8b3214",
+  "startedAt": "2026-12-16T14:04:44Z",
+  "completedAt": "2026-12-16T14:07:03Z",
+  "assigned": [
+    "lk-0235126e-035f-4369-bd17-710737d820c2",
+    "lk-0344dcf5-87c4-4df9-9f93-2a8ce67143f2",
+    "lk-0e7f7f50-4bea-4a58-9cac-8f181e2c6cb4",
+    "lk-14e59202-e1ac-4b42-819b-5a57e5f78cdd",
+    "lk-5911cf88-dcb7-4f65-847b-939adb14c723",
+    "lk-6e64fd9e-4903-484f-84f9-84586c33aea3",
+    "lk-a455b0e3-ff92-4e13-aa33-3eec9a48195a",
+    "lk-d89a8541-85ce-4798-be44-40a4ed608cc7",
+    "lk-fa91d5c3-a72c-4bd9-8e61-dc39a7b20005",
+    "lk-fd347b10-a8d1-42b7-9c3e-ace8f13b0008"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0235126e-035f-4369-bd17-710737d820c2",
+      "inputSha256": "ea198d720230c934ba2a095a071b5c7f13dad3e2af454b75ea6a46954ea670e9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "VLAREL art. 32, § 3 (same article version 2 March 2025 to 31 December 2026, and unchanged in the version from 1 January 2027) provides that recognition by right under § 2 does not apply to persons who do not meet the general recognition conditions of art. 8, which apply to all recognitions of art. 6 (no criminal conviction for environmental offences linked to use of the recognition in the EEA in the three preceding years; no recognition with the same object revoked under art. 54, § 1, 2°, in the two preceding years). The title and action state that a company meeting art. 25/4 'is recognised by right' without this exclusion, so a company excluded by art. 8 would wrongly appear recognised.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e10"],
+          "proposedCorrection": "Add an exception citing art. 32, § 3 (passage p-3055dffbba9b9d5451d8814c) and art. 8 (VLAREL text line 1201): recognition by right does not apply where the company or the natural persons to be identified do not meet the art. 8 general conditions; qualify the title accordingly.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The record mixes the company's recognition conditions with duties of a different actor (the inspection body's one-month certificate and monthly overview under art. 53/9) and the authority's control power under art. 58/1, § 4. These are independently amendable; better as context or separate records.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e8", "e9", "e11"],
+          "proposedCorrection": "Move the inspection-body duties and the control power to limitations/context or separate records.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "For the EEA/other-region route (art. 32, § 2, 12°, b)), art. 32, § 2, second subparagraph also requires a translation of a certificate not issued in Dutch, French, German or English and presenting the certificate when notifying use of the recognition; not stated.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10"],
+          "proposedCorrection": "Add the translation/presentation requirement to the alternative-route condition.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e9fe6adf8511efc897f52738",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-97f81b3139c4262e6cef0788",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-526068b0af03f07f67f4407e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f92605f6a45319d2a2a29260",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34f6a752ec9a67d05d67054f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-51b97d46d0a78c39a0e3e32e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3055dffbba9b9d5451d8814c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc930ebbf9c2aa058e2e4f90",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a79116e49d42d1353fa1460",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "ea198d720230c934ba2a095a071b5c7f13dad3e2af454b75ea6a46954ea670e9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction or HVAC company installing or servicing stationary refrigeration installations or heat pumps with F-gases in Flanders must be a recognised refrigeration company (VLAREM II art. 6.8.1.1, 5.16.3.3 § 1bis).",
+        "blind": true
+      },
+      "notes": "Quotes verified against VLAREL Codex text; art. 32 § 3 / art. 8 exclusion omitted."
+    },
+    {
+      "propositionId": "lk-0344dcf5-87c4-4df9-9f93-2a8ce67143f2",
+      "inputSha256": "b1ba9f5ba4ba6ec19dd64a699dfbca3db3331cf85fd12e0b7608510b44bfa4af",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says the annex X correlation table of Regulation 2024/573 was not read, but it is in the archived source (eu-f-gas-regulation-2024-573 HTML from line 6394). Reading it (517/2014 art. 6 to 2024/573 art. 7) would make reading A concrete; the human-decision conflict itself is properly preserved with default unknown.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10", "e11"],
+          "proposedCorrection": "Cite the annex X row mapping art. 6 of 517/2014 to art. 7 of 2024/573 and record the conflict in the open-question register."
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Two actors with distinct listed duties (operator record-keeping and retention; servicing undertaking's copy retention) are combined; acceptable here because both come from one listed infringement row, but kind 'obligation' describes an infringement listing.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-810553eaa6dabd9854b3228b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4e7edad199579e18abe6860c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb6ddc02ae00df48cda1a69b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16d9ceef39b619d073b25fd1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aedb66dee82941a2b87665ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34fc72a794ef32b0eb20e226",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7cbe20897bfbece1a8e09a80",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "b1ba9f5ba4ba6ec19dd64a699dfbca3db3331cf85fd12e0b7608510b44bfa4af",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction/HVAC companies servicing leak-checked F-gas equipment for operators in Flanders are servicing undertakings whose record retention is listed as an administrative infringement.",
+        "blind": true
+      },
+      "notes": "Fine range checked: DABM art. 16.6.6 § 2 (from 1 April 2026) EUR 50 to 400,000; Criminal Code art. 78 not applicable. Annex 1 art. 28 indeed names only 517/2014."
+    },
+    {
+      "propositionId": "lk-0e7f7f50-4bea-4a58-9cac-8f181e2c6cb4",
+      "inputSha256": "4762b2d2b082db431ad9e25621def7ce715b8a3af662d9d3f1a3b11f772b1fc5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "The timing claim that the six-year term also applies to transfers since 1 January 2022 that are still running rests only on the Vlaanderen.be guidance (e1). The archived Energiebesluit holds only the art. 9.3.1 version from 1 September 2026 and no transitional provision of the amending decree; whether deeds executed before that date (under an earlier term) get six years is not established by binding text. Guidance stated as a deadline rule for past deed cohorts.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e9"],
+          "proposedCorrection": "State the six-year term for deeds under the version in force from 1 September 2026 from e9; mark the application to earlier deed cohorts as guidance-only and unknown until the amending decree's transitional rule is archived; add the amending act to unreadSources.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Actor evidence includes guidance e1; art. 9.3.3 (e11) suffices and also says the duty rests on each of several owners/leaseholders.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e11"],
+          "proposedCorrection": "Drop e1 from actor evidence; add 'each of them where there are several'.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5eb3bef47bdb76d4e93dd815",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bdb3ba48f2d6c801703815bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d16733db86b5d91cd6bb3562",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ef7dd0038f80793a0e3108f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-206f4c5b61a9c6a9f64ab63a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e9906b1789bf3262c1b895f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0a5296982089445b01b5c63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63ce7e93b188b2bc53636011",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish decree amending Energiebesluit art. 9.3.1 with effect from 1 September 2026 (transitional provisions) - not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "4762b2d2b082db431ad9e25621def7ce715b8a3af662d9d3f1a3b11f772b1fc5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies carry out the roof, glazing, heating and cooling works for owners bound by this Flemish renovation obligation (market context; the duty rests on the owner).",
+        "blind": true
+      },
+      "notes": "Measures, scope split and exceptions verified in Energiebesluit art. 9.3.1-9.3.3 JSON; only timing for earlier cohorts is guidance-led."
+    },
+    {
+      "propositionId": "lk-14e59202-e1ac-4b42-819b-5a57e5f78cdd",
+      "inputSha256": "0789bd73d7965ac0967bfb5b4fd42b5d063c194296ec86c261d93c64a0d0440a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Art. 6.8.1.2 sits in VLAREM II chapter 6.8 'Niet ingedeelde installaties ...' and section 6.8.1 'Niet-ingedeelde stationaire koelinstallaties en warmtepompen' (heading in flemish-vlarem-ii-1995-codex-2026-12-13, line 5170 ff.). Title, actor and condition present it as applying to all fixed refrigeration installations and heat pumps, whereas classified installations are governed by art. 5.16.3.3. The self-contained scope is broader than the operative text.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Qualify title, actor and condition: applies to non-classified (niet-ingedeelde) stationary refrigeration installations and heat pumps with F-gases or ODS; refer classified installations to art. 5.16.3.3.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Combines a CFC/halon prohibition, an EN 378 pre-commissioning rule and a cross-reference to art. 5.16.3.3 §§ 3-8; independently amendable consequences.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e4"],
+          "proposedCorrection": "Consider splitting the prohibition from the EN 378 and cross-reference rules.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "Art. 5.16.3.3 §§ 3-8 is in the archived VLAREM II copies (version from 1 January 2026) and could be summarised or linked rather than left unread.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9d383e2397d2f6602ebad21a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47b41c6dcc4cef7f7b796aea",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "0789bd73d7965ac0967bfb5b4fd42b5d063c194296ec86c261d93c64a0d0440a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "HVAC/construction companies install and commission heat pumps and refrigeration units in non-classified Flemish premises.",
+        "blind": true
+      },
+      "notes": "Wording unchanged in the 2026-12-13 Codex copy."
+    },
+    {
+      "propositionId": "lk-5911cf88-dcb7-4f65-847b-939adb14c723",
+      "inputSha256": "e2ba5561b2c895de637e6315d5388363ddf270477b58e18cb977fd2164ca5be3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "explanation": "Points 8° and 9° (refrigerated trucks and trailers, five-year retention) are a distinct trigger with an independent retention consequence and little construction relevance; could be a separate record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e8"],
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c2e52a9041e9e6698f0693f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d38b99ade3ee9fdcc16de03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11c21afcd42298f0121a4475",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "e2ba5561b2c895de637e6315d5388363ddf270477b58e18cb977fd2164ca5be3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Refrigeration technicians employed by Flemish HVAC/construction companies must hand registrations to installation owners.",
+        "blind": true
+      },
+      "notes": "All quoted items match VLAREL art. 40/1 (from 26 November 2022)."
+    },
+    {
+      "propositionId": "lk-6e64fd9e-4903-484f-84f9-84586c33aea3",
+      "inputSha256": "f9e98c1aa56af7f0472669de05c634fe19fa20c54450ea1e952fc701cb3678dc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Point 10° (translation of certificate) is included in conditions although the title covers 1° to 3°; staffing, copy and retention duties are also separable.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Align title with content or move 10° to its own record.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2c390905117a6255981c1902",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b20cf43ad91d55180370518",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "f9e98c1aa56af7f0472669de05c634fe19fa20c54450ea1e952fc701cb3678dc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Recognised refrigeration companies include Flemish HVAC/construction firms.",
+        "blind": true
+      },
+      "notes": "Text matches VLAREL art. 53/7."
+    },
+    {
+      "propositionId": "lk-a455b0e3-ff92-4e13-aa33-3eec9a48195a",
+      "inputSha256": "e8d11154ae624a46cc4194f1ad771c602b7b09a6abc59b0acd907cf583bd7489",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5b20cf43ad91d55180370518",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c390905117a6255981c1902",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "e8d11154ae624a46cc4194f1ad771c602b7b09a6abc59b0acd907cf583bd7489",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Recognised refrigeration companies include Flemish HVAC/construction firms topping up installations.",
+        "blind": true
+      },
+      "notes": "Matches VLAREL art. 53/7, 4°; VLAREM II art. 5.16.3.3 § 6 exists in the version from 1 January 2026."
+    },
+    {
+      "propositionId": "lk-d89a8541-85ce-4798-be44-40a4ed608cc7",
+      "inputSha256": "5c99500e22410425d92fb6eda33fef1993e7490bf8ad36065a83608e91b96eb6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Five separate duties (5° to 9°) are bundled; same actor and recognition, acceptable but independently amendable.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5b20cf43ad91d55180370518",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16e9d3ca9cba3292df37f583",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee93d5869b05ba42c4aeac54",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c390905117a6255981c1902",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "5c99500e22410425d92fb6eda33fef1993e7490bf8ad36065a83608e91b96eb6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Recognised refrigeration companies include Flemish HVAC/construction firms.",
+        "blind": true
+      },
+      "notes": "Annex 21 table checked in original text (columns cat. I-IV); values match."
+    },
+    {
+      "propositionId": "lk-fa91d5c3-a72c-4bd9-8e61-dc39a7b20005",
+      "inputSha256": "9bc621938ec9d5a50d53429eb3e0601c1d793f4606b81b3323e647d1ac5c4a33",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. 20(5) of Regulation 2024/573 provides that a valid F-gas portal registration at the time of import or export constitutes the licence required by art. 22; without that link the record suggests a separately issued licence. A sibling record on portal registration (lk-a20c8b7e-a72c-4bd9-8e61-dc39a7b20004) exists but is not linked.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add art. 20(4)-(5) context and a DEPENDS_ON link to the portal registration record; name the article, the application date (11 March 2024) and that temporary storage is as defined in art. 5(17) of Regulation 952/2013.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d69e94f822684243af53b00b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0296d85f93483ea16f598fb3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "9bc621938ec9d5a50d53429eb3e0601c1d793f4606b81b3323e647d1ac5c4a33",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction/HVAC company importing heat pumps or F-gas equipment from outside the EU would need this.",
+        "blind": true
+      },
+      "notes": "Quote matches art. 22(1)."
+    },
+    {
+      "propositionId": "lk-fd347b10-a8d1-42b7-9c3e-ace8f13b0008",
+      "inputSha256": "9ca23c6dba0571613d4fb25cf5fd5eff1645bb6a5837561ae8238a8a91464fcb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The record is an exception to the art. 13(9) commissioning ban but has no EXCEPTION_TO link; art. 13(16) requires the operator relying on the art. 13(10) derogation to keep supporting documentation for at least five years (covered by sibling lk-e9b302f1-a16b-46c8-8d3f-7c9e24b10008, not linked).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add EXCEPTION_TO the art. 13(9) prohibition record and a link or limitation for the art. 13(16) documentation duty.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0544b893f398c4d415cb59fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef8ef78537b4c0dc2cbb41c4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "9ca23c6dba0571613d4fb25cf5fd5eff1645bb6a5837561ae8238a8a91464fcb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Electrical contractors relocating medium-voltage switchgear within the EU are covered.",
+        "blind": true
+      },
+      "notes": "Quote matches art. 13(10)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.7,
+      "detail": "run once by the orchestrator at 5d53cacf2fbde0de775ac92ea3991a8c1c8b3214 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.3,
+      "detail": "run once by the orchestrator at 5d53cacf2fbde0de775ac92ea3991a8c1c8b3214 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

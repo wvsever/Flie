@@ -1,0 +1,127 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-41b08d747c378a617a37b274",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w10-017c2-fix",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "e4b5dbbcb630a52ccff241f26670eba996378a52",
+  "startedAt": "2026-12-16T03:52:25Z",
+  "completedAt": "2026-12-16T03:58:48Z",
+  "assigned": ["lk-eb394734-5bf4-44ef-81e8-600e71643919"],
+  "items": [
+    {
+      "propositionId": "lk-eb394734-5bf4-44ef-81e8-600e71643919",
+      "inputSha256": "ad3095fe5509c4ef74f90e102a1c0d9712e8c64a22c362b40dd25b3522cfffaa",
+      "outputSha256": "705aa7bd6327e27d26256f8f25139fe95187170d2cebcdc5e4c40d98830b8e3a",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-99445b26-ba82-4e45-94d7-6363a9aea5db",
+        "lk-029d8029-e5cd-45d6-b046-2855cbdad25d"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus fa f1] Art. 90 contains two rules with different triggers and consequences: (1) any find of some importance during excavation or demolition must be reported without delay and nearby works interrupted pending the authority's decision (paragraphs 1-2); (2) objects of artistic, archaeological, scientific, rare or precious value are held at the managing official's disposal pending determination of ownership, unless the contract documents provide otherwise (paragraph 3). The record places rule (2) in 'conditions', which reads as a prerequisite of the reporting duty and so would wrongly narrow it to finds of scientific value, and attaches the contract-documents derogation, which only concerns custody, as an exception to the whole record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into two records: reporting and interruption (art. 90, paragraphs 1-2, no contract-documents derogation beyond art. 9 § 4), and custody of valuable objects (paragraph 3, with the contract-documents derogation as its exception); link them with SPLIT_FROM edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified against art. 90 (p-f6087ee65650b177bea414b4): the 'behoudens andersluidende bepaling in de opdrachtdocumenten' clause closes the third sentence on custody only. Split into lk-99445b26-ba82-4e45-94d7-6363a9aea5db (reporting every find of some importance and interrupting nearby works, first and second sentences; derogation only under art. 9 § 4, art. 90 being outside the art. 9 § 1 and § 4 express-motivation lists) and lk-029d8029-e5cd-45d6-b046-2855cbdad25d (custody of listed valuable objects, third sentence, with the contract-documents exception). Each successor states the arts. 5-6 scope and exclusions, the 2017 amendment marker and the unarchived transitional provisions, carries SPLIT_FROM, and the original is marked SPLIT.",
+          "resolutionEvidence": [
+            "p-f6087ee65650b177bea414b4",
+            "p-13520a31e0b7068cdf33235a",
+            "p-f883e0991051e43ee029f500",
+            "p-35bfbb6cc2a21ad20599fa07"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus fa f2] The parenthetical on 'other elements' comes from the Report to the King, which is explanatory; it is labelled as such but sits inside a claim.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Move the Report statement to limitations as explanatory text.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "The Report statement is now only an explanatory limitation of lk-029d8029-e5cd-45d6-b046-2855cbdad25d, which notes that the operative text reads 'of andere die een wetenschappelijke waarde hebben' and is followed.",
+          "resolutionEvidence": ["p-bf70c2766a181d1cca752fd0", "p-f6087ee65650b177bea414b4"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus fb f1] Art. 90 third paragraph (valuable or scientific objects are held at the managing official's disposal pending determination of ownership, unless the contract documents provide otherwise) is an independent rule with its own object scope and its own exception, but it is recorded as a condition of the duty to report a find and interrupt the works. Read as a condition, it wrongly limits the reporting and stop-work duty (which applies to every find of some importance) to such objects, and the only exception recorded (contract documents may provide otherwise) applies to custody, not to reporting or interruption.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into (a) the contractor's duty to report every find of some importance during excavation or demolition without delay and, pending the authority's decision and without prejudice to compensation, interrupt works in the immediate vicinity and prohibit access (art. 90, first and second paragraphs), with no contract-document exception; and (b) custody of artistic, archaeological, natural-history, numismatic, other scientific, rare or precious objects at the managing official's disposal pending determination of ownership, unless the contract documents provide otherwise (art. 90, third paragraph). Keep the Report to the King only as an explanatory limitation, not as evidence of a condition.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same split as fa f1: lk-99445b26-ba82-4e45-94d7-6363a9aea5db states reporting and interruption for every find of some importance with no art. 90 contract-documents exception; lk-029d8029-e5cd-45d6-b046-2855cbdad25d states custody with its exception; the Report is used only as an explanatory limitation.",
+          "resolutionEvidence": ["p-f6087ee65650b177bea414b4", "p-bf70c2766a181d1cca752fd0"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f6087ee65650b177bea414b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf70c2766a181d1cca752fd0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13520a31e0b7068cdf33235a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f883e0991051e43ee029f500",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35bfbb6cc2a21ad20599fa07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-845bc1b8d414d430e5ebe823",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "royal decree of 22 June 2017 and its transitional provisions (not archived)",
+        "regional heritage and archaeology rules (not read)",
+        "legislation determining ownership of finds (not identified)"
+      ],
+      "notes": "Successor digests: lk-99445b26-ba82-4e45-94d7-6363a9aea5db cb19ed1185be6905bb6e4c5ec52f8dd4ff8939519c0fff5668cd2d1b2ac7e765; lk-029d8029-e5cd-45d6-b046-2855cbdad25d ae6ad4977e2b255f09479af30b085014408add33dadabc9576dbf95a34254cb4. No other record has a typed relationship to the split original (lk-eb8c6773 mentions it only in a limitation)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 7885 propositions"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w10/stage-fix/run-lr5-opus-w10-017c2-fix",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-2d0d75788144a0046776d78c",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w8-58a71-fix",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "05f1947b469f2eb3dc76e31475420041242f7e46",
+  "startedAt": "2026-12-16T01:46:54Z",
+  "completedAt": "2026-12-16T01:51:35Z",
+  "assigned": [
+    "lk-26820271-4502-4236-bba8-22858809ce8a",
+    "lk-5b401d4e-7773-4eb0-a17c-d801b5ee9bd6"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; no warning for the assigned records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w8/stage-fix/run-lr5-opus-w8-58a71-fix",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 17
+  },
+  "items": [
+    {
+      "propositionId": "lk-26820271-4502-4236-bba8-22858809ce8a",
+      "inputSha256": "6343009bf0f5489d937361211931a4eac7d345d78d8dbef2692f922d757105b5",
+      "outputSha256": "c515957a92dc40574798bfe686e11cabda69827172f2e0a1e22f1d5232c0f896",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "passages": [
+        {
+          "passageId": "p-a55c4862af794d7cd3465a5f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-213c0f4ea796eb2858055ada",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c025f9cf55afa75c207eb8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffcd467d4bd7204ab2e43494",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Both final reviews of this record passed; corrected because the MAJOR found in the final reviews of the twin lk-6cd2a290-5da2-4450-bd34-a2c904979403 (package lp-679701c966823f6530c08f34, fin-a f1 and fin-b f1) applies here too. Criminal fine of art. 14/6, first sentence (arts. 7, 8, 9 or 11), for facts from 1 September 2026: level 1, EUR 208-80,000 (x8 of EUR 26-10,000); turnover ceiling multiplier unknown; surcharges only for earlier facts. Administrative fine: art. 14/7 surcharges of art. 1, first paragraph, of the 1952 Act ('2,5 opdecimes' from 1 September 2026), not multiplied by 8 on the archived texts.",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "[Improver, carried from the final reviews of twin lk-6cd2a290 (lp-679701c966823f6530c08f34, run-lr5-opus-w8-58a72-fin-a f1 and fin-b f1)] The record stated the art. 14/6 fine range 'plus surcharges (opdeciemen)' for both routes. Since 1 September 2026 (Act introducing Book I of the Criminal Code, art. 38) art. 78, § 1, first paragraph, 9°, reads a special-law penalty whose maximum is a fine above EUR 25 as level 1, and the second paragraph sets the minimum and maximum fine at the special-law amounts multiplied by 8, the surcharges applying only to facts before the Code; art. 1, third paragraph, of the Act of 5 March 1952 sends special laws without penalty level to that rule. Art. 14/6 sets no penalty level, so the criminal-fine statement was correct only for earlier facts.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e4"],
+          "proposedCorrection": "State the conversion for the criminal fine (level 1, x8, surcharges only for earlier facts) and keep the art. 14/7 surcharges for the administrative fine.",
+          "resolutionNote": "Title, quantities and timing corrected: statutory range (EUR 26-10,000), criminal fine from 1 September 2026 read as level 1 with minimum and maximum x8 (EUR 208-80,000, arithmetic; art. 78, § 6 bound noted; whether the turnover ceiling is multiplied is not stated and stays unknown), surcharges at the time of the facts for earlier facts; administrative fine plus the surcharges of art. 1, first paragraph, of the 1952 Act per art. 14/7, which reads '2,5 opdecimes' from 1 September 2026; art. 78 not read into the administrative fine because art. 14/7 cites only that first paragraph and art. 78 governs the principal penalty of a special criminal law (stated as reading, not express text). Evidence e15-e23 quote the archived art. 1 of the 1952 Act and arts. 38 and 78 of the Code. No archived harmonisation act amends the Breyne Act. Consistent with lk-c84eba02-7a88-47ab-9628-d8678885c5e0 and conflict row 49 (multiplication by 8).",
+          "resolutionEvidence": [
+            "e15",
+            "e16",
+            "e17",
+            "e18",
+            "e19",
+            "e20",
+            "e21",
+            "e22",
+            "e23",
+            "p-2c025f9cf55afa75c207eb8e",
+            "p-ffcd467d4bd7204ab2e43494",
+            "p-f0803676ea34e8a468ce19c1"
+          ]
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-5b401d4e-7773-4eb0-a17c-d801b5ee9bd6",
+      "inputSha256": "a8c2b936954e8d962111483d8277c445473208e3ab71f8c410b16084be3c9d53",
+      "outputSha256": "77a177bf1efe63af7b0d6a44d0982914582abe81b267ac87176d556b9528fe3f",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "passages": [
+        {
+          "passageId": "p-a55c4862af794d7cd3465a5f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-213c0f4ea796eb2858055ada",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c025f9cf55afa75c207eb8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffcd467d4bd7204ab2e43494",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Both final reviews of this record passed; corrected because the MAJOR found in the final reviews of the twin lk-6cd2a290-5da2-4450-bd34-a2c904979403 (package lp-679701c966823f6530c08f34, fin-a f1 and fin-b f1) applies here too. Criminal fine of art. 14/6, second sentence (arts. 10 or 12), for facts from 1 September 2026: level 1, EUR 208-400,000 (x8 of EUR 26-50,000); turnover ceiling multiplier unknown; surcharges only for earlier facts. Administrative fine: art. 14/7 surcharges of art. 1, first paragraph, of the 1952 Act ('2,5 opdecimes' from 1 September 2026), not multiplied by 8 on the archived texts.",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "[Improver, carried from the final reviews of twin lk-6cd2a290 (lp-679701c966823f6530c08f34, run-lr5-opus-w8-58a72-fin-a f1 and fin-b f1)] The record stated the art. 14/6 fine range 'plus surcharges (opdeciemen)' for both routes. Since 1 September 2026 (Act introducing Book I of the Criminal Code, art. 38) art. 78, § 1, first paragraph, 9°, reads a special-law penalty whose maximum is a fine above EUR 25 as level 1, and the second paragraph sets the minimum and maximum fine at the special-law amounts multiplied by 8, the surcharges applying only to facts before the Code; art. 1, third paragraph, of the Act of 5 March 1952 sends special laws without penalty level to that rule. Art. 14/6 sets no penalty level, so the criminal-fine statement was correct only for earlier facts.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e4"],
+          "proposedCorrection": "State the conversion for the criminal fine (level 1, x8, surcharges only for earlier facts) and keep the art. 14/7 surcharges for the administrative fine.",
+          "resolutionNote": "Title, quantities and timing corrected: statutory range (EUR 26-50,000), criminal fine from 1 September 2026 read as level 1 with minimum and maximum x8 (EUR 208-400,000, arithmetic; art. 78, § 6 bound noted; whether the turnover ceiling is multiplied is not stated and stays unknown), surcharges at the time of the facts for earlier facts; administrative fine plus the surcharges of art. 1, first paragraph, of the 1952 Act per art. 14/7, which reads '2,5 opdecimes' from 1 September 2026; art. 78 not read into the administrative fine because art. 14/7 cites only that first paragraph and art. 78 governs the principal penalty of a special criminal law (stated as reading, not express text). Evidence e15-e23 quote the archived art. 1 of the 1952 Act and arts. 38 and 78 of the Code. No archived harmonisation act amends the Breyne Act. Consistent with lk-c84eba02-7a88-47ab-9628-d8678885c5e0 and conflict row 49 (multiplication by 8).",
+          "resolutionEvidence": [
+            "e15",
+            "e16",
+            "e17",
+            "e18",
+            "e19",
+            "e20",
+            "e21",
+            "e22",
+            "e23",
+            "p-2c025f9cf55afa75c207eb8e",
+            "p-ffcd467d4bd7204ab2e43494",
+            "p-f0803676ea34e8a468ce19c1"
+          ]
+        }
+      ]
+    }
+  ]
+}

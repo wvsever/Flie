@@ -1,0 +1,102 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-0506c5874792976a7e2f8f16",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w14-g1-fix",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "70b2c4cd17fee14582c9c2adb0199ff1388d555a",
+  "startedAt": "2026-12-16T11:44:02Z",
+  "completedAt": "2026-12-16T11:49:19Z",
+  "assigned": ["lk-4d050fd4-9b8c-4a36-8f2e-9654e47d0f76"],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; warnings only for unrelated records, none for the assigned record"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w14/stage-fix/run-lr5-opus-w14-g1-fix",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  },
+  "items": [
+    {
+      "propositionId": "lk-4d050fd4-9b8c-4a36-8f2e-9654e47d0f76",
+      "inputSha256": "4e45ddbed83bcb2db621be4a89d01934678456ab036087cce792248a480b1df0",
+      "outputSha256": "821e89c2d78c9bc3de842a96a046b73ef4f7b9d9d02ef7737217717bf9b68adf",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus fb f1] The record says no binding basis for the full-day rule was found in the archived royal decree of 25 November 1991. Art. 99, 3°, of that decree counts in P only the loss of a full working day under the worker's normal schedule unless art. 74, § 1 allows a derogation; art. 74, § 1 allows half unemployment days only for port workers and ministerial categories; art. 44 is the general basis. Binding text exists and must lead.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Lead with art. 99, 3°, with art. 44 as context and art. 74, § 1 as exception; present it as a benefit-side rule; keep E21's wording as guidance; remove 'binding basis not located'.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived Justel text of the royal decree of 25 November 1991: art. 99, 3° counts in P, unless art. 74, § 1 allows a derogation, only the loss of a full working day under the worker's normal schedule; art. 74, § 1 allows half unemployment days for workers of art. 28, § 3, 1° and 3° (port workers; 3° without text since 1 March 2026) and ministerial categories; art. 44 requires being without work and wage. Art. 99, 3° now leads (e3-e5), art. 44 is context (e9), art. 74, § 1 is the exception (e6-e8); kind changed to financial; E21's 'cannot place' wording kept as labelled guidance; 'binding basis not located' removed from title and limitations.",
+          "resolutionEvidence": [
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "p-09073563713e41f1113ce950",
+            "p-a5992b3545b9b89970a0c231",
+            "p-84f2f66f75d40a683bcd6e10"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus fa f1] The limitation says the ministerial decree of 26 November 1991 was not searched. It is archived; a text search finds no full-day-only rule there.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Update the limitation: the ministerial decree was searched and states no full-day-only rule; the basis stays unknown and the rule remains guidance.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Searched the archived ministerial decree of 26 November 1991 (Dutch and French) for full-day and part-of-day wording and for references to art. 74 of the royal decree: no match. The limitation now records that search and that any art. 74, § 1 category stays unknown.",
+          "resolutionEvidence": ["e6", "e7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-629c0ca711e62f962f1efa17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-09073563713e41f1113ce950",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a5992b3545b9b89970a0c231",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-84f2f66f75d40a683bcd6e10",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Twin defect: lk-7313b2b6-bc97-4d1d-816c-ce3854b4a824 (E29, bad weather, unassigned) also says no binding text for the full-day rule was found; art. 99, 3° and art. 74, § 1 of the royal decree of 25 November 1991 apply there too. Not edited."
+    }
+  ]
+}

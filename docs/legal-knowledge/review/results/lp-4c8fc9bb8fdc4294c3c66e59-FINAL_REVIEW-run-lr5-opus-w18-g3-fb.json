@@ -1,0 +1,898 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-4c8fc9bb8fdc4294c3c66e59",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w18-g3-fb",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "7efb0903b4c01c774c27ed7cb4d6255d0ebc209c",
+  "startedAt": "2026-12-16T16:53:28Z",
+  "completedAt": "2026-12-16T16:56:57Z",
+  "assigned": [
+    "lk-7016b71a-2f4a-42a2-af92-000000000106",
+    "lk-7016b71a-2f4a-42a2-af92-000000000107",
+    "lk-7016b71a-2f4a-42a2-af92-000000000113",
+    "lk-7016b71a-2f4a-42a2-af92-000000000114",
+    "lk-7016b71a-2f4a-42a2-af92-000000000115",
+    "lk-7016b71a-2f4a-42a2-af92-000000000116",
+    "lk-7016b71a-2f4a-42a2-af92-000000000127",
+    "lk-7016b71a-2f4a-42a2-af92-000000000128",
+    "lk-7016b71a-2f4a-42a2-af92-000000000129",
+    "lk-7016b71a-2f4a-42a2-af92-000000000130"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000106",
+      "inputSha256": "2053db97e433aba0bb20897114d0af5e29c0270030f4e0ad5918e2f372b96f98",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "Soil Decree art. 31 (version 1329949 from 12 February 2018, in force; the archived later version with commencement to be set by the Flemish Government, placeholder 3000-01-01, keeps the same paragraphs 1 and 2) attaches a one-off orienting soil investigation to the annex I letters where the land information register shows none yet: the owner of risk land with annex I establishments begun before 29 October 1995 (B: before 31 December 2021; A: before 31 December 2023; O only: before 31 January 2027; owner exemption in paragraph 3). The record names only arts. 61 and 62 and does not point to this separate owner duty.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a limitation or timing note pointing to Soil Decree art. 31 (version 1329949) and the separate record lk-68560b7a-ee04-474c-8c26-c877d10d2a05, without stating a site deadline.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitations say DABM art. 5.1.1, 10 and 11 were not read, but the article is archived (flemish-dabm-decree-1995, p-a3b8677900575155d26288ba, version from 3 November 2026): 11 defines temporary establishments and activities as those designated by the Flemish Government and used temporarily for at most one year when linked to a construction site (three months otherwise) without lasting effects; 10 defines mobile ones as designated establishments used at different locations. Which rubrics are so designated is still not read.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Replace 'not read' for DABM art. 5.1.1 with its archived definitions, keeping the designation itself as unknown.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3a3cdf867b23d11a83f77919",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69d966f71da0e8828495b495",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a3db7343f2b9138aa331d20",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed03268162a6e284f069ec81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6eb8cbd8867e4d5b38d788c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3cd2049d10a34e66593de49b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-045fe57661a60ca50b4c3485",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list and annex 7 to title I as in force on 31 May 2015 (not archived; footnotes (1)-(4) remarks and exceptions stay unknown)",
+        "Column 8 of the current classification list under DABM art. 5.2.1, par. 1, and the list of designated temporary and mobile establishments (not read in this review)"
+      ],
+      "attestation": {
+        "propositionSha256": "2053db97e433aba0bb20897114d0af5e29c0270030f4e0ad5918e2f372b96f98",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company operating a permanent yard or workshop in Flanders begun before 1 June 2015 can run this establishment type; temporary and mobile site activities are excluded by art. 21.",
+        "blind": true
+      },
+      "notes": "Annex I row, legend, footnotes (1) and (4), art. 21 (version 1494946, no later version) and arts. 61/62 (62 in version 1553778 from 6 December 2026, set by art. 22 of the decree of 16 October 2026) checked against the archived Codex JSON; quantities and categories match. Only minor completeness points."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000107",
+      "inputSha256": "919f9e890e4e3afc80deb3ec087d20e12f17a7cd0efee79ce4b34e2b7fc39a24",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "Soil Decree art. 31 (version 1329949 from 12 February 2018, in force; the archived later version with commencement to be set by the Flemish Government, placeholder 3000-01-01, keeps the same paragraphs 1 and 2) attaches a one-off orienting soil investigation to the annex I letters where the land information register shows none yet: the owner of risk land with annex I establishments begun before 29 October 1995 (B: before 31 December 2021; A: before 31 December 2023; O only: before 31 January 2027; owner exemption in paragraph 3), and the operator of a category O establishment begun before 29 October 1995 (before 31 January 2027). The record says the legend sets no periodic duty for O and names only arts. 61 and 62 as operative schedules, without pointing to this separate, still-running duty.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a limitation or timing note pointing to Soil Decree art. 31 (version 1329949) and the separate record lk-68560b7a-ee04-474c-8c26-c877d10d2a05, without stating a site deadline.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitations say DABM art. 5.1.1, 10 and 11 were not read, but the article is archived (flemish-dabm-decree-1995, p-a3b8677900575155d26288ba, version from 3 November 2026): 11 defines temporary establishments and activities as those designated by the Flemish Government and used temporarily for at most one year when linked to a construction site (three months otherwise) without lasting effects; 10 defines mobile ones as designated establishments used at different locations. Which rubrics are so designated is still not read.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Replace 'not read' for DABM art. 5.1.1 with its archived definitions, keeping the designation itself as unknown.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3a3cdf867b23d11a83f77919",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69d966f71da0e8828495b495",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a3db7343f2b9138aa331d20",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed03268162a6e284f069ec81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6eb8cbd8867e4d5b38d788c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3cd2049d10a34e66593de49b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-045fe57661a60ca50b4c3485",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list and annex 7 to title I as in force on 31 May 2015 (not archived; footnotes (1)-(4) remarks and exceptions stay unknown)",
+        "Column 8 of the current classification list under DABM art. 5.2.1, par. 1, and the list of designated temporary and mobile establishments (not read in this review)"
+      ],
+      "attestation": {
+        "propositionSha256": "919f9e890e4e3afc80deb3ec087d20e12f17a7cd0efee79ce4b34e2b7fc39a24",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company operating a permanent yard or workshop in Flanders begun before 1 June 2015 can run this establishment type; temporary and mobile site activities are excluded by art. 21.",
+        "blind": true
+      },
+      "notes": "Annex I row, legend, footnotes (1) and (4), art. 21 (version 1494946, no later version) and arts. 61/62 (62 in version 1553778 from 6 December 2026, set by art. 22 of the decree of 16 October 2026) checked against the archived Codex JSON; quantities and categories match. Only minor completeness points."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000113",
+      "inputSha256": "1ec07daf2f79133133f156e72daa480747652d8e01adf4b7a9b885cc04bbc357",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "Soil Decree art. 31 (version 1329949 from 12 February 2018, in force; the archived later version with commencement to be set by the Flemish Government, placeholder 3000-01-01, keeps the same paragraphs 1 and 2) attaches a one-off orienting soil investigation to the annex I letters where the land information register shows none yet: the owner of risk land with annex I establishments begun before 29 October 1995 (B: before 31 December 2021; A: before 31 December 2023; O only: before 31 January 2027; owner exemption in paragraph 3), and the operator of a category O establishment begun before 29 October 1995 (before 31 January 2027). The record says the legend sets no periodic duty for O and names only arts. 61 and 62 as operative schedules, without pointing to this separate, still-running duty.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a limitation or timing note pointing to Soil Decree art. 31 (version 1329949) and the separate record lk-68560b7a-ee04-474c-8c26-c877d10d2a05, without stating a site deadline.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitations say DABM art. 5.1.1, 10 and 11 were not read, but the article is archived (flemish-dabm-decree-1995, p-a3b8677900575155d26288ba, version from 3 November 2026): 11 defines temporary establishments and activities as those designated by the Flemish Government and used temporarily for at most one year when linked to a construction site (three months otherwise) without lasting effects; 10 defines mobile ones as designated establishments used at different locations. Which rubrics are so designated is still not read.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Replace 'not read' for DABM art. 5.1.1 with its archived definitions, keeping the designation itself as unknown.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0487c96fb04a101414e9eba5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9581318fe12441d83273fc80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce427f07557b031792203344",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-241032ecd55b56e1cd20f96f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb88e9b70b7dcae07a2b9cdb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3cd2049d10a34e66593de49b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-045fe57661a60ca50b4c3485",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list and annex 7 to title I as in force on 31 May 2015 (not archived; footnotes (1)-(4) remarks and exceptions stay unknown)",
+        "Column 8 of the current classification list under DABM art. 5.2.1, par. 1, and the list of designated temporary and mobile establishments (not read in this review)"
+      ],
+      "attestation": {
+        "propositionSha256": "1ec07daf2f79133133f156e72daa480747652d8e01adf4b7a9b885cc04bbc357",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company operating a permanent yard or workshop in Flanders begun before 1 June 2015 can run this establishment type; temporary and mobile site activities are excluded by art. 21.",
+        "blind": true
+      },
+      "notes": "Annex I row, legend, footnotes (1) and (4), art. 21 (version 1494946, no later version) and arts. 61/62 (62 in version 1553778 from 6 December 2026, set by art. 22 of the decree of 16 October 2026) checked against the archived Codex JSON; quantities and categories match. Only minor completeness points."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000114",
+      "inputSha256": "4682f119f4a0bc23d48234f52fa3eb5f500561a6edb67c4c942a8c667b6efda9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "Soil Decree art. 31 (version 1329949 from 12 February 2018, in force; the archived later version with commencement to be set by the Flemish Government, placeholder 3000-01-01, keeps the same paragraphs 1 and 2) attaches a one-off orienting soil investigation to the annex I letters where the land information register shows none yet: the owner of risk land with annex I establishments begun before 29 October 1995 (B: before 31 December 2021; A: before 31 December 2023; O only: before 31 January 2027; owner exemption in paragraph 3), and the operator of a category O establishment begun before 29 October 1995 (before 31 January 2027). The record says the legend sets no periodic duty for O and names only arts. 61 and 62 as operative schedules, without pointing to this separate, still-running duty.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a limitation or timing note pointing to Soil Decree art. 31 (version 1329949) and the separate record lk-68560b7a-ee04-474c-8c26-c877d10d2a05, without stating a site deadline.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitations say DABM art. 5.1.1, 10 and 11 were not read, but the article is archived (flemish-dabm-decree-1995, p-a3b8677900575155d26288ba, version from 3 November 2026): 11 defines temporary establishments and activities as those designated by the Flemish Government and used temporarily for at most one year when linked to a construction site (three months otherwise) without lasting effects; 10 defines mobile ones as designated establishments used at different locations. Which rubrics are so designated is still not read.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Replace 'not read' for DABM art. 5.1.1 with its archived definitions, keeping the designation itself as unknown.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9581318fe12441d83273fc80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce427f07557b031792203344",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-241032ecd55b56e1cd20f96f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb88e9b70b7dcae07a2b9cdb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0487c96fb04a101414e9eba5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3cd2049d10a34e66593de49b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-670f7b4066f693413d7e9a50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c3e48a5bca3b385c4cebe29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-045fe57661a60ca50b4c3485",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list and annex 7 to title I as in force on 31 May 2015 (not archived; footnotes (1)-(4) remarks and exceptions stay unknown)",
+        "Column 8 of the current classification list under DABM art. 5.2.1, par. 1, and the list of designated temporary and mobile establishments (not read in this review)"
+      ],
+      "attestation": {
+        "propositionSha256": "4682f119f4a0bc23d48234f52fa3eb5f500561a6edb67c4c942a8c667b6efda9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company operating a permanent yard or workshop in Flanders begun before 1 June 2015 can run this establishment type; temporary and mobile site activities are excluded by art. 21.",
+        "blind": true
+      },
+      "notes": "Annex I row, legend, footnotes (1) and (4), art. 21 (version 1494946, no later version) and arts. 61/62 (62 in version 1553778 from 6 December 2026, set by art. 22 of the decree of 16 October 2026) checked against the archived Codex JSON; quantities and categories match. Only minor completeness points."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000115",
+      "inputSha256": "1e1500e49b924f37378ff02d18d011bab4eb012a0b31bb806f426acab5470b3b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "Soil Decree art. 31 (version 1329949 from 12 February 2018, in force; the archived later version with commencement to be set by the Flemish Government, placeholder 3000-01-01, keeps the same paragraphs 1 and 2) attaches a one-off orienting soil investigation to the annex I letters where the land information register shows none yet: the owner of risk land with annex I establishments begun before 29 October 1995 (B: before 31 December 2021; A: before 31 December 2023; O only: before 31 January 2027; owner exemption in paragraph 3), and the operator of a category O establishment begun before 29 October 1995 (before 31 January 2027). The record says the legend sets no periodic duty for O and names only arts. 61 and 62 as operative schedules, without pointing to this separate, still-running duty.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a limitation or timing note pointing to Soil Decree art. 31 (version 1329949) and the separate record lk-68560b7a-ee04-474c-8c26-c877d10d2a05, without stating a site deadline.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitations say DABM art. 5.1.1, 10 and 11 were not read, but the article is archived (flemish-dabm-decree-1995, p-a3b8677900575155d26288ba, version from 3 November 2026): 11 defines temporary establishments and activities as those designated by the Flemish Government and used temporarily for at most one year when linked to a construction site (three months otherwise) without lasting effects; 10 defines mobile ones as designated establishments used at different locations. Which rubrics are so designated is still not read.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Replace 'not read' for DABM art. 5.1.1 with its archived definitions, keeping the designation itself as unknown.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9581318fe12441d83273fc80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce427f07557b031792203344",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-241032ecd55b56e1cd20f96f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb88e9b70b7dcae07a2b9cdb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0487c96fb04a101414e9eba5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3cd2049d10a34e66593de49b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-670f7b4066f693413d7e9a50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c3e48a5bca3b385c4cebe29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-045fe57661a60ca50b4c3485",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list and annex 7 to title I as in force on 31 May 2015 (not archived; footnotes (1)-(4) remarks and exceptions stay unknown)",
+        "Column 8 of the current classification list under DABM art. 5.2.1, par. 1, and the list of designated temporary and mobile establishments (not read in this review)"
+      ],
+      "attestation": {
+        "propositionSha256": "1e1500e49b924f37378ff02d18d011bab4eb012a0b31bb806f426acab5470b3b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company's own blasting or metal-working yard begun before 1 June 2015 can fall under the row; blasting of buildings or fixed structures is excluded by the row.",
+        "blind": true
+      },
+      "notes": "Annex I row, legend, footnotes (1) and (4), art. 21 (version 1494946, no later version) and arts. 61/62 (62 in version 1553778 from 6 December 2026, set by art. 22 of the decree of 16 October 2026) checked against the archived Codex JSON; quantities and categories match. Only minor completeness points."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000116",
+      "inputSha256": "68ff8721ab5c750f9f7834b8d896c083162092101f9592a4c0c39278808b53ff",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "Soil Decree art. 31 (version 1329949 from 12 February 2018, in force; the archived later version with commencement to be set by the Flemish Government, placeholder 3000-01-01, keeps the same paragraphs 1 and 2) attaches a one-off orienting soil investigation to the annex I letters where the land information register shows none yet: the owner of risk land with annex I establishments begun before 29 October 1995 (B: before 31 December 2021; A: before 31 December 2023; O only: before 31 January 2027; owner exemption in paragraph 3). The record names only arts. 61 and 62 and does not point to this separate owner duty.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a limitation or timing note pointing to Soil Decree art. 31 (version 1329949) and the separate record lk-68560b7a-ee04-474c-8c26-c877d10d2a05, without stating a site deadline.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitations say DABM art. 5.1.1, 10 and 11 were not read, but the article is archived (flemish-dabm-decree-1995, p-a3b8677900575155d26288ba, version from 3 November 2026): 11 defines temporary establishments and activities as those designated by the Flemish Government and used temporarily for at most one year when linked to a construction site (three months otherwise) without lasting effects; 10 defines mobile ones as designated establishments used at different locations. Which rubrics are so designated is still not read.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Replace 'not read' for DABM art. 5.1.1 with its archived definitions, keeping the designation itself as unknown.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9581318fe12441d83273fc80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce427f07557b031792203344",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-241032ecd55b56e1cd20f96f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3cd2049d10a34e66593de49b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb88e9b70b7dcae07a2b9cdb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0487c96fb04a101414e9eba5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-670f7b4066f693413d7e9a50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c3e48a5bca3b385c4cebe29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-045fe57661a60ca50b4c3485",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list and annex 7 to title I as in force on 31 May 2015 (not archived; footnotes (1)-(4) remarks and exceptions stay unknown)",
+        "Column 8 of the current classification list under DABM art. 5.2.1, par. 1, and the list of designated temporary and mobile establishments (not read in this review)"
+      ],
+      "attestation": {
+        "propositionSha256": "68ff8721ab5c750f9f7834b8d896c083162092101f9592a4c0c39278808b53ff",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company operating a permanent yard or workshop in Flanders begun before 1 June 2015 can run this establishment type; temporary and mobile site activities are excluded by art. 21.",
+        "blind": true
+      },
+      "notes": "Annex I row, legend, footnotes (1) and (4), art. 21 (version 1494946, no later version) and arts. 61/62 (62 in version 1553778 from 6 December 2026, set by art. 22 of the decree of 16 October 2026) checked against the archived Codex JSON; quantities and categories match. Only minor completeness points."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000127",
+      "inputSha256": "5a22a13638a1f216a8d6ab811a012b9d20d07e760a1c3adc714b3882a89e34c1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The art. 21 VLAREBO scope (annex I only for exploitation begun before 1 June 2015; second-paragraph exclusions such as closure before 11 February 1946, temporary and mobile establishments) appears only in the title and in unevidenced limitations, one of which relies on an OVAM explanation; the statement is consistent with art. 21 (version 1494946) but is not evidenced or placed in conditions/exceptions as in the sibling records.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Cite art. 21 (p-b564b7b32e629bfb1133cd69, version 1494946) as a condition and the second-paragraph exclusions as exceptions; label any OVAM wording as guidance.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action says only that the category depends on storage type and capacity; the meaning of O, A and B (legend in the same annex I version 1540307) and the linked duties (VLAREBO arts. 61 and 62; Soil Decree art. 31, including the 31 January 2027 deadline tied to letter O) are not stated or referenced.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the legend meaning from version 1540307 and point to arts. 61/62 and Soil Decree art. 31 (or the records covering them) without stating a site deadline.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0d986d75fe995ccf0ddf52a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b2075cef9c8355601bbc0150",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bdab7fe1d0a8f2a5433d34c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8321c7c4196dfeb5727f7fc3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8512dfdf7493305c2d91025",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list and annex 7 to title I as in force on 31 May 2015 (not archived; footnotes (1)-(4) remarks and exceptions stay unknown)",
+        "Column 8 of the current classification list under DABM art. 5.2.1, par. 1, and the list of designated temporary and mobile establishments (not read in this review)"
+      ],
+      "attestation": {
+        "propositionSha256": "5a22a13638a1f216a8d6ab811a012b9d20d07e760a1c3adc714b3882a89e34c1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company's yard fuel or liquid storage begun before 1 June 2015 in Flanders can fall under this row.",
+        "blind": true
+      },
+      "notes": "Row 17.3.x, the 17.3 heading (dangerous products, not under 17.2/17.4), rubric 48 exclusion and notes (2)/(3) checked against annex I version 1540307 (from 4 October 2014, no end date); categories and volume bands match, including the source typo 'opsla'. Only minor completeness points."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000128",
+      "inputSha256": "30615166cc074ed92b3c6c0ddef5af880703dff95b313c6fab825862041e5800",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The art. 21 VLAREBO scope (annex I only for exploitation begun before 1 June 2015; second-paragraph exclusions such as closure before 11 February 1946, temporary and mobile establishments) appears only in the title and in unevidenced limitations, one of which relies on an OVAM explanation; the statement is consistent with art. 21 (version 1494946) but is not evidenced or placed in conditions/exceptions as in the sibling records.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Cite art. 21 (p-b564b7b32e629bfb1133cd69, version 1494946) as a condition and the second-paragraph exclusions as exceptions; label any OVAM wording as guidance.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action says only that the category depends on storage type and capacity; the meaning of O, A and B (legend in the same annex I version 1540307) and the linked duties (VLAREBO arts. 61 and 62; Soil Decree art. 31, including the 31 January 2027 deadline tied to letter O) are not stated or referenced.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the legend meaning from version 1540307 and point to arts. 61/62 and Soil Decree art. 31 (or the records covering them) without stating a site deadline.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0d986d75fe995ccf0ddf52a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b2075cef9c8355601bbc0150",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bdab7fe1d0a8f2a5433d34c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8321c7c4196dfeb5727f7fc3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8512dfdf7493305c2d91025",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list and annex 7 to title I as in force on 31 May 2015 (not archived; footnotes (1)-(4) remarks and exceptions stay unknown)",
+        "Column 8 of the current classification list under DABM art. 5.2.1, par. 1, and the list of designated temporary and mobile establishments (not read in this review)"
+      ],
+      "attestation": {
+        "propositionSha256": "30615166cc074ed92b3c6c0ddef5af880703dff95b313c6fab825862041e5800",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company's yard fuel or liquid storage begun before 1 June 2015 in Flanders can fall under this row.",
+        "blind": true
+      },
+      "notes": "Row 17.3.x, the 17.3 heading (dangerous products, not under 17.2/17.4), rubric 48 exclusion and notes (2)/(3) checked against annex I version 1540307 (from 4 October 2014, no end date); categories and volume bands match, including the source typo 'opsla'. Only minor completeness points."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000129",
+      "inputSha256": "42d77fe25aac08ee4927a472a62a75c6ea03c644cb68ce230da4522f20633086",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The art. 21 VLAREBO scope (annex I only for exploitation begun before 1 June 2015; second-paragraph exclusions such as closure before 11 February 1946, temporary and mobile establishments) appears only in the title and in unevidenced limitations, one of which relies on an OVAM explanation; the statement is consistent with art. 21 (version 1494946) but is not evidenced or placed in conditions/exceptions as in the sibling records.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Cite art. 21 (p-b564b7b32e629bfb1133cd69, version 1494946) as a condition and the second-paragraph exclusions as exceptions; label any OVAM wording as guidance.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action says only that the category depends on storage type and capacity; the meaning of O, A and B (legend in the same annex I version 1540307) and the linked duties (VLAREBO arts. 61 and 62; Soil Decree art. 31, including the 31 January 2027 deadline tied to letter O) are not stated or referenced.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the legend meaning from version 1540307 and point to arts. 61/62 and Soil Decree art. 31 (or the records covering them) without stating a site deadline.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0d986d75fe995ccf0ddf52a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b2075cef9c8355601bbc0150",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bdab7fe1d0a8f2a5433d34c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8321c7c4196dfeb5727f7fc3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8512dfdf7493305c2d91025",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list and annex 7 to title I as in force on 31 May 2015 (not archived; footnotes (1)-(4) remarks and exceptions stay unknown)",
+        "Column 8 of the current classification list under DABM art. 5.2.1, par. 1, and the list of designated temporary and mobile establishments (not read in this review)"
+      ],
+      "attestation": {
+        "propositionSha256": "42d77fe25aac08ee4927a472a62a75c6ea03c644cb68ce230da4522f20633086",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company's yard fuel or liquid storage begun before 1 June 2015 in Flanders can fall under this row.",
+        "blind": true
+      },
+      "notes": "Row 17.3.x, the 17.3 heading (dangerous products, not under 17.2/17.4), rubric 48 exclusion and notes (2)/(3) checked against annex I version 1540307 (from 4 October 2014, no end date); categories and volume bands match, including the source typo 'opsla'. Only minor completeness points."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000130",
+      "inputSha256": "44ef4c02f730b0403f03530bf80a85d20b2a707727adff7af6de45bfce664bf7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The art. 21 VLAREBO scope (annex I only for exploitation begun before 1 June 2015; second-paragraph exclusions such as closure before 11 February 1946, temporary and mobile establishments) appears only in the title and in unevidenced limitations, one of which relies on an OVAM explanation; the statement is consistent with art. 21 (version 1494946) but is not evidenced or placed in conditions/exceptions as in the sibling records.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Cite art. 21 (p-b564b7b32e629bfb1133cd69, version 1494946) as a condition and the second-paragraph exclusions as exceptions; label any OVAM wording as guidance.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action says only that the category depends on storage type and capacity; the meaning of O, A and B (legend in the same annex I version 1540307) and the linked duties (VLAREBO arts. 61 and 62; Soil Decree art. 31, including the 31 January 2027 deadline tied to letter O) are not stated or referenced.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the legend meaning from version 1540307 and point to arts. 61/62 and Soil Decree art. 31 (or the records covering them) without stating a site deadline.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b2075cef9c8355601bbc0150",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bdab7fe1d0a8f2a5433d34c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c8512dfdf7493305c2d91025",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8321c7c4196dfeb5727f7fc3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d986d75fe995ccf0ddf52a2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list and annex 7 to title I as in force on 31 May 2015 (not archived; footnotes (1)-(4) remarks and exceptions stay unknown)",
+        "Column 8 of the current classification list under DABM art. 5.2.1, par. 1, and the list of designated temporary and mobile establishments (not read in this review)"
+      ],
+      "attestation": {
+        "propositionSha256": "44ef4c02f730b0403f03530bf80a85d20b2a707727adff7af6de45bfce664bf7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company's yard fuel or liquid storage begun before 1 June 2015 in Flanders can fall under this row.",
+        "blind": true
+      },
+      "notes": "Row 17.3.x, the 17.3 heading (dangerous products, not under 17.2/17.4), rubric 48 exclusion and notes (2)/(3) checked against annex I version 1540307 (from 4 October 2014, no end date); categories and volume bands match, including the source typo 'opsla'. Only minor completeness points."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 15.7,
+      "detail": "run once by the orchestrator at 7efb0903b4c01c774c27ed7cb4d6255d0ebc209c for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 5.4,
+      "detail": "run once by the orchestrator at 7efb0903b4c01c774c27ed7cb4d6255d0ebc209c for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 36
+  }
+}

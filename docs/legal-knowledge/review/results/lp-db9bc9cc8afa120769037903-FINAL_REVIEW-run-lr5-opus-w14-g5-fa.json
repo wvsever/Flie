@@ -1,0 +1,656 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-db9bc9cc8afa120769037903",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w14-g5-fa",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "849c84d9cb3edb115c061b17f6879f45ceac9b48",
+  "startedAt": "2026-12-16T11:36:52Z",
+  "completedAt": "2026-12-16T11:39:49Z",
+  "assigned": [
+    "lk-d68541fe-80fb-4f67-b7e8-208569b741d5",
+    "lk-ecca8dbe-f091-47f9-ab08-c772da9457b6",
+    "lk-1120c6a4-ad18-41d1-8c4e-78cfacd00fef",
+    "lk-20b09f2a-34b8-42b4-8639-e3b23f530ce4",
+    "lk-5d00c73c-8c45-4903-be37-16048a905d2f",
+    "lk-a01e8745-ac82-4101-b703-db2c69ea38d9",
+    "lk-b17259fe-1183-4441-9840-0b82273009de",
+    "lk-d6e95897-1f31-42c3-99bd-bbf5ae561dfe",
+    "lk-f68b8a13-c7c5-4c7b-8bc5-20b97b19e0bd",
+    "lk-161fca46-4a7c-40bb-9d86-c2f1d026f753",
+    "lk-4d57f015-b827-4c2c-b7fa-37762747843c"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-d68541fe-80fb-4f67-b7e8-208569b741d5",
+      "inputSha256": "0c2d10cdd3d8bc082792d4194070e5fc5e546c35b6759e29cdf8ea0451cd60f3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e13e692c4d79eb116b20ac5b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e076038a353ee8d1ba96128b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b650332081dddd908632581",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f76744394b2b52d6650bacea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4dca780e033145e94c78620e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b3d3ff67afd7f8765687dd0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0c2d10cdd3d8bc082792d4194070e5fc5e546c35b6759e29cdf8ea0451cd60f3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction employers of manual workers send the monthly bad-weather communication under art. 50 of the 1978 Act and art. 1bis of the 2011 decree.",
+        "blind": true
+      },
+      "notes": "Guidance clearly labelled; art. 1bis boundary checked in the consolidated 2011 decree; legal basis of the consequence correctly left unknown."
+    },
+    {
+      "propositionId": "lk-ecca8dbe-f091-47f9-ab08-c772da9457b6",
+      "inputSha256": "a9d52cb33ad4a4ebbbf1aab5ab62ecd7327deebb43d3ee5e749b0c91c0777fe5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitation says no normal-wage definition exists for art. 51, para. 7, first paragraph. Art. 2 of the royal decree of 3 May 1999 (normal-wage-economic-unemployment-royal-decree-1999-05-03) does set the scale where the employer fails both the first and the third paragraph (7 days normal wage, 7 further days normal wage, then capped). The royal decree of 14 November 2011, arts. 2-3, also lets a registered letter or fax replace the electronic communication in listed cases.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Mention art. 2 of the royal decree of 3 May 1999 for the combined failure and the art. 3 substitute communication of the 2011 decree in limitations.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-42619382434cd9ab831386a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2beb41e3c7d6a06c1d4bfdd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eac369d1e5ff117670b0e374",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3e367fa1e8324ea1b56dd6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-81bf010a85e467d78a3b6018",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00f7f97073566f20f03da580",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d3080e58279770367262458f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b253d1764db47c90e70bbce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14098c14dd502a9c0e98ccc2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6970cae28ef32fd25596e58c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9caaef7af09dd9cb99d5bb2b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f875f1ea355f55e1ae571d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f433197792a43328bd0072b8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a9d52cb33ad4a4ebbbf1aab5ab62ecd7327deebb43d3ee5e749b0c91c0777fe5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The royal decree of 30 July 2010 applies to employers and manual workers under PC 124 (art. 1).",
+        "blind": true
+      },
+      "notes": "Art. 51 paras. 1, 2 and 7 and the PC 124 decree of 30 July 2010 (arts. 1-6, in force 3 September 2010) read; regularisation correctly kept as RVA practice."
+    },
+    {
+      "propositionId": "lk-1120c6a4-ad18-41d1-8c4e-78cfacd00fef",
+      "inputSha256": "337bdb85d08db5e4fc81207aacb581768810fe818913d4b97d9eedc551cd8af3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "The discretionary unanimous derogation of para. 6, second paragraph (plans under para. 2, 2 and 3) is a separate branch, not a condition of the mandatory first-paragraph derogation; placing it among conditions can be read as adding unanimity to the mandatory case.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Move the second-paragraph case to a separate claim or the limitations, labelled as an alternative discretionary route.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-54af684b8b726a4b28a82c59",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d2283e975524e2307e200a4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f63bd577f538984da202973d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b626b711710a1c2f2d0d2670",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-5d00c73c-8c45-4903-be37-16048a905d2f": "dd5c241843ab55670f747fd6f10a46ae152be3ae07ce40207a05571b082e1db8"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "337bdb85d08db5e4fc81207aacb581768810fe818913d4b97d9eedc551cd8af3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies employing white-collar staff under the 1968 Act fall within art. 77/1, para. 1.",
+        "blind": true
+      },
+      "notes": "Art. 77/1, para. 6 matches the consolidated text; no later amendment found in archived programme acts."
+    },
+    {
+      "propositionId": "lk-20b09f2a-34b8-42b4-8639-e3b23f530ce4",
+      "inputSha256": "f3a83a282a7acdf29c1aced4b03840548b3f7a4db88a15e7087049bc3ff7ea1b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1503d0c06c0022702c8ec161",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d43c7e791ffe730992f67682",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49acd28e5b9ab201e88e2401",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ca8cf1784f7e5a8fdca5010",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f3a83a282a7acdf29c1aced4b03840548b3f7a4db88a15e7087049bc3ff7ea1b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to workers of a construction company who are unemployed, including temporarily, and exercise a secondary activity.",
+        "blind": true
+      },
+      "notes": "Art. 48, para. 3 matches the consolidated 1991 decree (to 14 October 2026); no amendment in the 2025 programme act."
+    },
+    {
+      "propositionId": "lk-5d00c73c-8c45-4903-be37-16048a905d2f",
+      "inputSha256": "dd5c241843ab55670f747fd6f10a46ae152be3ae07ce40207a05571b082e1db8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1821d77703706ca86a182768",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ea0384af18cd8360f326108",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-686e0d4654cc8d01c4c7e3dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec8dff3b18adb7a8e4c803ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2844a3f9a986b4692d4b41ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3bd98fad43191818a3e25264",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Act of 27 December 2012, commencement of arts. 49-50 - not archived"],
+      "attestation": {
+        "propositionSha256": "dd5c241843ab55670f747fd6f10a46ae152be3ae07ce40207a05571b082e1db8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction employers of white-collar staff using the art. 77/4 scheme owe this supplement.",
+        "blind": true
+      },
+      "notes": "Art. 77/4, para. 7 read; not-in-force sixth paragraph correctly separated."
+    },
+    {
+      "propositionId": "lk-a01e8745-ac82-4101-b703-db2c69ea38d9",
+      "inputSha256": "009ea5dc1278050a7c327c92bb5668360c75cca734798fb806b4d9372a53fdc1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The record defines the duty only as 'immediately' (art. 51, para. 3quater) and never cites the binding implementing rule the Act delegates to the King: royal decree of 14 November 2011 (rva-communications-royal-decree-2011, archived), art. 1ter, as amended by the royal decree of 3 February 2014 (in force 23 March 2014): the monthly communication must be made on the first day of actual suspension or the working day after it, or at the earliest on the fifth working day before it. This decides when a communication is late and so when the para. 7, third-paragraph wage sanction applies; a communication on the following working day is timely. It also explains part of the gap the record attributes to E21 practice (open-question row 37), which is stated without this binding text.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e14", "e1"],
+          "proposedCorrection": "Add art. 1ter, first paragraph, of the royal decree of 14 November 2011 as evidence and a timing condition (first day of actual suspension or the following working day; earliest the fifth working day before), state that only a communication after that window is late, and re-examine the row-37 framing against it.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c36f097ca6fb5f13213b3db0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f52595bd97801c2af40b214",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-01cf067b73faa0c2a08d2e3b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00f7f97073566f20f03da580",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3080e58279770367262458f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b253d1764db47c90e70bbce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1480a7883b2375ca735b67a7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24ff689884090c6293b2da58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4d16087473c60ef80c6e9091",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96f2fd1f660ca49c6a139648",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-524144880a6043c368bc9a6a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3624729bfc897cf1b9fdc2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e1284fecd2c3c20e13fb78f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f43e47e11619447b8acc12d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ae2e016edb0232bc65faaac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c6b76ed41ce718d7db95f45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72bb3360559ae8b088937b7e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1987e33ea5989f40f4481755",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efe0fea9da9f85170e17e22f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad04da36f1ab1ed76026bcbd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "009ea5dc1278050a7c327c92bb5668360c75cca734798fb806b4d9372a53fdc1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction employers suspending manual workers for economic reasons under art. 51 must make the para. 3quater communication.",
+        "blind": true
+      },
+      "notes": "Act and 1999 decree lead correctly; missing the binding 2011 decree timing that defines lateness."
+    },
+    {
+      "propositionId": "lk-b17259fe-1183-4441-9840-0b82273009de",
+      "inputSha256": "95ae6ef7f2c46de9797ca9624a65b338dac9ad2e3a22093412c004747f864a3a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "Timing says no decree changing the criteria or reference year was found, but the consolidated text's footnote (2) is the royal decree of 13 December 2015 (in force 1 January 2016) amending the reference-year wording of para. 4; its effect is already in the consolidated text.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e18", "e19"],
+          "proposedCorrection": "Say that the royal decree of 13 December 2015 amended para. 4 (reference year) and that the stated criteria are the consolidated text after it.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-54af684b8b726a4b28a82c59",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d2283e975524e2307e200a4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f63bd577f538984da202973d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b626b711710a1c2f2d0d2670",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "95ae6ef7f2c46de9797ca9624a65b338dac9ad2e3a22093412c004747f864a3a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction undertaking must meet one of these criteria to use white-collar economic suspension.",
+        "blind": true
+      },
+      "notes": "All four para. 4 criteria and para. 5 proof rules match the text."
+    },
+    {
+      "propositionId": "lk-d6e95897-1f31-42c3-99bd-bbf5ae561dfe",
+      "inputSha256": "abe1cc02079a530b319ec89c1ba508d2eb5dd1c72b7d2dd5173fcb886b26156d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ebcc86185fdf1645bbd7ddd7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54af684b8b726a4b28a82c59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2283e975524e2307e200a4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f63bd577f538984da202973d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b626b711710a1c2f2d0d2670",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5effa6e734fa5c29ae711643",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-b17259fe-1183-4441-9840-0b82273009de": "95ae6ef7f2c46de9797ca9624a65b338dac9ad2e3a22093412c004747f864a3a",
+        "lk-e8c907e8-8307-4523-9b11-335a2990ac17": "834f0dcc327f0f8d5aa89c54542298e667fbdcec09be176f0bbdecaa3ee15af8"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "abe1cc02079a530b319ec89c1ba508d2eb5dd1c72b7d2dd5173fcb886b26156d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction employers of white-collar staff in the scope of the 1968 Act are covered by art. 77/1, paras. 1-2.",
+        "blind": true
+      },
+      "notes": "Cascade of para. 2 and filing/content requirements match; dependency digests verified with legal-review.py proposition_digest."
+    },
+    {
+      "propositionId": "lk-f68b8a13-c7c5-4c7b-8bc5-20b97b19e0bd",
+      "inputSha256": "9cd0bd089977a7d67830181a5d8bad0d69f9e2e4e24da8de2570e608fb023816",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f9dcd3047ed98ece95fd9a82",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5753c1e1abfaa2c7cc0efbff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd8beaf8bb54f8208a2d809b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e7e9c625e2bc683e8b5e800",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90bc8687ca550c35b7a6d66a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f20c12e46c9d7c8f42ffd19e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c438d3f4110a625f0872ad3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f2e3f52dbab2158457bad7f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9cd0bd089977a7d67830181a5d8bad0d69f9e2e4e24da8de2570e608fb023816",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The 1981 decree applies to PC 124 employers and manual workers with the listed normal activities (art. 1).",
+        "blind": true
+      },
+      "notes": "Arts. 1-5 of the 1981 decree read (Justel text updated to 23 June 1999); art. 27 of the 1978 Act checked."
+    },
+    {
+      "propositionId": "lk-161fca46-4a7c-40bb-9d86-c2f1d026f753",
+      "inputSha256": "c519aba3c845f1c01eddea5a2fbd2c8d18ce45fe6e3494f7125f7ab8174bd842",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7ca8cf1784f7e5a8fdca5010",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1503d0c06c0022702c8ec161",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d43c7e791ffe730992f67682",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27b97e15f0e3639db444a94f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84f2f66f75d40a683bcd6e10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ea12490a08480f257e205d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-49acd28e5b9ab201e88e2401",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-1e0a77f8-2b09-4a89-9c29-13ef04dbfcbd": "217c083b0ef12ff723af545adeeae0b4b741592f617bcee152b2297e40756f44",
+        "lk-640a0db1-87e2-4e0e-9acc-d52f1c5a9b73": "aae4fd14e3bdf4633d71ee98b59e4136fca397ffb621430159be2e9d7d013752"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c519aba3c845f1c01eddea5a2fbd2c8d18ce45fe6e3494f7125f7ab8174bd842",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to unemployed or temporarily unemployed construction workers with a secondary activity, including the 1960 Act exclusion.",
+        "blind": true
+      },
+      "notes": "Art. 48, para. 1 matches; dependency digests verified. Minor: the guardianship rule that the activity may not be extended is not mentioned."
+    },
+    {
+      "propositionId": "lk-4d57f015-b827-4c2c-b7fa-37762747843c",
+      "inputSha256": "7f8780e06edff69df8902cfcc7462df9137aed89fbd28b6e70feca3ecb5e6836",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1480a7883b2375ca735b67a7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9de24ea6979143c8b227761a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d9c9e135144d2300a0293d37",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Act of 27 December 2012 (various provisions), commencement clause of art. 48 - not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "7f8780e06edff69df8902cfcc7462df9137aed89fbd28b6e70feca3ecb5e6836",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 51ter concerns training plans tied to arts. 49-51 suspensions used by construction employers, though not shown in force.",
+        "blind": true
+      },
+      "notes": "Text and 'onbepaald' annotation match; Act of 27 December 2012 not archived."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 11.6,
+      "detail": "run once by the orchestrator at 849c84d9cb3edb115c061b17f6879f45ceac9b48 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.8,
+      "detail": "run once by the orchestrator at 849c84d9cb3edb115c061b17f6879f45ceac9b48 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 48
+  }
+}

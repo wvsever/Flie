@@ -1,0 +1,754 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-642eaf5b7928a70e789fd36e",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w14-642e-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "2c34eac2223138238beb5168c694bb3c7e12ad1a",
+  "startedAt": "2026-12-16T10:59:27Z",
+  "completedAt": "2026-12-16T11:03:20Z",
+  "assigned": [
+    "lk-96bf31d2-148c-4192-9eff-ae43cac2b492",
+    "lk-9bfcb9be-91ba-4dc7-8a5f-1d635ef0a96e",
+    "lk-b03f9c4f-1ac0-4610-bf7a-bb983e8a4191",
+    "lk-b87ee22f-7f5d-447c-acac-074a01f82725",
+    "lk-bfbd0225-bb93-442b-95d5-973ccccebf13",
+    "lk-cc65784d-7b19-48dd-9930-6096e4fa28c7",
+    "lk-cfa2967a-2bad-44e0-9f25-93198a7047d2",
+    "lk-d27b431e-b206-4143-ad17-4e28168e7b5e",
+    "lk-d5bf8b16-64fd-4d91-8f72-00ac314d44d4",
+    "lk-e252f0ce-ed3d-46fb-8d0f-fc7f3249d2d0"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-96bf31d2-148c-4192-9eff-ae43cac2b492",
+      "inputSha256": "9a5c4264d6bf53f9644397171684460f24084b19ea92fb82f361f8437dde079e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The scenario (hiring during a running regime) is not regulated expressly in any archived law text; the leaflet's distinction follows from art. 51, § 1, sixth paragraph, 2°, of the Act of 3 July 1978 (the RVA communication names the workers or the departments) and the notice periods of art. 2 of the PC 124 royal decree of 30 July 2010. The record is correctly labelled as guidance but does not name that basis, and 'in time' / 'within the required period' are left unquantified.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Add a limitation naming art. 51, § 1, sixth paragraph, 2°, of the Act and art. 2 of the royal decree of 30 July 2010 (four working days for full suspension, seven days for partial work) as the binding basis of 'in time', and link the existing notice-period proposition lk-742b6ea0-c85c-451b-a551-3b5b56f56587.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a42a60bcfe9dbc152f0f14db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9607fbe840456fc2f8e159e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-196dc0018b5d52c865b674d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22baf4f3e276a11adec8eb5f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63c7ca546754f59b2ac35c1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a01b3700fdaa97870e42bb3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9a5c4264d6bf53f9644397171684460f24084b19ea92fb82f361f8437dde079e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The record concerns PC 124 construction employers placing manual workers in economic temporary unemployment, which applies to a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Guidance-only practice record, correctly labelled; the binding text does not address new hires expressly. PASS with a minor linking point."
+    },
+    {
+      "propositionId": "lk-9bfcb9be-91ba-4dc7-8a5f-1d635ef0a96e",
+      "inputSha256": "b0a15e2d3be0ab395146d2b0c27ffa8470689c3e9d6f39bf80e858534abfa168",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "The rule is binding law archived in legal-sources/: art. 51, § 2bis, of the Act of 3 July 1978 (inserted by royal decree no. 254 of 31 December 1983) requires the employer, on the same day as the notice under § 1, second paragraph, 1° (sector royal decree) or § 2, second paragraph, to communicate the economic reasons to the works council or, failing one, to the union delegation. The record rests only on leaflet E21 and says the law 'was not re-read'; where the binding text exists it must lead.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Re-base the record on art. 51, § 2bis, of the Act of 3 July 1978 (employment-contracts-act-1978, passage p-d3080e58279770367262458f) as leading evidence for actor, action, condition and timing; keep E21 as secondary guidance evidence; drop the limitation that the law was not re-read.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The Act and the leaflet address the union delegation (vakbondsafvaardiging), a body, not an individual 'union delegate'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Say 'union delegation' in action and condition.",
+          "rootCause": "TRANSLATION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-773d1caacfb580480dead188",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e6b2de4d256618583b2681ed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d31e2fe16e96c8bf4b2744b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65dab654026f936c7e7db5c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b222de464705a7402f77a390",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-325027296c072703d614ed98",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b0a15e2d3be0ab395146d2b0c27ffa8470689c3e9d6f39bf80e858534abfa168",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The record concerns PC 124 construction employers placing manual workers in economic temporary unemployment, which applies to a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Content matches art. 51 § 2bis, but the archived binding text must lead."
+    },
+    {
+      "propositionId": "lk-b03f9c4f-1ac0-4610-bf7a-bb983e8a4191",
+      "inputSha256": "796a571257e788637ad62851d3eb25f8f7cc58495664fa4ece12b55288ea3f89",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "The mandatory full work week is binding law archived in legal-sources/: arts. 3, second paragraph, and 4, second paragraph, of the PC 124 royal decree of 30 July 2010, and art. 51, § 7, second paragraph, of the Act of 3 July 1978 (normal wage for the period beyond the duration limits). The record rests only on leaflet E21; the binding text must lead. Only the reading of a full work week as 7 uninterrupted calendar days is guidance (art. 51, § 3bis, leaves the definition to the King).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Lead with arts. 3 and 4 of the royal decree of 30 July 2010 and art. 51, § 7, second paragraph, of the Act (or supersede by and link lk-8635ea07-6f3a-409a-822e-9314a02154ac and lk-63abf4b5-78e6-4ec2-a5a9-90cdd85eb771), keeping the 7-calendar-day reading and the 'wage for missing days' wording explicitly as RVA guidance; note that the royal decree of 3 May 1999 on absences assimilated to the work week, cited by the leaflet, is not archived.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-721501c151b1ae1bc1e0eba2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-542663dd427f5ca786dac4aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-952318851cef910f43b921f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a7fdeb64382214aa4f02f71",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dca1d6ef6a9302e068dd84c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed2e092912f2bf98eebfe2cc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 3 May 1999 on absences assimilated to reinstating full work after the maximum economic-unemployment duration (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "796a571257e788637ad62851d3eb25f8f7cc58495664fa4ece12b55288ea3f89",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The record concerns PC 124 construction employers placing manual workers in economic temporary unemployment, which applies to a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Substance consistent with the decree; binding text must lead."
+    },
+    {
+      "propositionId": "lk-b87ee22f-7f5d-447c-acac-074a01f82725",
+      "inputSha256": "e47eb0fca6b021816112acd81c814d9f62ea03f9feb291ab5c442b9e4b0f3b24",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "The 5-working-day limit is binding: art. 1ter, first paragraph, of the royal decree of 14 November 2011 (as replaced by the royal decree of 3 February 2014, in force 23 March 2014; rva-communications-royal-decree-2011) allows the monthly communication 'op zijn vroegst op de vijfde werkdag' before the first day; the PC 124-specific royal decree of 13 March 2011 was repealed from 1 October 2012 (pc124-notice-repeal-royal-decree-2012-09-20, art. 6-7). The record cites only E21; the binding text must lead. Only the consequence 'premature equals none, no benefits for the month' is RVA practice found in no law text read.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Lead with art. 1ter of the royal decree of 14 November 2011 (link lk-3b38bf97-6164-4dc3-b0e3-48763abd4a35) for the earliest sending date and the cancellation window; keep 'treated as no communication / no benefits for the month' as labelled RVA guidance; cross-reference the binding wage consequence of art. 51, § 7, third paragraph.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-adc99e681fb677fe9434cb8e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5a6beed7ad5c0ef5fe03b73",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6fda79f093db22b6cfdd918e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e47eb0fca6b021816112acd81c814d9f62ea03f9feb291ab5c442b9e4b0f3b24",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The record concerns PC 124 construction employers placing manual workers in economic temporary unemployment, which applies to a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Guidance matches art. 1ter; binding text must lead."
+    },
+    {
+      "propositionId": "lk-bfbd0225-bb93-442b-95d5-973ccccebf13",
+      "inputSha256": "b0d22740e889f89d4bd362b7b703b928b7820162b666ed8857605127b0001f08",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 1ter of the royal decree of 14 November 2011 sets the deadline in 'werkdagen' without defining the term in the archived text; the treatment of substitute holidays and bridge days and the remarks-field format are RVA application practice. The record is correctly labelled as guidance but should name the binding deadline it interprets. The application warning is placed under timing although it is not a time rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Add a limitation naming art. 1ter of the royal decree of 14 November 2011 as the binding deadline (no definition of 'werkdag' found) and move the application-warning claim from timing to limitations.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6192ceebe48e6b2049b26f85",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-adc99e681fb677fe9434cb8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5a6beed7ad5c0ef5fe03b73",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b0d22740e889f89d4bd362b7b703b928b7820162b666ed8857605127b0001f08",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The record concerns PC 124 construction employers placing manual workers in economic temporary unemployment, which applies to a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Purely RVA application practice, correctly labelled as guidance."
+    },
+    {
+      "propositionId": "lk-cc65784d-7b19-48dd-9930-6096e4fa28c7",
+      "inputSha256": "7c2354865f0e384e03e72a7f8fd4d491441bd517eef5a36a022852c1069369d0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "The notice periods are binding law archived in legal-sources/: art. 2, third and fourth paragraphs, of the PC 124 royal decree of 30 July 2010 (full suspension: notice at the latest four working days in advance so that suspension can start on the fifth day; partial work: at least seven days in advance, the day of posting not included). The record cites only E21 and says the decree was not checked; the binding text must lead. Only the counting conventions (Saturday a working day, Sunday not) are RVA guidance.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Lead with art. 2 of the royal decree of 30 July 2010 (or supersede by and link lk-742b6ea0-c85c-451b-a551-3b5b56f56587 and lk-a6280b58-3113-428d-9920-2a4757b43f3b); keep Saturday counting and the examples as labelled RVA guidance.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "Full-suspension and partial-work notice periods are separate, independently amendable paragraphs of art. 2.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e4"],
+          "proposedCorrection": "Keep together only if justified as one notice rule; otherwise split per regime.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-773d1caacfb580480dead188",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e6b2de4d256618583b2681ed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d31e2fe16e96c8bf4b2744b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc9f4cdbf33852efefc37292",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b32c028bee5ade25dd75966d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7c2354865f0e384e03e72a7f8fd4d491441bd517eef5a36a022852c1069369d0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The record concerns PC 124 construction employers placing manual workers in economic temporary unemployment, which applies to a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Guidance consistent with the decree; binding text must lead."
+    },
+    {
+      "propositionId": "lk-cfa2967a-2bad-44e0-9f25-93198a7047d2",
+      "inputSha256": "cec484333b76d72037f131f7d2ce9338f8b0fab45cee91512a8f31c033f05ac8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Art. 3 of the royal decree of 14 November 2011 (cited as e8/e13) is the binding rule, but actor, action and the operative conditions still follow leaflet E21: condition 3 says the technical problem must be 'described', while art. 3, § 1, 3°, requires proof of the technical problem to be added to the registered letter; the law appears only as an extra comparison condition, so the record states two inconsistent requirements with guidance leading.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e7", "e8", "e13"],
+          "proposedCorrection": "Make art. 3, §§ 1-2, of the royal decree of 14 November 2011 the action and conditions (registered letter to the office of the place where the undertaking is established; fax equated; three cases, case 1 disregarding communications outside 24 months and those made under an exemption; proof of the technical problem attached; employer name, address and enterprise number); move the E21/E53 readings (describe the problem, 'operating seat', fax omission in E53) to labelled guidance claims.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Art. 3 applies to all electronic communications under arts. 49, 50, 51 and 77/4 of the Act, not only the construction prior communication; the narrower actor is not wrong but should be stated as a subset.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Note in limitations that the decree's rule is general.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cfff9cb0f286492551278e3d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf0ce8c0a6c523babea1b035",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7619c959bde67eeaddd0ebd8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f6f20f1d4d1cabc6038cdb5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4898a6b9595ce88a1bdb7642",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0eddaaf67c2a9466f937f0ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a1e5dc2b3996a89d0b84e31",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b28b09a7b7649dae4b80ae2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6dd9e315468013acf0b11661",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2aea03c43ccae46db27f9e11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7fb5725e5e834864de5ae18",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ecf3c438a1f5e5fc36ba05e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "cec484333b76d72037f131f7d2ce9338f8b0fab45cee91512a8f31c033f05ac8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The record concerns PC 124 construction employers placing manual workers in economic temporary unemployment, which applies to a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Binding art. 3 is cited but does not lead; proof requirement inconsistent with leading guidance condition."
+    },
+    {
+      "propositionId": "lk-d27b431e-b206-4143-ad17-4e28168e7b5e",
+      "inputSha256": "157afa77588446a52c179000f5aea0e7a6be7b02ae4c7b0ab91159052f7ef406",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "Art. 51, § 1, third paragraph, of the Act of 3 July 1978 (e7) requires the electronic communication to the RVA on the same day as the posting or individual notice. The record keeps the leaflet's 'same period as the notice to the workers' as its first timing claim and the law only as a second, contradictory claim; actor and action also rest on the leaflet. The binding text must lead.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e7"],
+          "proposedCorrection": "Lead with art. 51, § 1, third paragraph (same-day electronic communication) and art. 2 of the royal decree of 14 November 2011 (electronic form); remove or relabel the 'same period' timing as superseded guidance wording; keep 'operating seat, not registered office' and portal access as labelled guidance.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "The content claim omits an element required by law: art. 51, § 1, sixth paragraph, 3° (inserted by the Act of 15 January 2018, in force 15 February 2018) requires the RVA communication to contain the employer's commitment to respect art. 30quinquies, second paragraph (no outsourcing of the suspended work). The limitation claims the Act's content items agree with the leaflet, which is not correct.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e7"],
+          "proposedCorrection": "Add the art. 30quinquies commitment from art. 51, § 1, sixth paragraph, 3°, to the content claim with Act evidence and correct the limitation.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "explanation": "Timing/channel and the content requirements are independently amendable provisions (art. 51, § 1, third and sixth paragraphs).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e7"],
+          "proposedCorrection": "Consider splitting the content requirements into their own record.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-773d1caacfb580480dead188",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e6b2de4d256618583b2681ed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d31e2fe16e96c8bf4b2744b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fecb8f4028c1505df531d50f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd185859e15ff5fd58f35303",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e924ddeaf21baee3ecd3965",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59b2106f0249ce776fcfeae9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f43b4a38bb3c91f0bcc9c435",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3808b176086cf2afdbe78d35",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cfff9cb0f286492551278e3d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf0ce8c0a6c523babea1b035",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7619c959bde67eeaddd0ebd8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1b9b58a23986f8d2ddf0415",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14098c14dd502a9c0e98ccc2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00f7f97073566f20f03da580",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d3080e58279770367262458f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "157afa77588446a52c179000f5aea0e7a6be7b02ae4c7b0ab91159052f7ef406",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The record concerns PC 124 construction employers placing manual workers in economic temporary unemployment, which applies to a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Law cited but guidance leads with conflicting timing; required art. 30quinquies commitment missing."
+    },
+    {
+      "propositionId": "lk-d5bf8b16-64fd-4d91-8f72-00ac314d44d4",
+      "inputSha256": "dafe3d0a2cf08cd563bbb76b29fe2df10d3873221f28d91b16a34d0a78341e8c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "The durations are binding law archived in legal-sources/ (arts. 3 and 4 of the PC 124 royal decree of 30 July 2010). The record rests only on E21 and states as a quantity that the 'kleine schorsing' must carry an end date of at most 12 months, whereas art. 4, fourth paragraph, of the decree says no maximum duration applies and the employer freely sets the duration in the notice. Under D-047877e9 the instrument in force is the default and guidance cannot set the value; the 12-month ceiling must not be presented as a limit.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Lead with arts. 3 and 4 of the royal decree of 30 July 2010 (or supersede by and link lk-8635ea07-6f3a-409a-822e-9314a02154ac and lk-63abf4b5-78e6-4ec2-a5a9-90cdd85eb771); record the 12-month end-date ceiling only as RVA practice conflicting with art. 4, fourth paragraph (default: no maximum, company decides), and add art. 4, third paragraph (fewer than two working days in the worked week: maximum four weeks).",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "explanation": "Full-suspension and partial-work durations are separate articles (3 and 4) and independently amendable.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split per regime or defer to the existing decree-based records.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1227ba34fd1e606b27a14da0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-721501c151b1ae1bc1e0eba2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-542663dd427f5ca786dac4aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-952318851cef910f43b921f3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "dafe3d0a2cf08cd563bbb76b29fe2df10d3873221f28d91b16a34d0a78341e8c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The record concerns PC 124 construction employers placing manual workers in economic temporary unemployment, which applies to a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Duplicates decree records from guidance and states the RVA 12-month ceiling as a limit against the decree."
+    },
+    {
+      "propositionId": "lk-e252f0ce-ed3d-46fb-8d0f-fc7f3249d2d0",
+      "inputSha256": "4c2ad51696d0c532c1e0623430d08e66cc22d9eb9d462f3d141d7815b5a7ada0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The binding basis (art. 51, § 3quater and § 7, third paragraph, of the Act; art. 1 of the royal decree of 3 May 1999) is cited and agrees with the leaflet's split of seven days' normal wage then capped wage, but it sits in conditions and quantities while the action is the leaflet's wording; 'until the end of the current month' and 'premature equals none' are correctly flagged as guidance.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e5", "e6", "e11", "e12"],
+          "proposedCorrection": "Restate the action from art. 51, § 7, third paragraph (normal wage for the days actually suspended; on late compliance only for the period before the communication) with the decree's definition, and keep the month limit and premature-communication treatment as labelled guidance.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6f52595bd97801c2af40b214",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01cf067b73faa0c2a08d2e3b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee2db0e5cc7af81b70ab3567",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00f7f97073566f20f03da580",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3080e58279770367262458f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b253d1764db47c90e70bbce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1480a7883b2375ca735b67a7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24ff689884090c6293b2da58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4d16087473c60ef80c6e9091",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96f2fd1f660ca49c6a139648",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-524144880a6043c368bc9a6a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3624729bfc897cf1b9fdc2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e1284fecd2c3c20e13fb78f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f43e47e11619447b8acc12d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ae2e016edb0232bc65faaac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c6b76ed41ce718d7db95f45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72bb3360559ae8b088937b7e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1987e33ea5989f40f4481755",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4c2ad51696d0c532c1e0623430d08e66cc22d9eb9d462f3d141d7815b5a7ada0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The record concerns PC 124 construction employers placing manual workers in economic temporary unemployment, which applies to a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Law and guidance consistent; amounts correctly labelled as guidance figures."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.5,
+      "detail": "run once by the orchestrator at 2c34eac2223138238beb5168c694bb3c7e12ad1a for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 5.7,
+      "detail": "run once by the orchestrator at 2c34eac2223138238beb5168c694bb3c7e12ad1a for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 32
+  }
+}

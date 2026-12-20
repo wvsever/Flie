@@ -65,6 +65,7 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   'calendar-entry': 'SELECT 1 FROM calendar_entries r WHERE r.id = a.resource_id',
   'working-time-arrangement':
     'SELECT 1 FROM working_time_arrangements r WHERE r.id = a.resource_id',
+  'work-rules-hours': 'SELECT 1 FROM work_rules_hours r WHERE r.id = a.resource_id',
   snag: 'SELECT 1 FROM snags r WHERE r.id = a.resource_id',
   'snag-link': 'SELECT 1 FROM snag_links r WHERE r.id = a.resource_id',
   'site-permit': 'SELECT 1 FROM site_permits r WHERE r.id = a.resource_id',
@@ -72,6 +73,13 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   'withholding-check': 'SELECT 1 FROM withholding_checks r WHERE r.id = a.resource_id',
   'vehicle-paper': 'SELECT 1 FROM vehicle_papers r WHERE r.id = a.resource_id',
   'lending-note': 'SELECT 1 FROM lending_notes r WHERE r.id = a.resource_id',
+  'welcome-record': 'SELECT 1 FROM welcome_records r WHERE r.id = a.resource_id',
+  'workstation-sheet': 'SELECT 1 FROM workstation_sheets r WHERE r.engagement_id = a.resource_id',
+  'quotation-tax-code': 'SELECT 1 FROM quotation_tax_codes r WHERE r.id = a.resource_id',
+  quotation: 'SELECT 1 FROM quotations r WHERE r.id = a.resource_id',
+  'quotation-revision': 'SELECT 1 FROM quotation_revisions r WHERE r.id = a.resource_id',
+  invoice: 'SELECT 1 FROM invoices r WHERE r.id = a.resource_id',
+  'invoice-line': 'SELECT 1 FROM invoice_lines r WHERE r.id = a.resource_id',
 };
 const OCCURRENCES = AUDIT_OCCURRENCE_ACTIONS.map((action) => `'${action}'`).join(', ');
 /** 1 when the event may go: an occurrence, or about a record that no longer exists. */
@@ -129,6 +137,8 @@ const WORKER_REFERENCED = `(
   OR EXISTS (SELECT 1 FROM vehicle_assignments t WHERE t.worker_id = w.id)
   OR EXISTS (SELECT 1 FROM vehicle_trips t WHERE t.worker_id = w.id)
   OR EXISTS (SELECT 1 FROM crew_message_recipients t WHERE t.worker_id = w.id)
+  -- Economic-unemployment notices (BC42 Part B) go under plan retention first.
+  OR EXISTS (SELECT 1 FROM economic_unemployment_notice_workers t WHERE t.worker_id = w.id)
   -- Agency invoice lines (BC15) go with the worker's time under time-record retention.
   OR EXISTS (SELECT 1 FROM agency_invoice_lines t WHERE t.worker_id = w.id))`;
 const SITE_REFERENCED = `(
@@ -149,10 +159,14 @@ const SITE_REFERENCED = `(
   OR EXISTS (SELECT 1 FROM crew_messages t WHERE t.worksite_id = s.id)
   -- Site diary entries (BC7) go under plan retention first; a later one keeps the site.
   OR EXISTS (SELECT 1 FROM site_diary_entries t WHERE t.worksite_id = s.id)
+  -- Economic-unemployment notices posted at the site (BC42 Part B) likewise.
+  OR EXISTS (SELECT 1 FROM economic_unemployment_notices t WHERE t.worksite_id = s.id)
   -- Snags (BC19) go under work-order retention once accepted; an unaccepted one keeps the site.
   OR EXISTS (SELECT 1 FROM snags t WHERE t.worksite_id = s.id)
   -- Read-only snag links (BC19) go within weeks of the archive (deleteSpentSnagLinks).
   OR EXISTS (SELECT 1 FROM snag_links t WHERE t.worksite_id = s.id)
+  -- Ground findings (BC27) go with their work order, which keeps the site already.
+  OR EXISTS (SELECT 1 FROM ground_findings t WHERE t.worksite_id = s.id)
   -- Expense receipts (BC14) keep their site until the photo retention period removes them.
   OR EXISTS (SELECT 1 FROM expense_receipts t WHERE t.worksite_id = s.id)
   -- An earlier rejection may name another site than its receipt does now (ADR 0037 amendment).
@@ -204,6 +218,14 @@ const ENDED_DELETES: readonly EndedDelete[] = [
        AND NOT ${WORKER_HAS_OLD('a.worker_id')} AND NOT ${SITE_HAS_OLD('a.worksite_id')}
      LIMIT ?3)`,
   },
+  // A new worker's welcome and an agency worker's workstation sheet (BC44, ADR 0065) go with
+  // their engagement, just before it.
+  ...['welcome_records', 'workstation_sheets'].map((table) => ({
+    sql: `DELETE FROM ${table} WHERE engagement_id IN (
+     SELECT e.id FROM engagements e
+     WHERE e.ends_on IS NOT NULL AND e.ends_on < ?1 AND NOT ${WORKER_HAS_OLD('e.worker_id')}
+     LIMIT ?3)`,
+  })),
   {
     count: 'engagements',
     sql: `DELETE FROM engagements WHERE id IN (
@@ -261,6 +283,20 @@ const ENDED_DELETES: readonly EndedDelete[] = [
        AND NOT EXISTS (SELECT 1 FROM safety_qualifications t WHERE t.worker_id = w.id)
        AND NOT EXISTS (SELECT 1 FROM worker_safety_profiles t WHERE t.worker_id = w.id)
        AND EXISTS (SELECT 1 FROM site_coordination t WHERE t.coordinator_worker_id = w.id)
+     LIMIT ?3)`,
+  },
+  // A former worker deleted next takes their name off a welcome where they accompanied a
+  // newcomer (BC44); the newcomer's welcome and its day stay.
+  {
+    sql: `UPDATE welcome_records SET accompanied_by_worker_id = NULL WHERE accompanied_by_worker_id IN (
+     SELECT w.id FROM workers w
+     WHERE w.user_id IS NULL AND w.active = 0 AND w.updated_at < ?2 AND NOT ${WORKER_REFERENCED}
+       AND NOT EXISTS (SELECT 1 FROM lending_notes t WHERE t.worker_id = w.id)
+       AND NOT EXISTS (SELECT 1 FROM worker_official_ids t WHERE t.worker_id = w.id)
+       AND NOT EXISTS (SELECT 1 FROM dossier_documents t WHERE t.worker_id = w.id)
+       AND NOT EXISTS (SELECT 1 FROM safety_qualifications t WHERE t.worker_id = w.id)
+       AND NOT EXISTS (SELECT 1 FROM worker_safety_profiles t WHERE t.worker_id = w.id)
+       AND EXISTS (SELECT 1 FROM welcome_records t WHERE t.accompanied_by_worker_id = w.id)
      LIMIT ?3)`,
   },
   {
@@ -400,6 +436,8 @@ const ENDED_DELETES: readonly EndedDelete[] = [
        AND NOT EXISTS (SELECT 1 FROM visits t WHERE t.project_id = p.id)
        AND NOT EXISTS (SELECT 1 FROM shared_photos t WHERE t.project_id = p.id)
        AND NOT EXISTS (SELECT 1 FROM withholding_checks t WHERE t.project_id = p.id)
+       AND NOT EXISTS (SELECT 1 FROM quotations t WHERE t.project_id = p.id)
+       AND NOT EXISTS (SELECT 1 FROM invoices t WHERE t.project_id = p.id)
      LIMIT ?3)`,
   },
   {
@@ -419,6 +457,9 @@ const ENDED_DELETES: readonly EndedDelete[] = [
        -- 5 December 2026), so the project and its chain stay until the check's own years have
        -- passed and the nightly run deleted it (ADR 0045).
        AND NOT EXISTS (SELECT 1 FROM withholding_checks t WHERE t.project_id = p.id)
+       AND NOT EXISTS (SELECT 1 FROM quotations t WHERE t.project_id = p.id)
+       -- An invoice names it (B3, ADR 0068); Flie deletes no invoice, so the project stays.
+       AND NOT EXISTS (SELECT 1 FROM invoices t WHERE t.project_id = p.id)
      LIMIT ?3)`,
   },
   // Vehicle assignments (E3) ended before the cutoff, once no trip of that worker on that
@@ -825,6 +866,10 @@ export class D1RetentionStore implements RetentionStore {
     const messages = (date: string, max: string): string =>
       `SELECT id FROM crew_messages WHERE message_date < ${date} ORDER BY message_date, id LIMIT ${max}`;
     const messageLimit = Math.max(1, Math.floor(limit / 4));
+    // Economic-unemployment notices (BC42 Part B, ADR 0064) go with the plan once their last day
+    // is before the cutoff, with their workers and audit events.
+    const notices = (date: string, max: string): string =>
+      `SELECT id FROM economic_unemployment_notices WHERE last_day < ${date} ORDER BY last_day, id LIMIT ${max}`;
     const diaries = (date: string, max: string): string =>
       `SELECT id FROM site_diary_entries WHERE diary_date < ${date} ORDER BY diary_date, id LIMIT ${max}`;
     const revisions = (iso: string, max: string, kept: string): string =>
@@ -896,6 +941,20 @@ export class D1RetentionStore implements RetentionStore {
       this.db
         .prepare(`DELETE FROM site_diary_entries WHERE id IN (${diaries('?1', '?2')})`)
         .bind(beforeDate, limit),
+      this.db
+        .prepare(
+          `DELETE FROM audit_events WHERE resource_type = 'economic-notice'
+             AND resource_id IN (${notices('?1', '?2')})`,
+        )
+        .bind(beforeDate, limit),
+      this.db
+        .prepare(
+          `DELETE FROM economic_unemployment_notice_workers WHERE notice_id IN (${notices('?1', '?2')})`,
+        )
+        .bind(beforeDate, limit),
+      this.db
+        .prepare(`DELETE FROM economic_unemployment_notices WHERE id IN (${notices('?1', '?2')})`)
+        .bind(beforeDate, limit),
     ]);
     const [auditEvents, deletedShifts, deletedAbsences, deletedRevisions, requestAudit] =
       results.map(changes);
@@ -906,8 +965,13 @@ export class D1RetentionStore implements RetentionStore {
       absenceRequests: changes(results[7]),
       crewMessages: changes(results[11]),
       siteDiaryEntries: changes(results[13]),
+      economicNotices: changes(results[16]),
       auditEvents:
-        (auditEvents ?? 0) + (requestAudit ?? 0) + changes(results[8]) + changes(results[12]),
+        (auditEvents ?? 0) +
+        (requestAudit ?? 0) +
+        changes(results[8]) +
+        changes(results[12]) +
+        changes(results[14]),
     };
   }
 
@@ -915,7 +979,11 @@ export class D1RetentionStore implements RetentionStore {
     const rows = await this.db
       .prepare(
         `SELECT w.id,
-           (SELECT json_group_array(p.object_key) FROM work_order_photos p WHERE p.work_order_id = w.id) AS keys,
+           (SELECT json_group_array(k.object_key) FROM (
+              SELECT p.object_key FROM work_order_photos p WHERE p.work_order_id = w.id
+              -- Photos of ground findings (BC27, ADR 0066) go with the order they belong to.
+              UNION ALL SELECT q.object_key FROM ground_finding_photos q
+                JOIN ground_findings f ON f.id = q.finding_id WHERE f.work_order_id = w.id) k) AS keys,
            EXISTS (SELECT 1 FROM work_order_materials m WHERE m.work_order_id = w.id) AS materials
          FROM work_orders w WHERE w.state = 'accepted' AND w.updated_at < ?
            AND NOT EXISTS (SELECT 1 FROM snags n WHERE n.work_order_id = w.id)
@@ -991,12 +1059,24 @@ export class D1RetentionStore implements RetentionStore {
       bind(`DELETE FROM work_order_materials WHERE work_order_id IN (${orders})`),
       bind(`DELETE FROM signature_emails WHERE work_order_id IN (${orders})`),
       bind(`DELETE FROM work_order_signatures WHERE work_order_id IN (${orders})`),
+      // Ground works and utility plans (BC27, ADR 0066): the office's record and the findings,
+      // with their photos and history; their audit events are the order's, deleted above.
+      bind(`DELETE FROM work_order_ground_works WHERE work_order_id IN (${orders})`),
+      bind(
+        `DELETE FROM ground_finding_photos WHERE finding_id IN (
+           SELECT id FROM ground_findings WHERE work_order_id IN (${orders}))`,
+      ),
+      bind(
+        `DELETE FROM ground_finding_changes WHERE finding_id IN (
+           SELECT id FROM ground_findings WHERE work_order_id IN (${orders}))`,
+      ),
+      bind(`DELETE FROM ground_findings WHERE work_order_id IN (${orders})`),
       bind(`DELETE FROM work_order_changes WHERE work_order_id IN (${orders})`),
       // An expense receipt (BC14, ADR 0037) keeps its site and amount; only the order goes.
       bind(`UPDATE expense_receipts SET work_order_id = NULL WHERE work_order_id IN (${orders})`),
       bind(`DELETE FROM work_orders WHERE id IN (${orders})`),
     ]);
-    const [auditEvents, , photos, materials, , signatures, history, , workOrders] =
+    const [auditEvents, , photos, materials, , signatures, , , , , history, , workOrders] =
       results.map(changes);
     return {
       workOrders: workOrders ?? 0,

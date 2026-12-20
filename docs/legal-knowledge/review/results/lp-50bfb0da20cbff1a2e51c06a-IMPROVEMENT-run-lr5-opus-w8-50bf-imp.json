@@ -1,0 +1,812 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-50bfb0da20cbff1a2e51c06a",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w8-50bf-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "0e863dc9c8d5178523f311258f510af4785346ba",
+  "startedAt": "2026-12-16T01:18:33Z",
+  "completedAt": "2026-12-16T01:34:22Z",
+  "assigned": [
+    "lk-04d46482-78cb-4698-bada-1a88e1ab91dc",
+    "lk-20fdcc56-ce42-4057-807e-322f59266859",
+    "lk-2928359a-caf4-4c31-990c-69e26a6c9ffa",
+    "lk-360bef21-eb84-495e-b2e5-418eebb527c7",
+    "lk-87beb1df-83aa-4dc1-ab8b-8edf4a5fd535",
+    "lk-9b78df9f-d95e-4981-b399-aa71ee17fcc7",
+    "lk-d0f07ffa-df76-4c30-a0ca-c5223fd30a1b",
+    "lk-fdca32d6-5665-49d0-aff7-d1cba01f51fc"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-04d46482-78cb-4698-bada-1a88e1ab91dc",
+      "inputSha256": "096f5be07bf5c46d13cdcdac67580d3dc7ac7895ce638312e40b5269dd1598bc",
+      "outputSha256": "1c033e5282a9ee06333eeebd83a9b31770b11e05fcc9ce11033cef75f3729f74",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-9635df74-e17c-4400-be42-459e2ef2ebd5",
+        "lk-fe42a58a-70a0-4303-acf3-ac3802be037e"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w8-50bf-a f1] The record joins two independently amendable rules with different actors and triggers: the medical surveillance department's retention of the health file of a worker who left surveillance (art. I.4-89, at least 15 years, longer cases sent to the TWW directorate) and the occupational physician's transfer of the core data with the worker's consent when the worker leaves the undertaking (art. I.4-92 § 5, inserted with effect from 1 June 2019).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e4", "e7", "e8"],
+          "proposedCorrection": "Split into (a) art. I.4-89 retention by the medical surveillance department (15 years minimum, destruction or hand-over to a named doctor afterwards, longer specific periods ending with transfer to the TWW directorate) and (b) art. I.4-92 § 5 transfer of the I.4-85 § 1 a), b), d) data by the occupational physician on the worker's departure, with consent; keep successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Confirmed against archived arts. I.4-89 and I.4-92 § 5: different actors (department, physician) and triggers. Split into lk-9635df74-e17c-4400-be42-459e2ef2ebd5 (art. I.4-89 retention, with the § 3 longer-period rule and its examples VI.2-15 and VII.1-49 as exceptions) and lk-fe42a58a-70a0-4303-acf3-ac3802be037e (art. I.4-92 § 5 transfer, consent as condition, in force 1 June 2019).",
+          "resolutionEvidence": ["p-35550366a06e290a841c1d65", "p-aa5b2c7742de9646d1d53509"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus run-lr5-opus-w8-50bf-a f2] Destruction or hand-over after fifteen years under art. I.4-89 § 2 is permissive ('mag') and the hand-over requires that the worker asked in time after being informed; the timing text says this but the action text omits that the retained file only contains the data of art. I.4-85 § 1 a), b) and d).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e10"],
+          "proposedCorrection": "State in the retention record that the archived file holds the I.4-85 § 1 a), b) and d) data.",
+          "resolutionNote": "lk-9635df74-e17c-4400-be42-459e2ef2ebd5 states in its action that the archived file holds the data of art. I.4-85 § 1 a), b) and d), and that destruction or hand-over after fifteen years is permissive and needs the worker's timely request.",
+          "resolutionEvidence": ["p-35550366a06e290a841c1d65"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w8-50bf-b f1] The record combines two independent rules with different actors and triggers: retention of the archived health file by the medical surveillance department for at least fifteen years after the worker leaves surveillance (art. I.4-89 §§ 1-3), and the occupational physician's transfer of the core data, with consent, to the GMD doctor or a named doctor when the worker leaves the undertaking (art. I.4-92 § 5, inserted by the law of 5 May 2019). Separate articles, actors and triggers are independently amendable.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e4", "e7", "e8"],
+          "proposedCorrection": "Split into (a) art. I.4-89 retention by the department (15 years minimum, then destroy or hand over on timely request; longer Code periods end with transfer to the TWW directorate) and (b) art. I.4-92 § 5 transfer by the occupational physician on the worker leaving the undertaking, subject to the worker's consent; link successors.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same split as a/f1: lk-9635df74-e17c-4400-be42-459e2ef2ebd5 and lk-fe42a58a-70a0-4303-acf3-ac3802be037e, each with a SPLIT_FROM edge.",
+          "resolutionEvidence": ["p-35550366a06e290a841c1d65", "p-aa5b2c7742de9646d1d53509"]
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-lr5-opus-w8-50bf-b f2] Art. I.4-91 (destruction and transfer under conditions fully guaranteeing medical secrecy) and art. I.4-93 (closed envelope, sent under the physician's sole responsibility) are context passages that govern how the destruction/hand-over and transfer are done; they are not mentioned.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Mention arts. I.4-91 and I.4-93 as linked modalities in the successor records.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Arts. I.4-91 (medical secrecy) and I.4-93 (closed envelope, physician's sole responsibility) are named as linked modalities in the limitations of lk-9635df74-e17c-4400-be42-459e2ef2ebd5 and lk-fe42a58a-70a0-4303-acf3-ac3802be037e.",
+          "resolutionEvidence": ["p-68a71fa76244633685081055", "p-6726c54116487a3b49bc4ac6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-35550366a06e290a841c1d65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6726c54116487a3b49bc4ac6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68a71fa76244633685081055",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa5b2c7742de9646d1d53509",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb617b144e325f8bd9b87a46",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d936436c0bc00df7769b18d5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Act of 5 May 2019 (W 2019-05-05/07) inserting art. I.4-92 § 5"],
+      "notes": "Split into I.4-89 retention and I.4-92 § 5 transfer; all findings verified against the archived Code."
+    },
+    {
+      "propositionId": "lk-20fdcc56-ce42-4057-807e-322f59266859",
+      "inputSha256": "070e735d50990e8500f6a32f352de560181b1acf06e212061456e104a0e36104",
+      "outputSha256": "96cde5c4bc96da99ffedd8ce22d19ff88c9ff63f8e5901b0c802b3058d0efa25",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-963b0757-4f1a-448c-a396-7308794eddf4",
+        "lk-fd2b7e32-2d96-485a-a525-3f340af587b4"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "[Opus run-lr5-opus-w8-50bf-a f1] Two separate employer obligations with different triggers are merged: drawing up and keeping the risk-analysis lists and name lists (art. I.4-5) and sending a copy to the occupational physician at least once a year after the Committee's concurring advice (art. I.4-7 § 1). The second is independently amendable and has its own precondition (Committee advice).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e6", "e7"],
+          "proposedCorrection": "Split into an art. I.4-5 record (draw up and keep the lists with the § 2 content, attached to the annual action plan) and an art. I.4-7 record (yearly copy to the occupational physician after the Committee's concurring advice); link both to the context rules of arts. I.4-6 § 2 (no removal or change of the name list without the physician's and Committee's agreement) and I.4-8 (five-year retention).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Confirmed: art. I.4-5 (draw up and keep the lists) and art. I.4-7 (yearly copy after the Committee's concurring advice) are separate obligations. Split into lk-963b0757-4f1a-448c-a396-7308794eddf4 and lk-fd2b7e32-2d96-485a-a525-3f340af587b4; lk-fd2b7e32-2d96-485a-a525-3f340af587b4 DEPENDS_ON lk-963b0757-4f1a-448c-a396-7308794eddf4.",
+          "resolutionEvidence": ["p-b67d2651638e52f1dd8b7916", "p-da1ee6b096403a7244460249"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-lr5-opus-w8-50bf-a f2] Art. I.4-6 § 2 (the employer may not remove or change a worker on the name list without agreement of the occupational physician and the Committee, with recourse to the TWW medical inspector) and art. I.4-8 (lists kept at least five years, open to the Committee and inspectors) are directly relevant to a Flie due-date feature but not noted.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a limitation pointing to arts. I.4-6 § 2 and I.4-8 or link the propositions covering them.",
+          "resolutionNote": "Arts. I.4-6 § 2 (no removal or change without the physician's and Committee's agreement, TWW medical inspector decides) and I.4-8 (five-year retention, Committee and inspector access) are set out in the limitations of lk-963b0757-4f1a-448c-a396-7308794eddf4.",
+          "resolutionEvidence": ["p-cd53e9e897146fc1b798c328", "p-4a90c90f8f573fecc04505a9"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "[Opus run-lr5-opus-w8-50bf-b f1] Drawing up and keeping the lists (art. I.4-5) and sending an (adapted) copy to the occupational physician at least once a year after the Committee's concurring advice (art. I.4-7 § 1) are separate obligations with a distinct trigger and precondition, in separate articles. The record presents the annual transmission as timing of the list-keeping duty. Art. I.4-6 § 1 adds a separate annual transmission of the § 1, 1° list with the physician's written advice and Committee consultation, which the record does not distinguish.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e6", "e7"],
+          "proposedCorrection": "Split into (a) art. I.4-5: lists drawn up and kept from the risk analysis, contents of the name lists, attached to the annual action plan; (b) art. I.4-7: after the Committee's concurring advice, at least annual copy of the adapted lists to the occupational physician, purpose per § 2. Note art. I.4-6 as a related separate record.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same split as a/f1; lk-fd2b7e32-2d96-485a-a525-3f340af587b4 also distinguishes the separate yearly transmission of the § 1, 1° list for the physician's written opinion under art. I.4-6 § 1.",
+          "resolutionEvidence": [
+            "p-b67d2651638e52f1dd8b7916",
+            "p-da1ee6b096403a7244460249",
+            "p-cd53e9e897146fc1b798c328"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-lr5-opus-w8-50bf-b f2] Context arts. I.4-6 § 2 (no removal or change of the surveillance name list without agreement of the physician and the Committee; disagreement to the TWW medical inspector) and I.4-8 (lists kept at least five years, paper or electronic, consultable by the Committee and inspectors) are directly relevant to an office feature in Flie and are not mentioned.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Mention arts. I.4-6 § 2 and I.4-8 in limitations or link separate records.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same as a/f2.",
+          "resolutionEvidence": ["p-cd53e9e897146fc1b798c328", "p-4a90c90f8f573fecc04505a9"]
+        },
+        {
+          "id": "f5",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus run-lr5-opus-w8-50bf-b f3] The content of the name lists (name, sex, birth date, last compulsory assessment) is a content requirement, not a condition of the obligation; e4/e5 do not quote name and sex.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Move the list content to the action and quote § 2 items 1° to 4°.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "The § 2 content (name and first name, sex, date of birth, date of last compulsory assessment) is now part of the action of lk-963b0757-4f1a-448c-a396-7308794eddf4, with each item quoted.",
+          "resolutionEvidence": ["p-b67d2651638e52f1dd8b7916"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4a90c90f8f573fecc04505a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ede12bc7b82b80db8e001f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b67d2651638e52f1dd8b7916",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd53e9e897146fc1b798c328",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da1ee6b096403a7244460249",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 14 May 2019 (KB 2019-05-14/07) repealing art. I.4-5 § 1, 4°"
+      ],
+      "notes": "Split into I.4-5 lists and I.4-7 yearly copy; context I.4-6 and I.4-8 noted."
+    },
+    {
+      "propositionId": "lk-2928359a-caf4-4c31-990c-69e26a6c9ffa",
+      "inputSha256": "4f5688c34ed58df55c78b8b687f8bd69154f4ad321b0f7d65fc3b1613e4be8a9",
+      "outputSha256": "97409203d5e6ef823adf0fc0281a2d11c569d2c7db9cadea0a1f1f07dcab7821",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-d30a1b50-7558-4de1-9d41-7b0b88db4b76",
+        "lk-fb207f26-ed9c-4362-8c6b-98ceb060920c"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w8-50bf-a f1] Art. VII.1-11 contains two independently amendable rules with different triggers: retention of the art. VII.1-10 name list for 10 or 30 years at the medical department's head office, and the department's duty to warn the TWW directorate at least three months before ceasing its activities. The record joins them in one action and one timing entry.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e4"],
+          "proposedCorrection": "Split the cessation notice (third paragraph of art. VII.1-11) into its own record or justify the non-split explicitly; keep the retention record with the 10-year default and the 30-year cases 1° to 5°.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Confirmed: art. VII.1-11 third paragraph (cessation notice) has its own trigger. Split into lk-d30a1b50-7558-4de1-9d41-7b0b88db4b76 (ten- and thirty-year retention, five cases) and lk-fb207f26-ed9c-4362-8c6b-98ceb060920c (three-month notice).",
+          "resolutionEvidence": ["p-da06249398f2b0290dc7ce3c"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-lr5-opus-w8-50bf-a f2] The scope article of Title VII.1 and art. VII.1-4 (activities concerned) were not read; art. VII.1-10 also requires the employer to keep the list at the workplace, which the record does not reconcile with the head-office retention.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Note the employer's workplace list (art. VII.1-10) versus the medical department's retention, and read the title's scope articles.",
+          "resolutionNote": "Scope art. VII.1-1 and art. VII.1-4 read; lk-d30a1b50-7558-4de1-9d41-7b0b88db4b76 quotes the scope and notes that art. VII.1-10 makes the employer keep the list at the workplace while art. VII.1-11 governs retention at the department's head office, the link between the two not being stated.",
+          "resolutionEvidence": [
+            "p-5a8148887b3828d1b19372f6",
+            "p-882ee08eab81f9000f1a2ff1",
+            "p-4a7c418b2750113797b2d824"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w8-50bf-b f1] Art. VII.1-11 contains two rules with distinct triggers: retention of the art. VII.1-10 name list at the department's head office (ten years after end of exposure, thirty years after the last known exposure in the five listed cases), and the department's duty, when it ceases its activities, to warn the TWW directorate at least three months in advance so it can decide on the list's destination. The cessation notice is triggered by a different event and is independently amendable.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e4", "e5"],
+          "proposedCorrection": "Split the three-month cessation notice into its own record (it parallels art. I.4-90 and art. VI.3-30, second paragraph) and keep this record to the retention periods.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same split as a/f1; lk-fb207f26-ed9c-4362-8c6b-98ceb060920c names the parallel rules arts. I.4-90 and VI.3-30, second paragraph.",
+          "resolutionEvidence": ["p-da06249398f2b0290dc7ce3c", "p-d936436c0bc00df7769b18d5"]
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus run-lr5-opus-w8-50bf-b f2] Only case 1° (persistent or latent infections) is quoted; cases 2° to 5° named in the title are not evidenced.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Quote or paraphrase with evidence all five cases of art. VII.1-11, second paragraph.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "All five cases of the second paragraph are quoted and stated in the timing of lk-d30a1b50-7558-4de1-9d41-7b0b88db4b76.",
+          "resolutionEvidence": ["p-da06249398f2b0290dc7ce3c"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4953087724ae13c214291915",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4a7c418b2750113797b2d824",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-939f778ab5a640532927e9c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da06249398f2b0290dc7ce3c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Annex VII.1-1 classification of biological agents (not read for this record)"
+      ],
+      "notes": "Split into retention (five cases quoted) and cessation notice. Unassigned lk-9f041e57-2cd4-41f0-8d60-640eb022db1f keeps a DEPENDS_ON edge to this split original."
+    },
+    {
+      "propositionId": "lk-360bef21-eb84-495e-b2e5-418eebb527c7",
+      "inputSha256": "ab96f9ed4da0736bcb3646fdcfb007867a01e30ae7b940db0c2626cbfad7ab1a",
+      "outputSha256": "2df8f8d5cd305823e92662565690f61e65ed583bb7a5e8adcad64db9b2b0b42b",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-225b998b-faf8-4746-9845-7456b7fb23aa",
+        "lk-e8b88606-af51-4eee-b611-c3b025df127b",
+        "lk-b392ccc4-97f5-4973-9882-743153a7aa56",
+        "lk-fb0d4860-67b1-4b0d-8c59-8c265019d9ea"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w8-50bf-a f1] The record bundles the seven measures of art. VI.2-14 (prior and periodic assessment, physician's individual measures, surveillance of similarly exposed workers and repeated risk analysis, health file, information on continued surveillance, review request, access to results) with the 40-year retention of art. VI.2-15, whose actor is the medical surveillance department, not the employer named in the actor field. Distinct actors, triggers and consequences.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e4", "e5", "e6", "e8"],
+          "proposedCorrection": "Split at least into (a) the employer's health-surveillance measures for CMR/endocrine-disruptor exposure (art. VI.2-14), (b) the physician's surveillance of similarly exposed workers after an abnormality or exceeded biological limit (art. VI.2-14, 3°) and (c) the 40-year retention by the medical surveillance department (art. VI.2-15, derogating from art. I.4-89).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Confirmed: art. VI.2-14 joins measures of the employer and of the occupational physician with different triggers, and art. VI.2-15 binds the medical department. Split into lk-225b998b-faf8-4746-9845-7456b7fb23aa (1°, prior and periodic assessment, biomonitoring), lk-e8b88606-af51-4eee-b611-c3b025df127b (2°, physician's individual measures), lk-b392ccc4-97f5-4973-9882-743153a7aa56 (3°, similarly exposed workers and repeated risk analysis, from 14 December 2023) and lk-fb0d4860-67b1-4b0d-8c59-8c265019d9ea (VI.2-15, forty-year retention, EXCEPTION_TO the I.4-89 successor). Items 4° to 7° are noted in the limitations of lk-225b998b-faf8-4746-9845-7456b7fb23aa, not stated as claims.",
+          "resolutionEvidence": ["p-10817723deb81a53ce24b859", "p-de3a89441c9c9081c213697a"]
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus run-lr5-opus-w8-50bf-a f2] 'The worker has access to his results' is a worker entitlement, not a condition of the obligation; and art. VI.2-15 refers to agents 'bedoeld in artikel VI.2-2' while art. VI.2-14 refers to art. VI.2-3.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e6"],
+          "proposedCorrection": "Move the access right to a separate entitlement claim and keep the cross-references as in the text.",
+          "resolutionNote": "The worker's access to results is no longer a condition; it is noted with 4° to 6° in the limitations of lk-225b998b-faf8-4746-9845-7456b7fb23aa. lk-fb0d4860-67b1-4b0d-8c59-8c265019d9ea keeps the art. VI.2-2 reference and the item records the art. VI.2-3 reference as written.",
+          "resolutionEvidence": ["p-10817723deb81a53ce24b859", "p-de3a89441c9c9081c213697a"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w8-50bf-b f1] The record combines distinct actors and triggers: the employer's duty to arrange prior and periodic assessments (art. VI.2-14, 1°), the occupational physician's determination of individual measures (2°) and extension of surveillance to similarly exposed workers after an abnormality or exceeded biological limit, with repetition of the risk analysis (3°), the worker's information, review and access rights (5° to 7°), and the medical department's forty-year retention of the health file in derogation from art. I.4-89 (art. VI.2-15). Worker access to results is recorded as a condition, which it is not.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e4", "e5", "e6", "e8"],
+          "proposedCorrection": "Split at least into: (a) employer: prior and periodic health assessment while exposure lasts (biomonitoring possible); (b) physician: individual measures and surveillance of similarly exposed workers after an abnormality or exceeded biological limit, with renewed risk analysis; (c) worker rights (information, review, access); (d) art. VI.2-15: department keeps the health file forty years after exposure ends. Link successors.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split as in a/f1. The worker's information, review and access items (5° to 7°) are not made separate records; they are noted in lk-225b998b-faf8-4746-9845-7456b7fb23aa's limitations so that no successor joins several actors.",
+          "resolutionEvidence": ["p-10817723deb81a53ce24b859", "p-de3a89441c9c9081c213697a"]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w8-50bf-b f2] The title speaks only of carcinogen exposure, whereas art. VI.2-14 since 2017 and 2023 covers carcinogenic, mutagenic, reprotoxic agents and agents with endocrine-disrupting properties; the actor text is correct.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Align the title with the agent categories of art. VI.2-14.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Titles and conditions of all successors name carcinogenic, mutagenic and reprotoxic agents and agents with endocrine-disrupting properties; the scope article VI.2-1 (incl. the ionising-radiation exclusion) is quoted.",
+          "resolutionEvidence": ["p-30a8fb87e84f43be3ba121eb"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-10817723deb81a53ce24b859",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aef756fd49661ab3563aaa0f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-de3a89441c9c9081c213697a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec0f5cff2481a90453a33911",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 16 November 2023 (KB 2023-11-16/13) replacing art. VI.2-14, 3°",
+        "Royal decrees of 21 July 2017 and 2 July 2023 extending the agent categories",
+        "Annexes VI.2-1 to VI.2-4"
+      ],
+      "notes": "Split into four successors (VI.2-14 1°, 2°, 3°; VI.2-15); 4° to 7° noted, not stated as claims."
+    },
+    {
+      "propositionId": "lk-87beb1df-83aa-4dc1-ab8b-8edf4a5fd535",
+      "inputSha256": "2e7021c378113963b219477312e67f9995980ce7e9ea97404a396a79d7404121",
+      "outputSha256": "f9c86325d0315c3344d1a98603a1cb0d85862d6714fa2d7d0f05afc95d36554d",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-1388f965-a2c3-4245-a279-4168ba1055a2",
+        "lk-a6c81333-412b-4b2f-91de-4869819c7df0"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w8-50bf-a f1] Art. VI.3-30 holds two independently amendable rules with different triggers: 40-year retention of the asbestos exposure register at the medical department's head office, and the department's duty to warn the TWW directorate at least three months before ceasing activities. They are merged in one action and timing entry.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Split the cessation notice into its own record (or justify a non-split explicitly) and keep the retention record focused on the 40-year period after end of exposure.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Confirmed: art. VI.3-30 first and second paragraphs have different triggers. Split into lk-1388f965-a2c3-4245-a279-4168ba1055a2 (forty-year retention) and lk-a6c81333-412b-4b2f-91de-4869819c7df0 (three-month cessation notice).",
+          "resolutionEvidence": ["p-8808cecd99e27bdd8f338f8e"]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus run-lr5-opus-w8-50bf-a f2] The text is passive ('wordt ... bewaard'); the employer keeps the register at the workplace (art. VI.3-29) and the medical department's head office is the place of retention. The record should state that the actor is inferred.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Note that the retaining actor is inferred from the place of retention and link art. VI.3-29.",
+          "resolutionNote": "lk-1388f965-a2c3-4245-a279-4168ba1055a2 states that the retaining actor is inferred from the place of retention (passive text) and quotes art. VI.3-29 as the condition defining 'this register'.",
+          "resolutionEvidence": ["p-8808cecd99e27bdd8f338f8e", "p-6f9bfd2f974e9dedc6fcd9aa"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w8-50bf-b f1] Art. VI.3-30 contains two rules with distinct triggers: forty-year retention of the art. VI.3-29 register at the department's head office, and the department's duty to warn the TWW directorate at least three months before ceasing its activities so the directorate can decide on the register's destination. The cessation notice has a different trigger and is independently amendable.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Split the cessation notice into its own record and keep this record to the forty-year retention.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same split as a/f1.",
+          "resolutionEvidence": ["p-8808cecd99e27bdd8f338f8e"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3784ba13d733dcb1df145c15",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f9bfd2f974e9dedc6fcd9aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8808cecd99e27bdd8f338f8e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Split into forty-year retention and cessation notice."
+    },
+    {
+      "propositionId": "lk-9b78df9f-d95e-4981-b399-aa71ee17fcc7",
+      "inputSha256": "f537a4a7f446641919918709fbcd37155e63f6e1e8e2a8f920f4eb77b826c8fa",
+      "outputSha256": "cdd424504354ae377871b05f18be01a10a11be97e4098279a6f5d4607c9f58be",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-6d8d1511-e767-4ce1-93fb-74cefa8a9818",
+        "lk-ebbd6d3d-05d2-4194-ba05-6616a825ec4d"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w8-50bf-a f1] Two unrelated rules with different actors are merged: the health file and its 30-year retention by the medical surveillance department for workers exposed to agents causing art. VII.1-11 infections (art. VII.1-49), and the employer's duty to offer vaccination to non-immune workers exposed to agents with an effective vaccine (art. VII.1-51). The joint actor 'employer and its medical surveillance department' obscures who owes what.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Split into an art. VII.1-49 record (health file per worker under surveillance; 30-year retention by the medical department in derogation from art. I.4-89) and an art. VII.1-51 record (employer offers vaccination where the risk analysis shows exposure to agents with an effective vaccine, to workers not yet immune); link art. VII.1-52 information duty.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Confirmed: art. VII.1-49 (department) and art. VII.1-51 (employer) have different actors and triggers. Split into lk-6d8d1511-e767-4ce1-93fb-74cefa8a9818 (thirty-year retention, EXCEPTION_TO the I.4-89 successor and DEPENDS_ON the VII.1-11 successor) and lk-ebbd6d3d-05d2-4194-ba05-6616a825ec4d (vaccination offer); art. VII.1-52 is noted in lk-ebbd6d3d-05d2-4194-ba05-6616a825ec4d.",
+          "resolutionEvidence": [
+            "p-d93a0b286a35991a08a52128",
+            "p-4d9d480c2a96d2593c6ad8b2",
+            "p-671dc2d07d03b1cb94306e9b"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus run-lr5-opus-w8-50bf-b f1] The record joins art. VII.1-49 (health file for each worker under surveillance; thirty-year retention by the medical surveillance department for agents that may cause the art. VII.1-11 infections, in derogation from art. I.4-89) and art. VII.1-51 (the employer must offer vaccination to non-immune workers where the risk analysis shows exposure to agents for which an effective vaccine exists). Different actors (department v. employer), triggers and consequences; the actor text merges them.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Split into (a) art. VII.1-49 health file and thirty-year retention by the department; (b) art. VII.1-51 employer offers vaccination, conditional on the risk analysis showing (possible) exposure to agents with an available effective vaccine and the worker not yet being immune; link art. VII.1-52 (information on hiring and before exposure).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same split as a/f1.",
+          "resolutionEvidence": ["p-d93a0b286a35991a08a52128", "p-4d9d480c2a96d2593c6ad8b2"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-lr5-opus-w8-50bf-b f2] The vaccination trigger (risk analysis shows workers are or may be exposed to agents with an effective vaccine; worker not yet immune) is placed in the action while conditions is empty.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "State the risk-analysis and non-immunity conditions explicitly in the successor record.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "lk-ebbd6d3d-05d2-4194-ba05-6616a825ec4d states the risk-analysis exposure and non-immunity as explicit conditions.",
+          "resolutionEvidence": ["p-4d9d480c2a96d2593c6ad8b2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4d9d480c2a96d2593c6ad8b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5eb214faff556db0a27447cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-671dc2d07d03b1cb94306e9b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a5cf78abec58b1bcd51278fb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d93a0b286a35991a08a52128",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Split into VII.1-49 retention and VII.1-51 vaccination offer."
+    },
+    {
+      "propositionId": "lk-d0f07ffa-df76-4c30-a0ca-c5223fd30a1b",
+      "inputSha256": "1f30567f5d0fbff91031c57ccba5daef07e360b4b84ee50952adde8961c11c60",
+      "outputSha256": "95442f2ee349b47f3c30d25d0477caa5734a1eaa710c126ea7373e0934e163f5",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-8f515fb6-8b86-4de3-8442-93f8ddaaf724",
+        "lk-364d3c02-e912-4729-9600-7060c87dc037",
+        "lk-b28fdabd-91ce-4cf5-bf47-0416f11ad32a",
+        "lk-dcb66e9f-d22b-458c-90e9-b66d22251d19"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w8-50bf-a f1] The record merges several independently amendable rules with different actors: the default allocation of IP rights and licence (art. 19 § 1), non-invocability of IP against the authority (art. 19 § 2), methods and know-how (art. 20), the contractor's protective measures and guarantee incl. photographs and portrait consents (art. 23, first and third paragraphs) and the reciprocal indemnity capped at the contract amount (art. 23, fourth paragraph). The actor field names both contractors and contracting authorities.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Split into at least: (a) default IP allocation and licence (arts. 19 § 1 and § 2, first sentence), (b) know-how (art. 20), (c) contractor's guarantee on creations and portrait consents (art. 23, third paragraph), (d) indemnity of the party that ignored third-party rights, capped at the contract amount unless the documents provide otherwise (art. 23, fourth paragraph, without prejudice to art. 30 RD classical sectors / art. 38 special sectors).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Confirmed against arts. 19, 20 and 23. Split into lk-8f515fb6-8b86-4de3-8442-93f8ddaaf724 (art. 19 §§ 1 and 2, first paragraph), lk-364d3c02-e912-4729-9600-7060c87dc037 (art. 20, first sentence), lk-b28fdabd-91ce-4cf5-bf47-0416f11ad32a (art. 23, third paragraph) and lk-dcb66e9f-d22b-458c-90e9-b66d22251d19 (art. 23, fourth paragraph, capped indemnity). Each states the decree's scope (arts. 5 and 6) as a condition; art. 9 § 4 derogation is stated.",
+          "resolutionEvidence": [
+            "p-72f858379ebd54c048069198",
+            "p-07c143c6f40d39fe27c78851",
+            "p-69caf12d51d45a23f170f7ce",
+            "p-13520a31e0b7068cdf33235a",
+            "p-f883e0991051e43ee029f500"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus run-lr5-opus-w8-50bf-a f2] The indemnity in art. 23, fourth paragraph, applies 'without prejudice to' art. 30 of the royal decree on classical sectors, art. 38 special sectors or art. 18 defence and security; this reference is not noted.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Note the 'onverminderd' reference and that those decrees are not read.",
+          "resolutionNote": "lk-dcb66e9f-d22b-458c-90e9-b66d22251d19 states the 'onverminderd' reference to art. 30 (classic sectors), art. 38 (special sectors) and art. 18 (defence and security) as an exception; art. 30 of the archived 2017 award decree was read and quoted, the defence decree is not archived.",
+          "resolutionEvidence": ["p-69caf12d51d45a23f170f7ce", "p-d6a7e4efb9c41698ea67a836"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w8-50bf-b f1] The record combines several independently amendable rules with different actors: the default allocation of IP rights and licence to the contracting authority (art. 19 § 1, incl. acquisition of designs, models and emblems, and non-invocability § 2), know-how (art. 20), the contractor's duty to safeguard the authority's rights (art. 23, first paragraph), the contractor's guarantee on photographs and portrait consents (art. 23, third paragraph) and the mutual indemnity of whichever party ignored a third party's rights, capped at the contract amount (art. 23, fourth paragraph). The actor 'Contractors (and contracting authorities)' and the action merge them.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Split into: (a) art. 19 default IP allocation and licence (authority); (b) art. 20 know-how; (c) art. 23, third paragraph, contractor's non-infringement and portrait-consent guarantee (the part relevant to Flie photos); (d) art. 23, fourth paragraph, indemnity by the party that ignored third-party rights, capped at the contract amount unless the documents say otherwise, without prejudice to art. 30 KB classical sectors / art. 38 special sectors. Link successors.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same split as a/f1; the art. 23, first and second paragraphs and art. 20, second sentence, are noted in the successors' limitations.",
+          "resolutionEvidence": [
+            "p-72f858379ebd54c048069198",
+            "p-07c143c6f40d39fe27c78851",
+            "p-69caf12d51d45a23f170f7ce"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-lr5-opus-w8-50bf-b f2] The archived consolidation is updated to 16 September 2024; later amendments were not checked. Arts. 19-23 carry only the 2017 amendments in the archive.",
+          "resolution": "BOUNDED",
+          "evidenceIds": [],
+          "proposedCorrection": "Keep the currency limitation and recheck the Justel consolidation before validation.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Kept: each successor says that amendments after 16 September 2024 and force on 16 December 2026 were not verified, and that the transitional rules of the royal decree of 22 June 2017 are not archived.",
+          "resolutionEvidence": ["p-253c21c86a32dee3d737559c"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-07c143c6f40d39fe27c78851",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4477ef7fd71466da1de0d397",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69caf12d51d45a23f170f7ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72f858379ebd54c048069198",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4478b77541cf4ed08354d09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3f09a888d8c27f78b560df0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c1c19927a12833de2901fe94",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 22 June 2017 (KB 2017-06-22/01) amending the general implementing rules, incl. its transitional provisions",
+        "Royal decree on public contracts in the fields of defence and security (art. 18)"
+      ],
+      "notes": "Split into arts. 19, 20, 23 third paragraph and 23 fourth paragraph; scope and derogation stated."
+    },
+    {
+      "propositionId": "lk-fdca32d6-5665-49d0-aff7-d1cba01f51fc",
+      "inputSha256": "b7c8652f66f187c81e4888b4cfdac1ade3512dfe3e4d27ac9de17dc1b483653d",
+      "outputSha256": "3a348c468c5937b8897a61a712207ba8f230a5cf5141afcccc7a447878d63788",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-9329593c-79cb-4aff-a6fc-36ecdd13a87c",
+        "lk-eb86857d-558c-4fb4-8c43-9fe9649da95b"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w8-50bf-a f1] The amendment record joins amendments to two different instruments with different actors: the Code of Economic Law amendments (Programme Act arts. 72-76) and the insertion of art. 23bis/3 into royal decree no. 38 giving the RSVZ access to and cross-matching of the data (art. 71). The title presents the RSVZ access as a Code of Economic Law amendment, which it is not.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e6"],
+          "proposedCorrection": "Split the RD no. 38 art. 23bis/3 RSVZ access (art. 71) from the Code of Economic Law amendments (arts. 72-76), or retitle so the instrument of each amendment is correct.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Confirmed: art. 71 amends royal decree no. 38, arts. 72 to 76 the Code of Economic Law. Split into lk-9329593c-79cb-4aff-a6fc-36ecdd13a87c (ECL amendments, in force 1 July 2024) and lk-eb86857d-558c-4fb4-8c43-9fe9649da95b (RD 38 art. 23bis/3 with its 2026 amendment).",
+          "resolutionEvidence": ["p-32de81438d077ea09ae78c5d", "p-05ed469a1c177d64c9678e04"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus run-lr5-opus-w8-50bf-a f2] Art. 23bis/3 RD no. 38 was amended by the law of 30 May 2026 (in force 11 June 2026): the King now determines the conditions and modalities 'of the data processing', and a new paragraph lets the RSVZ register or update the data itself when the company or self-employed person fails to. The record quotes only the enacted 2023 wording.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Add the 2026 amendment from the royal-decree-38-1967 consolidation.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "lk-eb86857d-558c-4fb4-8c43-9fe9649da95b records the amendment by the Act of 30 May 2026, art. 144, in force 11 June 2026 (data-processing modalities; RSVZ may register and update missing data itself), quoted from the consolidated royal decree no. 38.",
+          "resolutionEvidence": ["p-d4fc40376c422faa2f6e736c"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Opus run-lr5-opus-w8-50bf-a f3] Timing is empty although art. 77 Programme Act sets entry into force at a royal-decree date and at the latest 1 July 2024 (consolidations show 1 July 2024).",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the effective date 1 July 2024 to timing.",
+          "resolutionNote": "Both successors state entry into force on 1 July 2024 (Programme Act art. 77; consolidated notes) in timing and legalValidity.",
+          "resolutionEvidence": ["p-c9a192b1149e2e4c883e550f", "p-18689bb15bad5ab56a05b439"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus run-lr5-opus-w8-50bf-b f1] Art. 23bis/3 of KB no. 38 (inserted by Programme Act art. 71) was amended by the law of 30 May 2026, art. 144, in force 11 June 2026 (consolidated KB no. 38): the King now determines the conditions and modalities 'of the data processing', and a new paragraph empowers the RSVZ itself to register and update working-partner and helper data in the KBO when the company or self-employed person failed to do so. The record presents the 2023 wording as the current RSVZ rule without this amendment, although its own limitations ask for later amendments to be checked.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "State that art. 23bis/3 was amended with effect from 11 June 2026 (law of 30 May 2026, art. 144, as shown in the consolidated KB no. 38), add the RSVZ power to register missing data itself, and update the condition wording; record the amending law as unread.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Verified in the archived consolidated royal decree no. 38 (p-d4fc40376c422faa2f6e736c, note (2) W 2026-05-30/01, art. 144, in force 11-06-2026). lk-eb86857d-558c-4fb4-8c43-9fe9649da95b states the amended King's power and the RSVZ's own registration power; the amending Act is listed as unread.",
+          "resolutionEvidence": ["p-d4fc40376c422faa2f6e736c", "p-b0609055748760742e101aa4"]
+        },
+        {
+          "id": "f5",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w8-50bf-b f2] The title attributes RSVZ access to the Code of Economic Law amendment; the access and cross-matching power is in KB no. 38 art. 23bis/3 (Programme Act art. 71), a different instrument. The timing array is empty although all amendments entered into force on 1 July 2024 (Programme Act art. 77; consolidated notes). e1 quotes only 6° while the action also relies on 7° (helper).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e6"],
+          "proposedCorrection": "Reword the title ('Programme Act 2023 amends the Code of Economic Law ... and KB no. 38 gives RSVZ access') or split the art. 71 part; add the 1 July 2024 entry into force; quote 7° as well.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Each successor's title names its own instrument; 1 July 2024 is in timing; lk-9329593c-79cb-4aff-a6fc-36ecdd13a87c quotes 7° (helper) as well as 6°.",
+          "resolutionEvidence": ["p-05ed469a1c177d64c9678e04", "p-c9a192b1149e2e4c883e550f"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-05ed469a1c177d64c9678e04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1820897ac300fb643116e4ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-251a10bf29056645443db409",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32de81438d077ea09ae78c5d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7043d9dea75fdcabad26bf39",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9456777709dcfcc56f039770",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c7e2fe3480e3f5880bc0977",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9a192b1149e2e4c883e550f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Act of 30 May 2026 (W 2026-05-30/01), art. 144",
+        "Implementing royal decree(s) under royal decree no. 38 art. 23bis/3"
+      ],
+      "notes": "Split by instrument; 2026 amendment of RD 38 art. 23bis/3 verified and recorded."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 7592 propositions; no warning for the changed or new records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "exit 0; 0 errors"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w8/stage-imp/run-lr5-opus-w8-50bf-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  }
+}

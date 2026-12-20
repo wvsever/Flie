@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-07f39584-1aa3-4a6a-bc8c-d08fb0703fd5",
   "kind": "obligation",
   "title": "VLAREM II art. 5.16.8.7 (compressed natural gas and biomethane refuelling installations of subrubrics 16.9.d and 16.9.e, including non-public ones unless the permit says otherwise): only containers that legally serve as the fuel tank of natural-gas vehicles may be filled; clear instructions with pictograms, stating that the dispenser is only for suitable vehicles, are displayed; a vehicle is refuelled only with its engine off, which is displayed; the operator provides an emergency plan coordinated with the municipal safety cell and displays its instructions for users",
@@ -86,6 +86,7 @@
   "limitations": [
     "Archived VLAREM II consolidation (Codex Vlaanderen open data) as plain text; the article header shows '(vanaf 2019-10-01)' but the archive records no effective dates and holds several historical versions. Force on 9 December 2026, later amendments and the authentic Belgian Official Gazette text were not verified.",
     "The scope article 5.16.8.1 (archive version 'vanaf 2017-02-23', outside this batch) was read for context; the content of subrubrics 16.9.d and 16.9.e (capacity thresholds) was not checked.",
+    "LR5 improvement 2026-12-15: split into lk-631cb25c-08b5-47ba-bf54-a2b19a0963be, lk-35fe8517-3475-4621-8c0a-d1ba893f8415, lk-d3c018d1-3b17-44ce-ac6d-30072c988b75, lk-d9771650-5028-4dd8-804a-0a331b88259b (filling restriction; user instructions; engine-off rule and display; emergency plan). The successors state the art. 5.16.8.1 permit carve-out once, as a scope condition limited to non-public installations, and record the ambiguous scope of 'de bepalingen van deze paragraaf'.",
     "Research proposition reviewed by Fable against the saved texts, not validated, not legal advice and not an executable rule; it does not establish that a company's installation is classified, which class or rubric applies, or that it complies. Empty arrays do not establish the absence of conditions or exceptions."
   ],
   "secondOpinions": [
@@ -96,14 +97,15 @@
       "report": "docs/legal-knowledge/research-results/fable-review-2026-12-10-my-propositions.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "62fb2d3eccb73b01efc1bc3637fc6c993b17a1b2357e9631e338a6c6b74734c7",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: art. 5.16.8.7 of VLAREM II was read in full with the scope of the section; each refuelling rule has a quote that says it. It bears on a company that runs its own natural-gas refuelling point for its fleet."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record bundling four duties of VLAREM II art. 5.16.8.7 (filling restriction, user instructions with pictograms, engine-off refuelling with display, emergency plan with display); a blind Opus initial review (run-lr5-opus-w5-7e13-b, 15 December 2026) found them independently amendable. Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-631cb25c-08b5-47ba-bf54-a2b19a0963be",
+      "lk-35fe8517-3475-4621-8c0a-d1ba893f8415",
+      "lk-d3c018d1-3b17-44ce-ac6d-30072c988b75",
+      "lk-d9771650-5028-4dd8-804a-0a331b88259b"
+    ]
   }
 }

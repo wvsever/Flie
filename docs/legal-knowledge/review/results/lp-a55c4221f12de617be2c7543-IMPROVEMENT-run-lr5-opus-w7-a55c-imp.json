@@ -1,0 +1,623 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-a55c4221f12de617be2c7543",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w7-a55c-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "151239dbde0407530c2dabef522cfae1e62b193b",
+  "startedAt": "2026-12-16T00:22:29Z",
+  "completedAt": "2026-12-16T00:36:31Z",
+  "assigned": [
+    "lk-837a6265-21a0-47b9-bc21-6c8f508c5bed",
+    "lk-9097b2d7-dbef-44c8-a1a9-cac55e632ef2",
+    "lk-9bfe4e7e-988e-4fe4-8000-67202c2b2d08",
+    "lk-aaa10c49-510d-4fe9-93a5-b041a083a2bf",
+    "lk-b66a8ac3-6eb5-4e49-8ff3-0ee6a49aa2df",
+    "lk-e94a1114-409c-495b-a225-4cc82c50d931",
+    "lk-ee26f0d0-675e-4045-af0a-640105c83707"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-837a6265-21a0-47b9-bc21-6c8f508c5bed",
+      "inputSha256": "3665a5cf8f9dd260bde27d699a6ff154c75287bc3561f3057336f72772c1540e",
+      "outputSha256": "7e0d222c0a4846de82d53e18c0556ca079a6ebaec9c40dce8e7a8dbf99e2ece2",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-lr5-opus-w7-a55c-a f1] The model PPP agreement (annex 15) is adopted 'gelet op' art. 5.7, last paragraph, of the Besluit Vlaamse Codex Wonen van 2021. In the archived Codex consolidation, Book 5 Part 1 Title 2 (containing arts. 5.6-5.8) is repealed by the BVR of 10 November 2022, art. 74, with effect from 1 January 2023 (arts. 5.6-5.8 now read '...'), while annex 15 is still listed with its 2021 version and no end date. The record only says continued use was not verified and does not disclose that the enabling provision has been repealed, so the clause is presented as a live model without this currency caveat.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add a limitation: the enabling art. 5.7 (Book 5, Part 1, Title 2) was repealed from 1 January 2023 by BVR 10 November 2022, art. 74; annex 15 remains in the consolidation without end date; whether the model can still be used for new PPP agreements is unknown; the clause binds only parties to an agreement already concluded on this model.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Verified in the archived Codex JSON: the table of contents marks Book 5, Part 1, Title 2 and its chapters '[... (opgeh. BVR 10 november 2022, art. 74, I: 1 januari 2023)]', art. 5.7 reads '...' in version 1458388 from 1 January 2023, and annex 15 cites art. 5.7, last paragraph. The first limitation now records this, that the 2021 text of art. 5.7 and the 2022 decree are not archived, and that use of the model for new agreements is unknown.",
+          "resolutionEvidence": ["p-337ef87e212c2b81558e9a13", "p-674cc16749106a1a0060cca7"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus run-lr5-opus-w7-a55c-a f2] The 'clause on to whom indemnities belong' is vague: the text says all indemnities 'in hoofde van de borgen' belong directly to the patrimony of the superficiary or of the injured third party from the moment the insurer owes them.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "State the indemnity clause content as written.",
+          "rootCause": "OTHER",
+          "resolutionNote": "The conditions now state the indemnity clause as worded in e3, as a separate condition from the notification clause.",
+          "resolutionEvidence": ["e3"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-lr5-opus-w7-a55c-b f1] The model PPP agreement in annex 15 cites art. 5.7, last paragraph, of the decree as its basis, and the archived consolidation shows Book 5, Part 1, Title 2 (arts. 5.5-5.9, the PPS title) repealed by BVR 10 November 2022, art. 74, from 1 January 2023, with PPS management moved to a new Book 4 section 1/1. Annex 15 itself still shows its 2021 version without an end date. The record does not say the enabling title was repealed, which bears on whether the model is still prescribed or only survives in agreements concluded on it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation: the enabling Title 2 of Book 5, Part 1 (incl. art. 5.7) was repealed from 1 January 2023 (BVR 10 November 2022, art. 74); annex 15 remains in the consolidation without end date; its use for new agreements is unknown.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Same as reviewer a f1: currency limitation added from the archived consolidation.",
+          "resolutionEvidence": ["p-337ef87e212c2b81558e9a13"]
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus run-lr5-opus-w7-a55c-b f2] 'A clause on to whom indemnities belong' understates e3: the policies must provide that all indemnities 'in hoofde van de borgen' belong directly to the patrimony of the superficiary or the injured third party from the moment the insurer owes them.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "State the indemnity clause as worded in e3.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Indemnity clause stated as worded.",
+          "resolutionEvidence": ["e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-674cc16749106a1a0060cca7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b117551270db96968a55a15",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Flemish Government decree of 10 November 2022 (amending the Besluit Vlaamse Codex Wonen van 2021)",
+        "Besluit Vlaamse Codex Wonen van 2021, art. 5.7 in its 2021 wording"
+      ],
+      "notes": "Currency limitation (enabling art. 5.7 repealed from 1 January 2023; model's further use unknown) and the indemnity clause as worded."
+    },
+    {
+      "propositionId": "lk-9097b2d7-dbef-44c8-a1a9-cac55e632ef2",
+      "inputSha256": "71543ba25643665758b0f96aa58cc258c0c282b503571b24b364b7e9ce3dc5be",
+      "outputSha256": "9a41846d37a1463cb3a15c4caae1865c6159a27839a658dabf869f5a1e77f454",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w7-a55c-a f1] The record combines rules from two instruments with different triggers and independently amendable consequences: the one-year minimum interval before final acceptance (Breyne Act art. 9), proof of acceptance only by a written contradictory deed (RD art. 2 § 1), refusal notified with reasons by registered letter (RD art. 2 § 1), the rebuttable presumption of tacit provisional acceptance by occupation or use (RD art. 2 § 2), the presumption after a written request and bailiff's summons (RD art. 2 § 2), and the court decision on common parts for a non-appearing co-owner (RD art. 2 § 3). The occupation presumption, a deeming rule, is also placed in 'conditions' of an action on written proof.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Split into at least: (a) Breyne Act art. 9 timing of final acceptance; (b) RD art. 2 § 1 written contradictory deed and registered-letter refusal; (c) RD art. 2 § 2 presumption by occupation or use; (d) RD art. 2 § 2-3 presumption after bailiff's summons, not for common parts, with court decision for co-owners. Keep the existing limitations on the 2026 Book 7 Act on each successor.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into six atomic successors (one rule each): Breyne Act art. 9 timing; RD art. 2 § 1 written-deed proof; RD art. 2 § 1 registered-letter refusal; RD art. 2 § 2 occupation presumption (inserted 1993); RD art. 2 § 2 summons presumption, not for common parts; RD art. 2 § 3 court decision for an absent co-owner. Each states the art. 1 scope, art. 2 exclusions, entry into force (RD art. 6) and the 2026 Act limitation; the presumptions carry EXCEPTION_TO edges to the proof rule.",
+          "resolutionEvidence": [
+            "p-29430db3af518c9d0eac314f",
+            "p-b8b8036ab7b68bba8070ad1e",
+            "p-6a3d7c7fdb10138a76c7fa19",
+            "p-c3743f1c103f2d0f3757c0c3",
+            "p-3b139e47e12f4d02ff2a0565"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/",
+          "explanation": "[Opus run-lr5-opus-w7-a55c-b f1] The record combines independently amendable rules from two instruments with different triggers: (a) Breyne Act art. 9 (final acceptance not before one year after provisional acceptance and after final acceptance of common parts), (b) royal decree art. 2 § 1 (acceptance proved only by a written deed drawn up by both parties; refusal notified with reasons by registered letter), and (c) royal decree art. 2 §§ 2-3 (rebuttable presumption of tacit provisional acceptance by occupation; presumption after ignored request and bailiff's summons, not for common parts; court decides for an absent co-owner). The Act and the decree are amended separately (the decree's § 2 first sentence was inserted in 1993).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Split into three successors: Act art. 9 timing rule; RD art. 2 § 1 written deed and registered refusal; RD art. 2 §§ 2-3 presumptions and common-parts rule. Keep the composite as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split as in reviewer a f1 (finer: six successors, one rule each).",
+          "resolutionEvidence": ["p-29430db3af518c9d0eac314f", "p-b8b8036ab7b68bba8070ad1e"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus run-lr5-opus-w7-a55c-b f2] 'Under a Breyne contract' is not self-contained: scope is art. 1 (houses or apartments for housing or professional use and housing, with one or more payments before completion; renovation above the royal-decree minimum) and art. 2 excludes contracts made by regional housing companies, municipalities and intercommunal bodies, and professional developers as buyer or principal. Art. 13 makes clauses contrary to art. 9 deemed unwritten, and art. 14/6 sanctions breaches of art. 9.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State the art. 1 scope and art. 2 exclusions in each successor, and note that art. 9 is mandatory (art. 13) and sanctioned (art. 14/6).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Each successor states the art. 1 scope (incl. renovation above the royal-decree minimum) and the art. 2 exclusions; the art. 9 successor records art. 13 (contrary clauses deemed unwritten) and art. 14/6 (fines). For the RD successors the link to art. 13 nullity and art. 14/6 is stated as not established.",
+          "resolutionEvidence": [
+            "p-6a3d7c7fdb10138a76c7fa19",
+            "p-c3743f1c103f2d0f3757c0c3",
+            "p-73e1f26d0f74ff0a6fa278f1",
+            "p-a55c4862af794d7cd3465a5f"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-29430db3af518c9d0eac314f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8b8036ab7b68bba8070ad1e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Split into six successors; original kept for history with lifecycle SPLIT.",
+      "successorIds": [
+        "lk-e6d42f63-9898-4129-a8eb-027323d5c810",
+        "lk-8ed815ac-ae29-4c9b-91b6-fb88d4a0cd97",
+        "lk-48877c17-fa55-471f-bbfa-3c541f2f693c",
+        "lk-09315409-b113-43c5-93b0-08f956935e67",
+        "lk-d327f658-515f-40f3-8f82-f7eba75946a6",
+        "lk-c7fe3326-293b-4ecb-ac18-7124884bcd87"
+      ]
+    },
+    {
+      "propositionId": "lk-9bfe4e7e-988e-4fe4-8000-67202c2b2d08",
+      "inputSha256": "a6af1be993bea729ee8124406ec8b68ae6da4e58d0e95886185022984d989a3b",
+      "outputSha256": "3679d7eeb8022ae3ab2a51ea7fb698b7f2ee63e3691ba13997bbc2ed3c91393c",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w7-a55c-a f1] Title and limitations do not name the instrument and article (Act of 9 May 2019, art. 3, third paragraph); the title alone does not say the rule covers only employees performing architect, surveyor-expert, safety and health coordinator or other construction service provider (intellectual services) functions as defined in art. 2.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Retitle e.g. 'Act of 9 May 2019 art. 3 third paragraph: the employer insures the civil liability of an employee performing architect, surveyor-expert, safety-coordinator or other construction service provider functions (except art. 9 public-official cases; global policy under art. 8 second paragraph possible)'.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Title names the Act of 9 May 2019 art. 3 third paragraph and the four functions; actor cites the art. 2 definitions.",
+          "resolutionEvidence": ["e1", "e2", "e4"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w7-a55c-b f1] The title 'Employer insurance for employee construction professionals' and the actor 'a worker performing one of the specified professional functions' suggest a duty for any employer of construction staff. Art. 3, third paragraph, covers only employees who perform the function or tasks of architect, surveyor-expert, safety and health coordinator or other construction service provider as defined in art. 2: intellectual services for real-estate works in Belgium, and for 'other service providers' only mainly immaterial services for a third party in full independence, excluding services an enterprise performs for itself or its group when it carries out the building works itself. A construction company's in-house staff working on its own works will often fall outside it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the four functions in title and actor, cite the art. 2 definitions (incl. the own-account exclusion in art. 2, 4°), and add a negative scenario: an execution contractor's employee preparing its own works is not an 'other service provider'.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Verified art. 2, 1°-4°: intellectual services for immovable works in Belgium; 'other service providers' only for mainly immaterial services for a third party, excluding services an enterprise performs for itself or its group when it carries out the works. Title and actor now name the four functions and these limits; a negative scenario for an execution contractor's own works is added.",
+          "resolutionEvidence": ["e2", "e3", "e4", "p-70697d083d4a9c116082506a"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-lr5-opus-w7-a55c-b f2] The Act of 22 July 2026 (art. 40, in force 1 September 2027) replaces the reference to Civil Code arts. 1792 and 2270 in art. 3 by art. 7.4.57. It changes the first paragraph, not the employer duty, but the limitation still asks to verify the current consolidation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Note the 2027 amendment of art. 3 and that it leaves the third paragraph unchanged.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Limitation records art. 40 of the Act of 22 July 2026 (from 1 September 2027) replacing 'de artikelen 1792 en 2270' by 'artikel 7.4.57' in the first paragraph only.",
+          "resolutionEvidence": ["p-ae98c82f9a537068d0a700de"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c893744171e5782bdb819d14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70697d083d4a9c116082506a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a04e18598b0c42384496a347",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dcd339282cd53a018258d208",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0009584c04967a8b5aef8a0b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24d3860568eda151a45c8b84",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Title and actor bound to art. 2 definitions (own-account exclusion); art. 9 and art. 8 quoted; art. 32-33 transition and the 2027 amendment of art. 3 recorded. GPT-6.2 follow-up (no findings) also covered: Welfare Act annotation noted."
+    },
+    {
+      "propositionId": "lk-aaa10c49-510d-4fe9-93a5-b041a083a2bf",
+      "inputSha256": "b6f66155d01606ed15f0d2159536e2f0c308026cdb43b4b3521d93e02fbcdc68",
+      "outputSha256": "813dd315d38e6252049fd5a76878e028703f535de3137f11f539137184a3289d",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "[Opus run-lr5-opus-w7-a55c-a f1] Art. 8 first paragraph of the Act of 9 May 2019 is a permission on the form of the policy (annual or per project), not an exception; the title does not name the instrument and article.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Set kind to a permission/entitlement kind and retitle 'Act of 9 May 2019 art. 8 first paragraph: professional liability insurance under this Act may be an annual policy or a per-project policy'.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Title now names art. 8 first paragraph. The kind stays 'exception' because the proposition schema's kind enum (obligation, prohibition, exception, definition, deadline, threshold, financial, amendment, reference) has no permission kind; a limitation states that the rule is a permission and not a derogation.",
+          "resolutionEvidence": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "[Opus run-lr5-opus-w7-a55c-b f1] The provision is a permission (policy may be annual or per project), not an exception; art. 8, second paragraph (global site policy, policyholder always insured unless otherwise agreed) is closely linked and not mentioned. The actor 'construction professionals identified in article 8' should name architects, surveyor-experts, safety and health coordinators and other construction service providers within the art. 2 definitions.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Use kind permission, name the four categories with the art. 2 definitions, and refer to art. 8, second paragraph, in a limitation or linked proposition.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Actor names the four professions with the art. 2 definitions; art. 8 second paragraph is referred to in a limitation (lk-16dc3810); kind kept for the schema reason above.",
+          "resolutionEvidence": ["e1", "e2"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 lp-2fa04a03a9093e49f404b3f8 f1] Article 8 paragraph 1 permits annual or project-specific professional liability policies. It does not show that either form automatically satisfies coverage requirements, or that both formats are admissible through the tariff bureau. The separate bureau restriction is identified in the 2021 amending decree.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Keep the general policy option; link the narrower bureau procedure and applicable professional categories. Do not equate format with adequate coverage.",
+          "resolutionNote": "Condition added that the cover must meet the art. 4 minimums whatever the form; limitation says the form does not establish adequate cover; the tariff-bureau restriction is recorded as not researched (the cited 2021 amending decree is not in the archive and the archived art. 8 does not say so).",
+          "resolutionEvidence": ["e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dcd339282cd53a018258d208",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70697d083d4a9c116082506a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f7017abbd18c125a0c5a22c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0009584c04967a8b5aef8a0b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Title names art. 8 first paragraph; four professions with art. 2; permission nature stated; art. 4 minimum cover as condition; kind kept (schema has no permission kind)."
+    },
+    {
+      "propositionId": "lk-b66a8ac3-6eb5-4e49-8ff3-0ee6a49aa2df",
+      "inputSha256": "b063b6161f70d860e295fea8b034d9bd55ba124a608df2359aa585442f9b23c6",
+      "outputSha256": "7cff717019da2b07adc971908f990030c3497358264ccdb1368dad5e66ac21a4",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "explanation": "[Opus run-lr5-opus-w7-a55c-a f1] Evidence quotes art. 24 of the Act of 9 May 2019, an amending provision, instead of the consolidated art. 9 of the Act of 31 May 2017 (archived as ten-year-liability-insurance-act-2017, where the replaced text applies from 1 July 2018). The title does not name the instrument, and the record does not state the 2017 Act's scope (works on dwellings in Belgium requiring an architect, art. 2).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Cite art. 9 of the consolidated 2017 Act, name it in the title, and add the art. 2 dwelling/architect scope.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Consolidated art. 9 of the 2017 Act (identical wording, Justel note 'W 2019-05-09/16, art. 24, 003; Inwerkingtreding : 01-07-2018') is quoted as e3-e4 and named in the title; art. 2 dwelling/architect scope added.",
+          "resolutionEvidence": ["e3", "e4", "e6"]
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus run-lr5-opus-w7-a55c-a f2] The public body's liability where insurance is absent is a consequence of the derogation, not an exception to it; 'check the rest of the provision' is a placeholder.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Move it to the action or a consequence and state the second paragraph fully (limits of the 2014 Insurance Act, insurance rules set by the King).",
+          "rootCause": "OTHER",
+          "resolutionNote": "The authority's liability is now stated in the action as the consequence, with the 2014 Insurance Act limits and the royal-decree rules; exceptions array emptied; placeholder removed.",
+          "resolutionEvidence": ["e3"]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence/0",
+          "explanation": "[Opus run-lr5-opus-w7-a55c-b f1] The record cites art. 24 of the amending Act of 9 May 2019 instead of the consolidated art. 9 of the Act of 31 May 2017, which is archived (ten-year-liability-insurance-act-2017) with identical wording and the note 'W 2019-05-09/16, art. 24; in force 01-07-2018'. Title and actor do not name the 2017 Act article the exception belongs to, nor the retroactive start date of 1 July 2018.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add the consolidated 2017 Act art. 9 as primary evidence, name it in the title and record the 1 July 2018 start.",
+          "rootCause": "OTHER",
+          "resolutionNote": "As reviewer a f1; the 1 July 2018 start is in timing.",
+          "resolutionEvidence": ["e3", "e4", "e8"]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus run-lr5-opus-w7-a55c-b f2] The 'exception' is the consequence of the derogation (the public body is liable to injured parties as an insurer would be, within the limits of the Insurance Act 2014 and the royal-decree terms), and the 2017 Act applies only to works on dwellings in Belgium requiring an architect (art. 2). 'Check the rest of the provision' is a research note, not a claim.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Restate the second paragraph as a consequence and add the art. 2 scope (dwellings in Belgium, architect required).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "As reviewer a f2; art. 2 scope in actor and limitations.",
+          "resolutionEvidence": ["e3", "e6"]
+        },
+        {
+          "id": "f5",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[GPT-6.2 lp-2fa04a03a9093e49f404b3f8 f1] The second sentence of the replaced Article 9 of the 2017 Act specifies a distinct public authority liability consequence in the absence of insurance, not an exception to the public-official exemption. The quotation omits statutory guarantee limits and implementing conditions.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Separate or explicitly link that consequence and bind the complete Article 9 wording, including 2014 Insurance Act guarantee limits and implementing terms. Verify the 2017 Act's Articles 2 and 5 scope; do not confuse it with professional-liability Article 9.",
+          "resolutionNote": "Verified consolidated art. 9 of the 2017 Act: the second sentence makes the authority liable failing insurance, within the 2014 Insurance Act guarantee limits, with the royal-decree insurance rules. This is now stated as the consequence in the action, quoted in full (e3); art. 2 scope and art. 5 obligation are quoted; a limitation distinguishes it from art. 9 of the 2019 Act.",
+          "resolutionEvidence": ["e3", "e5", "e6", "p-d87a78c3d14a5479465333df"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-298eb01129cc73b233636f84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d87a78c3d14a5479465333df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ae061e0838f27ad45322ee4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dacbaa59b1ff199b163302fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f11a10424ff3fdb970c429d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cfb8434f6b28a7693cba052f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Consolidated 2017 Act art. 9 cited; authority liability restated as consequence; art. 2 scope and 1 July 2018 start."
+    },
+    {
+      "propositionId": "lk-e94a1114-409c-495b-a225-4cc82c50d931",
+      "inputSha256": "b427b80d0a400df01cf3abaf8727a8a6ce6475ef4aa3d0427bb2cc3ace64a100",
+      "outputSha256": "4d8f686f37ee5bf2024b56b3fe182e12011effeca4a6684aee19e14e02e86394",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w7-a55c-a f1] The record combines three articles of the royal decree of 14 January 2013 with different scopes, actors and triggers: art. 64 (acceptance only after satisfactory controls; provisional and final acceptance; common part for works, supplies and services), art. 65 § 2 (dated and signed report by the managing official before the end of the guarantee period, served within thirty days, as a condition of liability; also common part), and art. 84 (works contractor's liability until final acceptance, maintenance during the guarantee period, no liability for faultless damage after provisional acceptance, ten-year liability from provisional acceptance). The 'exceptions' entry also mixes an exemption with the start of ten-year liability, which is not an exception.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e4", "e5", "e6", "e7", "e8", "e9", "e10"],
+          "proposedCorrection": "Split into art. 64 (acceptance principle), art. 65 § 2 (guarantee-period damage report formality) and art. 84 (works contractor's liability), keeping the art. 5-6 and art. 9 scope limitation and the 1 September 2027 Civil Code reference note on each.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into five atomic successors: art. 64 acceptance principle; art. 65 § 2 damage report; art. 84 § 1 liability until final acceptance with the faultless-damage limit; art. 84 § 1 upkeep during the guarantee period (with art. 87 § 3 remedy); art. 84 § 2 liability from provisional acceptance under old Civil Code arts. 1792/2270. Each keeps the art. 5-6 scope and the art. 9 § 4 derogation rules (express justification for art. 84).",
+          "resolutionEvidence": [
+            "p-f67bacb655ca4b49d982906a",
+            "p-f70783c406067329513b0c63",
+            "p-53eb6b234052217936e49e2a",
+            "p-13520a31e0b7068cdf33235a",
+            "p-35bfbb6cc2a21ad20599fa07"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/",
+          "explanation": "[Opus run-lr5-opus-w7-a55c-b f1] The record combines three independently amendable provisions with different scope and triggers: art. 64 (common acceptance principle for all public contracts), art. 65 § 2 (guarantee-period damage report as condition of liability, in the common part, also for supplies and services) and art. 84 (works contractor's liability until final acceptance, upkeep during the guarantee period, and ten-year liability from provisional acceptance). The title alone runs to several rules.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e7", "e10"],
+          "proposedCorrection": "Split into successors for art. 64, art. 65 § 2 and art. 84 (§ 1 and § 2 may stay together), each with the art. 5-6 scope and the art. 9 derogation note; keep the composite as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split as in reviewer a f1; art. 84 § 1 split further into two rules.",
+          "resolutionEvidence": ["p-f67bacb655ca4b49d982906a", "p-53eb6b234052217936e49e2a"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-lr5-opus-w7-a55c-b f2] The archived Act of 22 July 2026 (in force 1 September 2027) repeals the old Civil Code arts. 1792 and 2270 (art. 45) and art. 49 applies Book 7 to acts and facts after its entry into force; the record says this was 'not verified' although the act is archived. Art. 44 empowers the King to update references.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e6"],
+          "proposedCorrection": "State that arts. 1792 and 2270 are repealed from 1 September 2027, that art. 49 governs transition, and that the decree's references are not yet updated in the archived text.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Verified in the archived Act of 22 July 2026: art. 45, 48° and 82° repeal arts. 1787-1797 and 2270; art. 50 sets entry into force (1 September 2027); art. 49 transition; art. 44 King's power to update references. Recorded on the art. 64 and art. 84 § 2 successors with evidence; the original's 'not verified' note is superseded by an LR5 line.",
+          "resolutionEvidence": [
+            "p-d281bc665e87b0d940f4d2a4",
+            "p-1477e804e70ba716e80208d2",
+            "p-a1b1b703e0b194d9db44abbe",
+            "p-9b050d20d4c883a5b70e6267",
+            "p-70a9addc495eb6389eccae37"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f67bacb655ca4b49d982906a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53eb6b234052217936e49e2a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f70783c406067329513b0c63",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Split into five successors; original kept for history with lifecycle SPLIT. Unassigned lk-beb46842 mentions this record in a limitation only (no relationship edge).",
+      "successorIds": [
+        "lk-9de2157a-52df-444b-a77d-a51e7a482bf3",
+        "lk-4fd76523-b770-4697-a6b7-6d60737d6918",
+        "lk-c2c33183-2a12-491e-8159-27e42899f26f",
+        "lk-ae5d6ae9-43b0-4b4f-a21e-00f7bdd2a69a",
+        "lk-5fc145fc-68ec-4a5f-b3f9-d481af35f95f"
+      ]
+    },
+    {
+      "propositionId": "lk-ee26f0d0-675e-4045-af0a-640105c83707",
+      "inputSha256": "c13e8e492aa4ba251970713212364756130c0c92fdf4c0447df2633dda4cb423",
+      "outputSha256": "e753f3d185b091235c2f334c27166b6d267f06c20de8a239bb0e297d6ab71cde",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w7-a55c-a f1] The title does not name the instrument and article (Act of 9 May 2019, art. 3, second paragraph), and the actor does not say that 'other construction service providers' are limited by art. 2, 4° to independent, mainly intellectual services for a third party.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Retitle with 'Act of 9 May 2019 art. 3 second paragraph' and add the art. 2 definitions to the actor.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Title names art. 3 second paragraph; actor bound to the art. 2 definitions incl. the own-account exclusion.",
+          "resolutionEvidence": ["e1", "e2", "e3"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-lr5-opus-w7-a55c-b f1] Art. 9 derogates from art. 3 as a whole: a professional acting as a public official whose liability is covered by the authority need not take insurance. The exceptions array is empty. Also, the trigger in the second paragraph names only the end of registration on the roll of architects or surveyor-experts or a construction service provider ending its activities; for safety and health coordinators the record's 'specified deregistration or cessation' hides that the text names no separate trigger.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the art. 9 public-official exception and quote the two triggers exactly.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 9 public-official exception added (e4); the two starting points are stated as worded and a limitation records that the text names no separate starting point for safety and health coordinators (unknown).",
+          "resolutionEvidence": ["e1", "e4"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[GPT-6.2 lp-00d9a429a4557b39e3cb80a1 f1] The three-year cessation rule is for the professions defined in Article 2, not every construction service provider; Article 9 derogates from Article 3. Neither the defined scope nor this derogation is explicit.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Bind Article 2 applicability and Article 9 exception, keeping the cessation rule distinct from the employer rule.",
+          "resolutionNote": "Art. 2 definitions bound in the actor and limitations; art. 9 exception added; the employer rule stays in lk-9bfe4e7e.",
+          "resolutionEvidence": ["e2", "e3", "e4"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 lp-00d9a429a4557b39e3cb80a1 f2] The existing timing correctly follows deregistration or activity cessation. Article 6 has a distinct conditional 36-month extended claim-reporting mechanism measured from policy expiry.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Explicitly distinguish Article 3 cessation cover from Article 6 reporting tail; do not conflate the two.",
+          "resolutionNote": "Limitation distinguishes the art. 6 thirty-six-month reporting after policy expiry from the art. 3 three-year cover after deregistration or cessation.",
+          "resolutionEvidence": ["p-b7222e5753448f40383e695b"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c893744171e5782bdb819d14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70697d083d4a9c116082506a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a04e18598b0c42384496a347",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0009584c04967a8b5aef8a0b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Art. 2 scope, art. 9 exception, exact starting points, art. 6 distinction, transition and 2027 amendment."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w7/stage-imp/run-lr5-opus-w7-a55c-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 70
+  }
+}

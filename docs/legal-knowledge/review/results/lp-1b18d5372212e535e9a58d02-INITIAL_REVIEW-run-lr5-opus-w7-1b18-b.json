@@ -1,0 +1,655 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-1b18d5372212e535e9a58d02",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w7-1b18-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "6a06c1119add1f91db77a0e15ac57f52729457b6",
+  "startedAt": "2026-12-16T00:15:05Z",
+  "completedAt": "2026-12-16T00:17:51Z",
+  "assigned": [
+    "lk-3fa1fffa-bbc8-4f23-bdfd-3fe24d568ee9",
+    "lk-58f9df75-0b93-4df5-be4c-ea6862e62aa2",
+    "lk-70f18cd8-da87-47a4-8275-6c86bba0512d",
+    "lk-8ea71f17-660b-49a7-a2eb-613aed6a00b9",
+    "lk-a28c7b32-8402-48b8-84e7-77998113d30d",
+    "lk-a7b88b57-87c7-49d5-b499-29df14425f3e",
+    "lk-c11455a0-1a9b-483b-ac87-b9e30d4e4ebf",
+    "lk-d6208447-05da-497f-95d0-631e827147ba",
+    "lk-da1c7f15-97b6-408d-a08e-3f3eb7b91607",
+    "lk-db6b17e0-81f9-4adc-a93c-88399df6ad37"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-3fa1fffa-bbc8-4f23-bdfd-3fe24d568ee9",
+      "inputSha256": "09732dfd5d14dabb18d7b31e5a6a26cf9fa854458ade843acf699ee53d9a1e1d",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record combines three independently amendable rules with two different actors: § 7 (a qualified electronic registered delivery service is deemed to meet a statutory registered-mail requirement), § 8 (a qualified electronic timestamp service is deemed to meet a statutory dating requirement) and § 10 (a prohibition on any timestamp provider suggesting its service gives a certain date). § 10 is presented under exceptions, but it is not an exception to §§ 7-8: it is a separate prohibition addressed to timestamp service providers, reserved only by Civil Code art. 8.22.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e4"],
+          "proposedCorrection": "Split into three records: § 7 registered-mail deeming (actor: person subject to a registered-mail requirement), § 8 dating deeming (actor: person subject to a dating requirement), and § 10 prohibition (actor: provider of a qualified or non-qualified electronic timestamp service, without prejudice to Civil Code art. 8.22). Give each its own timing (28 September 2016; the second paragraphs of §§ 7 and 8 have an undetermined commencement date).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. XII.24 § 2 (scope chapter of title 2) frames the title around services of a trust service provider established in Belgium or an archiving service operated for its own account by a person established in Belgium, and § 3 excludes components supplied by an administrative authority in performing its statutory tasks; eIDAS art. 24 bis (2024/1183) recognises qualified services from other Member States. The record does not mention this scope article.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a limitation citing art. XII.24 §§ 2-3 (scope of title 2) and noting that the effect of the Belgian scope wording for qualified services of providers established in other Member States was not analysed.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a6bb4307c7c4ecf0a7782f2d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b49010060ccb2e281a2222a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de7349e7f22560d539a160b3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Sector-specific statutes requiring registered mail or dating (e.g. employment-law notice rules): not identified or read"
+      ],
+      "attestation": {
+        "propositionSha256": "09732dfd5d14dabb18d7b31e5a6a26cf9fa854458ade843acf699ee53d9a1e1d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian Code of Economic Law Book XII applies to Belgian undertakings including construction companies when they use or operate the trust services or electronic means concerned.",
+        "blind": true
+      },
+      "notes": "§§ 7, 8 and 10 and footnotes match the archived text; timing correct. Compound record."
+    },
+    {
+      "propositionId": "lk-58f9df75-0b93-4df5-be4c-ea6862e62aa2",
+      "inputSha256": "a00d124631b6544443cc9cbc556603bb0547370afb039d126b7a166b4c40cf83",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record joins § 5 (retention duty deemed met by a qualified electronic archiving service, plus a presumption that data so kept are protected against change) with § 6 (a digital copy of a paper document made and kept by such a service is deemed faithful and durable, and the paper original may then be destroyed, subject to public-sector archive rules). § 6 has a distinct trigger (scanning paper originals), a distinct consequence (permission to destroy originals) and an additional reservation (Archives Act art. 5), and is independently amendable.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Split into (a) art. XII.25 § 5: retention deeming and integrity presumption, with the undetermined-date third paragraph in timing; and (b) art. XII.25 § 6: faithful-copy presumption and permission to destroy the paper original, subject to special requirements and to the rules on public-sector archives (art. 5 Archives Act 24 June 1955, not archived).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. XII.24 § 2 (scope chapter of title 2) frames the title around services of a trust service provider established in Belgium or an archiving service operated for its own account by a person established in Belgium, and § 3 excludes components supplied by an administrative authority in performing its statutory tasks; eIDAS art. 24 bis (2024/1183) recognises qualified services from other Member States. The record does not mention this scope article. Art. XII.24 § 2 also states that title 2 applies without prejudice to the Archives Act of 24 June 1955.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a limitation citing art. XII.24 §§ 2-3. Optionally link eIDAS art. 45 decies (2), which now gives an EU-level presumption of integrity and origin for data kept by a qualified electronic archiving service.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a6bb4307c7c4ecf0a7782f2d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b49010060ccb2e281a2222a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de7349e7f22560d539a160b3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Archives Act of 24 June 1955 (art. 5): not archived"],
+      "attestation": {
+        "propositionSha256": "a00d124631b6544443cc9cbc556603bb0547370afb039d126b7a166b4c40cf83",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian Code of Economic Law Book XII applies to Belgian undertakings including construction companies when they use or operate the trust services or electronic means concerned.",
+        "blind": true
+      },
+      "notes": "Wording, reservations and timing match art. XII.25 §§ 5-6; compound record."
+    },
+    {
+      "propositionId": "lk-70f18cd8-da87-47a4-8275-6c86bba0512d",
+      "inputSha256": "d2fa85fa0bed3be2015a1aea4826f0e6103399cbbe3f9150b3c23ac3e91162ca",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The actor example 'a client's sign-off' overreaches: art. XII.15 concerns formal requirements for the formation (totstandkoming) of contracts concluded electronically; a sign-off of completed work is not contract formation. Title 1 also excludes taxation, data protection, cartel law, notarial public tasks, court representation and gambling (art. XII.1 § 2).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace the example with 'for example a works contract or the acceptance of a quote concluded online' and add a limitation citing the exclusions of art. XII.1 § 2.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bad31b9a2d3d16c2d9c6bc5b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efe935064f27b5645e6c4abc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d18bd77c288a51ce7263d90d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1ade3c3f134a14dc089273c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78c3b44df7da5ddc0de2e9da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c6143bb73c1ee9d95953493",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d2fa85fa0bed3be2015a1aea4826f0e6103399cbbe3f9150b3c23ac3e91162ca",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian Code of Economic Law Book XII applies to Belgian undertakings including construction companies when they use or operate the trust services or electronic means concerned.",
+        "blind": true
+      },
+      "notes": "Art. XII.15 §§ 1-2, the eIDAS art. 3(10)/(12) definitions and the amendment marks match the archived text; XII.16 noted."
+    },
+    {
+      "propositionId": "lk-8ea71f17-660b-49a7-a2eb-613aed6a00b9",
+      "inputSha256": "3fc9da3b7a1759bbd8752f1bb81f8650c3bbe91cb57bcbe4a441985fa22add89",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "The presumption of conformity for services meeting the standards of the royal decree of 29 March 2019 rests on art. XII.28 § 3 and the decree; it is not a condition of the annex I obligations but a separate rule. The selected annex points are a coherent list for one actor, so grouping them is justified, but the action does not say that points a), b), h) 1° and 3°, e), i), j) and k) are omitted.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e13", "e14", "e15"],
+          "proposedCorrection": "Move the royal-decree presumption to a limitation or a linked record (art. XII.28 § 3), and state in the action that it lists only points c), d), f), g) and h) of annex I.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-056ba9c16d13df368665ca9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cd63fd415bee3db57bd56079",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a6a89d4ad927c73525cd897",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad9b191262b57aa1d0fecc9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b7fd5df0b9cd636eb89d76d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4a155ffa94f06ef83fcf310d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b7a7958fc08f0c498c260f97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-050108b87dc5c4a5958ced2e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f576ac116955090ec979639",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b710e853118bfeae4326e109",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-90c8f1e15a0bbc8fc736d209",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-197691760ddefececf83ac2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3e8abdfab9097882cc87d96",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Standards listed in the royal decree of 29 March 2019 (ISO, CoreTrustSeal, Nestor, AFNOR): not archived",
+        "Commission implementing acts under eIDAS art. 45 undecies: not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "3fc9da3b7a1759bbd8752f1bb81f8650c3bbe91cb57bcbe4a441985fa22add89",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian Code of Economic Law Book XII applies to Belgian undertakings including construction companies when they use or operate the trust services or electronic means concerned.",
+        "blind": true
+      },
+      "notes": "Annex I text, metadata list, digitisation-log data and the self-operated exemption match the archive; eIDAS 2 relation flagged in limitations."
+    },
+    {
+      "propositionId": "lk-a28c7b32-8402-48b8-84e7-77998113d30d",
+      "inputSha256": "c76ab63863b306723d82d6474b9855e5eaa44bb8a72aa1a573a8ec40e6aad74b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The eIDAS art. 25 legal-effect rule is a separate rule of another instrument, not a condition of the Book 8 definitions; and the private-deed definition omits its last element ('en dat geen authentieke akte is'). Grouping the art. 8.1 definitions is acceptable because they are interdependent.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e8", "e9"],
+          "proposedCorrection": "Move the eIDAS art. 25 statement to a limitation or a dependency on the eIDAS art. 25 proposition, and complete the private-deed definition with 'and that is not an authentic deed'.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-32913bb9dd897ef5dec3d905",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43dd546d1aa7c650edafa7c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12617943993343293eab3349",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03bb769e7e8e017a42b50c74",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cba0ef3347d569e175c31ff0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d03cf6d4da045900a87c2d27",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f73bc961f64324137555f06d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3318ae33ffca77bf31a5a82c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31287c6048bc3d563ae7b3bd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c76ab63863b306723d82d6474b9855e5eaa44bb8a72aa1a573a8ec40e6aad74b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Civil Code Book 8 evidence rules apply to records a Belgian construction company relies on as proof.",
+        "blind": true
+      },
+      "notes": "Art. 8.1 1°-4° match the archived Book 8 text (consolidated to 29 March 2024); eIDAS art. 25 unchanged in the 2024 consolidation."
+    },
+    {
+      "propositionId": "lk-a7b88b57-87c7-49d5-b499-29df14425f3e",
+      "inputSha256": "34436dbca5c7c2c7778e775d6bc322cafc5e7317395690565e2cf1b2c3f6f9e6",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Art. XII.7 § 1 (pre-order information) and § 2 (terms made available so they can be stored and reproduced) carry different exceptions: under art. XII.10 only § 1 may be derogated from between non-consumers and only § 1 does not apply to contracts concluded exclusively by e-mail; § 2 applies in both cases. The title ('B2B parties may contract out and e-mail-only contracts are excluded') reads as covering both duties and so overstates the exceptions for § 2. The exceptions field itself is correct.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e7", "e8"],
+          "proposedCorrection": "Split into art. XII.7 § 1 (with the XII.10 derogation and e-mail exclusion) and art. XII.7 § 2 (no listed derogation or e-mail exclusion), or at least reword the title so the exceptions are limited to § 1. Add the art. XII.1 § 2 exclusions and the XII.3 country-of-origin rule as scope limitations.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-be812b72efb768f28ca6592f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13b574d039c612fb065158b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36679ab9f80306b404152745",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6b0526b08e0ccc73c433c1e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1440707e4810ba6952d54a3a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e8bd2af7a4476542a7e9c99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-de8b9c97e706f460659482d3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "34436dbca5c7c2c7778e775d6bc322cafc5e7317395690565e2cf1b2c3f6f9e6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian Code of Economic Law Book XII applies to Belgian undertakings including construction companies when they use or operate the trust services or electronic means concerned.",
+        "blind": true
+      },
+      "notes": "Quotes and the XII.10/XII.11 readings match the archived text; title overstates the exceptions."
+    },
+    {
+      "propositionId": "lk-c11455a0-1a9b-483b-ac87-b9e30d4e4ebf",
+      "inputSha256": "7750688ce2171091f7302d4f483b1b68a6f3ca06a714f4689ffff6d5b1542ac7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "'A non-electronic route must remain available' is an inference from art. XII.25 § 1, not its wording, and the effect of a prior contractual agreement to use electronic means is not addressed by the text.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Mark the second sentence of the action as an interpretation, or move it to limitations.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a6bb4307c7c4ecf0a7782f2d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b49010060ccb2e281a2222a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de7349e7f22560d539a160b3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7750688ce2171091f7302d4f483b1b68a6f3ca06a714f4689ffff6d5b1542ac7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian Code of Economic Law Book XII applies to Belgian undertakings including construction companies when they use or operate the trust services or electronic means concerned.",
+        "blind": true
+      },
+      "notes": "Art. XII.25 § 1 and timing match the archive."
+    },
+    {
+      "propositionId": "lk-d6208447-05da-497f-95d0-631e827147ba",
+      "inputSha256": "65b65641cc9bbd7d287c26201876ac1667bb34cee8ce266d47389940810a41d0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The art. XII.26 second-paragraph duty of a Belgian-established holder of a qualified seal certificate is a separate obligation, not a prerequisite of the § 3 equivalence; listing it as a condition suggests the equivalence depends on it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Move the XII.26 duty to a limitation or a linked record and keep the conditions to the § 3 wording (acts solely between persons domiciled or established in Belgium; without prejudice to Civil Code arts. 8.19 ff. and representation rules).",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a6bb4307c7c4ecf0a7782f2d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b49010060ccb2e281a2222a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de7349e7f22560d539a160b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d30daf3e73697471a327459f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "65b65641cc9bbd7d287c26201876ac1667bb34cee8ce266d47389940810a41d0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian Code of Economic Law Book XII applies to Belgian undertakings including construction companies when they use or operate the trust services or electronic means concerned.",
+        "blind": true
+      },
+      "notes": "Art. XII.25 § 3 matches the archive; Civil Code reference updated to 8.19 from 1 November 2020."
+    },
+    {
+      "propositionId": "lk-da1c7f15-97b6-408d-a08e-3f3eb7b91607",
+      "inputSha256": "f1039b37cb24568f4831e642064e96e9d202d86dab90a1b1ab32eaad688c23f9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The statement on the 2024/1183 wording of eIDAS art. 24(2)(a), (d), (i) and art. 3(49) is context on a possible conflict, not a condition of the art. XII.28 obligation; it is correctly read (point j deleted) and the open question is flagged in limitations.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e8", "e9", "e10"],
+          "proposedCorrection": "Move the eIDAS 2024/1183 statement from conditions to limitations.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d30daf3e73697471a327459f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e32052aad257e1c941c1a8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d39f5014fc3ce00917f7769",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9bd0344149a80c42a35d1aa2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bdf6fbf114d9c4903923cb55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5633d846bcb22c45b34c3585",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cfc3678f261a0d3c477c3346",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-849b1de3e12a552d480fe22d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-216053870db563604cd1a20b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43034cccaf205fe78d0cf4a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b8dea2ed5d5c928210effe4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Commission implementing acts under eIDAS art. 45 undecies: not archived"],
+      "attestation": {
+        "propositionSha256": "f1039b37cb24568f4831e642064e96e9d202d86dab90a1b1ab32eaad688c23f9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian Code of Economic Law Book XII applies to Belgian undertakings including construction companies when they use or operate the trust services or electronic means concerned.",
+        "blind": true
+      },
+      "notes": "Art. XII.28 §§ 1-2, exemptions, notification content and five-working-day acknowledgement match the archive."
+    },
+    {
+      "propositionId": "lk-db6b17e0-81f9-4adc-a93c-88399df6ad37",
+      "inputSha256": "df2ca6fe7794a5eaeefc1b3034a30061579b9d5cdac75aea8cf744360579acd8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "eIDAS art. 45 decies (1), inserted by Regulation (EU) 2024/1183 and archived, now states an EU-level equivalent: electronic data kept via an electronic archiving service may not be denied legal effect or admissibility solely because they are electronic or not kept via a qualified service.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a limitation linking eIDAS art. 45 decies (1) as the parallel EU rule.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a6bb4307c7c4ecf0a7782f2d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b49010060ccb2e281a2222a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de7349e7f22560d539a160b3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "df2ca6fe7794a5eaeefc1b3034a30061579b9d5cdac75aea8cf744360579acd8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian Code of Economic Law Book XII applies to Belgian undertakings including construction companies when they use or operate the trust services or electronic means concerned.",
+        "blind": true
+      },
+      "notes": "Art. XII.25 § 4 and timing match the archive."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.8,
+      "detail": "run once by the orchestrator at 6a06c1119add1f91db77a0e15ac57f52729457b6 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.7,
+      "detail": "run once by the orchestrator at 6a06c1119add1f91db77a0e15ac57f52729457b6 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  }
+}

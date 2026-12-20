@@ -1,0 +1,335 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-99efc875373896533b3643b8",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w9-99ef-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "0ed52c778b3dbefb0e7494ea506d618673c7c270",
+  "startedAt": "2026-12-16T02:21:29Z",
+  "completedAt": "2026-12-16T02:27:33Z",
+  "assigned": [
+    "lk-af0d49c6-b8ab-4955-ae9a-81c826d25305",
+    "lk-b10e8ecf-34db-487d-bd1c-4c3142efb93c",
+    "lk-bb36c7ce-d4e2-461e-8f41-17a3921e78be"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-af0d49c6-b8ab-4955-ae9a-81c826d25305",
+      "inputSha256": "672ac38943752e3106f796dc30f25ff509ba1b2b8b84522c64ecc75f4ef9a443",
+      "outputSha256": "2a4071cf855d1ab6e616fd6192b2209e0dde4cf210afee89546c42af5bd9b4fa",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-lr5-opus-w9-99ef-a f1] The cited art. 7 of the Act of 22 July 2026 replaces Civil Code art. 5.80; it is not among the early-commencement articles of art. 50 (6, 8, 11, 14, 15), so it applies only from 1 September 2027 (published 23 September 2026). The art. 5.80 in force since 1 January 2025 (archived Book 5) states the opposite rule: risk passes with transfer of ownership and, if the thing perishes by force majeure after the obligation to give is performed, the creditor remains bound to pay the price. The record states the future rule without any start date or mention of the contrary current text; a reader would apply the reverse of current law. The limitation also points to art. 49, which governs only Book 7 provisions, not this Book 5 amendment.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Set versionStart 2027-09-01 (art. 50, first paragraph) and state in timing/limitations that until then art. 5.80 (Book 5, in force) provides that risk passes with ownership and the creditor remains liable for the price; replace the art. 49 reference with 'transitional regime for the amended Book 5 article not stated in this Act; unknown'.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Verified: art. 50 first paragraph and the Justel header give 1 September 2027; art. 7 of the Act is not among arts. 6, 8, 11, 14 and 15 brought forward by art. 50 second paragraph. The archived Book 5 art. 5.80 reads the opposite (risk follows ownership; creditor remains bound to pay the price); Book 5 is in force since 1 January 2023 per its Justel header (the reviewer's '1 January 2025' is not supported; art. 5.80 carries no amendment marker). Timing now states the start date and the current contrary rule; art. 49 is quoted only to show it covers Book 7 provisions, and the transition of this Book 5 amendment is marked unknown. versionStart left empty (filled mechanically from the archive), the date is in timing.",
+          "resolutionEvidence": [
+            "p-a1b1b703e0b194d9db44abbe",
+            "p-da7fd04b0ab41bd3c847781a",
+            "p-e8c3b237c160e582f8c32f17",
+            "p-37c0d7f1a9befb275cf15d28",
+            "p-9b050d20d4c883a5b70e6267"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-lr5-opus-w9-99ef-a f2] The release follows from the default that risk passes only on delivery, which applies 'tenzij anders bepaald door de partijen'; where the parties allocate risk differently the creditor is not released. Book 7 art. 7.2.19 par. 2 and 7.4.25 add special consumer risk-passing rules.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add condition: risk has not passed to the creditor under the parties' agreement or a special rule (e.g. art. 7.2.19 par. 2).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Condition added that the risk has not passed to the creditor; exceptions added for the parties' derogation and art. 7.2.19 par. 2.",
+          "resolutionEvidence": ["p-9018335caad3884ba01affb0", "p-36a1672eb2d62337576c515b"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-lr5-opus-w9-99ef-b f1] New art. 5.80 first paragraph makes the risk rule suppletive ('Tenzij anders bepaald door de partijen'); for consumer sales Book 7 art. 7.2.19 par. 2 sets a mandatory risk-passing moment. The record only alludes to 'agreement terms' in limitations.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add exceptions: parties may agree otherwise (art. 5.80 first paragraph); for B2C sales of shipped goods art. 7.2.19 par. 2 governs risk passing.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Exceptions now quote the 'Tenzij anders bepaald door de partijen' clause and the mandatory consumer risk rule of art. 7.2.19 par. 2.",
+          "resolutionEvidence": ["p-9018335caad3884ba01affb0", "p-36a1672eb2d62337576c515b"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Opus run-lr5-opus-w9-99ef-b f2] Act art. 7 is not among the articles brought forward by art. 50 second paragraph, so it applies from 1 September 2027. Until then archived Book 5 art. 5.80 provides the opposite (risk follows transfer of ownership; creditor still owes the price). Art. 49 transition expressly covers Book 7 only.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State the 1 September 2027 date and that current art. 5.80 keeps the buyer liable for the price until then; note that art. 49 does not expressly govern Book 5 amendments.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Timing states 1 September 2027, the current art. 5.80 rule keeping the buyer liable for the price, and that art. 49 expressly governs only Book 7 provisions.",
+          "resolutionEvidence": [
+            "p-a1b1b703e0b194d9db44abbe",
+            "p-da7fd04b0ab41bd3c847781a",
+            "p-e8c3b237c160e582f8c32f17",
+            "p-9b050d20d4c883a5b70e6267"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[GPT chatgpt-p1002-20261214-ten f1] Future Article 5.80's second paragraph must be interpreted with the preceding default risk-transfer rule and its contractual derogation. The proposition omits risk allocation, potentially implying release from payment despite an earlier valid contractual risk transfer.",
+          "proposedCorrection": "Link the default-risk-transfer proposition and condition the consequence on applicable risk allocation; check mandatory special rules and distinguish force majeure from attributable breach.",
+          "evidenceIds": ["e1"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "The release is now conditioned on the risk not having passed under the default rule of the same article (risk passes on delivery unless the parties agree otherwise); the parties' derogation and the mandatory consumer rule of art. 7.2.19 par. 2 are exceptions. The default rule is quoted in this record (e2) rather than linked, as it sits in the same replaced article; force majeure stays an explicit condition. No relationship added.",
+          "resolutionEvidence": ["p-9018335caad3884ba01affb0", "p-36a1672eb2d62337576c515b"]
+        },
+        {
+          "id": "f6",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "[GPT chatgpt-p1002-20261214-ten f2] The replacement Article 5.80 is not yet in force; Article 50 sets commencement on 1 September 2027. The generic future limitation does not bind commencement and transition.",
+          "proposedCorrection": "Bind the effective-date evidence and verify intertemporal application to the specific Book 5 amendment; retain as future research until applicable.",
+          "evidenceIds": ["e1"],
+          "resolution": "BOUNDED",
+          "resolutionNote": "Effective date bound with evidence (art. 50 first paragraph, Justel header: 1 September 2027). Art. 49 covers only Book 7 provisions; the Act states no transitional rule for this Book 5 amendment, so its intertemporal reach stays unknown and is recorded as such in timing.",
+          "resolutionEvidence": [
+            "p-a1b1b703e0b194d9db44abbe",
+            "p-da7fd04b0ab41bd3c847781a",
+            "p-9b050d20d4c883a5b70e6267"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9018335caad3884ba01affb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1b1b703e0b194d9db44abbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da7fd04b0ab41bd3c847781a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8c3b237c160e582f8c32f17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37c0d7f1a9befb275cf15d28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36a1672eb2d62337576c515b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b050d20d4c883a5b70e6267",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Transitional rule for Book 5 amendments made by the Act of 22 July 2026 (none stated in the Act)"
+      ],
+      "notes": "Start date 1 September 2027 and the contrary in-force Book 5 art. 5.80 stated; parties' derogation, art. 7.2.19 par. 2 and the condition that risk has not passed added; transition of this Book 5 amendment unknown. Title names the article and date."
+    },
+    {
+      "propositionId": "lk-b10e8ecf-34db-487d-bd1c-4c3142efb93c",
+      "inputSha256": "e0e88434a4bb81d6c7d410a66b2c6bee4936ca000946daa0e988f3a8c2f3d8f1",
+      "outputSha256": "04668d053fc32f7561bb8bddc894e918b7410b4b62fb9f36f903ac096682fe91",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-lr5-opus-w9-99ef-a f1] Art. 7.2.39 par. 5: after the art. 7.2.50 periods expire the consumer keeps the common-law conformity warranty (arts. 7.2.30-7.2.37); par. 2 extends the section to goods to be manufactured. The two-year period limits only the consumer-sale section, not all conformity liability.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add limitation: after expiry the common-law warranty of arts. 7.2.30-7.2.37 remains (art. 7.2.39 par. 5).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Exception added quoting art. 7.2.39 par. 5 (common-law warranty of arts. 7.2.30-7.2.37 kept after expiry); art. 7.2.39 par. 2, 1° (goods to be manufactured) added to the scope condition.",
+          "resolutionEvidence": ["p-a5640cb7f37f664b9a0f6970"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-lr5-opus-w9-99ef-b f1] The same instrument (Act of 22 July 2026 art. 14, with art. 50 second paragraph) already inserted the one-time one-year repair extension into old Civil Code art. 1649quater par. 1 from the tenth day after publication (published 23 September 2026). The record presents the repair extension only as a Book 7 rule commencing 1 September 2027, which misstates its currency for consumer sales today.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add timing/limitation: for sales governed by old art. 1649quater, the one-year extension when the buyer chooses repair applies since the tenth day after publication of the Act (art. 14 and art. 50 second paragraph); art. 7.2.50 takes over from 1 September 2027 for acts after that date (art. 49). The archived old Civil Code copy predates this insertion.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. 14 of the Act inserts the one-time one-year repair extension into old art. 1649quater par. 1, first paragraph, and art. 50 second paragraph brings art. 14 into force on the tenth day after publication (23 September 2026), i.e. 3 October 2026. Timing now states this, the 1 September 2027 start of art. 7.2.50 with the art. 49 transition, and that the transition of art. 14 is not stated (unknown). The archived old Civil Code copy (text updated to 28 May 2024) predates the insertion; noted in limitations.",
+          "resolutionEvidence": [
+            "p-66a29535d176f1bf54f81d3a",
+            "p-a1b1b703e0b194d9db44abbe",
+            "p-da7fd04b0ab41bd3c847781a",
+            "p-9b050d20d4c883a5b70e6267",
+            "p-4a107b53078fd8ccf80a411e"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-lr5-opus-w9-99ef-b f2] Scope condition (sale of a consumptiegoed, i.e. movable tangible good, by an undertaking to a consumer; art. 7.2.38-7.2.39, including goods to be manufactured) is not stated as a condition.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the art. 7.2.39 scope as a condition.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Scope condition added from art. 7.2.39 par. 1, 1°, and par. 2, 1°.",
+          "resolutionEvidence": ["p-a5640cb7f37f664b9a0f6970"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2cd9d0ddcc634f5eb610801b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a5640cb7f37f664b9a0f6970",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1b1b703e0b194d9db44abbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da7fd04b0ab41bd3c847781a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b050d20d4c883a5b70e6267",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66a29535d176f1bf54f81d3a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Old Civil Code art. 1649quater as amended by the Act of 22 July 2026, art. 14 (archived consolidation predates it; read via the amending article only)"
+      ],
+      "notes": "Scope condition (art. 7.2.39), par. 5 common-law warranty, 1 September 2027 with art. 49, and the earlier 3 October 2026 start of the same repair extension in old art. 1649quater (Act art. 14, art. 50 second paragraph)."
+    },
+    {
+      "propositionId": "lk-bb36c7ce-d4e2-461e-8f41-17a3921e78be",
+      "inputSha256": "3be2e1dab9141abc2bf1daece4631a0b6a8bc65c55b3caa1462044940eff4d66",
+      "outputSha256": "7b7f990476e361ec50bca42605cf50f942c5f3f98f1c48e8d612fb144e95dcd7",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "explanation": "[Opus run-lr5-opus-w9-99ef-a f1] Only three of the nine excluded articles are quoted (7.3.28, 7.3.30, 7.3.34 first paragraph, 7.3.36, 7.3.37, 7.3.38 omitted); the limitation discloses this.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Quote the full list 1-9 of art. 7.3.41.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "All nine excluded provisions are now quoted and listed in the action.",
+          "resolutionEvidence": ["p-eec86ca456dfb4619f95672c"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w9-99ef-b f1] Art. 7.3.41 excludes nine enumerated lease provisions; the record cites only three (7.3.2, 7.3.27, 7.3.39) and omits 7.3.28, 7.3.30, 7.3.34 first paragraph, 7.3.36, 7.3.37 and 7.3.38. A user could wrongly apply, e.g., the free sub-letting rule of 7.3.38 or tacit renewal of 7.3.34 to a loan for use. The list is short, closed and fully in the cited passage.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "List all nine excluded provisions (7.3.2, 7.3.27, 7.3.28, 7.3.30, 7.3.34 first paragraph, 7.3.36, 7.3.37, 7.3.38, 7.3.39) with quotes, plus the exclusion of price rules.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Verified the closed list of nine in art. 7.3.41; the six missing items (7.3.28, 7.3.30, 7.3.34 first paragraph, 7.3.36, 7.3.37, 7.3.38) are added as quotes e5-e10 and in the action, with the rent-rules exclusion.",
+          "resolutionEvidence": ["p-eec86ca456dfb4619f95672c"]
+        },
+        {
+          "id": "f3",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "[Opus run-lr5-opus-w9-99ef-b f2] The record states an application-by-analogy rule, not a definition (the definition is art. 7.3.40).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Use kind reference or rule-type appropriate to cross-application.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Kind changed from definition to reference; the art. 7.3.40 definition is added as the scope condition.",
+          "resolutionEvidence": ["p-eec86ca456dfb4619f95672c", "p-9422de6dc9e1422e0baed3e8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-eec86ca456dfb4619f95672c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9422de6dc9e1422e0baed3e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1b1b703e0b194d9db44abbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da7fd04b0ab41bd3c847781a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b050d20d4c883a5b70e6267",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Full nine-item exclusion list quoted; art. 7.3.40 definition as condition; 1 September 2027 with art. 49; kind reference."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w9/stage-imp/run-lr5-opus-w9-99ef-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 32
+  }
+}

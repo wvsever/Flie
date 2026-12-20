@@ -1,0 +1,569 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-f65c673498c75165d3e5b062",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w23-f65c-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "e9b324ab89cad8bcb3559ea23e373fbc723cd4fe",
+  "startedAt": "2026-12-17T00:30:28Z",
+  "completedAt": "2026-12-17T00:40:27Z",
+  "assigned": [
+    "lk-779ec0b8-e3d6-4e95-ad65-4909d4e5f6a7",
+    "lk-796c6e3b-a826-48a0-b39c-d79d26eb6bb1",
+    "lk-846bf55e-1991-4447-a182-a66c401ab638",
+    "lk-86e2ecba-7e51-42ab-8453-47ee1dc6c44a",
+    "lk-886f278a-b436-49d1-9fff-245841989d20",
+    "lk-891ed3ed-c4e3-4b3c-afc4-2768c3d4e5f6"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-779ec0b8-e3d6-4e95-ad65-4909d4e5f6a7",
+      "inputSha256": "5df13f811d2af06021ea0d508fb0bc8393f43c9896e03a981000947c587bc9c1",
+      "outputSha256": "173d03cecfd38f9ab82020d47043e808f49cea65bd2f9d6e764f3481564b305b",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus a f1] Art. 7.2.16 sits in title VII, chapter II, afdeling III 'Toekenning van subsidies aan energieconsulentenprojecten' (arts. 7.2.14-7.2.20). Under art. 7.2.14 support is only for energy-consultant projects of non-commercial institutions and public-law legal persons (or partnerships of them), and art. 7.2.17, 1° makes that an admissibility criterion. The record's title ('Subsidy application follows published call') and actor ('Applicant for the subsidy in the cited scheme') do not name the scheme or its eligible promoters, so the record reads as a general rule for any subsidy and could be shown to a commercial construction company that cannot apply.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the scheme in title and actor: 'Promoter (non-commercial institution or public-law legal person, or a partnership of them) applying for an energy-consultant project subsidy under Energiebesluit arts. 7.2.14-7.2.20'. Add a limitation that the calls themselves (Belgian Official Gazette) are not archived, so whether a call is open, its deadline and budget are UNKNOWN, and that commercial companies are not eligible.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. 7.2.14 (version 1407446) reserves energy-consultant project support to non-commercial institutions and public-law legal persons or partnerships of them, and art. 7.2.17, 1° makes it an admissibility criterion. Title and actor now name the scheme (arts. 7.2.14 to 7.2.20) and the eligible promoters, state that a commercial company is not eligible, and a limitation marks the unarchived calls (open status, deadline, budget) as UNKNOWN.",
+          "resolutionEvidence": [
+            "p-6eed60f68041d999976f50be",
+            "p-a2c06016ff5024e194b3bc63",
+            "p-779ec0b8e3d6de956d654909"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f2] The third paragraph of art. 7.2.16 refers to forms on 'de website van het VEA' (old agency name; the decree elsewhere uses VEKA). Not material but worth noting so no one treats the website forms as law.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a note that the application forms on the agency website are the submission channel, not law.",
+          "resolutionNote": "Limitation added: the third paragraph refers to forms on the agency website ('VEA'; art. 7.2.17 names VEKA); the forms are the submission channel, not law, and are not archived.",
+          "resolutionEvidence": ["p-779ec0b8e3d6de956d654909"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] Title ('Subsidy application follows published call') and actor ('Applicant for the subsidy in the cited scheme') do not identify the scheme. Art. 7.2.16 belongs to the energy-consultant project support of arts. 7.2.14 to 7.2.20 (Energiebesluit title VII), which art. 7.2.14 and the admissibility criteria (context passage p-a2c06016...) reserve to non-commercial institutions and public-law legal persons or partnerships of them. Read alone, the record suggests a general rule for any Flemish energy subsidy and any applicant, including commercial companies.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Retitle e.g. 'Energiebesluit art. 7.2.16: energy-consultant project subsidy (arts. 7.2.14-7.2.20) is applied for only after a call published in the Belgisch Staatsblad'; actor: promoter that is a non-commercial institution or public-law legal person (or partnership of them); add a limitation that commercial companies are not eligible, that calls (ministerial) are not archived and that whether any call is open is UNKNOWN.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same correction as Opus a f1: title names art. 7.2.16 and the scheme of arts. 7.2.14 to 7.2.20 and the Belgian Official Gazette call; actor is the promoter that is a non-commercial institution or public-law legal person (or partnership); limitations state commercial companies are not eligible and calls are not archived (UNKNOWN).",
+          "resolutionEvidence": ["p-6eed60f68041d999976f50be", "p-a2c06016ff5024e194b3bc63"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/evidence/1",
+          "explanation": "[Opus b f2] e2 (the minimum contents of the call) is a separate rule addressed to the authority issuing the call, not to the applicant; it does not support the action.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Drop e2 from actor/action evidence or keep it as context only.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "e2 (minimum contents of the call) no longer supports actor or action; it is used only in a timing entry, together with the call's final submission date (5°) and the timeliness criterion of art. 7.2.17, 4°, and that entry says the call contents are addressed to the authority.",
+          "resolutionEvidence": ["p-779ec0b8e3d6de956d654909"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5e9230ee04e8bd89dc10eb54",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-779ec0b8e3d6de956d654909",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a2c06016ff5024e194b3bc63",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Ministerial calls for energy-consultant projects (Belgian Official Gazette) not archived"
+      ],
+      "notes": "Re-read arts. 7.2.14 to 7.2.20 (no future version; not amended by the decree of 29 May 2026); corrected in place."
+    },
+    {
+      "propositionId": "lk-796c6e3b-a826-48a0-b39c-d79d26eb6bb1",
+      "inputSha256": "992d21b441df074f3e242320dbcbcf6f729ddc819d2e0d7ec536ea6a4fd5f1e9",
+      "outputSha256": "a66ffc5b91d0c25465a7bc78f2437fe442f9fb6f63082b44e46e330c7ffe19df",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": ["e1"],
+          "explanation": "[GPT-6.2 chatgpt-p1013-20261213-1922 f1] The 45°C threshold and notification/permit cohort are correct, but the second paragraph requires design supply temperature to be determined under Annexes V and VI. A measured operating temperature is not the legally defined design metric. The record does not bind that method.",
+          "proposedCorrection": "Bind the complete statutory design-temperature sentence and the applicable Annex V/VI method; distinguish design from actual operating temperature, and require the precise permit application or notification date.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The second sentence of art. 9.1.12/4, second paragraph (design temperature determined under Annexes V and VI) is now bound (e2) in action and quantities, which say it is a design value, not a measured operating temperature; the condition states the notification or permit application date (from 1 January 2023) as trigger, not the grant. Annexes V and VI are not extracted (limitation).",
+          "resolutionEvidence": ["p-0866e6ca03d8162001af2680"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "evidenceIds": ["e1"],
+          "explanation": "[GPT-6.2 chatgpt-p1013-20261213-1922 f2] Article 9.1.11 §5 sets a distinct E-level tightening of 15% for noncompliance with the design-temperature duty, or 30% if the specified renewable-energy conditions also fail; the standalone threshold must not be used to infer overall EPB outcome.",
+          "proposedCorrection": "Link the related E-level rule and chapter scope, preserving the distinct legal consequences and any general exemptions. Do not equate the separate 130% installation-efficiency rule with this temperature limit.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The E-level tightening is in art. 9.1.11, § 4, fourth paragraph (version 1465049; the archived article has no § 5): 15% if art. 9.1.12/4, second paragraph is not met, 30% together with non-fulfilment of arts. 9.1.12/2 and 9.1.12/3. Stated as a separate consequence in quantities; the 130% efficiency rule (third paragraph) is named as a separate rule; chapter scope and exemptions added.",
+          "resolutionEvidence": ["p-b86ba39bec7667f1b17f483d"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] The record states the 45°C design supply temperature as a flat maximum, but Energiebesluit art. 9.1.11, § 4, fourth paragraph (version 1465049, from 6 Feb 2023) sets the consequence for new EPW and EPN units notified or applied for from 1 January 2023: if the obligation of art. 9.1.12/4, second paragraph, is not met, the E-level requirement is tightened by 15% (30% if arts. 9.1.12/2 and 9.1.12/3 are also not met). Art. 9.1.12/5 (version from 20 Jul 2026) also makes this paragraph a condition of the S-level alternative (E20 route). Without this, an app would treat a higher design temperature as an outright breach instead of a stricter E-level.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add to conditions/exceptions: 'If the 45°C maximum is not met, the E-level requirement of art. 9.1.11, § 1 or § 2/1 is tightened by 15% (30% together with non-compliance with arts. 9.1.12/2 and 9.1.12/3), art. 9.1.11, § 4, fourth paragraph; compliance is also a condition of the S-level alternative in art. 9.1.12/5, second and third paragraphs.' Cite art. 9.1.11 and 9.1.12/5 as evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified art. 9.1.11, § 4, fourth paragraph, 2° and 3° (version 1465049): added as a quantities entry (15% / 30% tightening of the E-level of § 1 or § 2/1, rounded up). The S-level alternative of art. 9.1.12/5, third paragraph (version 1545994) is stated in a limitation, with the art. 34/68 change of the decree of 29 May 2026 for files from 1 January 2027 left UNKNOWN because its paragraph numbering does not match the archived version.",
+          "resolutionEvidence": [
+            "p-b86ba39bec7667f1b17f483d",
+            "p-35a41aeef010376e9193425a",
+            "p-219aadcb147b3ad7a79603f3"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus a f2] The actor is 'Water-based heat delivery systems in new EPW and EPN units', which is an object, not a duty holder. The record also omits the EPB chapter scope: art. 9.1.1 limits chapter 9.1 to buildings where energy is used to reach a specific indoor temperature and that need a permit or notification for urban planning acts, and individual exemptions/derogations (arts. 9.1.26, 9.1.27) can apply. The design temperature is determined under Annexes V and VI (same paragraph), which the record leaves out.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Set the actor to the EPB duty holders of the new building (the building client/aangifteplichtige under the Energy Decree EPB rules, with the EPB reporter and architect as involved parties) and add a condition: 'new EPW or EPN unit in a building within the EPB scope of art. 9.1.1 (heated or cooled to a set indoor temperature), notification or permit application for urban planning acts from 1 January 2023; θsupply,design determined under Annexes V and VI'.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Actor is now an impersonal rule with the EPB declarant identified under Energy Decree art. 11.1.9, § 1 (DEPENDS_ON lk-f4973d45); conditions add the art. 9.1.1 chapter scope (energy used to reach a specific indoor temperature; deemed-climatised rules), new construction and the application-date trigger; exceptions add arts. 9.1.20, 9.1.21, 9.1.22, 9.1.26, 9.1.27, 9.1.28 and 9.1.30, § 2; Annexes V and VI method bound.",
+          "resolutionEvidence": [
+            "p-16488804c1df152158ee3dab",
+            "p-ee9fc4812325e08dc7241f7a",
+            "p-cf2765246bd3fb9c534af65d",
+            "p-ff24193cf788fabd82865975"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f1] The 45 degrees C maximum is an EPB requirement of Energiebesluit title IX chapter I. Art. 9.1.1 limits that chapter to buildings in which energy is used to reach a specific indoor temperature and that require a planning/environment permit or notification, and the chapter excludes or allows exemption from EPB requirements (e.g. art. 9.1.20 no architect required for <3,000 m3, art. 9.1.21 temporary permits up to two years, art. 9.1.22 detached buildings <50 m2, art. 9.1.26 places of worship, art. 9.1.27 exemption on technical, functional or economic grounds). The record states only the date cohort and omits that scope and these derogations, so it reads as an unconditional rule for every new EPW/EPN unit.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add conditions: the building falls under the EPB chapter (art. 9.1.1) and the unit is new build (nieuwbouw) of an EPW or EPN unit with notification or permit application from 1 January 2023; add exceptions referencing arts. 9.1.20-9.1.22, 9.1.26 and 9.1.27; note that the design supply temperature is determined under annexes V and VI.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Chapter scope of art. 9.1.1, new-build and application-date conditions added; exceptions for arts. 9.1.20 (architect not required, < 3,000 m3), 9.1.21 (fixed-term permit up to two years), 9.1.22 (stand-alone < 50 m2 and small EPN units in unheated industrial or farm buildings), 9.1.26 (worship), 9.1.27 and 9.1.28 (on request), with the art. 68 transitional rule of the decree of 29 May 2026 for arts. 9.1.20 and 9.1.22; Annex V/VI method bound.",
+          "resolutionEvidence": [
+            "p-16488804c1df152158ee3dab",
+            "p-2a1fd55609c7df725d968b04",
+            "p-c3c4d3cf7f8877ba29ba2831",
+            "p-0a1ee4ad800e1e551cfa4c48",
+            "p-cf2765246bd3fb9c534af65d"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus b f2] 'Water-based heat delivery systems' is an object, not a duty holder. EPB requirements are met by the declarant (aangifteplichtige, normally the building owner/client) with the architect and EPB reporter under the Energy Decree of 8 May 2009; the installer designs or installs the system.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Actor: the aangifteplichtige (building client) of a new EPW or EPN unit; mention that the heating designer/installer (often the contractor) puts the requirement into practice.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Actor corrected to the impersonal rule with the EPB declarant (Energy Decree art. 11.1.9, § 1); the designer or installer is mentioned as the one who puts it into practice, not as addressee.",
+          "resolutionEvidence": ["p-ee9fc4812325e08dc7241f7a"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9177b466a33dfa6340995d62",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0866e6ca03d8162001af2680",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-250ccb99a9311fb47c8e0214",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Energiebesluit Annexes V and VI (design supply temperature method) not extracted"
+      ],
+      "notes": "Re-read art. 9.1.12/4, arts. 9.1.1, 9.1.11, 9.1.12/5, 9.1.20 to 9.1.30, Energy Decree art. 11.1.9 and arts. 34, 36, 37, 68 of the decree of 29 May 2026; corrected in place, schema 1.2.0, DEPENDS_ON lk-f4973d45; the earlier RESEARCH_REVIEWED record no longer binds and is set to null."
+    },
+    {
+      "propositionId": "lk-846bf55e-1991-4447-a182-a66c401ab638",
+      "inputSha256": "7b8807d9ac65819ea138675dec973db54797d979fe8c20f7d5d1e42d55fe8ef9",
+      "outputSha256": "bd0be1f117de3bb41609b7c0f767f931e9f0573b4cc4e4c1b67114a296f100c8",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "evidenceIds": ["e1"],
+          "explanation": "[GPT-6.2 chatgpt-p1013-20261213-1922 f1] Article 9.2.10 expressly allows a valid EPC at construction covering the whole building/unit to satisfy the private deed obligation under article 9.2.8/1 §2. The current record could wrongly require an EPC NR specifically.",
+          "proposedCorrection": "Add the alternative EPC and exact coverage/validity conditions and link the existing exception where valid.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Art. 9.2.10 (version 1483087) bound as e2 and stated as an exception: a valid EPC at construction covering the whole building or unit may be used to meet art. 9.2.8/1, § 2.",
+          "resolutionEvidence": ["p-e172165596d972044ecf078b"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "evidenceIds": ["e1"],
+          "explanation": "[GPT-6.2 chatgpt-p1013-20261213-1922 f2] Article 9.2.10/0 exempts certain declarative authentic deeds and corporate restructuring from §1 first paragraph only. This record concerns §2 private deed disclosure whether a certificate exists, not a duty to obtain a certificate or a blanket exemption from disclosure.",
+          "proposedCorrection": "Clarify the distinction between certificate-holding obligation and private deed disclosure; do not expand §1 derogation into automatic §2 exemption. Keep authentic-deed reporting separate.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Limitation added: art. 9.2.10/0 exempts only § 1, first paragraph (certificate holding), not the § 2 statement; authentic deeds fall under § 3 (not covered).",
+          "resolutionEvidence": ["p-c9e3bb5ce5b8e3ce108c20fd", "p-25e85e26cbe9427d4e410880"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] Art. 9.2.10 (version 1483087, from 7 Sep 2023) allows the owner or holder of a real right of a non-residential building or unit that already has a valid EPC at construction (EPC bij de bouw) covering the whole building or unit to use that certificate to meet the obligations of art. 9.2.8/1, § 1, second and third paragraphs, § 2 and § 3. The record states only the 'energieprestatiecertificaat niet-residentiële gebouwen' and leaves exceptions empty, so a deed that relies on a valid EPC at construction would look non-compliant.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add an exception: 'Where the non-residential building or unit already has a valid EPC at construction covering the whole building or unit, that certificate may be used to meet this statement duty (Energiebesluit art. 9.2.10).' Add a limitation that whether an EPC for small non-residential buildings (art. 9.2.7/1) satisfies this paragraph is not stated in art. 9.2.8/1 and remains UNKNOWN.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 9.2.10 exception added with e2; a limitation keeps the small non-residential EPC (art. 9.2.7/1) UNKNOWN for this paragraph because art. 9.2.7/1, § 1 derogates only 'van artikel 9.2.6 tot en met 9.2.6/1'.",
+          "resolutionEvidence": ["p-e172165596d972044ecf078b", "p-8cff50bdb412c4ab927f21eb"]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f2] The statement duty in § 2 applies to private deeds only; § 3 sets the separate duty of the instrumenting official for authentic deeds, and art. 9.2.10/0 exempts only § 1, first paragraph (declaratory authentic deeds, mergers and splits), not § 2. Saying so would prevent misapplying those exemptions.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation: 'Authentic deeds: see § 3 (separate record). The exemptions of art. 9.2.10/0 concern § 1, first paragraph only.'",
+          "resolutionNote": "Limitation added on § 3 (authentic deeds, separate) and on art. 9.2.10/0 covering § 1, first paragraph only.",
+          "resolutionEvidence": ["p-c9e3bb5ce5b8e3ce108c20fd"]
+        },
+        {
+          "id": "f5",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] Art. 9.2.10 expressly derogates from art. 9.2.8/1: an owner or holder of a real right whose non-residential building or unit already has a valid EPC bouw (building EPC) covering the whole building or unit may use it to meet, among others, art. 9.2.8/1, § 2. Small non-residential units may instead hold an EPC kleine niet-residentiële gebouwen (art. 9.2.7/1, § 1). The record requires the deed to state whether a 'valid non-residential EPC' exists and records no exceptions, so a deed relying on an EPC bouw or a small non-residential EPC would wrongly appear non-compliant.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add exceptions: the valid EPC bouw covering the whole building or unit may be used (art. 9.2.10); for small non-residential units the EPC for small non-residential buildings applies (art. 9.2.7/1). Note that art. 9.2.10/0 excludes declaratory authentic deeds and splits, mergers and takeovers only from § 1, first paragraph.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "EPC at construction exception (art. 9.2.10) added. The proposed second exception (small non-residential EPC under art. 9.2.7/1 satisfying § 2) was not adopted: art. 9.2.7/1, § 1 reads 'In afwijking van artikel 9.2.6 tot en met 9.2.6/1 kan voor kleine niet-residentiële eenheden een energieprestatiecertificaat kleine niet-residentiële gebouwen opgemaakt worden' and does not refer to art. 9.2.8/1; this is recorded as UNKNOWN in a limitation. The art. 9.2.10/0 note was added.",
+          "resolutionEvidence": [
+            "p-e172165596d972044ecf078b",
+            "p-8cff50bdb412c4ab927f21eb",
+            "p-c9e3bb5ce5b8e3ce108c20fd"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b8eba2b4a4bbfa5b893cef2d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-10b543eb2f4ecf0c07a452cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25e85e26cbe9427d4e410880",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Re-read arts. 9.2.6 to 9.2.10/0 and art. 1.1.1, § 2, 72°/0/1 (both versions); corrected in place."
+    },
+    {
+      "propositionId": "lk-86e2ecba-7e51-42ab-8453-47ee1dc6c44a",
+      "inputSha256": "51c9231955b6eb45e7f5fef8b1100457389fb54e11fa35f02e98fce543ac2661",
+      "outputSha256": "fa1fa938738234ac864c6b69fb6c1b807827cc5aa008a333fef44741c1c1ae8f",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": ["e1"],
+          "explanation": "[GPT-6.2 chatgpt-p1013-20261213-1922 f1] The filing deadline concerns the specific Chapter XI investment subsidy call in article 7.11.1 for qualifying solar and wind installations, not every VEKA support application. Generic actor/action with empty conditions lacks this boundary.",
+          "proposedCorrection": "Bind the Chapter XI call reference and project eligibility scope; distinguish the deadline from the complete prescribed electronic application, one-per-installation/connection rules, and support selection/admissibility. Exact opening/closing dates require the applicable call; no generic fixed deadline.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Title, actor and conditions now bind the title VII, chapter XI scheme of art. 7.11.1 (new solar > 25 kW AC, onshore wind > 10 kWe to 300 kWe, no green-power certificates, investment subsidy by call); timing states that the open period is set per ministerial call (no fixed deadline), the timeliness admissibility criterion and the withdrawal rule; content, admissibility, ranking and the one-application-per-installation/connection rules are named as separate rules; calls are UNKNOWN.",
+          "resolutionEvidence": [
+            "p-d8abfdfbab31553d58e7326e",
+            "p-996e059847e692fc60985d4c",
+            "p-fceb5029c526cd0302aeb5a3"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The title 'VEKA support call application window' does not name the scheme. Art. 7.11.3 belongs to title VII, chapter XI: investment support, by call, for new solar installations with inverter AC power above 25 kW and onshore wind turbines above 10 kWe up to 300 kWe (art. 7.11.1). Art. 7.11.1, § 2 requires the minister to launch a call at least every eighteen months; the open periods of the calls are set per call and are not archived.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the scheme in the title and actor, and add a limitation: 'Call periods and budgets are set per ministerial call, which is not archived; whether a call is open now is UNKNOWN.'",
+          "resolutionNote": "Scheme named in title and actor; call periods and budgets marked UNKNOWN in a limitation.",
+          "resolutionEvidence": ["p-d8abfdfbab31553d58e7326e"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus b f1] Title ('VEKA support call application window') and actor ('Support applicant') do not identify the scheme. Art. 7.11.3 applies only to the title VII chapter XI investment support given through calls under art. 7.11.1: new solar installations with inverter AC power above 25 kW, or onshore wind turbines of more than 10 kWe up to 300 kWe, that do not receive and cannot receive green power certificates. Calls are launched by the minister (at least every 18 months for some categories) and are not archived, so whether any call is open is UNKNOWN; the record does not say this.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Retitle e.g. 'Energiebesluit art. 7.11.3, § 1: support for medium-sized solar installations and small/medium wind turbines is applied for electronically on the VEKA website within the open period of a call under art. 7.11.1'; actor: applicant for that support; add a limitation that calls are not archived and availability is UNKNOWN; note that the minimum content of the application is in § 1, second paragraph.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same correction: title, actor and conditions name the art. 7.11.1 scheme; the 18-month call duty for the listed categories is stated in timing; a limitation marks the calls as not archived and their availability UNKNOWN; § 1, second paragraph contents named as separate.",
+          "resolutionEvidence": ["p-d8abfdfbab31553d58e7326e", "p-996e059847e692fc60985d4c"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-069654e39ecbb9d004c5301e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d31a9ffdd1c519ee59434b0c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fceb5029c526cd0302aeb5a3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Ministerial calls under Energiebesluit art. 7.11.1 not archived"],
+      "notes": "Re-read arts. 7.11.1 and 7.11.3; corrected in place."
+    },
+    {
+      "propositionId": "lk-886f278a-b436-49d1-9fff-245841989d20",
+      "inputSha256": "37ae4a3f81c6904c79f50e9b64e10609ede8a628afcc075bfa8ec3dc88cce9ae",
+      "outputSha256": "bc2ec3ba9c1184d62cd47d5599e2b8ffbb16512c900041e5ee7a4f75386593c9",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] The action says 'The specified premiums are not awarded' without naming them, and the record does not say for which periods these premiums can still be applied for. § 6 covers the premiums of arts. 6.4.1/1, 6.4.1/1/1, 6.4.1/1/4, 6.4.1/1/5, 6.4.1/1/6 and premiums granted under art. 6.4.1/6. Their windows differ: art. 6.4.1/1 (version from 1 Jan 2026) only for applications up to 28 February 2026; art. 6.4.1/1/6 only for invoices 1 July 2022 to 30 June 2024, applications up to 24 months after the invoice (§ 5/1); art. 6.4.1/1/5 for investments invoiced 1 January 2021 to 31 December 2024 with a 24-month invoice window; art. 6.4.1/1/1 partly open for applications from 1 March 2026 to 31 December 2027 (e.g. heat pumps). Without this the record suggests a live exclusion from a generally open premium scheme.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the premium articles in the action and add a timing/limitation entry with the application windows above (from the archived art. 6.4.1/1, 6.4.1/1/1, 6.4.1/1/5 and 6.4.1/6, § 5/1 texts), stating which premiums are closed to new applications. Apply the same correction to the 2027 twin lk-d33d491d.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Premium articles named in title and action; timing adds the application periods from the archived texts: art. 6.4.1/1 amounts only for applications up to 28 February 2026; art. 6.4.1/1/1 rows for applications 1 March 2026 to 31 December 2027; art. 6.4.1/1/4 starting EPC dated by 31 December 2025 with payment requests up to twelve months after the five-year period; art. 6.4.1/1/5 investments invoiced 2021-2024 with a 24-month invoice window; art. 6.4.1/1/6 invoices 1 July 2022 to 30 June 2024 with applications up to 24 months after the invoice (§ 5/1). Twin lk-d33d491d was not assigned and not edited (reported).",
+          "resolutionEvidence": [
+            "p-648b5d0470274538d4c83dad",
+            "p-813471889569088b03547deb",
+            "p-4392e24cce9dc9abb9732827",
+            "p-c8c22825c5901228700013bb",
+            "p-2a1acc49ff737f3dd350cc60"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus b f1] The record does not say that most premiums it excludes are closed for new applications: art. 6.4.1/1 only provides rates for applications up to 28 February 2026, art. 6.4.1/1/5 covers investments invoiced 2021-2024 and art. 6.4.1/1/6 invoices from 1 July 2022 to 30 June 2024; art. 6.4.1/1/1 partly runs to 31 December 2027. The art. 66 note is correct but does not matter for § 6, which does not list art. 6.4.1/5/2.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation giving the application periods of the listed premiums and stating that the exclusion matters only for applications that can still be made.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Application periods of the listed premiums added as timing entries; the art. 66 limitation is kept.",
+          "resolutionEvidence": [
+            "p-648b5d0470274538d4c83dad",
+            "p-813471889569088b03547deb",
+            "p-c8c22825c5901228700013bb",
+            "p-2a1acc49ff737f3dd350cc60"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2a1acc49ff737f3dd350cc60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e330c2f301946885529868c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b96a4e8fc53106f21a3956f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Re-read art. 6.4.1/6 (both versions), arts. 6.4.1/1, 6.4.1/1/1, 6.4.1/1/4, 6.4.1/1/5, 6.4.1/1/6, Flemish Housing Code 2021 art. 4.40 and arts. 17, 18, 66, 69 of the decree of 29 May 2026; corrected in place; review set to null."
+    },
+    {
+      "propositionId": "lk-891ed3ed-c4e3-4b3c-afc4-2768c3d4e5f6",
+      "inputSha256": "92cc1379dcea8120289f6682c8b84df3cf7f02331767bc8a5f65ddd10a3628aa",
+      "outputSha256": "c0f5e2a9fcd5e2d1fc5a450abcc25ffcee41602fe45079f7d1ebfcbb56f9e965",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus a f1] The record combines independently amendable rules with different actors: (1) no CHP certificates for savings during periods of negative day-ahead prices of at least six consecutive hours, with the monthly reduction factor (first and third paragraphs; VEKA/certificate scheme); (2) the network operator's duty to inform VEKA of the electricity produced during those periods, by the next calendar month (second paragraph); (3) the exclusion of installations below 500 kW gross nominal electrical power (fourth paragraph), which applies to both. The actor 'CHP certificate scheme and relevant network operator' shows the compound.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Split into (a) a financial record for the certificate exclusion and reduction factor (actor VEKA / certificate holder affected) and (b) an obligation record for the network operator's notification duty by the following calendar month; carry the below-500 kW exclusion as an exception on both.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-46bd2fb9-cc2f-499e-8288-ba324f5a0594 (first, third and fourth paragraphs: no CHP certificates during periods of at least six consecutive hours of negative day-ahead prices, monthly reduction factor, below-500 kW exclusion) and lk-bff377a4-0ae5-4798-9a7c-9e555bd2a778 (second paragraph: grid operator informs VEKA by the following calendar month, with the below-500 kW exclusion). Both add the art. 6.2.3 scope (qualitative CHP installation in the Flemish Region). Original lifecycle SPLIT.",
+          "resolutionEvidence": ["p-891ed3edc4e3fb3cafc42768", "p-979efdf8ebc0919ef15bd0f7"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f2] Version 1414450 ends on 31 December 2026. The archived future version 1551288 from 1 January 2027 changes the trigger to negative prices for at least a quarter of an hour, adds a conservative estimate by VEKA, and lowers the exclusion threshold to 400 kW (200 kW for CHP installations commissioned from 1 January 2026). No record for that version was found, and the amending act and any transitional rule are not archived.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the successor content in the limitation and create a successor record for version 1551288 linked by SUPERSEDES; keep the amending act's transitional rules UNKNOWN.",
+          "resolutionNote": "Both successors carry a limitation naming the content of future version 1551288 (quarter-hour trigger, VEKA conservative estimate with f = 0.5, 400 kW / 200 kW thresholds) and that its amending act and transitional rules are not archived (UNKNOWN). A successor record for version 1551288 was not created: it is outside the assigned records and split successors; reported to the orchestrator.",
+          "resolutionEvidence": ["p-cddfc91c6c86e121c0db5633"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus b f1] The record combines two rules with different actors and consequences: (1) no CHP certificates for CHP savings during periods of at least six consecutive hours of negative Belgian day-ahead prices, with the monthly reduction factor and the <500 kW exemption (VEKA allocation rule); and (2) the duty of the system operator to inform VEKA of production during those periods by the next calendar month. The actor 'CHP certificate scheme and relevant network operator' mixes a scheme with a duty holder.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Split into (a) an allocation rule (paragraphs 1, 3 and 4: exclusion, reduction factor, exemption below 500 kW gross nominal electrical power) and (b) an obligation of the operator of the grid to which the installation is connected (paragraph 2: report by the end of the following calendar month), each limited to the version 2021-01-01 to 2026-12-31.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split as proposed: lk-46bd2fb9-cc2f-499e-8288-ba324f5a0594 (allocation rule, paragraphs 1, 3 and 4) and lk-bff377a4-0ae5-4798-9a7c-9e555bd2a778 (operator obligation, paragraph 2), each limited to version 1414450 (2021-01-01 to 2026-12-31).",
+          "resolutionEvidence": ["p-891ed3edc4e3fb3cafc42768"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus b f2] Version 1414450 ends on 31 December 2026. Future version 1551288 from 1 January 2027 changes the trigger to negative prices for at least a quarter hour, allows a conservative VEKA estimate (factor 0.5 for CHP) and lowers the exemption to 400 kW (200 kW for CHP commissioned from 1 January 2026). No record found for that version, and the amending instrument and any transitional rule are not archived.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State the 2027 changes in a limitation and create a successor record for version 1551288; keep transitional application UNKNOWN.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Same as Opus a f2: future version content named in both successors' limitations; no 2027 record created (outside assignment), reported.",
+          "resolutionEvidence": ["p-cddfc91c6c86e121c0db5633"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-979efdf8ebc0919ef15bd0f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-891ed3edc4e3fb3cafc42768",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7dd74f33841868d845bcffb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Amending act and transitional rules behind Codex future version 1551288 of art. 6.2.3/1 not archived"
+      ],
+      "notes": "Re-read art. 6.2.3/1 (version 1414450 and future version 1551288), arts. 6.2.2, 6.2.3 and 6.2.9; split into two atomic successors; original kept with lifecycle SPLIT and an added limitation.",
+      "successorIds": [
+        "lk-46bd2fb9-cc2f-499e-8288-ba324f5a0594",
+        "lk-bff377a4-0ae5-4798-9a7c-9e555bd2a778"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 10.6,
+      "detail": "exit 0; no error; ENDS_SOON warnings only, including lk-886f278a, lk-891ed3ed and both successors (quoted versions end 2026-12-31, as stated in their limitations)"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.0,
+      "detail": "exit 0; 8485 records, 2382 edges, 0 errors, 19 pre-existing warnings"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w23/stage-imp/run-lr5-opus-w23-f65c-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 85
+  }
+}

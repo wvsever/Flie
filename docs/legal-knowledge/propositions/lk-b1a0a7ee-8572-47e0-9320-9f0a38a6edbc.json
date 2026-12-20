@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-b1a0a7ee-8572-47e0-9320-9f0a38a6edbc",
   "kind": "definition",
   "title": "VLAREMA art. 1.2.1 § 2 (version from 23 July 2026), definitions relevant to construction: construction and demolition waste is waste from building work that comes from the building materials used, excluding their packaging, or from demolition, renovation and dismantling after removal of all loose elements not part of the construction; business residual waste is the business waste not offered or collected selectively; a building material (bouwstof) meets technical construction standards; recycled aggregates are certified under the unit regulation; backfilling is recovery of non-hazardous waste limited to what is strictly necessary; a shaped building material has two dimensions over 40 mm and compressive strength of at least 9.0 N/mm2",
@@ -104,6 +104,7 @@
   "timing": [],
   "quantities": [],
   "limitations": [
+    "LR5 improvement 2026-12-16: split into one definition record per term: 11°/1 lk-904aa3bb-23d3-442e-96ee-9a3fe4066016, 6°/1 lk-5c47e001-8c1c-4f7d-9e4c-af02c29d9f3a, 12° lk-9610a7fe-9db3-4e59-a214-d887233eb990, 29° lk-cb0f26ff-6003-4a00-86f5-c20ac322e362, 60°/2 lk-c5375cbb-3b0b-4d71-89ec-715d58dcc515, 88° lk-9790a6e6-f4e2-4daf-b692-2eee7d3a0e8f. The packaging and household-contents exclusion is now evidenced from art. 5.2.16.3 § 3 in the 11°/1 successor.",
     "Archived Codex Vlaanderen open-data consolidation of VLAREMA (flemish-vlarema-2012, SHA-256 b36642e6…ab20b5a); art. 1.2.1 is shown in its version 'vanaf 2026-07-23'. Later amendments were not verified.",
     "Packaging and household contents are expressly outside construction and demolition waste (also stated in art. 5.2.16.3 § 3); packaging from site deliveries is therefore other business waste.",
     "For Flie: these definitions can label waste streams in a site's waste section; Flie does not classify a given waste.",
@@ -117,14 +118,17 @@
       "report": "docs/legal-knowledge/research-results/p1-116-120-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "0c045f4bd79ec6da21861c5d44cfd493efaaf52bf13cb13e761705de0a877a34",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: Definitions match; art. 5.2.16.3 § 3 confirms the packaging and contents exclusion."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Bundle of six independently amendable definitions of VLAREMA art. 1.2.1 § 2.",
+    "successorIds": [
+      "lk-904aa3bb-23d3-442e-96ee-9a3fe4066016",
+      "lk-5c47e001-8c1c-4f7d-9e4c-af02c29d9f3a",
+      "lk-9610a7fe-9db3-4e59-a214-d887233eb990",
+      "lk-cb0f26ff-6003-4a00-86f5-c20ac322e362",
+      "lk-c5375cbb-3b0b-4d71-89ec-715d58dcc515",
+      "lk-9790a6e6-f4e2-4daf-b692-2eee7d3a0e8f"
+    ]
   }
 }

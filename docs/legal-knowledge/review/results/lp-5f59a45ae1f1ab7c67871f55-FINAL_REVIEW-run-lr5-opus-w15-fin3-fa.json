@@ -1,0 +1,195 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-5f59a45ae1f1ab7c67871f55",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w15-fin3-fa",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "3c0416051d9f88e0236bcf385e2a7abae4d61b1b",
+  "startedAt": "2026-12-16T13:41:20Z",
+  "completedAt": "2026-12-16T13:43:55Z",
+  "assigned": [
+    "lk-0039a617-357b-4042-8062-0cc9b51403fe",
+    "lk-9c77745d-2dba-4e20-9ed3-cbca95b3707e"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0039a617-357b-4042-8062-0cc9b51403fe",
+      "inputSha256": "3422e5f42e5d889eb2285cd25ddd90d3db57de7b16c3507c5ef63f7ac817394f",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/limitations/1",
+          "explanation": "The record says only the royal decree of 25 November 1991 was checked and that whether any other instrument requires an employer declaration in a d)-only case 'is not established by an archived text', and the title and conditions conclude that E21's after-30/09 instruction is 'RVA practice only'. But the implementing ministerial decree of 26 November 1991 is archived (unemployment-ministerial-decree-1991, Justel update to 23-10-2026) and its art. 87, first paragraph, 3° (passage p-deff2d08edc2fe25eacb98e1), adopted under RD art. 138, provides that the temporary-unemployment benefit application is form C3.2-Werknemer 'vervolledigd met het tweede exemplaar van het \"bewijs van tijdelijke werkloosheid\" C 3.2-Werkgever, in de hypotheses vermeld in artikel 133, § 1, 4°' of the royal decree; since the ministerial decree of 14 June 2017 (from 1 January 2018) that reference lists no letters, so on its wording it covers d) too, and art. 87, second paragraph, lets the electronic transmission under art. 138bis replace the forms. That binding text bears directly on whether the employer's ASR scenario 2 in the after-30/09 case is mere practice. Art. 137, § 1, 2°, c), still lists only a) to c), so the own-initiative duty is not extended, but the unqualified 'RVA practice only' conclusion and the 'not established by an archived text' limitation are not supported once the archived ministerial decree is read.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e18", "e22", "e23"],
+          "proposedCorrection": "Read ministerial decree of 26 November 1991, art. 87 (and its footnote 5, MB 2017-06-14/12 from 1 January 2018), add it as evidence, and restate: RD art. 137, § 1, 2°, c), imposes the own-initiative duty only in cases a) to c); MD art. 87, 3°, makes the employer's second copy (C3.2-Werkgever, electronically the ASR scenario 2 under art. 138bis) part of the benefit application in all art. 133, § 1, 4°, hypotheses, including d); whether the employer must therefore provide it in a d)-only case filed ex officio, and on whose initiative, is a reading to record as an open question, not 'RVA practice only'. Replace the 'not established by an archived text' limitation and align the title; check the same point in lk-c099f570-7b7a-4458-909f-cc1fa10df07f.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation gives the wording of art. 137, § 1, 2°, c), as that of the royal decree of 24 September 2006 from 1 October 2006; the consolidated text also shows a deletion '[8 ...]8' after 'a), b) en c)' by the royal decree of 14 June 2017 (in force 1 January 2018). The operative list a) to c) is unaffected.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e18"],
+          "proposedCorrection": "Mention that the current wording of art. 137, § 1, 2°, c), results from the royal decrees of 24 September 2006 (from 1 October 2006) and 14 June 2017 (deletion, from 1 January 2018).",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-879fd3386b558db11de6aacb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1d35ac24e49240a85eda1f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64c719cdb0e952b9cd0d51e9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cbed162168a88bd458e9c8fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4119770423d9dea987d8737e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03f9c371ff57b0670446cdde",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5bba7cf68e41e6eaae4606b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-09073563713e41f1113ce950",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a42a60bcfe9dbc152f0f14db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa5594792b199fce636e992f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6cd4076fd47c97fcff5be809",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-59d3fab5-c421-4b53-918b-526ed345cbde": "4c601221733934d9f9529501b09aeb411e5fa841d4c795c2743cbca19fbf9184",
+        "lk-6bc0cfd3-b35e-4f77-9326-6882973de31a": "e71629b67cca4d4370336e55a71e7be7d07259cad284d3d4a44d8fbac64ffb66",
+        "lk-7185aca2-ee13-4646-99b3-a0a22dd653ab": "6336c0804c6eac98fe25756ef06a2f27e2c8c7e5e2941f254b5446277f47fead",
+        "lk-c099f570-7b7a-4458-909f-cc1fa10df07f": "0f3ab26a059a641dfab1c6ff72437487032bf4de7903410c197083bbda88f9bc"
+      },
+      "unreadSources": ["ASR scenario 2 instructions (socialsecurity.be) not archived"],
+      "attestation": {
+        "propositionSha256": "3422e5f42e5d889eb2285cd25ddd90d3db57de7b16c3507c5ef63f7ac817394f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction employers using economic temporary unemployment for manual workers under art. 51 of the Act of 3 July 1978 are addressed by E21 and by arts. 133 and 137 of the royal decree.",
+        "blind": true
+      },
+      "notes": "Quotes and E21 labelling verified; RD arts. 99, 133, 137, 138bis current (Justel to 14-10-2026); dependency digests recomputed and match. No duplicate: E29/T79 counterpart lk-c099f570 is linked. Blocking gap: archived ministerial decree art. 87, 3°, not considered."
+    },
+    {
+      "propositionId": "lk-9c77745d-2dba-4e20-9ed3-cbca95b3707e",
+      "inputSha256": "99c2050dd8ad22266b066b7036737c73cec74cc1a99068e5198ec117e943d8a3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The not-in-force training-plan sentence of art. 50 is already recorded as a limitation in lk-56619d5f-c887-43d4-827d-4817ea504a58, lk-f17070ca-a6af-4c75-80d4-8355a94c6d34 and lk-3a59ab79-4eb5-4a28-91fa-f130da600156, so the record mixes a non-operative statutory note with the two E29 practices. Justel prints the sentence as a separate paragraph after the third, which lk-b9698699-68c1-4f00-9d7c-fccdad640d62 calls the fourth paragraph; this record calls it part of the third. Not material.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e24", "e25"],
+          "proposedCorrection": "Optionally move the training-plan note to a limitation and use one paragraph numbering across the art. 50 records.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cbfe27826863c9761db862fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4dca780e033145e94c78620e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14098c14dd502a9c0e98ccc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f6f20f1d4d1cabc6038cdb5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4898a6b9595ce88a1bdb7642",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-497d9c520481d2ddae055b14",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-2cfff338-7a51-4521-bad5-fc154b2d8825": "fddf6a81da3c915e7e8f7df24408e0e6e5e40193db61b8ac8863cc23a6035e38",
+        "lk-56619d5f-c887-43d4-827d-4817ea504a58": "616f9d7215e0eeadc9c02a0a6308c093c7263079c17be373cec6beb1e1db710d"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "99c2050dd8ad22266b066b7036737c73cec74cc1a99068e5198ec117e943d8a3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Bad-weather suspension under art. 50 of the Act of 3 July 1978 and leaflet E29 address construction employers of manual workers.",
+        "blind": true
+      },
+      "notes": "Art. 50 (Justel to 15-06-2026: training-plan sentence 'onbepaald'), RD 14 November 2011 arts. 1bis, 2, 3 (Justel to 20-07-2016) re-read; E29 practices correctly labelled guidance; no duplicate of the site-description or grouping practice found; dependency digests recomputed and match."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 11.8,
+      "detail": "run once by the orchestrator at 3c0416051d9f88e0236bcf385e2a7abae4d61b1b for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.1,
+      "detail": "run once by the orchestrator at 3c0416051d9f88e0236bcf385e2a7abae4d61b1b for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}

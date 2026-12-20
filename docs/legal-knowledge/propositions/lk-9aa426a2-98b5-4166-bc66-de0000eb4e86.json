@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-9aa426a2-98b5-4166-bc66-de0000eb4e86",
   "kind": "obligation",
   "title": "A controller may use only processors giving sufficient guarantees, under a written contract (electronic form allowed) that sets out the processing and binds the processor to written instructions, confidentiality, security, sub-processor approval, assistance, deletion or return at the end, and audits; a processor that determines purposes and means becomes a controller (GDPR art. 28, recital 81)",
@@ -201,6 +201,7 @@
     "Source: Regulation (EU) 2016/679 (gdpr-2016-679), Dutch text as published in OJ L 119 of 4 May 2016, applicable from 25 May 2018. The passages have no version ID and the registry records no effective dates; corrigenda and any later amendment were not checked. Recitals are cited as interpretive aids only; they are not binding.",
     "The Belgian law of 30 July 2018 on the protection of natural persons with regard to the processing of personal data (archived as privacy-act-2018) and any Belgian employment-specific rules, such as collective agreements on camera surveillance or monitoring, were not read for this proposition.",
     "Each company that runs Flie is the controller of its workers', clients' and subcontractors' personal data; the Flie project runs no hosted service. Hosting, identity and storage providers chosen by the company are normally its processors; this was not assessed for any provider.",
+    "LR5 improvement 2026-12-16: split into lk-27ab2cb8-7b54-4bcd-b232-95c3c8881fbf, lk-8c7bab38-0e46-4245-a178-9da0560079f7, lk-24ab28c3-43c9-4e2e-a019-7c687a9e3179, lk-3c408df7-5608-4bff-aeff-996305cd5c0c after blind Opus initial reviews run-lr5-opus-w7-6850-a and -b (package lp-685089817f9a23556a9476b0); this record is kept unchanged as history and is superseded in use by its successors.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -211,14 +212,15 @@
       "report": "docs/legal-knowledge/research-results/p1-056-060-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-5a30188b-8bc3-42d2-917c-918d4c67b5fd",
-    "propositionSha256": "41cf66c3d2b14c73b6efe380ec7b748adb59d81a87a6322e10a5a1ff1aead944",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: art. 28(1)-(10) and recital 81 read in the saved Dutch text of Regulation (EU) 2016/679; the guarantees, the contract content, the sub-processor rules and the written form match. It applies to a company that hosts Flie with a cloud or identity provider."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the controller's duty to use processors under a contract (art. 28(1), (3), (9)) with the processor's own sub-processor duties (art. 28(2), (4)), and listing the art. 28(10) requalification as an exception; two blind Opus initial reviews (run-lr5-opus-w7-6850-a and -b, 16 December 2026) found it compound and incomplete (clauses (f) and (h) and the second subparagraph of art. 28(3) missing). Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-27ab2cb8-7b54-4bcd-b232-95c3c8881fbf",
+      "lk-8c7bab38-0e46-4245-a178-9da0560079f7",
+      "lk-24ab28c3-43c9-4e2e-a019-7c687a9e3179",
+      "lk-3c408df7-5608-4bff-aeff-996305cd5c0c"
+    ]
   }
 }

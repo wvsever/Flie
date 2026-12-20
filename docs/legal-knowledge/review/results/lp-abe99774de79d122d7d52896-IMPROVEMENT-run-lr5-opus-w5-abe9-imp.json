@@ -1,0 +1,503 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-abe99774de79d122d7d52896",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w5-abe9-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "adb144f248da13cf8b5970de0aa17e5bb67ddb57",
+  "startedAt": "2026-12-15T21:22:39Z",
+  "completedAt": "2026-12-15T21:31:57Z",
+  "assigned": [
+    "lk-20000f1c-4ffe-4f7d-a42f-8f83679af2a8",
+    "lk-b6a379b0-eb2e-47df-8de0-b213b58d9dc6",
+    "lk-cfbfe2ea-9948-478e-9756-07f9d9106222",
+    "lk-e54bfca3-43e4-4bb4-af28-72cb30143add",
+    "lk-fe3964d1-2b42-46cd-a935-c5e8ba366b4e"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-20000f1c-4ffe-4f7d-a42f-8f83679af2a8",
+      "inputSha256": "f17c4bb6fe314cf706c2b9c0d3ced63daec0a60a2ebb4e162e95c686b61ccee0",
+      "outputSha256": "f17c4bb6fe314cf706c2b9c0d3ced63daec0a60a2ebb4e162e95c686b61ccee0",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-ee3c6bad-7b41-46a8-a2cf-bfbe3de20d1c",
+        "lk-9882c5aa-6d9d-4ae6-9030-971780feebf9",
+        "lk-91b924c8-d0fd-44fd-b948-7aec2195f82e"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f1] Annex 15 states it is adopted under art. 5.7, last subparagraph, of the Besluit Vlaamse Codex Wonen van 2021. In the archived Codex consolidation, arts. 5.2 to 5.14 (the PPP part of book 5, including art. 5.7 and art. 5.12 that annex 15 art. I.4 relies on) show only '...' in their version from 1 January 2023 with no end date, which in Codex consolidations marks repealed text, while annex 15 itself is still shown in its 2021 version. The record treats the enabling article as current and only says it was not verified whether the model is still used; the likely repeal of its legal basis from 1 January 2023 is not mentioned, and the repealing instrument is not archived.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "State that arts. 5.2-5.14, including art. 5.7, appear repealed from 1 January 2023 in the archived Codex (version 1458388 of art. 5.7 shows '...'), that the repealing act is not archived, and that annex 15 is therefore at most of historical or transitional relevance for agreements concluded before that date; mark legal force as unknown for new agreements.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Verified: in the archived Codex art. 5.7 (and arts. 5.2-5.14) shows only '...' from 1 January 2023 (version 1458388); repealing act not archived. Not without successor, though: art. 1.2, 103° (version from 1 July 2026) defines a PPS-overeenkomst as an agreement concluded before 1 January 2020 under the annex 15 model, and arts. 4.17-4.28 still govern support for PPS dwellings. Each successor now states the repeal of the recited basis and limits the clauses to agreements on the model concluded before 1 January 2020; any basis for new agreements is unknown.",
+          "resolutionEvidence": ["p-337ef87e212c2b81558e9a13", "p-899b90bcd466a4ac03423699"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f2] The record bundles at least four independently amendable contractual duties with different triggers: building per the approved specification and offer (II.8.1, first para.), obtaining the permit before works start (II.8.1, second para.), making the works available within the specification term (II.8.1, third para.), contractor recognition and registration for the superficiary and its (sub)contractors (II.8.3), and maintenance (II.9). Only II.8.3 has a direct bearing on contractors.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e5", "e6"],
+          "proposedCorrection": "Split at least the recognition and registration clause (II.8.3) from the build/permit/delivery clauses (II.8.1) and the maintenance clause (II.9), with successor edges, each limited by the currency limitation above.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-ee3c6bad-7b41-46a8-a2cf-bfbe3de20d1c (II.8.1 build, permit, delivery), lk-9882c5aa-6d9d-4ae6-9030-971780feebf9 (II.8.3 recognition and registration) and lk-91b924c8-d0fd-44fd-b948-7aec2195f82e (II.9 maintenance), each with SPLIT_FROM and the currency limitation; the original keeps lifecycle SPLIT.",
+          "resolutionEvidence": ["p-526277255a9ba11ce1360c0b", "p-5b117551270db96968a55a15"]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f3] Art. II.9 obliges the superficiary to maintain at its own cost the land and all its constructions, including all small and large maintenance and repairs; the record reduces this to 'the maintenance listed in the post-intervention file', which is only the additional sentence ('tevens').",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Describe II.9 as all maintenance and repairs, small and large, of the land and dwellings at the superficiary's cost, including the maintenance listed in the post-intervention file.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Successor lk-91b924c8-d0fd-44fd-b948-7aec2195f82e states II.9 in full: all small and large maintenance and repairs of land and dwellings at the superficiary's cost, plus the post-intervention file maintenance.",
+          "resolutionEvidence": ["p-5b117551270db96968a55a15"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] The title and condition present the model as adopted 'under art. 5.7' of the Besluit Vlaamse Codex Wonen van 2021. In the archived Codex consolidation art. 5.7 (and arts. 5.5 to 5.8) is shown only as '...' in its version from 1 January 2023, i.e. emptied/repealed, while annex 15 still carries its 1 January 2021 version and arts. 4.19 and 4.27 refer only to signed ('ondertekende') PPS agreements. The record does not disclose that its legal basis is no longer in force, so it overstates the current legal force of the model clauses.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "State that art. 5.7 has been emptied from 1 January 2023 in the archived consolidation; describe the clauses as binding only under PPS agreements already concluded on this model (arts. 4.19 and 4.27 refer to signed agreements), with use for new agreements unknown.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Same as reviewer A f1: repeal of art. 5.7 from 1 January 2023 verified and stated in each successor; the clauses are limited to agreements concluded before 1 January 2020 on the model per art. 1.2, 103°.",
+          "resolutionEvidence": ["p-337ef87e212c2b81558e9a13", "p-899b90bcd466a4ac03423699"]
+        },
+        {
+          "id": "f5",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f2] One record bundles independently amendable duties with different triggers: build per approved specification and offer (II.8.1, first paragraph), obtain the final environmental permit before works start (II.8.1, second paragraph), make the works available within the specification term (II.8.1, third paragraph), contractor recognition and registration for itself and (sub)contractors (II.8.3), and maintenance (II.9). Only II.8.3 has a direct link to contractors' compliance.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e5", "e6"],
+          "proposedCorrection": "Split at least into (a) permit before works and delivery term, (b) II.8.3 recognition/registration of the superficiary and its (sub)contractors, (c) II.9 maintenance; keep the composite as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into three successors (II.8.1; II.8.3; II.9). II.8.1's permit, delivery and build-per-specification paragraphs stay together as one clause with one actor and one trigger (the works under the agreement).",
+          "resolutionEvidence": ["p-526277255a9ba11ce1360c0b", "p-5b117551270db96968a55a15"]
+        },
+        {
+          "id": "f6",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b f3] Art. II.9 obliges the superficiary to maintain at its own cost the land and all structures, including all small and large maintenance and repairs; the post-intervention-file maintenance is an addition ('tevens'). The title and action narrow II.9 to the post-intervention file.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Describe II.9 as full maintenance and repair at the superficiary's cost, plus the maintenance listed in the post-intervention file.",
+          "resolutionNote": "II.9 stated in full in lk-91b924c8-d0fd-44fd-b948-7aec2195f82e.",
+          "resolutionEvidence": ["p-5b117551270db96968a55a15"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-674cc16749106a1a0060cca7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-93568c9ec5da83c77d1a5a7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-526277255a9ba11ce1360c0b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b117551270db96968a55a15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-899b90bcd466a4ac03423699",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-337ef87e212c2b81558e9a13",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Instrument repealing arts. 5.2-5.14 of the Besluit Vlaamse Codex Wonen van 2021 (not archived)",
+        "contractor-recognition-act-1991 (referred to by II.8.3; not read)"
+      ],
+      "notes": "LR5 improvement 2026-12-15: split into three successors (II.8.1, II.8.3, II.9). Art. 5.7 verified as '...' from 1 January 2023, but the decree keeps annex 15 for agreements concluded before 1 January 2020 (art. 1.2, 103°); successors say so. Original unchanged apart from lifecycle SPLIT and schemaVersion 1.2.0; digest unchanged. Successor digests: lk-ee3c6bad-7b41-46a8-a2cf-bfbe3de20d1c 144988b0d84b9523323f6aed92a48ce61518ba39ec9208ec6e5b36cd1326ebd7; lk-9882c5aa-6d9d-4ae6-9030-971780feebf9 2bd2ef1671e9d14d7b39c6e5c28bc1baf5feeb7c849c0c1bc2b1039c28c3d827; lk-91b924c8-d0fd-44fd-b948-7aec2195f82e daab2842a51cda621f9c49433406e9ac7957a3d3c623f4c7d1569c0b37f7ecf0."
+    },
+    {
+      "propositionId": "lk-b6a379b0-eb2e-47df-8de0-b213b58d9dc6",
+      "inputSha256": "8640fa062ff13381e59b60c7a813d1d8e55aa13ecc5857a23106384c13be75ba",
+      "outputSha256": "8640fa062ff13381e59b60c7a813d1d8e55aa13ecc5857a23106384c13be75ba",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-584fa5af-a224-4f07-93e1-a39a45d8087f",
+        "lk-195f2be4-e23f-4c14-9f80-196aad4c5acc",
+        "lk-4f171887-890d-4694-9aad-91f296aa6168"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus a f1] The record combines three distinct procedures with different actors, authorities and triggers: an employer applying to the general directorate HUA for a common internal service (Codex II.2-3), an external prevention service applying to the Minister for recognition or renewal with a one-year renewal deadline and a ministerial power to shorten it (II.3-44, II.3-47), and an undertaking applying for asbestos-removal accreditation (VI.4-5). They are independently amendable, as shown by the separate amendment of VI.4-5 by the royal decree of 19 December 2025. The renewal deadline is a substantive duty, not just a form change.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e7", "e8", "e10"],
+          "proposedCorrection": "Split into one record per procedure (common internal service; external service recognition and renewal, with the one-year deadline and the Minister's power; asbestos-remover accreditation with the 2024 and 22 December 2025 wording), keeping the annex repeal of art. 132 as context, with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-584fa5af-a224-4f07-93e1-a39a45d8087f (common internal service, II.2-3), lk-195f2be4-e23f-4c14-9f80-196aad4c5acc (external service recognition and renewal, II.3-44 and II.3-47, one-year deadline and the Minister's power) and lk-4f171887-890d-4694-9aad-91f296aa6168 (asbestos-remover accreditation, VI.4-5, 2024 and 22 December 2025 wording); art. 132 kept as context in limitations.",
+          "resolutionEvidence": [
+            "p-34728f89d676e9fd1969eb7e",
+            "p-821653f0447b12326ef5d662",
+            "p-1b08f3dbaaf740c7b8008bff",
+            "p-dda5cca0bd801e205206695f",
+            "p-ab3a0d07f6831d3fa8e02007",
+            "p-45a98a69b63c4a1f4588852e"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus b f1] The record combines three procedures with different actors, recipients and timing: employers creating a common internal service (II.2-3, to the general directorate HUA), external prevention services seeking recognition or renewal (II.3-44 and II.3-47, to the Minister, renewal at the latest one year before expiry, with the Minister's power to shorten), and undertakings seeking asbestos-removal accreditation (VI.4-5). These are independently amendable, as shown by VI.4-5 § 1 already being amended again by the royal decree of 19 December 2025 while the others were not, which forces the title to mix 2024 and 2025 wording.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e7", "e8"],
+          "proposedCorrection": "Split into: (a) asbestos-removal accreditation application under Codex art. VI.4-5 in its current wording (general directorate HUA, form on the FPS Employment website, application states the techniques); (b) external-service recognition and renewal (II.3-44, II.3-47 incl. the one-year deadline and the Minister's power); (c) common internal service (II.2-3); keep the annex repeal of art. 132 as the amendment record. Retain this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same split as reviewer A f1; the asbestos successor also states that the application names the types of techniques (VI.4-5 § 2).",
+          "resolutionEvidence": [
+            "p-34728f89d676e9fd1969eb7e",
+            "p-821653f0447b12326ef5d662",
+            "p-1b08f3dbaaf740c7b8008bff",
+            "p-ab3a0d07f6831d3fa8e02007",
+            "p-45a98a69b63c4a1f4588852e"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-34728f89d676e9fd1969eb7e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-821653f0447b12326ef5d662",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b08f3dbaaf740c7b8008bff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab3a0d07f6831d3fa8e02007",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8998b17a9ba5eba30a82f93c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c63879846b287b58692c5f8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45a98a69b63c4a1f4588852e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dda5cca0bd801e205206695f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "The forms published on the FPS Employment website (not archived)",
+        "Royal decree of 19 December 2025 (only its Justel marker in the consolidated Codex was seen)"
+      ],
+      "notes": "LR5 improvement 2026-12-15: split into three successors (II.2-3; II.3-44/II.3-47; VI.4-5). Original unchanged apart from lifecycle SPLIT and schemaVersion 1.2.0; digest unchanged, review still bound. Successor digests: lk-584fa5af-a224-4f07-93e1-a39a45d8087f cacc8bf1578c5b9fd2ea2c9ff616130c6c7135e60f7bd67a4c12c441134131d8; lk-195f2be4-e23f-4c14-9f80-196aad4c5acc 0a03279f5793f16266f9faf6db4ebb6c4f4530d134103495384d4880caea42ba; lk-4f171887-890d-4694-9aad-91f296aa6168 cbf4d2bd62e7d02874440e3d1a80ee115cea13d7bbf1cb6cdbf4bd07c0e14b44."
+    },
+    {
+      "propositionId": "lk-cfbfe2ea-9948-478e-9756-07f9d9106222",
+      "inputSha256": "56b65c88f6e7fa27c79d78d18d8efd940f3a151e0b084dc48c3f0e9714ec80e9",
+      "outputSha256": "bdffb71f8a15a176fb09dc74b475786ada1eb3df2bd036bfe5ac5e44ebd90e1e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f1] The listed duty is triggered by a 'gewijzigde toestand', which VLAREMA art. 5.4.15 (archived flemish-vlarema-2012, version from 8 April 2024) defines exhaustively: new asbestos-containing materials found; works making the inspected area asbestos-safe; or a visible change in the state of asbestos materials through a calamity or incident. The record leaves conditions empty and says VLAREMA was not re-read although it is archived. In the consolidated VLAREMA the sentence sits in the third paragraph of art. 5.4.15, whereas the annex cites 'tweede lid, tweede zin'; this mismatch is not noted. VLAREMA art. 5.4.2 also aggregates the ground surfaces of several constructions and has a second paragraph excluding parts of larger constructions, which bears on the listed first sentence.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add the three cases of a changed situation from VLAREMA art. 5.4.15 as conditions (cite flemish-vlarema-2012); note that the annex reference 'tweede lid' corresponds to the third paragraph in the consolidated VLAREMA; mention the 5.4.2 aggregation rule and its exception as context for the listed exemption sentence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "VLAREMA art. 5.4.15 (version from 8 April 2024) read: the three cases of a changed situation added as conditions with the validity rule; the 'tweede lid' versus third-paragraph mismatch recorded as a limitation with cause unknown; art. 5.4.2 aggregation, ground-surface definition and second-paragraph derogation added.",
+          "resolutionEvidence": ["p-dbce54e3799565cab9483f55", "p-a7e51d92849ecc4672494e6d"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f1] The listed duty depends on VLAREMA art. 5.4.15, third paragraph, which defines exhaustively when there is a 'gewijzigde toestand': 1° new asbestos-containing materials found; 2° works after which the inspection area can be considered asbestos-safe; 3° a visible change of the asbestos-containing materials by a calamity or incident; the minister may set further modalities in the inspection protocol. The record leaves conditions empty and says VLAREMA was not re-read, so any change appears to trigger the one-year duty. Case 2° (asbestos removal works) is directly relevant to construction work.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the three cases of a changed situation from VLAREMA art. 5.4.15 (archived flemish-vlarema-2012, version from 8 April 2024) as conditions, and that the validity periods of the first and second paragraphs only hold for an unchanged inspection area.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Conditions now list the three cases of art. 5.4.15 and that the validity periods hold only for an unchanged inspection area.",
+          "resolutionEvidence": ["p-dbce54e3799565cab9483f55"]
+        },
+        {
+          "id": "f3",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus b f2] The 20 m2 exemption of VLAREMA art. 5.4.2 is not per construction alone: where several accessible constructions with a risk construction year are present, the sum of their ground surfaces must be below 20 m2; ground surface is the vertical horizontal projection of the roof measured at the outside; and a construction below 20 m2 that is part of a larger accessible construction of 20 m2 or more still needs a certificate (second paragraph). The record states a bare 20 m2 threshold.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "State the aggregation rule, the definition of ground surface and the derogation of the second paragraph of art. 5.4.2, noting that the annex lists only the first sentence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Quantity now states the sum rule for several constructions and the ground-surface definition; the derogation of art. 5.4.2, second paragraph, added as an exception; the annex lists only the first sentence.",
+          "resolutionEvidence": ["p-a7e51d92849ecc4672494e6d"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3f4ff264ea5735b07ab2361b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f3ee4ef34cf42ca67fcc971",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dbce54e3799565cab9483f55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7e51d92849ecc4672494e6d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": ["VLAREMA asbestos inspection protocol (not archived)"],
+      "notes": "LR5 improvement 2026-12-15: VLAREMA arts. 5.4.2 and 5.4.15 (version from 8 April 2024) added: changed-situation cases, validity rule, aggregation, ground-surface definition, second-paragraph derogation, paragraph-number mismatch. Formal review set to null."
+    },
+    {
+      "propositionId": "lk-e54bfca3-43e4-4bb4-af28-72cb30143add",
+      "inputSha256": "8927d9fc1bd8e424eb1def2e0ff796df89118e44b61c54350c8ea4e13359f021",
+      "outputSha256": "a87c2238e9ff4e9c743c76b05b7d0b754dd665e53b87ec6967f843f7f720cb72",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus a f1] The amended annexes belong to Codex book III, title 2, whose scope article III.2-1 was replaced by art. 84 of the same royal decree (in force 20 June 2024): the title applies to electrical installations for production, conversion, distribution or use of electrical energy with a nominal frequency of at most 10,000 Hz located in the buildings or on the grounds of the employer's undertaking or establishment. The actor 'employer with electrical installations at the workplace' and the note that it is relevant to electrical contractors suggest the duties attach to installations a contractor works on for a client, which the scope does not support. The scope article is not mentioned.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e4"],
+          "proposedCorrection": "Limit the actor to the employer for electrical installations (nominal frequency up to 10,000 Hz) located in the buildings or on the grounds of its own undertaking or establishment (Codex art. III.2-1 as replaced by art. 84 of the royal decree of 12 May 2024), and say an electrical contractor is concerned for its own establishments, not as installer of a client's installation.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Actor limited to installations in the employer's own buildings or grounds (art. III.2-1 as replaced by art. 84, quoted); scope added as a condition; limitation says an electrical contractor is concerned for its own establishments, not as installer of a client's installation. Arts. III.2-7 and III.2-21 added for the role of the two annexes.",
+          "resolutionEvidence": [
+            "p-c4a392b466156a2335ea64d5",
+            "p-5396b2eb7edf86e8e07e5f7d",
+            "p-643bc074ef6a1d9757888c7c"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] The title groups section 5.2.4 under 'AREI books 1, 2 and 3', but the new point 3.2 refers to chapter 4.4 of books 1, 2 and 3 and to section 5.2.4 of books 1 and 3 only.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Write: chapter 4.4 of books 1, 2 and 3 and section 5.2.4 of books 1 and 3.",
+          "resolutionNote": "Title now reads chapter 4.4 of books 1, 2 and 3 and section 5.2.4 of books 1 and 3.",
+          "resolutionEvidence": ["p-836c0a8d1e1b64423ffe9e7c"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-836c0a8d1e1b64423ffe9e7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30f7356d67018811d068dd22",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8998b17a9ba5eba30a82f93c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c4a392b466156a2335ea64d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5396b2eb7edf86e8e07e5f7d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-643bc074ef6a1d9757888c7c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "AREI books 1, 2 and 3 and the text of Codex annexes III.2-1 and III.2-2 (image only in the archived consolidation)"
+      ],
+      "notes": "LR5 improvement 2026-12-15: scope article III.2-1 (art. 84) added and actor narrowed to the employer's own buildings or grounds; arts. III.2-7 and III.2-21 added; title book reference for section 5.2.4 corrected. Formal review set to null."
+    },
+    {
+      "propositionId": "lk-fe3964d1-2b42-46cd-a935-c5e8ba366b4e",
+      "inputSha256": "bbcabf039d762795e34618f770959572f2805b82974baac4eb7a917425443d15",
+      "outputSha256": "bbcabf039d762795e34618f770959572f2805b82974baac4eb7a917425443d15",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-a70cddcd-ba21-47a9-944f-627c4af862df",
+        "lk-0800be5b-b37a-4cf1-9494-1c2f9e40c194"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] Two independent duties with different triggers, recipients and timing are bundled: the immediate report of an accident or incident that may have released a biological agent, to the local TWW directorate (art. VII.1-76), and the renewal of a prior notification to the general TWW directorate after substantial changes in processes or procedures (art. VII.1-80). The first may concern construction work where exposure is incidental; the second presupposes a prior notification of deliberate first use.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into one record for art. VII.1-76 and one for art. VII.1-80 (linked to the prior-notification duty of arts. VII.1-77 to VII.1-79), with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-a70cddcd-ba21-47a9-944f-627c4af862df (VII.1-76 immediate incident notice, local directorate) and lk-0800be5b-b37a-4cf1-9494-1c2f9e40c194 (VII.1-80 renewal of the prior notification, general directorate).",
+          "resolutionEvidence": ["p-e70a1865380e215119dee0af", "p-2fcae9958bcfc8e2d636f7c2"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f2] Art. VII.1-80 renews 'the notification' of arts. VII.1-77 to VII.1-79 (art. VII.1-81 lists them together), which includes the prior notification of each subsequent group 4 agent (VII.1-78) and the single notification of diagnostic group 4 laboratories (VII.1-79); the record names only VII.1-77.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Say the renewed notification is one under arts. VII.1-77 to VII.1-79.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The renewal successor says the renewed notification is one under arts. VII.1-77 to VII.1-79, citing VII.1-78 and VII.1-81.",
+          "resolutionEvidence": ["p-a308f2d651a0b23d89f4a21a", "p-8704336d2f9d51d15d0b2191"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] Two duties with different triggers and recipients are bundled: the immediate notice to the local TWW directorate of an accident or incident that may have released a biological agent (VII.1-76), and the renewal of the prior notification to the general TWW directorate after substantial changes in processes or procedures (VII.1-80, linked to VII.1-77 and VII.1-78).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Split into an incident-notification record (VII.1-76, also referenced by VII.1-10 for the list of exposed workers) and a notification-renewal record (VII.1-80 with VII.1-77/78 and the content of VII.1-81); retain this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split as for reviewer A f1; VII.1-10 noted in the incident successor's limitations and VII.1-81 content in the renewal successor.",
+          "resolutionEvidence": [
+            "p-e70a1865380e215119dee0af",
+            "p-2fcae9958bcfc8e2d636f7c2",
+            "p-4a7c418b2750113797b2d824",
+            "p-8704336d2f9d51d15d0b2191"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f2] Exceptions array is empty although VII.1-79 provides that laboratories doing diagnostic work with group 4 agents need make only an initial notification of their planned work, which limits renewal; and VII.1-78 adds a prior notification for each successive group 4 agent, which the renewal rule also covers.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "In the renewal record, add VII.1-78 as a further notification and VII.1-79 as an exception for diagnostic laboratories (group 4).",
+          "resolutionNote": "VII.1-78 added as a further notification covered by the renewal. VII.1-79 is not entered as an exception: the text says diagnostic group 4 laboratories need make only an initial notification, which may limit VII.1-78 rather than VII.1-80; this is recorded as unknown in a limitation.",
+          "resolutionEvidence": ["p-a308f2d651a0b23d89f4a21a", "p-9b050df0d528bca5f9bbb969"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e70a1865380e215119dee0af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a8148887b3828d1b19372f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a7c418b2750113797b2d824",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dfb9ab5a79c742c3ac01f163",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a308f2d651a0b23d89f4a21a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b050df0d528bca5f9bbb969",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2fcae9958bcfc8e2d636f7c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8704336d2f9d51d15d0b2191",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-15: split into two successors (VII.1-76; VII.1-80). Original unchanged apart from lifecycle SPLIT and schemaVersion 1.2.0; digest unchanged, review still bound. Successor digests: lk-a70cddcd-ba21-47a9-944f-627c4af862df dabcbcc4f4b4ed600aa591444828d20d9c946e3330641cafa47f33db0482f019; lk-0800be5b-b37a-4cf1-9494-1c2f9e40c194 d382bf4c7210910247f1cf3df269e2ec9dc3bcbfea95219c4819ce178a232027."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w5/stage-imp/run-lr5-opus-w5-abe9-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 52
+  }
+}

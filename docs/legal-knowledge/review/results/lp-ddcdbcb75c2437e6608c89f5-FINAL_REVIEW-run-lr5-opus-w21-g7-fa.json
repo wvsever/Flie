@@ -1,0 +1,806 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ddcdbcb75c2437e6608c89f5",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w21-g7-fa",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "e965518c01474d920a262622a53b622103ebd78e",
+  "startedAt": "2026-12-16T21:58:39Z",
+  "completedAt": "2026-12-16T22:02:14Z",
+  "assigned": [
+    "lk-9e83eb20-f9b3-4f85-9beb-99658593e0e0",
+    "lk-e0a7f45e-d539-41e1-9e9b-1129ffc02e79",
+    "lk-2edc1442-057c-4a3e-9eeb-53c21fac4781",
+    "lk-4e8201fb-5dcd-42b9-b2cd-bb3a4f49e8d0",
+    "lk-22eb521c-3aed-40cf-ba36-641d8dc01eea",
+    "lk-ae7bda90-71ef-4cf4-aadd-7320459958d5",
+    "lk-563b351c-d424-4763-a09e-62d26fbff660",
+    "lk-1c1d93ea-c524-418f-8664-ef77fb2fe0cd",
+    "lk-03299e16-693b-4822-8084-078519e5c0f0",
+    "lk-1a2fe61d-a2a0-4838-bffe-1439139ebcde",
+    "lk-53adc056-bb38-41ee-86c1-a222d40f61fc"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-9e83eb20-f9b3-4f85-9beb-99658593e0e0",
+      "inputSha256": "b8920826ae30dd6fbec6e9c0546ec17ed6bbd119d031ab6c53191929d49d305e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The conditions list carries two parallel rules rather than conditions of art. 55, § 1: R.T. Gaz art. 137, § 1 (GRD monopoly on placing, maintaining and operating meters) and regulation IV.b (only the GRD or a contractor it mandates may place, modify, move or remove GRD-owned parts). They point the same way and do not change the lead rule, so no split is needed, but they read better as related rules. The art. 55, §§ 1 and 3 content is also repeated as a condition in lk-2333cbeb-0b27-42fb-b455-42857c7c7fd8 (regulation VIII); that record has a different lead rule, so this is an overlap, not a duplicate.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e6"],
+          "proposedCorrection": "Move the art. 137, § 1, and IV.b items from conditions into a limitation headed 'related rules to the same effect'.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f241f212ee9582b37e1add1f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37703ac9ca0e77655c627255",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b9cb10c362bbe7458cebd37",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-850688b6499ec90c92e025a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcf4d3212c37844268b3a48e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e06961192fb60f1a4d51d60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45c8ef562c107c9ba39b2cfe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2afc87f1e8032e8b89f5f487",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30c3cd3de582fa029e81e9ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5acc87c3e9270ea1aad17669",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ca86ab37df72c48644c78e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c85a77715609cc02910da397",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e846265266ea120f5f6d2e20",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-41c35e49509a1e5c2b471484",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-220e96457ceda57476631508",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-edb3426d5eeeea8bbf2ee818",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b68db606f337ddac5db0f80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6db84620b31737688725c1a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9974e3e7ecefdd9e15fe4f86",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe3b92f504ac68991c54cb1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ccaeb58e358f3b9c5117f1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4dc92e217a8be2b61324c1d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb910e8f94306d29c5629057",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b2d990df6ba46d75e3c1880",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4862f4c9f106164e806e8253",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7b48c9b59ea4edd87bccd7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-897e1d06ef435e5357b60362",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27f88043a27e6f24f491be5e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Walloon decree of 19 December 2002 on the organisation of the regional gas market (not archived)",
+        "ORES (4 September 2025) and RESA (25 November 2021) approved connection contracts for 250 m3(n)/h or more (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "b8920826ae30dd6fbec6e9c0546ec17ed6bbd119d031ab6c53191929d49d305e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company working near or on a Walloon industrial gas connection is affected, as contractor of the grid user or building owner; the rule binds it directly (R.T. Gaz) or only through the grid user's contract.",
+        "blind": true
+      },
+      "notes": "R.T. Gaz art. 55, §§ 1 and 3, checked in the Wallex text (in force from 21/08/2007, no repeal; the CWaPE register still lists the 2007 decree as the gas technical regulation). The regulation is correctly kept as operator conditions binding the URD. The valve divergence (upstream of access point vs downstream of meter) is flagged as unsettled, which is correct; R.T. Gaz prevails on contradiction. No active duplicate found; the parent lk-0184ac18 is superseded by the split."
+    },
+    {
+      "propositionId": "lk-e0a7f45e-d539-41e1-9e9b-1129ffc02e79",
+      "inputSha256": "196a0f942bd12941c7e3b6f98762d231b6d0057d79db5c0805f833a06a285a2e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4ecf10dd07e1487be84b8c9c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-595e416f9183a80a7919511e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f241f212ee9582b37e1add1f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c85a77715609cc02910da397",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e846265266ea120f5f6d2e20",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54273c0d913d9076a1d1e516",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ecd430f8766ea6542faa4312",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b68bffc063dd15afea1d45d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-180b7b802484c2023e4944cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-41c35e49509a1e5c2b471484",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-220e96457ceda57476631508",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-edb3426d5eeeea8bbf2ee818",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b68db606f337ddac5db0f80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6db84620b31737688725c1a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27f88043a27e6f24f491be5e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4dc92e217a8be2b61324c1d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb910e8f94306d29c5629057",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Walloon decree of 19 December 2002 on the organisation of the regional gas market (not archived)",
+        "ORES (4 September 2025) and RESA (25 November 2021) approved connection contracts for 250 m3(n)/h or more (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "196a0f942bd12941c7e3b6f98762d231b6d0057d79db5c0805f833a06a285a2e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Context for a construction company: who owns the connection decides who may work on it; the company is neither GRD nor, usually, URD.",
+        "blind": true
+      },
+      "notes": "R.T. Gaz arts. 54, § 2, and 137, § 2, and regulation IV.a verified; the 'sans préjudice de la situation existante' qualifier and contractual derogations are kept. One concept (ownership of the connection), so atomic. No active duplicate."
+    },
+    {
+      "propositionId": "lk-2edc1442-057c-4a3e-9eeb-53c21fac4781",
+      "inputSha256": "9f82eaa941166a3034f8944204eed9208a226b33d0b570cadf54f82e10482b34",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-45c8ef562c107c9ba39b2cfe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2afc87f1e8032e8b89f5f487",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30c3cd3de582fa029e81e9ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-41c35e49509a1e5c2b471484",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-220e96457ceda57476631508",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4dc92e217a8be2b61324c1d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb910e8f94306d29c5629057",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b2d990df6ba46d75e3c1880",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-edb3426d5eeeea8bbf2ee818",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b68db606f337ddac5db0f80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6db84620b31737688725c1a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27f88043a27e6f24f491be5e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Walloon decree of 19 December 2002 on the organisation of the regional gas market (not archived)",
+        "ORES (4 September 2025) and RESA (25 November 2021) approved connection contracts for 250 m3(n)/h or more (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "9f82eaa941166a3034f8944204eed9208a226b33d0b570cadf54f82e10482b34",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company working near or on a Walloon industrial gas connection is affected, as contractor of the grid user or building owner; the rule binds it directly (R.T. Gaz) or only through the grid user's contract.",
+        "blind": true
+      },
+      "notes": "IV.b sentence verified. The record states it as operator conditions binding the URD, not as law, and says a contractor is reached only through R.T. Gaz art. 57, § 2; that is correct. Related rules in lk-f04effd2, lk-f7f01d06 and lk-ab57f615 state other duties (consultation, access), not this one."
+    },
+    {
+      "propositionId": "lk-4e8201fb-5dcd-42b9-b2cd-bb3a4f49e8d0",
+      "inputSha256": "a90bfe79a3ffa060f53b433496078d08d272917dc45617763d2e3835315fd743",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-37703ac9ca0e77655c627255",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b9cb10c362bbe7458cebd37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9974e3e7ecefdd9e15fe4f86",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30c3cd3de582fa029e81e9ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5acc87c3e9270ea1aad17669",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ccaeb58e358f3b9c5117f1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2afc87f1e8032e8b89f5f487",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-41c35e49509a1e5c2b471484",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-220e96457ceda57476631508",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-edb3426d5eeeea8bbf2ee818",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b68db606f337ddac5db0f80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6db84620b31737688725c1a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27f88043a27e6f24f491be5e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4dc92e217a8be2b61324c1d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb910e8f94306d29c5629057",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Walloon decree of 19 December 2002 on the organisation of the regional gas market (not archived)",
+        "ORES (4 September 2025) and RESA (25 November 2021) approved connection contracts for 250 m3(n)/h or more (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "a90bfe79a3ffa060f53b433496078d08d272917dc45617763d2e3835315fd743",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Affects a construction company only when it is itself the grid user; Flie computes no charges.",
+        "blind": true
+      },
+      "notes": "R.T. Gaz art. 55, § 2 ('peuvent être portées', subject to public-service obligations) and regulation IV.d verified. The record correctly says that charging after an incident in the URD's installations comes from the regulation alone. No duplicate."
+    },
+    {
+      "propositionId": "lk-22eb521c-3aed-40cf-ba36-641d8dc01eea",
+      "inputSha256": "d5ee7867f6295fc8bb8c69f5288ac79263cc6aa0921aac7b0f45a48760f6960f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Art. 38 is worded impersonally ('un couloir de contournement est mis en place'), so evidence e1 does not name the impetrant. The binding basis for the actor is decree art. 25, first paragraph (Book III general provision: 'Les impétrants se conforment aux obligations que leur impose le présent Livre'), which the record does not cite.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add decree art. 25, first paragraph (Justel or Gazette passage), as actor evidence, keeping the ordinance arts. 53 and 54 scope note.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d56568041a2ddd1d46127620",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ba0fad098a0c94bdefe2224",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc4387c6c884ff5acf503195",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d031aa7b9f9882b85b46a34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-beb6e2c8a3e25ba1809cd722",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26c2e835144c9d0acd0c51b8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Annex 4, title III of the decree of 4 April 2019 in a proofread form (the Gazette annexes are images; only an OCR transcription that has not been proofread is archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "d5ee7867f6295fc8bb8c69f5288ac79263cc6aa0921aac7b0f45a48760f6960f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company carrying out or commissioning works on the Brussels public road is an impetrant under ordinance art. 2, 6°, or works for one.",
+        "blind": true
+      },
+      "notes": "Art. 38, § 1 verified in the Gazette text and the Justel consolidation (French), which shows no amendment; entry into force 1 October 2019 (art. 49, § 2), not among the deferred provisions. The art. 3, second paragraph, derogation and the ordinance art. 53 scope point are handled correctly. The French/Dutch 'voirie'/'rijbaan' difference is flagged. No active duplicate."
+    },
+    {
+      "propositionId": "lk-ae7bda90-71ef-4cf4-aadd-7320459958d5",
+      "inputSha256": "a91e5487ac08c058e0f9d39ccaf1dc12f22dd71786d736b6ba135d54c1d042d8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1977135873f09a92ec9c79a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-681c50a4a9f7b687ecc81a1b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-29bb94a4656a6e71b33425b4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88496abff0d920ab7642a225",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-558dac9ec1ffc68b3dac5726",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7e9e5194e185cdb6c55af8c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d031aa7b9f9882b85b46a34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-beb6e2c8a3e25ba1809cd722",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26c2e835144c9d0acd0c51b8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "a91e5487ac08c058e0f9d39ccaf1dc12f22dd71786d736b6ba135d54c1d042d8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company carrying out or commissioning works on the Brussels public road is an impetrant under ordinance art. 2, 6°, or works for one.",
+        "blind": true
+      },
+      "notes": "Art. 36 verified in the Justel text and the Gazette; unamended. The actor (impetrant, or lead impetrant on a coordinated site, a role that is dormant while the coordination titles are not in force) and the ambiguity about which requirement lapses after ten working days are stated correctly. Art. 3 derogation correctly limited to authorisations. No duplicate."
+    },
+    {
+      "propositionId": "lk-563b351c-d424-4763-a09e-62d26fbff660",
+      "inputSha256": "80f8cc32159f8c76ff2b11290130c72a8d973c0615e35f1e68894a63c43952fe",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-49c4ab4b4082373e128a8136",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b40b529d52c61423ea5cf4d3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00dbddcfad715157446d01e6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "80f8cc32159f8c76ff2b11290130c72a8d973c0615e35f1e68894a63c43952fe",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Authority duty; relevant only as information for a construction company that is an impetrant asking for conciliation.",
+        "blind": true
+      },
+      "notes": "Art. 43, § 1 verified (Justel, Gazette). Ordinance Book V (conciliation, arts. 72-76) is in force from 1 October 2019. Decree art. 49, § 1, 5° defers only Book VI (appeals). The Justel Dutch note on the ordinance mislabels this as 'Boek V, betreffende het beroep', but the title in the French decree text settles it. Atomic after the split."
+    },
+    {
+      "propositionId": "lk-1c1d93ea-c524-418f-8664-ef77fb2fe0cd",
+      "inputSha256": "f0a3c87b5e8ef5c55fda24111f464016e8eb1a3399d98946b9c2613bbd931dc3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b40b529d52c61423ea5cf4d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00dbddcfad715157446d01e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b59cc1fb7c862513a3d485c3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "f0a3c87b5e8ef5c55fda24111f464016e8eb1a3399d98946b9c2613bbd931dc3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Authority duty; relevant only as information for a construction company that is an impetrant asking for conciliation.",
+        "blind": true
+      },
+      "notes": "Art. 43, § 2 verified: 20 working days from the meeting, limited to the two listed contents of the record of agreement. In force since 1 October 2019. Atomic."
+    },
+    {
+      "propositionId": "lk-03299e16-693b-4822-8084-078519e5c0f0",
+      "inputSha256": "7b0a5b24c3ed11e635285f9fb19d03dd7835f8ccd4285e1989be851996471556",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-00dbddcfad715157446d01e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b59cc1fb7c862513a3d485c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e9b47e7d4e35c39045c2a90c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "7b0a5b24c3ed11e635285f9fb19d03dd7835f8ccd4285e1989be851996471556",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Authority duty; relevant only as information for a construction company that is an impetrant asking for conciliation.",
+        "blind": true
+      },
+      "notes": "Art. 43, § 3 verified: the permanent secretariat uploads the minutes at the latest 5 working days after the meeting. In force since 1 October 2019. Atomic."
+    },
+    {
+      "propositionId": "lk-1a2fe61d-a2a0-4838-bffe-1439139ebcde",
+      "inputSha256": "c05956219270193bc0cbb898c87c475ef1e5569fa42c9bbdb8b22978c8dc8093",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-cefe9d6c4cc1271f2fb9b163",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-baf1bb067ede9ae91a286b66",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85751883cfbf07f6cb100a2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29bb94a4656a6e71b33425b4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3c60b9aabb1c152eaa64e1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-657425483305795fa8dcb986",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69b282a5b7078e64e294e5b4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1526e6e76a12658c3029cfe5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68c4fcdeffde31011fdca0bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-93ba9a7ed521b6787d66602e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba8bc2d8ed5b3178917b3acc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60be872c9e76563170ff6942",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa223eb61b84b64f4d6b206a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-82060a439406e3c6c59b6545",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59b681e32a6dfee04542af2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06915e770d4c018b607b3d58",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Annex 4, title III of the decree of 4 April 2019 in a proofread form (Gazette annexes are images)"
+      ],
+      "attestation": {
+        "propositionSha256": "c05956219270193bc0cbb898c87c475ef1e5569fa42c9bbdb8b22978c8dc8093",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company carrying out or commissioning works on the Brussels public road is an impetrant under ordinance art. 2, 6°, or works for one.",
+        "blind": true
+      },
+      "notes": "All nine cumulative conditions of art. 10, § 1 checked against the Justel text, and the legal basis, ordinance art. 11, § 2, 2°, verified. The record correctly says the exemption lifts only the authorisation: ordinance art. 47 (declaration) and art. 48 (particular conditions) still apply, and Book III is disapplied only where the site is exempt from both (art. 53). Unamended; no duplicate (parent lk-feb5532c superseded)."
+    },
+    {
+      "propositionId": "lk-53adc056-bb38-41ee-86c1-a222d40f61fc",
+      "inputSha256": "75e626abacdf91475fce880b63caa46822865bcb11f13650eea713bddf153949",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-cefe9d6c4cc1271f2fb9b163",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-baf1bb067ede9ae91a286b66",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85751883cfbf07f6cb100a2b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2c7c6d438dde9823e62a16c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa223eb61b84b64f4d6b206a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3a85acc87b83899076c7ec9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3513be193cfc66a1ce43d087",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1526e6e76a12658c3029cfe5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68c4fcdeffde31011fdca0bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-93ba9a7ed521b6787d66602e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-82060a439406e3c6c59b6545",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59b681e32a6dfee04542af2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06915e770d4c018b607b3d58",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "75e626abacdf91475fce880b63caa46822865bcb11f13650eea713bddf153949",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Mainly relevant when a construction company works for Brussels Mobility, a municipality or STIB; the record warns against relying on it for the company's own sites.",
+        "blind": true
+      },
+      "notes": "Art. 10, § 2 verified (Justel and the Dutch Gazette column). The open points, whether the counting-elements item is limited to the listed services and whether their contractors benefit, are correctly left unsettled. The peak-hours definition was checked against art. 1, § 1, 4°. Unamended; no duplicate."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.5,
+      "detail": "run once by the orchestrator at e965518c01474d920a262622a53b622103ebd78e for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.4,
+      "detail": "run once by the orchestrator at e965518c01474d920a262622a53b622103ebd78e for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  }
+}

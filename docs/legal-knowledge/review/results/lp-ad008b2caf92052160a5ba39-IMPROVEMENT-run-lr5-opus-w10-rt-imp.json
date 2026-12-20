@@ -1,0 +1,322 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ad008b2caf92052160a5ba39",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w10-rt-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "43efae9afeffc1183a6f24e346329ad12af16da9",
+  "startedAt": "2026-12-16T03:36:39Z",
+  "completedAt": "2026-12-16T03:39:46Z",
+  "assigned": [
+    "lk-28388bba-2953-4dc7-b656-8c16251850da",
+    "lk-65cd6283-555b-46cd-b677-de17c898981d",
+    "lk-306e94a6-e482-4039-a632-31be86721819",
+    "lk-c73de28f-5aea-4784-8fdc-2c1bdffb42a8",
+    "lk-d114a96f-20b4-49d0-b8d4-fc1fe5e59ebe",
+    "lk-eea43022-0549-48d6-aec3-b0556794821f"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-28388bba-2953-4dc7-b656-8c16251850da",
+      "inputSha256": "3dd66b71d85856009bc617aa3e5f2d06bcb9a630df2ac82b058bdb2e5b174df4",
+      "outputSha256": "7ee6b94f5603ebf0e49586827bc18bbded28b1c7fe6c858a979c942e4ad7d58f",
+      "digestVersion": "2",
+      "changeKind": "NON_MATERIAL",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "The DEPENDS_ON relationship points at lk-ee5d5b6f-6db0-47e8-abd2-55c61c02d4cb, which is now SPLIT (lifecycle SPLIT); the dependency must point at the successor(s) the record relies on.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "rootCause": "OTHER",
+          "proposedCorrection": "Retarget DEPENDS_ON to lk-6218cd8e-aed6-48ef-94db-2efd92a59b11 (art. 50).",
+          "resolutionNote": "Retargeted DEPENDS_ON from lk-ee5d5b6f-6db0-47e8-abd2-55c61c02d4cb to lk-6218cd8e-aed6-48ef-94db-2efd92a59b11 (art. 50), keeping the relationship fields with the evidence IDs of the matching conditions and a short note; added a dated limitation line. The record relies on the art. 50 refund of delay fines; arts. 47 and 48 play no part. Also retargeted the limitation that cited the split original. No claim changed; no MAJOR error against the archived text found.",
+          "resolutionEvidence": ["p-74f4dacf3cbe99cea51b5afe"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-74f4dacf3cbe99cea51b5afe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-ee5d5b6f-6db0-47e8-abd2-55c61c02d4cb": "217b168071b117df993b3be8d44d61f7ecfc679e89de6ca54464c411fe2af0ee"
+      },
+      "unreadSources": [],
+      "notes": "Graph retarget only: DEPENDS_ON lk-ee5d5b6f-6db0-47e8-abd2-55c61c02d4cb -> lk-6218cd8e-aed6-48ef-94db-2efd92a59b11 (art. 50)."
+    },
+    {
+      "propositionId": "lk-65cd6283-555b-46cd-b677-de17c898981d",
+      "inputSha256": "ae1c2c7b9b43c447044af09cf7c4205ea2392e970655f8d068cc9e2ad9ee1e2c",
+      "outputSha256": "b8e0dbd6385bf4cc4db049ac78019efb8bcefe4b94b64a6be14dbf6051e5a493",
+      "digestVersion": "2",
+      "changeKind": "NON_MATERIAL",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "The DEPENDS_ON relationship points at lk-ee5d5b6f-6db0-47e8-abd2-55c61c02d4cb, which is now SPLIT (lifecycle SPLIT); the dependency must point at the successor(s) the record relies on.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "rootCause": "OTHER",
+          "proposedCorrection": "Retarget DEPENDS_ON to lk-12c96671-48db-48f3-9dea-2a9b8a22c657 (art. 47).",
+          "resolutionNote": "Retargeted DEPENDS_ON from lk-ee5d5b6f-6db0-47e8-abd2-55c61c02d4cb to lk-12c96671-48db-48f3-9dea-2a9b8a22c657 (art. 47), keeping the relationship fields with the evidence IDs of the matching conditions and a short note; added a dated limitation line. The record relies on the art. 47 conditions and notification of ex officio measures; arts. 48 and 50 play no part. Also retargeted the limitation that cited the split original. No claim changed; no MAJOR error against the archived text found.",
+          "resolutionEvidence": ["p-5de9f996cbb94918fbf3c5b1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5de9f996cbb94918fbf3c5b1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-daf62e77-e8ca-40f6-b2dc-aba694ace59f": "86ec13d283947999bba14658b6bed3c161ce3600f9bc2c3a4ebba22f62789a0c",
+        "lk-ee5d5b6f-6db0-47e8-abd2-55c61c02d4cb": "217b168071b117df993b3be8d44d61f7ecfc679e89de6ca54464c411fe2af0ee"
+      },
+      "unreadSources": [],
+      "notes": "Graph retarget only: DEPENDS_ON lk-ee5d5b6f-6db0-47e8-abd2-55c61c02d4cb -> lk-12c96671-48db-48f3-9dea-2a9b8a22c657 (art. 47)."
+    },
+    {
+      "propositionId": "lk-306e94a6-e482-4039-a632-31be86721819",
+      "inputSha256": "d6b088972702c1483ea3ab606594ac0683d11bcc79ab08982ce5f31f24ce9d8e",
+      "outputSha256": "5a672cfb972d9cbbabf155c4ffaa8522015a270d309b7717043e29272faed4b1",
+      "digestVersion": "2",
+      "changeKind": "NON_MATERIAL",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "The DEPENDS_ON relationship points at lk-b7abdd23-a65a-4de7-8d5d-f03eeae38c9c, which is now SPLIT (lifecycle SPLIT); the dependency must point at the successor(s) the record relies on.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "rootCause": "OTHER",
+          "proposedCorrection": "Retarget DEPENDS_ON to lk-1abb8ac3-ba0c-4e53-8f30-76ca792b9039 (art. 38/14), lk-40f1d941-d3ee-43cd-8b9f-bb0f3898c4b1 (art. 38/15) and lk-1b6db02f-9612-44a8-9326-09c784efcb1c (art. 38/16).",
+          "resolutionNote": "Retargeted DEPENDS_ON from lk-b7abdd23-a65a-4de7-8d5d-f03eeae38c9c to lk-1abb8ac3-ba0c-4e53-8f30-76ca792b9039 (art. 38/14), lk-40f1d941-d3ee-43cd-8b9f-bb0f3898c4b1 (art. 38/15) and lk-1b6db02f-9612-44a8-9326-09c784efcb1c (art. 38/16), keeping the relationship fields with the evidence IDs of the matching conditions and a short note; added a dated limitation line. Art. 38/14 names arts. 38/9 to 38/12, art. 38/15 arts. 38/9 to 38/11 and art. 38/16 arts. 38/8 to 38/9, 38/11 and 38/12, so all three cover art. 38/9; art. 38/17 concerns only art. 38/10. No claim changed; no MAJOR error against the archived text found.",
+          "resolutionEvidence": [
+            "p-a0dbfa551be0bded79a9ba2a",
+            "p-392258147d7f144cb8fce23f",
+            "p-a34a1b3a744b0aeaa2ad261a",
+            "p-77ee0ba779352e9ffaa37656"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a0dbfa551be0bded79a9ba2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-392258147d7f144cb8fce23f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a34a1b3a744b0aeaa2ad261a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-77ee0ba779352e9ffaa37656",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-b7abdd23-a65a-4de7-8d5d-f03eeae38c9c": "60215933cf8a9b9507662b5c9ca0926f1ff3625ef920efe4db75d1383218660e"
+      },
+      "unreadSources": [],
+      "notes": "Graph retarget only: DEPENDS_ON lk-b7abdd23-a65a-4de7-8d5d-f03eeae38c9c -> lk-1abb8ac3-ba0c-4e53-8f30-76ca792b9039 (art. 38/14), lk-40f1d941-d3ee-43cd-8b9f-bb0f3898c4b1 (art. 38/15) and lk-1b6db02f-9612-44a8-9326-09c784efcb1c (art. 38/16)."
+    },
+    {
+      "propositionId": "lk-c73de28f-5aea-4784-8fdc-2c1bdffb42a8",
+      "inputSha256": "cb36b80971196c108411fb87b05d25601e98dece79c281e834a6f644ce1feb84",
+      "outputSha256": "d2206afa0cbb44a395115a9d75862783ed701b28e1c67ac6edf682b29aa5fa62",
+      "digestVersion": "2",
+      "changeKind": "NON_MATERIAL",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "The DEPENDS_ON relationship points at lk-b7abdd23-a65a-4de7-8d5d-f03eeae38c9c, which is now SPLIT (lifecycle SPLIT); the dependency must point at the successor(s) the record relies on.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "rootCause": "OTHER",
+          "proposedCorrection": "Retarget DEPENDS_ON to lk-1abb8ac3-ba0c-4e53-8f30-76ca792b9039 (art. 38/14) and lk-1b6db02f-9612-44a8-9326-09c784efcb1c (art. 38/16).",
+          "resolutionNote": "Retargeted DEPENDS_ON from lk-b7abdd23-a65a-4de7-8d5d-f03eeae38c9c to lk-1abb8ac3-ba0c-4e53-8f30-76ca792b9039 (art. 38/14) and lk-1b6db02f-9612-44a8-9326-09c784efcb1c (art. 38/16), keeping the relationship fields with the evidence IDs of the matching conditions and a short note; added a dated limitation line. Arts. 38/14 (arts. 38/9 to 38/12) and 38/16 (arts. 38/8 to 38/9, 38/11 and 38/12) cover art. 38/12; art. 38/15 (arts. 38/9 to 38/11) and art. 38/17 (art. 38/10) do not. No claim changed; no MAJOR error against the archived text found.",
+          "resolutionEvidence": [
+            "p-a0dbfa551be0bded79a9ba2a",
+            "p-392258147d7f144cb8fce23f",
+            "p-a34a1b3a744b0aeaa2ad261a",
+            "p-77ee0ba779352e9ffaa37656"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a0dbfa551be0bded79a9ba2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-392258147d7f144cb8fce23f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a34a1b3a744b0aeaa2ad261a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-77ee0ba779352e9ffaa37656",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-b7abdd23-a65a-4de7-8d5d-f03eeae38c9c": "60215933cf8a9b9507662b5c9ca0926f1ff3625ef920efe4db75d1383218660e"
+      },
+      "unreadSources": [],
+      "notes": "Graph retarget only: DEPENDS_ON lk-b7abdd23-a65a-4de7-8d5d-f03eeae38c9c -> lk-1abb8ac3-ba0c-4e53-8f30-76ca792b9039 (art. 38/14) and lk-1b6db02f-9612-44a8-9326-09c784efcb1c (art. 38/16)."
+    },
+    {
+      "propositionId": "lk-d114a96f-20b4-49d0-b8d4-fc1fe5e59ebe",
+      "inputSha256": "919421ef13de640b7a8aa49c339347c9e9d6929b14ed8c010a31f0961e142c27",
+      "outputSha256": "0d0b607645be1fec314757f7b795be84197c4b16bb27371d36224896ce632f1a",
+      "digestVersion": "2",
+      "changeKind": "NON_MATERIAL",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "The DEPENDS_ON relationship points at lk-b7abdd23-a65a-4de7-8d5d-f03eeae38c9c, which is now SPLIT (lifecycle SPLIT); the dependency must point at the successor(s) the record relies on.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "rootCause": "OTHER",
+          "proposedCorrection": "Retarget DEPENDS_ON to lk-1b6db02f-9612-44a8-9326-09c784efcb1c (art. 38/16).",
+          "resolutionNote": "Retargeted DEPENDS_ON from lk-b7abdd23-a65a-4de7-8d5d-f03eeae38c9c to lk-1b6db02f-9612-44a8-9326-09c784efcb1c (art. 38/16), keeping the relationship fields with the evidence IDs of the matching conditions and a short note; added a dated limitation line. Only art. 38/16 (arts. 38/8 to 38/9, 38/11 and 38/12) covers art. 38/8; arts. 38/14, 38/15 and 38/17 do not name it. No claim changed; no MAJOR error against the archived text found.",
+          "resolutionEvidence": [
+            "p-a0dbfa551be0bded79a9ba2a",
+            "p-392258147d7f144cb8fce23f",
+            "p-a34a1b3a744b0aeaa2ad261a",
+            "p-77ee0ba779352e9ffaa37656"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a0dbfa551be0bded79a9ba2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-392258147d7f144cb8fce23f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a34a1b3a744b0aeaa2ad261a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-77ee0ba779352e9ffaa37656",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-b7abdd23-a65a-4de7-8d5d-f03eeae38c9c": "60215933cf8a9b9507662b5c9ca0926f1ff3625ef920efe4db75d1383218660e"
+      },
+      "unreadSources": [],
+      "notes": "Graph retarget only: DEPENDS_ON lk-b7abdd23-a65a-4de7-8d5d-f03eeae38c9c -> lk-1b6db02f-9612-44a8-9326-09c784efcb1c (art. 38/16)."
+    },
+    {
+      "propositionId": "lk-eea43022-0549-48d6-aec3-b0556794821f",
+      "inputSha256": "71a1c97a361856952cd1e90666c32e6a3c73cddc4280212fe4d29466a102d526",
+      "outputSha256": "5cec7868d5a1a20f79804849247ad78153482322ad81900b4044fabefec3f802",
+      "digestVersion": "2",
+      "changeKind": "NON_MATERIAL",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "The DEPENDS_ON relationship points at lk-b7abdd23-a65a-4de7-8d5d-f03eeae38c9c, which is now SPLIT (lifecycle SPLIT); the dependency must point at the successor(s) the record relies on.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "rootCause": "OTHER",
+          "proposedCorrection": "Retarget DEPENDS_ON to lk-1abb8ac3-ba0c-4e53-8f30-76ca792b9039 (art. 38/14), lk-40f1d941-d3ee-43cd-8b9f-bb0f3898c4b1 (art. 38/15) and lk-b20835b3-32db-4ab0-9ba4-56b564967baf (art. 38/17).",
+          "resolutionNote": "Retargeted DEPENDS_ON from lk-b7abdd23-a65a-4de7-8d5d-f03eeae38c9c to lk-1abb8ac3-ba0c-4e53-8f30-76ca792b9039 (art. 38/14), lk-40f1d941-d3ee-43cd-8b9f-bb0f3898c4b1 (art. 38/15) and lk-b20835b3-32db-4ab0-9ba4-56b564967baf (art. 38/17), keeping the relationship fields with the evidence IDs of the matching conditions and a short note; added a dated limitation line. Arts. 38/14 (arts. 38/9 to 38/12), 38/15 (arts. 38/9 to 38/11, as the record already states) and 38/17 (art. 38/10) cover art. 38/10; art. 38/16 does not name it. No claim changed; no MAJOR error against the archived text found.",
+          "resolutionEvidence": [
+            "p-a0dbfa551be0bded79a9ba2a",
+            "p-392258147d7f144cb8fce23f",
+            "p-a34a1b3a744b0aeaa2ad261a",
+            "p-77ee0ba779352e9ffaa37656"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a0dbfa551be0bded79a9ba2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-392258147d7f144cb8fce23f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a34a1b3a744b0aeaa2ad261a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-77ee0ba779352e9ffaa37656",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-b7abdd23-a65a-4de7-8d5d-f03eeae38c9c": "60215933cf8a9b9507662b5c9ca0926f1ff3625ef920efe4db75d1383218660e"
+      },
+      "unreadSources": [],
+      "notes": "Graph retarget only: DEPENDS_ON lk-b7abdd23-a65a-4de7-8d5d-f03eeae38c9c -> lk-1abb8ac3-ba0c-4e53-8f30-76ca792b9039 (art. 38/14), lk-40f1d941-d3ee-43cd-8b9f-bb0f3898c4b1 (art. 38/15) and lk-b20835b3-32db-4ab0-9ba4-56b564967baf (art. 38/17)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "7883 records, 1514 edges: 0 errors, 14 warnings (UNRESOLVED_REFERENCES research gaps, none for the assigned records), 0 cycles; no DEPENDENCY_ON_INACTIVE warning remains"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w10/stage-imp/run-lr5-opus-w10-rt-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 17
+  }
+}

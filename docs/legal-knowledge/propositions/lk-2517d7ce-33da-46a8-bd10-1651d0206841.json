@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-2517d7ce-33da-46a8-bd10-1651d0206841",
   "kind": "deadline",
   "title": "Brussels ordinance of 3 May 2018 on works on the public road, arts. 31, 32, 35 and 36: the road manager acknowledges a complete or incomplete execution permit application within thirty working days and decides within thirty working days (or twenty working days after the Coordination Commission's advice where the worksite is on a regional road, a listed municipal road or in a hypercoordination zone); no decision in time is a refusal, unless the Commission gave favourable advice in time, which then counts as the decision",
@@ -141,6 +141,7 @@
     "Archived Justel text of the Brussels ordinance of 3 May 2018 on works on the public road (SHA-256 4b17bfff…); Justel records no amendments and no text update. The Justel copy replaces accented characters with a placeholder character, which the quotations keep. The entry into force of each provision and the implementing decrees of the Brussels Government (e.g. of 4 April 2019) were not verified here.",
     "An incomplete file restarts the acknowledgement period when the missing documents are filed (art. 31 § 2). Where the Commission holds a hearing or asks for additional information or another advice under art. 34, its thirty-working-day period runs from the hearing or the filing (art. 35 § 1, second and third paragraphs, passage p-ca90905b49478bc865cbf3dd). The road manager may delegate the procedure to the Commission (arts. 37-38), but art. 49, § 1, 2° of the decree of 4 April 2019 (archived; lk-9ba98842-8e9f-4fc4-818f-6dc6c0bf2897) left that subsection's entry into force to a later date.",
     "A planning tool could show these periods as an estimate for when a decision can be expected; it must not treat a missed deadline as a permit except in the favourable-advice case.",
+    "LR5 improvement 2026-12-16: split into lk-582adf48-2868-4479-8889-d0ddd9e9845c (art. 31, acknowledgement), lk-f86f7b55-8b74-403b-a413-75b8c1f41f1f (arts. 32-35, Commission advice), lk-3952a88c-5694-4e8d-ad71-0283ff75b183 (art. 36, § 1, decision periods) and lk-d8636ea6-6919-4084-b3a7-5b48d42a0c93 (art. 36, § 2, silence is refusal; favourable advice in time counts as decision), after a blind Opus review (run-lr5-opus-w21-03e4-a) found this record compound. This record is kept unchanged as history.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "secondOpinions": [
@@ -151,14 +152,15 @@
       "report": "docs/legal-knowledge/research-results/p1-096-100-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "2b3369b198e0959defe48176fe08360200710e9c9a909814aa9be1a610cc9b1f",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Re-checked by Opus after merging later corrections (first decided by Fable): arts. 31 to 36 of the ordinance still support the periods and tacit refusal; main's full art. 33 quote adds the Government's exemption power, and its limitation on art. 34 and the deferred delegation (decree art. 49, § 1, 2°) matches the saved decree."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record: a blind Opus initial review (run-lr5-opus-w21-03e4-a, 16 December 2026) found it joins four separately amendable rules of arts. 31 to 36 with different actors and triggers (acknowledgement, Commission advice, decision periods, consequence of silence). Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-582adf48-2868-4479-8889-d0ddd9e9845c",
+      "lk-f86f7b55-8b74-403b-a413-75b8c1f41f1f",
+      "lk-3952a88c-5694-4e8d-ad71-0283ff75b183",
+      "lk-d8636ea6-6919-4084-b3a7-5b48d42a0c93"
+    ]
   }
 }

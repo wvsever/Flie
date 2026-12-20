@@ -146,7 +146,7 @@ def validate_item(item, phase, where, ctx=None):
     new = ctx["version"] != "1.0.0"
     _keys(item, ["propositionId", "inputSha256", "digestVersion", "disposition", "findings", "passages"],
           ["outputSha256", "successorIds", "unreadSources", "registerLinks", "notes"]
-          + (["attestation", "dependencyDigests", "changeKind"] if new else []), where)
+          + (["attestation", "dependencyDigests", "changeKind", "findingMappings"] if new else []), where)
     if not PROP_ID.fullmatch(str(item["propositionId"])) or not SHA.fullmatch(str(item["inputSha256"])):
         raise ProtocolError(f"{where}: bad proposition ID or input digest")
     if item["digestVersion"] != DIGEST_VERSION:
@@ -166,6 +166,25 @@ def validate_item(item, phase, where, ctx=None):
         if f["id"] in seen:
             raise ProtocolError(f"{where}: duplicate finding id")
         seen.add(f["id"])
+    if "findingMappings" in item:
+        mappings = item["findingMappings"]
+        if phase != "IMPROVEMENT" or not new or not isinstance(mappings, list) or not mappings:
+            raise ProtocolError(f"{where}: findingMappings requires a 1.1.0 improvement")
+        observations = set()
+        for n, m in enumerate(mappings):
+            loc = f"{where}.findingMappings[{n}]"
+            _keys(m, ["observationId", "originResultReference", "originResultSha256",
+                      "originFindingId", "originFindingSha256", "improvementFindingId"], (), loc)
+            _text(m["originResultReference"], loc + ".originResultReference")
+            if (not re.fullmatch(r"lf-[a-f0-9]{64}", str(m["observationId"])) or
+                    not SHA.fullmatch(str(m["originResultSha256"])) or
+                    not SHA.fullmatch(str(m["originFindingSha256"])) or
+                    not re.fullmatch(r"f[1-9]\\d*", str(m["originFindingId"])) or
+                    m["improvementFindingId"] not in seen):
+                raise ProtocolError(f"{loc}: invalid finding mapping")
+            if m["observationId"] in observations:
+                raise ProtocolError(f"{loc}: duplicate observation mapping")
+            observations.add(m["observationId"])
     open_blocking = [f for f in item["findings"] if f["severity"] in BLOCKING and f["resolution"] == "OPEN"]
     if item["disposition"] == "PASS" and open_blocking and phase != "IMPROVEMENT":
         raise ProtocolError(f"{where}: PASS with an open CRITICAL or MAJOR finding")
@@ -234,7 +253,7 @@ def _validate_result(result):
     _keys(result, ["schemaVersion", "protocolVersion", "packageId", "phase", "actor", "baseCommit", "startedAt",
                    "completedAt", "assigned", "items", "blocked", "checks"]
           + (["policyVersion"] if version == "1.1.0" else []),
-          ["finalCommit", "sourceSnapshot", "effort", "notes"], "result")
+          ["finalCommit", "sourceSnapshot", "effort", "notes", "remediationClaim", "reviewPurpose"], "result")
     if version not in SUPPORTED_VERSIONS or result["schemaVersion"] != version:
         raise ProtocolError("unsupported result or protocol version")
     qualifying = REVIEWER_FAMILIES
@@ -276,6 +295,18 @@ def _validate_result(result):
         for key in ("tokens", "toolCalls"):
             if key in effort:
                 _number(effort[key], f"effort.{key}", integer=True)
+    if "reviewPurpose" in result:
+        if (result["reviewPurpose"] != "ADVERSARIAL" or version != "1.1.0"
+                or result["phase"] != "INITIAL_REVIEW"):
+            raise ProtocolError("ADVERSARIAL purpose requires a 1.1.0 independent INITIAL_REVIEW")
+    if "remediationClaim" in result:
+        binding = result["remediationClaim"]
+        if version != "1.1.0" or result["phase"] != "IMPROVEMENT":
+            raise ProtocolError("remediationClaim requires a 1.1.0 improvement")
+        _keys(binding, ["fence", "findingTargetsSha256"], (), "remediationClaim")
+        _number(binding["fence"], "remediationClaim.fence", integer=True)
+        if binding["fence"] < 1 or not SHA.fullmatch(str(binding["findingTargetsSha256"])):
+            raise ProtocolError("invalid remediation claim binding")
     assigned = result["assigned"]
     if (not isinstance(assigned, list) or not assigned or len(set(map(str, assigned))) != len(assigned)
             or not all(PROP_ID.fullmatch(str(a)) and isinstance(a, str) for a in assigned)):
@@ -289,6 +320,8 @@ def _validate_result(result):
                       {"version": version, "phase": result["phase"], "role": actor["role"],
                        "policyVersion": result.get("policyVersion")})
         accounted.append(item["propositionId"])
+    if any("findingMappings" in i for i in result["items"]) and "remediationClaim" not in result:
+        raise ProtocolError("findingMappings requires remediationClaim binding")
     for n, b in enumerate(result["blocked"]):
         _keys(b, ["propositionId", "reason"], ["inputSha256"], f"blocked[{n}]")
         _text(b["reason"], f"blocked[{n}].reason")
@@ -340,6 +373,28 @@ def writers(results, pid, digest):
                     and i["outputSha256"] != i["inputSha256"]) or pid in i.get("successorIds", []):
                 out.add(r["actor"]["sessionId"])
     return out
+
+
+def writer_index(results):
+    """Exact independence index for a pinned, validated result population.
+    A successor is attributed to its writer for every digest, like writers()."""
+    by_digest, successors = {}, {}
+    for result in results:
+        if result["phase"] != "IMPROVEMENT":
+            continue
+        actor = result["actor"]["sessionId"]
+        for item in result["items"]:
+            output = item.get("outputSha256")
+            if output is not None and output != item["inputSha256"]:
+                by_digest.setdefault((item["propositionId"], output), set()).add(actor)
+            for successor in item.get("successorIds", []):
+                successors.setdefault(successor, set()).add(actor)
+    return by_digest, successors
+
+
+def indexed_writers(index, pid, digest):
+    by_digest, successors = index
+    return by_digest.get((pid, digest), set()) | successors.get(pid, set())
 
 
 def last_editor(results, pid, digest):
@@ -432,7 +487,7 @@ def evaluate(pid, digest, priority, results, lifecycle="ACTIVE", graph_ok=None, 
     passes, objections, ignored, dep_reasons = [], [], [], []
     for when, session, family, clean, review, label, r, item in obs:
         if clean:
-            if review:
+            if review and r.get("reviewPurpose") != "ADVERSARIAL":
                 if session in excluded:
                     ignored.append(f"{family} {session} reviewed its own revision (not counted)")
                 else:
@@ -444,7 +499,8 @@ def evaluate(pid, digest, priority, results, lifecycle="ACTIVE", graph_ok=None, 
                     dep_reasons += [f"{family} {session}: {p}" for p in problems]
             continue
         # a non-PASS stays unless the same session later passed this digest
-        if not any(o[1] == session and o[3] and o[0] > when for o in obs):
+        if not any(o[1] == session and o[3] and o[0] > when
+                   and o[6].get("reviewPurpose") == r.get("reviewPurpose") for o in obs):
             objections.append(label)
     reasons.extend(objections)
     usable = [p for p in passes if not p["problems"]]

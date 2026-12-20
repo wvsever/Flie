@@ -55,6 +55,21 @@
         }
       }
     },
+    "remediationClaim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fence", "findingTargetsSha256"],
+      "properties": {
+        "fence": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "findingTargetsSha256": {
+          "$ref": "#/$defs/sha"
+        }
+      },
+      "description": "1.1.0 improvement only; binds the live LR7-D claim and the exact authorized finding targets."
+    },
     "baseCommit": {
       "type": "string",
       "pattern": "^[a-f0-9]{40}$"
@@ -172,6 +187,10 @@
     },
     "notes": {
       "type": "string"
+    },
+    "reviewPurpose": {
+      "const": "ADVERSARIAL",
+      "description": "Optional targeted independent challenge, not an ordinary acceptance vote."
     },
     "policyVersion": {
       "type": "string",
@@ -334,6 +353,47 @@
           },
           "description": "1.1.0 only: current digest of each DEPENDS_ON, EXCEPTION_TO or DEFINES target the actor read."
         },
+        "findingMappings": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "observationId",
+              "originResultReference",
+              "originResultSha256",
+              "originFindingId",
+              "originFindingSha256",
+              "improvementFindingId"
+            ],
+            "properties": {
+              "observationId": {
+                "type": "string",
+                "pattern": "^lf-[a-f0-9]{64}$"
+              },
+              "originResultReference": {
+                "type": "string",
+                "minLength": 1
+              },
+              "originResultSha256": {
+                "$ref": "#/$defs/sha"
+              },
+              "originFindingId": {
+                "type": "string",
+                "pattern": "^f[1-9][0-9]*$"
+              },
+              "originFindingSha256": {
+                "$ref": "#/$defs/sha"
+              },
+              "improvementFindingId": {
+                "type": "string",
+                "pattern": "^f[1-9][0-9]*$"
+              }
+            }
+          }
+        },
         "changeKind": {
           "enum": ["SUBSTANTIVE", "NON_MATERIAL", "STALE_LIMITATION"],
           "description": "1.1.0 only; required on an IMPROVEMENT item whose outputSha256 differs from inputSha256."
@@ -433,6 +493,34 @@
     }
   },
   "allOf": [
+    {
+      "if": { "required": ["reviewPurpose"] },
+      "then": {
+        "properties": {
+          "protocolVersion": { "const": "1.1.0" },
+          "phase": { "const": "INITIAL_REVIEW" }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "phase": { "const": "IMPROVEMENT" },
+          "protocolVersion": { "const": "1.1.0" }
+        },
+        "required": ["phase", "protocolVersion"]
+      },
+      "else": {
+        "not": { "required": ["remediationClaim"] },
+        "properties": {
+          "items": {
+            "items": {
+              "not": { "required": ["findingMappings"] }
+            }
+          }
+        }
+      }
+    },
     {
       "if": {
         "properties": {

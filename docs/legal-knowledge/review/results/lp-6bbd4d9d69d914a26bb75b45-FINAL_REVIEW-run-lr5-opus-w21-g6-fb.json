@@ -1,0 +1,605 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-6bbd4d9d69d914a26bb75b45",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w21-g6-fb",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "b77728177cdadaa061a69107453bb2dc9ff635cd",
+  "startedAt": "2026-12-16T21:58:34Z",
+  "completedAt": "2026-12-16T22:01:13Z",
+  "assigned": [
+    "lk-ec2d91ea-9d62-49fb-9a85-f10e8be8f944",
+    "lk-ca781ef3-b1a4-4c4e-b716-33dfdb0b8300",
+    "lk-ddd137ce-f389-458b-ab45-b6dae11e9bfa",
+    "lk-ff6b0fe2-5536-42bb-829e-e66b9778228b",
+    "lk-e94d35d1-4855-4613-814b-cecb678e494b",
+    "lk-96e78d38-489d-490d-8199-b74867bd441a",
+    "lk-bda88f6e-c65f-4d2e-a5aa-3cf8a4d7828e",
+    "lk-2a32c34a-af64-426e-92af-8ec21311048b",
+    "lk-418079a9-d9db-4ef5-a172-5789419c84a5",
+    "lk-f555abba-ca32-4a0a-9e01-c9c47bf2a2b0",
+    "lk-027670f8-8353-4067-81e2-4f9016623cfd",
+    "lk-383a5e77-cdf8-4294-aef8-cb5b97c8b1a2"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-ec2d91ea-9d62-49fb-9a85-f10e8be8f944",
+      "inputSha256": "45d7c849b12151cb17e70ce5b585068becdbbc0ef5b3b28534f25ec460983579",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9c7ea8d64fbe4baa0db53cc9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94b97f2d540930087f62017f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f2a90b4dc1681f077459cdb6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3aca0917a507635db2869203",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Moniteur belge amendments to the ordinance of 3 May 2018 and the decree of 4 April 2019 published after the archived Justel copies (none recorded in the archive; text in force on 16 December 2026 not verifiable)"
+      ],
+      "attestation": {
+        "propositionSha256": "45d7c849b12151cb17e70ce5b585068becdbbc0ef5b3b28534f25ec460983579",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction contractor carrying out or ordering works on the Brussels public road is a verzoeker under ordinance art. 2, 6° and is bound by or exposed to this rule.",
+        "blind": true
+      },
+      "notes": "Art. 63, § 2 and art. 81, § 1, 1°, b) match the archived Dutch text; Book III scope (art. 53) and lead applicant (art. 54) correct; ordinance unamended per Justel and art. 63 not deferred by decree art. 49, § 1. Fine stated from art. 81 itself, not Criminal Code art. 78. No ACTIVE duplicate (lk-38a3ecd7 states art. 81, § 1, lk-3008a560 art. 63, § 1)."
+    },
+    {
+      "propositionId": "lk-ca781ef3-b1a4-4c4e-b716-33dfdb0b8300",
+      "inputSha256": "8b80d04340ac3d5b2a2edba228977c252b096109bb4c3dd3d7e4f28e04d21c34",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/3",
+          "explanation": "The entry-into-force sentence has a double negative ('neither art. 47 nor art. 49 is not among the provisions deferred'), which literally says the opposite of what decree art. 49, § 1 supports.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Read: 'neither art. 47 nor art. 49 is among the provisions deferred to a later date.'",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9cfa586425a28e3be644e667",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af4f3c2973f443fad94c2528",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59b681e32a6dfee04542af2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b774b981fd1356c7cd9919fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b2ea597fe431a8a735bf41af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-7b86797a-f34e-4dd6-aaa2-eb30c69abd32": "eb1939723b7c47b96eb69b13f0e4743605d8748025e39cef31c27527b6a104f9"
+      },
+      "unreadSources": [
+        "Moniteur belge amendments to the ordinance of 3 May 2018 and the decree of 4 April 2019 published after the archived Justel copies (none recorded in the archive; text in force on 16 December 2026 not verifiable)"
+      ],
+      "attestation": {
+        "propositionSha256": "8b80d04340ac3d5b2a2edba228977c252b096109bb4c3dd3d7e4f28e04d21c34",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction contractor carrying out or ordering works on the Brussels public road is a verzoeker under ordinance art. 2, 6° and is bound by or exposed to this rule.",
+        "blind": true
+      },
+      "notes": "Arts. 11, § 2, 47 and 49 and decree arts. 23-24 and 49 verified; the three art. 49 terms are one deadline rule. Dependency lk-7b86797a digest bound and current. No ACTIVE duplicate (predecessor lk-9a681e76 is SPLIT)."
+    },
+    {
+      "propositionId": "lk-ddd137ce-f389-458b-ab45-b6dae11e9bfa",
+      "inputSha256": "74cddb5e2188c0f6792671e4cf40047ab7ec6fe0045f22a9c1573e5f61c10fad",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "Same double negative ('neither art. 48 nor art. 50 is not among the provisions deferred'); decree art. 49, § 1 defers neither article.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Read: 'neither art. 48 nor art. 50 is among the provisions deferred to a later date.'",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "Art. 48, § 1 confers a power on the road manager ('kan ... opleggen'), not a duty; kind 'obligation' is loose, and the art. 50, § 1 seven-working-day notification term is the manager's separate procedural duty carried here only as timing. Acceptable as context, not a blocking atomicity issue.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Optionally state in the action that this is a discretionary power of the road manager and label the art. 50, § 1 term as the procedure by which the conditions are communicated.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e5c928854f6467cff483cde3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-403b7522f838e92730c09802",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b774b981fd1356c7cd9919fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Moniteur belge amendments to the ordinance of 3 May 2018 and the decree of 4 April 2019 published after the archived Justel copies (none recorded in the archive; text in force on 16 December 2026 not verifiable)"
+      ],
+      "attestation": {
+        "propositionSha256": "74cddb5e2188c0f6792671e4cf40047ab7ec6fe0045f22a9c1573e5f61c10fad",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction contractor carrying out or ordering works on the Brussels public road is a verzoeker under ordinance art. 2, 6° and is bound by or exposed to this rule.",
+        "blind": true
+      },
+      "notes": "Art. 48, §§ 1-2, art. 50, § 1 and decree art. 24 verified; only minor wording points. No ACTIVE duplicate."
+    },
+    {
+      "propositionId": "lk-ff6b0fe2-5536-42bb-829e-e66b9778228b",
+      "inputSha256": "1f14e1e05d8b256f8b69865be11086f1fae0e89e08c4281a5af230bc2e0e558f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-62803eb56b32de6f839c90c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b774b981fd1356c7cd9919fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-7b86797a-f34e-4dd6-aaa2-eb30c69abd32": "eb1939723b7c47b96eb69b13f0e4743605d8748025e39cef31c27527b6a104f9"
+      },
+      "unreadSources": [
+        "Moniteur belge amendments to the ordinance of 3 May 2018 and the decree of 4 April 2019 published after the archived Justel copies (none recorded in the archive; text in force on 16 December 2026 not verifiable)"
+      ],
+      "attestation": {
+        "propositionSha256": "1f14e1e05d8b256f8b69865be11086f1fae0e89e08c4281a5af230bc2e0e558f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction contractor carrying out or ordering works on the Brussels public road is a verzoeker under ordinance art. 2, 6° and is bound by or exposed to this rule.",
+        "blind": true
+      },
+      "notes": "Art. 52 verified; the same-day vs 24-hour tension with decree art. 24, § 1, 2° is correctly left unknown. Dependency lk-7b86797a digest bound and current. No ACTIVE duplicate."
+    },
+    {
+      "propositionId": "lk-e94d35d1-4855-4613-814b-cecb678e494b",
+      "inputSha256": "07aee67239e52c14d444c7c185129ed7a8c7dedc22eab1a6811b74ecd4b93116",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a1eff7e515c121605ce7e85b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3aca0917a507635db2869203",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Moniteur belge amendments to the ordinance of 3 May 2018 and the decree of 4 April 2019 published after the archived Justel copies (none recorded in the archive; text in force on 16 December 2026 not verifiable)"
+      ],
+      "attestation": {
+        "propositionSha256": "07aee67239e52c14d444c7c185129ed7a8c7dedc22eab1a6811b74ecd4b93116",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction contractor carrying out or ordering works on the Brussels public road is a verzoeker under ordinance art. 2, 6° and is bound by or exposed to this rule.",
+        "blind": true
+      },
+      "notes": "Art. 81, § 7 (doubling, tripling, 100,000 and 150,000 euro caps) verified; § 6 cap given as context only (lk-dec57884 holds § 6). Administrative fine regime correctly kept out of Criminal Code art. 78."
+    },
+    {
+      "propositionId": "lk-96e78d38-489d-490d-8199-b74867bd441a",
+      "inputSha256": "2ee13931875419c315425f24cfb19a28c2219d6ea745e7b257b1650d9c3af8e1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a1eff7e515c121605ce7e85b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1526e6e76a12658c3029cfe5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Moniteur belge amendments to the ordinance of 3 May 2018 and the decree of 4 April 2019 published after the archived Justel copies (none recorded in the archive; text in force on 16 December 2026 not verifiable)"
+      ],
+      "attestation": {
+        "propositionSha256": "2ee13931875419c315425f24cfb19a28c2219d6ea745e7b257b1650d9c3af8e1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction contractor carrying out or ordering works on the Brussels public road is a verzoeker under ordinance art. 2, 6° and is bound by or exposed to this rule.",
+        "blind": true
+      },
+      "notes": "Art. 81, § 9 and art. 2, 6° verified; subcontractor status left open as it should be. No ACTIVE duplicate."
+    },
+    {
+      "propositionId": "lk-bda88f6e-c65f-4d2e-a5aa-3cf8a4d7828e",
+      "inputSha256": "7b1fc63b0a9b29b466f3b1a7acc1f1e59fa6b3573833c7f610c923b6f11df6ca",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a1eff7e515c121605ce7e85b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a2a07d7d8478d7442d84e68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Moniteur belge amendments to the ordinance of 3 May 2018 and the decree of 4 April 2019 published after the archived Justel copies (none recorded in the archive; text in force on 16 December 2026 not verifiable)"
+      ],
+      "attestation": {
+        "propositionSha256": "7b1fc63b0a9b29b466f3b1a7acc1f1e59fa6b3573833c7f610c923b6f11df6ca",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction contractor carrying out or ordering works on the Brussels public road is a verzoeker under ordinance art. 2, 6° and is bound by or exposed to this rule.",
+        "blind": true
+      },
+      "notes": "Art. 81, § 8 and decree art. 44 formula verified; decree in force 1 October 2019, art. 44 not deferred. Unknowns (caps, index series) correctly preserved."
+    },
+    {
+      "propositionId": "lk-2a32c34a-af64-426e-92af-8ec21311048b",
+      "inputSha256": "bfc56e3e2aaf38149e5a1fa5213ea1b58ff211587349bd095ad61f23e6c0e42c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-65a64b3f7d1091881cc476e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a533b8fc308af213deb3e43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1526e6e76a12658c3029cfe5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ade4ca35bbc08626fb060eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d04385822a329cf345d2e5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-18db303edab280e184312711",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cabbc3f963cec745660536d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46de569e4661dfbcf3c2a96b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dfab9609212e5c370f79b053",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Moniteur belge amendments to the ordinance of 3 May 2018 and the decree of 4 April 2019 published after the archived Justel copies (none recorded in the archive; text in force on 16 December 2026 not verifiable)"
+      ],
+      "attestation": {
+        "propositionSha256": "bfc56e3e2aaf38149e5a1fa5213ea1b58ff211587349bd095ad61f23e6c0e42c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to a construction contractor only when it works on an institutional impétrant's site; the binding text was confirmed for that context.",
+        "blind": true
+      },
+      "notes": "Decree art. 16, §§ 1-3 verified ground by ground against the Justel text; actor matches ordinance art. 24 and art. 2, 8°; the not-in-force status (decree art. 49, § 2, 2°, b), ordinance title 4 under art. 49, § 1, 1°) is stated and the record says it must not be shown as applicable. Preamble kept as non-binding context. No ACTIVE duplicate."
+    },
+    {
+      "propositionId": "lk-418079a9-d9db-4ef5-a172-5789419c84a5",
+      "inputSha256": "07886b0c3b1157f688515a4ed73d8a8d9a5b5bddf57000302cf5eee33d8cdd3d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-693bace06edd06251c7763d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1526e6e76a12658c3029cfe5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6c0319c9bf4c831c55a17c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c0d18ad0b65e06580a93b12",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Moniteur belge amendments to the ordinance of 3 May 2018 and the decree of 4 April 2019 published after the archived Justel copies (none recorded in the archive; text in force on 16 December 2026 not verifiable)"
+      ],
+      "attestation": {
+        "propositionSha256": "07886b0c3b1157f688515a4ed73d8a8d9a5b5bddf57000302cf5eee33d8cdd3d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to a construction contractor only when it works on an institutional impétrant's site; the binding text was confirmed for that context.",
+        "blind": true
+      },
+      "notes": "Decree art. 14 verified; ordinance art. 22, § 2 statutory carve-outs and the open question on item 1° while coordination is not in force are stated in limitations. Art. 14 (Book II, title 3) is in force from 1 October 2019. No ACTIVE duplicate."
+    },
+    {
+      "propositionId": "lk-f555abba-ca32-4a0a-9e01-c9c47bf2a2b0",
+      "inputSha256": "9ccd9336ff3f9c2ad0e0ca6dfe67dbba05a62db8c96f040278e2ba335f4b4c79",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action frames § 1 only as an outer window ('take place within the hours'), but '6 heures à 22 heures en continu' and 'pendant minimum 7h30 en continu', read with ordinance art. 64, §§ 1-2 ('kunnen en/of moeten plaatsvinden', use the widest hours), also set a minimum continuous working period. The conditions already state the minimum, so this is a wording point only.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e6", "e22"],
+          "proposedCorrection": "Add to the action that § 1 sets both the permitted span and a minimum continuous working period (6:00-22:00 continuously; at least 7 h 30 continuously).",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-657425483305795fa8dcb986",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5808ddedaacb651a390e9227",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebb616b0a1c3e50665abd2d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94b97f2d540930087f62017f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f2a90b4dc1681f077459cdb6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07b5cb1361b4a5b469b7ede9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Moniteur belge amendments to the ordinance of 3 May 2018 and the decree of 4 April 2019 published after the archived Justel copies (none recorded in the archive; text in force on 16 December 2026 not verifiable)"
+      ],
+      "attestation": {
+        "propositionSha256": "9ccd9336ff3f9c2ad0e0ca6dfe67dbba05a62db8c96f040278e2ba335f4b4c79",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction contractor carrying out or ordering works on the Brussels public road is a verzoeker under ordinance art. 2, 6° and is bound by or exposed to this rule.",
+        "blind": true
+      },
+      "notes": "Decree art. 39, §§ 1 and 3, art. 49, § 2, 1° (1 December 2020) and ordinance arts. 53, 54, 64 verified. No ACTIVE duplicate (lk-217578b3 holds art. 64, § 3 alone)."
+    },
+    {
+      "propositionId": "lk-027670f8-8353-4067-81e2-4f9016623cfd",
+      "inputSha256": "6fd95b6ff00dd45c82a07a30663a2cba306906e944bf8c7108da30430d4edc2b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-657425483305795fa8dcb986",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebb616b0a1c3e50665abd2d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94b97f2d540930087f62017f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f2a90b4dc1681f077459cdb6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07b5cb1361b4a5b469b7ede9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Moniteur belge amendments to the ordinance of 3 May 2018 and the decree of 4 April 2019 published after the archived Justel copies (none recorded in the archive; text in force on 16 December 2026 not verifiable)"
+      ],
+      "attestation": {
+        "propositionSha256": "6fd95b6ff00dd45c82a07a30663a2cba306906e944bf8c7108da30430d4edc2b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction contractor carrying out or ordering works on the Brussels public road is a verzoeker under ordinance art. 2, 6° and is bound by or exposed to this rule.",
+        "blind": true
+      },
+      "notes": "Decree art. 39, §§ 2-3 verified; § 2 in force 1 October 2019. No ACTIVE duplicate."
+    },
+    {
+      "propositionId": "lk-383a5e77-cdf8-4294-aef8-cb5b97c8b1a2",
+      "inputSha256": "21934b6a33a377177efcea798342c8ae989b010e1f9a611848d60712327af054",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-657425483305795fa8dcb986",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ff84e32696285717241b7bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94b97f2d540930087f62017f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f2a90b4dc1681f077459cdb6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07b5cb1361b4a5b469b7ede9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Moniteur belge amendments to the ordinance of 3 May 2018 and the decree of 4 April 2019 published after the archived Justel copies (none recorded in the archive; text in force on 16 December 2026 not verifiable)"
+      ],
+      "attestation": {
+        "propositionSha256": "21934b6a33a377177efcea798342c8ae989b010e1f9a611848d60712327af054",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction contractor carrying out or ordering works on the Brussels public road is a verzoeker under ordinance art. 2, 6° and is bound by or exposed to this rule.",
+        "blind": true
+      },
+      "notes": "Decree art. 39, § 4 verified; the reading that the mayor's art. 64, § 3 exception reaches § 4 is flagged as unconfirmed. No ACTIVE duplicate."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.5,
+      "detail": "run once by the orchestrator at e965518c01474d920a262622a53b622103ebd78e for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.4,
+      "detail": "run once by the orchestrator at e965518c01474d920a262622a53b622103ebd78e for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 34
+  }
+}

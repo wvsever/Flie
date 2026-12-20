@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-ccdb5bbc-8f33-424e-a276-e307c32e349f",
+  "kind": "prohibition",
+  "title": "RVA leaflet E21 (guidance): days for which the employer owes wage or the guaranteed day wage are not declared as temporary-unemployment days; binding related rule: no unemployment benefit for a day with wage (royal decree of 25 November 1991, arts. 44 and 46)",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "rva-infoblad-e21-construction-economic",
+      "sourceSha256": "23d57823be74b63700322bec99299854c908ee0e8170541bf1ee9d5fb318d3bf",
+      "passageId": "p-629c0ca711e62f962f1efa17",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "dagen waarvoor u loon (bv. 7 dagen loon in geval van laattijdige mededeling zonder regularisatie) of gewaarborgd dagloon (in toepassing van artikel 27 van de wet op de arbeidsovereenkomsten) moet betalen;"
+    },
+    {
+      "id": "e2",
+      "sourceId": "unemployment-royal-decree-1991",
+      "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01",
+      "passageId": "p-84f2f66f75d40a683bcd6e10",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Om uitkeringen te kunnen genieten moet de werkloze wegens omstandigheden onafhankelijk van zijn wil zonder arbeid en zonder loon zijn."
+    },
+    {
+      "id": "e3",
+      "sourceId": "unemployment-royal-decree-1991",
+      "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01",
+      "passageId": "p-754a243ed6ab447205274a03",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "het loon gewaarborgd door de wetgeving met betrekking tot de arbeidsovereenkomsten, door een collectieve arbeidsovereenkomst die de onderneming bindt en door de wetgeving betreffende de bezoldiging door een openbare overheid;"
+    },
+    {
+      "id": "e4",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-cf30d417bb184a66a5246af7",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Recht op het loon dat hem zou zijn toegekomen indien hij zijn dagtaak normaal had kunnen volbrengen"
+    }
+  ],
+  "actor": {
+    "text": "Construction employer placing manual workers in temporary unemployment for economic reasons (RVA guidance).",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "RVA guidance (leaflet E21, INSTRUCTION, not law): may not declare as temporary-unemployment days the days for which it must pay wage (for example 7 days of wage after a late communication without regularisation) or the guaranteed day wage under art. 27 of the Act of 3 July 1978.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [
+    {
+      "text": "Binding related rule (benefit side, not the employer's declaration): to receive benefits the unemployed person must be without work and without wage through circumstances beyond his will (art. 44 of the royal decree of 25 November 1991); wage guaranteed by the employment-contract legislation counts as wage (art. 46, § 1, 1°).",
+      "evidenceIds": ["e2", "e3"]
+    },
+    {
+      "text": "The guaranteed day wage of art. 27 of the Act is the wage the worker would have received had he been able to complete his day's work normally, owed in the cases listed there (e.g. the worker, fit for work, cannot start or continue work for a cause beyond his will, outside a strike).",
+      "evidenceIds": ["e4"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "No binding text was located that forbids the employer, as such, to declare these days; the prohibition is stated by the leaflet only. Arts. 44 and 46 of the royal decree of 25 November 1991 (unemployment-royal-decree-1991, Justel consolidation updated to 14 October 2026) were read and refuse benefits for days with wage; the ministerial decree of 26 November 1991 was not searched for a declaration rule.",
+    "RVA/ONEM employer leaflet E21 on temporary unemployment for economic reasons in construction (rva-infoblad-e21-construction-economic, archived update of 18 March 2025) is administrative guidance (INSTRUCTION), not law; later versions were not verified.",
+    "LR5 improvement 2026-12-16: split from the compound record lk-11ed7d68-ff3b-4b48-9219-54200676283f, which two blind Opus initial reviews (run-lr5-opus-w14-2098-a and -b, package lp-209801bc84507e1f2521203b) found bundled independently amendable rules with different legal bases; this record holds one of them. Quotations re-checked against the archived texts; the original keeps its text and history. This record: days carrying a wage or guaranteed-day-wage duty (guidance-led; binding benefit rule as context).",
+    "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-11ed7d68-ff3b-4b48-9219-54200676283f",
+      "evidenceIds": ["e1"],
+      "note": "Atomic successor: days with wage or guaranteed day wage owed are not temporary-unemployment days (RVA guidance)."
+    }
+  ],
+  "review": null
+}

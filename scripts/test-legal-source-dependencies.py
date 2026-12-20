@@ -1,0 +1,260 @@
+#!/usr/bin/env python3
+"""Synthetic regression fixtures; no network or archive required."""
+import unittest
+import pathlib
+import json
+import tempfile
+from legalfactory import source_dependencies as d
+
+ROW = {"source": "a", "sourceSha256": "a"*64, "id": "p-"+"a"*24,
+       "article": "Art. 7", "locator": "line 7"}
+
+class Discovery(unittest.TestCase):
+    def test_amendment_and_missing(self):
+        edges = d.scan_passage(ROW, "Artikel 4 van de wet van 5 december 1968 wordt vervangen.")
+        e = next(e for e in edges if e["relationship"] == "REPLACES")
+        self.assertEqual(e["targetKey"], "act:1968-12-05")
+        self.assertEqual(e["targetProvision"], "Artikel 4")
+        self.assertEqual(d.resolve(e, {}, {})["target"]["resolution"], "TARGET_NOT_IN_REGISTRY")
+
+    def test_ambiguous_version(self):
+        sources = [{"id": x, "authority": "LEGISLATION", "title": "Regulation (EU) 2024/1689", "file": x}
+                   for x in ("a", "b")]
+        e = d.scan_passage(ROW, "Regulation (EU) 2024/1689")[0]
+        self.assertEqual(d.resolve(e, d.alias_index(sources), {s["id"]: s for s in sources})
+                         ["target"]["resolution"], "UNRESOLVED_SOURCE_IDENTITY")
+
+    def test_no_alias_from_amending_title(self):
+        s = {"id": "x", "authority": "LEGISLATION",
+             "title": "Act of 1 January 2020 amending Act of 5 December 1968"}
+        self.assertNotIn("act:1968-12-05", d.alias_index([s]))
+
+    def test_citation_not_automatically_material(self):
+        e = d.resolve(d.scan_passage(ROW, "See article 4.")[0], {}, {"a": {"file": "a"}})
+        p = {"id": "lk-test", "evidence": [{"id": "e1", "sourceId": "a", "sourceSha256": "a"*64,
+                                          "passageId": ROW["id"], "quote": "See article 4."}]}
+        self.assertEqual(d.project([e], [p])[0]["candidates"][0]["materiality"], "UNKNOWN")
+        p["evidence"][0]["sourceSha256"] = "b"*64
+        self.assertEqual(d.project([e], [p])[0]["candidates"], [])
+
+    def test_dates_and_transition(self):
+        self.assertEqual(d.scan_passage(ROW, "Deze wet treedt in werking op 1 januari 2027.")[0]["relationship"],
+                         "COMMENCEMENT")
+        self.assertEqual(d.scan_passage(ROW, "Dispositions transitoires applicables.")[0]["relationship"], "TRANSITIONAL")
+
+    def test_external_unknown(self):
+        e = d.scan_passage(ROW, "Article 4 du code inconnu.")[0]
+        self.assertIsNone(e["targetKey"])
+
+    def test_digest_cache_and_change(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            archive = root / "legal-sources"
+            archive.mkdir()
+            path = archive / "a.txt"
+            path.write_text("Art. 7.\nOvereenkomstig artikel 4.\n", encoding="utf-8")
+            source = {"id": "a", "file": "a.txt", "authority": "LEGISLATION",
+                      "status": "VERIFIED", "sha256": d.digest(path.read_bytes())}
+            cache = root / "cache"
+            first, state, hit = d.scan_source(root, source, cache)
+            self.assertEqual(state, "EXTRACTED")
+            self.assertFalse(hit)
+            self.assertTrue(first)
+            second, _, hit = d.scan_source(root, source, cache)
+            self.assertTrue(hit)
+            self.assertEqual(first, second)
+            path.write_text("Art. 7.\nOvereenkomstig artikel 8.\n", encoding="utf-8")
+            with self.assertRaises(ValueError):
+                d.scan_source(root, source, cache)
+            source["sha256"] = d.digest(path.read_bytes())
+            third, _, hit = d.scan_source(root, source, cache)
+            self.assertFalse(hit)
+            self.assertNotEqual(first, third)
+
+    def test_provision_and_jurisdiction(self):
+        sources = {
+            "a": {"title": "Flemish government decree of 1 January 2020", "file": "a"},
+            "b": {"title": "Royal decree of 1 January 2010", "file": "b"},
+        }
+        edge = d.scan_passage(ROW, "Overeenkomstig artikel 4 van het koninklijk besluit van 1 januari 2010.")[0]
+        out = d.resolve(edge, {"royal-decree:2010-01-01": {"b"}}, sources,
+                        lambda sid: {("article", "4"): ["p-example"]})
+        self.assertEqual(out["target"]["candidatePassageIds"], ["p-example"])
+        self.assertEqual(out["jurisdictionInteraction"]["type"], "REGIONAL_FEDERAL")
+
+    def test_exact_paragraph_candidate(self):
+        edge = d.scan_passage(ROW, "Overeenkomstig artikel 4 § 2 van de wet van 5 december 1968.")[0]
+        self.assertEqual(edge["targetProvision"], "artikel 4 § 2")
+        sources = {"a": {"file": "a"}, "b": {"file": "b"}}
+        aliases = {"act:1968-12-05": {"b"}}
+        catalog = {("article", "4"): ["p1", "p2"], ("article", "4", "§2"): ["p2"]}
+        target = d.resolve(edge, aliases, sources, lambda sid: catalog)["target"]
+        self.assertEqual(target["candidatePassageIds"], ["p2"])
+        del catalog[("article", "4", "§2")]
+        target = d.resolve(edge, aliases, sources, lambda sid: catalog)["target"]
+        self.assertEqual(target["provisionResolution"], "TARGET_PROVISION_NOT_INDEXED")
+        self.assertEqual(target["candidatePassageIds"], [])
+        target = d.resolve(edge, aliases, sources, lambda sid: None)["target"]
+        self.assertEqual(target["provisionResolution"], "TARGET_PROVISION_INDEX_UNVERIFIED")
+
+    def test_compact_index_snapshot_binding(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            archive = root / "legal-sources"
+            archive.mkdir()
+            path = archive / "a.txt"
+            path.write_text("Art. 4.\n§ 2. Example.\n", encoding="utf-8")
+            source = {"id": "a", "file": "a.txt", "authority": "LEGISLATION",
+                      "status": "VERIFIED", "extraction": "EXTRACTED",
+                      "sha256": d.digest(path.read_bytes())}
+            blocks, _, _ = d.idx.load_source(root, source)
+            rows = d.idx.passages(source, blocks)
+            self.assertTrue(rows)
+            source["passages"] = len(rows)
+            index = root / "docs/legal-knowledge/generated/passages/a.jsonl"
+            index.parent.mkdir(parents=True)
+            index.write_text("\n".join(json.dumps({k: v for k, v in row.items()
+                                                  if k not in d.idx.PASSAGE_DROPPED})
+                                       for row in rows) + "\n", encoding="utf-8")
+            self.assertIsNotNone(d.provision_catalog(root, source))
+            source["passages"] += 1
+            self.assertIsNone(d.provision_catalog(root, source))
+            source["passages"] -= 1
+            path.write_text("Art. 4.\n§ 2. Changed.\n", encoding="utf-8")
+            self.assertIsNone(d.provision_catalog(root, source))
+            source["sha256"] = d.digest(path.read_bytes())
+            self.assertIsNone(d.provision_catalog(root, source))
+            source["extraction"] = "EXTRACTED_WITH_GAPS"
+            self.assertIsNone(d.provision_catalog(root, source))
+
+    def test_explicit_identifiers_and_supported_eli(self):
+        for citation, key in [
+            ("NUMAC : 2013a11134", "numac:2013A11134"),
+            ("CELEX:32016R0679", "celex:32016R0679"),
+            ("CELEX:02004R0883-20190731", "celex:02004R0883-20190731"),
+            ("https://www.ejustice.just.fgov.be/eli/wet/2013/02/28/2013A11134/justel", "numac:2013A11134"),
+            ("https://eur-lex.europa.eu/eli/reg/2016/679/oj/nld", "celex:32016R0679"),
+            ("https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:02004R0883-20190731", "celex:02004R0883-20190731"),
+        ]:
+            with self.subTest(citation=citation):
+                refs = d.identities(citation)
+                self.assertEqual(refs, [(0, len(citation), key)])
+                self.assertEqual(d.scan_passage(ROW, citation)[0]["targetKey"], key)
+        self.assertEqual(d.identities("2013A11134 and 32016R0679"), [])
+        self.assertEqual(d.identities("CELEX:02004R0883"), [])
+        self.assertIsNone(d.publisher_key("https://example.org/eli/reg/2016/679/oj"))
+        self.assertIsNone(d.publisher_key("https://eur-lex.europa.eu/eli/reg/2016/679/unknown"))
+
+    def test_manifest_aliases_keep_versions_and_languages_separate(self):
+        sources = [
+            {"id": sid, "authority": "LEGISLATION", "file": sid, "sha256": sid}
+            for sid in ("original-nl", "original-fr", "consolidated", "stale")
+        ]
+        rows = [dict(s, url=url) for s, url in zip(sources, [
+            "https://eur-lex.europa.eu/eli/reg/2004/883/oj/nld",
+            "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32004R0883",
+            "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:02004R0883-20190731",
+            "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32004R0883",
+        ])]
+        rows[-1]["sha256"] = "changed"
+        aliases = d.alias_index(sources, rows)
+        self.assertEqual(aliases["celex:32004R0883"], {"original-nl", "original-fr"})
+        self.assertEqual(aliases["celex:02004R0883-20190731"], {"consolidated"})
+        edge = d.scan_passage(ROW, "CELEX:32004R0883")[0]
+        self.assertEqual(d.resolve(edge, aliases, {s["id"]: s for s in sources})
+                         ["target"]["resolution"], "UNRESOLVED_SOURCE_IDENTITY")
+        self.assertNotIn("celex:32004R0883", d.alias_index([
+            {"id": "misleading", "authority": "LEGISLATION", "title": "CELEX:32004R0883 amending another act"}
+        ]))
+
+
+class AmendmentImpact(unittest.TestCase):
+    def setUp(self):
+        from legalfactory import amendment_impact as impact
+        self.impact = impact
+        self.old = {"law": {"sha256": "a"*64, "status": "VERIFIED",
+                            "authority": "LEGISLATION", "extraction": "EXTRACTED"}}
+        self.new = {"law": dict(self.old["law"], sha256="b"*64)}
+        self.assessment = {"id": "assessment-1", "propositionId": "p",
+                           "propositionDigest": "d", "dependencyDigests": {"dep": "e"},
+                           "sourceDigests": {"law": "a"*64}}
+        self.catalogs = {"before": {"passages": {"pass": "Art. 4"},
+                                    "articles": {"Art. 4": "old"}},
+                         "after": {"passages": {"new-pass": "Art. 4"},
+                                   "articles": {"Art. 4": "new"}}}
+
+    def classify(self, before=None, after=None, reached=(), signals=None, unscoped=(),
+                 deps=None, missing=False):
+        before = self.old if before is None else before
+        after = self.new if after is None else after
+        return self.impact.classify(
+            self.assessment, "d", {"dep": "e"} if deps is None else deps,
+            before, after, self.impact.changed_sources(before, after), set(reached),
+            signals or {}, set(unscoped), {"law": {"pass"}},
+            lambda side, sid: self.catalogs[side], missing)
+
+    def test_exact_article_changed(self):
+        row = self.classify()
+        self.assertEqual(row["status"], "BOUND_PROVISION_CHANGED")
+        self.assertEqual(row["provisionComparisons"][0]["article"], "Art. 4")
+        self.assertTrue(row["requiresImpactReview"])
+        self.assertFalse(row["authorizesReuse"])
+
+    def test_identical_article_is_not_semantic_equivalence(self):
+        self.catalogs["after"]["articles"]["Art. 4"] = "old"
+        row = self.classify()
+        self.assertEqual(row["status"], "IMPACT_UNCERTAIN")
+        self.assertEqual(row["provisionComparisons"][0]["status"], "IDENTICAL_INDEXED_ARTICLE")
+        self.assertFalse(row["semanticEquivalenceEstablished"])
+
+    def test_removed_or_unverified_provision(self):
+        self.catalogs["after"]["articles"].clear()
+        self.assertIn("PROVISION_REMOVED_OR_RENUMBERED", self.classify()["reasons"])
+        self.catalogs["after"] = None
+        self.assertIn("ARCHIVE_OR_INDEX_UNVERIFIED", self.classify()["reasons"])
+
+    def test_no_drift_and_dependency_drift(self):
+        row = self.classify(after=self.old)
+        self.assertEqual(row["status"], "UNCHANGED_BOUND_INPUTS")
+        self.assertFalse(row["requiresImpactReview"])
+        self.assertFalse(row["authorizesReuse"])
+        row = self.classify(after=self.old, deps={"dep": "different"})
+        self.assertEqual(row["status"], "IMPACT_UNCERTAIN")
+        self.assertIn("DEPENDENCY_DIGEST_CHANGED_OR_MISSING", row["reasons"])
+        self.assertTrue(self.classify(after=self.old, missing=True)["requiresImpactReview"])
+
+    def test_inbound_and_transitive_amendment_with_ambiguous_targets(self):
+        def edge(id_, origin, targets, relation):
+            return {"id": id_, "from": {"sourceId": origin}, "relationship": relation,
+                    "target": {"candidateSourceIds": targets, "sourceId": None},
+                    "targetKey": "example"}
+        report = {"diagnostics": [], "edges": [
+            edge("amend", "new-act", ["law", "other-version"], "TRANSITIONAL"),
+            edge("ref", "dependent", ["law"], "DEFINITION"),
+            edge("cycle", "law", ["dependent"], "EXCEPTION"),
+            edge("next", "indirect", ["dependent"], "ARTICLE_REFERENCE")]}
+        reached, signals, unknown = self.impact.dependency_impact([report], {"new-act"})
+        self.assertEqual(reached, {"new-act", "law", "other-version", "dependent", "indirect"})
+        self.assertEqual(signals["law"], {"amend"})
+        self.assertFalse(unknown)
+        row = self.classify(after=self.old, reached=reached, signals=signals)
+        self.assertEqual(row["status"], "IMPACT_UNCERTAIN")
+        self.assertEqual(row["candidateEdgeIds"], ["amend"])
+        self.assertEqual(self.impact.dependency_impact(
+            [dict(report, edges=list(reversed(report["edges"])))], {"new-act"}),
+            (reached, signals, unknown))
+
+    def test_unscoped_and_counts(self):
+        report = {"edges": [], "diagnostics": [{"sourceId": "new-act", "code": "SOURCE_SCAN_FAILED"}]}
+        _, _, unknown = self.impact.dependency_impact([report], {"new-act"})
+        row = self.classify(after=self.old, unscoped=unknown)
+        self.assertIn("UNSCOPED_CHANGED_LEGISLATIVE_SOURCE", row["reasons"])
+        counts = self.impact.summarize([row, self.classify()])
+        self.assertEqual(counts["distinctPropositions"], 1)
+        self.assertEqual(counts["requiresImpactReviewAssessments"], 2)
+        self.assertEqual(counts["sourceDriftWithDetectedProvisionChange"], 1)
+        self.assertEqual(counts["semanticReuseAuthorizedAssessments"], 0)
+
+
+if __name__ == "__main__":
+    unittest.main()

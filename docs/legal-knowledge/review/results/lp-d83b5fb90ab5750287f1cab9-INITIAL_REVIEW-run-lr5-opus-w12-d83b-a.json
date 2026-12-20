@@ -1,0 +1,808 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-d83b5fb90ab5750287f1cab9",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w12-d83b-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "74f2c97199df39a378eddf0b3d4971076a8b95ce",
+  "startedAt": "2026-12-16T07:01:52Z",
+  "completedAt": "2026-12-16T07:05:58Z",
+  "assigned": [
+    "lk-2661e5c8-284c-4221-b5c9-821a9f479f04",
+    "lk-4f9e9e77-ed06-4b7b-91c6-f600c7b2609e",
+    "lk-5836ab96-944c-4f00-8da7-069544cccaee",
+    "lk-63e7d908-4aab-472d-a92b-fd156b86a1a9",
+    "lk-7775bc63-3f0b-4634-85dd-cd4c66f39246",
+    "lk-ad14ddab-ac00-4ff3-af9f-a121fc88fd63",
+    "lk-c7cd0d76-b5c0-45ad-b238-59490300ef4a",
+    "lk-cceced12-5043-4f13-8c67-58632b23ab63",
+    "lk-d2df6b36-f254-49c8-910c-e4cbe8dfa882",
+    "lk-f0c4e8d9-b254-4b95-8dc0-064b0dfbaa80"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-2661e5c8-284c-4221-b5c9-821a9f479f04",
+      "inputSha256": "3f4fe82ea9497a916c95e9e212052046c7800ec8bf28245c2678caa9964bd7c5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "Every evidence item is the Vlaanderen.be guidance page, while the binding rule is archived and read: art. 79/3, 1° of the 2018 decree (Codex version 1550948 from 16 October 2026, p-d2d85550f04da41c7c3c66ad) limits the construction risk activity to works subject to the art. 30bis, § 7 declaration, and royal-decree-2007-12-27 art. 31 (p-2846003fe10ab52a8ea7e457) disapplies § 7 below EUR 30,000 excl. VAT for a contractor without subcontractor and below EUR 5,000 excl. VAT for a contractor with a single subcontractor. The thresholds are right, but a legal threshold is stated from guidance only; the binding route sits only in limitations.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Lead with art. 79/3, 1° and 3° (p-d2d85550f04da41c7c3c66ad), RD 27 December 2007 art. 31 (p-2846003fe10ab52a8ea7e457) and programme-act-2022-12-26 art. 22, 2° as evidence; keep the page as context. Phrase the rule as: works below these amounts are not a risk activity, so the due-diligence condition of art. 12/4, § 1, second paragraph, 2° does not apply; the written declaration (1°) still does.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "The parcel-delivery tachograph exclusion (art. 79/3, 4°, as amended on 4 September 2026) is a separate, independently amendable rule for another sector. It is not an exception to the construction/cleaning amount threshold, but the record files it under exceptions and the action merges both ('small-works or tachograph cases'). It also has no construction relevance.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Remove the parcel-delivery exclusion and the tachograph wording from action and exceptions; it is covered by the amendment record of the decree of 4 September 2026 or belongs in its own parcel-sector record.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "Timing is empty and the limitations say the commencement of the decree of 4 September 2026 was not found. The Codex metadata give 16 October 2026 for its articles and for the art. 79/3 version that contains the § 7 condition. From 1 January to 15 October 2026 art. 79/3, 1° covered all art. 30bis, § 1, 1° works without an amount threshold (amendment of 24 October 2025, art. 5).",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add timing: threshold applies from 16 October 2026 (Codex version start, publisher metadata); before that, all art. 30bis, § 1, 1° works were risk activities.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2f76486c71fe7b3b3a3dc66e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a238f423b0536478a5aa5230",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-433c767615bfc25c251aabfd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d585e418e35e2c84c2c4023e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef676b2ea64de4f81607ef58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7d5f3c68138073aadf9aa48",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3f4fe82ea9497a916c95e9e212052046c7800ec8bf28245c2678caa9964bd7c5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction works in immovable property in the Flemish Region are risk activities under art. 79/3, 1° of the 2018 decree, so the threshold decides whether a Belgian construction company must apply due diligence to a direct (sub)contractor.",
+        "blind": true
+      },
+      "notes": "Checked against foreign-workers-act-1999 art. 12/4_VLAAMS_GEWEST (current and TOEKOMSTIG RECHT versions), 2018 decree arts. 79/1-79/3 (Codex versions to 16 October 2026), amending decrees of 26 April 2024, 20 December 2024, 24 October 2025, 19 June 2026 and 4 September 2026, RD 27 December 2007 art. 31 and art. 30bis, § 1 of the Act of 27 June 1969."
+    },
+    {
+      "propositionId": "lk-4f9e9e77-ed06-4b7b-91c6-f600c7b2609e",
+      "inputSha256": "086475b18576665b32cd2f01a330fc34f424cf1b14eff29034346c54d387f058",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "The obligation-kind record cites only the guidance page and a news item, though the binding text is archived and read: foreign-workers-act-1999 art. 12/4_VLAAMS_GEWEST, § 1 (version in force since 1 January 2026 and 19 July 2026, p-8c702c801b37e52b62548619 and p-17de30dafa592b7fe1c5fd10) and art. 79/3 of the 2018 decree. Legally these are conditions for escaping criminal punishment for the direct (sub)contractor's offence, not a free-standing duty. The content matches the Act, but the obligation is inferred from guidance and the binding provision is only in limitations.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e8"],
+          "proposedCorrection": "Cite art. 12/4, § 1, second paragraph, 1° and 2° (TOEKOMSTIG RECHT version, now in force) and art. 79/3 as primary evidence. Phrase it as: the principal, contractor or intermediate contractor is not punished for the direct (sub)contractor's infringement if it holds the written declaration and, where that contractor is in a risk sector or activity, applied due diligence. It is still punished on proven prior knowledge. Keep the page as context.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The actor names the principal without the exclusion in art. 12/4, § 1, last paragraph: a natural-person principal who uses a contractor for exclusively private purposes is outside § 1. The exclusion appears only in limitations.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add to actor or exceptions: not a natural-person principal acting for exclusively private purposes (§ 1, last paragraph; § 3 applies instead)."
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitations say neither amending decree is in the archive and that the royal decree setting the amounts was not read. The decree of 19 June 2026 is archived (flemish-foreign-workers-social-inspection-amendment-decree-2026-06-19, art. 2), and so is RD 27 December 2007 art. 31 with the EUR 30,000 / EUR 5,000 amounts.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Update the limitations: cite the archived 19 June 2026 decree and RD 2007 art. 31; only the decree of 27 June 2025 remains unarchived.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9bcaf61a978761fee51a94d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f76486c71fe7b3b3a3dc66e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a238f423b0536478a5aa5230",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-433c767615bfc25c251aabfd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d585e418e35e2c84c2c4023e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef676b2ea64de4f81607ef58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7d5f3c68138073aadf9aa48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f96f22644bdd902bb6d1be4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8048b88b1fe9b1be568ec636",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5daacee392cb0136b01ba6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-417a0569b52892b1dab493fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e1348218fa7fa61b9042e0b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99a7a43b7f2312bb13699388",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish decree of 27 June 2025 amending arts. 12/3 and 12/4 of the Act of 30 April 1999 (not archived as such; read only through the Justel consolidation of foreign-workers-act-1999)"
+      ],
+      "attestation": {
+        "propositionSha256": "086475b18576665b32cd2f01a330fc34f424cf1b14eff29034346c54d387f058",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company acting as principal, main or intermediate contractor in Flanders falls under art. 12/4, § 1 of the Act of 30 April 1999 (Flemish Region) for its direct (sub)contractors.",
+        "blind": true
+      },
+      "notes": "Checked against foreign-workers-act-1999 art. 12/4_VLAAMS_GEWEST (current and TOEKOMSTIG RECHT versions), 2018 decree arts. 79/1-79/3 (Codex versions to 16 October 2026), amending decrees of 26 April 2024, 20 December 2024, 24 October 2025, 19 June 2026 and 4 September 2026, RD 27 December 2007 art. 31 and art. 30bis, § 1 of the Act of 27 June 1969."
+    },
+    {
+      "propositionId": "lk-5836ab96-944c-4f00-8da7-069544cccaee",
+      "inputSha256": "c1346e252671740aed9a6c125d708d3c64bcaf814311590db40e96e3b49f4173",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The title and action state as an obligation that 'missing, clearly forged or invalid documents must be reported', using itsme/eID and RSZ registration. The binding texts (art. 79/2, second paragraph of the 2018 decree, p-72f712f823b504f7509df339; art. 12/4, § 1, sixth paragraph of the Act) cover only data still missing after a request to the direct (sub)contractor; the Act requires immediate notice. Forged or invalid documents, the identification method, the ban on a social service provider reporting and the PDF route come only from the guidance page and a news item. Guidance is stated as law.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e7"],
+          "proposedCorrection": "Limit the operative claim to the binding duty: report data still missing after the request, immediately (art. 12/4, § 1, sixth paragraph) and via the Flemish Social Inspection's electronic desk (art. 79/2, second paragraph), as a condition of the due-diligence exoneration. Cite those passages and mark forged or invalid documents, desk identification, access rights and the foreign-enterprise PDF route as guidance-only practice in limitations. Or merge into the art. 79/2 record lk-63e7d908.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record combines the reporting duty, the procedure to access the desk (user rights, itsme/eID, RSZ registration), a restriction on representation by a social service provider and a separate route for foreign enterprises without a KBO number. These are independently changeable, mostly operational guidance elements with different triggers.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Keep one rule (the report when data stay missing). Move desk access and the foreign-enterprise route to guidance or operational notes, or to separate guidance-labelled records.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "Timing is empty although art. 12/4, § 1, sixth paragraph requires the inspectors to be informed 'onmiddellijk' (immediately).",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add timing: immediately after the direct (sub)contractor fails to respond to the request."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f96f22644bdd902bb6d1be4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8048b88b1fe9b1be568ec636",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5daacee392cb0136b01ba6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f490490bb2da9a05d175ca11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-417a0569b52892b1dab493fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e1348218fa7fa61b9042e0b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99a7a43b7f2312bb13699388",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c1346e252671740aed9a6c125d708d3c64bcaf814311590db40e96e3b49f4173",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies using direct (sub)contractors in the Flemish construction risk activity rely on this reporting step to complete the due-diligence condition.",
+        "blind": true
+      },
+      "notes": "Checked against foreign-workers-act-1999 art. 12/4_VLAAMS_GEWEST (current and TOEKOMSTIG RECHT versions), 2018 decree arts. 79/1-79/3 (Codex versions to 16 October 2026), amending decrees of 26 April 2024, 20 December 2024, 24 October 2025, 19 June 2026 and 4 September 2026, RD 27 December 2007 art. 31 and art. 30bis, § 1 of the Act of 27 June 1969."
+    },
+    {
+      "propositionId": "lk-63e7d908-4aab-472d-a92b-fd156b86a1a9",
+      "inputSha256": "960d093b6fb56b1f884680b0f99e6e7601056d3746cc62ad7600476493f9a514",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. 79/2 is phrased imperatively but implements the due-diligence condition of art. 12/4, § 1, second paragraph, 2° (art. 79/1 opens with 'Om aan te tonen dat de voorwaarde ... is vervuld'). The record could say that failure means losing the exoneration rather than a separately sanctioned duty, unless a separate sanction is identified.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add one sentence: the steps implement the due-diligence condition for exoneration under art. 12/4, § 1 of the Act."
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Natural-person principals acting for exclusively private purposes are outside art. 12/4, § 1 (last paragraph). The risk-activity scope also depends on the art. 79/3 thresholds from 16 October 2026.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Mention both in actor or limitations."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-24c93b949bf46e1220630434",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72f712f823b504f7509df339",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee3570c683f925fa933305e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4f291f190a193d62d74858cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ff8ba31df6de1d43363d572",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df35b6ce57769d8b2c0785d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-93b5afb094bb53ead2422728",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-51bf827e066fae7a8796759e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish decree of 27 June 2025 amending arts. 12/3 and 12/4 of the Act of 30 April 1999 (not archived as such; read only through the Justel consolidation of foreign-workers-act-1999)"
+      ],
+      "attestation": {
+        "propositionSha256": "960d093b6fb56b1f884680b0f99e6e7601056d3746cc62ad7600476493f9a514",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies appointing direct (sub)contractors in the Flemish construction risk activity apply art. 79/2 to meet the due-diligence condition.",
+        "blind": true
+      },
+      "notes": "Checked against foreign-workers-act-1999 art. 12/4_VLAAMS_GEWEST (current and TOEKOMSTIG RECHT versions), 2018 decree arts. 79/1-79/3 (Codex versions to 16 October 2026), amending decrees of 26 April 2024, 20 December 2024, 24 October 2025, 19 June 2026 and 4 September 2026, RD 27 December 2007 art. 31 and art. 30bis, § 1 of the Act of 27 June 1969."
+    },
+    {
+      "propositionId": "lk-7775bc63-3f0b-4634-85dd-cd4c66f39246",
+      "inputSha256": "26eb5fcac8df9dd02845599d89c181c8f0fff8225a0ae24b1e3d607ab85870cf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The conditions entry is the preamble's rationale (motivation), not an operative condition.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Move the rationale to limitations or notes, labelled as motivation."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The amounts are archived: RD 27 December 2007 art. 31 (p-2846003fe10ab52a8ea7e457) disapplies art. 30bis, § 7 below EUR 30,000 excl. VAT for a contractor without subcontractor and below EUR 5,000 excl. VAT with a single subcontractor.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Replace 'not read' with a reference to RD 2007 art. 31 (Justel copy dated 18 February 2026)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9947f33c55b16efd6543dbf0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3bf9b0d4b847b8a67d89ca2b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb433e28e1afc5f13f6b8593",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c799f37a2e86833777f1ccb",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "26eb5fcac8df9dd02845599d89c181c8f0fff8225a0ae24b1e3d607ab85870cf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The amendment narrows the construction risk activity for Flemish due diligence to works subject to the declaration of works, which decides whether a construction company must apply due diligence.",
+        "blind": true
+      },
+      "notes": "Checked against foreign-workers-act-1999 art. 12/4_VLAAMS_GEWEST (current and TOEKOMSTIG RECHT versions), 2018 decree arts. 79/1-79/3 (Codex versions to 16 October 2026), amending decrees of 26 April 2024, 20 December 2024, 24 October 2025, 19 June 2026 and 4 September 2026, RD 27 December 2007 art. 31 and art. 30bis, § 1 of the Act of 27 June 1969."
+    },
+    {
+      "propositionId": "lk-ad14ddab-ac00-4ff3-af9f-a121fc88fd63",
+      "inputSha256": "a6f9e5ecdbf02730f63d64892869fa2e856120db02f62c08c09507165066d68b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The preamble (e5) says the decree of 27 June 2025 limited due diligence to risk sectors and extended it to the professional principal; this government decree only aligned arts. 79/1-79/2 (art. 3, p-4f291f190a193d62d74858cf) and listed the sectors (art. 5). The title reads as if the government decree made the policy change itself.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Retitle, e.g. 'implements the limitation to risk sectors and the inclusion of the professional principal (decree of 27 June 2025) and lists the risk sectors in art. 79/3'. Cite the art. 3 amendments to art. 79/1."
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The two conditions entries (two-year evaluation; changes to data supply and reporting) are not conditions of the rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e6"],
+          "proposedCorrection": "Move them to limitations or notes."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1ff8ba31df6de1d43363d572",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df35b6ce57769d8b2c0785d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24e2c76e5a7c6a910761d0bf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-93b5afb094bb53ead2422728",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-51bf827e066fae7a8796759e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish decree of 27 June 2025 amending arts. 12/3 and 12/4 of the Act of 30 April 1999 (not archived as such; read only through the Justel consolidation of foreign-workers-act-1999)"
+      ],
+      "attestation": {
+        "propositionSha256": "a6f9e5ecdbf02730f63d64892869fa2e856120db02f62c08c09507165066d68b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The decree defined construction works (art. 30bis, § 1, 1°) as a Flemish due-diligence risk sector from 1 January 2026, directly affecting construction companies.",
+        "blind": true
+      },
+      "notes": "Checked against foreign-workers-act-1999 art. 12/4_VLAAMS_GEWEST (current and TOEKOMSTIG RECHT versions), 2018 decree arts. 79/1-79/3 (Codex versions to 16 October 2026), amending decrees of 26 April 2024, 20 December 2024, 24 October 2025, 19 June 2026 and 4 September 2026, RD 27 December 2007 art. 31 and art. 30bis, § 1 of the Act of 27 June 1969."
+    },
+    {
+      "propositionId": "lk-c7cd0d76-b5c0-45ad-b238-59490300ef4a",
+      "inputSha256": "12f628e6095232be9103576733455575f74bd3bbc429c6b88ccc8881566ea23f",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "The liability rules are stated from the guidance page only, though the binding text is archived and read: art. 12/4_VLAAMS_GEWEST, § 1 (direct (sub)contractor; still punished on proven prior knowledge), § 2 (indirect subcontractor: only on proven prior knowledge) and § 3 (private natural-person principal) in the version in force (p-8c702c801b37e52b62548619, p-17de30dafa592b7fe1c5fd10). The legal consequence is criminal punishment (prison of six months to three years and/or a fine of EUR 600-6,000 per foreign national, capped at 100 times), not civil 'liability' as the page puts it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Cite art. 12/4, §§ 1-3 as evidence and state the consequence as punishability under those paragraphs; keep the page as context.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record joins three independently amendable rules with different triggers: (a) punishment on proven prior knowledge whatever the role (§ 1, seventh paragraph; § 2); (b) the indirect-subcontractor rule (§ 2); (c) the direct-link exposure, which repeats lk-4f9e9e77. It also carries the private-principal regime (§ 3) as an exception.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Split into: the indirect-link rule (§ 2, knowledge only), the private natural-person principal rule (§ 3 with § 1, last paragraph, limited to exclusively private purposes and to its own contractor), and drop the direct-link part in favour of lk-4f9e9e77.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The binding exception covers a natural-person principal who uses a contractor for exclusively private purposes (§ 1, last paragraph; § 3), not every 'non-professional' natural person.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Use the statutory wording."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-37f8b49758cc49080abc85b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9bcaf61a978761fee51a94d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f76486c71fe7b3b3a3dc66e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-343c942157cccce7dcb8b0ab",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish decree of 27 June 2025 amending arts. 12/3 and 12/4 of the Act of 30 April 1999 (not archived as such; read only through the Justel consolidation of foreign-workers-act-1999)"
+      ],
+      "attestation": {
+        "propositionSha256": "12f628e6095232be9103576733455575f74bd3bbc429c6b88ccc8881566ea23f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company acting as principal, main or intermediate contractor in a Flemish chain is directly addressed by art. 12/4 §§ 1-3 of the Act of 30 April 1999 (Flemish Region).",
+        "blind": true
+      },
+      "notes": "Checked against foreign-workers-act-1999 art. 12/4_VLAAMS_GEWEST (current and TOEKOMSTIG RECHT versions), 2018 decree arts. 79/1-79/3 (Codex versions to 16 October 2026), amending decrees of 26 April 2024, 20 December 2024, 24 October 2025, 19 June 2026 and 4 September 2026, RD 27 December 2007 art. 31 and art. 30bis, § 1 of the Act of 27 June 1969."
+    },
+    {
+      "propositionId": "lk-cceced12-5043-4f13-8c67-58632b23ab63",
+      "inputSha256": "06f2d68d328962c36f5eaa7971ea650da2f899e8607c1a3fed6ec20d240f71cd",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record is of kind deadline and its title says the tolerance period ended on 1 July 2026, 'after which sanctions can be imposed'. The tolerance period is enforcement policy in a news item; no archived legal text provides it. Under the binding texts, art. 12/4 as replaced (written declaration and due diligence; decree of 27 October 2023 art. 6, with commencement 1 January 2026 under the amended art. 2 of the decree of 26 April 2024; decree of 27 June 2025, noted in force 1 January 2026) has applied with its penalties since 1 January 2026. Presenting 1 July 2026 as a legal deadline states guidance as law and implies that no infringement was punishable before it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e4"],
+          "proposedCorrection": "Make the legal commencement (1 January 2026, binding evidence: flemish-foreign-workers-amendment-2024-12-20 art. 1 and the 2024 Gazette art. 2) the operative timing. Record the tolerance period only as the administration's announced enforcement practice (not law), and do not describe sanctions as legally unavailable before 1 July 2026.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "The limitations say neither amending decree is archived. The decree of 19 June 2026 is archived (flemish-foreign-workers-social-inspection-amendment-decree-2026-06-19). The actor's sector list also predates the narrowing of the construction risk activity from 16 October 2026 (decree of 4 September 2026).",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Update the limitations and mention the 16 October 2026 narrowing.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-417a0569b52892b1dab493fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e1348218fa7fa61b9042e0b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99a7a43b7f2312bb13699388",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-941ec891cf6f6f2b3df6a34b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish decree of 27 June 2025 amending arts. 12/3 and 12/4 of the Act of 30 April 1999 (not archived as such; read only through the Justel consolidation of foreign-workers-act-1999)"
+      ],
+      "attestation": {
+        "propositionSha256": "06f2d68d328962c36f5eaa7971ea650da2f899e8607c1a3fed6ec20d240f71cd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies working with (sub)contractors in Flanders are subject to the Flemish chain-liability rules whose commencement and enforcement date the record describes.",
+        "blind": true
+      },
+      "notes": "Checked against foreign-workers-act-1999 art. 12/4_VLAAMS_GEWEST (current and TOEKOMSTIG RECHT versions), 2018 decree arts. 79/1-79/3 (Codex versions to 16 October 2026), amending decrees of 26 April 2024, 20 December 2024, 24 October 2025, 19 June 2026 and 4 September 2026, RD 27 December 2007 art. 31 and art. 30bis, § 1 of the Act of 27 June 1969."
+    },
+    {
+      "propositionId": "lk-d2df6b36-f254-49c8-910c-e4cbe8dfa882",
+      "inputSha256": "88109c432c6eaf3c4ea1549715704330762754798703e3e6671b644af4e86bf3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action says the date was replaced 'before that date arrived'. The decree of 20 December 2024 states its own commencement as 31 December 2024, but Codex metadata give its Gazette publication as 10 January 2025 (BSDatum), after 1 January 2025. The retroactive effect for 1-9 January 2025 is not addressed.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9", "e10"],
+          "proposedCorrection": "Say: postponed by a decree dated 20 December 2024 and stated to take effect on 31 December 2024, published on 10 January 2025. The 1-9 January 2025 position is unsettled and historical."
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The Justel annotation discrepancy is a source note, not an exception to the commencement rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Move it to limitations."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cff6e523b84a916ed8bdb3dd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-94695c74fea9c5629d42f6c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e17a667ea6a931b334f1d51f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8095ef04504b79054e1ff000",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4850a00d0dfa9caa77eaaab2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-386eb0535ffd1a70e846ea91",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7cced9f068becbbf3c6c634d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-466ae65c68eba9c12bcd3c72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-548b2ce54fac4d2c47aa8152",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac4635f9c9cf11d58d29efa7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c702c801b37e52b62548619",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17de30dafa592b7fe1c5fd10",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79f0f7668a59f1d4c16af349",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dfcdc5f09b1e6b0f24f24440",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3650ac01364fd62518bbbc8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4cb7e19a25de7e73d296a709",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9bd465e8d6ac9df0f73e5c74",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f55da3ffd7c936379c4113ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4772b98c8efc917e6930d370",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84d487f67eab8f1fb546a962",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c7a94324071413467302c5e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd93c4d1190dfdc98c4752b3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "88109c432c6eaf3c4ea1549715704330762754798703e3e6671b644af4e86bf3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The commencement of the Flemish due-diligence condition decides from when construction contractors in Flemish chains had to meet it.",
+        "blind": true
+      },
+      "notes": "Checked against foreign-workers-act-1999 art. 12/4_VLAAMS_GEWEST (current and TOEKOMSTIG RECHT versions), 2018 decree arts. 79/1-79/3 (Codex versions to 16 October 2026), amending decrees of 26 April 2024, 20 December 2024, 24 October 2025, 19 June 2026 and 4 September 2026, RD 27 December 2007 art. 31 and art. 30bis, § 1 of the Act of 27 June 1969."
+    },
+    {
+      "propositionId": "lk-f0c4e8d9-b254-4b95-8dc0-064b0dfbaa80",
+      "inputSha256": "4bb602960ed016b1393d86d94c88dbabad6aab87e83998f32aea6a8e5b4585cc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-996932aeb8594ca30626d756",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cff6e523b84a916ed8bdb3dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94695c74fea9c5629d42f6c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e17a667ea6a931b334f1d51f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4bb602960ed016b1393d86d94c88dbabad6aab87e83998f32aea6a8e5b4585cc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical wording of the data-supply rules for contractors and intermediate contractors, which covered construction subcontracting; it is clearly marked as superseded from its first day.",
+        "blind": true
+      },
+      "notes": "Checked against foreign-workers-act-1999 art. 12/4_VLAAMS_GEWEST (current and TOEKOMSTIG RECHT versions), 2018 decree arts. 79/1-79/3 (Codex versions to 16 October 2026), amending decrees of 26 April 2024, 20 December 2024, 24 October 2025, 19 June 2026 and 4 September 2026, RD 27 December 2007 art. 31 and art. 30bis, § 1 of the Act of 27 June 1969."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 11.1,
+      "detail": "run once by the orchestrator at 74f2c97199df39a378eddf0b3d4971076a8b95ce for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.5,
+      "detail": "run once by the orchestrator at 74f2c97199df39a378eddf0b3d4971076a8b95ce for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

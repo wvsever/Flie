@@ -1,0 +1,503 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-d86f88c9f113c553210905c3",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w16-d86f-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "5d53cacf2fbde0de775ac92ea3991a8c1c8b3214",
+  "startedAt": "2026-12-16T14:04:43Z",
+  "completedAt": "2026-12-16T14:05:59Z",
+  "assigned": [
+    "lk-d9283f61-0c9d-4ad2-91b5-ade8b4e1000b",
+    "lk-e0982a4d-0c9d-4ad2-91b5-ade8b4e10009",
+    "lk-e24c7a19-a37b-4ce2-9d81-b6c21f3a0006",
+    "lk-e731b69a-e25a-4b13-8c40-8df9b31c000f",
+    "lk-e9a1d3c7-e4b7-4a2d-9f31-c1b8d7a2000a",
+    "lk-e9b302f1-a16b-46c8-8d3f-7c9e24b10008",
+    "lk-f2be4a58-a39d-4c72-9b56-8e21d4f9a013",
+    "lk-f4c7a61d-e31c-46a9-8db7-d31a6f2c0006",
+    "lk-f71d2c8a-c7b1-48d3-9a2e-b7c1d9a30005",
+    "lk-f8b2e61c-e31c-46a9-8db7-d31a6f2c000b"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-d9283f61-0c9d-4ad2-91b5-ade8b4e1000b",
+      "inputSha256": "4420c030092a7197dd38cb943a79d1a5dedc3e24fb400dbd66e9b81056aa6e4b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Article 12(5) second sentence ('Op het etiket is duidelijk aangegeven dat het schuim of vooraf gemengde polyol gefluoreerde broeikasgassen bevat') is a mandatory label element and is present verbatim in the archived HTML and in cited passage p-c435cb474bc7423307c85687; the action omits it, so the label content stated is incomplete, and e2's 'die informatie' covers that statement too.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Quote the second sentence of Article 12(5) as new evidence and add to the action that the label must clearly state that the foam or pre-blended polyol contains fluorinated greenhouse gases; for foam panels and laminated boards all of this information must appear clearly and indelibly on the panels or boards.",
+          "rootCause": "EXTRACTION"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The limitation saying the sentence could not be quoted from the extracted passage is wrong: it is in passage p-c435cb474bc7423307c85687.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Remove the limitation once the sentence is quoted.",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Article 12(16) also requires the Article 12(5) information in product manuals (and in advertising for GWP 150 or more); a separate record or limitation note would help.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Mention Article 12(16) as a related separate obligation."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2ac496983029ac0ca5674d0f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c435cb474bc7423307c85687",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f0fca0f4b54f5ff5442746b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4950824e32a38882a68b9c0c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-746bc4119f4312cbc71dfbb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b417e7a7994f83a2f9fc73a9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amending, delegated or implementing acts to Regulation (EU) 2024/573 adopted after the archived consolidation of 20 February 2024 (none archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "4420c030092a7197dd38cb943a79d1a5dedc3e24fb400dbd66e9b81056aa6e4b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Regulation (EU) 2024/573 applies directly in Belgium; relevance to a construction/HVAC company depends on whether it places on the market, supplies, installs or operates the covered products.",
+        "blind": true
+      },
+      "notes": "Art. 12(5) correctly quoted but the mandatory 'contains F-gases' statement is omitted although present in the archived passage."
+    },
+    {
+      "propositionId": "lk-e0982a4d-0c9d-4ad2-91b5-ade8b4e10009",
+      "inputSha256": "8e945603edb764bd3149751bdc70352d13546ebdbcce60d34a0e4c6353c49fcf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The actor is a product, not a person; Article 12(3) last subparagraph is passive and names no responsible party.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that the provision does not name the responsible party (in practice the person who retrofits and changes the gas) and that the products concerned are those listed in Article 12(1)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5f7515f155a04f1275352373",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ac496983029ac0ca5674d0f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c435cb474bc7423307c85687",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amending, delegated or implementing acts to Regulation (EU) 2024/573 adopted after the archived consolidation of 20 February 2024 (none archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "8e945603edb764bd3149751bdc70352d13546ebdbcce60d34a0e4c6353c49fcf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Regulation (EU) 2024/573 applies directly in Belgium; relevance to a construction/HVAC company depends on whether it places on the market, supplies, installs or operates the covered products.",
+        "blind": true
+      },
+      "notes": "Art. 12(3) last subparagraph correctly stated."
+    },
+    {
+      "propositionId": "lk-e24c7a19-a37b-4ce2-9d81-b6c21f3a0006",
+      "inputSha256": "937242c7ea135f01ab1dbfa757ac3c3c041c8499548a94d88fe83f77562e3eeb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Annex IV footnote (1) treats fixed heat pumps and double-duct air conditioners as split (category 9); the prohibition itself flows from Article 11(1), which is not cited.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Cite Article 11(1) as the prohibition and mention the footnote on category 9 scope."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-010a59e2abf22e1aefe376c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-751c2ba6c5c0a785af812f11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-140fd374db944886d9764c84",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amending, delegated or implementing acts to Regulation (EU) 2024/573 adopted after the archived consolidation of 20 February 2024 (none archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "937242c7ea135f01ab1dbfa757ac3c3c041c8499548a94d88fe83f77562e3eeb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Regulation (EU) 2024/573 applies directly in Belgium; relevance to a construction/HVAC company depends on whether it places on the market, supplies, installs or operates the covered products.",
+        "blind": true
+      },
+      "notes": "Annex IV point 9(c), 1 January 2029, matches the consolidated text."
+    },
+    {
+      "propositionId": "lk-e731b69a-e25a-4b13-8c40-8df9b31c000f",
+      "inputSha256": "594ec08f2324830f6e7f6f3d71491fb563dc7fca865c659b7e74f9aa22f64960",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-914440b6dda2ae9adfd58536",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72af2cdf20072e9576b288ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d86417ec4d5d718aa243d0c4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amending, delegated or implementing acts to Regulation (EU) 2024/573 adopted after the archived consolidation of 20 February 2024 (none archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "594ec08f2324830f6e7f6f3d71491fb563dc7fca865c659b7e74f9aa22f64960",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Regulation (EU) 2024/573 applies directly in Belgium; relevance to a construction/HVAC company depends on whether it places on the market, supplies, installs or operates the covered products.",
+        "blind": true
+      },
+      "notes": "Art. 11(1) second subparagraph with its three cumulative no-increase conditions correctly stated."
+    },
+    {
+      "propositionId": "lk-e9a1d3c7-e4b7-4a2d-9f31-c1b8d7a2000a",
+      "inputSha256": "7f8ae3a0e292ba295a5194c63b961d2ad35da5995932cbbb6f51ed39a627922f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "'future general prohibition as of 13 December 2026' is a dated status note that will become stale; the operative date is 1 January 2028.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Keep only 'From 1 January 2028'."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-497598a68edaaeee9122ed45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f035e43d85fcbd96c49bcc2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-007e898595e952ff18898ec2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amending, delegated or implementing acts to Regulation (EU) 2024/573 adopted after the archived consolidation of 20 February 2024 (none archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "7f8ae3a0e292ba295a5194c63b961d2ad35da5995932cbbb6f51ed39a627922f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Regulation (EU) 2024/573 applies directly in Belgium; relevance to a construction/HVAC company depends on whether it places on the market, supplies, installs or operates the covered products.",
+        "blind": true
+      },
+      "notes": "Art. 25(1),(3)-(5) correctly stated; derogations kept with the rule they qualify."
+    },
+    {
+      "propositionId": "lk-e9b302f1-a16b-46c8-8d3f-7c9e24b10008",
+      "inputSha256": "7f645b6505da64f64d965a880ef52df0a028677dc75b00634af5e742fd218a7c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0544b893f398c4d415cb59fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef8ef78537b4c0dc2cbb41c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-84e47be6a96f0374bd860480",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amending, delegated or implementing acts to Regulation (EU) 2024/573 adopted after the archived consolidation of 20 February 2024 (none archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "7f645b6505da64f64d965a880ef52df0a028677dc75b00634af5e742fd218a7c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Regulation (EU) 2024/573 applies directly in Belgium; relevance to a construction/HVAC company depends on whether it places on the market, supplies, installs or operates the covered products.",
+        "blind": true
+      },
+      "notes": "Art. 13(16) correctly stated; Art. 13(17) notification is a separate rule."
+    },
+    {
+      "propositionId": "lk-f2be4a58-a39d-4c72-9b56-8e21d4f9a013",
+      "inputSha256": "3a166c379312865ecb70ec8ce7e67bf0e68f2118fd70a2ca3f3a2f2137816293",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Annex VI qualifies the weighted-average formula: mass contribution with a tolerance of +/- 1 %, a default GWP of 0 for substances not listed in the annex, and only emissive components performing broadly the same function are relevant to the calculation. Without these, a calculation following the record can include non-emissive or unlisted components with invented GWP values and give a wrong result.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add, quoting p-e518f234a01eae22fa00e0f9, that % is the weight contribution with a +/- 1 % tolerance, that the Annex VI table gives GWP values of listed non-fluorinated substances and the default value 0 applies to other substances not in the annex, and that only emissive components that broadly perform the same function are relevant.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a78c1685ac2239c6e6427d12",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e518f234a01eae22fa00e0f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2286bc285d1013bedd6b7b35",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amending, delegated or implementing acts to Regulation (EU) 2024/573 adopted after the archived consolidation of 20 February 2024 (none archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "3a166c379312865ecb70ec8ce7e67bf0e68f2118fd70a2ca3f3a2f2137816293",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Regulation (EU) 2024/573 applies directly in Belgium; relevance to a construction/HVAC company depends on whether it places on the market, supplies, installs or operates the covered products.",
+        "blind": true
+      },
+      "notes": "Core formula right but Annex VI qualifiers omitted."
+    },
+    {
+      "propositionId": "lk-f4c7a61d-e31c-46a9-8db7-d31a6f2c0006",
+      "inputSha256": "18680a78871f505fdcb86bdcea974b6257e60aa0f2b7994038be66895e836c6c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e8c5f27562e6df05f06534a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-010a59e2abf22e1aefe376c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-751c2ba6c5c0a785af812f11",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amending, delegated or implementing acts to Regulation (EU) 2024/573 adopted after the archived consolidation of 20 February 2024 (none archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "18680a78871f505fdcb86bdcea974b6257e60aa0f2b7994038be66895e836c6c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Regulation (EU) 2024/573 applies directly in Belgium; relevance to a construction/HVAC company depends on whether it places on the market, supplies, installs or operates the covered products.",
+        "blind": true
+      },
+      "notes": "Annex IV point 7(c), 1 January 2032, matches."
+    },
+    {
+      "propositionId": "lk-f71d2c8a-c7b1-48d3-9a2e-b7c1d9a30005",
+      "inputSha256": "747ba17c3366c46e0debb6c31b375a675b631d508144fad72c575ab52c4fe818",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4950824e32a38882a68b9c0c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-746bc4119f4312cbc71dfbb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b417e7a7994f83a2f9fc73a9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amending, delegated or implementing acts to Regulation (EU) 2024/573 adopted after the archived consolidation of 20 February 2024 (none archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "747ba17c3366c46e0debb6c31b375a675b631d508144fad72c575ab52c4fe818",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Regulation (EU) 2024/573 applies directly in Belgium; relevance to a construction/HVAC company depends on whether it places on the market, supplies, installs or operates the covered products.",
+        "blind": true
+      },
+      "notes": "Art. 3(3) definition verbatim."
+    },
+    {
+      "propositionId": "lk-f8b2e61c-e31c-46a9-8db7-d31a6f2c000b",
+      "inputSha256": "18d8dec33cb358202adb0f0fa9c1c9b572e26771b1bfc013c4aefa9ac9f67836",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Point 8(e) covers self-contained equipment other than chillers and other than that in points 8(a)-(d) (in practice above 50 kW); the record does not say so.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add that point 8 excludes chillers and point (e) covers equipment not in points (a)-(d)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e8c5f27562e6df05f06534a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-010a59e2abf22e1aefe376c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-751c2ba6c5c0a785af812f11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-914440b6dda2ae9adfd58536",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72af2cdf20072e9576b288ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d86417ec4d5d718aa243d0c4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amending, delegated or implementing acts to Regulation (EU) 2024/573 adopted after the archived consolidation of 20 February 2024 (none archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "18d8dec33cb358202adb0f0fa9c1c9b572e26771b1bfc013c4aefa9ac9f67836",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Regulation (EU) 2024/573 applies directly in Belgium; relevance to a construction/HVAC company depends on whether it places on the market, supplies, installs or operates the covered products.",
+        "blind": true
+      },
+      "notes": "Art. 11(1)/(2) with Annex IV point 8(e), 1 January 2030, and the 750 safety ceiling correctly stated."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.7,
+      "detail": "run once by the orchestrator at 5d53cacf2fbde0de775ac92ea3991a8c1c8b3214 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.3,
+      "detail": "run once by the orchestrator at 5d53cacf2fbde0de775ac92ea3991a8c1c8b3214 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 17
+  }
+}

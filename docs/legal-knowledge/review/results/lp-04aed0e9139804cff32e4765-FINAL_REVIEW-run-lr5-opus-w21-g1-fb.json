@@ -1,0 +1,580 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-04aed0e9139804cff32e4765",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w21-g1-fb",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "e965518c01474d920a262622a53b622103ebd78e",
+  "startedAt": "2026-12-16T21:53:51Z",
+  "completedAt": "2026-12-16T21:56:59Z",
+  "assigned": [
+    "lk-690f254e-cdec-424f-aa1d-c1a61849b3f5",
+    "lk-944c1352-d9b8-4010-977c-fce0a8ebe086",
+    "lk-ea6567a9-d93c-44e8-9111-2b61635fc5bf",
+    "lk-6690c8fa-1994-48f7-abd7-74be22a8134f",
+    "lk-d22378bb-cc9b-4783-9e04-b51919e8763d",
+    "lk-c20d0686-24cb-421b-9c76-8a520382fdf7",
+    "lk-f917b531-6442-4c6f-a007-c8a25908ba22",
+    "lk-e89f4232-c7f8-4d2d-b328-593159a9bf43",
+    "lk-14b85e41-31ef-49e9-80cd-d3f2529c6d4a",
+    "lk-c13240a5-bc6e-4839-8d61-713637ed4d37"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-690f254e-cdec-424f-aa1d-c1a61849b3f5",
+      "inputSha256": "881e7b73eb0b3759e72497b884597cecc513557a38cec937ae063cc64f910472",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The record states the impact-report duty for every annex B (not annex A) permit application with an empty exceptions array and no link, but art. 205 § 2 of the same Code exempts the permit application from the impact-assessment formalities where the planning certificate application was already subject to an impact assessment and the permit application, filed within the art. 204 two-year period, matches the certificate or departs from it only on aspects outside annexes A and B (counter-exception: changes falling under annex B require a report under arts. 175/15 and following). This exemption is stated in the active record lk-50472125, which is neither linked nor mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add an exception: under art. 205 § 2 the permit application is exempt from the impact-report formalities where the certificate application was subject to an impact assessment and the permit application, filed within the art. 204 period, matches the certificate or departs only on aspects outside annexes A and B; a change within annex B still requires a report under arts. 175/15 and following. Quote art. 205 § 2 (passage p-b431338dee4f067749534853) and add an EXCEPTION_TO/DEPENDS_ON link to lk-50472125.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/4",
+          "explanation": "The limitation says art. 197/19 is not in the extracted passages and its effect on annex B projects stays unknown, but art. 197/19 is in the archived consolidation (passage p-854df7ed0e3b3575aea4aa98); its § 2 states that chapter III of title IV (which contains art. 175/16) applies to the chapter IIIter renewable-energy applications insofar as chapter IIIter does not expressly provide otherwise, and arts. 197/20 to 197/22 do not set aside the impact report.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace the unknown with: art. 197/19 § 2 keeps chapter III of title IV, including art. 175/16, applicable to renewable-energy-only applications except where chapter IIIter provides otherwise; arts. 197/20 to 197/22 do not remove the impact report.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f7e96d9b8bc4728a3abe8db6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6cdfd03d113dd56f0741a8c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43dfc1cd6c442368cb33d0c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f073a4c4e5acbc039aa5e86",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-94306c5774933b0c6503dfae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d1af81072f7a12b6fe5693c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f48f3c2f1b6257a58dd0d3fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9be592589690f944d17368e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French text of the Brussels Planning Code (CoBAT), equally authentic, not archived",
+        "Brussels Government decree of 9 July 2026 (BESL 2026-07-09/28) amending the CoBAT, not archived separately (its insertions read in the consolidation)"
+      ],
+      "attestation": {
+        "propositionSha256": "881e7b73eb0b3759e72497b884597cecc513557a38cec937ae063cc64f910472",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Brussels construction company can be the permit applicant for an annex B project or supply the site data the report needs.",
+        "blind": true
+      },
+      "notes": "Nine elements, art. 175/15 scope, art. 175/17 check and art. 300, 18° verified against the archived consolidation (updated to 27 October 2026). Blocking: art. 205 § 2 exemption missing."
+    },
+    {
+      "propositionId": "lk-944c1352-d9b8-4010-977c-fce0a8ebe086",
+      "inputSha256": "5f5829afd2850bb74953592f56054b38eb441e8559c8f24e001d91e16a7380cc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/timing/2",
+          "explanation": "Counting the paragraphs of art. 175/16 in the usual way (the 1° to 9° list is part of the first paragraph), the fourth paragraph from which the 2026 renewable-energy rule derogates is the paragraph allowing later requests for additional information ('Het feit dat ... belet ... niet'), not the scoping-opinion paragraph as the limitation assumes. The timing item stating that the opinion does not prevent later requests is therefore unqualified for renewable-energy-only projects. The exception text itself quotes the derogation correctly, so this is not blocking.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Qualify the later-request timing item: except, from 20 August 2026, for a project concerning only renewable energy, where the scope and level of detail of the information cannot be widened after the opinion (art. 175/16, fifth paragraph, derogating from the fourth); correct the limitation on paragraph counting accordingly.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f7e96d9b8bc4728a3abe8db6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6cdfd03d113dd56f0741a8c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43dfc1cd6c442368cb33d0c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f073a4c4e5acbc039aa5e86",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-690f254e-cdec-424f-aa1d-c1a61849b3f5": "881e7b73eb0b3759e72497b884597cecc513557a38cec937ae063cc64f910472"
+      },
+      "unreadSources": [
+        "French text of the Brussels Planning Code (CoBAT), equally authentic, not archived",
+        "Brussels Government decree of 9 July 2026 (BESL 2026-07-09/28) amending the CoBAT, not archived separately (its insertions read in the consolidation)"
+      ],
+      "attestation": {
+        "propositionSha256": "5f5829afd2850bb74953592f56054b38eb441e8559c8f24e001d91e16a7380cc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company acting as applicant for an annex B project may use the optional scoping opinion.",
+        "blind": true
+      },
+      "notes": "Thirty/forty-five days, fallback on the administration's opinion and the BESL 2026-07-09/28 derogation (in force 20 August 2026) verified. DEPENDS_ON lk-690f254e digest bound."
+    },
+    {
+      "propositionId": "lk-ea6567a9-d93c-44e8-9111-2b61635fc5bf",
+      "inputSha256": "96c78056d99e398dcf8eb399f238fdae4c41bdb9e975d43250d511ed14da00cd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Art. 301 names judicial police officers only as already competent ('Behalve de ambtenaren van gerechtelijke politie'); the site-access, information and house-search rules of paragraphs two and three apply to 'de genoemde ambtenaren en beambten', i.e. the road officials and designated technical officials. The actor field lists judicial police officers alongside them for all powers.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "State that the art. 301 access, information and house-search rules concern the road-management officials and the designated municipal and regional technical officials; judicial police officers keep their own general powers.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7847750ecea0de5632fed44c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c2065c1bcfce6a88fde53529",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-285c6a3bf0e9520ae1c7fbe7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d1af81072f7a12b6fe5693c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f48f3c2f1b6257a58dd0d3fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9be592589690f944d17368e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French text of the Brussels Planning Code (CoBAT), equally authentic, not archived",
+        "Brussels Government decree designating the art. 301 officials, not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "96c78056d99e398dcf8eb399f238fdae4c41bdb9e975d43250d511ed14da00cd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Officials exercise these powers on Brussels building sites operated by construction companies.",
+        "blind": true
+      },
+      "notes": "Art. 301 text and amendment markers (2009, 2014, 2017) verified; art. 300, 17° verified."
+    },
+    {
+      "propositionId": "lk-6690c8fa-1994-48f7-abd7-74be22a8134f",
+      "inputSha256": "261e6bb4e1ddb6131fad015357a0213bfa442e7221ce5505f7892737ed45ca19",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c2065c1bcfce6a88fde53529",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-285c6a3bf0e9520ae1c7fbe7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4802489ed9797f53ca9bb29e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d1af81072f7a12b6fe5693c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f48f3c2f1b6257a58dd0d3fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9be592589690f944d17368e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-06b38a4961eb1cb911c05dfd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7847750ecea0de5632fed44c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-ea6567a9-d93c-44e8-9111-2b61635fc5bf": "96c78056d99e398dcf8eb399f238fdae4c41bdb9e975d43250d511ed14da00cd"
+      },
+      "unreadSources": [
+        "French text of the Brussels Planning Code (CoBAT), equally authentic, not archived",
+        "Brussels Government decree designating the art. 301 officials, not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "261e6bb4e1ddb6131fad015357a0213bfa442e7221ce5505f7892737ed45ca19",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The stop order is addressed to the client and the contractor carrying out the works on a Brussels site.",
+        "blind": true
+      },
+      "notes": "Art. 302 (oral order, confirmation on pain of lapse, ten-day service, summary proceedings), art. 303 and art. 300, 16° and 17° verified. 'At any time' for the summary claim is not in the text but harmless. DEPENDS_ON lk-ea6567a9 digest bound."
+    },
+    {
+      "propositionId": "lk-d22378bb-cc9b-4783-9e04-b51919e8763d",
+      "inputSha256": "c58bf7e57948b506a5b61bd26fb4ab4841991805d111c96c18bb553ed3587d99",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-76f59b1277de55795b53cbb9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eea72aef133e190c47573fc7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ff89f29eaa1adf0fb208f5f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6b0a1409dc6339dd6fad51e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e046f08c9b193c525444bec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a5ba7c3adb3bda19244ad5a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f155e2b972acac8cbb4fc2ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d1af81072f7a12b6fe5693c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f48f3c2f1b6257a58dd0d3fe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French text of the Brussels Planning Code (CoBAT), equally authentic, not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "c58bf7e57948b506a5b61bd26fb4ab4841991805d111c96c18bb553ed3587d99",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors excavating on Brussels sites may be the finder of archaeological goods.",
+        "blind": true
+      },
+      "notes": "Art. 246 § 1, first paragraph, art. 206, 5° and 9°, and art. 300, 11° verified."
+    },
+    {
+      "propositionId": "lk-c20d0686-24cb-421b-9c76-8a520382fdf7",
+      "inputSha256": "4f0dc19d5b8a43f45fd81eeba71c89dbeaae8e9928dd770ae510533e5ff8be97",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-76f59b1277de55795b53cbb9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eea72aef133e190c47573fc7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ff89f29eaa1adf0fb208f5f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f155e2b972acac8cbb4fc2ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d1af81072f7a12b6fe5693c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f48f3c2f1b6257a58dd0d3fe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-d22378bb-cc9b-4783-9e04-b51919e8763d": "c58bf7e57948b506a5b61bd26fb4ab4841991805d111c96c18bb553ed3587d99"
+      },
+      "unreadSources": [
+        "French text of the Brussels Planning Code (CoBAT), equally authentic, not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "4f0dc19d5b8a43f45fd81eeba71c89dbeaae8e9928dd770ae510533e5ff8be97",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The preservation duty affects works on a Brussels site where a find is declared.",
+        "blind": true
+      },
+      "notes": "Twenty-one working days (ORD 2017-11-30/19, art. 203, from 1 September 2019), suspension and five-day Region notice on pain of lapse verified; unnamed actor correctly kept open. DEPENDS_ON lk-d22378bb digest bound."
+    },
+    {
+      "propositionId": "lk-f917b531-6442-4c6f-a007-c8a25908ba22",
+      "inputSha256": "cccf838bac2d034990af25f5fce8456c439081da1d8de436b71cb6b153541a47",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-76f59b1277de55795b53cbb9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eea72aef133e190c47573fc7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ff89f29eaa1adf0fb208f5f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f155e2b972acac8cbb4fc2ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d1af81072f7a12b6fe5693c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f48f3c2f1b6257a58dd0d3fe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French text of the Brussels Planning Code (CoBAT), equally authentic, not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "cccf838bac2d034990af25f5fce8456c439081da1d8de436b71cb6b153541a47",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Permit holders and contractors on Brussels sites are affected by the extension notices.",
+        "blind": true
+      },
+      "notes": "Art. 246 § 2 and art. 300, 12° ('246, § 2, derde lid') verified."
+    },
+    {
+      "propositionId": "lk-e89f4232-c7f8-4d2d-b328-593159a9bf43",
+      "inputSha256": "227dbca4422e783b708bc264ffc5e6a63544bda8df758ddea5cc6a63e53773b6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-76f59b1277de55795b53cbb9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eea72aef133e190c47573fc7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ff89f29eaa1adf0fb208f5f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-980a70c2e693e4187e9c76d3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French text of the Brussels Planning Code (CoBAT), equally authentic, not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "227dbca4422e783b708bc264ffc5e6a63544bda8df758ddea5cc6a63e53773b6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Suspension or lapse of the permit stops a construction company's permitted works.",
+        "blind": true
+      },
+      "notes": "Art. 246 § 3 and art. 247 verified; parallel art. 245 § 3 suspension is a separate record."
+    },
+    {
+      "propositionId": "lk-14b85e41-31ef-49e9-80cd-d3f2529c6d4a",
+      "inputSha256": "3293dd05c460dd9d614484f621f8870d2fb03423f8fa0602aebd6d5b7c531067",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-51e791495e4e128c2cc00d7a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0b24d106a67b034a1497a69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f574acc2775ecf08c3faaf9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-554408c1a9d0ec0764ac821e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French text of the Brussels Planning Code (CoBAT), equally authentic, not archived",
+        "Brussels Government decree designating the sanctioning and appeal officials, not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "3293dd05c460dd9d614484f621f8870d2fb03423f8fa0602aebd6d5b7c531067",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company can be the offender in a CoBAT administrative fine procedure.",
+        "blind": true
+      },
+      "notes": "Art. 313/4 §§ 2-3 and art. 313/5 § 2 verified; fine regime follows the Code, not Criminal Code art. 78."
+    },
+    {
+      "propositionId": "lk-c13240a5-bc6e-4839-8d61-713637ed4d37",
+      "inputSha256": "64455fcc0ab07b6badb954b6a47e3f44eb0bfdccdeaff88ba438db338c920174",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-96f4e9587a3dc51739345ec2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f89dbf80282c9c129e25b0f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8307bcb9ef6bf88b52705f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-554408c1a9d0ec0764ac821e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3fb2ecc1ba9bc2c8668025ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f574acc2775ecf08c3faaf9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d44fd15573f3a0f0e8940c7d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French text of the Brussels Planning Code (CoBAT), equally authentic, not archived",
+        "Brussels Government decree designating the sanctioning and appeal officials, not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "64455fcc0ab07b6badb954b6a47e3f44eb0bfdccdeaff88ba438db338c920174",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company fined under the CoBAT can lodge this appeal.",
+        "blind": true
+      },
+      "notes": "Arts. 313/6, 313/7, 313/9 and 313/10 verified against the archived consolidation."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.5,
+      "detail": "run once by the orchestrator at e965518c01474d920a262622a53b622103ebd78e for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.4,
+      "detail": "run once by the orchestrator at e965518c01474d920a262622a53b622103ebd78e for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 33
+  }
+}

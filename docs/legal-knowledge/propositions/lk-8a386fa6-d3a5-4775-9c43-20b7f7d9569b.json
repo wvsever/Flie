@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-8a386fa6-d3a5-4775-9c43-20b7f7d9569b",
   "kind": "obligation",
   "title": "Force majeure and default in performing obligations (Civil Code arts. 5.226-5.227): force majeure is a non-attributable impossibility to perform, judged by the unforeseeable and unavoidable character of the obstacle; permanent impossibility frees the debtor and temporary impossibility suspends performance for its duration; as soon as the debtor knows or should know of a cause of impossibility it must inform the creditor within a reasonable period, failing which it repairs the resulting damage; a debtor in default after a notice bears the consequences of force majeure unless agreed otherwise",
@@ -118,6 +118,7 @@
     "9 December 2026 follow-up: under art. 64 of the Act of 28 April 2022 (in force 1 January 2023), Book 5 governs legal acts and facts after that date, but unless the parties agreed otherwise the old Civil Code still governs the future effects of earlier acts and facts, and later acts and facts concerning an obligation that arose from them (lk-b2febcb4-a032-45aa-ba3f-f40f8833e73d).",
     "Whether bad weather, supply shortages or other site events are force majeure is a question of fact not answered by the text; contract clauses (and, for public works, the general implementing rules) may regulate delay and suspension differently. Art. 5.267 was not read.",
     "For Flie: when a work order or site is stopped, the office could record the cause, the date it became known and the date the client was informed, and Flie could remind the office to inform the client. Flie must not label an event force majeure.",
+    "LR5 improvement 2026-12-16: split into lk-835b6bd3-7185-4fa1-8473-0cf13a45c86f (force majeure and the duty to inform, art. 5.226) and lk-933db9f0-6ab3-42f5-bbf5-804426f3a2fb (default, art. 5.227, with the art. 5.267 exception now stated from the archived text). The statement above that art. 5.267 was not read is superseded: it is in the same archived source (p-1d3c04253112ae880bdf2f51). The cited Book 5 articles are not amended by the archived Act of 22 July 2026 (it amends only arts. 5.11, 5.74, 5.80, 5.89 and 5.160). Use the successors.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -128,14 +129,13 @@
       "report": "docs/legal-knowledge/research-results/p1-071-075-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-600e2dda-9c52-4d23-9743-554e20fddcca",
-    "propositionSha256": "966f152ee44dc6a1f3398b986a3f2eff4790ec3c3e5474fe7532f976c5bfe5be",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: arts. 5.226 and 5.227 of Civil Code Book 5 were read in full with arts. 5.228 and 5.267, and every claim has a quote that says it. It applies to a contractor prevented from performing; Flie may remind the office to inform the client and never labels an event force majeure."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining force majeure and the duty to inform (art. 5.226) with default after notice and the transfer of the force-majeure risk (art. 5.227); a blind Opus initial review (run-lr5-opus-w8-8490-b, 16 December 2026) found separate institutions with different triggers. Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-835b6bd3-7185-4fa1-8473-0cf13a45c86f",
+      "lk-933db9f0-6ab3-42f5-bbf5-804426f3a2fb"
+    ]
   }
 }

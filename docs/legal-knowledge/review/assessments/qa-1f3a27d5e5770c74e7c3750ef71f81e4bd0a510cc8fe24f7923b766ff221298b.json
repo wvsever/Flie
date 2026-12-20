@@ -1,0 +1,145 @@
+{
+  "schemaVersion": "1.0.0",
+  "propositionId": "lk-c2d1f4ac-5441-4a03-ac30-9d8ec3575c7d",
+  "propositionDigest": "f7255a9600b3b6cd5cee276391ac282f1b1bbf7f2f81c86e5a510eb4df54d50c",
+  "digestVersion": "2",
+  "dependencyDigests": {},
+  "sourceDigests": {
+    "eu-ai-act-regulation-2024-1689": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0"
+  },
+  "policyVersion": "2.1.0",
+  "asOf": "2026-12-17",
+  "reviewerSession": "chatgpt-lr7-ai-act-20261217",
+  "resultReference": "docs/legal-knowledge/review/results/lp-22ecf30b39859a23397f0b0a-INITIAL_REVIEW-chatgpt-lr7-ai-act-20261217.json",
+  "resultSha256": "9055a2afaedfa82c6c33d410797cd607debe429c2cb217d32b6768cf2607da9c",
+  "provenance": "INDEPENDENT_SEMANTIC",
+  "dimensions": {
+    "correctness": {
+      "value": "CORRECT",
+      "rationale": "The first-use rule, ability to reuse assessments in similar cases and duty to update changed/outdated information are all expressly supported by Article 27(2).",
+      "reviewedScope": "Article 27(1),(2),(4)-(5) and Article 113",
+      "evidenceRefs": ["e1", "p-00337c731c9b9f7c110fa370"],
+      "missingSources": []
+    },
+    "contextCompleteness": {
+      "value": "COMPLETE",
+      "rationale": "The Article 27(1) actor restriction and Article 27(2) exception are retained; Article 27(4) permits use of DPIA material without eliminating the underlying requirement.",
+      "reviewedScope": "Article 27(1),(2),(4)-(5) and Article 113",
+      "evidenceRefs": ["e1", "p-00337c731c9b9f7c110fa370"],
+      "missingSources": []
+    },
+    "evidenceCompleteness": {
+      "value": "COMPLETE",
+      "rationale": "The cited paragraph establishes all three elements directly.",
+      "reviewedScope": "Article 27(1),(2),(4)-(5) and Article 113",
+      "evidenceRefs": ["e1", "p-00337c731c9b9f7c110fa370"],
+      "missingSources": []
+    },
+    "legalForce": {
+      "value": "IN_FORCE",
+      "rationale": "The regulation and July 2026 amendment are in force as legislative text. Article 113 defers Chapter III sections 1-3 for Annex III systems to 2 December 2027; Article 111(2) governs legacy systems and the special public-authority 2030 transition. Do not equate this force classification with current applicability of a high-risk-system duty.",
+      "reviewedScope": "Article 27(1),(2),(4)-(5) and Article 113",
+      "evidenceRefs": [
+        "p-6abc0547ec41fe9c00919b55",
+        "p-7e5599173ccdfa0a72c39cdf",
+        "p-00337c731c9b9f7c110fa370"
+      ],
+      "missingSources": []
+    },
+    "applicability": {
+      "value": "PARTIAL",
+      "rationale": "A qualifying Article 27(1) Belgian deployer on first use and later detecting a changed assessment element falls within different limbs. A normal private employer without that role is not covered merely by using AI.",
+      "reviewedScope": "Article 27(1),(2),(4)-(5) and Article 113",
+      "evidenceRefs": [
+        "p-00337c731c9b9f7c110fa370",
+        "p-d8a0aac205b4891fba2c60e7",
+        "p-c974e5fde47e9bc3520e1887",
+        "p-6abc0547ec41fe9c00919b55"
+      ],
+      "missingSources": [],
+      "scenario": {
+        "actor": "deployer within Article 27(1)",
+        "jurisdiction": "BE",
+        "facts": [
+          "Ordinary private construction workforce administration compared with the specifically regulated AI role",
+          "No particular deployed system, actual intended purpose or legacy-system date has been established"
+        ]
+      }
+    },
+    "atomicity": {
+      "value": "COMPOUND",
+      "rationale": "Initial assessment and subsequent updating are independently triggered duties and can change separately.",
+      "reviewedScope": "Article 27(1),(2),(4)-(5) and Article 113",
+      "evidenceRefs": ["e1", "p-00337c731c9b9f7c110fa370"],
+      "missingSources": []
+    },
+    "uniqueness": {
+      "value": "UNKNOWN",
+      "rationale": "The item is distinguishable within the seven-member package, but no corpus-wide semantic duplicate comparison was completed.",
+      "reviewedScope": "Article 27(1),(2),(4)-(5) and Article 113",
+      "evidenceRefs": [],
+      "missingSources": ["Corpus-wide semantic duplicate comparison"]
+    },
+    "logicalCompleteness": {
+      "value": "COMPLETE",
+      "rationale": "First use triggers assessment; similar cases allow reuse; a later changed or outdated element triggers necessary updating. These are separate triggers.",
+      "reviewedScope": "Article 27(1),(2),(4)-(5) and Article 113",
+      "evidenceRefs": ["e1", "p-00337c731c9b9f7c110fa370"],
+      "missingSources": []
+    }
+  },
+  "productRelevance": {
+    "construction": {
+      "value": "CONDITIONAL",
+      "rationale": "Conditional for covered public-service or specific financial/insurance deployers, not standard employer administration. Evaluated for ordinary construction operations; sector alone does not establish AI Act role.",
+      "reviewedScope": "Article 27(1),(2),(4)-(5) and Article 113",
+      "evidenceRefs": ["e1", "p-00337c731c9b9f7c110fa370"],
+      "missingSources": []
+    },
+    "cleaning": {
+      "value": "CONDITIONAL",
+      "rationale": "Conditional for covered public-service or specific financial/insurance deployers, not standard employer administration. Evaluated for ordinary cleaning operations; sector alone does not establish AI Act role.",
+      "reviewedScope": "Article 27(1),(2),(4)-(5) and Article 113",
+      "evidenceRefs": ["e1", "p-00337c731c9b9f7c110fa370"],
+      "missingSources": []
+    },
+    "employment-agencies": {
+      "value": "CONDITIONAL",
+      "rationale": "Conditional for covered public-service or specific financial/insurance deployers, not standard employer administration. Evaluated for ordinary employment-agencies operations; sector alone does not establish AI Act role.",
+      "reviewedScope": "Article 27(1),(2),(4)-(5) and Article 113",
+      "evidenceRefs": ["e1", "p-00337c731c9b9f7c110fa370"],
+      "missingSources": []
+    },
+    "logistics": {
+      "value": "CONDITIONAL",
+      "rationale": "Conditional for covered public-service or specific financial/insurance deployers, not standard employer administration. Evaluated for ordinary logistics operations; sector alone does not establish AI Act role.",
+      "reviewedScope": "Article 27(1),(2),(4)-(5) and Article 113",
+      "evidenceRefs": ["e1", "p-00337c731c9b9f7c110fa370"],
+      "missingSources": []
+    },
+    "maintenance": {
+      "value": "CONDITIONAL",
+      "rationale": "Conditional for covered public-service or specific financial/insurance deployers, not standard employer administration. Evaluated for ordinary maintenance operations; sector alone does not establish AI Act role.",
+      "reviewedScope": "Article 27(1),(2),(4)-(5) and Article 113",
+      "evidenceRefs": ["e1", "p-00337c731c9b9f7c110fa370"],
+      "missingSources": []
+    },
+    "manufacturing": {
+      "value": "CONDITIONAL",
+      "rationale": "Conditional for covered public-service or specific financial/insurance deployers, not standard employer administration. Evaluated for ordinary manufacturing operations; sector alone does not establish AI Act role.",
+      "reviewedScope": "Article 27(1),(2),(4)-(5) and Article 113",
+      "evidenceRefs": ["e1", "p-00337c731c9b9f7c110fa370"],
+      "missingSources": []
+    }
+  },
+  "findingSubcodes": [
+    {
+      "findingId": "f1",
+      "subcode": "NON_ATOMIC"
+    },
+    {
+      "findingId": "f2",
+      "subcode": "OUTSIDE_PRODUCT_SCOPE"
+    }
+  ]
+}

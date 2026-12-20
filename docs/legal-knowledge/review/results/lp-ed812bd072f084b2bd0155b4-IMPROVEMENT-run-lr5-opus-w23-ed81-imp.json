@@ -1,0 +1,275 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ed812bd072f084b2bd0155b4",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w23-ed81-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "e9b324ab89cad8bcb3559ea23e373fbc723cd4fe",
+  "startedAt": "2026-12-17T00:30:29Z",
+  "completedAt": "2026-12-17T00:35:30Z",
+  "assigned": [
+    "lk-c22e0d9e-2a19-4612-bae1-ea2fff6254c9",
+    "lk-c2e6d9a1-c4a0-4b9d-a1e6-17f28c5bd693",
+    "lk-c674af13-3d8e-4ab2-916f-c5a4d703b812"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-c22e0d9e-2a19-4612-bae1-ea2fff6254c9",
+      "inputSha256": "6080b001068502c5162cf963183d42aa3050ae3e17562388d115490f454ca631",
+      "outputSha256": "8bf6931eac3f5ff4f2ba0d92c8aa3810491d8b1d78dbedc6e479aaf82c6ce248",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] Art. 7.9.3/1 §§ 4/1, 4/2 and 4/3 derogate from § 4 for the compensations in § 2 first paragraph 4°, 6°/second paragraph 6° and 7° (renovation coaching, PV/energy-community coaching, collective coaching): these are paid quarterly on VEKA-template reporting, not on a 15 March claim. The record leaves exceptions empty, so the 15 March deadline reads as applying to all compensations.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add an exception: § 4 does not govern the compensations covered by §§ 4/1-4/3, which are paid per quarter on the basis of the energy house's quarterly reporting.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "New exception: by derogation from § 4, the compensations of §§ 4/1, 4/2 and 4/3 (renovation coaching, PV/energy-community coaching, collective coaching) are paid per quarter on the energy house's quarterly VEKA-template reporting, not on the 15 March claim; the §§ 4/1-4/3 opening words are quoted (e2-e4) with the quarterly reporting (e5) and the § 2 cross-references are reproduced as written.",
+          "resolutionEvidence": ["p-24f323d9f76b3516c90d3851"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f2] Cited version 1535851 ends on 2026-12-31; the archived future version 1552306 from 2027-01-01 keeps § 4 word for word (only §§ 1-2, the references in §§ 4/1 and 4/3, and indexation change). Compensation is granted at most until calendar year 2029 (§ 1).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Record that the 2027 version keeps the 15 March claim deadline and that the scheme runs at most until 2029.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Limitation added: future version 1552306 from 1 January 2027 keeps § 4 word for word (changes §§ 1-2, the §§ 4/1 and 4/3 cross-references and § 6); timing now states the scheme runs at most until calendar year 2029 (§ 1, e6).",
+          "resolutionEvidence": ["p-f4ef2c8109a2f8c266326039", "p-4d081d0bea5726fed372247b"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] § 4/1, § 4/2 and § 4/3 of the same article derogate from § 4 ('In afwijking van paragraaf 4'): the compensations of § 2 first lid 4° and fifth lid, second lid 6°, and first lid 7° and seventh lid are paid per quarter on the basis of quarterly reporting, not on a 15 March claim. The record leaves exceptions empty and applies the 15 March claim to the compensation in general.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add exceptions citing § 4/1-§ 4/3 and limit the action to the compensations of § 2 not covered by those derogations.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same correction as Opus a f1: §§ 4/1-4/3 derogations added as an exception, so the 15 March claim covers only the § 2 compensations not paid quarterly under those paragraphs.",
+          "resolutionEvidence": ["p-24f323d9f76b3516c90d3851"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus b f2] The cited version 1535851 ends on 31 December 2026; the future version 1552306 from 1 January 2027 keeps § 4 word for word, and § 1 limits the compensation to calendar year 2029 at the latest.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add that the 2027 version keeps the same § 4 wording and that the scheme runs until calendar year 2029 at the latest.",
+          "resolutionNote": "Same correction as Opus a f2: 2027 version keeps § 4; scheme until calendar year 2029 at the latest.",
+          "resolutionEvidence": ["p-f4ef2c8109a2f8c266326039", "p-4d081d0bea5726fed372247b"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-10bd269bc9ac16cce5d469ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24f323d9f76b3516c90d3851",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce1cd28c53493f98daa5c38f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4d081d0bea5726fed372247b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4ef2c8109a2f8c266326039",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Reviewers agreed; verified against art. 7.9.3/1 versions 1535851 and 1552306. Title, actor (cooperation agreement under art. 7.9.1) and action (70% advance by 15 April, 30% balance) clarified. The future-version quote is cited by passage in limitations rather than as evidence, to keep the quoted-version window coherent."
+    },
+    {
+      "propositionId": "lk-c2e6d9a1-c4a0-4b9d-a1e6-17f28c5bd693",
+      "inputSha256": "b82c1c8290e7f4ca1e9fd9d9c5057923ee9408146ab6857a893fdf9e9ad3e9c6",
+      "outputSha256": "8cec58c8f77bd9f6126ebd5f781ff9c37f0bcd9d797adeb31561ddd802d30625",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f1] Art. 5/1.7.1 § 2 grants the compensation from calendar year 2019, and § 5 (same version) states that Energy Fund financing of these public-service obligations stopped on 1 January 2021. The cost statement and repayment in § 4 are tied to the compensation received under § 2, so in practice they concern only the 2019 and 2020 compensation years (statements by 1 March 2020/2021, repayments by 1 May). The record presents an ongoing annual duty and omits § 5.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add § 5: financing stopped on 1 January 2021; the § 4 statement and repayment concern compensation received for 2019-2020. State that the literal wording remains in force but has no current object unless a compensation was received.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added § 2 (compensation from calendar year 2019, e2) and § 5 (Energy Fund financing stopped on 1 January 2021, e3); timing and a limitation now state that the statement and repayment concern compensation received for 2019-2020 (last statement by 1 March 2021, repayment by 1 May 2021), that the wording stays in force without end date but has an object only where a § 2 compensation was received, and that payments actually made and any § 3 ministerial rules are not archived.",
+          "resolutionEvidence": [
+            "p-e9ac08f82cb05878057ae6ff",
+            "p-8e1208628f62511d7680e9f2",
+            "p-ee67e4354e0f76be758f07e9"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "[Opus b f1] § 2 grants the compensation from calendar year 2019 and § 5 of the same article ends the financing via the Energy Fund on 1 January 2021. The § 4 statement and repayment therefore only concern compensation received for 2019 and 2020 (last statement due 1 March 2021, repayment by 1 May 2021). The record presents an ongoing annual duty and does not mention § 5.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Mark the record historical: the duty applied to compensation received for 2019-2020 only, with the last statement due by 1 March 2021 and any repayment by 1 May 2021; add § 5 as evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same correction as Opus a f1: § 5 added as evidence and the duty marked historical (2019-2020 compensation; last statement 1 March 2021, repayment 1 May 2021), unknown whether compensation was actually paid.",
+          "resolutionEvidence": ["p-e9ac08f82cb05878057ae6ff", "p-8e1208628f62511d7680e9f2"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b f2] The action combines the cost statement to VEKA with the separate repayment of any excess to the Energy Fund.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Keep the repayment as a dependent condition or split it, when the record is made historical.",
+          "resolutionNote": "The action is now the cost statement only; the repayment of any excess to the Energy Fund by 1 May is stated as a consequential condition of the same paragraph, as the reviewer allowed (no split).",
+          "resolutionEvidence": ["p-ee67e4354e0f76be758f07e9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c319013667099c50f903faae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee67e4354e0f76be758f07e9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e1208628f62511d7680e9f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e9ac08f82cb05878057ae6ff",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Reviewers agreed; art. 5/1.7.1 version 1414364 read in full (§§ 1-5)."
+    },
+    {
+      "propositionId": "lk-c674af13-3d8e-4ab2-916f-c5a4d703b812",
+      "inputSha256": "fae45f599b805cbfb91ddded903166ceade19ffc2ec16f3e9d1fdc218ec72149",
+      "outputSha256": "ed716bb9b9f460193cdf89dbeb6dc916e452329801b7cfe34aefd55f92d01576",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f1] Eligibility conditions are in arts. 7.2.2-7.2.4 (micro-CHP at most 50 kWe and qualitative CHP; heat pumps not usable for cooling with minimum COP values; legally permitted buildings wholly in Flanders; property or use title; invoices dated after the application; first-come ranking). Whether VEKA has announced an application period is not archived, so whether new applications are possible is unknown.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Add a dependency or limitation pointing to arts. 7.2.2-7.2.4 and state that open application periods are unknown (VEKA announcements not archived).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Conditions of arts. 7.2.2-7.2.4 added with quoted evidence (e4-e12); a limitation states that VEKA announcements of application periods are not archived, so whether new applications are possible is unknown, and notes arts. 7.2.5-7.2.6 as related rules.",
+          "resolutionEvidence": [
+            "p-7fcf5247530c8ed772ee38b1",
+            "p-83b57ac710f7daef9de44e59",
+            "p-5e9230ee04e8bd89dc10eb54"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f1] Conditions are empty, but the same section (Afdeling I) sets eligibility conditions for this subsidy: art. 7.2.2 (micro-CHP max 50 kW electrical and quality CHP; heat pumps only if they cannot be used for cooling and meet the COP minima; only in legally permitted buildings wholly in the Flemish Region), art. 7.2.3 (title such as ownership, registered lease, erfpacht or opstal) and art. 7.2.4 (application on VEKA form before the works; only invoices dated after the application; first-come ranking until the 200,000 euro yearly budget is used). No other record covers these articles, so the record overstates eligibility.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add the conditions of arts. 7.2.2-7.2.4 (with those articles as evidence) or link to separate records covering them; keep 7.2.5 (cumulation up to 100%) as context.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Five conditions added: micro-CHP at most 50 kWe and quality CHP (arts. 6.2.1-6.2.19); heat pumps not usable for cooling with the art. 7.2.2 COP minima, ventilation-air and domestic-hot-water heat pumps also eligible; legally permitted buildings wholly in the Flemish Region; title (ownership, registered lease, erfpacht, opstal or equivalent, art. 7.2.3); VEKA form, invoices dated after the application, first-come ranking to the EUR 200,000 yearly maximum with carry-over (art. 7.2.4). Art. 7.2.5 cumulation kept as a related rule in limitations.",
+          "resolutionEvidence": [
+            "p-7fcf5247530c8ed772ee38b1",
+            "p-83b57ac710f7daef9de44e59",
+            "p-5e9230ee04e8bd89dc10eb54"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus b f2] Applications are only possible within a period announced by VEKA and subject to Energy Fund credits; such announcements are not archived, so whether new applications are possible now is unknown.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "State that current availability is unknown and not archived.",
+          "resolutionNote": "Limitation added: current availability unknown, VEKA application-period announcements not archived.",
+          "resolutionEvidence": ["p-f30b06479a78530ab75f4ca2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7c76c767d4ec196f4e06f9fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f30b06479a78530ab75f4ca2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e9230ee04e8bd89dc10eb54",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7fcf5247530c8ed772ee38b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-83b57ac710f7daef9de44e59",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Reviewer b (MAJOR) and a (MINOR) agree on substance; the text supports adding the conditions, so b's severity followed. Arts. 7.2.1-7.2.6 read; no future versions archived."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 11.1
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.2
+    }
+  ],
+  "effort": {
+    "toolCalls": 32
+  }
+}

@@ -1,0 +1,658 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-f865967f4651dfbbe0842294",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w14-f865-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "2c34eac2223138238beb5168c694bb3c7e12ad1a",
+  "startedAt": "2026-12-16T10:59:25Z",
+  "completedAt": "2026-12-16T11:02:16Z",
+  "assigned": [
+    "lk-4735cff0-8fdc-408a-97fe-774d73e09ae8",
+    "lk-4d57f015-b827-4c2c-b7fa-37762747843c",
+    "lk-5d00c73c-8c45-4903-be37-16048a905d2f",
+    "lk-82ec12e6-02c4-4fa3-9109-c4fef915a7e7",
+    "lk-90154822-981e-45d2-9d0f-77e692284e3f",
+    "lk-a01e8745-ac82-4101-b703-db2c69ea38d9",
+    "lk-ac81ed72-edfd-432d-9177-a8d669016410",
+    "lk-b17259fe-1183-4441-9840-0b82273009de",
+    "lk-c9ff8169-3b29-4874-bd8d-1ceee0d67c42",
+    "lk-f68b8a13-c7c5-4c7b-8bc5-20b97b19e0bd"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-4735cff0-8fdc-408a-97fe-774d73e09ae8",
+      "inputSha256": "21665f85e6bea10568b4aaa2ba3477f2e68a4fb2b1bab4ba7edb2f346a1021cb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. 48 § 1, 2° extends the three-month period also by periods of work prevention through force majeure; the action mentions only temporary-unemployment periods. The exemptions from condition 2° (earlier benefit application, prior self-employment) and the fully unemployed Saturday/Sunday rule are only listed as not analysed.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add 'and by periods of work prevention through force majeure' to the action; optionally record the exemptions from condition 2°.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "Art. 3 of the 1960 Act also excludes, among others, works by a registered self-employed contractor working alone or with family helpers (3, 5°) and art. 5 keeps working-time derogations; for an unemployed construction worker with a self-employed side activity 3, 5° is the most relevant exclusion. Covered by 'among other cases' and the limitations, so not material.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e13", "e14"],
+          "proposedCorrection": "Name art. 3, 5° (registered self-employed contractor) next to 1° and 2°, and mention art. 5 derogations as not analysed."
+        },
+        {
+          "id": "f3",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "The rule is an entitlement on conditions (may keep benefits), not an obligation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Use kind 'permission' or 'condition' if the schema allows."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7ca8cf1784f7e5a8fdca5010",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1503d0c06c0022702c8ec161",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d43c7e791ffe730992f67682",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49acd28e5b9ab201e88e2401",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c102377645fc933f9e8f671",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-986609faabbe7913c762783c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-971950b6d9bd33b7075df9f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1cf998ca07adf6d29e91b4d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-429078831b051d27fa3e9ae8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c69dabf6c1f15420fa59e66",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4a521767c701965a47644925",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "21665f85e6bea10568b4aaa2ba3477f2e68a4fb2b1bab4ba7edb2f346a1021cb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Concerns construction workers on temporary unemployment and the Act of 6 April 1960 on construction works; Flie records no secondary activities, so relevance is indirect.",
+        "blind": true
+      },
+      "notes": "Art. 48 § 1 and § 3 KB 25.11.1991 and arts. 1, 3, 4 of the Act of 6.4.1960 checked; Act of 18.5.2026 arts. 19-20 confirm repeal of art. 4, 1° and art. 4bis from 1.6.2026. No 2025-2026 amendment of art. 48 found in the archive."
+    },
+    {
+      "propositionId": "lk-4d57f015-b827-4c2c-b7fa-37762747843c",
+      "inputSha256": "f348ea7c6d881e7698812f9eae510538b0a50c23a5b9224a2bb900a43f702a72",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1480a7883b2375ca735b67a7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9de24ea6979143c8b227761a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d9c9e135144d2300a0293d37",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f348ea7c6d881e7698812f9eae510538b0a50c23a5b9224a2bb900a43f702a72",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Training-plan delegation for temporary unemployment of manual and white-collar workers, including construction; not in force.",
+        "blind": true
+      },
+      "notes": "Art. 51ter ECA, entry into force undetermined; correctly stated as not in force."
+    },
+    {
+      "propositionId": "lk-5d00c73c-8c45-4903-be37-16048a905d2f",
+      "inputSha256": "5b160dbdc3161d4b43c361f44d967dd0f7103ba83c1f3f7bb2cfb02edb166700",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/quantities/1",
+          "explanation": "The doubling rule of art. 77/4 § 7, last paragraph, is a separate rule whose entry into force is undetermined; it sits in quantities beside the in-force EUR 5 minimum. It is flagged, so not material.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6", "e7"],
+          "proposedCorrection": "Move the doubling rule to a separate record or to limitations as not in force."
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The condition says the amount is set by the collective agreement or company plan (§ 7, third paragraph) and names the fallbacks (reference agreement, art. 51 minimum), but only the equivalence sentence is quoted.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add quotes for § 7, third and fourth paragraphs (fallbacks)."
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "The EUR 5 minimum applies 'bij ontstentenis van een collectieve arbeidsovereenkomst zoals bedoeld in het derde lid', so it also applies where only a company plan exists; the Commission derogation (art. 77/1 § 6, floor EUR 2) could be linked.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "State that the EUR 5 floor applies where no collective agreement fixes the amount, including under a company plan, unless the Commission granted a derogation (min. EUR 2)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1821d77703706ca86a182768",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ea0384af18cd8360f326108",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-686e0d4654cc8d01c4c7e3dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec8dff3b18adb7a8e4c803ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2844a3f9a986b4692d4b41ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3bd98fad43191818a3e25264",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "5b160dbdc3161d4b43c361f44d967dd0f7103ba83c1f3f7bb2cfb02edb166700",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to construction employers that suspend white-collar employees under art. 77/4.",
+        "blind": true
+      },
+      "notes": "Art. 77/4 § 7 checked in the consolidated ECA (to 15 June 2026); no later amendment found in the archive."
+    },
+    {
+      "propositionId": "lk-82ec12e6-02c4-4fa3-9109-c4fef915a7e7",
+      "inputSha256": "b6490469353368a71176a04ebe142b4e58ad64298dbc059faf2a750df2f00713",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says a positive catch-up-rest or overtime balance blocks the scheme; the text requires that all full days of catch-up rest have been granted and postponement only while hours exceed the average weekly working time under art. 20bis Labour Act. A partial-day balance or other overtime does not block it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Reword: 'owed full days of catch-up rest, or hours above the average weekly working time under art. 20bis, postpone this scheme'.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1ea0384af18cd8360f326108",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-686e0d4654cc8d01c4c7e3dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8858110aa775d2c61cb167d5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b6490469353368a71176a04ebe142b4e58ad64298dbc059faf2a750df2f00713",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to construction employers suspending white-collar employees under art. 77/4.",
+        "blind": true
+      },
+      "notes": "Art. 77/5 in force since 1.1.2012, no later markers."
+    },
+    {
+      "propositionId": "lk-90154822-981e-45d2-9d0f-77e692284e3f",
+      "inputSha256": "02585d36844d32e7183200a9f48fbd05df046c69cce53b460b7e5c40729cc345",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. 77/1 § 2 sets an order: sector agreement; failing that, with a union delegation a company agreement, or an approved plan only if negotiations started by formal invitation give no result within two weeks; without a union delegation an approved company plan or a collective agreement (4°). The action merges these alternatives.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Spell out the fallback order and the two-week negotiation condition, quoting § 2, 2° to 4°."
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The supplement derogation by the Commission (§ 6) concerns the supplement amount, a separate rule; § 6 also distinguishes a mandatory derogation (plans under 3° with agreement of all employees) from a discretionary unanimous one.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Move § 6 to the supplement record or a separate record."
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The actor (employers within the scope of the 1968 Act) cites e1, which is § 2; § 1 is not quoted.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a quote from § 1."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ebcc86185fdf1645bbd7ddd7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54af684b8b726a4b28a82c59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2283e975524e2307e200a4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f63bd577f538984da202973d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b626b711710a1c2f2d0d2670",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5effa6e734fa5c29ae711643",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "02585d36844d32e7183200a9f48fbd05df046c69cce53b460b7e5c40729cc345",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to construction employers of white-collar staff using the economic suspension scheme.",
+        "blind": true
+      },
+      "notes": "Arts. 77/1 §§ 1-3, 6 and 77/2 checked; last marker 2023-11-05."
+    },
+    {
+      "propositionId": "lk-a01e8745-ac82-4101-b703-db2c69ea38d9",
+      "inputSha256": "de8017d498843781965ef1182c507be28b2a00a28c8d14d64da5b9027e2eea28",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The binding texts are archived and read (art. 51, § 3quater and § 7 ECA; art. 1 of the royal decree of 3 May 1999), yet the action, the 7-day/capped split and the euro cap are carried by the RVA E21 leaflet, and the binding rule sits in a condition. The Act sets the wage duty for a late communication only for the period before the communication; the leaflet's acceptance 'from the working day before the sending' differs (open question row 37) and must not lead. The royal decree of 3 May 1999 (seven days normal wage, then normal wage capped at the unemployment wage ceiling) is cited only in limitations, not as evidence.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e5", "e6", "e8"],
+          "proposedCorrection": "Make art. 51 § 3quater and § 7 the action (employer who communicates late pays normal wage for days actually suspended before the communication); add art. 1 of the royal decree of 3 May 1999 as evidence for the 7-day/capped definition; keep the E21 start date and the EUR amounts as guidance in a condition or limitation with the open-question link, defaulting to the Act's reading.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/1",
+          "explanation": "The EUR 3,500.99 amount has no known source and differs from both T66 figures; it is labelled, but a quantity should not carry an unsupported figure.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e10", "e12"],
+          "proposedCorrection": "Move the EUR 3,500.99 figure to limitations as an unexplained leaflet figure."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c36f097ca6fb5f13213b3db0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f52595bd97801c2af40b214",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-01cf067b73faa0c2a08d2e3b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00f7f97073566f20f03da580",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3080e58279770367262458f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b253d1764db47c90e70bbce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1480a7883b2375ca735b67a7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24ff689884090c6293b2da58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4d16087473c60ef80c6e9091",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96f2fd1f660ca49c6a139648",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-524144880a6043c368bc9a6a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3624729bfc897cf1b9fdc2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e1284fecd2c3c20e13fb78f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f43e47e11619447b8acc12d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ae2e016edb0232bc65faaac",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "de8017d498843781965ef1182c507be28b2a00a28c8d14d64da5b9027e2eea28",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to construction employers using economic temporary unemployment for manual workers (art. 51).",
+        "blind": true
+      },
+      "notes": "Leaflet-led record; Act and RD 3.5.1999 are archived and checked."
+    },
+    {
+      "propositionId": "lk-ac81ed72-edfd-432d-9177-a8d669016410",
+      "inputSha256": "0e769fabb37f283bbbe41f4e871317c9594c959481ae9d20caf744129fb4ca97",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. 29 grants the EUR 5 supplement 'onverminderd' the statutory or agreed supplements of art. 51 § 8 and 77/4 § 7, so it is cumulative with them; the record does not say so.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add that the supplement is due in addition to the art. 51 § 8 or art. 77/4 § 7 supplements."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-082e6dc951e2d2aeb52b2e28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eca1716041c4fb19970a9bd4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b10fc13a6f64d1d363ca44e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0e769fabb37f283bbbe41f4e871317c9594c959481ae9d20caf744129fb4ca97",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to construction employers whose workers receive temporary-unemployment benefits; the PC 124 agreement of 5.2.2026 (binding by RD 22.10.2026) covers the art. 51 § 8 supplement, not art. 29, as far as read.",
+        "blind": true
+      },
+      "notes": "Art. 29 as amended 1.1.2024; no later amendment found in the archive."
+    },
+    {
+      "propositionId": "lk-b17259fe-1183-4441-9840-0b82273009de",
+      "inputSha256": "cf1d2c45b1e6b586904a434f090387837dd1774829e65f4b57c3640be19fdf94",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The confirmation of the downward trend is required only when the fall is not in the last quarter before the request; the production and order criteria also require a weighted fall over all production or orders with a supporting dossier; criteria apply to different entity levels (legal entity, technical unit).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "State that trend confirmation applies only if the fall is not in the last quarter, and add the dossier and weighting requirements for production and orders."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-54af684b8b726a4b28a82c59",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d2283e975524e2307e200a4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f63bd577f538984da202973d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "cf1d2c45b1e6b586904a434f090387837dd1774829e65f4b57c3640be19fdf94",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to construction employers seeking white-collar economic suspension.",
+        "blind": true
+      },
+      "notes": "Art. 77/1 § 4 checked; last marker 2023-11-05."
+    },
+    {
+      "propositionId": "lk-c9ff8169-3b29-4874-bd8d-1ceee0d67c42",
+      "inputSha256": "dee75e46ec24e94cf3dcd11ebb7ace3bccfcfcb7dc75ae3c254b5d2f15d1f6ee",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8858110aa775d2c61cb167d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec8dff3b18adb7a8e4c803ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2844a3f9a986b4692d4b41ee",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "dee75e46ec24e94cf3dcd11ebb7ace3bccfcfcb7dc75ae3c254b5d2f15d1f6ee",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to construction employers suspending white-collar employees under art. 77/4.",
+        "blind": true
+      },
+      "notes": "Art. 77/7 in force since 1.1.2012; no later markers."
+    },
+    {
+      "propositionId": "lk-f68b8a13-c7c5-4c7b-8bc5-20b97b19e0bd",
+      "inputSha256": "99462a000de2750e99f75b8dfec2531a03e8dbd3ded4c29fbabc3a1f4f2ca020",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Art. 3 of the royal decree of 16 December 1981 gives the employer or delegate the decision whether bad weather suspends work 'welke aldus tot de in artikel 1 bedoelde betaling aanleiding geeft', i.e. within the intra-day bad-weather wage regime (art. 1bis full day's wage, art. 2 half wage with the Constructiv complement for a worker who presented fit and cannot continue). The title and action read as a general power to suspend work for weather, detached from that payment effect, and omit the second paragraph (full discretion over resumption and the worker's duty to stay available for other reasonable tasks in shelter or with protective clothing) and art. 4 (no payment if the worker ignores the instructions). Kind 'definition' is wrong.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Retitle: 'Bad-weather wage in construction: the employer or delegate decides whether bad weather suspends the work for the art. 1bis/2 payment, with full discretion over resumption and availability for other tasks'; quote art. 3, second paragraph; link arts. 1bis, 2 and 4; set kind to a rule/permission type; state that it does not itself govern temporary unemployment under art. 50 ECA.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f9dcd3047ed98ece95fd9a82",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5753c1e1abfaa2c7cc0efbff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd8beaf8bb54f8208a2d809b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e7e9c625e2bc683e8b5e800",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-90bc8687ca550c35b7a6d66a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f20c12e46c9d7c8f42ffd19e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "99462a000de2750e99f75b8dfec2531a03e8dbd3ded4c29fbabc3a1f4f2ca020",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 employers with the listed normal activities (art. 1 of the decree).",
+        "blind": true
+      },
+      "notes": "Arts. 1, 1bis, 2, 3, 4 of the royal decree of 16.12.1981 read; no Justel markers on art. 3."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.5,
+      "detail": "run once by the orchestrator at 2c34eac2223138238beb5168c694bb3c7e12ad1a for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 5.7,
+      "detail": "run once by the orchestrator at 2c34eac2223138238beb5168c694bb3c7e12ad1a for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 27
+  }
+}

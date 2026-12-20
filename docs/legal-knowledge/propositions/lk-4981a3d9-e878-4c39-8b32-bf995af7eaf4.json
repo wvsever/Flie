@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-4981a3d9-e878-4c39-8b32-bf995af7eaf4",
   "kind": "prohibition",
   "title": "VLAREM II arts. 5.2.1.2 § 3, 5.60.3 § 3 and 5.63.2.3: unless the environmental permit provides otherwise, normal supply and removal of waste at a waste installation (rubric 2), normal supply of soil materials to a pit-filling installation (rubric 60) and normal supply and removal of dredging or clearing spoil at a spoil storage and dewatering installation (rubric 63) may not take place before 7:00 or after 19:00",
@@ -111,18 +111,10 @@
   "limitations": [
     "The window binds the receiving installation, not the contractor directly; a site permit, municipal police regulation or the facility's own opening hours may be stricter. The word 'normal' (normale aanvoer) is not defined in the passages read; exceptional deliveries were not researched. Art. 5.2.1.6 § 4 (outside this batch) separately bans disturbing work at waste installations on working days before 7:00 and after 19:00 and on Sundays and public holidays.",
     "Archived VLAREM II consolidation (Codex Vlaanderen open data) only; passages carry no version ID. The quoted article versions are marked as applying from the date in their heading with no recorded end in the archived table of contents, but force on 9 December 2026, later amendments (several VLAREM II provisions change from 11 December 2026) and the authentic Belgian Official Gazette text were not verified.",
-    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish absence of conditions. No executable rule and no legal advice."
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish absence of conditions. No executable rule and no legal advice.",
+    "LR5 improvement 2026-12-16: split into lk-3a27eaed-b00a-4b35-a184-f82bb83803db (art. 5.2.1.2, § 3, waste installations), lk-6201fcd0-8ab6-4b1d-bd7a-369040713221 (art. 5.60.3, § 3, rubric 60, shared successor with lk-0eb3ad8f-ba22-4b86-89d6-a226dabcc395 so the rule is held once) and lk-d344474a-3f44-4fb3-bee6-12a623bd4d94 (art. 5.63.2.3, rubric 63); the three texts are unchanged in the Codex copies of 10 and 13 December 2026. This record is kept as history and is no longer active."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "ac2a7c8a16e064565567186b09309a11834f516bd489d8b9515952ac183c0c07",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: arts. 5.2.1.1, 5.2.1.2, 5.60.1, 5.60.3, 5.63.1.1 and 5.63.2.3 were read in full, and every claim has a quote that says it; the quote of art. 5.60.1 for rubric 60 was added at this review. No later version of the quoted articles is in the saved consolidation. It applies to a construction company whose trucks deliver to or collect from such installations, and to one that runs such an installation."
-  },
+  "review": null,
   "secondOpinions": [
     {
       "reviewer": "Fable",
@@ -136,5 +128,14 @@
       "verdict": "OK",
       "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
     }
-  ]
+  ],
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "The blind Opus initial reviews of package lp-65ef1edd8fa7c600a0cb3ef8 (sessions run-lr5-opus-w19-65ef-a and run-lr5-opus-w19-65ef-b, 16 December 2026) found a compound record joining three provisions of three chapters with different scope articles and installations (art. 5.2.1.2, § 3 for rubric 2; art. 5.60.3, § 3 for rubric 60; art. 5.63.2.3 for rubric 63), the rubric 60 part also being held in lk-0eb3ad8f-ba22-4b86-89d6-a226dabcc395. Original text kept.",
+    "successorIds": [
+      "lk-3a27eaed-b00a-4b35-a184-f82bb83803db",
+      "lk-6201fcd0-8ab6-4b1d-bd7a-369040713221",
+      "lk-d344474a-3f44-4fb3-bee6-12a623bd4d94"
+    ]
+  }
 }

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-1a94a080-13f3-45a2-936a-665733eec6a4",
   "kind": "deadline",
   "title": "RVA guidance (E29): when to send the monthly first-effective-day communication for bad weather",
@@ -38,7 +38,8 @@
     "Source is RVA information sheet E29 (archive title: update of 16 June 2026): administrative guidance (INSTRUCTION) stating the RVA's practice, not legislation. The underlying statutory rules (art. 50 of the Employment Contracts Act of 3 July 1978, the unemployment royal decree of 25 November 1991 and its ministerial decree) were not read for this proposition and prevail over the leaflet.",
     "Calendar logic (substitute holidays, bridge days, part-time patterns) is RVA practice; the statutory deadline was not read. Any Flie reminder must be advisory and not a block.",
     "Current version of the leaflet after the archived update, its effective period and later changes to the underlying rules were not verified. Not legal advice; no executable rule; empty collections mean not recorded, not that none exist.",
-    "Second-reader check 2026-12-08: added evidence e13 for 'the next working day', which the timing claim stated without a quote. The statutory deadline is archived and was compared: the royal decree of 14 November 2011, art. 1bis (rva-communications-royal-decree-2011) gives the same three moments (the first day of actual suspension in each calendar month, the working day after, or, if the employer knows for certain, the working day before), and art. 50 of the Employment Contracts Act gives the exemption after a communication for technical breakdown or economic reasons in the same calendar month. The decree does not define 'werkdag'; the leaflet's definition of working days, the Saturday tolerance and the substitute-holiday and bridge-day handling are RVA practice only."
+    "Second-reader check 2026-12-08: added evidence e13 for 'the next working day', which the timing claim stated without a quote. The statutory deadline is archived and was compared: the royal decree of 14 November 2011, art. 1bis (rva-communications-royal-decree-2011) gives the same three moments (the first day of actual suspension in each calendar month, the working day after, or, if the employer knows for certain, the working day before), and art. 50 of the Employment Contracts Act gives the exemption after a communication for technical breakdown or economic reasons in the same calendar month. The decree does not define 'werkdag'; the leaflet's definition of working days, the Saturday tolerance and the substitute-holiday and bridge-day handling are RVA practice only.",
+    "LR5 improvement 2026-12-16: split into lk-b9698699-68c1-4f00-9d7c-fccdad640d62 (binding deadline and exemption, Act art. 50, third paragraph, and royal decree of 14 November 2011, art. 1bis; the operating-seat addressee kept as an RVA reading in its limitations) and lk-2a1daf11-6b87-4c55-a3da-f96ab6639c9e (RVA working-day, Saturday, substitute-holiday and bridge-day practice, guidance) after two blind Opus initial reviews (run-lr5-opus-w14-db35-a and -b, package lp-db35dd2f880d411c849b77b4). The first limitation's statement that the statutory rules were not read is superseded. This record is kept as history and is no longer maintained."
   ],
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd"],
@@ -182,14 +183,13 @@
       "report": "docs/legal-knowledge/research-results/p1-026-030-check.md#group-bad-weather-and-the-1991-unemployment-decree"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd",
-    "propositionSha256": "771364c59797aa8a7e11c61b8195a3d777462e5987150104dab0026ab0565b55",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: the three sending moments match art. 1bis of the royal decree of 14 November 2011 and the exemption matches art. 50 of the Act of 3 July 1978; the working-day, Saturday, holiday and bridge-day rules are leaflet E29 practice, marked as guidance. It concerns a construction employer's monthly bad-weather notice."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record whose title states the deadline but whose action states the addressee (operating seat, RVA reading), joining the binding deadline and exemption (Act of 3 July 1978, art. 50, third paragraph; royal decree of 14 November 2011, art. 1bis) with the RVA's working-day and holiday practice, all evidenced from leaflet E29; two blind Opus initial reviews (run-lr5-opus-w14-db35-a and -b, 16 December 2026). Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-b9698699-68c1-4f00-9d7c-fccdad640d62",
+      "lk-2a1daf11-6b87-4c55-a3da-f96ab6639c9e"
+    ]
   }
 }

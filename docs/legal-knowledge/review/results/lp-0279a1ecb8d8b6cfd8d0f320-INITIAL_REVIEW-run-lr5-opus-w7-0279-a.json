@@ -1,0 +1,716 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-0279a1ecb8d8b6cfd8d0f320",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w7-0279-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "6a06c1119add1f91db77a0e15ac57f52729457b6",
+  "startedAt": "2026-12-16T00:15:05Z",
+  "completedAt": "2026-12-16T00:17:10Z",
+  "assigned": [
+    "lk-06fbea06-e6de-4830-a49d-6fa645542488",
+    "lk-223bf4d6-3cd2-4cd0-bfc7-6005d2a498aa",
+    "lk-3200ab20-ff9a-482a-a69e-9f01b34aa85b",
+    "lk-6b8103fc-d100-456c-aa60-b11e5e565805",
+    "lk-755302d4-db31-4a41-b8cb-31e602d80f32",
+    "lk-a2753752-ef05-4b24-bd5a-4ba04c269e3a",
+    "lk-a7907ff2-51c7-4b95-87b9-811e282340ba",
+    "lk-df0a6604-138b-4fbf-a41b-a28bf468b24a",
+    "lk-ec68e73d-bd7c-4503-87a1-a86a2dc4ec03",
+    "lk-f6fab798-a537-4f2b-ada9-1a40f12db5e0"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-06fbea06-e6de-4830-a49d-6fa645542488",
+      "inputSha256": "0b76d5ac4fe460b31d2b1bc0c932c8f9616ded49f2265c52cf50d951a0ac3394",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title states the art. 26 requirements as a stand-alone duty ('an advanced signature must ...'); art. 26 together with art. 3(11) is a definition used as a condition here, not a separate rule. Keeping arts. 25(1) and 25(2) together is a justified non-split: one article on the legal effect of one trust service, same addressees, both paragraphs unchanged by Regulation (EU) 2024/1183.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e7", "e8", "e9", "e24"],
+          "proposedCorrection": "Reword the title so the art. 26 elements read as the definition of an advanced signature (a condition), not as an obligation."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The timing note says where deleted art. 25(3) moved 'was not checked'. The consolidated text archived in the same source has art. 24 bis(1) (passage p-e6b0a724d4c51c400eb15907), which carries the cross-border recognition of qualified signatures.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e10"],
+          "proposedCorrection": "State that the recognition rule of former art. 25(3) appears in art. 24 bis(1) of the consolidated text."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9b203b33a1e619f0b63e7cc2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff0114a4c31de5a0e47075c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d07495a11a7f74cc67658144",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c780a2a76fcf35abbcd5193",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c593901c6c1263b5da8d0bdc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db5e991f4f8c725d9ef78c0b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-720d2bb18bd6e01bfcf6d559",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f73bc961f64324137555f06d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3318ae33ffca77bf31a5a82c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31287c6048bc3d563ae7b3bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25e3e334d7cb05121b8b3643",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8353de584807cecbcddc9e77",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cdf9548376012c1bcd6c415",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-161dd191316140187eb30e2e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78fab9a7c0806617578c78c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1ade3c3f134a14dc089273c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7678a267165bbf31055485c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6669363459f4dba858ecf99e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee85d8ef94877a53fe881aef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78c3b44df7da5ddc0de2e9da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c6143bb73c1ee9d95953493",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a269a5cb43af42cae11c389f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Regulation (EU) 2024/1183 as published in the Official Journal (only the non-authentic EUR-Lex consolidation of 20 May 2024 is archived); later consolidations and implementing acts"
+      ],
+      "attestation": {
+        "propositionSha256": "0b76d5ac4fe460b31d2b1bc0c932c8f9616ded49f2265c52cf50d951a0ac3394",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "EU eIDAS rules and their Belgian implementation apply in Belgium to a construction company as signatory, holder or relying party of electronic signatures, seals, timestamps, documents or registered delivery.",
+        "blind": true
+      },
+      "notes": "Arts. 25(1)-(2), 3(10)-(12) and 26 checked against the 2014 text and the 2024 consolidation; wording matches. Art. 2(3) reservation correctly stated in both versions. Belgian CEL art. XII.24 par. 3 keeps art. 25(1) applicable to administrative-authority components; no change to this record."
+    },
+    {
+      "propositionId": "lk-223bf4d6-3cd2-4cd0-bfc7-6005d2a498aa",
+      "inputSha256": "5093a39d94369ea47e8a8118813db82c66e75099226a0c1bba35333eb068288c",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins two independently amendable consequences with different effects: the art. 2(2) exclusion of trust services used only in closed systems (unchanged in 2024) and the art. 2(3) without-prejudice reservation for contract formation/validity and form requirements (reworded by Regulation (EU) 2024/1183, which added sector-specific form requirements); the action also restates art. 2(1). Kind 'definition' fits neither. The art. 2(3) reservation is already carried as an exception in lk-06fbea06.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e6"],
+          "proposedCorrection": "Split into (a) a scope record for art. 2(1)-(2) (closed-system exclusion) and (b) a record for the art. 2(3) reservation in its 2014 and consolidated wording, with art. 2(4) (GDPR) as context; use a scope/exception kind, not 'definition'.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Belgium used art. 2(2): CEL art. XII.24 par. 3 (passage p-a6bb4307c7c4ecf0a7782f2d) excludes from the scope of the Regulation all components for electronic signatures, registered delivery, timestamps and archiving supplied by an administrative authority in performing its statutory tasks, while arts. 25(1), 41(1) and 43(1) still apply to them. The record does not mention this linked national rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add CEL art. XII.24 par. 3 as a linked national application of art. 2(2), with its carve-back of arts. 25(1), 41(1) and 43(1).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c7678a267165bbf31055485c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c780a2a76fcf35abbcd5193",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c593901c6c1263b5da8d0bdc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-161dd191316140187eb30e2e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78fab9a7c0806617578c78c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1ade3c3f134a14dc089273c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25e3e334d7cb05121b8b3643",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8353de584807cecbcddc9e77",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cdf9548376012c1bcd6c415",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Regulation (EU) 2024/1183 as published in the Official Journal (only the non-authentic EUR-Lex consolidation of 20 May 2024 is archived); later consolidations and implementing acts"
+      ],
+      "attestation": {
+        "propositionSha256": "5093a39d94369ea47e8a8118813db82c66e75099226a0c1bba35333eb068288c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "EU eIDAS rules and their Belgian implementation apply in Belgium to a construction company as signatory, holder or relying party of electronic signatures, seals, timestamps, documents or registered delivery.",
+        "blind": true
+      },
+      "notes": "Art. 2 read in both versions; quotes correct. Split needed; Belgian application of art. 2(2) in CEL XII.24 par. 3 missing."
+    },
+    {
+      "propositionId": "lk-3200ab20-ff9a-482a-a69e-9f01b34aa85b",
+      "inputSha256": "1a718ef355f6330123b6f6704ad3c20848da689a92379a7b48a5917d63781192",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "Two rules with different actors and consequences are joined across three articles: the qualified provider's duty to record and publish a revocation within 24 hours and provide status information (art. 24(3)-(4)), and the legal status of a revoked or suspended qualified signature or seal certificate (arts. 28(4)-(5), 38(4)-(5)), which addresses no provider and is no condition of the provider's duty. Kind 'deadline' fits only the first.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Split into (a) QTSP revocation recording/publication within 24 hours and per-certificate status information, art. 24(3)-(4) (and 24(4 bis) in the consolidation); (b) loss of validity of a revoked qualified signature or seal certificate from revocation, no restoration, and invalidity during a national suspension, arts. 28(4)-(5) and 38(4)-(5), linked to CEL art. XII.33 (Belgian suspension procedure).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Belgian CEL art. XII.31 (grounds on which a qualified provider must revoke, stated as without prejudice to arts. 24(3)-(4), 28(4) and 38(4)) and art. XII.33 (suspension) are the national complements and are not linked.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Link CEL arts. XII.31 and XII.33 as related national provisions.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c9ce22de2f0ed470da00e520",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b203b33a1e619f0b63e7cc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff0114a4c31de5a0e47075c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-720d2bb18bd6e01bfcf6d559",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c947b9ae3d5d6d6f23268da5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54820b4fdec60993579a490a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b0dbc21a695e20f3d0645fea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-20cef7523ad284bff1369f2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2e8330add7ff924ecfc316e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43034cccaf205fe78d0cf4a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b8dea2ed5d5c928210effe4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e6b0a724d4c51c400eb15907",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a269a5cb43af42cae11c389f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bef7d1fcbbf11cc0ae191944",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcdb95c32ddc97a31a8db0ce",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Regulation (EU) 2024/1183 as published in the Official Journal (only the non-authentic EUR-Lex consolidation of 20 May 2024 is archived); later consolidations and implementing acts"
+      ],
+      "attestation": {
+        "propositionSha256": "1a718ef355f6330123b6f6704ad3c20848da689a92379a7b48a5917d63781192",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "EU eIDAS rules and their Belgian implementation apply in Belgium to a construction company as signatory, holder or relying party of electronic signatures, seals, timestamps, documents or registered delivery.",
+        "blind": true
+      },
+      "notes": "Quotes match 2014 and consolidated text (28(4), 38(4) unchanged in consolidation). Split needed."
+    },
+    {
+      "propositionId": "lk-6b8103fc-d100-456c-aa60-b11e5e565805",
+      "inputSha256": "14b4f1c61ac001362f81e82a230bf331d5c38a10116f3641be9e084e44032a14",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1cdc1fd20befe5e85eebfdd0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2eff3b69f4dbce67df4304b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-720d5fce4991c1e7931a6b28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-176873c91bdc4d565c74b069",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5065069b89c2f1874ee58e26",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9caf163350a134095d85f502",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Regulation (EU) 2024/1183 as published in the Official Journal (only the non-authentic EUR-Lex consolidation of 20 May 2024 is archived); later consolidations and implementing acts"
+      ],
+      "attestation": {
+        "propositionSha256": "14b4f1c61ac001362f81e82a230bf331d5c38a10116f3641be9e084e44032a14",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "EU eIDAS rules and their Belgian implementation apply in Belgium to a construction company as signatory, holder or relying party of electronic signatures, seals, timestamps, documents or registered delivery.",
+        "blind": true
+      },
+      "notes": "Art. 41(1)-(2) verified in both versions; 41(3) deleted in consolidation (recognition now in art. 24 bis(6)). Paragraphs 1 and 2 kept together as one legal-effect article: justified non-split. Limitation on non-qualified Flie timestamps is appropriately cautious."
+    },
+    {
+      "propositionId": "lk-755302d4-db31-4a41-b8cb-31e602d80f32",
+      "inputSha256": "3684dd587c0edba192d3c0eb3feea4a8d5b436b223a2c8aaf214f8e9fb12334c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b216dd26bd08484621670ee6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c44280f6c0ee9b7bfc869be6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b8c32af005c43cda31b3c79",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e657efc76f99efc74e4a744c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0203f0c6dac63c7c94cd6f25",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64985c7763bd2bba5df612fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25e3e334d7cb05121b8b3643",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8353de584807cecbcddc9e77",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cdf9548376012c1bcd6c415",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Regulation (EU) 2024/1183 as published in the Official Journal (only the non-authentic EUR-Lex consolidation of 20 May 2024 is archived); later consolidations and implementing acts"
+      ],
+      "attestation": {
+        "propositionSha256": "3684dd587c0edba192d3c0eb3feea4a8d5b436b223a2c8aaf214f8e9fb12334c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "EU eIDAS rules and their Belgian implementation apply in Belgium to a construction company as signatory, holder or relying party of electronic signatures, seals, timestamps, documents or registered delivery.",
+        "blind": true
+      },
+      "notes": "Art. 46 verified unchanged in the consolidation; atomic; limitation correctly leaves weight and form requirements to national law."
+    },
+    {
+      "propositionId": "lk-a2753752-ef05-4b24-bd5a-4ba04c269e3a",
+      "inputSha256": "20a65e199a4b9a2ebc09a731d29fe1e0037f555ab2df3d37aad7f9431892fa24",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. 43(2) presumes the accuracy of the sending and receipt date and time 'zoals aangegeven door de gekwalificeerde dienst' (as indicated by the qualified service); the action omits that qualifier.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Add 'as indicated by the qualified service' to the time presumption."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-720d5fce4991c1e7931a6b28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-710a2c0ff68f21b06c03aeb9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86fa730f65ee2d2d54842f79",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9caf163350a134095d85f502",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2513523c2099dd890e788723",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b44190851f448f565ff84edd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Regulation (EU) 2024/1183 as published in the Official Journal (only the non-authentic EUR-Lex consolidation of 20 May 2024 is archived); later consolidations and implementing acts"
+      ],
+      "attestation": {
+        "propositionSha256": "20a65e199a4b9a2ebc09a731d29fe1e0037f555ab2df3d37aad7f9431892fa24",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "EU eIDAS rules and their Belgian implementation apply in Belgium to a construction company as signatory, holder or relying party of electronic signatures, seals, timestamps, documents or registered delivery.",
+        "blind": true
+      },
+      "notes": "Art. 43 verified in both versions, unchanged. Justified non-split (one legal-effect article)."
+    },
+    {
+      "propositionId": "lk-a7907ff2-51c7-4b95-87b9-811e282340ba",
+      "inputSha256": "0bed2f7100a13bb1afc6a314980b612bfbcb4e6824bf4e82a267020f8461dbe7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-fa1c8cb954ed6b3df06227e9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13bae0121e50d1afeba5d5dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a31bdee5f385941be0c0eb8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2397881a75fdd84455c00dd7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9a994d105d690a6938045789",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f8e08fdcb3f82a9066f44d1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Regulation (EU) 2024/1183 as published in the Official Journal (only the non-authentic EUR-Lex consolidation of 20 May 2024 is archived); later consolidations and implementing acts"
+      ],
+      "attestation": {
+        "propositionSha256": "0bed2f7100a13bb1afc6a314980b612bfbcb4e6824bf4e82a267020f8461dbe7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "EU eIDAS rules and their Belgian implementation apply in Belgium to a construction company as signatory, holder or relying party of electronic signatures, seals, timestamps, documents or registered delivery.",
+        "blind": true
+      },
+      "notes": "Art. 35(1)-(2) verified in both versions; 35(3) deleted in consolidation (recognition in art. 24 bis(1)). Justified non-split."
+    },
+    {
+      "propositionId": "lk-df0a6604-138b-4fbf-a41b-a28bf468b24a",
+      "inputSha256": "988f12265baa66c5bf96f14828870449c43c063047f0f084f8b20d850dbae290",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-efe935064f27b5645e6c4abc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d18bd77c288a51ce7263d90d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebaa3251de1096e1036275b4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "988f12265baa66c5bf96f14828870449c43c063047f0f084f8b20d850dbae290",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian Code of Economic Law rule on electronically concluded contracts; applies to a Belgian construction company's contracts, of which only listed categories (e.g. private-person guarantees, real-estate rights) are affected.",
+        "blind": true
+      },
+      "notes": "CEL art. XII.16 read in the archived Justel text; modality 'may decline' (kunnen ... niet toepassen) and the practical-obstacles condition correct; four categories complete; 2018 amendment date correct. Title 1 scope (XII.1 par. 2 exclusions) does not narrow this rule for construction contracts."
+    },
+    {
+      "propositionId": "lk-ec68e73d-bd7c-4503-87a1-a86a2dc4ec03",
+      "inputSha256": "21a03628c2c70a132e2d83dc041604150ad97cbb3c76844535af6461ad948c10",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d30ea3f4b2cf2495e13475da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0f1e11913ccbe0ebbe03e2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6dd43ed8cf290e708a609d51",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f9836e5b2ec27b5b1b1e1fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa78ec51c0bcdff405e8a404",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c48aabd93d36344032e9d23c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Regulation (EU) 2024/1183 as published in the Official Journal (only the non-authentic EUR-Lex consolidation of 20 May 2024 is archived); later consolidations and implementing acts"
+      ],
+      "attestation": {
+        "propositionSha256": "21a03628c2c70a132e2d83dc041604150ad97cbb3c76844535af6461ad948c10",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in Belgium to trust service providers a construction company relies on; relevant to the company as a possible claimant.",
+        "blind": true
+      },
+      "notes": "Art. 13 verified in both versions; the 2024 rewording of par. 1 (GDPR reservation, right to compensation) is correctly described; burden-of-proof split and par. 2 limitation correct; par. 3 national liability rules kept."
+    },
+    {
+      "propositionId": "lk-f6fab798-a537-4f2b-ada9-1a40f12db5e0",
+      "inputSha256": "31da98efb762c408b9e9f2f1364c0a52561a906c16975cd532c194bb28cfd229",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "CEL art. XII.32 is in Book XII Title 2, whose scope article XII.24 par. 2 (passage p-a6bb4307c7c4ecf0a7782f2d) limits the title to signature, seal, archiving, registered-delivery and timestamp services provided by a trust service provider established in Belgium (and archiving run for own account by Belgian entities); par. 3 further excludes administrative-authority components. The title and actor state the holder's duty for any signature or seal certificate, which is broader than the operative scope; a company holding a certificate from a provider established elsewhere is not shown to be covered.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Add a condition that the certificate is issued by a trust service provider established in Belgium (CEL art. XII.24 par. 2), note the par. 3 exclusion, and restrict the title accordingly.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The one-month notice before a qualified certificate expires is a duty of the qualified trust service provider, a different actor, filed under the holder's timing.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Move the provider's one-month expiry notice to a separate record or a clearly labelled related-duty note."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b78ae914b8d67091129603ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f8916dbcef1ed57edb521737",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-81fb9cf859a7ca20d5546096",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "31da98efb762c408b9e9f2f1364c0a52561a906c16975cd532c194bb28cfd229",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian Code of Economic Law Title 2 applies to certificates from Belgium-established trust service providers held by a Belgian construction company or its managers.",
+        "blind": true
+      },
+      "notes": "XII.32 wording verified; in force 28 Sep 2016, unamended in the archive. Title 2 scope limit (Belgium-established provider) missing."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.8,
+      "detail": "run once by the orchestrator at 6a06c1119add1f91db77a0e15ac57f52729457b6 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.7,
+      "detail": "run once by the orchestrator at 6a06c1119add1f91db77a0e15ac57f52729457b6 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  }
+}

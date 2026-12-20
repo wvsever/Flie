@@ -7,7 +7,7 @@ import {
   type OnInit,
 } from '@angular/core';
 import { Api, ApiError } from '../api/api';
-import type { Employer, Engagement, Member, Worker } from '../api/models';
+import type { Employer, Engagement, Member, Worker, WorkerCategory } from '../api/models';
 import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
 import { EndDate } from '../shared/end-date';
@@ -117,6 +117,7 @@ import { localToday } from '../shared/today';
       <div class="col col-main">
         <section class="card" aria-labelledby="workers-heading">
           <h2 id="workers-heading">{{ i18n.t('workers.list') }}</h2>
+          <p class="small muted">{{ i18n.t('workers.categoryHint') }}</p>
           <ul class="rows">
             @for (worker of workers(); track worker.id) {
               <li class="row" [class.row-inactive]="!worker.active">
@@ -142,6 +143,32 @@ import { localToday } from '../shared/today';
                     }
                   </span>
                 </div>
+                @if (!worker.erased && shownEngagement(worker); as engagement) {
+                  <!-- Manual or not, per engagement (BC29, ADR 0050 amendment): administrators only. -->
+                  <div class="field worker-category">
+                    <label class="field-label small" [for]="'category-' + engagement.id">{{
+                      i18n.t('workers.category')
+                    }}</label>
+                    <select
+                      [id]="'category-' + engagement.id"
+                      data-testid="worker-category"
+                      [attr.aria-label]="
+                        i18n.t('workers.categoryFor', { name: worker.displayName })
+                      "
+                      [disabled]="busy()"
+                      (change)="setCategory(worker, engagement, $any($event.target).value)"
+                    >
+                      @for (option of categories; track option) {
+                        <option
+                          [value]="option"
+                          [selected]="option === (engagement.workerCategory ?? 'unknown')"
+                        >
+                          {{ categoryLabel(option) }}
+                        </option>
+                      }
+                    </select>
+                  </div>
+                }
                 @if (!worker.erased) {
                   <div class="row-actions worker-actions">
                     <a
@@ -315,6 +342,33 @@ export class Workers implements OnInit {
 
   protected openEngagement(worker: Worker): Engagement | null {
     return worker.engagements.find((engagement) => engagement.endsOn === null) ?? null;
+  }
+
+  protected readonly categories: readonly WorkerCategory[] = ['unknown', 'manual', 'other'];
+
+  protected categoryLabel(option: WorkerCategory): string {
+    return this.i18n.t(`workers.category.${option}`);
+  }
+
+  /** The engagement whose category is shown: the open one, or else the latest. */
+  protected shownEngagement(worker: Worker): Engagement | null {
+    return this.openEngagement(worker) ?? worker.engagements.at(-1) ?? null;
+  }
+
+  protected async setCategory(
+    worker: Worker,
+    engagement: Engagement,
+    value: WorkerCategory,
+  ): Promise<void> {
+    await this.run(async () => {
+      await this.api.send('PUT', `/engagements/${engagement.id}/worker-category`, {
+        workerCategory: value,
+        version: engagement.version,
+      });
+      await this.load();
+    });
+    if (this.error() === null)
+      this.notice.set(this.i18n.t('workers.categorySaved', { name: worker.displayName }));
   }
 
   protected engagementText(worker: Worker): string {

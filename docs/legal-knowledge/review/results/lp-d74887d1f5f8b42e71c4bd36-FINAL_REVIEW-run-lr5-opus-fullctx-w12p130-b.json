@@ -1,0 +1,456 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-d74887d1f5f8b42e71c4bd36",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w12p130-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "5329d379e7247fb7439a774606a6305881d5741a",
+  "startedAt": "2026-12-15T21:39:34Z",
+  "completedAt": "2026-12-15T21:41:24Z",
+  "assigned": [
+    "lk-a58aed83-7576-405c-b20f-2c0df588857d",
+    "lk-a79ae3d9-d2ed-4009-b682-a990f053fb90",
+    "lk-a8b587af-4349-4097-ada0-46fda5f3c9b3",
+    "lk-a9bbe44e-d9d7-48ce-a6d8-243ad6e1b0b1",
+    "lk-aac767c2-7875-4d8d-8fc2-8a50166202c5",
+    "lk-b19a4df1-f63d-472e-9110-060c55cfdaa8",
+    "lk-b775567a-c5d0-4056-9001-7078b1bfd2c6",
+    "lk-d25ed986-3f29-4f31-ada0-393503b38526",
+    "lk-e05a8d09-90d8-40d6-8a68-4fd061f92747",
+    "lk-e4b2319f-9bb4-4cb2-99a1-2bbd5f6a87ad"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-a58aed83-7576-405c-b20f-2c0df588857d",
+      "inputSha256": "f306d70623eb0562268c07f97ca052103b45c6af6921b52080a91d50e10f7939",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The timing claim ties the six-month threshold only to the Code amendment by royal decree 2025-12-17/05. Art. 34 of the Employment Contracts Act, on which the condition and the procedure depend, was changed from nine to six months by the Act of 19 December 2025 (W 2025-12-19/20, art. 35, in force 1 January 2026, per the Justel marker). Neither amending text is archived, so any transitional rule for incapacity that began, or procedures started, before 1 January 2026 was not checked.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8", "e12"],
+          "proposedCorrection": "In timing or limitations, name the Act of 19 December 2025, art. 35 (in force 1 January 2026) as the source of the six months in art. 34. State that neither amending instrument is archived and that transitional rules for incapacity begun before 1 January 2026 are unknown.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-316f0d4194ac211760e1c1a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7653e162771f7c3918b41c78",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-319475e52cbc181e01660161",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-978a5b95cc3e44127acf5126",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b7f0f1e0981122290032a7cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13374d765bda058856fcebb7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-cb7b792b-8b19-403b-86ea-b9e0d5297994": "a7a12ce458364c40cd042846d1deaa44d8fdd4c91060ec3e158ea563c778da08"
+      },
+      "unreadSources": [
+        "Act of 19 December 2025 (W 2025-12-19/20), art. 35, amending Employment Contracts Act art. 34: not archived",
+        "Royal decree of 17 December 2025 (KB 2025-12-17/05), art. 14, amending Code art. I.4-82/1: not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "f306d70623eb0562268c07f97ca052103b45c6af6921b52080a91d50e10f7939",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to any Belgian employer, including construction companies, whose worker has been unable to work for a long time.",
+        "blind": true
+      },
+      "notes": "Checked Code art. I.4-82/1 and Employment Contracts Act art. 34 in the archived originals: six months (W 2025-12-19/20 art. 35 and KB 2025-12-17/05, both in force 1 January 2026), no running reintegration pathway, fourteen-day resumption rule, 10 days, 3 months, 7 and 30 days all match. No derogation found in the context."
+    },
+    {
+      "propositionId": "lk-a79ae3d9-d2ed-4009-b682-a990f053fb90",
+      "inputSha256": "16fac12f2b28f4f6bf3e0532f1b6180d1759feabbfd4fc445195f224a1cb9315",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-37ff8f7873ca92000621fc48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9be85ce04e55ec099a8d791e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-579f54dc2c108198c38953e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b8997898c0febc1627f19c4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "16fac12f2b28f4f6bf3e0532f1b6180d1759feabbfd4fc445195f224a1cb9315",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies that use agency workers act as users, and their occupational physician may do the assessment under art. X.2-7, para. 2.",
+        "blind": true
+      },
+      "notes": "Art. X.2-7 and X.2-8 match; scope art. X.2-1 (Chapter II of the 1987 Act) and the referring arts. X.2-12 and X.2-14 are consistent with the user's physician alternative. No exception missed."
+    },
+    {
+      "propositionId": "lk-a8b587af-4349-4097-ada0-46fda5f3c9b3",
+      "inputSha256": "2cee82a2ebdef4487c12ebf0ad4ef5e3f034efc6759653c7f5b8c6d94d1553fb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b22f32fe7feb1573585ff89a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-358d534f264d2e6bf245f868",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-95b2f096b9bad2d70f6c0a5b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3e254fba98cf7a5d521d06f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2cee82a2ebdef4487c12ebf0ad4ef5e3f034efc6759653c7f5b8c6d94d1553fb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies that host pupils or students as trainees are employers under Title X.4.",
+        "blind": true
+      },
+      "notes": "Arts. X.4-6 and X.4-7 match; scope and definitions in X.4-1 and X.4-2 checked. Chapter IV (X.4-10 to X.4-12, the school doing the prior assessment) awaits a royal decree for entry into force and is correctly not relied on."
+    },
+    {
+      "propositionId": "lk-a9bbe44e-d9d7-48ce-a6d8-243ad6e1b0b1",
+      "inputSha256": "4e455fec2dca357837a2f4b08fa0c425e774cb0decbf0ec74e7892c31361754a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-815fa7730379833a757b4fd9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72e97cdb7fbaa679f6b0c058",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26b62002128c9ed1198f9185",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e2318c5150cb3df83bb4440",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-737b634b94989a58d1d63060",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-808c90888fb96b2b1e5b75f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c29996c6903bb427b9276670",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f81190847ad6cfd750ffd4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-598b965f8dfca25343727884",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85756fcbde62f72ba8d52384",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4e455fec2dca357837a2f4b08fa0c425e774cb0decbf0ec74e7892c31361754a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies that remove asbestos cement by simple operations need recognition or listing, or the own-company derogation.",
+        "blind": true
+      },
+      "notes": "Checked VI.4-19 to VI.4-24 and the archived amending royal decree of 19 December 2025: art. 64 puts it in force on 22 December 2025, there is no transitional rule for simple operations, and art. 26 aligns VI.3-53 with listed and own-company employers. Conditions 1 to 11 match."
+    },
+    {
+      "propositionId": "lk-aac767c2-7875-4d8d-8fc2-8a50166202c5",
+      "inputSha256": "3429d3aab02cd3d4a89877d3c87a329b66b6d2c4de76c11877547fb785cab15c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ea27eb23e5f559702cf5732b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a529772133db06f0e25e2f3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cdc27900721e58b7c59b49d6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3429d3aab02cd3d4a89877d3c87a329b66b6d2c4de76c11877547fb785cab15c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies are users when they hire agency workers for posts that require health surveillance.",
+        "blind": true
+      },
+      "notes": "Art. X.2-3 matches. The reservation of art. 17 of the 1987 Act was read: it covers the written agency-user agreement and creates no exception to the duty. Arts. X.2-17 and X.2-18 contain the related bans."
+    },
+    {
+      "propositionId": "lk-b19a4df1-f63d-472e-9110-060c55cfdaa8",
+      "inputSha256": "880a9015b4a417916466942c30164ba56961cd7e79390c5b75d3579cb8f4bba1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-637233e14ba8cc05032b3eb9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39f217fa064c235d8866e495",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc07b1aa3c3ff5bdbab54d35",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b84d02040f40b16653c25047",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-06fad1d9b98f1f8943e2126a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed3a2f92096baed1c8e8220e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cdebd53359d222a75ba26592",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0eacc30db1928a470258405",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "880a9015b4a417916466942c30164ba56961cd7e79390c5b75d3579cb8f4bba1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Every construction employer affiliated to an external service owes the contribution; it applies to the company's own staff.",
+        "blind": true
+      },
+      "notes": "Amounts and pro-rata rule of II.3-15 have no amendment markers. Indexation (II.3-20) and the default exception (II.3-21) are read correctly. The separate regimes for agency workers (X.2-15) and trainees (X.4-9) do not contradict the record."
+    },
+    {
+      "propositionId": "lk-b775567a-c5d0-4056-9001-7078b1bfd2c6",
+      "inputSha256": "1c4a1f31abb1ff23f1b2d9461014cf0e408099d70e0e386c0e7c06a08026ef68",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1d95737bb46d6bb5a767da25",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5017784164864b3b219f11c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00bca84a22204d18aa770113",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1c4a1f31abb1ff23f1b2d9461014cf0e408099d70e0e386c0e7c06a08026ef68",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies that use agency workers and do asbestos removal work.",
+        "blind": true
+      },
+      "notes": "Art. X.2-16 has no amendment marker or derogation in the context. The 2025 asbestos reform (VI.4-21, 8) adds a separate ban on workers made available and does not narrow this one."
+    },
+    {
+      "propositionId": "lk-d25ed986-3f29-4f31-ada0-393503b38526",
+      "inputSha256": "c1193975ac848d4575e0d7410495ea0844256ff345549bdd576bf3e32c59ed20",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c3c119bf2613f85f5adfefef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-816e19a7d111cd8fe662f3ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de024a1eed39250cea4b374f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c1193975ac848d4575e0d7410495ea0844256ff345549bdd576bf3e32c59ed20",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The psychosocial risk rules of the Code apply to all employers, construction companies included.",
+        "blind": true
+      },
+      "notes": "Art. I.3-4 matches, including the one-third trigger, the involvement of the internal or external adviser and the anonymity rule. Art. I.3-5 follow-up measures are context."
+    },
+    {
+      "propositionId": "lk-e05a8d09-90d8-40d6-8a68-4fd061f92747",
+      "inputSha256": "272d615caf9b57d5bbc48d09acc369882094c11ac646711acfbacb6530ea24b4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8c46bd367e83ac087cdcd339",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5537dac534d3dd69b3d043bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b01f47a96e0ad132888118b4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "272d615caf9b57d5bbc48d09acc369882094c11ac646711acfbacb6530ea24b4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction employers with night or shift work fall under Title X.1.",
+        "blind": true
+      },
+      "notes": "X.1-1 matches. The limitation's statements on Labour Act art. 35 (20:00-06:00; 23:00-06:00 for distribution) and on art. 1 of the RD of 16 April 1998 were checked against the archived originals and are correct."
+    },
+    {
+      "propositionId": "lk-e4b2319f-9bb4-4cb2-99a1-2bbd5f6a87ad",
+      "inputSha256": "abef51b3777eea6676e597a972b32b0ffeebbb02f1a97d5d6a370228db47e482",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-252f175dc37249be3e81a82a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9431969197b7494dcf29eb47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63ef3bb4b25786522038ba19",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "abef51b3777eea6676e597a972b32b0ffeebbb02f1a97d5d6a370228db47e482",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "This is a general duty on every employer, relevant to construction sites.",
+        "blind": true
+      },
+      "notes": "Art. I.2-25 matches, including the conditions and the rash-or-gross-fault proviso. Art. I.2-26 is correctly split off."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 8.3,
+      "detail": "run once by the orchestrator at 5329d379e7247fb7439a774606a6305881d5741a for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.4,
+      "detail": "run once by the orchestrator at 5329d379e7247fb7439a774606a6305881d5741a for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 27
+  }
+}

@@ -1,0 +1,606 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-b72945b5900f23e72b6e526a",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w16-b729-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "fee5d97308737e71dee2b73f94e46ba6c7f8a801",
+  "startedAt": "2026-12-16T14:13:13Z",
+  "completedAt": "2026-12-16T14:22:22Z",
+  "assigned": [
+    "lk-229f4b3e-5c85-4d95-83c0-596c519e4a51",
+    "lk-3d7bce21-cffd-4203-81b5-a11cd4e81e69",
+    "lk-68a804fd-da5e-4a1a-88ae-6ed31cb2199e",
+    "lk-68f85964-85b2-47c2-a1dc-4609a8572c8a",
+    "lk-d3995bd6-89c7-472d-8cc4-736711bbdc88"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-229f4b3e-5c85-4d95-83c0-596c519e4a51",
+      "inputSha256": "1c032fda639979b95314f7db87fc8bbf9954f0fb7f798892fafbb8928080727b",
+      "outputSha256": "9904470d7adc314f2fdd0a35d3797f688c468ef2e537fe729c7827e8266fbc0c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w16-b729-a f1] The title attaches 'working for a company recognised under VLAREL art. 6, 7°, c)' to every listed activity, including leak checks and gas recovery, and states the trainee exemption without its limitation; in art. 6.8.2.1 the company-recognition paragraph covers only installation, maintenance, repair and decommissioning, and the trainee exemption applies only to equipment with fluorinated greenhouse gases, not to equipment with ozone-depleting substances (halons). The action and exceptions fields are correct, but the title alone suggests a broader duty.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e4"],
+          "proposedCorrection": "Retitle: '... may only be done by a technician recognised under VLAREL art. 6, 2°, f); for installation, maintenance, repair and decommissioning the technician's company must also be recognised under VLAREL art. 6, 7°, c); for equipment with fluorinated greenhouse gases only, an enrolled trainee may work under a recognised technician's supervision for at most one year from enrolment.'",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Confirmed in art. 6.8.2.1: the company recognition (second paragraph) covers only installation, maintenance, repair and decommissioning, and the trainee exemption is limited 'wat brandbeveiligingsapparatuur met gefluoreerde broeikasgassen betreft'. The title now states both limits, as the action and exceptions already did; one record is kept because the reviewer accepted that once the title is corrected.",
+          "resolutionEvidence": ["p-b9c4db29fbf26b73d8432dc2", "e1", "e3", "e4"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus run-lr5-opus-w16-b729-a f2] Art. 6.8.2.1 sits in section 6.8.2 'Niet-ingedeelde stationaire brandbeveiligingsapparatuur' of Part 6 (non-classified installations); the actor and title do not say so. The limitation names art. 4.4.8.1 as the classified parallel, so the practical effect is small.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add 'non-classified' to the actor and title, or state that art. 4.4.8.1 carries the same rule for classified installations.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Codex heading of section 6.8.2 ('Niet-ingedeelde stationaire brandbeveiligingsapparatuur') added as evidence; title, actor and a scope condition now say non-classified, with art. 4.4.8.1 as the classified parallel.",
+          "resolutionEvidence": ["p-814a94a09a6922dd4e00b772", "e7"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w16-b729-a f3] Technician recognition (all activities) and company recognition (installation, maintenance, repair, decommissioning only) are separate paragraphs with distinct actors and could be split; acceptable as one record only if the title is corrected as in f1.",
+          "resolution": "DISMISSED",
+          "evidenceIds": ["e1", "e3"],
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Kept as one record: both paragraphs govern who may do the listed work on the same equipment, and the reviewer accepted one record once the title is corrected (f1). The title and a scope condition now separate the activities the company recognition covers.",
+          "resolutionEvidence": ["p-b9c4db29fbf26b73d8432dc2", "e1", "e3"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus run-lr5-opus-w16-b729-a f4] Regulation (EU) 2024/573 replaced Regulation (EU) No 517/2014; the leak checks referred to in 2° are now governed by art. 5 of Regulation 2024/573 and ODS leak checks by Regulation (EU) 2024/590. The limitation already flags the stale reference; add the current counterparts.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6"],
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Currency line added: Regulation 2024/573 art. 37(1) and (5) repealed Regulation 517/2014 and annex X maps its art. 4 to art. 5; Regulation 2024/590 is not archived, so the ODS counterpart stays unknown rather than asserted.",
+          "resolutionEvidence": ["e6"]
+        },
+        {
+          "id": "f5",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w16-b729-b f1] The title reads as if the recognised-company requirement covers all listed works; the second paragraph of art. 6.8.2.1 requires the recognised fire-protection company only for installation, maintenance, repair and decommissioning, not for leak checks or recovery. The action text gets this right.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Title: '...; for installation, maintenance, repair and decommissioning the technician works for a company recognised under VLAREL art. 6, 7°, c); ...'",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Same as reviewer a f1: title now limits the company recognition to installation, maintenance, repair and decommissioning.",
+          "resolutionEvidence": ["p-b9c4db29fbf26b73d8432dc2", "e3"]
+        },
+        {
+          "id": "f6",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus run-lr5-opus-w16-b729-b f2] Section 6.8.2 is headed 'Niet-ingedeelde stationaire brandbeveiligingsapparatuur' (table of contents, ing. BVR 18 March 2016) within Part 6 (conditions for non-classified installations). The record mentions art. 4.4.8.1 as the parallel rule but does not say plainly that 6.8.2.1 covers only non-classified equipment.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add: 'Art. 6.8.2.1 sits in section 6.8.2 (non-classified stationary fire-protection equipment) of Part 6; classified equipment falls under art. 4.4.8.1.'",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same as reviewer a f2: non-classified scope of section 6.8.2 stated with the Codex heading; art. 4.4.8.1 named as the classified parallel.",
+          "resolutionEvidence": ["p-814a94a09a6922dd4e00b772", "e7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b9c4db29fbf26b73d8432dc2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "eu-ods-regulation-2024-590 (Regulation (EU) 2024/590 on ozone-depleting substances is not archived; whether it replaced Regulation (EC) No 1005/2009 for the cited references stays unknown)",
+        "flemish-vlarem-ii-1995 consolidated versions after 13 December 2026"
+      ],
+      "notes": "Edited in place; review set to null. Quotations re-checked against flemish-vlarem-ii-1995 and the Codex copy of 13 December 2026 (article unchanged)."
+    },
+    {
+      "propositionId": "lk-3d7bce21-cffd-4203-81b5-a11cd4e81e69",
+      "inputSha256": "6dad3452c64540350d7e24cc385c0e3c2a25183ba4b8fdbb6148398e42a1c898",
+      "outputSha256": "40604bc1bdaf3619d031175ebb884d2ae60fa690bd72e9f2fb084ff56190f5d3",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-lr5-opus-w16-b729-a f1] Art. 6.8.1.2, first paragraph, excludes hermetically sealed refrigeration systems with an installed motive power of 500 W or less from all provisions of chapter 6.8, including art. 6.8.1.1; the record omits this exclusion although the passage was in its context.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add exception: 'Chapter 6.8 does not apply to hermetically sealed refrigeration systems with an installed motive power of 500 W or less (art. 6.8.1.2, first paragraph)', citing that passage.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed: art. 6.8.1.2, first paragraph, second sentence excludes hermetically sealed refrigeration systems of 500 W or less from chapter 6.8. Added as evidence e7 and as an exception, quantity and title element, linking lk-14e59202.",
+          "resolutionEvidence": ["p-9d383e2397d2f6602ebad21a", "e7"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w16-b729-a f2] The title attaches 'working for a company recognised as a refrigeration company' to every listed activity, including leak checks and recovery, and states the two-year trainee exemption without limiting it to installations with fluorinated greenhouse gases; in the text the company-recognition paragraph covers only installation, maintenance, repair and decommissioning, and the trainee exemption does not apply to ODS installations.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Retitle so that company recognition is limited to installation, maintenance, repair and decommissioning and the trainee exemption to F-gas installations, as the action and exceptions fields already state.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Confirmed in art. 6.8.1.1: the company recognition covers installation, maintenance, repair and decommissioning only, and the trainee exemption applies 'wat stationaire koelinstallaties of warmtepompen met gefluoreerde broeikasgassen betreft'. The title now states both limits.",
+          "resolutionEvidence": ["p-47b41c6dcc4cef7f7b796aea", "e2", "e3"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus run-lr5-opus-w16-b729-a f3] Section 6.8.1 covers non-classified installations; the classified parallel is art. 5.16.3.3, § 1bis. State this in title or actor.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Section 6.8.1 Codex heading added (e8); title, actor and a scope condition say non-classified, naming art. 5.16.3.3, § 1bis as the classified parallel.",
+          "resolutionEvidence": ["p-51bbddf11ef40c0360f1cb2d", "e8"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus run-lr5-opus-w16-b729-a f4] Implementing Regulation (EU) 2015/2067 was repealed by Implementing Regulation (EU) 2024/2215 (art. 11: references read via its concordance table; art. 10: category I-IV certificates usable only after upgrading to A1, A2, D or E). The 'certificate of the matching category' and the art. 3(3) exception should note this.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e6"],
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Verified in eu-fgas-certification-implementing-regulation-2024-2215: art. 11 repeals 2015/2067 and reads references under annex II (art. 3 to art. 3, same art. 3(3) exemptions); art. 10 limits further use of category I-IV certificates to holders who upgrade to A1, A2, D or E. Stated in a limitation; the Flemish category mapping is left unknown.",
+          "resolutionEvidence": ["e1", "e6"]
+        },
+        {
+          "id": "f5",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-lr5-opus-w16-b729-b f1] Art. 6.8.1.2, first paragraph, second sentence (p-9d383e2397d2f6602ebad21a, from 26 November 2022) states that the provisions of this chapter do not apply to hermetically sealed refrigeration systems with an installed motive power of 500 W or less. That exclusion takes such systems out of the art. 6.8.1.1 recognition requirement, but the record lists no such exclusion and its title presents the requirement as covering all stationary installations and heat pumps.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add evidence from p-9d383e2397d2f6602ebad21a ('De bepalingen van dit hoofdstuk zijn niet van toepassing op hermetisch gesloten koelsystemen met een geïnstalleerde drijfkracht van 500 W of minder.') and an exception: 'Chapter 6.8 does not apply to hermetically sealed refrigeration systems with an installed motive power of 500 W or less (art. 6.8.1.2); EU certification rules may still apply.'",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same as reviewer a f1: the 500 W hermetic chapter exclusion is quoted from p-9d383e2397d2f6602ebad21a and added as an exception.",
+          "resolutionEvidence": ["p-9d383e2397d2f6602ebad21a", "e7"]
+        },
+        {
+          "id": "f6",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w16-b729-b f2] Section 6.8.1 is headed 'Niet-ingedeelde stationaire koelinstallaties en warmtepompen' (Part 6, non-classified installations). The record does not say that it covers only non-classified installations; classified ones fall under art. 5.16.3.3, § 1bis, with the same wording.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State in the title or a limitation that art. 6.8.1.1 applies to non-classified installations and that art. 5.16.3.3, § 1bis, is the parallel rule for classified installations.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same as reviewer a f3: non-classified scope stated; art. 5.16.3.3, § 1bis named as the parallel for classified installations.",
+          "resolutionEvidence": ["p-51bbddf11ef40c0360f1cb2d", "e8"]
+        },
+        {
+          "id": "f7",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/2",
+          "explanation": "[Opus run-lr5-opus-w16-b729-b f3] The third exception joins two independent exceptions (art. 3(3) of 2015/2067 and manufacturer's sites) in one item.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e6"],
+          "proposedCorrection": "Give each exception its own item.",
+          "resolutionNote": "The joined exception is split into the art. 3(3) exception and the manufacturer's-sites exception.",
+          "resolutionEvidence": ["e5", "e6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-47b41c6dcc4cef7f7b796aea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-81b6bad31d0cf4cf49f9650f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d383e2397d2f6602ebad21a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "eu-ods-regulation-2024-590 (Regulation (EU) 2024/590 on ozone-depleting substances is not archived; whether it replaced Regulation (EC) No 1005/2009 for the cited references stays unknown)",
+        "flemish-vlarem-ii-1995 consolidated versions after 13 December 2026"
+      ],
+      "notes": "Edited in place; review set to null. Quotations re-checked against flemish-vlarem-ii-1995 and the Codex copy of 13 December 2026 (article unchanged)."
+    },
+    {
+      "propositionId": "lk-68a804fd-da5e-4a1a-88ae-6ed31cb2199e",
+      "inputSha256": "0716c0041fca43823573cbb7ec887d6083b2b06744b2cf4c8449c50526da5771",
+      "outputSha256": "df56372a74897d85402a781c46115286eaabef43e30ffd15e0ae1f45622fe2ed",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w16-b729-a f1] The record merges two rules with distinct actors and triggers: art. 5.2.2.5bis.2, first paragraph (the operator of a WEEE storage/treatment installation removes and treats ODS and gases with GWP above 15 adequately) and its third paragraph with exceptions (recovery of F-gases or ODS from stationary refrigeration installations only by a recognised refrigeration technician). The actor names only the recovering person while the action also imposes the facility's removal-and-treatment duty.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e7"],
+          "proposedCorrection": "Split into (a) WEEE treatment operator: gases that deplete the ozone layer or have a GWP above 15 are adequately removed and treated (and insulation degassed in a permitted closed system, second paragraph); (b) recovery from stationary refrigeration installations only by a VLAREL-recognised technician with the matching certificate, with its exceptions.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into three successors: the WEEE operator's removal and treatment of ODS and high-GWP gases (first paragraph), degassing of insulation in a closed system (second paragraph) and the recovery reservation with its four exceptions (third to seventh paragraphs).",
+          "resolutionEvidence": ["p-16c9e0023593f4500d38f76d", "p-f42711f05f4679c5faac87a0"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus run-lr5-opus-w16-b729-a f2] The trainee exemption and the art. 3(3) Implementing Regulation 2015/2067 exemption apply, per the fourth and fifth paragraphs, only 'voor stationaire koelinstallaties met gefluoreerde broeikasgassen'; the exceptions and the title state them without that limitation, so they appear to cover recovery of ozone-depleting substances as well.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Limit both exceptions (and the title) to stationary refrigeration installations with fluorinated greenhouse gases.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Confirmed: the fourth and fifth paragraphs apply only 'voor stationaire koelinstallaties met gefluoreerde broeikasgassen'. The recovery successor limits the trainee and art. 3(3) exemptions to F-gas installations in its exceptions and title.",
+          "resolutionEvidence": ["p-16c9e0023593f4500d38f76d"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus run-lr5-opus-w16-b729-a f3] Regulation (EC) No 1005/2009 was replaced by Regulation (EU) 2024/590 and Implementing Regulation (EU) 2015/2067 by Implementing Regulation (EU) 2024/2215 (art. 11 concordance); note both.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e4"],
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "The recovery successor records that Implementing Regulation 2024/2215 art. 11 repealed 2015/2067 (annex II concordance, art. 10 certificate upgrade); the first-paragraph successor records that the replacement of Regulation 1005/2009 by Regulation 2024/590 could not be verified because that regulation is not archived.",
+          "resolutionEvidence": ["p-16c9e0023593f4500d38f76d"]
+        },
+        {
+          "id": "f4",
+          "code": "RELEVANCE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus run-lr5-opus-w16-b729-a f4] Subsection 5.2.2.5bis concerns WEEE storage and treatment installations; relevance for construction companies is low (only where they operate such an installation). The limitation saying chapter 6.8 'was not read' is now stale since 6.8.1.1 is covered by lk-3d7bce21.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7"],
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Each successor states that subsection 5.2.2.5bis covers WEEE storage and treatment installations, that relevance to construction companies is low, and points to art. 5.16.3.3, § 1bis and art. 6.8.1.1 for work on customers' installations; the stale 'chapter 6.8 not read' note is dropped.",
+          "resolutionEvidence": ["p-f42711f05f4679c5faac87a0"]
+        },
+        {
+          "id": "f5",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w16-b729-b f1] The record joins two rules with different actors and triggers: (a) the operator of a WEEE treatment installation must adequately remove and treat ODS and high-GWP (>15) gases from equipment (first paragraph), and (b) recovery of F-gases or ODS from stationary refrigeration installations is reserved for recognised certified refrigeration technicians, with four exceptions (third to seventh paragraphs). The actor names only the recovering person while the action also carries the operator's removal duty.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e7"],
+          "proposedCorrection": "Split into (1) the operator's removal and treatment duty (paragraph 1, with the reference to Regulation (EC) No 1005/2009 for ODS treatment, and possibly the closed degassing rule for insulation of paragraph 2) and (2) the technician-recognition rule for recovery with its four exceptions; keep both within the scope of subsection 5.2.2.5bis (installations for storing and treating WEEE).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same as reviewer a f1: split into operator-duty and recovery successors within the scope of subsection 5.2.2.5bis.",
+          "resolutionEvidence": ["p-16c9e0023593f4500d38f76d", "p-f42711f05f4679c5faac87a0"]
+        },
+        {
+          "id": "f6",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w16-b729-b f2] Paragraph 1, second sentence (ODS treated under Regulation (EC) No 1005/2009) and paragraph 2 (insulation degassed with a closed system in a licensed installation) are not mentioned and not excluded in a note.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Mention or explicitly exclude them in the operator-duty successor.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The first-paragraph successor includes the ODS treatment under Regulation 1005/2009; the second paragraph has its own successor.",
+          "resolutionEvidence": ["p-16c9e0023593f4500d38f76d"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-16c9e0023593f4500d38f76d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc02c977cf5ad294cfc2ca20",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1bce604a095c9d9da21b6d6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "eu-ods-regulation-2024-590 (Regulation (EU) 2024/590 on ozone-depleting substances is not archived; whether it replaced Regulation (EC) No 1005/2009 for the cited references stays unknown)",
+        "flemish-vlarem-ii-1995 consolidated versions after 13 December 2026"
+      ],
+      "successorIds": [
+        "lk-bf4834ea-d6cb-43e1-8a66-6d5e78e386db",
+        "lk-dc34dd42-4d3f-4b91-b47b-e68423449d53",
+        "lk-e6afef88-0b04-4f34-9208-0fa8d54e6666"
+      ],
+      "notes": "Split into lk-bf4834ea-d6cb-43e1-8a66-6d5e78e386db, lk-dc34dd42-4d3f-4b91-b47b-e68423449d53, lk-e6afef88-0b04-4f34-9208-0fa8d54e6666 with digests lk-bf4834ea-d6cb-43e1-8a66-6d5e78e386db=9fcada004d149f596f562004c67529f05564006e3ef513b683b5b9aeaeed58f3, lk-dc34dd42-4d3f-4b91-b47b-e68423449d53=dcd252361d0c338a2679c8cbe6bd601422de10ce91b5d8d1f1d4a3f95a69eaed, lk-e6afef88-0b04-4f34-9208-0fa8d54e6666=5e8d9a1629f5dec033d354247f4090244a9bbbbafec16ddc00af2a5847b1553d; the original keeps its claims with lifecycle SPLIT, schema 1.2.0, authorityType and a dated split limitation; review set to null. No other active record points at the original by DEPENDS_ON or EXCEPTION_TO."
+    },
+    {
+      "propositionId": "lk-68f85964-85b2-47c2-a1dc-4609a8572c8a",
+      "inputSha256": "00514b6eab804165a44aaa869ae4c03811645b3846b826be3fc64c94510b181b",
+      "outputSha256": "fd95669336ebc3a933a709ecf3a6b397c83e0ed83ad0bca720427f239e025e2f",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus run-lr5-opus-w16-b729-a f1] The duty to notify the enforcement division within fourteen days when the relative leak loss exceeds 100 % on installations above 30 kg is a separate obligation with its own trigger, but it is listed as a condition of the leak-loss duties, which makes the Boolean structure wrong; the title omits it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Move it to a separate proposition (or at least to the action, with its own trigger) and remove it from conditions.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "The notification above 100 % for installations over 30 kg is now its own successor with its own trigger and is no longer a condition.",
+          "resolutionEvidence": ["p-b4a8094789e5e467549ffc86"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w16-b729-a f2] § 6 contains independently amendable duties with distinct triggers: the annual 5 % leak-loss limit and its calculation after each refill; leak tracing and sealing within fourteen days with refilling only after repair and a check, and a new check within a month; decommissioning within twelve months and notification within fourteen days after two consecutive years above 10 %, with derogation; notification above 100 % for more than 30 kg.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e5", "e6", "e8"],
+          "proposedCorrection": "Split into (a) 5 % annual limit and recording; (b) leak repair within fourteen days and refill/re-check rules; (c) decommissioning and notification after two years above 10 %, with derogation and extension; (d) notification above 100 % for installations above 30 kg. Each keeps the § 5 scope and hermetic exclusion.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into four successors (5 % limit and logbook entry; repair within fourteen days with refill and follow-up check; decommissioning and notification after two years above 10 %; notification above 100 % over 30 kg), each with the § 5 scope and hermetic exclusion.",
+          "resolutionEvidence": ["p-407d00c046de4acd9048f66a", "p-b4a8094789e5e467549ffc86"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "[Opus run-lr5-opus-w16-b729-a f3] The text also lets the decommissioning period be kept as short as possible when replacement within twelve months is technically impossible, with any extension approved by the enforcement division; add it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed in § 6, third paragraph; the technical-complexity extension, to be approved by the enforcement division, is an exception of the decommissioning successor, with the report's description of leak measures.",
+          "resolutionEvidence": ["p-b4a8094789e5e467549ffc86"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w16-b729-b f1] § 6 holds several independently triggered duties with their own deadlines and addressees: the 5 % annual leak-loss cap and its logbook entry after each refill; tracing and sealing a leak within 14 days with refill only after repair and a check, and a new check within a month; decommissioning within 12 months plus notification within 14 days after two consecutive years above 10 %; and the separate notification within 14 days when leak loss exceeds 100 % for installations above 30 kg (put under 'conditions').",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e5", "e6", "e8"],
+          "proposedCorrection": "Split into (1) leak-loss cap and logbook entry, (2) leak repair within 14 days, refill and follow-up check, (3) decommissioning and notification after two years above 10 % with the derogation and extension, (4) notification above 100 % for installations over 30 kg; each keeps the § 5 scope and exclusion.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same as reviewer a f2: four successors, one duty each.",
+          "resolutionEvidence": ["p-407d00c046de4acd9048f66a", "p-b4a8094789e5e467549ffc86"]
+        },
+        {
+          "id": "f5",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-lr5-opus-w16-b729-b f2] § 6, third paragraph, also lets the replacement period exceed twelve months for reasons of technical complexity, to be kept as short as possible, with any extension approved by the enforcement division; the record does not mention it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the technical-complexity extension to the decommissioning successor.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same as reviewer a f3.",
+          "resolutionEvidence": ["p-b4a8094789e5e467549ffc86"]
+        },
+        {
+          "id": "f6",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus run-lr5-opus-w16-b729-b f3] Art. 6.8.1.2 (p-9d383e2397d2f6602ebad21a, same wording in flemish-vlarem-ii-1995-codex-2026-12-13) makes art. 5.16.3.3 § 3, 1°-3°, and §§ 4 to 8 apply also to fixed non-classified refrigeration installations and heat pumps using F-gases or ODS (hermetic systems of 500 W or less excluded). The limitation only says non-classified installations 'fall under chapter 6.8', which a reader can take to mean this paragraph does not reach them; most installations a construction or HVAC company services are non-classified.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "In the scope limitation, state that art. 6.8.1.2, fourth paragraph, extends this paragraph to fixed non-classified installations with F-gases or ODS (hermetic systems of 500 W or less excluded), citing p-9d383e2397d2f6602ebad21a.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Each successor quotes art. 6.8.1.2 (scope sentence and the paragraph applying § 3, 1°-3° and §§ 4-8) as a condition: the duties also apply to fixed non-classified installations with F-gases or ODS, hermetic systems of 500 W or less excluded.",
+          "resolutionEvidence": ["p-9d383e2397d2f6602ebad21a"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-407d00c046de4acd9048f66a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4a8094789e5e467549ffc86",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f289fe1ffb5ee0adb958e3b1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "eu-ods-regulation-2024-590 (Regulation (EU) 2024/590 on ozone-depleting substances is not archived; whether it replaced Regulation (EC) No 1005/2009 for the cited references stays unknown)",
+        "flemish-vlarem-ii-1995 consolidated versions after 13 December 2026"
+      ],
+      "successorIds": [
+        "lk-94773bfd-06e6-45ec-9a88-d008cbffba75",
+        "lk-329ab7d4-00d2-4e42-ab5d-eb91b83ec40c",
+        "lk-54de26cc-088c-43b7-b6b8-b680987aed2c",
+        "lk-4842f531-8386-4146-a8c2-76902ec7fce5"
+      ],
+      "notes": "Split into lk-94773bfd-06e6-45ec-9a88-d008cbffba75, lk-329ab7d4-00d2-4e42-ab5d-eb91b83ec40c, lk-54de26cc-088c-43b7-b6b8-b680987aed2c, lk-4842f531-8386-4146-a8c2-76902ec7fce5 with digests lk-94773bfd-06e6-45ec-9a88-d008cbffba75=f97218b6196fb3abd95a18037923e9f7b1a539a3c2a633acce3dcfe61684825d, lk-329ab7d4-00d2-4e42-ab5d-eb91b83ec40c=0f91b8bf792ebfa0949992ec98b95782dde3b6a605bf18461032638bbdfbc92e, lk-54de26cc-088c-43b7-b6b8-b680987aed2c=323e063fffc7ffe126ce55d6f384947e0676c251876c905413505be30dd25e34, lk-4842f531-8386-4146-a8c2-76902ec7fce5=f97b886a175e3741eedac851d4ebc74cfdc2705934deb38fc23a3ac0fb330e28; the original keeps its claims with lifecycle SPLIT, schema 1.2.0, authorityType and a dated split limitation; review set to null. No other active record points at the original by DEPENDS_ON or EXCEPTION_TO."
+    },
+    {
+      "propositionId": "lk-d3995bd6-89c7-472d-8cc4-736711bbdc88",
+      "inputSha256": "e28b93b0722db022988858f36c57518b799a444c1b5935b35965cb686aef6b41",
+      "outputSha256": "c9917dcf9d5a3617b6fae8c6111ea0527645aef23a3bd34f6f45971ba3ff8a0b",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus run-lr5-opus-w16-b729-a f1] The record merges § 7 (method and logging of periodic leak checks, by the technician) and § 8, 1° (instruction card, by the operator), 2° (installation logbook, by the manager - beheerder) and 3° (invoices and logbook for the supervising official, by the operator): distinct actors and independently amendable paragraphs. The logbook contents are also placed under conditions instead of the action.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e5", "e6", "e8"],
+          "proposedCorrection": "Split into (a) § 7 leak-check method and logbook entry; (b) § 8, 1° instruction card; (c) § 8, 2° logbook kept by the manager, with its contents; (d) § 8, 3° invoices and logbook available to the supervising official. Each keeps the § 5 thresholds and hermetic exclusion.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into four successors: § 7 leak-check method and logging; § 8, 1° operator's instruction card; § 8, 2° manager's logbook with items a) to j) in the action; § 8, 3° operator's documents for the supervising official; each with the § 5 scope and hermetic exclusion.",
+          "resolutionEvidence": [
+            "p-2f1af8e59357e6c27df43349",
+            "p-9c1ca820e9c3a8c1585974f6",
+            "p-f660237f78ba9688a5e91eb8"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w16-b729-a f2] The detection-equipment requirement of § 7, 1° applies only when the checks give rise to a suspicion of leakage; the title says so but the action does not.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "rootCause": "OTHER",
+          "resolutionNote": "The § 7 successor's action and a condition state that the detection-equipment requirement applies only when the EU-mandated checks raise a suspicion of leakage.",
+          "resolutionEvidence": ["p-2f1af8e59357e6c27df43349"]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus run-lr5-opus-w16-b729-a f3] The instruction card must also state the charge in metric units and in tonnes CO2-equivalent for F-gases, and the use of recycled or reclaimed F-gases must be recorded with the recycler's name and address (§ 8, 1°, a)); not mentioned.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The § 8, 1° successor states the card contents, including the charge in metric units and tonnes CO2-equivalent and the logbook note on recycled or reclaimed F-gases with the recycler's name and address.",
+          "resolutionEvidence": ["p-9c1ca820e9c3a8c1585974f6"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w16-b729-b f1] The record joins § 7 (method and recording of a leak-tightness check when a leak is suspected during the EU-mandated checks, done by the technician) with three separate § 8 documentation duties that have different actors: the operator's instruction card (1°), the manager's (beheerder) installation logbook (2°), and the operator's documents (invoices and logbook) kept for the supervising official (3°). These are distinct actors and independently amendable requirements.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e5", "e6", "e8"],
+          "proposedCorrection": "Split into (1) § 7 leak-check method and logbook entry, (2) § 8, 1° instruction card with its contents, (3) § 8, 2° installation logbook with items a)-j), (4) § 8, 3° documents kept for the supervising official; each keeps the § 5 scope and hermetic exclusion.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same as reviewer a f1.",
+          "resolutionEvidence": [
+            "p-2f1af8e59357e6c27df43349",
+            "p-9c1ca820e9c3a8c1585974f6",
+            "p-f660237f78ba9688a5e91eb8"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w16-b729-b f2] § 8, 1°, requires the instruction card to give the installer's and maintenance service's contacts, the charge in metric units and in tonnes CO2-equivalent for F-gases, refrigerant type, maximum working pressures, and start-up, shutdown and emergency instructions; it also requires use of recycled or reclaimed F-gases to be logged with the name and address of the company that recycled or reclaimed them. None of this content is captured.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Capture the instruction-card contents in the § 8, 1° successor.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same as reviewer a f3: instruction-card contents captured in the § 8, 1° successor.",
+          "resolutionEvidence": ["p-9c1ca820e9c3a8c1585974f6"]
+        },
+        {
+          "id": "f6",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus run-lr5-opus-w16-b729-b f3] Art. 6.8.1.2 (p-9d383e2397d2f6602ebad21a, same wording in flemish-vlarem-ii-1995-codex-2026-12-13) makes art. 5.16.3.3 § 3, 1°-3°, and §§ 4 to 8 apply also to fixed non-classified refrigeration installations and heat pumps using F-gases or ODS (hermetic systems of 500 W or less excluded). The limitation only says non-classified installations 'fall under chapter 6.8', which a reader can take to mean this paragraph does not reach them; most installations a construction or HVAC company services are non-classified.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e11"],
+          "proposedCorrection": "In the scope limitation, state that art. 6.8.1.2, fourth paragraph, extends this paragraph to fixed non-classified installations with F-gases or ODS (hermetic systems of 500 W or less excluded), citing p-9d383e2397d2f6602ebad21a.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Each successor quotes art. 6.8.1.2 as a condition extending § 7 and § 8 to fixed non-classified installations, hermetic systems of 500 W or less excluded.",
+          "resolutionEvidence": ["p-9d383e2397d2f6602ebad21a"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2f1af8e59357e6c27df43349",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c1ca820e9c3a8c1585974f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f660237f78ba9688a5e91eb8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-407d00c046de4acd9048f66a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f289fe1ffb5ee0adb958e3b1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "eu-ods-regulation-2024-590 (Regulation (EU) 2024/590 on ozone-depleting substances is not archived; whether it replaced Regulation (EC) No 1005/2009 for the cited references stays unknown)",
+        "flemish-vlarem-ii-1995 consolidated versions after 13 December 2026"
+      ],
+      "successorIds": [
+        "lk-d495f9ac-3a55-40f1-bb54-441650587db0",
+        "lk-f6e1e4a4-e269-4471-8ecb-80a4d540aa8e",
+        "lk-eaafb8e6-ac1d-4a12-b0be-8fac8ab049ab",
+        "lk-96ef0b55-8f1c-4008-9b28-1c65e9c12e00"
+      ],
+      "notes": "Split into lk-d495f9ac-3a55-40f1-bb54-441650587db0, lk-f6e1e4a4-e269-4471-8ecb-80a4d540aa8e, lk-eaafb8e6-ac1d-4a12-b0be-8fac8ab049ab, lk-96ef0b55-8f1c-4008-9b28-1c65e9c12e00 with digests lk-d495f9ac-3a55-40f1-bb54-441650587db0=49d960d9c88645379e5d88270cb05205fb32f1584f50f890f85376533eab90c2, lk-f6e1e4a4-e269-4471-8ecb-80a4d540aa8e=8905c6af2b368c2b9cf7260c13d5de291c17f0acc5dea8374c2576c061dde925, lk-eaafb8e6-ac1d-4a12-b0be-8fac8ab049ab=73bb565e0770decd109afe65f146e9421e898418acf85a8ddc72daae02af26e7, lk-96ef0b55-8f1c-4008-9b28-1c65e9c12e00=3a13194b32b1b9b9e7b948bae30b8340fad40098194262093455df3102a57dac; the original keeps its claims with lifecycle SPLIT, schema 1.2.0, authorityType and a dated split limitation; review set to null. No other active record points at the original by DEPENDS_ON or EXCEPTION_TO."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0 after edits and successors (8188 propositions)"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "0 errors, 19 warnings, none for the edited or new records"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

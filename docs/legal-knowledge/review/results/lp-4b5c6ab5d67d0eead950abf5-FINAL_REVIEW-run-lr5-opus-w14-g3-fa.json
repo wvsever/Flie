@@ -1,0 +1,1014 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-4b5c6ab5d67d0eead950abf5",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w14-g3-fa",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "849c84d9cb3edb115c061b17f6879f45ceac9b48",
+  "startedAt": "2026-12-16T11:36:50Z",
+  "completedAt": "2026-12-16T11:39:38Z",
+  "assigned": [
+    "lk-7fd207e3-a390-4eb1-ae76-70f527cf98db",
+    "lk-82f0edcc-1a02-44c3-b45d-36398fe86dc3",
+    "lk-b6cf08f4-43aa-470e-bfcb-1f7b1e256f67",
+    "lk-0d25a6b5-26a3-4b2e-82a6-2e91817c8f98",
+    "lk-49f9aa4e-775d-43c0-9f1d-1e344fc80f90",
+    "lk-641b22c9-7d03-4991-a69d-6d2168c6e1d7",
+    "lk-7807b663-3b08-4768-997a-bc91aacc326b",
+    "lk-829a947b-1d97-4472-94db-ac9edd53818f",
+    "lk-94307ac6-7940-423b-8bad-ac8f807a4cf3",
+    "lk-c4d671b9-0414-42a5-8ad3-53e2c7f576c4",
+    "lk-0d025ab7-e37b-42cc-904a-a2aba105cfc3",
+    "lk-2a1daf11-6b87-4c55-a3da-f96ab6639c9e"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-7fd207e3-a390-4eb1-ae76-70f527cf98db",
+      "inputSha256": "e3176fe3a21917c608e434afebac024cf460e052b9d174983e9afa9174a59169",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The PC 124 periods list only four weeks and three months; art. 4, third paragraph, of the royal decree of 30 July 2010 caps a partial regime of less than one work week in two at four weeks where the working week has fewer than two days, and art. 4, fourth paragraph, sets no maximum for regimes of at least three days a week, so the seven-day reference point differs or is absent in those cases.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e8"],
+          "proposedCorrection": "Add the four-week cap of art. 4, third paragraph, and state that for a regime without a maximum (art. 4, fourth paragraph) the seven-day condition has no statutory reference period.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The 'forms' of § 2, fifth paragraph, are implemented by arts. 2 and 3 of the royal decree of 14 November 2011 (electronic form, registered letter or fax in listed cases); not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Mention arts. 2 and 3 of the royal decree of 14 November 2011 as the forms of the RVA communication.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-00f7f97073566f20f03da580",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3080e58279770367262458f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b253d1764db47c90e70bbce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6970cae28ef32fd25596e58c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9caaef7af09dd9cb99d5bb2b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f875f1ea355f55e1ae571d2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f433197792a43328bd0072b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d3e89c08df0e2067bb0d40b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a3402840c7199f4b1e01110",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a01b3700fdaa97870e42bb3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37d9747fe69ddd0976ce9f89",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32cbec45529fd8e9af412372",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a42a60bcfe9dbc152f0f14db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9607fbe840456fc2f8e159e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-196dc0018b5d52c865b674d1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e3176fe3a21917c608e434afebac024cf460e052b9d174983e9afa9174a59169",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 51 § 6 of the Act applies to PC 124 economic suspensions regulated by the royal decree of 30 July 2010 (art. 1).",
+        "blind": true
+      },
+      "notes": "Binding § 6, second paragraph, leads; E21 timing kept as guidance; the open § 2 fifth-paragraph timing question is stated honestly. Royal decree of 30 July 2010 is unamended (Justel, in force 3 September 2010)."
+    },
+    {
+      "propositionId": "lk-82f0edcc-1a02-44c3-b45d-36398fe86dc3",
+      "inputSha256": "0ffefbdeda4d3244554d3b101af26f4ad59e07b4ec32859fbef522ec0bdeab90",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-721501c151b1ae1bc1e0eba2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-542663dd427f5ca786dac4aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-952318851cef910f43b921f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00f7f97073566f20f03da580",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3080e58279770367262458f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b253d1764db47c90e70bbce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5f875f1ea355f55e1ae571d2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f433197792a43328bd0072b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d3e89c08df0e2067bb0d40b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a3402840c7199f4b1e01110",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6970cae28ef32fd25596e58c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9caaef7af09dd9cb99d5bb2b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68f45fba816c17bac0bfe17e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4acfbb25dc46a4c863219571",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0ffefbdeda4d3244554d3b101af26f4ad59e07b4ec32859fbef522ec0bdeab90",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 employers using art. 51 economic suspension are covered by § 7, second paragraph, and the royal decree of 30 July 2010.",
+        "blind": true
+      },
+      "notes": "Art. 51 § 7, second paragraph, read in the consolidated text; PC 124 limits of arts. 3 and 4 (all four paragraphs) correctly stated; E21 example marked as guidance."
+    },
+    {
+      "propositionId": "lk-b6cf08f4-43aa-470e-bfcb-1f7b1e256f67",
+      "inputSha256": "623f6c7110a50e2767d9056b996c8ceb118eabfe055553db3dc2d585447dec9c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/limitations/0",
+          "explanation": "The record rests on E21 only and declares the employer of an agency worker 'unknown', but the binding texts are archived: art. 137 § 1, 2°, b) and art. 138bis § 1 of the royal decree of 25 November 1991 place the monthly temporary-unemployment certificate and its electronic transmission on 'de werkgever', and arts. 7, 2°, and 8 § 1 of the Act of 24 July 1987 (temporary-work-act-1987) make the agency work contract an employment contract between the agency worker and the temporary work agency. The binding text must lead where it exists.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Rebuild on arts. 137 § 1, 2°, b) and 138bis § 1 of the unemployment royal decree with arts. 7 and 8 of the Act of 24 July 1987 (agency as employer); keep only the ASR scenario 5 label and the user's KBO number as E21 guidance; remove the 'stays unknown' limitation.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "E21 allows economic temporary unemployment for agency workers only where they were hired to replace incapacitated manual workers; the actor does not mention this.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add E21's condition (guidance) that agency workers can be put on economic temporary unemployment when they replace manual workers unfit for work.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8fc32d3a07b756e99463e99a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8eb4836635779f3cbf047c73",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c32fb329a34283647e0ab8c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a42a60bcfe9dbc152f0f14db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9607fbe840456fc2f8e159e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-196dc0018b5d52c865b674d1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Act of 24 February 2003 on the modernisation of social security management (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "623f6c7110a50e2767d9056b996c8ceb118eabfe055553db3dc2d585447dec9c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Temporary agency workers placed with PC 124 user undertakings can be put on temporary unemployment; the monthly certificate duty applies to their employer.",
+        "blind": true
+      },
+      "notes": "Content is consistent with the binding route but evidence hierarchy is reversed; unemployment RD 1991 arts. 137/138bis and temporary-work-act-1987 arts. 7-8 checked."
+    },
+    {
+      "propositionId": "lk-0d25a6b5-26a3-4b2e-82a6-2e91817c8f98",
+      "inputSha256": "9f79c93d2a21d5f57724952984f8e94b35afeeb5fe0da8d732643350f7f3af0a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2a01b3700fdaa97870e42bb3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37d9747fe69ddd0976ce9f89",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32cbec45529fd8e9af412372",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00f7f97073566f20f03da580",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3080e58279770367262458f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b253d1764db47c90e70bbce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5f875f1ea355f55e1ae571d2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f433197792a43328bd0072b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d3e89c08df0e2067bb0d40b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6970cae28ef32fd25596e58c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9caaef7af09dd9cb99d5bb2b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9f79c93d2a21d5f57724952984f8e94b35afeeb5fe0da8d732643350f7f3af0a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 employers recalling workers during a notified art. 51 regime are covered by § 6, first paragraph, and art. 3 of the royal decree of 30 July 2010.",
+        "blind": true
+      },
+      "notes": "Recall procedure correctly kept as guidance; binding duration count of § 6, first paragraph, leads; consistent with art. 3, second paragraph, of the 2010 decree."
+    },
+    {
+      "propositionId": "lk-49f9aa4e-775d-43c0-9f1d-1e344fc80f90",
+      "inputSha256": "a551fb92f7e0b0063c8e5d4dcaee87511329ced6ab8b0039761911e61f1e8dec",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "Art. 1ter, third paragraph, of the royal decree of 14 November 2011 (cancellation window) is not cross-referenced; it is recorded in lk-94307ac6-7940-423b-8bad-ac8f807a4cf3.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e12"],
+          "proposedCorrection": "Add a pointer to lk-94307ac6-7940-423b-8bad-ac8f807a4cf3 for cancellation.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-317e39eb9ea6fd7012be9267",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-879fd3386b558db11de6aacb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b94043747b83f4b4627daf4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6192ceebe48e6b2049b26f85",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-adc99e681fb677fe9434cb8e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00f7f97073566f20f03da580",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3080e58279770367262458f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b253d1764db47c90e70bbce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1480a7883b2375ca735b67a7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4dca780e033145e94c78620e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b3d3ff67afd7f8765687dd0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f6f20f1d4d1cabc6038cdb5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb0a4d615f797411e7b73f28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e394a853d1b4101fa69f29bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38f684ecab8236f9d7563090",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc7a9dc33bbf7e97198f1e58",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a551fb92f7e0b0063c8e5d4dcaee87511329ced6ab8b0039761911e61f1e8dec",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The first-day communication of art. 51 § 3quater applies to construction since the PC 124 decree of 13 March 2011 was repealed from 1 October 2012.",
+        "blind": true
+      },
+      "notes": "§ 3quater (wording in force 1 October 2012), its exemption and art. 1ter timing verified; guidance points marked."
+    },
+    {
+      "propositionId": "lk-641b22c9-7d03-4991-a69d-6d2168c6e1d7",
+      "inputSha256": "c7b5e8ed47ae16934d3e82bf8d1cbdfb8b1cc6e43e0893cccaacca994c3a58f3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "A new notice under § 1 also triggers § 2bis (same-day communication of the economic reasons to the works council or union delegation); E21 says new notices go to all parties except the works council. Neither point is mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Note § 2bis and the E21 practice on the works council as context, or state that it is out of scope of this record.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6970cae28ef32fd25596e58c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9caaef7af09dd9cb99d5bb2b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f875f1ea355f55e1ae571d2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f433197792a43328bd0072b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d3e89c08df0e2067bb0d40b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a3402840c7199f4b1e01110",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68f45fba816c17bac0bfe17e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14098c14dd502a9c0e98ccc2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00f7f97073566f20f03da580",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d3080e58279770367262458f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b253d1764db47c90e70bbce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4acfbb25dc46a4c863219571",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe98225187c2166cd187ef44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c951b3ea754e0deebe715131",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42619382434cd9ab831386a3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c7b5e8ed47ae16934d3e82bf8d1cbdfb8b1cc6e43e0893cccaacca994c3a58f3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 employers continuing a notified economic regime fall under art. 51 §§ 1, 5 and 6 and arts. 2 to 5 of the royal decree of 30 July 2010.",
+        "blind": true
+      },
+      "notes": "Notice periods (four working days / seven days) and same-day RVA communication verified in the unamended 2010 decree and § 1, third paragraph."
+    },
+    {
+      "propositionId": "lk-7807b663-3b08-4768-997a-bc91aacc326b",
+      "inputSha256": "9da1733c2ae49206d217138b87b7e0d032db6dea892673b82ccf272cf79d5a73",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "Art. 42bis was not 'inserted' by the royal decree of 7 July 2022: art. 113 of the Programme Act of 18 July 2025 describes it as inserted by the royal decree of 28 February 2003 and replaced by the royal decree of 7 July 2022. The current wording applies from 1 July 2022; the earlier wording is not recorded.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e8"],
+          "proposedCorrection": "Say 'replaced by the royal decree of 7 July 2022 (inserted by the royal decree of 28 February 2003)'.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "lk-0d025ab7-e37b-42cc-904a-a2aba105cfc3 states the same art. 42bis rule; no relationship links the two.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Link or merge with lk-0d025ab7-e37b-42cc-904a-a2aba105cfc3.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ee2db0e5cc7af81b70ab3567",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f54da206ca9853b954ccb77b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e365ffeb9fcee294e3099d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1ce8706e68be2c9c2d54e9d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7dbdcf88602cf0cecf45196f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27b97e15f0e3639db444a94f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd58af1c800a99713784ece4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7eaf4da05e9ae92efb99919",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82c473858e35f16dc6c103e9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9da1733c2ae49206d217138b87b7e0d032db6dea892673b82ccf272cf79d5a73",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 42bis covers every full-time or voluntary part-time worker who becomes temporarily unemployed, including construction manual workers.",
+        "blind": true
+      },
+      "notes": "Art. 42bis read in the consolidated text to 14 October 2026; amendment by the Programme Act of 18 July 2025 art. 113 confirmed in the archived act."
+    },
+    {
+      "propositionId": "lk-829a947b-1d97-4472-94db-ac9edd53818f",
+      "inputSha256": "43b27375fb785b45fb13ec7a6c038beaa4a434ce12410764803b430b67b2f9d8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d3080e58279770367262458f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b253d1764db47c90e70bbce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1480a7883b2375ca735b67a7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a0595aee902b3ef6999339c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-415354cbf074d458b1e3f21e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9861c850f8b55981cd291d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d8b15ef759f7e833d1b5eec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcad87965378cd70d1d1d41e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab474cfd3cc8fbfc187a0722",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2278a1d7feb7f14b6f3e023d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d3e6c0d481ab798eb129a96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22fe59e43e635d93bfd91e50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e63ae39aa7295325930e6aa1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3ca05d5aa8a8962789d71f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-178665fce925f4138e9727f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-820b1d019443bbba5e87a059",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5d704cd7d3c28466829bd67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a72719a96ed494a959daa741",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-849ce54bc54a0f3f69f90fb4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "43b27375fb785b45fb13ec7a6c038beaa4a434ce12410764803b430b67b2f9d8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The PC 124 agreement of 5 February 2026, generally binding by royal decree of 22 October 2026, applies to PC 124 employers, their manual workers and agency workers placed with them.",
+        "blind": true
+      },
+      "notes": "Art. 51 § 8, agreement arts. 1, 13, 14 and 18, art. 32 of the 1968 Act (retroactivity limit to 12 November 2025) verified; undetermined-entry paragraph correctly not treated as in force."
+    },
+    {
+      "propositionId": "lk-94307ac6-7940-423b-8bad-ac8f807a4cf3",
+      "inputSha256": "154f9f67963b0730cf98aa650efeb94de9ecc1051aa46df62b19d5795ca9d614",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6fda79f093db22b6cfdd918e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7805b5c1e393608015f088e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30a68822a125482d957c63d2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-96d91d7f23590f907fd8068e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a1e5dc2b3996a89d0b84e31",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b28b09a7b7649dae4b80ae2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4dca780e033145e94c78620e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b3d3ff67afd7f8765687dd0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f6f20f1d4d1cabc6038cdb5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4898a6b9595ce88a1bdb7642",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0eddaaf67c2a9466f937f0ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2b4a63e0c2d0bf2160597fc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "154f9f67963b0730cf98aa650efeb94de9ecc1051aa46df62b19d5795ca9d614",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Any employer that sent an art. 1ter first-day communication, including construction employers, may cancel it within the decree's window.",
+        "blind": true
+      },
+      "notes": "Art. 1ter third paragraph and art. 3bis (in force 23 March 2014) verified; modality 'kan' correctly kept; E21 and E53 points marked as guidance."
+    },
+    {
+      "propositionId": "lk-c4d671b9-0414-42a5-8ad3-53e2c7f576c4",
+      "inputSha256": "bb7141c17084106df0534a14e781e46a5ea47863a41d906bc04413fa3d93196a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0b9ae8025705010d443c2273",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03f9c371ff57b0670446cdde",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa5594792b199fce636e992f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-57d9ed6000c604059b6d5265",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6cd4076fd47c97fcff5be809",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5bba7cf68e41e6eaae4606b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-557ab57ebb49a58375857ce3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a42a60bcfe9dbc152f0f14db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9607fbe840456fc2f8e159e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-196dc0018b5d52c865b674d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-629c0ca711e62f962f1efa17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed711ae820276c04beac6130",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22baf4f3e276a11adec8eb5f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63c7ca546754f59b2ac35c1c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "bb7141c17084106df0534a14e781e46a5ea47863a41d906bc04413fa3d93196a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction employers suspending manual workers under arts. 49, 50 or 51 must issue the monthly certificate of art. 137.",
+        "blind": true
+      },
+      "notes": "Arts. 137 § 1, 2°, b) and 138bis § 1 verified in the consolidated text to 14 October 2026, including the 2025 amendment marker; ASR label kept as guidance."
+    },
+    {
+      "propositionId": "lk-0d025ab7-e37b-42cc-904a-a2aba105cfc3",
+      "inputSha256": "cc310ccbfb7e6d2c04dc9204fd5c808e0f62bc5e55204f31dd7911d4b04f0cec",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "Art. 42bis was inserted by the royal decree of 28 February 2003 and replaced by the royal decree of 7 July 2022 (Programme Act of 18 July 2025, art. 113), not inserted in 2022.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e8"],
+          "proposedCorrection": "Say 'replaced by the royal decree of 7 July 2022'.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "Duplicates lk-7807b663-3b08-4768-997a-bc91aacc326b (same art. 42bis rule), which the overlap note does not name.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add lk-7807b663-3b08-4768-997a-bc91aacc326b to the overlap note or merge.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c9bb41f7d2dc08ffc6be9322",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3885de1362b61c73ddb90346",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-245f33a0fb74531f9c007ba6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1ce8706e68be2c9c2d54e9d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7dbdcf88602cf0cecf45196f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27b97e15f0e3639db444a94f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9faba6655ada2982482704f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b00c3cf5b71c9cf9f27a4af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-874426532a6b1fafebd749d5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "cc310ccbfb7e6d2c04dc9204fd5c808e0f62bc5e55204f31dd7911d4b04f0cec",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 42bis covers construction workers put on temporary unemployment, e.g. for bad weather.",
+        "blind": true
+      },
+      "notes": "Art. 42bis and art. 30 (312 days in 36 months, from 1 March 2026) verified; E29 kept as guidance."
+    },
+    {
+      "propositionId": "lk-2a1daf11-6b87-4c55-a3da-f96ab6639c9e",
+      "inputSha256": "775c3c11ff93271fa7158e05e94a1edf14d0915ca24e2f3e6b047cc8cb9c7528",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-261c31e387d350cf8f35fb0d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-41f0efbc4df12e0456c37f51",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74474ce5c59477fc2d4308b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-455845fada78637380d28b52",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cbfe27826863c9761db862fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f76744394b2b52d6650bacea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4dca780e033145e94c78620e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b3d3ff67afd7f8765687dd0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "775c3c11ff93271fa7158e05e94a1edf14d0915ca24e2f3e6b047cc8cb9c7528",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The bad-weather communication of art. 1bis of the royal decree of 14 November 2011 concerns construction employers; the record is clearly labelled as RVA practice.",
+        "blind": true
+      },
+      "notes": "Guidance-only definition, correctly labelled; art. 1bis read and does not define 'werkdag'."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 11.6,
+      "detail": "run once by the orchestrator at 849c84d9cb3edb115c061b17f6879f45ceac9b48 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.8,
+      "detail": "run once by the orchestrator at 849c84d9cb3edb115c061b17f6879f45ceac9b48 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

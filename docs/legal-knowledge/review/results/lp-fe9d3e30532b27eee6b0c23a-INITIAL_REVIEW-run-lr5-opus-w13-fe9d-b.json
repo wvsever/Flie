@@ -1,0 +1,729 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-fe9d3e30532b27eee6b0c23a",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w13-fe9d-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "66a19eca92b914ab1ee63d58d58d8ed14a59900a",
+  "startedAt": "2026-12-16T08:14:41Z",
+  "completedAt": "2026-12-16T08:18:23Z",
+  "assigned": [
+    "lk-10096441-f577-4486-884b-4d409f9979d0",
+    "lk-380fd0bf-7b24-4aa1-a9a0-a3197031a05d",
+    "lk-45ef0346-b226-421a-89c4-8ce468b4e970",
+    "lk-4c2cd3bf-aef0-4848-892e-e2e00d2443e4",
+    "lk-6890bb75-0889-4020-958f-b45d3035f6e9",
+    "lk-92d528b7-9e95-4a11-836b-95be4c6942df",
+    "lk-b0e2051f-15bd-4db2-b6f0-27bf867cafb2",
+    "lk-e664fe26-1f00-492b-8355-15b65f8a2cb6",
+    "lk-ec13aac1-3100-4b87-9f74-b159bee0cd16",
+    "lk-f203e795-d969-4b8b-bfec-b35b75026c94"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-10096441-f577-4486-884b-4d409f9979d0",
+      "inputSha256": "a9900eecd539b1f8f7cb2fa0544415aa9e30169047bc1359b472911201885c91",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Art. 145 defines its terms 'for the application of sections 1 to 4 and 7' of chapter 11, not for the whole chapter; the action says 'For chapter 11 of the Act'. The first condition states the correct section scope, so the record is not misleading as a whole.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Replace 'For chapter 11 of the Act' with 'For sections 1 to 4 and 7 of chapter 11 of the Act'.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/1/text",
+          "explanation": "'Wage due' in art. 145, 8° is wage not yet paid by the employer nor by the person bound to pay it on the employer's behalf; the condition shortens this to 'owed but not yet paid'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e7"],
+          "proposedCorrection": "Add 'neither by the employer nor by the person bound to pay it on the employer's behalf'.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b027beb45f66606282ccf8f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38f234a328878d70ad2fee58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1915bca820ae2350d3c96c62",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c20d14a74ea2b2e79072aef6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d1838051f4241ed88cee25ed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4fb78a9c7236cf39b788a9b8",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a9900eecd539b1f8f7cb2fa0544415aa9e30169047bc1359b472911201885c91",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 145, 1° and art. 146 bring construction works of art. 30bis, § 1, 1°, a) of the Act of 27 June 1969 within sections 1-4 and 7 of chapter 11, so the definitions apply to Belgian construction contractors and subcontractors.",
+        "blind": true
+      },
+      "notes": "Definitions of art. 145 and scope of art. 146 checked against the archived Act; entry into force 1 January 2025 checked against art. 179, third paragraph, and art. 1 of the royal decree of 7 January 2025. No later amendment marker found. Atomicity acceptable for a definition record."
+    },
+    {
+      "propositionId": "lk-380fd0bf-7b24-4aa1-a9a0-a3197031a05d",
+      "inputSha256": "3a01ffb819647670795ee1e496e3fe0dc0e37709af1580a511c260654b64b37d",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/",
+          "explanation": "The record joins several independently amendable rules of art. 32 with different actors and triggers: the employer's permission to make permanent workers available with prior authorisation (§ 1, first paragraph, § 3), the user's 24-hour notice in the exempted group and specialised-task cases (§ 1, second and third paragraphs), the tripartite writing before the start (§ 2), and the user's joint liability and equal-pay floor (§ 4). Under the LR5 atomicity probe each distinct actor, trigger or consequence needs its own record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4", "e5", "e9", "e10"],
+          "proposedCorrection": "Keep this record for the derogation from art. 31 with prior authorisation (employer actor, § 1 first paragraph and § 3). Create successors for (a) the exemption from authorisation with the user's 24-hour notice, (b) the signed tripartite writing before the start, with the tacit-consent exception, and (c) the user's joint liability, the equal-pay floor and the art. 19 duties during the making-available. Link them with EXCEPTION_TO/DEPENDS_ON edges.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Not recorded: the limited duration is not required for disabled workers of a recognised sheltered workshop, whose wages are then set by the official (§ 1, fourth paragraph, and § 4, last paragraph); where the union delegation disagrees, the competent joint committee may give the agreement (§ 3); and § 5 requires a Belgian user to tell the employer before work in Switzerland or another EEA state.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the sheltered-workshop exception and the joint-committee fallback, and record § 5 in its own successor or link it to the art. 20quater record.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-598b965f8dfca25343727884",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3a01ffb819647670795ee1e496e3fe0dc0e37709af1580a511c260654b64b37d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Lending crew between construction companies, for example within a group or for specialised tasks, is a making-available under art. 32 of the Act of 24 July 1987, which has no sector limit.",
+        "blind": true
+      },
+      "notes": "Wording checked against the consolidated art. 32 (Justel, updated to 1 June 2026). The content is accurate but compound; split recommended."
+    },
+    {
+      "propositionId": "lk-45ef0346-b226-421a-89c4-8ce468b4e970",
+      "inputSha256": "2b6aba5617ee3cf6dc907eda2ae837607ecd51ce2856d62fd77de11171f946fc",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "The timing claim includes a separate obligation with its own actor and trigger: the third party must inform its works council (or else the prevention committee, or else the union delegation) without delay of the instruction agreement, and give a copy of the instructions part on request (art. 31, § 1, fourth paragraph). This is not timing of the prohibition. It is an independently amendable duty of the user and belongs in its own record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9", "e10"],
+          "proposedCorrection": "Remove the information duty from this record and create a successor obligation (actor: the third party/user; action: inform the works council, prevention committee or union delegation without delay and supply the copy on request; King sets the procedure). Keep only the 10 January 2013 date for the exceptions here.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/1",
+          "explanation": "The written-instructions exception has a further condition in the same paragraph: if the third party refuses to give the requested copy to works council members, the written agreement is deemed not to exist for art. 31. The exception lists only the detailed-agreement, no-hollowing-out and matching-practice conditions. A main contractor that refuses the copy loses the exception, so the omission changes the outcome.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Add to the exception: 'the written agreement is deemed not to exist when the third party, after a request, refuses to give the works council members a copy of the part setting out the instructions'.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The derogations 'in afwijking van artikel 31' of art. 32 (authorised making-available) and art. 32bis (employment pathway) are not named or linked, although the title says 'outside the permitted regimes'. The civil consequences of § 2 to § 4 (nullity, deemed open-ended contract with the user, joint liability) are not recorded either.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name arts. 32 and 32bis as derogations and add EXCEPTION_TO edges from lk-380fd0bf-7b24-4aa1-a9a0-a3197031a05d. Mention in a limitation that the consequences of § 2 to § 4 are separate records.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8f81190847ad6cfd750ffd4d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2b6aba5617ee3cf6dc907eda2ae837607ecd51ce2856d62fd77de11171f946fc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Main contractors instructing a subcontractor's crew on Belgian sites fall directly under art. 31 of the Act of 24 July 1987, which has no sector limit.",
+        "blind": true
+      },
+      "notes": "Prohibition and its two 2013 carve-outs are correctly read. The refusal-of-copy condition is missing, and the works-council duty is mixed into timing."
+    },
+    {
+      "propositionId": "lk-4c2cd3bf-aef0-4848-892e-e2e00d2443e4",
+      "inputSha256": "214d7432b1f846b55260ba43f0c99dc421e1152b1ea41af4d1554e0333c9968c",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 148, last paragraph, says who does not count as a subcontractor 'for the application of this article': parties in a combination without legal personality (including a temporary partnership), control or certification bodies, and temporary work agencies. These exclusions decide how the levels are counted and whether a chain exceeds three levels. The record leaves them out.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add an exception, citing the last paragraph of art. 148, that these three categories are not counted as subcontractors for the three-level limit.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The limitation says the entry-into-force date was not verified. Art. 179, third paragraph, and art. 1 of the archived royal decree of 7 January 2025 put section 4 of chapter 11 (art. 148) into force on 1 January 2025.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a timing claim citing art. 179, third paragraph (p-1915bca820ae2350d3c96c62) and royal decree of 7 January 2025, art. 1 (p-c20d14a74ea2b2e79072aef6): in force 1 January 2025. Update the stale limitation.",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The power of the King to limit the number of levels further (fourth paragraph) is a separate power, not an exception. The royal decrees allowing an extra level or limiting levels were not found in the archive and should be shown as unknown.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Move 'may further limit' to a limitation and state that no implementing royal decree was read.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8b51738e74d33f34f98df983",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "214d7432b1f846b55260ba43f0c99dc421e1152b1ea41af4d1554e0333c9968c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The three-level limit applies only to removals work (art. 148, first paragraph); a construction company is affected only where it also performs removals.",
+        "blind": true
+      },
+      "notes": "Limit itself correctly read; level-counting exclusions missing."
+    },
+    {
+      "propositionId": "lk-6890bb75-0889-4020-958f-b45d3035f6e9",
+      "inputSha256": "a88821564ed64ae24db45f51ab3483800fe301eed0dcc3aa1deefddbadf8c3d7",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/",
+          "explanation": "The record bundles several independently amendable rules with different actors and origins: (a) the judge's duty (art. 110/1) and the administration's duty (art. 115/1) to treat intent as an aggravating factor for level-4 infringements (Act of 15 May 2024); (b) the mandatory fine floors of half the level-4 maximum and their exception (Act of 19 December 2025); (c) the art. 101 level-4 ranges (Act of 16 March 2026); (d) the surcharge decimes (Act of 5 March 1952 and art. 102). By its own notes, (c) and (d) overlap lk-1adcd478-c1e0-42ac-9565-71dbe735dbca and the whole overlaps lk-9635572e-12a1-4bf8-bc25-4dc94c96966e. A floor that binds the judge or administration is a different consequence from a factor to be weighed.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e6", "e15", "e21", "e42"],
+          "proposedCorrection": "Keep this record for the aggravating-factor duty (arts. 110/1 and 115/1, first paragraph, with the 'opzettelijk' wording from 1 September 2026). Move the fine floors and their exception to a successor (or merge with lk-9635572e if it already holds them). Replace the art. 101 and decimes quantities with DEPENDS_ON links to the records that own them.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "A condition claim is built on the explanatory memorandum of Chamber document 56K1094/001, which is a parliamentary document. It is labelled as not law, but an interpretive aid should not appear as a condition of the rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e35", "e36", "e37"],
+          "proposedCorrection": "Move the memorandum reading to limitations.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4722bc9e6b2f524601f93cf3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f78d2c0b224c1d9e18ad40aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab1e96fbc332781c662c3cca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e883483edb6eb643587bd161",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90ffbba0fe38bf8907e94c54",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a82d57cfa4ba78d7371d4f6a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44dbff1e5c209965abbb82c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7e74f3d3396a58fd38e10ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-896b7e4c44bf199b92deda4b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f41f154089c7bf345ae6da53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2e873974efe8855fd120b41e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66ab865915387b11676fb31b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da6e4b6519e4f893e2a7c741",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce2ef0664a868b7435acb04e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-562978da69287bab36293829",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85ccaa243ac3dc98570b1a3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d65a1f4731be8238e6669c1e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac77a407bfbb15bc1b8b2e39",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb94911432f8080c435524d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-76e0edef65b72959877512c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffcd467d4bd7204ab2e43494",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-739c3b86722262f5c7dc1e2f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a88821564ed64ae24db45f51ab3483800fe301eed0dcc3aa1deefddbadf8c3d7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Level-4 infringements include the ban on subcontracting the whole contract (art. 184/1/5 Social Penal Code), which applies to construction subcontractors.",
+        "blind": true
+      },
+      "notes": "The amounts, dates and decime factors (8, 10 and 1.25 under art. 1 of the Act of 5 March 1952 as amended on 1 February and 1 September 2026; art. 102) match the archived texts. The unsettled scope of arts. 31 and 33 for the exception paragraph is correctly kept open. Structure needs a split."
+    },
+    {
+      "propositionId": "lk-92d528b7-9e95-4a11-836b-95be4c6942df",
+      "inputSha256": "cff93daa3ead6c7f706b71d5d4d49978212651817e856c423567eaec9a8216bf",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The first condition is not a condition of art. 20quater. It states separate obligations from arts. 32, § 5 and 32bis, § 8, with a different recipient (the employer, not the agency), a different trigger (workers made available, not agency workers) and their own sanction (art. 177, § 2, Social Penal Code). Stated as a condition, it lets a reader treat the agency notice as covering the other regimes.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5", "e10"],
+          "proposedCorrection": "Remove the first condition. Create a successor obligation for arts. 32, § 5 and 32bis, § 8 (user tells the employer in writing or electronically, before the work, in which EEA state or Switzerland the made-available worker will work), with its own art. 177, § 2 sanction. Link it to this record and to the art. 32 record.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The sanction (art. 176, § 3, 5°, level 2, fine multiplied by workers) is a consequence in another instrument and is not a condition of the duty. It also does not give the level-2 amounts in force from 1 September 2026.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e8"],
+          "proposedCorrection": "Move the sanction to a limitation or a linked sanction record.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ad47de17d0ff53445db92f54",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-598b965f8dfca25343727884",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85756fcbde62f72ba8d52384",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f83570e48e24519b97fc0c0e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-40c68aff2b8d81cb2c1407ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a45f30e899b7009a64b5439f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "cff93daa3ead6c7f706b71d5d4d49978212651817e856c423567eaec9a8216bf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction user of agency workers who sends them to a foreign EEA or Swiss site falls under art. 20quater of the Act of 24 July 1987.",
+        "blind": true
+      },
+      "notes": "Main duty, recipient, form and 30 July 2020 date are correct."
+    },
+    {
+      "propositionId": "lk-b0e2051f-15bd-4db2-b6f0-27bf867cafb2",
+      "inputSha256": "96bdcefda45f7419c4ef159f7dc81bd36404b44808310d28c283f88d14a74bf4",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/",
+          "explanation": "Three procedures with different authorities, triggers and consequences are joined: cross-border notification of a foreign posting fine (art. 91/3, the competent administration notifies within a month; the notified decision becomes enforceable), recovery (art. 91/4, final decision, 350 euro check, referral to FPS Finance, refusal grounds in § 5) and suspension when contested (art. 91/5). The actor is the Belgian provider, but the duties are on the Belgian administrations.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e5", "e9"],
+          "proposedCorrection": "Split into (a) notification under art. 91/3 (actor: competent administration; conditions § 1, 1-2 and § 2; effect § 3: enforceable force, notification within one month) and (b) recovery under art. 91/4 (actor: competent administration and FPS Finance; final decision; requesting state cannot recover itself; 350 euro; refusal grounds § 5). Attach the suspension of art. 91/5 as an exception to both.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Not recorded: notification and recovery are available only where the requesting state cannot itself notify or recover under its own law (art. 91/3, § 1, 2; art. 91/4, § 1, 3). Below 350 euro, FPS Finance 'may refuse' (art. 91/4, § 5, 4), so the threshold is a discretionary refusal ground and not an absolute bar. The enforceable force of a notified decision (art. 91/3, § 3) is the consequence that matters most to the provider.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e8"],
+          "proposedCorrection": "Add these points in the successor records.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-17f35938ecebe107843c15ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7355ea3a7d252ebbf1cf24f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-878427c0cb3e0c5b7ddd817a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-40acf03ab9839651a690b70d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-237e27c865fc289a681f52ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-894d6619d09c2ad4c2e06227",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "96bdcefda45f7419c4ef159f7dc81bd36404b44808310d28c283f88d14a74bf4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that posts workers to another Member State can have that state's posting fines notified and recovered in Belgium under these articles.",
+        "blind": true
+      },
+      "notes": "Quotes accurate; relevance limited to companies working abroad."
+    },
+    {
+      "propositionId": "lk-e664fe26-1f00-492b-8355-15b65f8a2cb6",
+      "inputSha256": "cdeb84eac684ff472c1f9b080bfba0ab56bd2d553663d1438abbc8e93e6cb77a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-857c53215628b15fc99051c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38f234a328878d70ad2fee58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1915bca820ae2350d3c96c62",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c20d14a74ea2b2e79072aef6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d1838051f4241ed88cee25ed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4fb78a9c7236cf39b788a9b8",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "cdeb84eac684ff472c1f9b080bfba0ab56bd2d553663d1438abbc8e93e6cb77a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 146 makes section 4 (art. 147) apply to construction works of art. 30bis, § 1, 1°, a) of the Act of 27 June 1969, so it binds subcontractors in Belgian construction chains.",
+        "blind": true
+      },
+      "notes": "The two linked bans of art. 147 (passing on the whole contract; keeping only coordination) share one actor, one article and one sanction (art. 184/1/5, § 1), so keeping them in one record is justified. Scope art. 146 and entry into force on 1 January 2025 (art. 179, third paragraph; royal decree of 7 January 2025, art. 1) were verified. The art. 148 exclusions apply 'for this article' only and do not reach art. 147. Negative scenario: the main contractor, engaged directly by the principal, is not a subcontractor under art. 145, 5° and 7°."
+    },
+    {
+      "propositionId": "lk-ec13aac1-3100-4b87-9f74-b159bee0cd16",
+      "inputSha256": "f019c7642ce5b59b3dbbb599865e29d751a355f97c23d850bb5d95a63bbf9573",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "The actor ('Any subcontractor that subcontracts part of its contract') and the title carry no sector limit. Under art. 146, section 4 (which includes art. 148) applies only, save express derogation, to construction, meat-industry and removals work, and art. 145 defines 'subcontractor' for these sections. Read alone, the record suggests a duty in every sector, which fails the self-contained scope probe. It also does not settle whether the second paragraph is limited to removals; the limitation flags that only vaguely.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition citing art. 146 (p-38f234a328878d70ad2fee58): applies to construction, meat-industry and removals work, save express derogation. Narrow the actor to that. State as unknown in a condition or limitation whether the second paragraph of art. 148 is limited to removals by the first paragraph's opening words. The paragraph is textually unrestricted, and art. 146 points to construction too.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The timing is empty and the limitation says the entry-into-force date was not verified. Art. 179, third paragraph, and the archived royal decree of 7 January 2025 put section 4 into force on 1 January 2025.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a timing claim citing p-1915bca820ae2350d3c96c62 and p-c20d14a74ea2b2e79072aef6: in force 1 January 2025.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8b51738e74d33f34f98df983",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f019c7642ce5b59b3dbbb599865e29d751a355f97c23d850bb5d95a63bbf9573",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "applicabilityBasis": "Whether the written level notice binds construction subcontractors depends on reading art. 148, second paragraph, with art. 146, which the archived texts do not settle.",
+        "blind": true
+      },
+      "notes": "Wording and exclusions are correct; sector scope and timing are missing."
+    },
+    {
+      "propositionId": "lk-f203e795-d969-4b8b-bfec-b35b75026c94",
+      "inputSha256": "1c369c4fb0c4832278a963b45a59c57a16cffdf654d196ed6066a35387847ed7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The actor lists persons punishable under § 3 and § 3/1 of art. 175 without saying that, under the Justel note, the federal text remains only for young au pairs (and possibly Brussels, which is unsettled). The action and limitations do say this, so the record is not misleading overall.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e4"],
+          "proposedCorrection": "Add to the actor: 'only as far as the article still applies (young au pairs under art. 3, 4° of the Act of 9 May 2018; Brussels position unsettled)'.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The regional repeal and replacement history is recorded as 'conditions', but it is version information. The 'repealed except au pairs' status rests on a Justel NOTA attributed to the Act of 9 May 2018, and the text of that Act was not read.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e12"],
+          "proposedCorrection": "Move the regional history to timing or limitations, and add a limitation that the text of the Act of 9 May 2018 behind the NOTA was not read.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-292ce19acd5cd288ddaf1f3b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b2e32040bd5024088a9ab60a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c4eee9352ef4485ed9f6e71",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f10b2e8e8d5e642e1c4f0c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-572192016d78b82a09153180",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1fd2f9dda44f223e287c4cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac4635f9c9cf11d58d29efa7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8dbbff299ac8aa1749e39a2f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5317d64a8fb9fea77c151b40",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-390b88818b3f88bfef79d7f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2e3666f546562ef36d0e8eb",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Act of 9 May 2018 on the employment of foreign nationals in a specific residence situation (text behind the Justel NOTA)"
+      ],
+      "attestation": {
+        "propositionSha256": "1c369c4fb0c4832278a963b45a59c57a16cffdf654d196ed6066a35387847ed7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Employment of foreign workers on Belgian construction sites is the subject of these sanctions, though the record itself advises building no behaviour on art. 175.",
+        "blind": true
+      },
+      "notes": "Reference record; the Brussels ordinance was checked: it contains no contractor chain-liability wording and no reference to art. 175. The regional repeal markers match the extract."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.7,
+      "detail": "run once by the orchestrator at 66a19eca92b914ab1ee63d58d58d8ed14a59900a for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.2,
+      "detail": "run once by the orchestrator at 66a19eca92b914ab1ee63d58d58d8ed14a59900a for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 34
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-bcea4619-97f2-477a-abeb-b0d72613c049",
+  "kind": "obligation",
+  "title": "Brussels Planning Code art. 192, fourth paragraph (in force since 1 August 2014): a permit issued to end one of the infringements of art. 300 must set the period within which the works needed to end the infringement are to be started and completed",
+  "jurisdiction": "BE-BRU",
+  "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "brussels-planning-code-cobat-2004",
+      "sourceSha256": "35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9",
+      "passageId": "p-371f92e2ff434ace082234ce",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Wanneer de vergunning wordt afgeleverd om een einde te maken aan ��n van de in artikel 300 bedoelde misdrijven, regelt deze de termijn waarbinnen de werken die nodig zijn om een einde te maken aan het misdrijf opgestart en voltooid dienen te worden."
+    },
+    {
+      "id": "e2",
+      "sourceId": "brussels-planning-code-cobat-2004",
+      "sourceSha256": "35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9",
+      "passageId": "p-371f92e2ff434ace082234ce",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "(1)<ORD 2014-04-03/22, art. 6, 016; Inwerkingtreding : 01-08-2014>"
+    },
+    {
+      "id": "e3",
+      "sourceId": "brussels-planning-code-cobat-2004",
+      "sourceSha256": "35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9",
+      "passageId": "p-0f574acc2775ecf08c3faaf9",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "3� de uitspraak van zijn beslissing opschorten als de bevoegde overheid een stedenbouwkundige vergunning heeft uitgereikt, en dit tot de termijnen verstrijken die deze laatste vermeldt voor het aanvatten van de vergunde werken enerzijds en deze te voltooien anderzijds; bij het verstrijken van deze termijnen hervat de sanctionerende ambtenaar de procedure;"
+    }
+  ],
+  "actor": {
+    "text": "The authority issuing a permit to end an art. 300 infringement (it must set the periods); the permit holder must then start and complete the remedial works within them.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "The permit sets the period within which the works needed to end the infringement must be started and completed.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [
+    {
+      "text": "The permit is issued to end one of the infringements listed in art. 300 (for example works carried out without a permit).",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "Start and completion periods as set in the permit.",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "Art. 313/5 § 1, first paragraph, 3°: the sanctioning official may suspend the decision on an administrative fine until the periods in the permit for starting and completing the permitted works have expired, and then resumes the procedure.",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Archived Justel consolidation of the Brussels Planning Code (BWRO/CoBAT, ordinance of 9 April 2004) in Dutch, SHA-256 35ad18cc…, text updated to 27 October 2026; the passages carry no version ID. Whether the quoted wording is still in force on 16 December 2026, later amendments and the equally authentic French text (not archived) were not verified.",
+    "Unlike the schedule of the first paragraph, which is optional, this paragraph is mandatory for the issuing authority. The actual periods come from the individual permit.",
+    "LR5 improvement 2026-12-16: split from the compound record lk-927153b1-e363-4cd7-89b6-787dea1c567a, which the blind Opus initial review run-lr5-opus-w21-e9d2-a (review -b passed it with a minor actor finding) (package lp-e9d22bbacab6ad015033bfa6) found bundled separate rules; this record states the mandatory start and completion periods in a permit that ends an art. 300 infringement under art. 192, fourth paragraph. Quotations re-checked against the archived text. The original keeps its text and history.",
+    "The extractor renders the paragraph and degree signs (§, °) and some accented letters as U+FFFD; the quotes keep the extracted characters. Check the original before relying on the exact wording.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "authorityType": "LEGISLATION",
+  "legalValidity": {
+    "verifiedOn": "2026-12-16",
+    "entryIntoForce": {
+      "status": "KNOWN",
+      "value": "2014-08-01",
+      "evidenceIds": ["e2"],
+      "note": "Fourth paragraph inserted by ORD 2014-04-03/22, art. 6, per the Justel note."
+    }
+  },
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-927153b1-e363-4cd7-89b6-787dea1c567a",
+      "evidenceIds": ["e1"],
+      "note": "Atomic successor: art. 192, fourth paragraph (regularisation permit sets start and completion periods)."
+    }
+  ],
+  "review": null
+}

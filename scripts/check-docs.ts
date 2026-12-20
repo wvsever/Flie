@@ -21,6 +21,21 @@ const REGISTER_ROW = new RegExp(
 );
 const problems: string[] = [];
 
+// Tier-one startup documents have a deterministic size budget, not a token estimate.
+// Keep detailed policies in tier two; never truncate evidence or weaken legal gates.
+const tierOneBudget = 8_000;
+for (const file of ['AGENTS.md', 'docs/agent-context.md']) {
+  const path = join(repoRoot, file);
+  if (!existsSync(path)) {
+    problems.push(`Missing tier-one context document: ${file}`);
+    continue;
+  }
+  const size = readFileSync(path, 'utf8').length;
+  if (size > tierOneBudget) {
+    problems.push(`${file} has ${size} code units; tier-one budget is ${tierOneBudget}`);
+  }
+}
+
 /** Strip fenced code blocks and inline code so example links are not checked. */
 function proseLines(markdown: string): string[] {
   let fenced = false;

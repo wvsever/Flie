@@ -1,0 +1,988 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-f5c7c43a06a394c0fa818199",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w13-fe9d-fb",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "aa4389abf7e6adf7f1cc5ddf0bcf44bd4c7c5610",
+  "startedAt": "2026-12-16T08:50:23Z",
+  "completedAt": "2026-12-16T08:53:37Z",
+  "assigned": [
+    "lk-056d274b-1a5e-4257-adbc-6fc410962734",
+    "lk-07e9b1a5-0dfa-4e3f-81df-40d8fb63cd20",
+    "lk-0b1d0f9a-f31e-4ba4-8e15-2295d7cc4a3e",
+    "lk-1d21b017-2a31-4da8-ab1b-e2b30f4eb7c0",
+    "lk-2b364c61-9285-422e-811b-1236fd9081ea",
+    "lk-306decd4-8f1a-4c7a-ab60-de96a42862e9",
+    "lk-3e76496f-de19-4f4b-acdc-c935174bee28",
+    "lk-4c2cd3bf-aef0-4848-892e-e2e00d2443e4",
+    "lk-4cbce620-2401-429b-bed2-391cb486e2ab",
+    "lk-5976040d-b174-4945-9125-c4cc4f8054ba",
+    "lk-8260259a-c3b2-4ada-8bc1-ead3f4fe43ca",
+    "lk-a32a8fda-4974-4bc0-a3c7-c1f4ef01d91d",
+    "lk-b34a8f94-b021-48b9-94d3-96c0f2f93230",
+    "lk-ec13aac1-3100-4b87-9f74-b159bee0cd16"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-056d274b-1a5e-4257-adbc-6fc410962734",
+      "inputSha256": "441ebf44db1f47233d45f605ff19ef840443fd74093e39a90babb23b95ed094a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8f81190847ad6cfd750ffd4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-598b965f8dfca25343727884",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85756fcbde62f72ba8d52384",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5322080fa5d3738ea359a1d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-754620cc7a6914494f350ea6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-5976040d-b174-4945-9125-c4cc4f8054ba": "ee52c145326391656ca6b6ef30bf7627f0e92cf84bc79d18195f9b4371e7f4d9"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "441ebf44db1f47233d45f605ff19ef840443fd74093e39a90babb23b95ed094a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company using workers made available under art. 32 or 32bis on sites in another EEA state or Switzerland is the user bound by this notice.",
+        "blind": true
+      },
+      "notes": "Verified arts. 32 § 5 and 32bis § 8 (Act of 12 June 2020, from 30 July 2020) and SPC art. 177 § 2, 1° (level 2, per worker). Joining the two paragraphs is a justified non-split: identical wording, same actor, trigger and consequence, sanctioned together."
+    },
+    {
+      "propositionId": "lk-07e9b1a5-0dfa-4e3f-81df-40d8fb63cd20",
+      "inputSha256": "38f62bf33dd7911c9c0fd6c2c5688f69e640ab5ce839eca8ccc11e13731df025",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Art. 32 § 4 holds separate rules with different actors and consequences: (1) the contract continues and the user is jointly and severally liable for contributions, wages and benefits; (2) the wages, allowances and benefits may not be lower than those of the user's workers in the same functions, a pay-parity floor that binds the employer paying them, with the separate rule that the designated official fixes the pay of sheltered-workshop workers; (3) the art. 19 workplace-rules duties apply to the user, a sentence inserted separately by the Act of 13 February 1998 and so independently amendable. One record cannot carry one actor, trigger and consequence for all three.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e4", "e5", "e7", "e8"],
+          "proposedCorrection": "Split into: (a) user's joint and several liability for the continuing contract (e1, e2); (b) pay-parity floor of the made-available worker, with the sheltered-workshop pay set by the designated official as its exception (e3, e5, e6); (c) user's responsibility for the art. 19 workplace rules during the making-available (e4, e7, e8). Keep this record as the SPLIT parent with successor edges.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8f81190847ad6cfd750ffd4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-598b965f8dfca25343727884",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85756fcbde62f72ba8d52384",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec9736e0e062a0560d9ca04b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fc06f506f0299ed63b7d6473",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e58adcbb4e3ad1f76b2dec2d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-5976040d-b174-4945-9125-c4cc4f8054ba": "ee52c145326391656ca6b6ef30bf7627f0e92cf84bc79d18195f9b4371e7f4d9"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "38f62bf33dd7911c9c0fd6c2c5688f69e640ab5ce839eca8ccc11e13731df025",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company borrowing or lending permanent workers under art. 32 is the user or employer concerned.",
+        "blind": true
+      },
+      "notes": "Text and dates verified; the record still joins several independently amendable consequences of art. 32 § 4."
+    },
+    {
+      "propositionId": "lk-0b1d0f9a-f31e-4ba4-8e15-2295d7cc4a3e",
+      "inputSha256": "34d152f918c8836719639759eea9d8c6e40145812dfc95fec145210e148d50a4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7ee3568c53e11b5c64dd2c56",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-17f35938ecebe107843c15ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7355ea3a7d252ebbf1cf24f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3e9cdea626cd7df9782fc0d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-878427c0cb3e0c5b7ddd817a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-40acf03ab9839651a690b70d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-237e27c865fc289a681f52ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f6b10499e59adf77fc21eb16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-baeeb7941d6d06627ff1d915",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c52dd8a0faa9b9666002781",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-41a74704fb02bffa1b27eb64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-894d6619d09c2ad4c2e06227",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9358b6436a38c172a315a291",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "34d152f918c8836719639759eea9d8c6e40145812dfc95fec145210e148d50a4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that posts workers to another Member State is the Belgium-established service provider against whom a foreign posting fine can be recovered.",
+        "blind": true
+      },
+      "notes": "Arts. 91/4 §§ 1-6 and 91/5 verified in the consolidated SPC: conditions, 350 euro check, FPS Finance referral, one-month notice, discretionary refusal grounds and suspension are correct. Art. 91/5 as the exception is acceptable."
+    },
+    {
+      "propositionId": "lk-1d21b017-2a31-4da8-ab1b-e2b30f4eb7c0",
+      "inputSha256": "ee9c9e508e02176a76eb025c098f68a096e614a3a52f23a465bfed0b61c17c5f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-acc7202f65e79283de2c099b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f81190847ad6cfd750ffd4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-598b965f8dfca25343727884",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85756fcbde62f72ba8d52384",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5322080fa5d3738ea359a1d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ee9c9e508e02176a76eb025c098f68a096e614a3a52f23a465bfed0b61c17c5f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Main contractors and subcontractors on construction sites must keep instructions to another employer's workers within art. 31; the ban and its carve-outs apply to them.",
+        "blind": true
+      },
+      "notes": "Art. 31 § 1 with its 2013 carve-outs, the deemed-absence rule and the arts. 32/32bis derogations verified. Minor: the art. 32bis derogation also has a German-speaking Community version (pathway recognised by the service the Government designates) not mentioned; not material."
+    },
+    {
+      "propositionId": "lk-2b364c61-9285-422e-811b-1236fd9081ea",
+      "inputSha256": "5e510a998d99eacf0e9a2eae59f482b6f11734d257316e13cc95b5d7e1346870",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8f81190847ad6cfd750ffd4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-598b965f8dfca25343727884",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85756fcbde62f72ba8d52384",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-5976040d-b174-4945-9125-c4cc4f8054ba": "ee52c145326391656ca6b6ef30bf7627f0e92cf84bc79d18195f9b4371e7f4d9"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "5e510a998d99eacf0e9a2eae59f482b6f11734d257316e13cc95b5d7e1346870",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction groups lending crew between group companies or for specialised short tasks fall under this exemption and the user's 24-hour notice.",
+        "blind": true
+      },
+      "notes": "Art. 32 § 1, second and third paragraphs verified; CAO 108 limitation is consistent with the archived agreement's scope."
+    },
+    {
+      "propositionId": "lk-306decd4-8f1a-4c7a-ab60-de96a42862e9",
+      "inputSha256": "9bc130da6159faf015c81bd58c4124c49e0e829d63232ef1dc471f9036ff962e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8f81190847ad6cfd750ffd4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-598b965f8dfca25343727884",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85756fcbde62f72ba8d52384",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-5976040d-b174-4945-9125-c4cc4f8054ba": "ee52c145326391656ca6b6ef30bf7627f0e92cf84bc79d18195f9b4371e7f4d9"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9bc130da6159faf015c81bd58c4124c49e0e829d63232ef1dc471f9036ff962e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Any art. 32 making-available by or to a construction company needs this tripartite writing.",
+        "blind": true
+      },
+      "notes": "Art. 32 § 2 verified; no SPC sanction for the missing writing was found in art. 177, consistent with the stated unknown."
+    },
+    {
+      "propositionId": "lk-3e76496f-de19-4f4b-acdc-c935174bee28",
+      "inputSha256": "0ca43cdca6aa92d4e627beacb60ea4e93babc110595ffb53a17974ece35a669b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bbb69e75b577cf817e218838",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4722bc9e6b2f524601f93cf3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d64edfa2ade53bb4e79c7b3e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-28bc6f05dfd707bb94454d4e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f78d2c0b224c1d9e18ad40aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-757be9122a2eab342a99f905",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83312a361b1e2f8ad0bd73f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab1e96fbc332781c662c3cca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1915bca820ae2350d3c96c62",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f91a00b79a77682a359f6b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e883483edb6eb643587bd161",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ccdc2aa03a0518de161c4b2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5a23f2f5a12f32e12046dec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-90ffbba0fe38bf8907e94c54",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea0f0eb783e909530305d0ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb94911432f8080c435524d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44dbff1e5c209965abbb82c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7e74f3d3396a58fd38e10ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4315560480c8009f60e612e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9cbd76465c29c156a7cc8ea1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-896b7e4c44bf199b92deda4b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b974c2a2c46cc29a7b78252",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f41f154089c7bf345ae6da53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4cfb67e6bb82fa35a83e2074",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65989a59939d1de13f6ad522",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e873974efe8855fd120b41e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f7adcd0581e6f766e6f14a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66ab865915387b11676fb31b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d44bdc0dbcbcfecbcbc1df3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bb23cd1cacfc6600a04d000",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da6e4b6519e4f893e2a7c741",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-058b79be5daa37c466aee68e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb028193f1b787890a08092b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6839a807225a75185772b38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14a936265b358b337e8dfd43",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce2ef0664a868b7435acb04e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9bc665e10ac9ddfedf6f95ac",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0ca43cdca6aa92d4e627beacb60ea4e93babc110595ffb53a17974ece35a669b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Level-4 social-penal infringements (for example art. 184/1/5 subcontracting bans) can be committed by construction companies; the aggravating factor applies in their sanctioning.",
+        "blind": true
+      },
+      "notes": "Arts. 110/1 and 115/1 first and third paragraphs verified in the consolidated SPC, the Act of 19 December 2025 (arts. 3, 4, 6; 1 February 2026) and the Act of 16 March 2026 (arts. 31, 33, 64; 1 September 2026 via the Book I/II introduction Acts). The open 'wetens en willens' wording of the exception paragraph is correctly bounded."
+    },
+    {
+      "propositionId": "lk-4c2cd3bf-aef0-4848-892e-e2e00d2443e4",
+      "inputSha256": "778ba251643db813e25bf1a95fa7ddd88faf18e4ed7aa76317b6bf49341f3682",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-857c53215628b15fc99051c0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b51738e74d33f34f98df983",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5ea62a9a9e6f17dd3935988",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab1e96fbc332781c662c3cca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1915bca820ae2350d3c96c62",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a25c46745d5a60d99ad4dde",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00c25704f93a706c810cdb25",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c20d14a74ea2b2e79072aef6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-162bd84b2a99c246195ab049",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b027beb45f66606282ccf8f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38f234a328878d70ad2fee58",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "778ba251643db813e25bf1a95fa7ddd88faf18e4ed7aa76317b6bf49341f3682",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The three-level limit of art. 148, first paragraph, is expressly limited to removals work and does not bind construction subcontracting chains.",
+        "blind": true
+      },
+      "notes": "Art. 148, arts. 145-146, 179 and the royal decree of 7 January 2025 verified; no later amendment of art. 148 found in the archived 2026 Acts. Correct claim outside construction; scope stated plainly."
+    },
+    {
+      "propositionId": "lk-4cbce620-2401-429b-bed2-391cb486e2ab",
+      "inputSha256": "cf3f9dcb8e878052302c3584e4940a0245ea8c71e34c473613f9adcd844c047e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-dc163c61e34c4e951ebec789",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad47de17d0ff53445db92f54",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a31bbc9bbc5890e622724305",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "cf3f9dcb8e878052302c3584e4940a0245ea8c71e34c473613f9adcd844c047e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company using agency workers on sites in another EEA state or Switzerland must give this notice.",
+        "blind": true
+      },
+      "notes": "Art. 20quater (from 30 July 2020) and SPC art. 176 § 3, 5° (level 2, per worker) verified."
+    },
+    {
+      "propositionId": "lk-5976040d-b174-4945-9125-c4cc4f8054ba",
+      "inputSha256": "ee52c145326391656ca6b6ef30bf7627f0e92cf84bc79d18195f9b4371e7f4d9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8f81190847ad6cfd750ffd4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-598b965f8dfca25343727884",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85756fcbde62f72ba8d52384",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-1d21b017-2a31-4da8-ab1b-e2b30f4eb7c0": "ee9c9e508e02176a76eb025c098f68a096e614a3a52f23a465bfed0b61c17c5f"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ee52c145326391656ca6b6ef30bf7627f0e92cf84bc79d18195f9b4371e7f4d9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company lending its permanent workers outside the exempted cases needs this prior authorisation.",
+        "blind": true
+      },
+      "notes": "Art. 32 § 1 first and fourth paragraphs and § 3 verified, with dates from the Justel markers."
+    },
+    {
+      "propositionId": "lk-8260259a-c3b2-4ada-8bc1-ead3f4fe43ca",
+      "inputSha256": "9f08bfd581980003bec5e17d0708d6062affa0fc710f2000170f5b26894a25a8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7ee3568c53e11b5c64dd2c56",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-17f35938ecebe107843c15ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7355ea3a7d252ebbf1cf24f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b20fb83470030238ecbe0e58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-878427c0cb3e0c5b7ddd817a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40acf03ab9839651a690b70d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-237e27c865fc289a681f52ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9afdba25834011e11cc637dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22c6a05a9838db8b9555367c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3e9cdea626cd7df9782fc0d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-41a74704fb02bffa1b27eb64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-894d6619d09c2ad4c2e06227",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9358b6436a38c172a315a291",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9f08bfd581980003bec5e17d0708d6062affa0fc710f2000170f5b26894a25a8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that posted workers abroad can receive a foreign posting fine notified under art. 91/3.",
+        "blind": true
+      },
+      "notes": "Arts. 91/3 §§ 1-5 and 91/5 verified. Minor wording: the title says 'by registered mail' where § 3 allows registered mail or any other means guaranteeing the sending date; the action states it correctly."
+    },
+    {
+      "propositionId": "lk-a32a8fda-4974-4bc0-a3c7-c1f4ef01d91d",
+      "inputSha256": "6c13c0026faeb30b743af512fed1e324a5a6321434d29963c21eb78dca360922",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-acc7202f65e79283de2c099b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f81190847ad6cfd750ffd4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-598b965f8dfca25343727884",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-1d21b017-2a31-4da8-ab1b-e2b30f4eb7c0": "ee9c9e508e02176a76eb025c098f68a096e614a3a52f23a465bfed0b61c17c5f"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6c13c0026faeb30b743af512fed1e324a5a6321434d29963c21eb78dca360922",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A main contractor with works council that instructs a subcontractor's workers under a written agreement bears this information duty.",
+        "blind": true
+      },
+      "notes": "Art. 31 § 1 information paragraph verified (inserted from 10 January 2013); paragraph numbering inside § 1 is ambiguous in the text itself but the actor follows the statute's own reference to the third paragraph."
+    },
+    {
+      "propositionId": "lk-b34a8f94-b021-48b9-94d3-96c0f2f93230",
+      "inputSha256": "2536b2dd0f6a0b33e6aac06332a778bb116363ed9e11c443e2022210c7569af8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "The halved maxima are computed from the art. 101 amounts for natural persons. For legal persons, art. 101/1 (in the consolidated SPC, amended by the Act of 16 March 2026 art. 22 from 1 September 2026) converts the level-4 criminal fine (minimum 4,000 and maximum 16,000 euro multiplied by the months of imprisonment). Most construction defendants are companies, and how the art. 110/1 floor relates to art. 101/1 is not stated.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e16", "e18"],
+          "proposedCorrection": "Add a limitation that for legal persons the criminal fine follows art. 101/1 and that the relation between the art. 110/1 floor and art. 101/1 is not settled by the texts read.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3f91a00b79a77682a359f6b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e883483edb6eb643587bd161",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ccdc2aa03a0518de161c4b2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5a23f2f5a12f32e12046dec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-90ffbba0fe38bf8907e94c54",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea0f0eb783e909530305d0ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb94911432f8080c435524d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44dbff1e5c209965abbb82c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7e74f3d3396a58fd38e10ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4315560480c8009f60e612e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9cbd76465c29c156a7cc8ea1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-896b7e4c44bf199b92deda4b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b974c2a2c46cc29a7b78252",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f41f154089c7bf345ae6da53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4cfb67e6bb82fa35a83e2074",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff956e1f5040ea3564f20762",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a82d57cfa4ba78d7371d4f6a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6542167a0c20fcb63ebddfd8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c879b15785bfd6e695a37a1d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d65a1f4731be8238e6669c1e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea19893cef3279d9efdff27b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-395fbfc139c38c2a6c2e9791",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac77a407bfbb15bc1b8b2e39",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7cee2da824e3d15a3b196ba7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bb23cd1cacfc6600a04d000",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da6e4b6519e4f893e2a7c741",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-058b79be5daa37c466aee68e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb028193f1b787890a08092b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6839a807225a75185772b38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14a936265b358b337e8dfd43",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce2ef0664a868b7435acb04e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9bc665e10ac9ddfedf6f95ac",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2536b2dd0f6a0b33e6aac06332a778bb116363ed9e11c443e2022210c7569af8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies sanctioned for level-4 social-penal infringements face these fine floors.",
+        "blind": true
+      },
+      "notes": "Floors, exception, 1 February 2026 start and both art. 101 versions (Act of 15 May 2024 art. 45; Act of 16 March 2026 art. 21 from 1 September 2026) verified; arithmetic correct."
+    },
+    {
+      "propositionId": "lk-ec13aac1-3100-4b87-9f74-b159bee0cd16",
+      "inputSha256": "3d4895c109de19beb645f77abce84c9a55eeece859f037c5e8268ebd6379fa18",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title states the notice as applying in construction, meat-industry and removals work, while the limitations say its reach beyond removals is unknown. The literal text supports the title, but the title should signal the open point so it is self-contained.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e6", "e9"],
+          "proposedCorrection": "Add to the title that whether the notice reaches beyond removals chains is not settled (see limitations).",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-857c53215628b15fc99051c0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b51738e74d33f34f98df983",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5ea62a9a9e6f17dd3935988",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b027beb45f66606282ccf8f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38f234a328878d70ad2fee58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab1e96fbc332781c662c3cca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1915bca820ae2350d3c96c62",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a25c46745d5a60d99ad4dde",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00c25704f93a706c810cdb25",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c20d14a74ea2b2e79072aef6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-162bd84b2a99c246195ab049",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3d4895c109de19beb645f77abce84c9a55eeece859f037c5e8268ebd6379fa18",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Under the literal text and art. 146, a construction subcontractor that passes on part of its contract falls within the notice, subject to the reach question the record keeps open.",
+        "blind": true
+      },
+      "notes": "Art. 148 second and last paragraphs, art. 146, art. 179 and the royal decree of 7 January 2025 verified; no sanction in SPC art. 184/1/5 confirmed."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.2,
+      "detail": "run once by the orchestrator at aa4389abf7e6adf7f1cc5ddf0bcf44bd4c7c5610 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.2,
+      "detail": "run once by the orchestrator at aa4389abf7e6adf7f1cc5ddf0bcf44bd4c7c5610 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 42
+  }
+}

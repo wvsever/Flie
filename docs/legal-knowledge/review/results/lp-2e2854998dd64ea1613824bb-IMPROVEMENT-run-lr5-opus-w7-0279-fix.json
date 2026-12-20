@@ -1,0 +1,225 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-2e2854998dd64ea1613824bb",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w7-0279-fix",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "14b2f93968a09298080bd20b5db833edf8bccd20",
+  "startedAt": "2026-12-16T00:45:58Z",
+  "completedAt": "2026-12-16T00:50:45Z",
+  "assigned": [
+    "lk-3ef2926c-b350-46cc-ad02-8f6f0ebb6e0c",
+    "lk-f6fab798-a537-4f2b-ada9-1a40f12db5e0"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-3ef2926c-b350-46cc-ad02-8f6f0ebb6e0c",
+      "inputSha256": "3c2e0d98b792b4db56008ca68f4e4652258c78a493fb1c9009897fd8bb250f12",
+      "outputSha256": "d18951fed1c6c5ae6227f427f4a4762d4ac6b774b10dc1fab0b412f1d9426918",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w7-0279-fin-a f1] The title states both the EU closed-system exclusion of art. 2(2) and the Belgian application in Code of Economic Law art. XII.24 § 3, and the only entry under exceptions (arts. 25(1), 41(1), 43(1) still apply) is a carve-back from the Belgian exclusion, not an exception to art. 2(2). Because XII.24 § 3 expressly applies art. 2(2), keeping it as linked context is acceptable, but the structure could mislead.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e8"],
+          "proposedCorrection": "Keep the title to art. 2(2); describe XII.24 § 3 and its second-subparagraph carve-back as a linked Belgian rule in conditions or limitations (or a separate proposition), not as an exception to art. 2(2).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Handled with the split required by the final-b MAJOR finding: lk-7d89509f-785e-4b54-bbf9-a097e17074cb keeps only art. 2(2) within art. 2(1) (EU, no exceptions entry); XII.24 § 3 and its carve-back for arts. 25(1), 41(1), 43(1) are in the BE record lk-b38a34f3-7f17-4570-94f9-496490b89a75, linked by IMPLEMENTS.",
+          "resolutionEvidence": ["p-9c780a2a76fcf35abbcd5193", "p-a6bb4307c7c4ecf0a7782f2d"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w7-0279-fin-b f1] The record joins two independently amendable rules from different instruments and jurisdictions: the EU closed-system exclusion of Regulation 910/2014 art. 2(2), which operates directly, and the Belgian exclusion of Code of Economic Law art. XII.24 par. 3, which has a different actor (administrative authorities within art. 14 of the Council of State laws), a different trigger (components supplied in performing statutory tasks), a wider consequence (exclusion also from Book XII Title 2 and its annexes) and its own carve-back (arts. 25(1), 41(1), 43(1) still apply). That carve-back sits in /exceptions as if it were an exception to art. 2(2), and the record is labelled jurisdiction EU although half of it is Belgian law. No separate proposition for XII.24 par. 3 exists, so the non-split is not justified by a link.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e7", "e8"],
+          "proposedCorrection": "Keep this record for art. 2(2) within the art. 2(1) scope (jurisdiction EU). Create a separate BE proposition for Code of Economic Law art. XII.24 par. 3 (actor: administrative authority supplying signature, registered delivery, timestamp and archiving components under a statutory task; consequence: excluded from the regulation, Title 2 and annexes; exception: arts. 25(1), 41(1), 43(1) still apply to signature, registered-delivery and timestamp components; in force 28 September 2016) and link the two with a relationship edge.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Confirmed in the archived texts: art. 2(2) of Regulation 910/2014 (unchanged in the 2024 consolidation) and Code of Economic Law art. XII.24 § 3 (inserted by the Act of 21 July 2016, art. 5, in force 28 September 2016) have different instruments, jurisdictions, actors and consequences, and the § 3 second-sentence carve-back is not an exception to art. 2(2). Split into lk-7d89509f-785e-4b54-bbf9-a097e17074cb (EU, art. 2(2)) and lk-b38a34f3-7f17-4570-94f9-496490b89a75 (BE, XII.24 § 3: administrative-authority components supplied in performing statutory tasks excluded from the regulation, Title 2 and annexes; arts. 25(1), 41(1), 43(1) still apply to signature, registered-delivery and timestamp components), with an IMPLEMENTS edge from lk-b38a34f3-7f17-4570-94f9-496490b89a75 to lk-7d89509f-785e-4b54-bbf9-a097e17074cb.",
+          "resolutionEvidence": [
+            "p-9c780a2a76fcf35abbcd5193",
+            "p-78fab9a7c0806617578c78c7",
+            "p-a6bb4307c7c4ecf0a7782f2d"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c7678a267165bbf31055485c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c780a2a76fcf35abbcd5193",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c593901c6c1263b5da8d0bdc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-161dd191316140187eb30e2e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78fab9a7c0806617578c78c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1ade3c3f134a14dc089273c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25e3e334d7cb05121b8b3643",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8353de584807cecbcddc9e77",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cdf9548376012c1bcd6c415",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32a9b4fde55e8fc439d0ceef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6bb4307c7c4ecf0a7782f2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b49010060ccb2e281a2222a5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "successorIds": [
+        "lk-7d89509f-785e-4b54-bbf9-a097e17074cb",
+        "lk-b38a34f3-7f17-4570-94f9-496490b89a75"
+      ],
+      "unreadSources": [
+        "Act of 21 July 2016 inserting Book XII Title 2 and the royal decree of 14 September 2016 (not archived)",
+        "Regulation (EU) 2024/1183 as published in the Official Journal (not archived)",
+        "Regulation (EU) 2024/1183 as published in the Official Journal, with its entry-into-force and application provisions (not archived; only the non-authentic EUR-Lex consolidation is archived)"
+      ],
+      "notes": "Split per the final reviews; successor digests: lk-7d89509f-785e-4b54-bbf9-a097e17074cb 4d1f16e0b78b4f1569a8327e5930c3f06365ce1e35fbb5c47b4850ad8b80d43f, lk-b38a34f3-7f17-4570-94f9-496490b89a75 f54542bec9e840ed3afc37c3dc1c866f4af932fe95e9349799f951a2aa3202ea."
+    },
+    {
+      "propositionId": "lk-f6fab798-a537-4f2b-ada9-1a40f12db5e0",
+      "inputSha256": "34a93da07191f8cbffcba5f828ae021c82c04515221fc9930369c9d527695ef3",
+      "outputSha256": "b758b3d59df893c7b9688cbd0a8a8c3fef08c7d9ce59221a7cf20422b7476906",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w7-0279-fin-a f1] Art. XII.32 holds two independently triggered rules for the holder: paragraph 1, an obligation to revoke the certificate when confidentiality of the creation data is in serious doubt or the certificate data no longer match reality; paragraph 2, a prohibition on using the creation data (or having them signed or certified by another provider) after expiry or revocation. The second applies on expiry without any revocation, so the triggers, the deontic type and the consequence differ; the record states both as one obligation, contrary to the one-rule-per-record standard applied to the parallel split of art. XII.13 in this package.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e6"],
+          "proposedCorrection": "Split into (1) an obligation: the holder revokes the certificate on serious doubt about confidentiality of the creation data or inaccurate certificate data (XII.32, first paragraph); (2) a prohibition: after expiry or revocation the holder may not use the corresponding creation data to create a signature or seal or to have them signed or certified by another trust service provider (XII.32, second paragraph). Keep the XII.24 § 2 scope and § 3 exclusion on both.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Confirmed in archived art. XII.32: the first sentence (holder revokes on serious doubt about confidentiality of the creation data or on inaccurate certificate data) and the second sentence (no use of the creation data after expiry or revocation, nor signing them or having them certified by another provider) have different triggers, deontic types and consequences. Split into lk-55b59712-ba07-427a-8699-62497798d430 (obligation to revoke) and lk-5f541fce-20ac-4887-97e7-0fe16d95a280 (prohibition after expiry or revocation), each with the XII.24 § 2 scope and the § 3 exclusion.",
+          "resolutionEvidence": ["p-f8916dbcef1ed57edb521737", "p-a6bb4307c7c4ecf0a7782f2d"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Opus run-lr5-opus-w7-0279-fin-a f2] The qualified provider's one-month expiry notice (XII.32, third paragraph) is a duty of another actor placed under timing; though labelled, it is not a timing element of the holder's rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Move the one-month notice to limitations as a related duty of the qualified provider, or state it as its own proposition.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "The qualified provider's one-month expiry notice (third sentence of art. XII.32) is now its own record lk-5e559a2a-9e31-48c6-9299-751f1ab00322 with the provider as actor; it is mentioned only as a sibling in the holder records.",
+          "resolutionEvidence": ["p-f8916dbcef1ed57edb521737"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w7-0279-fin-b f1] Art. XII.32 holds two independently amendable holder duties with distinct triggers and consequences in separate paragraphs: (1) a duty to revoke when there are serious doubts about the confidentiality of the creation data or the certificate data no longer match reality, and (2) a prohibition on using the creation data, or having them signed or certified by another provider, after the certificate's expiry or revocation (the expiry trigger is independent of any revocation duty). The record also carries a third rule of a different actor (the qualified provider's notice one month before expiry, par. 3) under /timing, where it reads as timing of the holder's rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e6"],
+          "proposedCorrection": "Split into (a) the holder's duty to revoke on the two stated grounds and (b) the holder's prohibition on using the creation data after expiry or revocation, each with the Title 2 scope (XII.24 par. 2) and the XII.24 par. 3 exclusion; move the provider's one-month expiry notice to its own proposition (actor: qualified trust service provider) or to limitations as context, not /timing.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-55b59712-ba07-427a-8699-62497798d430 (duty to revoke), lk-5f541fce-20ac-4887-97e7-0fe16d95a280 (use ban after expiry or revocation; expiry alone triggers it) and lk-5e559a2a-9e31-48c6-9299-751f1ab00322 (qualified provider's one-month notice, actor the provider, no longer under the holder's timing). Each successor states the XII.24 § 2 scope, the § 3 exclusion, entry into force 28 September 2016 and that transitional rules of the unarchived Act of 21 July 2016 stay unknown.",
+          "resolutionEvidence": ["p-f8916dbcef1ed57edb521737", "p-a6bb4307c7c4ecf0a7782f2d"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b78ae914b8d67091129603ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f8916dbcef1ed57edb521737",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-81fb9cf859a7ca20d5546096",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32a9b4fde55e8fc439d0ceef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6bb4307c7c4ecf0a7782f2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b49010060ccb2e281a2222a5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "successorIds": [
+        "lk-55b59712-ba07-427a-8699-62497798d430",
+        "lk-5f541fce-20ac-4887-97e7-0fe16d95a280",
+        "lk-5e559a2a-9e31-48c6-9299-751f1ab00322"
+      ],
+      "unreadSources": [
+        "Act of 21 July 2016 inserting Book XII Title 2 and the royal decree of 14 September 2016 (not archived)"
+      ],
+      "notes": "Split per the final reviews; successor digests: lk-55b59712-ba07-427a-8699-62497798d430 cff64c84c8e527bbd73277ec286b7688d2382fe8ed906a781b3fa449bda165da, lk-5f541fce-20ac-4887-97e7-0fe16d95a280 69cc1362990e3fda96c9016121e71d802f09cd687e46ad8b30f26c36f2fe6566, lk-5e559a2a-9e31-48c6-9299-751f1ab00322 ff101e0d85953ab6be6a926941b47baa5af6d8f4dca163d2075149516a0e555d."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w7/stage-fix/run-lr5-opus-w7-0279-fix",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "notes": "Fix round after blind Opus final reviews run-lr5-opus-w7-0279-fin-a and -fin-b. lk-f6fab798 split into three successors (art. XII.32 sentences 1, 2, 3); lk-3ef2926c split into the EU art. 2(2) record and the BE art. XII.24 § 3 record. No unassigned record has a typed relationship to either original."
+}

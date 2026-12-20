@@ -1,0 +1,621 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-f64cc47fcd1d3a09e15da830",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w21-f64c-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "e965518c01474d920a262622a53b622103ebd78e",
+  "startedAt": "2026-12-16T20:46:27Z",
+  "completedAt": "2026-12-16T20:49:08Z",
+  "assigned": [
+    "lk-378bea2c-8636-49cf-9c7a-1d557e743d79",
+    "lk-387791d4-0916-4e66-b7c5-c75667dfe765",
+    "lk-38a3ecd7-2d32-48ec-9b7f-c50ec3a6c258",
+    "lk-40976c29-05d4-4edc-a317-16c993a4360b",
+    "lk-5c098515-cc74-4052-b4ae-24fd434074f8",
+    "lk-5c340243-cd8a-4451-996e-b490d2f3c652",
+    "lk-6343b0bb-38aa-4515-a593-1b54bf0b67c0",
+    "lk-7aa7d70c-a050-48ae-9bf9-773b039c9872",
+    "lk-80d6c81f-d584-438c-a4cd-d261a8c26cbb",
+    "lk-8c1151bc-22c6-4a65-a561-1ac48ddad778"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-378bea2c-8636-49cf-9c7a-1d557e743d79",
+      "inputSha256": "2d637311c276d27896a6a443c01e0bf6c9d6479b5b29f113e28a36b5fdae292a",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Art. 80 contains independently amendable rules with different triggers and consequences: designation and judicial-police status of supervising officials (§ 1), investigative powers during supervision (§ 2: entry except a dwelling, police, experts, questioning, documents), and the sanctions route on an infringement (§ 3: warning with deadline and five-day written confirmation, or official report served within ten working days on pain of nullity) plus entry in the IT system (§ 4). The record merges the investigation powers and the warning/official-report procedure, which has its own deadlines and nullity sanction.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Split into (a) art. 80 §§ 1-2 supervising officials and their investigative powers, and (b) art. 80 §§ 3-4 warning or official report on an infringement, with the five-day confirmation, the ten-working-day service on pain of nullity and entry in the IT system (keeping the note that § 4, second paragraph, is deferred). Retain this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "Art. 4 of the ordinance computes deadlines in working days unless otherwise provided, counted from validation in the IT system. Art. 80 § 3, 1° says 'binnen vijf dagen'; whether this is a calendar-day exception to art. 4 is not settled. The record states 'five days' without noting art. 4.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add a limitation that art. 4 sets working days as the default and that it is unclear whether 'vijf dagen' derogates from it.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ba9d8b38de318a4b5cdd417b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8be26a7d9c7834dd4f82524e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3aca0917a507635db2869203",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels amendments to the ordinance of 3 May 2018 and to the decree of 4 April 2019 after the archived Justel consolidations (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "2d637311c276d27896a6a443c01e0bf6c9d6479b5b29f113e28a36b5fdae292a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company carrying out works on the Brussels public road as applicant (verzoeker, which art. 2, 6° defines to include the person who carries out the site) or for an applicant is directly concerned.",
+        "blind": true
+      },
+      "notes": "Wording, actors, entry condition (no dwelling, art. 15 Constitution), five-day confirmation, ten working days and nullity checked against the archived Dutch Justel text; deferred art. 80 § 4, second paragraph confirmed in decree of 4 April 2019 art. 49 § 1, 6° (French). Split needed for atomicity."
+    },
+    {
+      "propositionId": "lk-387791d4-0916-4e66-b7c5-c75667dfe765",
+      "inputSha256": "6baba5b1ac438233aef70da691e97e767b6815587e2d062d34603efd8881e181",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-96d3175ceddcc2a727518b63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0a770dad99dbe6ea0b1fd62",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7ae44d83f23de9e416a052e8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels amendments to the ordinance of 3 May 2018 and to the decree of 4 April 2019 after the archived Justel consolidations (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "6baba5b1ac438233aef70da691e97e767b6815587e2d062d34603efd8881e181",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company carrying out works on the Brussels public road as applicant (verzoeker, which art. 2, 6° defines to include the person who carries out the site) or for an applicant is directly concerned.",
+        "blind": true
+      },
+      "notes": "Art. 83 wording checked: two months from notification of the sanctioning official's decision or of the final civil court decision. Months are not affected by the art. 4 working-day default. Art. 82 § 4 appeal suspends execution and art. 58 § 2 allows set-off against the bank guarantee (context only). Book VII not deferred by decree art. 49 § 1."
+    },
+    {
+      "propositionId": "lk-38a3ecd7-2d32-48ec-9b7f-c50ec3a6c258",
+      "inputSha256": "df01a44699b999a6ff7ea153ac39f409c5bfc291f996498c59f8508293ccd59a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 81 § 9 makes all persons who are applicant on the same site jointly liable for the fines; it bears on who pays a § 1 fine and is not mentioned in this record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation citing art. 81 § 9 joint liability of all applicants on the same site.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8be26a7d9c7834dd4f82524e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3aca0917a507635db2869203",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1eff7e515c121605ce7e85b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels amendments to the ordinance of 3 May 2018 and to the decree of 4 April 2019 after the archived Justel consolidations (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "df01a44699b999a6ff7ea153ac39f409c5bfc291f996498c59f8508293ccd59a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company carrying out works on the Brussels public road as applicant (verzoeker, which art. 2, 6° defines to include the person who carries out the site) or for an applicant is directly concerned.",
+        "blind": true
+      },
+      "notes": "Art. 81 § 1 range 250-25,000 euro, alternative triggers (1° a, 1° b, 2°) and the institutional-applicant actor for 2° verified; § 6 cap, § 7 repeat-offence multipliers, § 8 and decree art. 44 indexation correctly bounded as base amounts. One fine paragraph with alternative triggers: justified non-split."
+    },
+    {
+      "propositionId": "lk-40976c29-05d4-4edc-a317-16c993a4360b",
+      "inputSha256": "4d0a673b3fd46c62dd2949e0633b155dc837a84c33b786cbed8232f356dc0a1e",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins three independently amendable rules with different triggers and actors: § 4 (anyone carrying out a site who cannot show the permit or declaration, special conditions and start notice: 100-6,250 euro), § 5 (starting a site without the art. 58 bank guarantee, which binds institutional applicants: double the guarantee, 100,000 euro on the 50,000 euro flat amount of decree art. 29) and § 6 (cap of 50,000 euro on cumulated §§ 1-4 fines). The § 5 fine alone exceeds the § 6 cap, which shows they cannot be read as one rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Split into three records: art. 81 § 4 document-presentation fine (linked to art. 61), art. 81 § 5 bank-guarantee fine (linked to art. 58 and decree art. 29), and art. 81 § 6 cumulation cap (with § 7 repeat-offence caps of 100,000 and 150,000 euro noted). Retain this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/2",
+          "explanation": "§ 6 caps cumulated fines at 50,000 euro only outside repeat offending; § 7, third and fourth paragraphs, raise the cap to 100,000 and 150,000 euro for repeat offences. The record does not mention these higher caps.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Note the § 7 caps in the cap record.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8be26a7d9c7834dd4f82524e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3aca0917a507635db2869203",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1eff7e515c121605ce7e85b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b81b97bd97f2c24d1ca2139",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c403d9b0444f4922ee3f232",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c207ab6320f1e3fb76981340",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c9be9591df91abc1fd930a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c79dbb1d0ed4d455bfba8596",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5d96417915507301664f0db",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels amendments to the ordinance of 3 May 2018 and to the decree of 4 April 2019 after the archived Justel consolidations (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "4d0a673b3fd46c62dd2949e0633b155dc837a84c33b786cbed8232f356dc0a1e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company carrying out works on the Brussels public road as applicant (verzoeker, which art. 2, 6° defines to include the person who carries out the site) or for an applicant is directly concerned.",
+        "blind": true
+      },
+      "notes": "Amounts, art. 58 § 1 scope (art. 2, 8°, d) and j)) and decree art. 29 (50,000 euro flat) verified against the archived Dutch ordinance and French decree texts; indexation under decree art. 44 correctly bounded. Split for atomicity."
+    },
+    {
+      "propositionId": "lk-5c098515-cc74-4052-b4ae-24fd434074f8",
+      "inputSha256": "8b28f2415564b1649ca5ecfbb9bc1a83a4d851878675676cbc71321dfae239c0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Art. 65 stands in Book III. Art. 53 provides that, unless stated otherwise, Book III does not apply to sites exempt from both the execution permit and special execution conditions. Art. 65 does not state otherwise, so the clearing, notice and objection procedure does not apply to such exempt sites. The title and actor ('the applicant of a worksite on the Brussels public road') suggest it applies to every site. Art. 54 also puts Book III duties on the lead applicant for a coordinated site. Neither is recorded.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add a condition: the site is subject to an execution permit or to special execution conditions (art. 53 excludes sites exempt from both); add that for a coordinated site the duty lies with the lead applicant (art. 54); give a negative scenario (a site exempt from permit and special conditions).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation says the entry into force of each provision was not verified. Art. 49 § 1 of the archived decree of 4 April 2019 puts the ordinance in force on 1 October 2019 and does not defer art. 65; the limitation can say so.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that art. 65 entered into force on 1 October 2019 (decree of 4 April 2019 art. 49 § 1), subject to later unarchived amendments.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-07b5cb1361b4a5b469b7ede9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f143aab933fc0c9944e5eb43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd9c9bb2368f2cc8bca39e1a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels amendments to the ordinance of 3 May 2018 and to the decree of 4 April 2019 after the archived Justel consolidations (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "8b28f2415564b1649ca5ecfbb9bc1a83a4d851878675676cbc71321dfae239c0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company carrying out works on the Brussels public road as applicant (verzoeker, which art. 2, 6° defines to include the person who carries out the site) or for an applicant is directly concerned.",
+        "blind": true
+      },
+      "notes": "Three working days, notice on the day of completion, ten-working-day objection and end of the site at the end of that period verified. Missing the art. 53 Book III scope exclusion."
+    },
+    {
+      "propositionId": "lk-5c340243-cd8a-4451-996e-b490d2f3c652",
+      "inputSha256": "8bf215eb7a6d01dbd9f6e9916f488d68c261425fab35abe2033d83a5bf1be1ea",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Arts. 74 and 75 have different actors and independently amendable consequences: art. 74 sets the deadline for a party to lodge a conciliation request (ten working days after the contested decision or the expiry of the deadline for entering it in the IT system); art. 75 governs the Committee's procedure (sitting within ten days after hearing the parties, power to obtain documents and hear witnesses, closed doors and confidentiality). The record merges them.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Split into (a) art. 74 conciliation request deadline for the party contesting a decision, and (b) art. 75 Committee hearing, investigation and confidentiality. Note decree art. 43 (assessors designated within 7 working days; minutes loaded within 5 working days; agreement record made available within 20 working days). Retain this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "The record states definitively that art. 75 says days, not working days. Art. 4 of the ordinance computes deadlines in working days unless otherwise provided; whether 'tien dagen' derogates from that default is not settled.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Say that art. 75 uses 'dagen' and that it is unclear whether this derogates from the art. 4 working-day default.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-988baf230717a5e0f97d9c78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d1a1697d7a5b6db1171db5f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e243e3dca1ab894e52a1958",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-511d2c62939cf881e0e15ee7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels amendments to the ordinance of 3 May 2018 and to the decree of 4 April 2019 after the archived Justel consolidations (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "8bf215eb7a6d01dbd9f6e9916f488d68c261425fab35abe2033d83a5bf1be1ea",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company carrying out works on the Brussels public road as applicant (verzoeker, which art. 2, 6° defines to include the person who carries out the site) or for an applicant is directly concerned.",
+        "blind": true
+      },
+      "notes": "In-force analysis is correct: the French decree art. 49 § 1, 5° defers Book VI (appeals), not Book V (conciliation); the Dutch Justel note's 'Boek V' is a mismatch. Split for atomicity."
+    },
+    {
+      "propositionId": "lk-6343b0bb-38aa-4515-a593-1b54bf0b67c0",
+      "inputSha256": "5acb2afcd4b2d6c97db27d60b1d2fe6b60b714d8d4f2187b9a13739efc46db68",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Art. 82 holds independently amendable rules with different actors: the road manager's appointment of a sanctioning official who is not a supervising official (§ 1); the defence and decision procedure with fifteen working days for written defences, reasoned decision by registered post and entry in the IT system (§ 2); the five-year limitation and its interruption (§ 3); and the offender's appeal to the civil court within two months on pain of forfeiture, with suspensive effect (§ 4). The offender's appeal deadline is a separate actionable deadline for the company.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e5", "e6", "e7"],
+          "proposedCorrection": "Split into at least (a) art. 82 §§ 1-2 sanctioning official and decision procedure with the fifteen-working-day defence period, (b) art. 82 § 3 five-year limitation and interruption, and (c) art. 82 § 4 offender's appeal to the civil court within two months, suspensive. Retain this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a1eff7e515c121605ce7e85b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-96d3175ceddcc2a727518b63",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0a770dad99dbe6ea0b1fd62",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels amendments to the ordinance of 3 May 2018 and to the decree of 4 April 2019 after the archived Justel consolidations (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "5acb2afcd4b2d6c97db27d60b1d2fe6b60b714d8d4f2187b9a13739efc46db68",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company carrying out works on the Brussels public road as applicant (verzoeker, which art. 2, 6° defines to include the person who carries out the site) or for an applicant is directly concerned.",
+        "blind": true
+      },
+      "notes": "All quotations, the fifteen working days, five-year limit with interruption and two-month appeal on pain of forfeiture verified. Book VII not deferred. Split for atomicity."
+    },
+    {
+      "propositionId": "lk-7aa7d70c-a050-48ae-9bf9-773b039c9872",
+      "inputSha256": "7dd045d9ce5c2151bb0b8ed3634e45a6ec7a27f2e75b775069c0fa2e1e8d9efe",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "Art. 41 of the archived decree of 4 April 2019 (Book III, not deferred) implements the posting rule: notice in the model of annex 6, DIN A2, at 1.50 m, at each end and at most every 100 m, with a QR code, kept for 6 working days; if these requirements are not met no execution permit for the coordinated site can be issued. The record states only the ordinance's 'one week'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add the decree art. 41 details and consequence as a limitation or linked record.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "The non-suspensive appeal to the Government by any interested person (art. 67 § 3, with fifty working days and deemed refusal) has a different actor; it is only in the timing field and could be a separate record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Move art. 67 § 3 to its own record or keep it as a limitation.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fd9c9bb2368f2cc8bca39e1a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37448996c33a756b842bd569",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89a4bc14346b7003d5f60f1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69b282a5b7078e64e294e5b4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1526e6e76a12658c3029cfe5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68c4fcdeffde31011fdca0bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-93ba9a7ed521b6787d66602e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels amendments to the ordinance of 3 May 2018 and to the decree of 4 April 2019 after the archived Justel consolidations (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "7dd045d9ce5c2151bb0b8ed3634e45a6ec7a27f2e75b775069c0fa2e1e8d9efe",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company carrying out works on the Brussels public road as applicant (verzoeker, which art. 2, 6° defines to include the person who carries out the site) or for an applicant is directly concerned.",
+        "blind": true
+      },
+      "notes": "Ban, exception list, ten-working-day posting and invalidity verified; actor list from art. 2, 8° correct; the possible inoperativeness through deferral of Book II, title 4 is correctly bounded."
+    },
+    {
+      "propositionId": "lk-80d6c81f-d584-438c-a4cd-d261a8c26cbb",
+      "inputSha256": "117884b3166e419fc8593da3f8898229a895211527f90c7412cd40107e522eaf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The operative prohibition and its exceptions are in decree of 4 April 2019 art. 40 (urgency or derogation granted by the road manager in the execution permit; unfinished site interrupted and road restored or footprint limited on request). The record names lk-54d1b14b only in a limitation, without a relationship edge.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a relationship to lk-54d1b14b (decree art. 40) and bind its digest.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dc724b7ba77b8e2727b468c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a1cc26bd938ac274ea7d785",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e9423cc979e7764a70512e64",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels amendments to the ordinance of 3 May 2018 and to the decree of 4 April 2019 after the archived Justel consolidations (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "117884b3166e419fc8593da3f8898229a895211527f90c7412cd40107e522eaf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company carrying out works on the Brussels public road as applicant (verzoeker, which art. 2, 6° defines to include the person who carries out the site) or for an applicant is directly concerned.",
+        "blind": true
+      },
+      "notes": "Art. 5 § 1, 9° wording verified (Commission sets the year-end period; permit sites may not start or may be suspended, save Government exceptions). Book I title 3 is not deferred. Limitation correctly bounds the dates as unknown."
+    },
+    {
+      "propositionId": "lk-8c1151bc-22c6-4a65-a561-1ac48ddad778",
+      "inputSha256": "1ecee7d1a938503b7cc8248c18ecee3409534c355fab0464c14cbfff2d678646",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/timing/1",
+          "explanation": "Art. 63 § 2 is a separate rule with a different actor and trigger: the road manager may, with reasons and where the usability of the road requires it, order the applicant to stop the works and set the resumption date. Ignoring that order is fined under art. 81 § 1, 1°, b) (250-25,000 euro), whereas breach of the § 1 duties falls under art. 81 § 2, 3° (100-18,750 euro). The record puts the stop order in the title and in the timing field.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e5"],
+          "proposedCorrection": "Split into (a) art. 63 § 1 site-management duties of the applicant (lead applicant for a coordinated site; art. 53 scope) and (b) art. 63 § 2 road manager's reasoned stop order and the applicant's duty to comply. Retain this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4e72f7354ff8b3edf0f098b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c7ea8d64fbe4baa0db53cc9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07b5cb1361b4a5b469b7ede9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69b282a5b7078e64e294e5b4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1526e6e76a12658c3029cfe5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68c4fcdeffde31011fdca0bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-94b97f2d540930087f62017f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2a90b4dc1681f077459cdb6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d57f40981639244c92413bb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels amendments to the ordinance of 3 May 2018 and to the decree of 4 April 2019 after the archived Justel consolidations (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "1ecee7d1a938503b7cc8248c18ecee3409534c355fab0464c14cbfff2d678646",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company carrying out works on the Brussels public road as applicant (verzoeker, which art. 2, 6° defines to include the person who carries out the site) or for an applicant is directly concerned.",
+        "blind": true
+      },
+      "notes": "Twelve duties, definition of 'terrein', art. 53 and art. 54 checked; art. 63 not deferred. Split for atomicity."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.5,
+      "detail": "run once by the orchestrator at e965518c01474d920a262622a53b622103ebd78e for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.4,
+      "detail": "run once by the orchestrator at e965518c01474d920a262622a53b622103ebd78e for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}

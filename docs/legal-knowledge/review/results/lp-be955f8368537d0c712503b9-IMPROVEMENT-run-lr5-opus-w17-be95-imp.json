@@ -1,0 +1,94 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-be955f8368537d0c712503b9",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w17-be95-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "cdaf6891690dbf770c0ec8f67f8b2e3d97243a24",
+  "startedAt": "2026-12-16T15:30:29Z",
+  "completedAt": "2026-12-16T15:35:58Z",
+  "assigned": ["lk-06ce493b-c668-4eec-a8b5-e0ab9e5c2887"],
+  "items": [
+    {
+      "propositionId": "lk-06ce493b-c668-4eec-a8b5-e0ab9e5c2887",
+      "inputSha256": "5bf2bfc9d438cc4a57e7328b3160a6078df037d3d1bd4dc48ba045fbab8379ed",
+      "outputSha256": "ad56159fccb7524976bb1e4c6576ad4d4ed90eb2392fa308ac5326f7617139db",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f1] The cap only follows the footnote (1) normalisation, which covers arsenic, cadmium, copper and zinc for types I and II and copper and zinc for type III; conditions is empty and the scope sits only in a limitation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition: applies to the standards normalised under Annex IV footnote (1) (As, Cd, Cu, Zn for types I-II; Cu, Zn for type III).",
+          "resolutionNote": "Condition added limiting the cap to the footnote (1) conversion (As, Cd, Cu, Zn for types I and II; Cu, Zn for type III), with the footnote opening sentence quoted as e2.",
+          "resolutionEvidence": ["e1", "e2", "p-682a9e55e9049414fa092eea"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] The cap sits in Annex IV footnote (1), which converts only the heavy-metal standards for arsenic, cadmium, copper and zinc (types I and II) and copper and zinc (type III) to clay, organic matter and pH-KCl. The record's title, actor and action state a general cap on 'the normalized standard' for types I-III and drop the text's qualifier 'na omrekening naar het gehalte aan klei, organisch materiaal en pH-KCl'; read alone it can be applied to the organic-matter conversions of footnotes (3) and (6), where the text sets no such cap. The record's own limitation admits the footnote scope was not verified. SELF_CONTAINED probe fails.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add conditions: applies only to Annex IV footnote (1) normalisation of solid-soil standards for As, Cd, Cu, Zn (types I and II) and Cu, Zn (type III) to the sample's clay, organic matter and pH-KCl; the normalised value is capped at the unconverted type IV standard for that substance. Cite the footnote (1) passage p-682a9e55e9049414fa092eea as evidence, retitle accordingly and remove the 'verify preceding passage' limitation once done.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in Annex IV version 1356702: footnote (1) converts only As, Cd, Cu, Zn (types I-II) and Cu, Zn (type III) to clay, organic material and pH-KCl, and the cap sentence closes that footnote; footnotes (3), (6), (7) and (9) contain no cap. Title, actor and action now carry the qualifier, a condition states the scope and excludes the organic-material conversions, e2 quotes the footnote (1) opening from p-682a9e55, and the verify-preceding-passage limitation was replaced.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "p-682a9e55e9049414fa092eea",
+            "p-1c5868c4e981ff95882954dd"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-682a9e55e9049414fa092eea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c5868c4e981ff95882954dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4e08f15c54d44f912507579",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Reviewers agree on the defect (a MINOR, b MAJOR); fixed per b. Annex IV version 1356702 (from 2019-04-01) is the current version; no future Annex IV version is archived. No earlier GPT-6.2 result mentions this ID. Formulas and bounds stay in lk-26249996 (linked in a limitation, no duplication)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; no warning or error for the assigned record"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w17/stage-imp/run-lr5-opus-w17-be95-imp",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "1 valid result file(s), 0 invalid"
+    }
+  ],
+  "effort": {
+    "toolCalls": 20
+  }
+}

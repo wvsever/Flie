@@ -1,0 +1,884 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-3adbfc5d3695983aaa7c467a",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w8-3adb-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "86905295058f173b5e03006be6e2356b38405997",
+  "startedAt": "2026-12-16T01:09:05Z",
+  "completedAt": "2026-12-16T01:11:32Z",
+  "assigned": [
+    "lk-142fa403-95e3-4391-9e4e-a3a2968f2441",
+    "lk-1cc2ef67-b729-4ef5-bb0e-8c14b1de7d2c",
+    "lk-261a2229-2819-4343-94b3-bc999ebed9bf",
+    "lk-45558677-c84c-4ddf-9115-aaef14e587c9",
+    "lk-7c3e5aa5-6b47-4b1a-b935-c0213e30a0ad",
+    "lk-82df3ad6-dbea-4886-a9a6-5a00ab9a89a6",
+    "lk-8853bc0c-2501-434c-a01f-bb22eb503ae5",
+    "lk-d3e7ffa5-568f-4e6f-acac-27c70791e6c2",
+    "lk-f76f70a3-75b1-4f6e-b857-27248f4df733",
+    "lk-fda0a9ac-fc50-4710-bcd8-fb5612f637be"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-142fa403-95e3-4391-9e4e-a3a2968f2441",
+      "inputSha256": "0fdc7b1942fa3b7ac7bd02597924924f0eb4d1f212d8cec944b6ed7d4752eafe",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 9, 3° (ensure the designated persons are bound to confidentiality) is a third measure the controller must take, not a condition of the designation duty in 1°-2°; as a 'condition' it reads as a prerequisite.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Move the confidentiality duty into the action (or a second action clause) as a cumulative measure under art. 9, 3°.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "Limitation 2 still says the GDPR was not read, while limitation 3 records that art. 9(4) GDPR was read and quoted (e5).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Update the stale limitation.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a0c2ad44dcb885ef5d90f4cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-603efce9e299c0f04265285e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73580544296c7dd00f07dcc2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f77bb0579d13b221203b05dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-badb9f7c819a6271f9a94245",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f2240b8152a5e63d28971b0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0fdc7b1942fa3b7ac7bd02597924924f0eb4d1f212d8cec944b6ed7d4752eafe",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Privacy Act applies to a Belgian construction company processing personal data in the context of its Belgian establishment (art. 4 § 1), and Title 1 implements the GDPR without a sector exclusion. A company processing health data (e.g. medical certificates) is within art. 9.",
+        "blind": true
+      },
+      "notes": "Art. 9 checked in the consolidated text (updated to 2 April 2026); no amendment markers on art. 9; Title 1 scope (art. 6) and art. 4 checked. Rule correctly stated."
+    },
+    {
+      "propositionId": "lk-1cc2ef67-b729-4ef5-bb0e-8c14b1de7d2c",
+      "inputSha256": "d84d390637babc448b3af27571e98e9914638e52a51019d4b28039e7ab09e9d0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. 4 § 4 (controller not established in Belgium but in a place where Belgian law applies by virtue of public international law) is omitted, while §§ 1-3 are covered; the title names only § 1 although actor and action also state § 2.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Either limit actor/action to § 1 (matching the title) or name §§ 2 and 4 in the title and add § 4; the territorial criteria are alternative connecting factors of one scope rule, so a split is not required.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f2ef6d307d1a8e4e246cb8ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b8065743395230c54491edd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5d98621ecd749c2b646b1b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c33957463b21d68817f9934",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38c8001bb3cd3598110bed43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4e45a3f582a2fc1f704de13e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3881941a63e92065c607bb6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b904f9a5f8332dbb9aac4477",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f73dce51b5e949546d38e9d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-21289a5bc73c89b6f3c174b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63bb77713923fcf94ea31bbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58edb8cc9e1eb49eb93b1fc9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ba7370fc5b43a7d6df58b54",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65ca0541b970c8dbca0145be",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d84d390637babc448b3af27571e98e9914638e52a51019d4b28039e7ab09e9d0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 4 § 1 makes the Act apply to a Belgian construction company's processing in the context of its Belgian establishment wherever the data are stored.",
+        "blind": true
+      },
+      "notes": "Art. 2, 4 and 281 and the Justel header checked; § 3 exception correctly recorded; entry-into-force statement correct (art. 20 deferred to 1 April 2019)."
+    },
+    {
+      "propositionId": "lk-261a2229-2819-4343-94b3-bc999ebed9bf",
+      "inputSha256": "f1dd308d80d27e831cd67a8759e12eea0f8efe59075b957f6085dc7d3c82a2cb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "In the source the qualifiers 'met als uitsluitend doel' and 'wanneer dit hiervoor strikt noodzakelijk is' frame both limbs (transmission of a communication; providing an explicitly requested service). The record attaches 'sole purpose' only to the first and 'strictly necessary' only to the second.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Rephrase: technical storage or access with the sole purpose of carrying out the transmission of a communication or of providing a service explicitly requested by the subscriber or user, where strictly necessary for that.",
+          "rootCause": "TRANSLATION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8af5fcf072f205e6471c4881",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8650e1c11ffef2a0988c8030",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c77561df9e8dbb9df174fc9b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea91fb1a75fe0a67db7db224",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-278c76ee917729c1d28103b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-83c2e80f10b2b8c31ecb15eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8f80ca0d4c02582729f6615",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-19f322489ffd5efb1cd2e14d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a138bb0ee3335f89e79de516",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Directive 2002/58/EC (ePrivacy), art. 5(3) (not archived)"],
+      "attestation": {
+        "propositionSha256": "f1dd308d80d27e831cd67a8759e12eea0f8efe59075b957f6085dc7d3c82a2cb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to anyone storing or reading information on a user's terminal equipment, including a company's web app on workers' phones.",
+        "blind": true
+      },
+      "notes": "Art. 10/2 (inserted by the Act of 21 December 2021, in force 10 January 2022) checked in the consolidated text; repeal of ECA art. 129 and the art. 125 § 1, 1° link verified. Directive 2002/58/EC (art. 5(3)) is not archived; not needed to state the Belgian rule."
+    },
+    {
+      "propositionId": "lk-45558677-c84c-4ddf-9115-aaef14e587c9",
+      "inputSha256": "3644a5fe898bdf39b95c3701f211fd141c5c688450562a25d1b0dd2f02211fd2",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/",
+          "explanation": "The record combines independently amendable rules from four articles with different triggers and consequences: the cessation action and its subject matter (art. 209), standing and venue (art. 211), international jurisdiction of Belgian courts (art. 212) and a subsequent damages claim (art. 216). The art. 212 jurisdiction rule and the art. 216 damages claim are not conditions of the cessation order, yet they are recorded under /conditions, which misstates the Boolean structure.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e7", "e8"],
+          "proposedCorrection": "Keep this record for art. 209 with standing under art. 211 § 3; move venue (art. 211 § 2, including the Brussels fallback when the defendant has no Belgian domicile, seat or establishment), international jurisdiction (art. 212 1° and 2°) and damages (art. 216) to separate records or to limitations, with successor edges.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 210 (decisions on rectification, erasure, ban on use or restriction of data processed in criminal investigations or proceedings belong exclusively to the public prosecutor or criminal judge) and art. 219 ('onverminderd artikel 210') are not mentioned; the empty exceptions array may be read as none.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add art. 210 as an exception (low construction relevance).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Art. 220 lets the data subject mandate a qualifying non-profit body to bring judicial remedies on their behalf; the actor statement lists only the data subject and the supervisory authority.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a cross-reference to the art. 220 record (lk-7c3e5aa5-6b47-4b1a-b935-c0213e30a0ad).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8f5495ae667b7cc804271f04",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1779c44e5c9d337d63b85dd6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2c972e0482301244bdbdc26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-119221a0f12afff665899838",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-efb5e7fc6e2442d4d3738393",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-946d5579f143bca8c09c0b9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-597272f5274d4fceb529737b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-810a48d443817788bdf19ef1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-809b7e24d1a3a92695dfe2f3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "judicial-code-part-4-civil-procedure-1967 arts. 1034ter to 1034sexies (archived, procedure for the petition; not read by this reviewer)"
+      ],
+      "attestation": {
+        "propositionSha256": "3644a5fe898bdf39b95c3701f211fd141c5c688450562a25d1b0dd2f02211fd2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company as controller can be the defendant of a cessation action under art. 209.",
+        "blind": true
+      },
+      "notes": "Arts. 208-220 read in the consolidated text. Statement of art. 209 itself is accurate; the defect is composition."
+    },
+    {
+      "propositionId": "lk-7c3e5aa5-6b47-4b1a-b935-c0213e30a0ad",
+      "inputSha256": "0a01346ed4386a9fd20c6cf55b98d1fbcc6405f839332ff2a222116bbecc990c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "Limitation 2 says the GDPR was not read, while limitation 3 records that art. 80(1) GDPR was read and quoted.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Update the stale limitation.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1ade23382b809d9b262fbb35",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-264ffe75aaa351d621def37b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c476ae8a8995b15d860c98e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1dc638bf19173ffe0ea61d07",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-418f012b73025b0112a69a73",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-247c4ba1cbed0f826fd3b9ca",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0a01346ed4386a9fd20c6cf55b98d1fbcc6405f839332ff2a222116bbecc990c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A data subject employed by a construction company may use such a representative against the company; the rule is not sector-specific.",
+        "blind": true
+      },
+      "notes": "Art. 220 §§ 1-3 and art. 80 GDPR checked; conditions are cumulative and correctly stated; the art. 82 qualifier of art. 80(1) GDPR is correctly attached."
+    },
+    {
+      "propositionId": "lk-82df3ad6-dbea-4886-a9a6-5a00ab9a89a6",
+      "inputSha256": "8aa3894532a2add4f2fd78448093f4f557e857f5bf5e4881c72a02f9af0ac45e",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Conditions 3 to 6 are not conditions of the art. 8 authorisation rule: they set out the art. 13 penalty, the conversion of special-law penalties under art. 78 of the Criminal Code and art. 1 of the Act of 5 March 1952, and two readings drawn from a parliamentary document. This combines independently amendable rules from three instruments with the prohibition and, under /conditions, misstates the Boolean structure (the prohibition does not depend on them). The penalty conversion is a shared rule that also affects lk-8853bc0c and lk-d3e7ffa5.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e15", "e18", "e25"],
+          "proposedCorrection": "Keep this record for art. 8 § 1 and § 8 (authorisation requirement and purpose limitation, with the § 1 third paragraph exception and the art. 10 duty). Put the art. 13 penalty in /quantities only, and move the art. 78 conversion and the parliamentary readings (conflict row 49) to a separate penalty-conversion record that this record and lk-8853bc0c / lk-d3e7ffa5 reference as a dependency.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions/5",
+          "explanation": "The explanatory memorandum and Council of State advice (SECONDARY) are correctly labelled as not law, but they sit in /conditions next to binding text.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e25", "e29", "e31"],
+          "proposedCorrection": "Move the parliamentary readings to limitations or to the conflict record.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 10 requires more than a DPO: adequate security measures, notification of the DPO's identity to the Minister of the Interior and a permanently updated information-security plan kept available to the Data Protection Authority. Art. 8 § 7, second paragraph (prior approval of changes to network connections) is also omitted.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e7"],
+          "proposedCorrection": "Complete the art. 10 condition and add the § 7 approval of changes.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-82254d01597b7b72bd945013",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ba614e5fb72acf6a03e0022",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-454c1ec471d505503a300a2e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7abdda0a01e8590ba4d95d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8203a9d727b8732655c06688",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed894a002a53462446ca02c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd0ec064ffd6e49b0e91ee70",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-941ec1f47b1e649351559737",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8200ecbf54e386a0e95771fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d1ae896c7a5dd45c283148fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9176d21afaf7cba77e6c1a2d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a3b8f4dc2e504570c4506ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-921320cb5ed6a2ab70699e85",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89eb1a6ac3e921f13e3a70a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffcd467d4bd7204ab2e43494",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d0586e79d3bb6823797130b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9a6e1377e8647755f16c613a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c025f9cf55afa75c207eb8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-106075a4d6f6db30207f0222",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb028193f1b787890a08092b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6839a807225a75185772b38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc91535363a859ccc5657335",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12fe0c0cad775cd933962218",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf1ed301404a73ca32a7f939",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4a3f44fd6f7f1fbea0451fbd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94c0baade4ecf8c76b989bf4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca2e23fca2a9677f5fc705aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b2b9918da3c6d18f783084c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cea0d2f18e3456d586e6a3f6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 16 March 2026 amending the Act of 5 March 1952 (numac 2026002190, not archived as a separate text)",
+        "Act of 19 December 2025 raising the surcharges (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "8aa3894532a2add4f2fd78448093f4f557e857f5bf5e4881c72a02f9af0ac45e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company may not use a worker's National Register number unless an authorisation, an express legal basis or a § 2-§ 6/2 exemption covers the use.",
+        "blind": true
+      },
+      "notes": "Art. 8 (as replaced 2018 and amended to 2024), arts. 10, 13 checked; the three archived 2026 harmonisation acts contain no reference to the National Register Act (grep). The instrument default (x8) is correctly retained under D-047877e9; the core prohibition and exception are accurately stated."
+    },
+    {
+      "propositionId": "lk-8853bc0c-2501-434c-a01f-bb22eb503ae5",
+      "inputSha256": "d788ae7dc6520b6814186bac5e9393bf30240d29d9e94eb26e02464d24179726",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-07adfb0cbc8ecdb541d2301d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce1355a24533d02d32d6dba5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-002d0511596aa1b6b006c170",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-941ec1f47b1e649351559737",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8200ecbf54e386a0e95771fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d1ae896c7a5dd45c283148fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9a6e1377e8647755f16c613a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c025f9cf55afa75c207eb8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-106075a4d6f6db30207f0222",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb028193f1b787890a08092b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6839a807225a75185772b38",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d788ae7dc6520b6814186bac5e9393bf30240d29d9e94eb26e02464d24179726",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "applicabilityBasis": "Applies only to bodies authorised to access National Register data; whether a construction company holds such an authorisation is a fact Flie does not have.",
+        "blind": true
+      },
+      "notes": "Art. 17 first to fourth paragraphs (version in force since 9 September 2024) checked; the fifth paragraph concerns the Register's own services and is rightly excluded; art. 13 third paragraph penalty correctly linked; 'gecertificeerd' left open."
+    },
+    {
+      "propositionId": "lk-d3e7ffa5-568f-4e6f-acac-27c70791e6c2",
+      "inputSha256": "7e970da8bec828d4855509f0b140bc29d12fb4388a43f6fefe60691349a63f99",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. 11 says the persons must 'alles in het werk stellen' (do everything possible) to keep the data up to date, correct wrong data and delete outdated or unlawfully obtained data: a best-efforts duty. The record states it as an absolute duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Prefix the update/correction/deletion duties with 'make every effort to'.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The security, program-adequacy and lawful-communication duties of the second to fourth paragraphs are cumulative obligations of the same actor, not conditions.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4", "e5"],
+          "proposedCorrection": "Move them into the action.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ed894a002a53462446ca02c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd0ec064ffd6e49b0e91ee70",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-941ec1f47b1e649351559737",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8200ecbf54e386a0e95771fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d1ae896c7a5dd45c283148fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9a6e1377e8647755f16c613a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c025f9cf55afa75c207eb8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-106075a4d6f6db30207f0222",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb028193f1b787890a08092b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6839a807225a75185772b38",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7e970da8bec828d4855509f0b140bc29d12fb4388a43f6fefe60691349a63f99",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "applicabilityBasis": "Applies to persons handling National Register information data of arts. 3 and 5; whether a construction company's staff fall within it was not established, as the record itself says.",
+        "blind": true
+      },
+      "notes": "Art. 11 (unamended original wording) and art. 13 checked."
+    },
+    {
+      "propositionId": "lk-f76f70a3-75b1-4f6e-b857-27248f4df733",
+      "inputSha256": "31ebb47e7ed2a3bcbc67f76f3c8448c5c2b18ef1549902a832b8537fa886479e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Case 1° applies only 'voor zover dat noodzakelijk is voor het beheer van hun eigen geschillen' and case 2° only 'in zoverre de verdediging van de belangen van hun cliënten dit vereist'; the action drops the necessity qualifier for 1°.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e7"],
+          "proposedCorrection": "Add 'insofar as necessary' to case 1°.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 10 § 2 (access-category list and confidentiality) is a separate controller obligation, not a condition of the § 1 cases. Accepted as a justified non-split because the title states it, but it should sit in the action rather than in conditions.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e10", "e6"],
+          "proposedCorrection": "Move § 2 to a second action clause or a linked record.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-603efce9e299c0f04265285e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73580544296c7dd00f07dcc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8af5fcf072f205e6471c4881",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-badb9f7c819a6271f9a94245",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9f2240b8152a5e63d28971b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e74b385b64091551650f5c9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "31ebb47e7ed2a3bcbc67f76f3c8448c5c2b18ef1549902a832b8537fa886479e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Any construction company that processes criminal-record data (for example a certificate of good conduct) is within art. 10.",
+        "blind": true
+      },
+      "notes": "Art. 10 §§ 1-2 and art. 10 GDPR checked; the six cases are correctly treated as alternatives."
+    },
+    {
+      "propositionId": "lk-fda0a9ac-fc50-4710-bcd8-fb5612f637be",
+      "inputSha256": "7e160e283645e55e4130898aec490a2f415248ce4090b84f385d6af9a14d6f7e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "Art. 19 GDPR is a separate standing duty of the controller with a different trigger and no court order; under /conditions it reads as a prerequisite of the art. 217 order.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Move the art. 19 GDPR statement to limitations or a linked record.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-810a48d443817788bdf19ef1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-809b7e24d1a3a92695dfe2f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26c77fde279d2bb96bd05669",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b92227810ee17702c9d9d9c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-974ddbe718a738e1aba65024",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-831e9a3e36574444e45b880f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7e160e283645e55e4130898aec490a2f415248ce4090b84f385d6af9a14d6f7e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company as controller (or recipient) may be ordered under art. 217 to notify third parties such as payroll providers.",
+        "blind": true
+      },
+      "notes": "Art. 217 checked; actor and conditions accurately stated; 'kan ... gelasten' correctly rendered as a discretionary court order."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.8,
+      "detail": "run once by the orchestrator at 86905295058f173b5e03006be6e2356b38405997 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.2,
+      "detail": "run once by the orchestrator at 86905295058f173b5e03006be6e2356b38405997 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 27
+  }
+}

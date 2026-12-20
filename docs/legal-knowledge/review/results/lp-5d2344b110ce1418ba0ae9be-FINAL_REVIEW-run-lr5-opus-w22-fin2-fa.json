@@ -1,0 +1,422 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-5d2344b110ce1418ba0ae9be",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w22-fin2-fa",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "f4d795388e20117b06ffa16db3c106aaeda53d12",
+  "startedAt": "2026-12-17T00:11:37Z",
+  "completedAt": "2026-12-17T00:14:29Z",
+  "assigned": [
+    "lk-b7569466-97d7-4967-bd3e-31fdcd22b49d",
+    "lk-11f79795-1e62-4a6d-abf7-10dd1fcc5632",
+    "lk-b26b467b-f51a-4e0f-978f-f44d2bac0208",
+    "lk-074fe988-cd5c-4047-b336-5cd8e2d577ad",
+    "lk-492b7768-e98f-4664-9e95-bc29906b500c"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-b7569466-97d7-4967-bd3e-31fdcd22b49d",
+      "inputSha256": "7bd4ca95cafaa64c8f5d008d4fc524d498743ac48968aac79f077f0238eebe47",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5ccaeb58e358f3b9c5117f1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44045bdc49279b6316abd187",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-41c35e49509a1e5c2b471484",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4dc92e217a8be2b61324c1d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb910e8f94306d29c5629057",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab2d32e84f6bf84734e08278",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b68db606f337ddac5db0f80",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Walloon decree of 19 December 2002 on the organisation of the regional gas market (not archived; consolidated version in force not read)",
+        "Later amendments to the R.T. Gaz of 12 July 2007 (Wallex copy shows one version; completeness not verified)",
+        "ORES (4 September 2025) and RESA (25 November 2021) connection contracts for 250 m3(n)/h or more (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "7bd4ca95cafaa64c8f5d008d4fc524d498743ac48968aac79f077f0238eebe47",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company is bound only as URD or owner of its own premises with a connection of 250 m3(n)/h or more in Wallonia; the record says so.",
+        "blind": true
+      },
+      "notes": "Quotes match IV.e (p. 10, l. 24-26) and IV.f (p. 11, l. 1-3) of the archived 2015 regulation. Correctly labelled as contract terms binding only the URD (section II), subordinate to the R.T. Gaz (section II, art. 87, art. 90 s. 1); R.T. Gaz art. 57 s. 2 has no real-rights counterpart. Single trigger (change of real rights) after the split; no other ACTIVE record states this duty (lk-2883e80f is SPLIT, lk-f04effd2 and lk-f7f01d06 are SPLIT)."
+    },
+    {
+      "propositionId": "lk-11f79795-1e62-4a6d-abf7-10dd1fcc5632",
+      "inputSha256": "2404189e86b676da4462a5a4515d77c36be779e59995c00522a2332ed545d13d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "The third condition states a separate contract-only duty (IV.e/IV.f: inform any third parties of the connection installations or network on the occasion of works), which has wider addressees and no duty to impose obligations; it is not a condition of the R.T. Gaz art. 57, s. 2 duty. The record flags the differences clearly and the trigger (works) is shared, so this is not blocking.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Move the IV.e/IV.f works-related parallel from conditions to limitations (or a related contract-term record) so that conditions hold only conditions of art. 57, s. 2.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c7b48c9b59ea4edd87bccd7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c87019ae447ae4f487385c6a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ccaeb58e358f3b9c5117f1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44045bdc49279b6316abd187",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-41c35e49509a1e5c2b471484",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4dc92e217a8be2b61324c1d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb910e8f94306d29c5629057",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab2d32e84f6bf84734e08278",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b68db606f337ddac5db0f80",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Walloon decree of 19 December 2002 on the organisation of the regional gas market (not archived; consolidated version in force not read)",
+        "Later amendments to the R.T. Gaz of 12 July 2007 (Wallex copy shows one version; completeness not verified)",
+        "ORES (4 September 2025) and RESA (25 November 2021) connection contracts for 250 m3(n)/h or more (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "2404189e86b676da4462a5a4515d77c36be779e59995c00522a2332ed545d13d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company is the third party engaged for works near a Walloon gas service line, to be informed by the URD or owner, and is itself URD or owner for its own premises.",
+        "blind": true
+      },
+      "notes": "Art. 57, s. 2 quote verified in the Wallex R.T. Gaz (single version shown); art. 48 scope (connection code, URDs that are not networks) correctly stated; art. 87 and art. 90 s. 1 correctly used for the 2015 contract terms; transitional arts. 99 s. 1 and 101 noted. No ACTIVE duplicate of art. 57 s. 2 (lk-2883e80f is SPLIT; lk-49b550b4 covers s. 1)."
+    },
+    {
+      "propositionId": "lk-b26b467b-f51a-4e0f-978f-f44d2bac0208",
+      "inputSha256": "b8295137c9ecea6f8197f6cbe79b5cfe1f4c182529503d435d1291443ad09df2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/authorityType",
+          "explanation": "The record has no authorityType although all its evidence comes from operator connection regulations (TECHNICAL_SPEC) that reproduce decree text under art. 25quinquies, s. 3, plus binding R.T. Gaz art. 85; the other records of this package state authorityType. The title and limitations already explain that the reproduction is evidence of the decree's 2015 wording, not the binding text.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e11", "e12"],
+          "proposedCorrection": "Add authorityType MIXED (reproduced decree text in operator regulations plus R.T. Gaz art. 85) with no change to the claims.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "The urgent CWaPE injunction of reproduced s. 4 is a separate remedy with a different addressee (CWaPE) and consequence (administrative fine), not a condition of the daily compensation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Move the s. 4 injunction to limitations as a related remedy, or state it in its own record.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2e944a9ed87b7f43c907e58d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0b58464363151a10b6a2203",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa8d44db2dd992aacfaf85fb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-69b6c227825ae11a7c2d0481",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f4535aed0dbe0fb866cf4f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c8ad5994146243fbbb569fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3eebd709ed0a82757b54595b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-682bc5b0c9a804e7902e3e51",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a74be6ea03450246a1f0068f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b610b178119fc59f4aa2722f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08355375c3f78cb4358ee995",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Walloon decree of 19 December 2002 on the organisation of the regional gas market (not archived; consolidated version in force not read)",
+        "Later amendments to the R.T. Gaz of 12 July 2007 (Wallex copy shows one version; completeness not verified)",
+        "ORES (4 September 2025) and RESA (25 November 2021) connection contracts for 250 m3(n)/h or more (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "b8295137c9ecea6f8197f6cbe79b5cfe1f4c182529503d435d1291443ad09df2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company is a final customer only for its own Walloon gas connections; for clients it can at most show an estimate, as stated.",
+        "blind": true
+      },
+      "notes": "All quotes verified against VII.a of the 2015 regulation (pp. 17-18) and of the ORES 2014 regulation (below 250 m3(n)/h, cover page). Periods, amounts, 30-day claim and payment, 3-month mediation, admissibility proof, indexation (art. 25quinquies s. 2), full-reparation cap and R.T. Gaz art. 85 are correctly read. Current decree wording and indexed amounts are properly kept UNKNOWN. lk-d8fcccb5 is MERGED into this record; no other ACTIVE record states art. 25ter."
+    },
+    {
+      "propositionId": "lk-074fe988-cd5c-4047-b336-5cd8e2d577ad",
+      "inputSha256": "32a31fe6ac2234c6a5ff03c36f9aacee0ac798cd93824190bd0618509dc173e9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Saying the owner is 'reached through the binding R.T. Gaz art. 106' may be read as an owner duty; art. 106, s. 1 only allows removal on the owner's written request and s. 2 puts the costs on the owner; it creates no duty to request removal before demolition (the third condition says so).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4", "e16"],
+          "proposedCorrection": "Reword: 'the contract duty binds only the URD (section II); R.T. Gaz art. 106 gives the owner the right to ask for removal and puts the costs on the owner but imposes no duty to ask before demolition.'",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a34c5f3865d81d3f9c5fc697",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aba027f90bf1fa4111eebc13",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f097187cb8879c0e15ce814",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c87019ae447ae4f487385c6a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-41c35e49509a1e5c2b471484",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab2d32e84f6bf84734e08278",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b68db606f337ddac5db0f80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45a88d137e2c1dc772b70090",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35bbc93d5b17bab22f5288a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4dc92e217a8be2b61324c1d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb910e8f94306d29c5629057",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Walloon decree of 19 December 2002 on the organisation of the regional gas market (not archived; consolidated version in force not read)",
+        "Later amendments to the R.T. Gaz of 12 July 2007 (Wallex copy shows one version; completeness not verified)",
+        "ORES (4 September 2025) and RESA (25 November 2021) connection contracts for 250 m3(n)/h or more (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "32a31fe6ac2234c6a5ff03c36f9aacee0ac798cd93824190bd0618509dc173e9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to a construction company preparing a demolition in Wallonia, through the client (URD or owner) who must ask the GRD for removal.",
+        "blind": true
+      },
+      "notes": "IV.f (p. 10-11), IV.h (p. 11) and R.T. Gaz art. 106 ss. 1-2 verified; the IV.h cost split and the possible conflict with art. 106 s. 2 on restoration costs where the URD is not the owner are fairly kept UNKNOWN. One request duty with its procedure and costs; acceptable as one record. No ACTIVE duplicate (lk-f04effd2 SPLIT; lk-e8a45c5b concerns the ORES regulation below 250 m3(n)/h)."
+    },
+    {
+      "propositionId": "lk-492b7768-e98f-4664-9e95-bc29906b500c",
+      "inputSha256": "cce976a17960f9afb7c6fe2b350928def593c2d9556869bb8ddeb1f0a1cfff93",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0866e6ca03d8162001af2680",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee9fc4812325e08dc7241f7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff24193cf788fabd82865975",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08476a34aa176a35857a5ab4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12aec8aba4894187a72b6cd8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a74dbea2a485eff94d32ab1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a1ee4ad800e1e551cfa4c48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a1fd55609c7df725d968b04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3c4d3cf7f8877ba29ba2831",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16488804c1df152158ee3dab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d2b8480199f8060be72c62f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-219aadcb147b3ad7a79603f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50f1d13f5c564a434a8186e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c69bcfac4e2ce5aec1af5dc",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-f4973d45-4205-449f-89b7-24f68ba81717": "67cf5e2f5dead58b05efaef536a6541cb64934d2354b1a7e4267d8ef5ffd46ba"
+      },
+      "unreadSources": [
+        "Annex XII to the Energiebesluit (requirements themselves not read)",
+        "Earlier wording of arts. 9.1.20 and 9.1.22 before 20 July 2026 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "cce976a17960f9afb7c6fe2b350928def593c2d9556869bb8ddeb1f0a1cfff93",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to construction companies building or equipping new climatised industrial buildings in Flanders; the EPB declarant (permit holder) answers for it.",
+        "blind": true
+      },
+      "notes": "Art. 9.1.12/4 first paragraph verified in Codex version 1508359 (from 5 July 2024, no later version); the decree of 29 May 2026 does not amend art. 9.1.12/4 or Annex XII (arts. 33-41, 68 checked). Chapter scope art. 9.1.1 (version from 23 Feb 2017), exemptions 9.1.20-9.1.22, 9.1.27, 9.1.28, 9.1.30 s. 2 (version from 20 July 2026) and the art. 68 transitional rule for arts. 36 and 37 are correctly stated. Actor via Energy Decree art. 11.1.9 s. 1 (version from 1 April 2023) matches. Dependency digest of lk-f4973d45 recomputed with the review module: 67cf5e2f... matches. No other ACTIVE record states the first paragraph (lk-796c6e3b covers the second and third)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.8,
+      "detail": "run once by the orchestrator at f4d795388e20117b06ffa16db3c106aaeda53d12 for the wave final review"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.4,
+      "detail": "run once by the orchestrator at f4d795388e20117b06ffa16db3c106aaeda53d12 for the wave final review"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

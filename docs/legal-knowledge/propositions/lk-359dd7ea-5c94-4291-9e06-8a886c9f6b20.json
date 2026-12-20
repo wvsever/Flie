@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-359dd7ea-5c94-4291-9e06-8a886c9f6b20",
+  "kind": "obligation",
+  "title": "Energiebesluit art. 6.4.15, § 3, third paragraph: each electricity distribution network operator or each local electricity transport network operator also submits a monthly report on the number of complaints lodged against decisions on premium files",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-56c43397b365091b2799eb0e",
+      "versionId": "1448009",
+      "versionStart": "2022-07-01",
+      "versionEnd": "",
+      "quote": "Elke elektriciteitsdistributienetbeheerder of elke beheerder van het plaatselijk vervoernet van elektriciteit legt ook maandelijks een rapport voor over het aantal klachten dat is ingediend tegen beslissingen over premiedossiers."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-56c43397b365091b2799eb0e",
+      "versionId": "1448009",
+      "versionStart": "2022-07-01",
+      "versionEnd": "",
+      "quote": "§ 3. Elke elektriciteitsdistributienetbeheerder of de beheerder van het plaatselijk vervoernet van elektriciteit legt maandelijks aan het VEKA een rapport voor over het aantal aangevraagde, uitbetaalde en geweigerde dossiers per premiecategorie, vermeld in artikel 6.4.1/1 tot en met 6.4.1/5/2 en artikel 6.4.1/8 tot en met 6.4.1/9/1 en artikel 12.3.29, alsook het aantal aangevraagde, uitbetaalde en geweigerde dossiers per categorie van tegemoetkomingen, berekend volgens artikel 5.191, voor de werkzaamheden, vermeld in artikel 5.189, § 2, eerste lid, 1° tot en met 4° en 7°, van het Besluit Vlaamse Codex Wonen van 2021, van de voorgaande maand. De minister legt vast welke gegevens in dat rapport moeten worden opgenomen."
+    }
+  ],
+  "actor": {
+    "text": "Each electricity distribution network operator or each operator of the local electricity transport network.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Submit a monthly report on the number of complaints lodged against decisions on premium files. The paragraph does not name the recipient; that it is VEKA is read from 'ook' and the first paragraph, which requires the monthly file report to VEKA.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "Monthly.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Energiebesluit (Flemish government decree of 19 November 2010) art. 6.4.15, § 3, archived Codex version 1448009 (from 1 July 2022, no end or future version in the archive); the article sits in title VI, chapter IV on the public service obligations of electricity network operators regarding premiums (REG reporting). § 1 (annual draft REG report, lk-4137d318-3785-4678-a1c5-6bf4c3d4e5f6) and § 4 (information on interpretation rules) are separate duties not restated here.",
+    "The recipient (VEKA) is an inference from context, not stated text in the third paragraph. The second paragraph does not require the reporting module for this report.",
+    "LR5 improvement 2026-12-16: split from lk-56c43397-b365-491b-a799-eb0ed4e5f6a7 after a blind review (package lp-9de90fb9f22b37816cf4abcd) found that the original applied the single-desk reporting-module condition, which binds only electricity distribution network operators and only for some categories, to all three duties of § 3 and to the local electricity transport network operator. This successor keeps only the monthly complaint report of the third paragraph.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "review": null,
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-56c43397-b365-491b-a799-eb0ed4e5f6a7",
+      "evidenceIds": ["e1"],
+      "note": "Atomic successor: monthly complaint report of § 3, third paragraph."
+    }
+  ],
+  "lifecycle": {
+    "state": "ACTIVE",
+    "reason": "Atomic successor created in LR5 improvement 2026-12-16"
+  }
+}

@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-5c2b1ed6-60bf-43b7-a91a-41ccab31e3b9",
   "kind": "obligation",
-  "title": "Lead: health surveillance is carried out when air lead exceeds 0.015 mg/m3 (time-weighted over 40 hours a week), when a blood lead above 9 micrograms Pb per 100 ml is measured in an individual worker, and for female workers of childbearing age; workers are told of the obligation before being given the task (Codex annex VI.1-2, point 1, b; art. VI.1-37)",
+  "title": "Lead: health surveillance is carried out when air lead exceeds 0.015 mg/m3 (time-weighted over 40 hours a week), when a blood lead above 9 micrograms Pb per 100 ml is measured in an individual worker, and for female workers of childbearing age, unless the art. VI.1-14 slight-risk exception applies (Codex annex VI.1-2, point 1, b; arts. VI.1-37 and VI.1-14)",
   "jurisdiction": "BE",
   "regulatoryIds": [
     "REG-1f24a830-60a9-4314-9290-4bfaa728e3d2",
@@ -81,16 +81,6 @@
       "quote": "Wanneer een bindende biologische grenswaarde is vastgesteld zoals bepaald in bijlage VI.1-2, is het gezondheidstoezicht verplicht voor het werken met het betrokken chemisch agens, overeenkomstig de in diezelfde bijlage bepaalde procedures."
     },
     {
-      "id": "e8",
-      "sourceId": "wellbeing-at-work-code-2017",
-      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
-      "passageId": "p-d10af1365064075f10b739fa",
-      "versionId": "",
-      "versionStart": "",
-      "versionEnd": "",
-      "quote": "Werknemers moeten van die verplichting op de hoogte worden gebracht, alvorens hun de taak wordt opgedragen die een risico op blootstelling aan het vermelde gevaarlijke chemisch agens inhoudt."
-    },
-    {
       "id": "e9",
       "sourceId": "wellbeing-at-work-code-2017",
       "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
@@ -99,6 +89,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "<KB 2026-05-25/09, art. 3, 034; Inwerkingtreding : 13-06-2026>"
+    },
+    {
+      "id": "e10",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-076db34b10e8c097ef805278",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Wanneer uit de resultaten van de in artikel VI.1-6 bedoelde risicoanalyse blijkt dat er, gelet op de hoeveelheden van een gevaarlijk chemisch agens die op de arbeidsplaats aanwezig zijn, slechts een gering risico voor"
+    },
+    {
+      "id": "e11",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-076db34b10e8c097ef805278",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "en dat de overeenkomstig de artikelen VI.1-11 en VI.1-12 genomen maatregelen voldoende zijn om dit risico terug te dringen, zijn de maatregelen, opgesomd in de hoofdstukken IV, V en IX van deze titel niet van toepassing."
+    },
+    {
+      "id": "e12",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-076db34b10e8c097ef805278",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "In geval de resultaten van deze risicoanalyse door de werknemersvertegenwoordigers in het Comit"
     }
   ],
   "actor": {
@@ -106,8 +126,8 @@
     "evidenceIds": ["e1", "e7"]
   },
   "action": {
-    "text": "Has health surveillance carried out for lead-exposed workers in each of the listed cases, according to the annex procedures, and informs workers of this obligation before assigning them a task with a risk of lead exposure.",
-    "evidenceIds": ["e2", "e7", "e8"]
+    "text": "Has health surveillance carried out for lead-exposed workers in each of the listed cases, according to the annex procedures.",
+    "evidenceIds": ["e2", "e7"]
   },
   "conditions": [
     {
@@ -115,11 +135,16 @@
       "evidenceIds": ["e3", "e4", "e5", "e6"]
     }
   ],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "Art. VI.1-14: where the results of the art. VI.1-6 risk analysis show that, given the quantities of the hazardous chemical agent present at the workplace, there is only a slight risk and the measures taken under arts. VI.1-11 and VI.1-12 suffice to reduce it, the measures of chapters IV, V and IX of title VI.1 do not apply; chapter IX (health surveillance) holds art. VI.1-37, through which these annex cases apply. If the workers' representatives in the Committee contest those results, art. VI.1-18, third and fourth paragraphs, applies (not stated here).",
+      "evidenceIds": ["e10", "e11", "e12", "e7"]
+    }
+  ],
   "timing": [
     {
-      "text": "Workers are informed before the task with a risk of exposure is assigned. According to the Justel amendment note (an annotation), the annex text comes from the royal decree of 25 May 2026, in force 13 June 2026.",
-      "evidenceIds": ["e8", "e9"]
+      "text": "According to the Justel amendment note (an annotation), the annex text comes from the royal decree of 25 May 2026, in force 13 June 2026.",
+      "evidenceIds": ["e9"]
     }
   ],
   "quantities": [
@@ -130,10 +155,12 @@
   ],
   "limitations": [
     "Split in LR5 improvement 2026-12-12 from lk-6d225808-837d-40a6-bcb3-be512f2cbf43 (research package rq-1b24a6ee7bf1ffea294c62cee70d27e0). Passages cited: p-aad7eb694cd48c5cfc8c5ce4 (annex VI.1-2), p-d10af1365064075f10b739fa (Art. VI.1-37).",
-    "Text read in the archived Justel consolidation of the Code on well-being at work of 28 April 2017 (wellbeing-at-work-code-2017, Dutch), whose title note gives text updates to 3 June 2026; force on 8 December 2026 was not verified against the Belgian Official Gazette. The extraction replaces the section sign, the degree sign and some accented letters with U+FFFD, so quotes stop before those characters and some end mid-phrase.",
-    "Art. VI.1-37 (p-d10af1365064075f10b739fa) is also modelled in lk-1d8c296b-7d98-4806-acca-83585eed0e1b. Title 1 of book VI applies where chemical agents are or may be present at the workplace (art. VI.1-1) and names no construction-site exclusion. Relevant to renovation work removing old lead paint. Flie should not store blood values; at most that a worker is in a surveillance group, and a worker's sex or childbearing age is sensitive data Flie should not infer.",
+    "Text read in the archived Justel consolidation of the Code on well-being at work of 28 April 2017 (wellbeing-at-work-code-2017, Dutch), whose title note gives text updates to 3 June 2026; force on 16 December 2026 was not verified against the Belgian Official Gazette. The extraction replaces the section sign, the degree sign and some accented letters with U+FFFD, so quotes stop before those characters and some end mid-phrase.",
+    "Art. VI.1-37 (p-d10af1365064075f10b739fa) is also modelled in lk-2ad3be53-a61f-4bc4-802d-704827eb38d3 (successor of the split lk-1d8c296b-7d98-4806-acca-83585eed0e1b). Title 1 of book VI applies where chemical agents are or may be present at the workplace (art. VI.1-1) and names no construction-site exclusion. Relevant to renovation work removing old lead paint. Flie should not store blood values; at most that a worker is in a surveillance group, and a worker's sex or childbearing age is sensitive data Flie should not infer.",
     "Research proposition, not validated; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule.",
-    "LR5 improvement 2026-12-12 (run-lr5-opus-w4-13f4-imp): split from the compound record lk-6d225808-837d-40a6-bcb3-be512f2cbf43, which two independent LR5 reviews found joined the limit value, the surveillance triggers, the employer's measures for female workers and the occupational physician's actions (ATOMICITY, MAJOR)."
+    "LR5 improvement 2026-12-12 (run-lr5-opus-w4-13f4-imp): split from the compound record lk-6d225808-837d-40a6-bcb3-be512f2cbf43, which two independent LR5 reviews found joined the limit value, the surveillance triggers, the employer's measures for female workers and the occupational physician's actions (ATOMICITY, MAJOR).",
+    "Art. VI.1-37, fourth paragraph, also requires workers to be informed of the surveillance obligation before being given a task with a risk of exposure; that duty is stated in lk-2ad3be53-a61f-4bc4-802d-704827eb38d3 and is no longer a claim of this record.",
+    "LR5 improvement 2026-12-16 (run-lr5-opus-w13-874b-fix): added the slight-risk exception of art. VI.1-14 after a blind final review (run-lr5-opus-w13-874b-fb) found the exceptions array empty, and limited the action and timing to the annex point 1(b) surveillance, leaving the information duty to lk-2ad3be53 (final review run-lr5-opus-w13-874b-fa, ATOMICITY)."
   ],
   "relationships": [
     {
@@ -144,9 +171,9 @@
     },
     {
       "type": "DEPENDS_ON",
-      "target": "lk-1d8c296b-7d98-4806-acca-83585eed0e1b",
+      "target": "lk-2ad3be53-a61f-4bc4-802d-704827eb38d3",
       "evidenceIds": ["e7"],
-      "note": "The annex triggers apply through art. VI.1-37, third and fourth paragraphs, which the target models."
+      "note": "The annex triggers apply through art. VI.1-37, third and fourth paragraphs, which the target, a successor of the split lk-1d8c296b-7d98-4806-acca-83585eed0e1b, models."
     }
   ],
   "review": null

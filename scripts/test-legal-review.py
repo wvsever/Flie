@@ -31,6 +31,24 @@ def fixture():
 
 
 class ReviewTests(unittest.TestCase):
+    def test_structured_legal_validity_interval_validation(self):
+        source, p, reg, proposal = fixture()
+        args = ({source["id"]:source},{p["id"]:p},{reg},lambda sid,pid:"The worker must report.")
+        proposal["schemaVersion"] = "1.2.0"
+        interval = {"from":"2026-01-01","until":"2027-01-01","legalForce":"IN_FORCE",
+                    "application":"APPLICABLE","boundaryKind":"PARTIAL_COMMENCEMENT","evidenceIds":["e1"]}
+        proposal["legalValidity"] = {"verifiedOn":"2026-12-13","intervals":[interval]}
+        self.assertEqual(review.validate(proposal,*args),"PROPOSED")
+        digest = review.proposition_digest(proposal)
+        interval["until"] = "2028-01-01"
+        self.assertNotEqual(review.proposition_digest(proposal),digest)
+        for changes in ({"until":"2025-01-01"},{"evidenceIds":["e9"]},{"condition":"unresolved order"},
+                        {"legalForce":"SUSPENDED"}):
+            bad = copy.deepcopy(proposal)
+            bad["legalValidity"]["intervals"][0].update(changes)
+            with self.assertRaises(ValueError):
+                review.validate(bad,*args)
+
     def test_cached_record_validation_binds_real_archive_and_passage(self):
         source, passage, reg, proposal = fixture()
         with tempfile.TemporaryDirectory() as tmp:

@@ -2,7 +2,13 @@
 import base64
 import datetime
 import importlib.util
+import io
+import urllib.error
 import json
+import os
+import subprocess
+import tempfile
+import time
 from pathlib import Path
 from types import SimpleNamespace
 import unittest
@@ -15,7 +21,8 @@ BASE, A, B, OLD = (c * 40 for c in "abcd")
 
 
 def source(number=1, head=A, ref="research/a"):
-    return {"number": number, "head": {"sha": head, "ref": ref}, "changed_files": 1}
+    return {"number": number, "head": {"sha": head, "ref": ref}, "changed_files": 1,
+            "base": {"ref": "main", "sha": BASE}}
 
 
 class BatchTests(unittest.TestCase):
@@ -27,9 +34,440 @@ class BatchTests(unittest.TestCase):
                             candidates=lambda p: sorted(p, key=lambda x: x["number"]),
                             in_flight_first=lambda p: p, notice=Mock())
         q.api = lambda method, path: next(p for p in prs if p["number"] == int(path.split("/")[-1]))
-        changes.side_effect = lambda q, pr, owner, base, cache: [{"path": f"docs/{pr['number']}.md"}]
+        changes.side_effect = lambda q, pr, owner, base, cache, **kw: [{"path": f"docs/{pr['number']}.md"}]
         result = batch.choose(q, prs, "owner", BASE, 4)
         self.assertEqual(result["members"], [[1, A], [2, B]])
+
+    @patch.object(batch, "member_changes")
+    def test_lookahead_and_durable_fairness(self, changes):
+        prs = [source(i, format(i, "040x")) for i in range(1, 7)]
+        comments = {}
+        def api(method, path, body=None):
+            number = int(path.split("/")[2])
+            if method == "POST":
+                comments.setdefault(number, []).append({"user": {"login": batch.BOT}, **body})
+                return {}
+            return prs[number - 1]
+        q = SimpleNamespace(labels=lambda p: set(), candidates=lambda p: p,
+                            in_flight_first=lambda p: p, notice=Mock(), api=api,
+                            pages=lambda path: comments.get(int(path.split("/")[2]), []))
+        def changed(q, pr, owner, base, cache, **kw):
+            if pr["number"] in (1, 3):
+                raise batch.Ineligible("incompatible")
+            return [{"path": f"docs/{pr['number']}.md"}]
+        changes.side_effect = changed
+        deferred = []
+        data = batch.choose(q, prs, "owner", BASE, 4, deferred)
+        self.assertEqual([m[0] for m in data["members"]], [2, 4, 5, 6])
+        self.assertEqual([p["number"] for p in deferred], [1, 3])
+        self.assertTrue(batch.record_deferrals(q, deferred))
+        self.assertFalse(batch.record_deferrals(q, deferred))
+        self.assertIsNone(batch.choose(q, prs, "owner", OLD, 4))
+
+    @patch.object(batch, "member_changes")
+    def test_alternate_cohort_preserves_durable_fairness_and_reserved_head(self, changes):
+        prs = [source(i, format(i, "040x")) for i in range(1, 4)]
+        comments = {}
+        def api(method, path, body=None):
+            number = int(path.split("/")[2])
+            if method == "POST":
+                comments.setdefault(number, []).append({"user": {"login": batch.BOT}, **body})
+                return {}
+            return prs[number - 1]
+        q = SimpleNamespace(labels=lambda p: {l["name"] for l in p.get("labels", [])},
+                            candidates=lambda p: p, in_flight_first=lambda p: p,
+                            notice=Mock(), api=api,
+                            pages=lambda path: comments.get(int(path.split("/")[2]), []))
+        paths = {1: "frontend/src/a.ts", 2: "scripts/legal-index.py",
+                 3: "scripts/legal-personal-data.py"}
+        changes.side_effect = lambda q, pr, owner, base, cache, **kw: [{"path": paths[pr["number"]]}]
+        deferred = []
+        q.in_flight_first = Mock(side_effect=lambda p: p)
+        data = batch.choose(q, prs, "owner", BASE, 4, deferred)
+        self.assertEqual([m[0] for m in data["members"]], [2, 3])
+        q.in_flight_first.assert_called_once()
+        self.assertEqual([p["number"] for p in deferred], [1])
+        self.assertIsNone(batch.choose(q, prs, "owner", BASE, 4,
+                                       required_first=(1, prs[0]["head"]["sha"])))
+        prs[0]["labels"] = [{"name": "queue:priority"}]
+        self.assertIsNone(batch.choose(q, prs, "owner", BASE, 4))
+        prs[0]["labels"] = []
+        self.assertTrue(batch.record_deferrals(q, deferred))
+        self.assertIsNone(batch.choose(q, prs, "owner", OLD, 4))
+
+    @patch.object(batch, "member_changes")
+    def test_reserved_head_is_first_and_cannot_be_overtaken(self, changes):
+        prs = [source(2, B), source(1, A)]
+        q = SimpleNamespace(labels=lambda p: set(), candidates=lambda p: p,
+                            in_flight_first=lambda p: p, notice=Mock())
+        q.api = lambda method, path: next(p for p in prs if p["number"] == int(path.split("/")[-1]))
+        changes.side_effect = lambda q, pr, owner, base, cache, **kw: [{"path": f"docs/{pr['number']}.md"}]
+        data = batch.choose(q, prs, "owner", BASE, 4, required_first=(1, A))
+        self.assertEqual(data["members"], [[1, A], [2, B]])
+        changes.reset_mock()
+        self.assertIsNone(batch.choose(q, prs, "owner", BASE, 4, required_first=(1, OLD)))
+        changes.assert_not_called()
+        changes.side_effect = batch.Ineligible("source CI is not green")
+        self.assertIsNone(batch.choose(q, prs, "owner", BASE, 4, required_first=(1, A)))
+        self.assertEqual(changes.call_count, 1)
+        self.assertEqual(changes.call_args.args[1]["number"], 1)
+
+    def test_single_candidate_does_not_run_batch_admission_or_preparation(self):
+        for prs in ([], [source()]):
+            q = SimpleNamespace(pages=Mock(return_value=prs), candidates=lambda p: p,
+                                labels=lambda p: set(), api=Mock(), main_sha=Mock())
+            with patch.object(batch, "group_pr", return_value=False), \
+                    patch.object(batch, "choose") as choose, patch.object(batch, "prepare") as prepare:
+                self.assertEqual(batch.step(q, "owner", "token", 4), "fallback")
+            choose.assert_not_called()
+            prepare.assert_not_called()
+            q.main_sha.assert_not_called()
+            q.api.assert_not_called()
+
+    def test_recovered_blocker_is_relisted_before_batch_admission(self):
+        blocked = dict(source(1, A), labels=["queue:blocked"])
+        ready = source(2, B)
+        repaired = dict(blocked, labels=[])
+        q = SimpleNamespace(pages=Mock(side_effect=[[blocked, ready], [repaired, ready]]),
+                            candidates=lambda p: p, labels=lambda p: set(p.get("labels", [])),
+                            main_sha=lambda: BASE, recover_blocked_candidate=Mock(return_value=True), notice=Mock())
+        with patch.object(batch, "group_pr", return_value=False), \
+                patch.object(batch, "choose", return_value=None) as choose:
+            self.assertEqual(batch.step(q, "owner", "token", 4, allow_prepare=False), "fallback")
+            q.recover_blocked_candidate.assert_called_once_with(blocked, "owner", BASE)
+            self.assertEqual(choose.call_args.args[1], [repaired, ready])
+
+    def test_optional_preparation_can_yield_without_disabling_group_admission(self):
+        prs = [source(1, A), source(2, B)]
+        q = SimpleNamespace(pages=Mock(return_value=prs), candidates=lambda p: p,
+                            labels=lambda p: set(), main_sha=lambda: BASE, notice=Mock())
+        with patch.object(batch, "group_pr", return_value=False), \
+                patch.object(batch, "choose", return_value=None) as choose, \
+                patch.object(batch, "prepare", return_value="busy") as prepare:
+            self.assertEqual(batch.step(q, "owner", "token", 4), "preparing")
+            prepare.assert_called_once()
+            self.assertEqual(batch.step(q, "owner", "token", 4, allow_prepare=False), "fallback")
+            prepare.assert_called_once()
+            self.assertEqual(choose.call_count, 2)
+
+    def test_partial_green_group_waits_for_prepared_cohort_within_reservation(self):
+        prs = [source(i, format(i, "040x"), f"legal-factory/publish/fr-{i}")
+               for i in range(1, 7)]
+        q = SimpleNamespace(pages=Mock(return_value=prs), candidates=lambda p: p,
+                            labels=lambda p: set(), main_sha=lambda: BASE, notice=Mock())
+        q._batch_prepared_cohort = (BASE, tuple(batch.preparation_identity(p) for p in prs))
+        partial = batch.manifest(BASE, [[p["number"], p["head"]["sha"]] for p in prs[:2]])
+        full = batch.manifest(BASE, [[p["number"], p["head"]["sha"]] for p in prs])
+        with patch.object(batch, "group_pr", return_value=False), \
+                patch.object(batch, "choose", return_value=partial) as choose, \
+                patch.object(batch, "prepare", return_value="busy") as prepare, \
+                patch.object(batch, "untried_prefix", side_effect=lambda q, data: data), \
+                patch.object(batch, "record_deferrals", return_value=True), \
+                patch.object(batch._recovery, "blocker", return_value=False), \
+                patch.object(batch, "start", return_value="busy") as start:
+            self.assertEqual(batch.step(q, "owner", "token", 6), "preparing")
+            start.assert_not_called()
+            prepare.assert_called_once()
+            choose.side_effect = [partial, full]
+            prepare.return_value = "ready"
+            self.assertEqual(batch.step(q, "owner", "token", 6), "busy")
+            start.assert_called_once_with(q, full, "owner")
+
+    def test_prepared_cohort_does_not_override_expiry_priority_or_reserved_head(self):
+        prs = [source(i, format(i, "040x"), f"legal-factory/publish/fr-{i}")
+               for i in range(1, 7)]
+        q = SimpleNamespace(pages=Mock(return_value=prs), candidates=lambda p: p,
+                            labels=lambda p: set(p.get("labels", [])), main_sha=lambda: BASE, notice=Mock())
+        snapshot = (BASE, tuple(batch.preparation_identity(p) for p in prs))
+        partial = batch.manifest(BASE, [[p["number"], p["head"]["sha"]] for p in prs[:2]])
+        q._batch_prepared_cohort = snapshot
+        changed = [dict(p, head=dict(p["head"], sha=B)) if p["number"] == 3 else p for p in prs]
+        self.assertTrue(batch.defer_partial_admission(q, changed, BASE, partial))
+        self.assertFalse(batch.defer_partial_admission(q, prs[:-1], BASE, partial))
+        self.assertFalse(batch.defer_partial_admission(q, prs, OLD, partial))
+        self.assertFalse(batch.defer_partial_admission(q, prs + [dict(source(7), labels=["queue:priority"])],
+                                                       BASE, partial))
+        blocked = [dict(p, labels=["queue:blocked"]) if p["number"] == 3 else p for p in prs]
+        self.assertFalse(batch.defer_partial_admission(q, blocked, BASE, partial))
+        with patch.object(batch, "group_pr", return_value=False), \
+                patch.object(batch, "choose", return_value=partial), \
+                patch.object(batch, "prepare") as prepare, \
+                patch.object(batch, "untried_prefix", return_value=partial), \
+                patch.object(batch, "record_deferrals", return_value=True), \
+                patch.object(batch._recovery, "blocker", return_value=False), \
+                patch.object(batch, "start", return_value="busy") as start:
+            self.assertEqual(batch.step(q, "owner", "token", 6, allow_prepare=False), "busy")
+            start.assert_called_once_with(q, partial, "owner")
+            q._batch_prepared_cohort = snapshot
+            self.assertEqual(batch.step(q, "owner", "token", 6,
+                                        reserved=(1, prs[0]["head"]["sha"], BASE)), "busy")
+            prepare.assert_not_called()
+
+    def test_partial_preparation_failure_rechecks_green_group_before_admission(self):
+        prs = [source(i, format(i, "040x"), f"legal-factory/publish/fr-{i}")
+               for i in range(1, 4)]
+        q = SimpleNamespace(pages=Mock(return_value=prs), candidates=lambda p: p,
+                            labels=lambda p: set(), main_sha=lambda: BASE, notice=Mock())
+        q._batch_prepared_cohort = (BASE, tuple(batch.preparation_identity(p) for p in prs))
+        partial = batch.manifest(BASE, [[p["number"], p["head"]["sha"]] for p in prs[:2]])
+        with patch.object(batch, "group_pr", return_value=False), \
+                patch.object(batch, "choose", side_effect=[partial, None]) as choose, \
+                patch.object(batch, "prepare", return_value="fallback"), \
+                patch.object(batch, "start") as start:
+            self.assertEqual(batch.step(q, "owner", "token", 6), "fallback")
+            self.assertEqual(choose.call_count, 2)
+            start.assert_not_called()
+
+    def pending_sync_poll_fixture(self):
+        prs = [source(i, format(i, "040x"), f"legal-factory/publish/fr-{i}")
+               for i in range(1, 5)]
+        clock = datetime.datetime(2026, 12, 17, 12, tzinfo=datetime.timezone.utc)
+        q = SimpleNamespace(pages=Mock(return_value=prs), candidates=lambda p: p,
+                            labels=lambda p: set(p.get("labels", [])), main_sha=lambda: BASE,
+                            notice=Mock(), now=Mock(return_value=clock), api=Mock(),
+                            FACTORY_BRANCH="requests", FACTORY_RESPONSES="responses",
+                            publication_id=lambda ref: ref.rsplit("/", 1)[-1],
+                            sync_request_id=lambda publication, head, base: publication + head + base)
+        batch.remember_pending_sync_poll(q, prs, BASE, prs)
+        ids = frozenset(q._batch_sync_poll_hint[2])
+        q.factory_file_inventory = Mock(side_effect=lambda ref, directory:
+                                       ids if ref == q.FACTORY_BRANCH else frozenset())
+        return q, prs, clock, ids
+
+    def test_all_stale_batch_polls_inventory_without_admission_or_writes(self):
+        q, prs, clock, ids = self.pending_sync_poll_fixture()
+        with patch.object(batch, "group_pr", return_value=False), \
+                patch.object(batch, "choose", return_value=None) as choose, \
+                patch.object(batch, "prepare", return_value="busy") as prepare:
+            for i in range(batch.SYNC_POLL_MAX_SKIPS):
+                q.now.return_value = clock + datetime.timedelta(seconds=20 * (i + 1))
+                self.assertEqual(batch.step(q, "owner", "token", 6), "preparing")
+            choose.assert_not_called()
+            prepare.assert_not_called()
+            q.api.assert_not_called()
+            self.assertEqual(q.factory_file_inventory.call_count, 2 * batch.SYNC_POLL_MAX_SKIPS)
+            self.assertEqual(batch.step(q, "owner", "token", 6), "preparing")
+            choose.assert_called_once()
+            prepare.assert_called_once()
+
+    def test_pending_sync_hint_invalidates_on_response_or_queue_changes(self):
+        for reason in ("answer", "missing", "priority", "head", "new", "base", "age", "inventory_error"):
+            with self.subTest(reason=reason):
+                q, prs, clock, ids = self.pending_sync_poll_fixture()
+                base = BASE
+                if reason == "answer":
+                    q.factory_file_inventory.side_effect = lambda ref, directory: (
+                        ids if ref == q.FACTORY_BRANCH else {next(iter(ids))})
+                elif reason == "missing":
+                    q.factory_file_inventory.side_effect = None
+                    q.factory_file_inventory.return_value = frozenset()
+                elif reason == "priority":
+                    prs[0]["labels"] = ["queue:priority"]
+                elif reason == "head":
+                    prs[0]["head"]["sha"] = B
+                elif reason == "new":
+                    prs.append(source(5))
+                elif reason == "base":
+                    base = OLD
+                elif reason == "age":
+                    q.now.return_value = clock + datetime.timedelta(seconds=batch.SYNC_POLL_MAX_SECONDS)
+                else:
+                    q.factory_file_inventory.side_effect = ValueError("truncated")
+                self.assertFalse(batch.pending_sync_poll(q, prs, base))
+                self.assertIsNone(q._batch_sync_poll_hint)
+                q.api.assert_not_called()
+
+    def test_pending_sync_hint_never_overrides_reservation(self):
+        for kwargs in ({"allow_prepare": False}, {"reserved": (1, A, BASE)}):
+            q, prs, clock, ids = self.pending_sync_poll_fixture()
+            with patch.object(batch, "group_pr", return_value=False), \
+                    patch.object(batch, "choose", return_value=None) as choose, \
+                    patch.object(batch, "prepare") as prepare:
+                self.assertEqual(batch.step(q, "owner", "token", 6, **kwargs), "fallback")
+            choose.assert_called_once()
+            prepare.assert_not_called()
+            q.factory_file_inventory.assert_not_called()
+            self.assertIsNone(q._batch_sync_poll_hint)
+
+    def pending_ci_poll_fixture(self):
+        prs = [source(1, A, "research/a"), source(2, B, "research/b")]
+        clock = datetime.datetime(2026, 12, 19, 12, tzinfo=datetime.timezone.utc)
+        run = {"id": 123, "status": "in_progress", "created_at": clock.isoformat()}
+        q = SimpleNamespace(pages=Mock(return_value=prs), candidates=lambda p: p,
+                            labels=lambda p: set(p.get("labels", [])), main_sha=lambda: BASE,
+                            notice=Mock(), now=Mock(return_value=clock), datetime=datetime,
+                            parse_time=datetime.datetime.fromisoformat,
+                            CI_QUEUE_WAIT_MINUTES=10, CI_STUCK_MINUTES=120,
+                            api=Mock(return_value={"workflow_runs": [run], "total_count": 1}),
+                            ci_state=Mock(return_value="pending"), latest_run=Mock(return_value=run))
+        q._batch_ci_poll_hint = (BASE, batch.preparation_queue_signature(q, prs),
+                                 ((A, "research/a", 123, "in_progress"),), clock, 0)
+        return q, prs, clock, run
+
+    def test_pending_ci_wait_skips_two_scans_then_rechecks_admission(self):
+        q, prs, clock, run = self.pending_ci_poll_fixture()
+        with patch.object(batch, "group_pr", return_value=False), \
+                patch.object(batch, "choose", return_value=None) as choose, \
+                patch.object(batch, "prepare", return_value="busy") as prepare:
+            for i in range(batch.SYNC_POLL_MAX_SKIPS):
+                q.now.return_value = clock + datetime.timedelta(seconds=20 * (i + 1))
+                self.assertEqual(batch.step(q, "owner", "token", 6), "preparing")
+            choose.assert_not_called()
+            prepare.assert_not_called()
+            self.assertEqual(q.api.call_count, batch.SYNC_POLL_MAX_SKIPS)
+            self.assertTrue(all(call.args[0] == "GET" for call in q.api.call_args_list))
+            self.assertEqual(batch.step(q, "owner", "token", 6), "preparing")
+            choose.assert_called_once()
+            prepare.assert_called_once()
+
+    def test_pending_ci_hint_invalidates_on_state_identity_or_queue_change(self):
+        for reason in ("success", "failed", "held", "missing", "new_run", "status",
+                       "head", "new", "priority", "base", "age", "run_age", "incomplete", "error"):
+            with self.subTest(reason=reason):
+                q, prs, clock, run = self.pending_ci_poll_fixture()
+                base = BASE
+                if reason in ("success", "failed", "held", "missing"):
+                    q.ci_state.return_value = reason
+                elif reason == "new_run":
+                    run["id"] += 1
+                elif reason == "status":
+                    run["status"] = "queued"
+                elif reason == "head":
+                    prs[0]["head"]["sha"] = OLD
+                elif reason == "new":
+                    prs.append(source(3))
+                elif reason == "priority":
+                    prs[0]["labels"] = ["queue:priority"]
+                elif reason == "base":
+                    base = OLD
+                elif reason == "age":
+                    q.now.return_value = clock + datetime.timedelta(seconds=batch.SYNC_POLL_MAX_SECONDS)
+                elif reason == "run_age":
+                    run["created_at"] = (clock - datetime.timedelta(hours=3)).isoformat()
+                elif reason == "incomplete":
+                    q.api.return_value["total_count"] = 2
+                else:
+                    q.api.side_effect = ValueError("unavailable")
+                self.assertFalse(batch.pending_ci_poll(q, prs, base))
+                self.assertIsNone(q._batch_ci_poll_hint)
+
+    def test_pending_ci_hint_never_overrides_reservation_or_admitted_group(self):
+        for kwargs in ({"allow_prepare": False}, {"reserved": (1, A, BASE)}):
+            q, prs, clock, run = self.pending_ci_poll_fixture()
+            with patch.object(batch, "group_pr", return_value=False), \
+                    patch.object(batch, "choose", return_value=None) as choose, \
+                    patch.object(batch, "prepare") as prepare:
+                self.assertEqual(batch.step(q, "owner", "token", 6, **kwargs), "fallback")
+            choose.assert_called_once()
+            prepare.assert_not_called()
+            q.api.assert_not_called()
+            self.assertIsNone(q._batch_ci_poll_hint)
+
+    def test_authorship_shortfall_skips_repeated_admission_and_preparation(self):
+        prs = [source(i, format(i, "040x")) for i in range(1, 5)]
+        for pr in prs:
+            pr["user"] = {"login": "github-actions[bot]"}
+        q = SimpleNamespace(pages=Mock(return_value=prs), candidates=lambda p: p,
+                            labels=lambda p: set(), main_sha=Mock(return_value=BASE),
+                            notice=Mock(), api=Mock(), _batch_sync_poll_hint=True,
+                            _batch_ci_poll_hint=True, _batch_prepared_cohort=True)
+        with patch.object(batch, "group_pr", return_value=False), \
+                patch.object(batch, "choose") as choose, \
+                patch.object(batch, "prepare") as prepare, \
+                patch.object(batch, "batch_diagnostic") as diagnostic:
+            for _ in range(8):
+                self.assertEqual(batch.step(q, "owner", "token", 6), "fallback")
+            choose.assert_not_called()
+            prepare.assert_not_called()
+            q.main_sha.assert_not_called()
+            q.api.assert_not_called()
+            self.assertEqual(diagnostic.call_count, 8)
+            self.assertEqual(diagnostic.call_args.kwargs["nonOwnerCandidates"], 4)
+            self.assertIsNone(q._batch_sync_poll_hint)
+            self.assertIsNone(q._batch_ci_poll_hint)
+            self.assertIsNone(q._batch_prepared_cohort)
+            # One possible owner is still insufficient. A newly arrived second
+            # owner immediately restores normal admission, including fairness.
+            prs[0]["user"] = {"login": "OWNER"}
+            self.assertEqual(batch.step(q, "owner", "token", 6), "fallback")
+            prs[1]["user"] = {"login": "owner"}
+            choose.return_value = None
+            self.assertEqual(batch.step(q, "owner", "token", 6, allow_prepare=False), "fallback")
+            choose.assert_called_once()
+            self.assertEqual(choose.call_args.args[1], prs)
+
+    def test_authorship_hint_keeps_unknown_and_case_insensitive_authors(self):
+        for value in (None, {}, {"login": None}, {"login": ""}, {"login": "OWNER"}, "unknown"):
+            with self.subTest(value=value):
+                self.assertTrue(batch.potentially_owner_authored({"user": value}, "owner"))
+        self.assertFalse(batch.potentially_owner_authored({"user": {"login": "other"}}, "owner"))
+        self.assertTrue(batch.potentially_owner_authored({}, "owner"))
+
+    def test_authorship_shortfall_does_not_skip_active_group(self):
+        pr = source()
+        q = SimpleNamespace(pages=Mock(return_value=[pr]), api=Mock(return_value=pr))
+        with patch.object(batch, "group_pr", return_value=True), \
+                patch.object(batch, "reconcile_group", return_value="merged") as reconcile:
+            self.assertEqual(batch.step(q, "owner", "token", 6), "merged")
+            reconcile.assert_called_once()
+
+    def test_reserved_attempt_never_prepares_or_uses_a_different_base(self):
+        prs = [source(1, A), source(2, B)]
+        q = SimpleNamespace(pages=Mock(return_value=prs), candidates=lambda p: p,
+                            labels=lambda p: set(), main_sha=lambda: BASE, notice=Mock())
+        with patch.object(batch, "group_pr", return_value=False), \
+                patch.object(batch, "choose", return_value=None) as choose, \
+                patch.object(batch, "prepare") as prepare:
+            self.assertEqual(batch.step(q, "owner", "token", 4, reserved=(1, A, OLD)), "fallback")
+            choose.assert_not_called()
+            self.assertEqual(batch.step(q, "owner", "token", 4, reserved=(1, A, BASE)), "fallback")
+            self.assertEqual(choose.call_args.kwargs["required_first"], (1, A))
+            prepare.assert_not_called()
+
+    def test_code_admission_is_narrow_and_cannot_change_ci_policy(self):
+        self.assertTrue(batch.supported_paths(["frontend/src/app/a.ts", "docs/a.md"]))
+        self.assertTrue(batch.supported_paths(["backend/src/a.ts"]))
+        self.assertTrue(batch.supported_paths(["scripts/legalfactory/source_recheck.py",
+                                               "scripts/test-legal-lr7-d.py"]))
+        self.assertTrue(batch.supported_paths(["scripts/legalfactory/quality.py",
+                                               "docs/legal-knowledge/review/notes.md"]))
+        self.assertTrue(batch.supported_paths(["frontend/src/app/a.spec.ts", "backend/src/tests/a.ts"]))
+        self.assertTrue(batch.supported_paths(["scripts/legal-index.py", "scripts/test-legal-index.py",
+                                               "scripts/legal-personal-data.py",
+                                               "scripts/test-legal-personal-data.py"]))
+        self.assertFalse(batch.supported_paths(["scripts/legal-index.py", "backend/src/a.ts"]))
+        self.assertFalse(batch.supported_paths(["scripts/legal-personal-data.py",
+                                                "docs/legal-knowledge/review/results/x.json"]))
+        self.assertFalse(batch.supported_paths(["scripts/legal-factory.py"]))
+        runner = batch.REMOTE_RUNNER_BATCH_CODE
+        test = batch.REMOTE_RUNNER_BATCH_TEST
+        self.assertTrue(batch.supported_paths([runner, test, "scripts/legalfactory/scheduling.py"]))
+        self.assertFalse(batch.supported_paths([runner, test, "docs/legal-knowledge/review/results/x.json"]))
+        self.assertFalse(batch.supported_paths([runner, test, ".github/workflows/legal-factory-requests.yml"]))
+        self.assertFalse(batch.supported_paths([runner, test, "backend/src/a.ts"]))
+        for path in (".github/workflows/ci.yml", ".github/scripts/ci-scope.py",
+                     "scripts/legalfactory/remote.py", "scripts/e2e-server.ts",
+                     "scripts/legalfactory/policy.py", "package.json",
+                     "docs/legal-knowledge/generated/a.json"):
+            self.assertFalse(batch.supported_paths([path]), path)
+        record = "docs/legal-knowledge/review/results/x.json"
+        self.assertTrue(batch.supported_paths([record]))
+        acquisition = "docs/legal-acquisition-2026-12-16.json"
+        self.assertTrue(batch.supported_paths([acquisition, "docs/texts-to-download.md"]))
+        self.assertTrue(batch.supported_paths([record, "docs/legal-knowledge/review/lr7-c-acceptance-2026-12-16-0630z.json"]))
+        self.assertFalse(batch.supported_paths([acquisition, "frontend/src/a.ts"]))
+        self.assertFalse(batch.supported_paths(["scripts/legalfactory/quality.py", record]))
+        self.assertFalse(batch.supported_paths(["frontend/src/a.ts", record]))
+        self.assertTrue(batch.supported_paths([".github/scripts/legal-acquisition-backlog.py",
+                                               "scripts/legalfactory/source_dependencies.py",
+                                               ".github/scripts/test-legal-acquisition-backlog.py"]))
+        for path in (".github/workflows/legal-source-acquisition.yml",
+                     ".github/scripts/acquire-legal-sources.py",
+                     ".github/scripts/import-reviewed-legal-sources.py",
+                     "scripts/legalfactory/guard.py", "docs/legal-knowledge/review/quality-assessment.schema.json"):
+            self.assertFalse(batch.supported_paths([path]), path)
+        self.assertFalse(batch.supported_paths([".github/scripts/legal-acquisition-backlog.py", record]))
+        self.assertFalse(batch.supported_paths([".github/scripts/legal-acquisition-backlog.py", "backend/src/a.ts"]))
 
     def test_manifest_binds_order_base_and_heads(self):
         data = batch.manifest(BASE, [[1, A], [2, B]])
@@ -42,15 +480,145 @@ class BatchTests(unittest.TestCase):
             with self.assertRaises(batch.Ineligible):
                 batch.manifest(BASE, members)
 
+    def test_shared_backlog_line_merge_is_exact_and_conflict_closed(self):
+        original = "heading\nfirst\nsecond\nthird\n"
+        one = "heading\nFIRST\nsecond\nthird\n"
+        two = "heading\nfirst\nsecond\nTHIRD\n"
+        self.assertEqual(batch.merge_text(original, [one, two]), "heading\nFIRST\nsecond\nTHIRD\n")
+        self.assertEqual(batch.merge_text(original, [two, one]), "heading\nFIRST\nsecond\nTHIRD\n")
+        self.assertEqual(batch.merge_text(original, [one, one]), one)
+        with self.assertRaises(batch.Ineligible):
+            batch.merge_text(original, [one, "heading\nOTHER\nsecond\nthird\n"])
+        with self.assertRaises(batch.Ineligible):
+            batch.merge_text(original, [original + "a\n", original + "b\n"])
+
+    def test_shared_path_coalescing_is_narrow(self):
+        q = SimpleNamespace(notice=Mock())
+        changes = [{"path": "docs/texts-to-download.md", "mode": "100644", "type": "blob", "sha": sha}
+                   for sha in (A, B)]
+        with patch.object(batch, "tree_of", return_value=BASE), \
+                patch.object(batch, "entry", return_value=("100644", "blob", OLD)), \
+                patch.object(batch, "blob_text", side_effect=["a\nb\nc\n", "A\nb\nc\n", "a\nb\nC\n"]):
+            self.assertEqual(batch.coalesce_changes(q, BASE, changes, {}), [
+                {"path": "docs/texts-to-download.md", "mode": "100644", "type": "blob", "content": "A\nb\nC\n"}])
+        with self.assertRaises(batch.Ineligible):
+            batch.coalesce_changes(q, BASE, [dict(c, path="docs/legal-sources.md") for c in changes], {})
+
+    @patch.object(batch, "member_changes")
+    def test_structural_rejections_are_cached_only_for_exact_head_and_base(self, changes):
+        prs = [source(1, A), source(2, B)]
+        q = SimpleNamespace(labels=lambda p: set(), candidates=lambda p: p,
+                            in_flight_first=lambda p: p, notice=Mock(), pages=lambda path: [])
+        q.api = Mock(side_effect=lambda method, path: next(p for p in prs
+                     if p["number"] == int(path.split("/")[-1])))
+        def member(q, pr, owner, base, cache, **kw):
+            if pr["number"] == 1:
+                raise batch.Ineligible("source contains unsupported code, unknown paths or duplicate paths")
+            return [{"path": "docs/ok.md"}]
+        changes.side_effect = member
+        self.assertIsNone(batch.choose(q, prs, "owner", BASE, 4))
+        changes.reset_mock()
+        q.api.reset_mock()
+        self.assertIsNone(batch.choose(q, prs, "owner", BASE, 4))
+        changes.assert_not_called()
+        q.api.assert_not_called()
+        self.assertIsNone(batch.choose(q, prs, "owner", OLD, 4))
+        self.assertGreater(changes.call_count, 0)
+        prs[0]["head"]["sha"] = "e" * 40
+        changes.reset_mock()
+        self.assertIsNone(batch.choose(q, prs, "owner", BASE, 4))
+        self.assertGreater(changes.call_count, 0)
+        batch.remember_structural(q, BASE, prs[1], batch.Ineligible("source CI is not green"))
+        self.assertNotIn((BASE, B), batch.structural_rejections(q))
+
+    def test_cross_member_proposition_references_fail_closed(self):
+        first = "lk-11111111-1111-4111-8111-111111111111"
+        second = "lk-22222222-2222-4222-8222-222222222222"
+        a = {"path": "docs/legal-knowledge/propositions/" + first + ".json", "sha": A}
+        b = {"path": "docs/legal-knowledge/review/results/second.json", "sha": B}
+        with patch.object(batch, "exact_blobs", return_value={
+                A: json.dumps({"id": first}).encode(),
+                B: json.dumps({"propositionId": second, "dependencyDigests": {first: "digest"}}).encode()}):
+            with self.assertRaisesRegex(batch.Ineligible, "cross-member legal proposition dependency"):
+                batch.member_dependency_check(SimpleNamespace(), [[a], [b]], {})
+            # A correction and its own review stay in the same source member.
+            batch.member_dependency_check(SimpleNamespace(), [[a, b], [{"path": "docs/notes.md"}]], {})
+        with patch.object(batch, "exact_blobs", return_value={
+                A: json.dumps({"id": first}).encode(),
+                B: json.dumps({"propositionId": second}).encode()}):
+            batch.member_dependency_check(SimpleNamespace(), [[a], [b]], {})
+
+    def test_temporal_and_review_dependencies_block_preparation(self):
+        assessment = "qa-" + "a" * 64
+        result = "docs/legal-knowledge/review/results/lp-example-INITIAL_REVIEW-session.json"
+        attestation = "docs/legal-knowledge/review/temporal-attestations/ta-" + "b" * 64 + ".json"
+        first = {"path": "docs/legal-knowledge/review/assessments/" + assessment + ".json", "sha": A}
+        second = {"path": attestation, "sha": B}
+        third = {"path": result, "sha": OLD}
+        blobs = {A: json.dumps({"resultReference": result}).encode(),
+                 B: json.dumps({"assessmentId": assessment, "verificationResultReference": result}).encode(),
+                 OLD: b"{}"}
+        self.assertTrue(batch.supported_paths([attestation]))
+        for members in ([[first], [second]], [[first], [third]], [[second], [third]]):
+            with patch.object(batch, "exact_blobs", return_value=blobs):
+                with self.assertRaisesRegex(batch.Ineligible, "cross-member legal proposition dependency"):
+                    batch.member_dependency_check(SimpleNamespace(), members, {})
+        prs = [source(1, A), source(2, B)]
+        q = SimpleNamespace(labels=lambda p: set(), candidates=lambda p: p,
+                            in_flight_first=lambda p: p, notice=Mock(), pages=lambda path: [])
+        q.api = lambda method, path: prs[int(path.split("/")[-1]) - 1]
+        with patch.object(batch, "member_changes", side_effect=[[first], [second]]), \
+                patch.object(batch, "exact_blobs", return_value=blobs), \
+                patch.object(batch, "group_ci") as ci, patch.object(batch, "prepare_syncs") as sync:
+            self.assertEqual(batch.prepare(q, prs, "owner", BASE, 4), "fallback")
+            ci.assert_not_called()
+            sync.assert_not_called()
+
+    def test_navigation_regenerated_from_exact_combined_propositions(self):
+        first = "lk-11111111-1111-4111-8111-111111111111"
+        second = "lk-22222222-2222-4222-8222-222222222222"
+        paths = ["docs/legal-knowledge/propositions/" + pid + ".json" for pid in (first, second)]
+        nav = "docs/legal-knowledge/propositions/README.md"
+        changes = [{"path": path, "mode": "100644", "type": "blob", "sha": sha}
+                   for path, sha in zip(paths + [nav, nav], (A, B, A, B))]
+        renderer = SimpleNamespace(build=Mock(return_value={nav: b"combined navigation\n"}))
+        original = {"lk-33333333-3333-4333-8333-333333333333": {"title": "Original"}}
+        with patch.object(batch, "base_navigation_inputs", return_value=(renderer, original, b"register")), \
+                patch.object(batch, "exact_blobs", return_value={
+                    A: json.dumps({"id": first, "title": "First"}).encode(),
+                    B: json.dumps({"id": second, "title": "Second"}).encode()}), \
+                patch.object(batch, "tree_of", return_value=BASE), \
+                patch.object(batch, "entry", return_value=None):
+            preview = batch.coalesce_changes(SimpleNamespace(), BASE, changes, {}, preview=True)
+            self.assertEqual(preview, changes[:2])
+            renderer.build.assert_not_called()
+            combined = batch.coalesce_changes(SimpleNamespace(), BASE, changes, {})
+            self.assertEqual(combined[:2], changes[:2])
+            self.assertEqual(combined[2]["content"], "combined navigation\n")
+            self.assertEqual(set(renderer.build.call_args.args[1]), set(original) | {first, second})
+            self.assertEqual(len(original), 1)
+        with self.assertRaisesRegex(batch.Ineligible, "navigation register change"):
+            batch.coalesce_changes(SimpleNamespace(), BASE, changes + [{"path": batch.REGISTER}], {})
+
+    def test_diagnostics_distinguish_admission_reasons(self):
+        self.assertEqual(batch.admission_reason(batch.Ineligible("source CI is not green")), "SOURCE_CI_NOT_GREEN")
+        self.assertEqual(batch.admission_reason(batch.Ineligible("source PR paths overlap")), "PATH_OVERLAP")
+        self.assertEqual(batch.admission_reason(batch.Ineligible("unexpected detail")), "OTHER_INELIGIBLE")
+        q = SimpleNamespace(notice=Mock())
+        batch.batch_diagnostic(q, "rejected", pr=42, reason="PATH_OVERLAP")
+        self.assertIn('"reason": "PATH_OVERLAP"', q.notice.call_args.args[0])
+
     def test_path_collisions(self):
         self.assertTrue(batch.paths_overlap("docs/a.md", "docs/a.md"))
         self.assertTrue(batch.paths_overlap("docs/a.md", "docs/a.md/sub.md"))
         self.assertFalse(batch.paths_overlap("docs/a.md", "docs/ab.md"))
 
     def fixture(self, path="docs/a.md", status="modified", behind=1, ref="research/a"):
-        q = SimpleNamespace(ci_state=Mock(return_value="success"), ci_runs=Mock(return_value=[]),
+        q = SimpleNamespace(notice=Mock(), ci_state=Mock(return_value="success"), ci_runs=Mock(return_value=[]),
                             unresolved_threads=Mock(return_value=0), owner_merge_allowed=Mock(return_value=True),
                             pages=Mock(return_value=[]), publication_id=lambda r: r.startswith("legal-factory/"))
+        q.ci_approval_state = lambda pr, base, runs, workflow="ci.yml": (
+            q.ci_state(runs, pr["head"]["sha"], pr["head"]["ref"]), runs, [])
         q.api = Mock(return_value={"ahead_by": 1, "behind_by": behind,
                                   "merge_base_commit": {"sha": OLD},
                                   "files": [{"filename": path, "status": status, "sha": B}]})
@@ -87,6 +655,44 @@ class BatchTests(unittest.TestCase):
         with self.assertRaises(batch.Ineligible):
             batch.member_changes(q, pr, "owner", BASE, {})
 
+    @patch.object(batch, "eligible", return_value=True)
+    def test_unsupported_paths_short_circuit_ci_and_review_reads(self, eligible):
+        for preparing in (False, True):
+            q, pr = self.fixture(path="scripts/legalfactory/remote.py")
+            with self.assertRaisesRegex(batch.Ineligible, "unsupported code"):
+                batch.member_changes(q, pr, "owner", BASE, {}, preparing=preparing)
+            q.ci_runs.assert_not_called()
+            q.unresolved_threads.assert_not_called()
+            q.owner_merge_allowed.assert_not_called()
+            q.pages.assert_not_called()
+        # The contract is classified as legal tooling for CI, not as batch-safe content.
+        self.assertFalse(batch.supported_paths(["docs/legal-knowledge/review/temporal-attestation.schema.json"]))
+
+    @patch.object(batch, "eligible", return_value=True)
+    def test_remote_runner_requires_same_source_regression_fixture(self, eligible):
+        for preparing in (False, True):
+            q, pr = self.fixture(path=batch.REMOTE_RUNNER_BATCH_CODE)
+            with self.assertRaisesRegex(batch.Ineligible, "same-source regression fixture"):
+                batch.member_changes(q, pr, "owner", BASE, {}, preparing=preparing)
+            q.ci_runs.assert_not_called()
+            q.unresolved_threads.assert_not_called()
+
+    @patch.object(batch, "eligible", return_value=True)
+    def test_immutable_unsupported_changes_skip_mutable_gate_reads(self, eligible):
+        for fields in ({"status": "removed"}, {"status": "renamed", "previous_filename": "docs/old.md"},
+                       {"status": "modified", "old_mode": "100644", "mode": "100755"},
+                       {"status": "modified", "old_mode": "120000", "mode": "100644"},
+                       {"status": "added", "old_mode": "000000", "old_sha": A, "mode": "100644"}):
+            for preparing in (False, True):
+                with self.subTest(fields=fields, preparing=preparing):
+                    q, pr = self.fixture()
+                    q.api.return_value["files"][0].update(fields)
+                    with self.assertRaisesRegex(batch.Ineligible, "rename, removal or unusual change"):
+                        batch.member_changes(q, pr, "owner", BASE, {}, preparing=preparing)
+                    q.ci_runs.assert_not_called()
+                    q.unresolved_threads.assert_not_called()
+                    q.pages.assert_not_called()
+
     def test_commit_must_preserve_exact_tree_and_all_parents(self):
         data = batch.manifest(BASE, [[1, A], [2, B]])
         q = SimpleNamespace(api=Mock(return_value={"parents": [{"sha": s} for s in (BASE, A, B)],
@@ -98,11 +704,128 @@ class BatchTests(unittest.TestCase):
 
     def test_missing_group_ci_dispatch_is_bounded(self):
         q = SimpleNamespace(api=Mock(return_value={"workflow_runs": []}),
-                            ci_state=Mock(return_value="missing"), sleep=Mock())
-        self.assertEqual(batch.group_ci(q, source(), "ci.yml"), "failed")
+                            ci_approval_state=Mock(return_value=("missing", [], [])), sleep=Mock(), notice=Mock())
+        with self.assertRaises(batch._recovery.InfrastructureFailure):
+            batch.group_ci(q, source(), "ci.yml")
         writes = [call for call in q.api.call_args_list if call.args[0] == "POST"]
         self.assertEqual(len(writes), 1)
         self.assertEqual(q.sleep.call_count, 6)
+
+    def test_optional_source_dispatch_is_nonblocking_and_exact_head_deduplicated(self):
+        clock = datetime.datetime(2026, 12, 17, 12, tzinfo=datetime.timezone.utc)
+        q = SimpleNamespace(api=Mock(return_value={"workflow_runs": []}),
+                            ci_approval_state=Mock(return_value=("missing", [], [])),
+                            sleep=Mock(), notice=Mock(), now=lambda: clock)
+        for pr in (source(1, A), source(2, B, "research/b"), source(1, A)):
+            self.assertEqual(batch.group_ci(q, pr, "ci.yml", nonblocking=True), "busy")
+        self.assertEqual(sum(call.args[0] == "POST" for call in q.api.call_args_list), 2)
+        q.sleep.assert_not_called()
+        clock += datetime.timedelta(seconds=batch.SOURCE_DISPATCH_VISIBILITY_SECONDS)
+        with self.assertRaisesRegex(batch._recovery.InfrastructureFailure, "DISPATCH_NOT_VISIBLE"):
+            batch.group_ci(q, source(1, A), "ci.yml", nonblocking=True)
+        self.assertEqual(sum(call.args[0] == "POST" for call in q.api.call_args_list), 2)
+        q.sleep.assert_not_called()
+
+    def test_new_integration_waits_for_original_run_without_dispatch_or_abandonment(self):
+        clock = datetime.datetime(2026, 12, 17, 12, tzinfo=datetime.timezone.utc)
+        pr = dict(source(ref=batch.PREFIX + "group"), created_at=clock.isoformat())
+        q = SimpleNamespace(api=Mock(return_value={"workflow_runs": []}),
+                            ci_approval_state=Mock(return_value=("missing", [], [])),
+                            approve_held_ci=Mock(return_value=True), notice=Mock(), now=lambda: clock)
+        self.assertEqual(batch.combined_validation(q, pr, True), "busy")
+        self.assertEqual(q.ci_approval_state.call_count, 2)
+        q.ci_approval_state.return_value = ("hidden", [], [123])
+        clock += datetime.timedelta(seconds=5)
+        self.assertEqual(batch.combined_validation(q, pr, True), "busy")
+        self.assertFalse(any(c.args[0] == "POST" for c in q.api.call_args_list))
+        q.approve_held_ci.assert_not_called()
+        q.ci_approval_state.return_value = ("held", [{"id": 123}], [])
+        self.assertEqual(batch.group_ci(q, pr, "ci.yml"), "busy")
+        q.approve_held_ci.assert_called_once()
+        clock += datetime.timedelta(seconds=batch.ORIGINAL_RUN_VISIBILITY_SECONDS)
+        q.ci_approval_state.return_value = ("hidden", [], [123])
+        with self.assertRaisesRegex(batch._recovery.InfrastructureFailure, "ORIGINAL_PR_RUN_NOT_LISTED"):
+            batch.group_ci(q, pr, "ci.yml")
+        self.assertFalse(any(c.args[0] == "POST" for c in q.api.call_args_list))
+
+    def test_hidden_source_visibility_is_nonblocking_and_bounded_by_exact_head(self):
+        clock = datetime.datetime(2026, 12, 17, 12, tzinfo=datetime.timezone.utc)
+        q = SimpleNamespace(api=Mock(return_value={"workflow_runs": []}),
+                            ci_approval_state=Mock(return_value=("hidden", [], [123])),
+                            notice=Mock(), now=lambda: clock)
+        self.assertEqual(batch.group_ci(q, source(), "ci.yml", nonblocking=True), "busy")
+        clock += datetime.timedelta(seconds=batch.ORIGINAL_RUN_VISIBILITY_SECONDS)
+        with self.assertRaisesRegex(batch._recovery.InfrastructureFailure, "ORIGINAL_PR_RUN_NOT_LISTED"):
+            batch.group_ci(q, source(), "ci.yml", nonblocking=True)
+        self.assertEqual(batch.group_ci(q, source(head=B), "ci.yml", nonblocking=True), "busy")
+        self.assertFalse(any(c.args[0] == "POST" for c in q.api.call_args_list))
+
+    def test_abandonment_records_exact_infrastructure_reason(self):
+        q = SimpleNamespace(notice=Mock(), api=Mock())
+        error = batch._recovery.InfrastructureFailure("APPROVE_CI", "ORIGINAL_PR_RUN_NOT_LISTED")
+        self.assertEqual(batch.close(q, {"number": 99}, str(error), infrastructure=error), "fallback")
+        record = json.loads(q.notice.call_args.args[0].split("Queue batch diagnostic v1: ")[1])
+        self.assertEqual(record["reason"], "ORIGINAL_PR_RUN_NOT_LISTED")
+        self.assertEqual(record["stage"], "APPROVE_CI")
+
+    def test_batch_runner_wait_reservation_is_bounded_without_shortening_active_ci(self):
+        now = datetime.datetime(2026, 12, 17, 12, tzinfo=datetime.timezone.utc)
+        run = {"created_at": (now - datetime.timedelta(minutes=11)).isoformat(), "status": "queued"}
+        q = SimpleNamespace(api=Mock(return_value={"workflow_runs": [run]}), notice=Mock(),
+                            ci_approval_state=Mock(return_value=("pending", [run], [])),
+                            latest_run=Mock(return_value=run), now=lambda: now,
+                            parse_time=datetime.datetime.fromisoformat, datetime=datetime,
+                            CI_QUEUE_WAIT_MINUTES=10, CI_STUCK_MINUTES=120)
+        for workflow in ("ci.yml", "legal-quality.yml"):
+            for status in ("queued", "requested", "waiting", "pending"):
+                with self.subTest(workflow=workflow, status=status):
+                    run["status"] = status
+                    with self.assertRaisesRegex(batch._recovery.InfrastructureFailure, "CI_RUNNER_WAIT_EXHAUSTED"):
+                        batch.group_ci(q, source(), workflow)
+            run["status"] = "in_progress"
+            self.assertEqual(batch.group_ci(q, source(), workflow), "busy")
+        run["status"] = "queued"
+        run["created_at"] = (now - datetime.timedelta(minutes=10)).isoformat()
+        self.assertEqual(batch.group_ci(q, source(), "ci.yml"), "busy")
+        run["status"] = "in_progress"
+        run["created_at"] = (now - datetime.timedelta(minutes=121)).isoformat()
+        with self.assertRaisesRegex(batch._recovery.InfrastructureFailure, "CI_STUCK"):
+            batch.group_ci(q, source(), "ci.yml")
+        self.assertFalse(any(c.args[0] == "POST" for c in q.api.call_args_list))
+
+    def test_existing_commit_tree_verification_avoids_remote_write_but_requires_exact_match(self):
+        data = batch.manifest(BASE, [[1, A], [2, B]])
+        store = SimpleNamespace(combined_tree=Mock(return_value=OLD))
+        changes = [{"path": "docs/a.md", "sha": A, "mode": "100644", "type": "blob"}]
+        q = SimpleNamespace(api=Mock(return_value={"tree": {"sha": OLD},
+                            "parents": [{"sha": sha} for sha in (BASE, A, B)]}))
+        with patch.object(batch, "local_store", return_value=store):
+            tree = batch.verified_tree(q, BASE, changes, existing_commit=True)
+            self.assertEqual(tree, OLD)
+            store.combined_tree.assert_called_once_with(BASE, changes)
+            q.api.assert_not_called()
+            self.assertTrue(batch.commit_matches(q, A, data, tree))
+            q.api.return_value["tree"]["sha"] = B
+            self.assertFalse(batch.commit_matches(q, A, data, tree))
+            q.api.return_value["tree"]["sha"] = OLD
+            q.api.return_value["parents"].reverse()
+            self.assertFalse(batch.commit_matches(q, A, data, tree))
+            self.assertTrue(all(c.args[0] == "GET" for c in q.api.call_args_list))
+
+    def test_group_uses_shared_approval_recovery_and_never_dispatches_hidden_run(self):
+        pr = source()
+        q = SimpleNamespace(api=Mock(return_value={"workflow_runs": []}), notice=Mock(),
+                            ci_approval_state=Mock(return_value=("hidden", [], [123])),
+                            approve_held_ci=Mock(return_value=True))
+        with self.assertRaises(batch._recovery.InfrastructureFailure):
+            batch.group_ci(q, pr, "ci.yml")
+        self.assertFalse(any(c.args[0] == "POST" for c in q.api.call_args_list))
+        q.approve_held_ci.assert_not_called()
+        recovered = [{"id": 456}]
+        q.ci_approval_state.return_value = ("held", recovered, [])
+        self.assertEqual(batch.group_ci(q, pr, "ci.yml"), "busy")
+        q.approve_held_ci.assert_called_once_with(pr, recovered)
+        q.ci_approval_state.assert_called_with(pr, BASE, [], "ci.yml")
 
     def test_stale_group_is_closed_without_touching_source_prs(self):
         data = batch.manifest(BASE, [[1, A], [2, B]])
@@ -129,9 +852,12 @@ class BatchTests(unittest.TestCase):
 
     def test_multiple_syncs_share_one_dispatch_and_are_durable(self):
         stored = {}
+        runs = []
         clock = datetime.datetime(2026, 12, 15, 12, tzinfo=datetime.timezone.utc)
         q = SimpleNamespace(
             FACTORY_BRANCH="requests", FACTORY_RESPONSES="responses", FACTORY_WORKFLOW="factory.yml",
+            FACTORY_WAKE_FILTER="branch=main&event=workflow_dispatch",
+            factory_busy=Mock(return_value=False),
             base64=base64, now=lambda: clock, parse_time=datetime.datetime.fromisoformat,
             main_sha=lambda: BASE, notice=Mock(), publication_id=lambda ref: ref.split("/")[-1],
             sync_request_id=lambda publication, head, base: publication.replace("batch:", "batch-") + head[:4],
@@ -142,6 +868,14 @@ class BatchTests(unittest.TestCase):
         def api(method, path, body=None):
             if method == "PUT":
                 stored[(path.removeprefix("/contents/"), q.FACTORY_BRANCH)] = base64.b64decode(body["content"])
+            if method == "GET" and path == f"/git/ref/heads/{q.FACTORY_BRANCH}":
+                return {"object": {"sha": BASE}}
+            if method == "GET":
+                self.assertEqual(path, f"/actions/workflows/{q.FACTORY_WORKFLOW}/runs?"
+                                       f"{q.FACTORY_WAKE_FILTER}&per_page=1")
+                return {"workflow_runs": [r for r in runs
+                                          if r.get("event") == "workflow_dispatch"
+                                          and r.get("head_branch") == "main"][:1]}
             return {}
         q.api = Mock(side_effect=api)
         prs = [source(1, A, "legal-factory/publish/fr-a"), source(2, B, "legal-factory/publish/fr-b")]
@@ -152,8 +886,36 @@ class BatchTests(unittest.TestCase):
             request = json.loads(base64.b64decode(call.args[2]["content"]))
             self.assertEqual(request["parameters"]["expectedHead"], pr["head"]["sha"])
             self.assertEqual(request["parameters"]["expectedBase"], BASE)
-        self.assertEqual(sum(c.args[0] == "POST" and c.args[1].endswith("/dispatches")
-                             for c in q.api.call_args_list), 1)
+        dispatches = [c for c in q.api.call_args_list
+                      if c.args[0] == "POST" and c.args[1].endswith("/dispatches")]
+        self.assertEqual(len(dispatches), 1)
+        self.assertEqual(dispatches[0].args[2], {"ref": "main", "inputs": {"mode": "publication"}})
+        q.api.reset_mock()
+        self.assertEqual(batch.prepare_syncs(q, prs, BASE), "busy")
+        q.api.assert_not_called()
+
+        # An interrupted worker can leave all files present but no Factory run.
+        # A fresh worker must recover the wake-up, not rewrite the requests.
+        clock += datetime.timedelta(seconds=batch.SYNC_WAKE_GRACE_SECONDS)
+        del q._batch_sync_wake_attempt
+        runs.append({"status": "in_progress", "created_at": clock.isoformat(),
+                     "event": "workflow_dispatch", "head_branch": "main"})
+        self.assertEqual(batch.prepare_syncs(q, prs, BASE), "busy")
+        self.assertFalse(any(c.args[0] == "POST" for c in q.api.call_args_list))
+        runs[0]["status"] = "completed"
+        self.assertEqual(batch.prepare_syncs(q, prs, BASE), "busy")
+        self.assertFalse(any(c.args[0] == "POST" for c in q.api.call_args_list))
+        runs.clear()
+        q.factory_busy.return_value = True
+        self.assertEqual(batch.prepare_syncs(q, prs, BASE), "busy")
+        self.assertFalse(any(c.args[0] == "POST" for c in q.api.call_args_list))
+        q.factory_busy.return_value = False
+        runs.append({"status": "in_progress", "created_at": clock.isoformat(),
+                     "event": "push", "head_branch": "legal-factory/requests/agent"})
+        q.api.reset_mock()
+        self.assertEqual(batch.prepare_syncs(q, prs, BASE), "busy")
+        self.assertEqual([c.args[0] for c in q.api.call_args_list], ["GET", "POST"])
+        self.assertEqual(q.api.call_args_list[-1].args[2], {"ref": "main", "inputs": {"mode": "publication"}})
         q.api.reset_mock()
         self.assertEqual(batch.prepare_syncs(q, prs, BASE), "busy")
         q.api.assert_not_called()
@@ -172,15 +934,50 @@ class BatchTests(unittest.TestCase):
             if path.startswith("/pulls/"):
                 return prs[int(path.split("/")[-1]) - 1]
             return {"behind_by": 0}
-        q = SimpleNamespace(main_sha=lambda: BASE, api=api)
+        q = SimpleNamespace(main_sha=lambda: BASE, api=api, notice=Mock(),
+                            publication_id=lambda ref: ref.startswith("legal-factory/"))
         self.assertEqual(batch.prepare(q, prs, "owner", BASE, 4), "busy")
         self.assertEqual([c.args[1]["number"] for c in ci.call_args_list], [1, 2])
+        ci.return_value = "success"
+        self.assertEqual(batch.prepare(q, prs, "owner", BASE, 4), "ready")
 
     def test_adaptive_file_budget_keeps_small_batches_and_hard_cap(self):
         self.assertTrue(batch.within_file_budget(7, 28, 4))
         self.assertTrue(batch.within_file_budget(1, 35, 40))
-        self.assertFalse(batch.within_file_budget(2, 35, 10))
-        self.assertFalse(batch.within_file_budget(1, 80, 21))
+        self.assertTrue(batch.within_file_budget(1, 260, 40))
+        self.assertFalse(batch.within_file_budget(1, 260, 41))
+        self.assertTrue(batch.within_file_budget(2, 90, 30))
+        self.assertFalse(batch.within_file_budget(2, 90, 31))
+
+    @patch.object(batch, "member_changes")
+    def test_code_and_legal_record_cannot_form_group(self, changes):
+        prs = [source(1, A), source(2, B)]
+        q = SimpleNamespace(labels=lambda p: set(), candidates=lambda p: p,
+                            in_flight_first=lambda p: p, notice=Mock(), pages=lambda path: [])
+        q.api = lambda method, path: prs[int(path.split("/")[-1]) - 1]
+        changes.side_effect = [
+            [{"path": "scripts/legalfactory/quality.py"}],
+            [{"path": "docs/legal-knowledge/review/results/x.json"}]]
+        self.assertIsNone(batch.choose(q, prs, "owner", BASE, 4))
+        changes.side_effect = [
+            [{"path": "scripts/legalfactory/quality.py"}],
+            [{"path": "docs/legal-knowledge/review/results/x.json"}]]
+        with self.assertRaises(batch.Ineligible):
+            batch.combined_changes(q, batch.manifest(BASE, [[1, A], [2, B]]), "owner")
+
+    def test_group_write_reports_operation_without_raw_body(self):
+        error = urllib.error.HTTPError(
+            "https://api.github.com/repos/x/y/pulls", 403, "Forbidden",
+            {"x-github-request-id": "ABCD:1234"}, io.BytesIO(
+                b'{"message":"GitHub Actions is not permitted to create or approve pull requests.","secret":"never-log"}'))
+        q = SimpleNamespace(api=Mock(side_effect=error), notice=Mock())
+        with self.assertRaises(urllib.error.HTTPError):
+            batch.group_write(q, "POST", "/pulls", {}, "CREATE_PR")
+        message = q.notice.call_args.args[0]
+        self.assertIn("operation=CREATE_PR", message)
+        self.assertIn("reason=ACTIONS_PR_CREATION_DISABLED", message)
+        self.assertIn("request_id=ABCD:1234", message)
+        self.assertNotIn("never-log", message)
 
     @patch.object(batch, "prior_groups")
     def test_failed_group_halves_durably_then_falls_back_to_single(self, prior):
@@ -218,6 +1015,20 @@ class BatchTests(unittest.TestCase):
         ci.side_effect = ["success"]
         self.assertEqual(batch.combined_validation(q, pr, False), "success")
 
+    def test_pending_group_member_poll_uses_list_but_rechecks_ambiguity(self):
+        item = source()
+        q = SimpleNamespace(candidates=lambda p: p, same_repo=lambda p: True,
+                            owner_authored=lambda p, owner: True, labels=lambda p: set(),
+                            api=Mock(return_value=item))
+        self.assertTrue(batch.poll_member_current(q, 1, A, "owner", [item]))
+        q.api.assert_not_called()
+        with patch.object(batch, "eligible", return_value=True) as eligible:
+            self.assertTrue(batch.poll_member_current(q, 1, A, "owner", []))
+            self.assertFalse(batch.poll_member_current(q, 1, OLD, "owner", [item]))
+            self.assertTrue(batch.poll_member_current(q, 1, A, "owner", [dict(item, mergeable=False)]))
+            self.assertEqual(eligible.call_count, 3)
+        q.api.assert_called_with("GET", "/pulls/1")
+
     def test_lr7_routing_is_conservative_for_incomplete_or_legal_paths(self):
         pr = dict(source(), changed_files=1)
         q = SimpleNamespace(pages=Mock(return_value=[{"filename": "docs/readme.md"}]))
@@ -229,11 +1040,652 @@ class BatchTests(unittest.TestCase):
         q.pages.return_value = [{"filename": "docs/readme.md"}, {"filename": "docs/other.md"}]
         self.assertTrue(batch.group_needs_lr7(q, pr))
 
+
+    def test_duplicate_groups_are_closed_before_any_merge(self):
+        older = {"number": 99, "state": "open"}
+        newer = {"number": 100, "state": "open"}
+        q = SimpleNamespace(pages=Mock(return_value=[newer, older]),
+                            api=Mock(side_effect=[newer, older]))
+        with patch.object(batch, "group_pr", return_value=True), \
+                patch.object(batch, "parse", return_value={}), \
+                patch.object(batch, "close") as close, \
+                patch.object(batch, "reconcile_group") as reconcile:
+            self.assertEqual(batch.step(q, "owner", "token", 4), "busy")
+        self.assertEqual(close.call_count, 1)
+        self.assertEqual(close.call_args.args[1], newer)
+        reconcile.assert_not_called()
+
+    def test_verified_combined_ci_infrastructure_retries_but_validation_does_not(self):
+        q = SimpleNamespace(api=Mock(return_value={"workflow_runs": []}),
+                            ci_approval_state=Mock(return_value=("failed", [], [])),
+                            latest_run=Mock(return_value={"id": 99, "run_attempt": 1}),
+                            run_failure=Mock(return_value=("infrastructure", "runner lost")),
+                            INFRA_RETRIES=2, notice=Mock())
+        self.assertEqual(batch.group_ci(q, source(), "ci.yml"), "busy")
+        q.api.assert_any_call("POST", "/actions/runs/99/rerun-failed-jobs")
+        q.api.reset_mock()
+        q.run_failure.return_value = ("validation", "test failure")
+        self.assertEqual(batch.group_ci(q, source(), "ci.yml"), "failed")
+        self.assertFalse(any(c.args[0] == "POST" for c in q.api.call_args_list))
+
     def test_disabled_or_missing_review_only_token(self):
         q = SimpleNamespace(pages=Mock())
         self.assertEqual(batch.step(q, "owner", "", 4), "fallback")
         self.assertEqual(batch.step(q, "owner", "app", 1), "fallback")
         q.pages.assert_not_called()
+
+
+    def test_workload_simulation_prefers_cheap_compatible_publications(self):
+        def profile(number, paths, lines):
+            pr = dict(source(number, format(number, "040x")), additions=lines, deletions=0)
+            return batch.workload_profile(pr, [{"path": p} for p in paths])
+        def pack(candidates, pressure=100):
+            selected = []
+            for candidate in candidates:
+                if batch.workload_admits(selected, candidate, pressure, batch.MAX_FILES):
+                    selected.append(candidate)
+            return selected
+        docs = [profile(i, [f"docs/batch-{i}-{j}.md" for j in range(10)], 100)
+                for i in range(1, 9)]
+        self.assertEqual(len(pack(docs)), 8)
+        legal = [profile(i, [f"docs/legal-knowledge/propositions/lk-{i:08x}-0000-4000-8000-{j:012x}.json"
+                             for j in range(5)], 300) for i in range(1, 9)]
+        self.assertGreaterEqual(len(pack(legal)), 4)
+        code = [profile(i, [f"frontend/src/module-{i}.ts"], 1500) for i in range(1, 9)]
+        self.assertLess(len(pack(code)), len(pack(docs)))
+        self.assertLessEqual(len(pack(code, 50)), len(pack(code)))
+        self.assertFalse(batch.workload_admits(docs, docs[0], 100, 80))
+        self.assertEqual(pack(docs), pack(docs))
+
+    def test_reviewed_acquisition_can_batch_with_legal_records_not_validator_code(self):
+        reviewed = "docs/legal-acquisition-reviewed-2026-12-16-child-labour.json"
+        record = "docs/legal-knowledge/review/assessments/qa-" + "a" * 64 + ".json"
+        self.assertTrue(batch.supported_paths([reviewed, record]))
+        self.assertTrue(batch.lr7_paths([reviewed, record]))
+        self.assertFalse(batch.supported_paths([reviewed, "scripts/legalfactory/quality.py"]))
+        self.assertFalse(batch.supported_paths([reviewed, "backend/src/index.ts"]))
+        self.assertFalse(batch.supported_paths(["docs/legal-acquisition-reviewed-schema.json"]))
+        profiles = [batch.workload_profile(dict(source(i, format(i, "040x")), additions=60, deletions=0),
+                                           [{"path": path}])
+                    for i, path in enumerate((reviewed, record), 1)]
+        self.assertTrue(all(p["mode"] == "legal" for p in profiles))
+        self.assertEqual(batch.workload_estimate(profiles)[0], "legal")
+        self.assertTrue(batch.workload_admits(profiles[:1], profiles[1], 50, 100))
+
+    def test_disjoint_legal_tooling_uses_reduced_workload_budget(self):
+        def profile(number, paths):
+            pr = dict(source(number, format(number, "040x")), additions=300, deletions=0)
+            return batch.workload_profile(pr, [{"path": p} for p in paths])
+        a = profile(1, ["scripts/legalfactory/source_dependencies.py", "scripts/test-legal-source-dependencies.py"])
+        b = profile(2, [".github/scripts/legal-acquisition-backlog.py", ".github/scripts/test-legal-acquisition-backlog.py"])
+        self.assertEqual(a["mode"], "legal-tooling")
+        self.assertEqual(b["mode"], "legal-tooling")
+        self.assertEqual(batch.workload_estimate([a, b])[0], "legal-tooling")
+        self.assertTrue(batch.workload_admits([a], b, 50, 100))
+        self.assertLess(batch.workload_estimate([a, b])[1], batch.independent_workload([a, b]))
+        self.assertFalse(batch.workload_admits([a], b, 100, 3))
+
+    def test_large_legal_batches_keep_reduced_ci_and_bounded_cost(self):
+        def profile(number):
+            pr = dict(source(number, format(number, "040x")), additions=8000, deletions=0)
+            changes = [{"path": f"docs/legal-knowledge/review/assessments/qa-{number * 1000 + i:064x}.json"}
+                       for i in range(80)]
+            return batch.workload_profile(pr, changes)
+        profiles = [profile(i) for i in range(1, 5)]
+        self.assertTrue(all(p["mode"] == "legal" for p in profiles))
+        self.assertEqual(batch.workload_estimate(profiles)[0], "legal")
+        self.assertTrue(batch.workload_admits(profiles[:1], profiles[1], 100, 400))
+        self.assertFalse(batch.workload_admits(profiles[:3], profiles[3], 100, 300))
+        self.assertGreater(batch.workload_estimate(profiles)[1], batch.workload_estimate(profiles[:1])[1])
+
+    def test_workload_uses_exact_head_successful_timing_and_conservative_defaults(self):
+        pr = dict(source(), additions=100, deletions=10)
+        changes = [{"path": "docs/a.md"}]
+        run = {"head_sha": A, "status": "completed", "conclusion": "success",
+               "run_started_at": "2026-12-16T04:00:00Z", "updated_at": "2026-12-16T04:06:00Z"}
+        self.assertEqual(batch.workload_profile(pr, changes, [run])["observed"], 360)
+        self.assertEqual(batch.workload_profile(pr, changes, [dict(run, head_sha=B)])["observed"], 0)
+        self.assertEqual(batch.workload_profile(pr, changes, [dict(run, conclusion="failure")])["observed"], 0)
+        unknown = batch.workload_profile(source(), changes)
+        zero = batch.workload_profile(dict(source(), additions=0, deletions=0), changes)
+        self.assertGreater(unknown["marginal"], zero["marginal"])
+        self.assertTrue(batch.workload_admits([zero], batch.workload_profile(pr, changes, [run]), 100, 100))
+        self.assertEqual(batch.workload_estimate([zero, batch.workload_profile(pr, changes, [run])]),
+                         batch.workload_estimate([zero, batch.workload_profile(pr, changes)]))
+
+    def test_adaptive_preparation_budget_uses_bounded_exact_head_samples(self):
+        q = SimpleNamespace()
+        self.assertEqual(batch.preparation_budget(q, 600), 220)
+        q._batch_preparation_stale_count = 2
+        self.assertEqual(batch.preparation_budget(q, 600), 445)
+        q._batch_preparation_stale_count = 6
+        self.assertEqual(batch.preparation_budget(q, 600), 600)
+        self.assertEqual(batch.preparation_budget(q, 300), 300)
+        q._batch_preparation_stale_count = 0
+        self.assertEqual(batch.preparation_budget(q, 60), 60)
+        self.assertEqual(batch.preparation_budget(q, 0), 0)
+        run = {"head_sha": A, "status": "completed", "conclusion": "success",
+               "run_started_at": "2026-12-16T04:00:00Z", "updated_at": "2026-12-16T04:03:00Z"}
+        batch.remember_ci_duration(q, [dict(run, conclusion="failure")], A)
+        batch.remember_ci_duration(q, [run], B)
+        self.assertFalse(hasattr(q, "_batch_ci_samples"))
+        batch.remember_ci_duration(q, [run], A)
+        batch.remember_ci_duration(q, [run], A)
+        self.assertEqual(len(q._batch_ci_samples), 1)
+        batch.remember_ci_duration(q, [dict(run, updated_at="2026-12-16T04:07:00Z", head_sha=B)], B)
+        self.assertEqual(batch.preparation_budget(q, 600), 460)
+        self.assertEqual(batch.preparation_budget(q, 300), 300)
+        for i in range(40):
+            head = format(i, "040x")
+            batch.remember_ci_duration(q, [dict(run, head_sha=head)], head)
+        self.assertEqual(len(q._batch_ci_samples), 32)
+        self.assertEqual(batch.preparation_budget(q, 600), 220)
+
+    def test_heterogeneous_batch_compares_equivalent_independent_work(self):
+        small = {"paths": ["docs/legal-knowledge/review/runs/small.jsonl"], "mode": "legal",
+                 "marginal": 40, "observed": 0}
+        large = {"paths": ["docs/legal-knowledge/review/runs/large.jsonl"], "mode": "legal",
+                 "marginal": 464, "observed": 0}
+        self.assertTrue(batch.workload_admits([small], large, 63, 10000))
+        self.assertFalse(batch.workload_admits([small], large, 50, 10000))
+        self.assertFalse(batch.workload_admits([small], large, 100, 1))
+
+    def test_source_mergeability_unknown_requires_exact_proof_not_metadata(self):
+        q = SimpleNamespace(candidates=lambda p: p, same_repo=lambda p: True,
+                            owner_authored=lambda p, owner: True, labels=lambda p: set())
+        pr = dict(source(), mergeable=None)
+        self.assertTrue(batch.eligible(q, pr, "owner"))
+        self.assertFalse(batch.eligible(q, dict(pr, mergeable=False), "owner"))
+        self.assertIn("SOURCE_CONFLICT", batch.eligibility_failures(q, dict(pr, mergeable=False), "owner"))
+        self.assertFalse(batch.eligible(q, source(), "owner"))
+        q.owner_authored = lambda p, owner: False
+        self.assertIn("NOT_OWNER_AUTHORED", batch.eligibility_failures(q, pr, "owner"))
+
+    def test_green_preparation_reenters_exact_final_admission(self):
+        prs = [source(1, A), source(2, B)]
+        q = SimpleNamespace(pages=Mock(return_value=prs), main_sha=lambda: BASE, notice=Mock(),
+                            candidates=lambda p: p, labels=lambda p: set())
+        data = batch.manifest(BASE, [[1, A], [2, B]])
+        with patch.object(batch, "group_pr", return_value=False), \
+                patch.object(batch, "choose", side_effect=[None, data]) as choose, \
+                patch.object(batch, "prepare", return_value="ready"), \
+                patch.object(batch, "untried_prefix", return_value=data), \
+                patch.object(batch, "record_deferrals", return_value=True), \
+                patch.object(batch._recovery, "blocker", return_value=False), \
+                patch.object(batch, "start", return_value="busy") as start:
+            self.assertEqual(batch.step(q, "owner", "token", 4), "busy")
+        self.assertEqual(choose.call_count, 2)
+        start.assert_called_once_with(q, data, "owner")
+
+    def test_workload_capacity_is_bounded_and_missing_is_conservative(self):
+        q = SimpleNamespace(api=Mock(side_effect=[{"total_count": 2}, {"total_count": 2}]))
+        with patch.dict(batch.os.environ, {"FLIE_QUEUE_RUNNER_CAPACITY": "4"}):
+            self.assertEqual(batch.workload_capacity(q), 50)
+            q.api = Mock(return_value={})
+            self.assertEqual(batch.workload_capacity(q), 75)
+        with patch.dict(batch.os.environ, {"FLIE_QUEUE_RUNNER_CAPACITY": "invalid"}):
+            self.assertEqual(batch.workload_capacity(q), 75)
+
+
+class LocalGitTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.repo = Path(self.temp.name)
+        self.git("init", "--initial-branch=main")
+        self.git("config", "user.name", "Queue test")
+        self.git("config", "user.email", "queue@example.invalid")
+        self.git("config", "uploadpack.allowFilter", "true")
+        self.git("config", "uploadpack.allowAnySHA1InWant", "true")
+        (self.repo / "original.md").write_text("original\n")
+        self.base = self.commit("base")
+        self.store = batch._git.GitStore(self.repo.as_uri(), max_files=2000)
+        self.addCleanup(self.store.close)
+
+    def git(self, *args):
+        return subprocess.check_output(["git", "-C", str(self.repo), *args],
+                                       stderr=subprocess.DEVNULL).decode().strip()
+
+    def commit(self, message):
+        self.git("add", "-A")
+        self.git("commit", "-m", message)
+        return self.git("rev-parse", "HEAD")
+
+    def test_git_profile_counts_cache_and_failure_without_paths(self):
+        comparison = self.store.compare(self.base, self.base)
+        self.assertEqual(self.store.compare(self.base, self.base), comparison)
+        with self.assertRaises(batch._git.GitUnavailable):
+            self.store.combined_tree("invalid", [])
+        profile = self.store.timing_snapshot()
+        self.assertEqual(profile["cacheHits"]["compare"], 1)
+        self.assertEqual(profile["operations"]["compare"]["calls"], 2)
+        self.assertEqual(profile["operations"]["combined_tree"]["outcomes"]["failure"], 1)
+        self.assertIn("command:fetch", profile["operations"])
+        self.assertNotIn(self.base, str(profile))
+
+    def test_immutable_object_cache_is_bounded_and_isolated(self):
+        cache = batch._git.ImmutableBytesCache(max_entries=2, max_bytes=5)
+        cache.put("a", b"12")
+        cache.put("b", b"34")
+        self.assertEqual(cache.get("a"), b"12")
+        cache.put("c", b"5")
+        self.assertIsNone(cache.get("b"))
+        self.assertEqual(cache.bytes, 3)
+        cache.put("c", b"3456")
+        self.assertIsNone(cache.get("a"))
+        self.assertEqual(cache.bytes, 4)
+        cache.put("oversize", b"123456")
+        self.assertIsNone(cache.get("oversize"))
+
+        root = self.store.tree(self.base)
+        first = self.store.entries(root)
+        sha = first["original.md"]["sha"]
+        first["original.md"]["sha"] = "0" * 40
+        self.assertEqual(self.store.read_blobs([sha]), {sha: b"original\n"})
+        with patch.object(self.store, "run", wraps=self.store.run) as run:
+            self.assertEqual(self.store.entries(root)["original.md"]["sha"], sha)
+            self.assertEqual(self.store.read_blobs([sha, sha]), {sha: b"original\n"})
+            run.assert_not_called()
+        self.assertEqual(self.store.cache_hits["tree_entries"], 1)
+        self.assertEqual(self.store.cache_hits["blob_bytes"], 1)
+        with self.assertRaises(batch._git.GitUnavailable):
+            self.store.read_blobs([self.base])
+        self.assertIsNone(self.store.blob_bytes.get(self.base))
+        with patch.object(batch._git, "MAX_OUTPUT", 1):
+            with self.assertRaises(batch._git.GitUnavailable):
+                self.store.read_blobs([sha])
+
+    def test_large_comparison_exact_tree_and_warm_cache(self):
+        folder = self.repo / "docs" / "legal-knowledge" / "review" / "results"
+        folder.mkdir(parents=True)
+        for i in range(1200):
+            (folder / f"result-{i:04d}.json").write_text(f'{{"record":{i}}}\n')
+        head = self.commit("large publication")
+        start = time.monotonic()
+        result = self.store.compare(self.base, head)
+        cold_ms = (time.monotonic() - start) * 1000
+        self.assertEqual(len(result["files"]), 1200)
+        self.assertEqual(result["merge_base_commit"]["sha"], self.base)
+        self.assertEqual(result["ahead_by"], 1)
+        self.assertEqual(result["behind_by"], 0)
+        fetches = self.store.fetches
+        start = time.monotonic()
+        self.assertEqual(self.store.compare(self.base, head), result)
+        warm_ms = (time.monotonic() - start) * 1000
+        self.assertEqual(self.store.fetches, fetches)
+        changes = [{"path": f["filename"], "sha": f["sha"], "mode": "100644", "type": "blob"}
+                   for f in result["files"]]
+        root = self.store.tree(self.base)
+        tree = self.store.combined_tree(root, changes)
+        self.assertEqual(tree, self.git("rev-parse", head + "^{tree}"))
+        self.assertTrue(batch.within_file_budget(1, 1200, 100, self.store.max_files))
+        self.assertFalse(batch.within_file_budget(1, 1200, 801, self.store.max_files))
+        with patch.object(batch, "local_store", return_value=self.store):
+            q = SimpleNamespace(api=Mock(return_value={"sha": tree}))
+            self.assertEqual(batch.verified_tree(q, root, changes), tree)
+            q.api.return_value = {"sha": BASE}
+            with self.assertRaises(batch.Ineligible):
+                batch.verified_tree(q, root, changes)
+        self.store.max_files = 100
+        with self.assertRaises(batch._git.GitUnavailable):
+            self.store.diff(self.base, head)
+        # Compare cold and warm local latency; the real API benchmark is separate.
+        print(f"Git fixture benchmark files=1200 cold_ms={cold_ms:.2f} warm_ms={warm_ms:.2f}")
+
+    def test_navigation_real_git_tree_and_trusted_renderer(self):
+        for path in batch.NAV_CODE:
+            target = self.repo / path
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes((Path(batch.__file__).resolve().parents[2] / path).read_bytes())
+        register = self.repo / batch.REGISTER
+        register.parent.mkdir(parents=True, exist_ok=True)
+        register.write_text("")
+        ids = ["lk-11111111-1111-4111-8111-111111111111",
+               "lk-22222222-2222-4222-8222-222222222222"]
+        props = {pid: {"id": pid, "title": f"Original {i}"} for i, pid in enumerate(ids)}
+        paths = {pid: self.repo / f"docs/legal-knowledge/propositions/{pid}.json" for pid in ids}
+        for pid, path in paths.items():
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(json.dumps(props[pid]))
+        inputs = self.commit("trusted renderer and corpus")
+        q = SimpleNamespace(notice=Mock())
+        with patch.object(batch, "local_store", return_value=self.store):
+            renderer = batch.trusted_navigation(q, self.store.tree(inputs), {})
+            renderer.write(self.repo, renderer.build(self.repo, props))
+            base = self.commit("base navigation")
+            members = []
+            for i, pid in enumerate(ids):
+                self.git("checkout", "--detach", base)
+                modified = dict(props, **{pid: dict(props[pid], title=f"Updated {i}")})
+                paths[pid].write_text(json.dumps(modified[pid]))
+                renderer.write(self.repo, renderer.build(self.repo, modified))
+                head = self.commit(f"member {i}")
+                members.append([{"path": f["filename"], "sha": f["sha"], "mode": "100644", "type": "blob"}
+                                for f in self.store.compare(base, head)["files"]])
+            cache = {}
+            batch.member_dependency_check(q, members, cache)
+            combined = batch.coalesce_changes(q, base, members[0] + members[1], cache)
+            expected = renderer.build(self.repo, {pid: dict(props[pid], title=f"Updated {i}")
+                                                  for i, pid in enumerate(ids)})
+            generated = {c["path"]: c["content"].encode() for c in combined if "content" in c}
+            self.assertEqual(generated, expected)
+            tree = self.store.combined_tree(self.store.tree(base), combined)
+            self.assertEqual(len(self.store.diff(self.store.tree(base), tree)), 3)
+
+    def test_navigation_conflict_and_incremental_snapshot_in_real_git(self):
+        for path in batch.NAV_CODE:
+            target = self.repo / path
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes((Path(batch.__file__).resolve().parents[2] / path).read_bytes())
+        register = self.repo / batch.REGISTER
+        register.parent.mkdir(parents=True, exist_ok=True)
+        register.write_text("")
+        ids = ["lk-11111111-1111-4111-8111-111111111111",
+               "lk-22222222-2222-4222-8222-222222222222"]
+        props = {pid: {"id": pid, "title": f"Original {i}"} for i, pid in enumerate(ids)}
+        paths = {pid: self.repo / f"docs/legal-knowledge/propositions/{pid}.json" for pid in ids}
+        for pid, path in paths.items():
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(json.dumps(props[pid]))
+        inputs = self.commit("trusted renderer and corpus")
+        q = SimpleNamespace(notice=Mock())
+        with patch.object(batch, "local_store", return_value=self.store):
+            renderer = batch.trusted_navigation(q, self.store.tree(inputs), {})
+            renderer.write(self.repo, renderer.build(self.repo, props))
+            common = self.commit("common navigation")
+            batch.base_navigation_inputs(q, common, {})
+            main_props = dict(props, **{ids[0]: dict(props[ids[0]], title="Main change")})
+            paths[ids[0]].write_text(json.dumps(main_props[ids[0]]))
+            renderer.write(self.repo, renderer.build(self.repo, main_props))
+            base = self.commit("main edits first")
+            with patch.object(batch, "decode_record", wraps=batch.decode_record) as decode:
+                _, parsed, _ = batch.base_navigation_inputs(q, base, {})
+                self.assertEqual(parsed, main_props)
+                self.assertEqual(decode.call_count, 1)
+            self.git("checkout", "--detach", common)
+            source_props = dict(props, **{ids[1]: dict(props[ids[1]], title="Source change")})
+            paths[ids[1]].write_text(json.dumps(source_props[ids[1]]))
+            renderer.write(self.repo, renderer.build(self.repo, source_props))
+            head = self.commit("source edits second")
+            pr = {"number": 1, "head": {"sha": head, "ref": "research/source"},
+                  "base": {"sha": base, "ref": "main"}, "changed_files": 2, "mergeable": False}
+            changes = batch.navigation_conflict_changes(q, pr, base, {})
+            combined = batch.coalesce_changes(q, base, changes, {})
+            expected = renderer.build(self.repo, {ids[0]: main_props[ids[0]], ids[1]: source_props[ids[1]]})
+            self.assertEqual({c["path"]: c["content"].encode() for c in combined if "content" in c}, expected)
+            root = self.store.tree(base)
+            tree = self.store.combined_tree(root, combined)
+            with patch.object(self.store, "run", wraps=self.store.run) as run:
+                self.assertEqual(self.store.combined_tree(root, list(reversed(combined))), tree)
+                run.assert_not_called()
+            # A substantive overlap can never be repaired as generated navigation.
+            paths[ids[0]].write_text(json.dumps(dict(props[ids[0]], title="Conflicting legal change")))
+            conflict = self.commit("source edits first too")
+            pr["head"]["sha"] = conflict
+            pr["changed_files"] = 3
+            with self.assertRaisesRegex(batch.Ineligible, "independently changed"):
+                batch.navigation_conflict_changes(q, pr, base, {})
+
+    def test_exact_blob_read_from_filtered_store(self):
+        (self.repo / "original.md").write_text("changed\n")
+        head = self.commit("changed")
+        comparison = self.store.compare(self.base, head)
+        sha = comparison["files"][0]["sha"]
+        self.assertEqual(self.store.read_blobs([sha]), {sha: b"changed\n"})
+        self.assertEqual(self.store.read_blobs([sha, sha]), {sha: b"changed\n"})
+        with self.assertRaises(batch._git.GitUnavailable):
+            self.store.read_blobs([head])  # a commit is never a blob
+
+    def test_rename_delete_mode_and_symlink_inventory(self):
+        self.git("mv", "original.md", "renamed.md")
+        (self.repo / "executable.md").write_text("x\n")
+        (self.repo / "executable.md").chmod(0o755)
+        (self.repo / "symlink.md").symlink_to("renamed.md")
+        head = self.commit("unusual changes")
+        by_path = {f["filename"]: f for f in self.store.compare(self.base, head)["files"]}
+        self.assertEqual(by_path["original.md"]["status"], "removed")
+        self.assertEqual(by_path["renamed.md"]["status"], "added")
+        self.assertEqual(by_path["executable.md"]["mode"], "100755")
+        self.assertEqual(by_path["symlink.md"]["mode"], "120000")
+
+    def test_divergence_and_missing_object_fail_closed(self):
+        (self.repo / "a.md").write_text("a\n")
+        head = self.commit("source")
+        self.git("checkout", "--detach", self.base)
+        (self.repo / "b.md").write_text("b\n")
+        current = self.commit("integration base")
+        result = self.store.compare(current, head)
+        self.assertEqual((result["ahead_by"], result["behind_by"]), (1, 1))
+        self.assertEqual(result["merge_base_commit"]["sha"], self.base)
+        self.assertEqual([f["filename"] for f in result["files"]], ["a.md"])
+        with self.assertRaises(batch._git.GitUnavailable):
+            self.store.compare(current, "f" * 40)
+
+    def test_ancestor_directory_collision_rejected(self):
+        changes = [{"path": "docs/a", "sha": A}, {"path": "docs/a-other", "sha": B},
+                   {"path": "docs/a/child", "sha": OLD}]
+        with self.assertRaises(batch.Ineligible):
+            batch.coalesce_changes(SimpleNamespace(), BASE, changes, {})
+
+
+class SpeculativeTrainTests(unittest.TestCase):
+    def setUp(self):
+        self.predecessor = batch.manifest(BASE, [[1, A], [2, B]])
+        self.predicted = "e" * 40
+        self.actual = "f" * 40
+        self.root, self.tree, self.spec_commit = "1" * 40, "2" * 40, "3" * 40
+        self.sources = [source(3, "4" * 40, "research/c"), source(4, "5" * 40, "research/d")]
+        self.data = batch.manifest(self.predicted, [[p["number"], p["head"]["sha"]] for p in self.sources])
+        self.rules = [{"type": "required_status_checks", "parameters": {"strict_required_status_checks_policy": True}}]
+        self.active = {"number": 100, "state": "open", "draft": False, "base": {"ref": "main"},
+                       "head": {"ref": batch.branch(self.predecessor), "sha": self.predicted},
+                       "user": {"login": batch.BOT}, "body": batch.body(self.predecessor)}
+        self.record = {"predecessor": 100, "predecessorBase": BASE, "baseTree": self.root,
+                       "rules": "", "batch": self.data}
+        self.refs = {}
+        self.commits = {
+            self.predicted: {"parents": [{"sha": s} for s in (BASE, A, B)], "tree": {"sha": self.root}},
+            self.actual: {"parents": [{"sha": s} for s in (BASE, self.predicted)], "tree": {"sha": self.root}},
+        }
+        self.q = SimpleNamespace(api=Mock(side_effect=self.api), notice=Mock(), main_sha=Mock(return_value=BASE),
+                                 protection_ok=lambda rules: True, separate_review_rule=lambda rules: True,
+                                 publication_id=lambda ref: ref.startswith("legal-factory/publish/"),
+                                 same_repo=lambda pr: True, unresolved_threads=lambda n: False,
+                                 owner_merge_allowed=lambda pr, owner, reviews: True, pages=lambda path: [],
+                                 candidates=lambda prs: prs, in_flight_first=lambda prs: prs, labels=lambda pr: set(),
+                                 ci_runs=Mock(return_value=[]), ci_state=Mock(return_value="missing"))
+        self.q.ci_approval_state = lambda pr, base, runs, workflow="ci.yml": (
+            self.q.ci_state(runs, pr["head"]["sha"], pr["head"]["ref"]), runs, [])
+        def approve(pr, runs):
+            held = max(runs, key=lambda r: (r["created_at"], r["id"]), default=None)
+            if held is None or held.get("conclusion") != "action_required":
+                return False
+            self.q.api("POST", f"/actions/runs/{held['id']}/approve")
+            return True
+        self.q.approve_held_ci = approve
+        self.record["rules"] = batch.rules_digest(self.q)
+
+    def api(self, method, path, body=None):
+        if method == "GET" and path == "/rules/branches/main":
+            return self.rules
+        if method == "GET" and path.startswith("/git/ref/heads/"):
+            ref = path.removeprefix("/git/ref/heads/")
+            if ref not in self.refs:
+                raise batch.urllib.error.HTTPError(path, 404, "missing", None, None)
+            return {"object": {"sha": self.refs[ref]}}
+        if method == "GET" and path.startswith("/git/commits/"):
+            return self.commits[path.rsplit("/", 1)[-1]]
+        if method == "GET" and path == "/pulls/100":
+            return self.active
+        if method == "GET" and path.startswith("/pulls/"):
+            return next(p for p in self.sources if p["number"] == int(path.rsplit("/", 1)[-1]))
+        if method == "POST" and path == "/git/trees":
+            return {"sha": self.tree}
+        if method == "POST" and path == "/git/commits":
+            self.commits[self.spec_commit] = {"message": body["message"], "tree": {"sha": body["tree"]},
+                                              "parents": [{"sha": s} for s in body["parents"]]}
+            return {"sha": self.spec_commit}
+        if method == "POST" and path == "/git/refs":
+            name = body["ref"].removeprefix("refs/heads/")
+            if name in self.refs:
+                raise AssertionError("speculative ref overwritten")
+            self.refs[name] = body["sha"]
+            return {}
+        raise AssertionError((method, path))
+
+    def store(self):
+        self.refs[batch.speculation_ref(self.predicted)] = self.spec_commit
+        self.commits[self.spec_commit] = {"message": batch.speculation_message(self.record),
+                                           "tree": {"sha": self.tree},
+                                           "parents": [{"sha": s} for s in [self.predicted] + [m[1] for m in self.data["members"]]]}
+
+    def merged(self):
+        self.store()
+        self.active.update(state="closed", merged=True, merge_commit_sha=self.actual)
+        self.q.main_sha.return_value = self.actual
+        return batch.manifest(self.actual, self.data["members"])
+
+    @patch.object(batch, "group_ci", return_value="busy")
+    @patch.object(batch, "eligible", return_value=True)
+    @patch.object(batch, "expected_tree")
+    @patch.object(batch, "speculative_candidates")
+    def test_prepare_and_restart_never_relaunch_speculative_ci(self, candidates, expected, eligible, ci):
+        expected.return_value = self.root
+        candidates.return_value = (self.data, self.sources, [{"path": "docs/x.md"}])
+        batch.prepare_speculation(self.q, self.active, self.sources, "owner", 4)
+        self.assertEqual(self.refs, {batch.speculation_ref(self.predicted): self.spec_commit})
+        self.assertEqual(ci.call_count, 2)
+        self.assertTrue(all(c.args[2] == "ci.yml" for c in ci.call_args_list))
+        self.assertEqual([c.args[1]["number"] for c in ci.call_args_list], [3, 4])
+        batch.prepare_speculation(self.q, self.active, self.sources, "owner", 4)
+        self.assertEqual(ci.call_count, 2)
+        self.assertEqual(candidates.call_count, 1)
+        self.assertFalse(any(c.args[:2] == ("POST", "/pulls") for c in self.q.api.call_args_list))
+
+    @patch.object(batch, "group_ci")
+    def test_source_ci_starts_only_newest_held_run_and_never_retries_red(self, ci):
+        src = self.sources[0]
+        self.q.ci_state.return_value = "held"
+        self.q.relevant_runs = lambda runs, sha, ref: runs
+        self.q.ci_runs.return_value = [
+            {"id": 11, "created_at": "2026-12-16T04:30:00Z", "event": "pull_request",
+             "conclusion": "action_required"},
+            {"id": 12, "created_at": "2026-12-16T04:31:00Z", "event": "pull_request",
+             "conclusion": "action_required"},
+        ]
+        original = self.q.api.side_effect
+        self.q.api.side_effect = lambda method, path, body=None: (
+            {} if (method, path) == ("POST", "/actions/runs/12/approve")
+            else original(method, path, body))
+        self.assertTrue(batch.speculative_source_ci(self.q, src))
+        self.q.api.assert_any_call("POST", "/actions/runs/12/approve")
+        self.assertFalse(any(c.args[:2] == ("POST", "/actions/runs/11/approve")
+                             for c in self.q.api.call_args_list))
+        for state in ("pending", "success", "failed"):
+            self.q.ci_state.return_value = state
+            self.assertFalse(batch.speculative_source_ci(self.q, src))
+        ci.assert_not_called()
+
+    @patch.object(batch, "group_ci")
+    @patch.object(batch, "eligible", return_value=True)
+    @patch.object(batch, "expected_tree")
+    @patch.object(batch, "speculative_candidates")
+    def test_changed_source_before_persist_never_starts_ci(self, candidates, expected, eligible, ci):
+        expected.return_value = self.root
+        candidates.return_value = (self.data, self.sources, [{"path": "docs/x.md"}])
+        self.sources[0]["head"]["sha"] = OLD
+        batch.prepare_speculation(self.q, self.active, self.sources, "owner", 4)
+        self.assertEqual(self.refs, {})
+        ci.assert_not_called()
+
+    @patch.object(batch, "member_changes")
+    def test_predicts_ordered_successor_using_existing_limits(self, changes):
+        changes.side_effect = lambda q, pr, owner, base, cache, **kw: [
+            {"path": f"docs/{pr['number']}.md", "mode": "100644", "type": "blob", "sha": A}]
+        prepared = batch.speculative_candidates(self.q, self.sources, "owner",
+                                                 self.predecessor, self.predicted, 4)
+        self.assertEqual(prepared[0], self.data)
+        self.assertEqual([x["path"] for x in prepared[2]], ["docs/3.md", "docs/4.md"])
+        self.assertTrue(all(c.args[3] == self.predicted and c.kwargs["preparing"]
+                            for c in changes.call_args_list))
+
+    def test_successful_prediction_requires_exact_predecessor_and_tree(self):
+        data = self.merged()
+        self.assertTrue(batch.equivalent_speculation(self.q, data, self.tree))
+        self.assertFalse(batch.equivalent_speculation(self.q, data, OLD))
+
+    def test_predecessor_failure_never_promotes(self):
+        data = self.merged()
+        self.active["merged"] = False
+        self.assertFalse(batch.equivalent_speculation(self.q, data, self.tree))
+        self.active["merged"] = True
+        self.active["merge_commit_sha"] = OLD
+        self.assertFalse(batch.equivalent_speculation(self.q, data, self.tree))
+
+    def test_changed_heads_order_main_and_policy_invalidate(self):
+        data = self.merged()
+        self.assertFalse(batch.equivalent_speculation(self.q, batch.manifest(self.actual, [[3, OLD], self.data["members"][1]]), self.tree))
+        self.assertFalse(batch.equivalent_speculation(self.q, batch.manifest(self.actual, list(reversed(self.data["members"]))), self.tree))
+        self.commits[self.actual]["tree"]["sha"] = OLD
+        self.assertFalse(batch.equivalent_speculation(self.q, data, self.tree))
+        self.commits[self.actual]["tree"]["sha"] = self.root
+        self.commits[self.actual]["parents"][0]["sha"] = OLD
+        self.assertFalse(batch.equivalent_speculation(self.q, data, self.tree))
+        self.commits[self.actual]["parents"][0]["sha"] = BASE
+        self.rules.append({"type": "required_linear_history"})
+        self.assertFalse(batch.equivalent_speculation(self.q, data, self.tree))
+
+    @patch.object(batch, "member_changes")
+    def test_speculation_does_not_skip_factory_or_incompatible_prefix(self, changes):
+        self.sources[0]["head"]["ref"] = "legal-factory/publish/fr-a"
+        self.assertIsNone(batch.speculative_candidates(self.q, self.sources, "owner", self.predecessor, self.predicted, 4))
+        changes.assert_not_called()
+        self.sources[0]["head"]["ref"] = "research/c"
+        changes.side_effect = batch.Ineligible("conflict")
+        self.assertIsNone(batch.speculative_candidates(self.q, self.sources, "owner", self.predecessor, self.predicted, 4))
+        self.assertEqual(changes.call_count, 1)
+
+    @patch.object(batch, "prepare_speculation", side_effect=RuntimeError("transient"))
+    def test_optional_failure_does_not_repeat_or_stop_worker(self, prepare):
+        with patch.object(batch, "_speculation_attempt", None):
+            batch.maybe_speculate(self.q, self.active, self.sources, "owner", 4)
+            batch.maybe_speculate(self.q, self.active, self.sources, "owner", 4)
+        self.assertEqual(prepare.call_count, 1)
+
+    @patch.object(batch, "prepare_speculation")
+    def test_speculation_reconsiders_new_arrivals_but_is_bounded(self, prepare):
+        with patch.object(batch, "_speculation_attempt", None):
+            batch.maybe_speculate(self.q, self.active, self.sources[:1], "owner", 4)
+            prepare.assert_not_called()
+            batch.maybe_speculate(self.q, self.active, self.sources, "owner", 4)
+            batch.maybe_speculate(self.q, self.active, self.sources, "owner", 4)
+            self.assertEqual(prepare.call_count, 1)
+            changed = self.sources + [source(5, OLD)]
+            batch.maybe_speculate(self.q, self.active, changed, "owner", 4)
+            self.assertEqual(prepare.call_count, 2)
+            batch.maybe_speculate(self.q, self.active, changed + [source(6, BASE)], "owner", 4)
+            self.assertEqual(prepare.call_count, 2)
+
+    @patch.object(batch, "prepare_speculation")
+    def test_factory_prefix_does_not_consume_speculative_attempt(self, prepare):
+        with patch.object(batch, "_speculation_attempt", None):
+            self.sources[0]["head"]["ref"] = "legal-factory/publish/fr-a"
+            batch.maybe_speculate(self.q, self.active, self.sources, "owner", 4)
+            self.assertIsNone(batch._speculation_attempt)
+            prepare.assert_not_called()
+            self.sources[0]["head"]["ref"] = "research/c"
+            batch.maybe_speculate(self.q, self.active, self.sources, "owner", 4)
+            prepare.assert_called_once()
+
+    def test_bounded_pipeline_timing_model(self):
+        # Measured 271 s source CI on PR 504/run 49720323849, reused as a
+        # representative duration for both stages (not a measured group run).
+        source_wait, combined_wait, batches = 271, 271, 4
+        sequential = batches * (source_wait + combined_wait)
+        pipelined = source_wait + combined_wait + (batches - 1) * (max(source_wait, combined_wait))
+        self.assertEqual((sequential, pipelined), (2168, 1355))
+        # Already-green sources: no speculative CI speedup is claimed.
+        self.assertEqual(batches * combined_wait, combined_wait + (batches - 1) * max(0, combined_wait))
 
 
 if __name__ == "__main__":

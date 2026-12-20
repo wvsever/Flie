@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-0b282307-282f-4da5-b428-b11ae03f133b",
   "kind": "obligation",
   "title": "Personal data must be processed lawfully, fairly and transparently, for specified purposes, limited to what is necessary, kept accurate, kept identifiable no longer than necessary and secured; the controller must be able to demonstrate compliance (GDPR art. 5)",
@@ -160,7 +160,8 @@
     "The Belgian law of 30 July 2018 on the protection of natural persons with regard to the processing of personal data (archived as privacy-act-2018) and any Belgian employment-specific rules, such as collective agreements on camera surveillance or monitoring, were not read for this proposition.",
     "Each company that runs Flie is the controller of its workers', clients' and subcontractors' personal data; the Flie project runs no hosted service. Hosting, identity and storage providers chosen by the company are normally its processors; this was not assessed for any provider.",
     "For Flie this underpins per-category retention periods with automatic deletion, no continuous location tracking and minimal worker screens; the concrete retention periods come from other laws and the company's own choices.",
-    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
+    "LR5 improvement 2026-12-16 (Opus): split into seven successors, one per art. 5(1) principle and one for art. 5(2) accountability, after two blind Opus initial reviews (run-lr5-opus-w7-c961-a and -b). The successors also add the second limb of art. 5(1)(d) (erase or rectify inaccurate data without delay), keep recital 39 as an interpretive limitation instead of a condition, and state the art. 2 scope and exclusions, the art. 23 restriction option and the application date. This record keeps its text and history and is no longer the operative record."
   ],
   "secondOpinions": [
     {
@@ -170,14 +171,18 @@
       "report": "docs/legal-knowledge/research-results/p1-056-060-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-5a30188b-8bc3-42d2-917c-918d4c67b5fd",
-    "propositionSha256": "1301aa671fc12230fb9dba5dac1fb21e5b277c2c54af3e0008140ebc538e966f",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: art. 5 and recital 39 read in the saved Dutch text of Regulation (EU) 2016/679; the principles, the accountability duty and the archiving exception match, and the recital is marked as an aid. It applies to a company processing worker data in Flie."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the six principles of GDPR art. 5(1) and the separate accountability duty of art. 5(2); two blind Opus initial reviews (run-lr5-opus-w7-c961-a and -b, 16 December 2026) found each principle a separately enforceable requirement with its own exceptions (the art. 89(1) derogations attach only to points (b) and (e)). Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-c6d4630d-a066-4a3b-885a-4788c7a16f6a",
+      "lk-4eadd8e8-687a-44ec-9eea-b972cf108736",
+      "lk-3310b06b-7109-4b03-925e-7d3e5a7a20df",
+      "lk-8bae30ba-b60b-4f3e-b2a9-303e080e4e52",
+      "lk-77007c8a-a447-4f7b-ad95-add64891b38d",
+      "lk-55311b3e-1843-4601-8e50-ead647ff2537",
+      "lk-873d5a12-1e3d-4425-ac3e-c8887366f817"
+    ]
   }
 }

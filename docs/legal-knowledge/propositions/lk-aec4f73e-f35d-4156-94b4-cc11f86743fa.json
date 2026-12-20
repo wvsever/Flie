@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-aec4f73e-f35d-4156-94b4-cc11f86743fa",
   "kind": "obligation",
   "title": "VLAREM II arts. 5.6.1.2.4 § 5, 5.6.1.2.5 § 7, 5.17.4.2.4 § 5 and 5.17.4.2.5 § 8 (underground tanks, versions from 1 January 2025): tanks buried directly in the ground are covered with a layer of earth, sand or other suitable inert material at least 50 cm thick, and measures prevent vehicles from driving over, or loads being stored above, the tanks or the pit, unless they are protected by a non-combustible floor of sufficient strength",
@@ -123,6 +123,7 @@
     "Chapter 5.6 covers classified storage of flammable liquids (rubric 6.4) and section 5.17.4 classified stores of dangerous liquids (rubric 17, groups 1-3 defined in art. 1.1.2); which regime applies to a given depot tank depends on its classification and CLP labelling (see lk-0790c314-d81f-4c19-b221-5fb807f4d6c4) and was not verified; the environmental permit may set other or additional conditions.",
     "Directly relevant to groundworks and paving around an existing buried tank: the text does not say who designs the protective floor or what 'sufficient strength' means. Existing tanks (arts. 5.6.1.2.11 and 5.17.4.2.11) are exempt from the construction and installation rules.",
     "For private heating-oil tanks below 5,000 kg, art. 6.5.3.1 § 3 sets a separate rule (top of the tank at least 0.50 m below ground level).",
+    "LR5 improvement 2026-12-15: split into lk-f0bab40c-1cd2-46bd-b96a-27de47702343 (rubric 6.4 cover), lk-dcb5f8c8-1716-418f-b6a8-b853e2b5feb7 (rubric 6.4 vehicles and loads), lk-57c2dea0-9b94-479c-b9d7-76c8df163f2f (rubric 17 cover) and lk-9f4584f6-d7a7-471c-b0b3-cdfb697b5a93 (rubric 17 motor vehicles and loads). Correction: section 5.6.1 says 'voertuigen' (any vehicle), section 5.17.4 'motorvoertuigen' (motor vehicles). The successors add the transitional exemptions for existing tanks and for tanks first classified from 1 June 2015 (arts. 5.6.1.2.11-12 and 5.17.4.2.11-12), the transport exclusion and the replacement rule. This record is kept as history and is no longer the current statement.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "secondOpinions": [
@@ -133,14 +134,15 @@
       "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "dfcfec86deceea73fd88d805b800b2517151b0eb2d8449102042868a848b2081",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: arts. 5.6.1.2.4 § 5, 5.6.1.2.5 § 7, 5.17.4.2.4 § 5 and 5.17.4.2.5 § 8 (from 1 January 2025) were read and match. They apply to a company operating classified underground tanks and to groundworks over them."
-  }
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining two duties (the 50 cm cover for directly buried tanks and the measures against traffic and loads over buried tanks or a pit) from two separately scoped regimes (section 5.6.1, rubric 6.4, and section 5.17.4, rubric 17), and hiding that section 5.17.4 restricts only motor vehicles; two blind Opus initial reviews (run-lr5-opus-w6-4a7d-a and -b, package lp-4a7da34aa2de597f181fbe70) found it should be split. Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-f0bab40c-1cd2-46bd-b96a-27de47702343",
+      "lk-dcb5f8c8-1716-418f-b6a8-b853e2b5feb7",
+      "lk-57c2dea0-9b94-479c-b9d7-76c8df163f2f",
+      "lk-9f4584f6-d7a7-471c-b0b3-cdfb697b5a93"
+    ]
+  },
+  "review": null
 }

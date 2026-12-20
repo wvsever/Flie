@@ -1,0 +1,489 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ffc1448fd17d8fe4be271e22",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w7-ffc1-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "6a06c1119add1f91db77a0e15ac57f52729457b6",
+  "startedAt": "2026-12-16T00:15:05Z",
+  "completedAt": "2026-12-16T00:17:39Z",
+  "assigned": [
+    "lk-0ad454e1-c9fc-4ed1-85db-21bbc30f5b48",
+    "lk-0e7bd236-9ef8-4412-b086-0ee2765d4a12",
+    "lk-16dc3810-a96d-4289-b17c-1d82ea145608",
+    "lk-4dc44abd-3c08-42b0-8132-5d2065b715b3",
+    "lk-53074c95-58c2-4970-970c-8e5bb341ef64",
+    "lk-73a58596-6c29-4f6e-86e2-2560537d7ab7",
+    "lk-79a455e3-dc0d-4c75-9c13-96a653825e52",
+    "lk-8306a325-c983-4b9a-99d7-83de15fec9d4",
+    "lk-8358b731-31ee-4504-bbce-3f9c6daf4210",
+    "lk-953caae6-39e6-4933-a536-a3f703db20ad"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0ad454e1-c9fc-4ed1-85db-21bbc30f5b48",
+      "inputSha256": "a7d6cfbabf08b472a6bb273d2e7c0ac19cf972af65264eabc87e7f15107eb7eb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. 5 first paragraph is a closed list ('Mogen enkel uitgesloten worden') of eleven permitted exclusions; the action refers to 'legally permitted exclusions' without naming the list, so the record is not self-contained. Only item 3 is captured elsewhere in this package.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that only the exclusions listed in art. 5, first paragraph, 1\u00b0 to 11\u00b0, plus those added by royal decree and those of the Insurance Act of 4 April 2014 may be excluded from the art. 3 cover; link per-item records where they exist."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b0700d21ca9adac7f4d0f627",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f7017abbd18c125a0c5a22c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b7222e5753448f40383e695b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decrees implementing the Act of 9 May 2019 (four listed by Justel; not archived)",
+        "Insurance Act of 4 April 2014 (exclusions referred to in art. 5, third paragraph; not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "a7d6cfbabf08b472a6bb273d2e7c0ac19cf972af65264eabc87e7f15107eb7eb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 5 limits the content of the compulsory art. 3 policy, which binds a construction company that provides immaterial construction services within art. 2, 4\u00b0.",
+        "blind": true
+      },
+      "notes": "Quotes match the consolidated Justel text (update to 21-03-2024); art. 5 unchanged by the 2024 and 2026 amending acts. Royal-decree exclusions and 2014 Act exclusions remain unknown."
+    },
+    {
+      "propositionId": "lk-0e7bd236-9ef8-4412-b086-0ee2765d4a12",
+      "inputSha256": "a02b307e13d037ec64f9ffa744a026c6c8cd0042e8a9657eef38254455c87a0d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/evidence/1",
+          "explanation": "Art. 40 of the Act of 22 July 2026 inserting Book 7 in the Civil Code (published 23 September 2026, in force 1 September 2027 under its art. 50) replaces 'de artikelen 1792 en 2270' in art. 3 by 'artikel 7.4.57'; Justel lists this amendment but the archived consolidation is only updated to 21-03-2024. The quoted cross-reference is current today but has a known end date; art. 49 of the 2026 Act keeps the old rules for earlier juridical acts and facts.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add versionEnd 2027-08-31 to the evidence for the 1792/2270 wording, or a limitation noting that from 1 September 2027 the excluded ten-year liability is that of Civil Code art. 7.4.57 (transitional art. 49 of the Act of 22 July 2026)."
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 9 expressly derogates from art. 3 for professionals acting as public officials whose liability is covered by the authority, and art. 2, 1\u00b0 to 4\u00b0 confine the duty to intellectual or mainly immaterial services for immovable works in Belgium and exclude in-house services of an executing contractor, its group or temporary association members. The exceptions list names only the ten-year liability carve-out; the limitation flags art. 2 only generically.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the art. 9 public-official derogation as a linked exception and add a condition that the services relate to immovable works executed in Belgium, noting the art. 2, 4\u00b0 in-house exclusion as a negative scenario."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c893744171e5782bdb819d14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70697d083d4a9c116082506a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f7017abbd18c125a0c5a22c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decrees implementing the Act of 9 May 2019 (four listed by Justel; not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "a02b307e13d037ec64f9ffa744a026c6c8cd0042e8a9657eef38254455c87a0d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that provides independent design, coordination or other immaterial services for third parties falls within art. 2, 4\u00b0 and art. 3; in-house services for its own execution do not.",
+        "blind": true
+      },
+      "notes": "Text verified against archived consolidated act and the archived Act of 22 July 2026 (Book 7)."
+    },
+    {
+      "propositionId": "lk-16dc3810-a96d-4289-b17c-1d82ea145608",
+      "inputSha256": "859010403325a65d4e85385f1c60b2ab33f783edbd3b72e7ef54c3833ccf390d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "'In dit geval is de verzekeringnemer, behoudens andersluidend beding, steeds verzekerd' is a default consequence of choosing a global policy (the policyholder is insured unless otherwise agreed), not an exception to the permission. Art. 3, third paragraph, also lets the employer use the art. 8 global policy for itself or its employee.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Move the sentence to a consequence or condition ('the policyholder is always insured unless the policy provides otherwise') and add a link to art. 3, third paragraph."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dcd339282cd53a018258d208",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb5ccf567c763a8aab1a16c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a04e18598b0c42384496a347",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decrees implementing the Act of 9 May 2019 (four listed by Justel; not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "859010403325a65d4e85385f1c60b2ab33f783edbd3b72e7ef54c3833ccf390d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that is policyholder or an insurance-obligated service provider on a given worksite can rely on an art. 8 global policy.",
+        "blind": true
+      },
+      "notes": "Accurate restatement of art. 8, second paragraph; art. 8 unchanged in the consolidation."
+    },
+    {
+      "propositionId": "lk-4dc44abd-3c08-42b0-8132-5d2065b715b3",
+      "inputSha256": "5d83dcb5ec0c152116fff9fda511b43bd1e067de060b207747bcd7c317949b07",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "Since 1 September 2026 Book I of the new Criminal Code (Act of 29 February 2024, art. 78 \u00a71, 9\u00b0 and second paragraph) reads a special-law fine with a maximum above EUR 25 as a level-1 penalty, with the special-law minimum and maximum multiplied by 8 for facts after its entry into force (opdeciemen for earlier facts), and \u00a76 forbids a heavier penalty than the special law provides. The quantity correctly gives the special-law range and asks to verify surcharges, but does not name this conversion.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation: for facts from 1 September 2026 the penalty is read as level 1 with the EUR 26-10,000 range multiplied by 8 (Criminal Code Book I art. 78); for earlier facts the opdeciemen at the time of the facts apply. Keep architects (art. 16, criminal or administrative fine) out of scope."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-893d9d1ad9451b3191a4c9f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5546674b7bfa8a1a76c7b8d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1bfecd6ae9e1585825b27295",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "5d83dcb5ec0c152116fff9fda511b43bd1e067de060b207747bcd7c317949b07",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company acting as 'other service provider in the construction sector' (art. 2, 4\u00b0) is exposed to the art. 15 \u00a75 penalty.",
+        "blind": true
+      },
+      "notes": "Art. 15 \u00a75 unchanged by the 2024 amending act; actor correctly excludes architects (art. 16)."
+    },
+    {
+      "propositionId": "lk-53074c95-58c2-4970-970c-8e5bb341ef64",
+      "inputSha256": "ff420df4e68b41e8f2f385439af52520f20756be219da8fb224d57184d30db73",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "Art. 33 brings chapter 11 (art. 23) into force retroactively on 1 July 2018; the archived consolidated Act of 31 May 2017 shows art. 2, 8\u00b0 with that date and no later change (the Book 7 Act of 22 July 2026 amends arts 3 and 7, not art. 2). The record cites only the amending provision and gives no timing.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add timing 'in force from 1 July 2018 (art. 33)' and cite the consolidated art. 2, 8\u00b0 of the Act of 31 May 2017 (ten-year-liability-insurance-act-2017) as primary evidence, noting its use in art. 3 of that Act."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1ab08ef04c7d6548a44cd2fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71fc3fb29a19b406453f8ee0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-298eb01129cc73b233636f84",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ff420df4e68b41e8f2f385439af52520f20756be219da8fb224d57184d30db73",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The definition delimits the compulsory ten-year liability insurance of contractors for housing works, which binds Belgian construction contractors.",
+        "blind": true
+      },
+      "notes": "Definition wording verified in both the amending act and the consolidated 2017 Act."
+    },
+    {
+      "propositionId": "lk-73a58596-6c29-4f6e-86e2-2560537d7ab7",
+      "inputSha256": "662eeb31ecf92c919c2fc85ae4a6c10e9602c605652805fe157617e2a279756a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "passages": [
+        {
+          "passageId": "p-9b8a1f94c3eaeebbcd536811",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a04e18598b0c42384496a347",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b5a14f1f0db0017e80fc5e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decrees implementing the Act of 9 May 2019 (four listed by Justel; not archived); any royal decree setting additional acceptance conditions under art. 10 \u00a72 is unknown"
+      ],
+      "attestation": {
+        "propositionSha256": "662eeb31ecf92c919c2fc85ae4a6c10e9602c605652805fe157617e2a279756a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company subject to the art. 3 insurance duty that is refused cover by three insurers may use this route.",
+        "blind": true
+      },
+      "notes": "Accurate; 'at least three' and the King's power to add conditions correctly stated; implementing conditions unknown.",
+      "findings": []
+    },
+    {
+      "propositionId": "lk-79a455e3-dc0d-4c75-9c13-96a653825e52",
+      "inputSha256": "0a6a968ba64d006dc7a3b4488d8d594d363a3a65b721b5bda9d194fcddf28f63",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Art. 15 sits in chapter 6 and concerns officials appointed by the King for infringements by surveyors, safety and health coordinators and other service providers; for architects art. 17 \u00a72 sets thirty days with other delivery modes. The actor does not say this, so the title could be read as covering all professionals.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the actor as officials appointed by the King under art. 15 \u00a71 and add that it concerns infringements by surveyors, safety and health coordinators and other service providers, not architects (art. 17 \u00a72: thirty days)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-893d9d1ad9451b3191a4c9f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5546674b7bfa8a1a76c7b8d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1bfecd6ae9e1585825b27295",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0a6a968ba64d006dc7a3b4488d8d594d363a3a65b721b5bda9d194fcddf28f63",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Procedural safeguard for a construction company that is an 'other service provider' charged with an infringement; low product relevance.",
+        "blind": true
+      },
+      "notes": "Fifteen days and registered delivery accurately stated."
+    },
+    {
+      "propositionId": "lk-8306a325-c983-4b9a-99d7-83de15fec9d4",
+      "inputSha256": "a7f19deb07afe26f130d77edbd01c7fd2943820c2c865b9e47af844646d8abf3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 5, 3\u00b0 lists three included cases with 'daaronder begrepen'; the record omits a) (consequences of failing to conclude or maintain an insurance contract or to lodge a surety) and files the inclusions b) and c) as conditions, although they are non-exhaustive examples, not prerequisites.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Add 3\u00b0 a) and state the three items as included examples of the permitted exclusion, not as conditions."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b0700d21ca9adac7f4d0f627",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f7017abbd18c125a0c5a22c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b7222e5753448f40383e695b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decrees implementing the Act of 9 May 2019 (four listed by Justel; not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "a7f19deb07afe26f130d77edbd01c7fd2943820c2c865b9e47af844646d8abf3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Concerns the compulsory policy of a construction company providing immaterial construction services within art. 2, 4\u00b0.",
+        "blind": true
+      },
+      "notes": "Core statement accurate."
+    },
+    {
+      "propositionId": "lk-8358b731-31ee-4504-bbce-3f9c6daf4210",
+      "inputSha256": "84304c43817131b000910c8b2e9d48b6c27cfb51cfa1be7d8bd89db788912d36",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Later amendments have their own dates (Act of 9 February 2024: arts 16, 19, 19/1-19/5 from 31 March 2024; Act of 22 July 2026: art. 3 from 1 September 2027) and art. 32 ties application to contracts concluded from the respective entry-into-force dates. The record correctly states art. 33 but could mislead if used as the commencement of the current text.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation listing the later amendment dates and summarising art. 32 (applies to contracts concluded from entry into force and to existing contracts covering service contracts concluded after it; insurers adapt at modification or renewal)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0009584c04967a8b5aef8a0b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24d3860568eda151a45c8b84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8ab0e063341233e5b6b1bb3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "84304c43817131b000910c8b2e9d48b6c27cfb51cfa1be7d8bd89db788912d36",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Entry into force of a construction-sector insurance regime relevant to companies providing immaterial construction services.",
+        "blind": true
+      },
+      "notes": "Art. 33 dates verified; chapter 11 retroactive to 1 July 2018."
+    },
+    {
+      "propositionId": "lk-953caae6-39e6-4933-a536-a3f703db20ad",
+      "inputSha256": "bd329b0df79e8e418161380f02d1a93a200b8caa01e2bb966f0da745986ccac5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "passages": [
+        {
+          "passageId": "p-a04e18598b0c42384496a347",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dcd339282cd53a018258d208",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b8a1f94c3eaeebbcd536811",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "bd329b0df79e8e418161380f02d1a93a200b8caa01e2bb966f0da745986ccac5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Correct statement of art. 9, first paragraph, but it concerns professionals acting as public officials, not a private construction company.",
+        "blind": true
+      },
+      "notes": "Accurate; the government's liability absent insurance (second paragraph) is a separate rule.",
+      "findings": []
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.8,
+      "detail": "run once by the orchestrator at 6a06c1119add1f91db77a0e15ac57f52729457b6 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.7,
+      "detail": "run once by the orchestrator at 6a06c1119add1f91db77a0e15ac57f52729457b6 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 19
+  }
+}

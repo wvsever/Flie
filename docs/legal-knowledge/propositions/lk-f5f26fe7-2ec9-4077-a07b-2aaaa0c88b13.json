@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-f5f26fe7-2ec9-4077-a07b-2aaaa0c88b13",
   "kind": "deadline",
   "title": "Brussels gas technical regulation 2018, arts. 144 and 146 § 1: unless it justifies an emergency, the distribution system operator informs the network user and its supplier as soon as possible and at least five days in advance of the start and probable duration of a planned interruption; the operator may suspend access in whole or in part, among other cases, in an emergency, when safety or the network is threatened (notably when the works under arts. 123 and 124 are not done in time), when the user's offtake exceeds its connection capacity, or when it finds illicit gas offtake or tampering with the meter or other connection equipment",
@@ -103,6 +103,7 @@
     "PDF extraction marked EXTRACTED_WITH_GAPS; page footers such as '119 / 169 05/12/2018' and section headings are interleaved in the extracted text and were left out of the quotations.",
     "Only grounds 2°, 3°, 4° and 6° of the ten listed in art. 146 § 1 are quoted (9° and 10° are in the next passage, p-4d3f8dba2cb8d52008de7139); the others concern the access contract, financial obligations, the supply contract, cases provided in the technical regulation, the MIG and the absence of a supplier. The same paragraph adds that access is suspended only for the time strictly needed to regularise the situation.",
     "Art. 144 does not say whether the five days are calendar or working days; art. 3 of the gas regulation (p-aefa8480ae2336a4e75e1d0a, not cited) provides that, unless stated otherwise, periods in days are expressed in working days, so working days is the likely reading, but how art. 3's start rule applies to a notice given in advance was not settled.",
+    "LR5 improvement 2026-12-16: split into lk-f94fd352-4af9-4220-8fc2-b226e30a2b37 (art. 144, planned-interruption notice) and lk-2bb10196-64b5-4378-b1ee-41bcf5bd7fe4 (art. 146 § 1, suspension of access) after both blind Opus initial reviews of package lp-874112277439f9c54183729c (run-lr5-opus-w20-8741-a and -b) found the record compound (ATOMICITY). Both successors are bounded to 31 December 2026 because Brugel decision 414 renumbers the rules as arts. 4.28 and 4.30 from 1 January 2027.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "secondOpinions": [
@@ -113,14 +114,13 @@
       "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "b0768ec8424094eaa2341c7badfa50e851cc94314db20cd7151fd0d3ec2da1d8",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Re-checked by Opus after merging later corrections (first decided by Fable): main's limitations were checked: art. 146 § 1 lists ten grounds, and art. 3 of the gas regulation counts periods in working days unless stated otherwise; the five days' notice and quoted suspension grounds still match. Operator regulation approved by the regulator, not a statute."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record of art. 144 (notice of a planned interruption) and art. 146 § 1 (suspension of access) of the 2018 gas technical regulation; split into one successor per rule.",
+    "successorIds": [
+      "lk-f94fd352-4af9-4220-8fc2-b226e30a2b37",
+      "lk-2bb10196-64b5-4378-b1ee-41bcf5bd7fe4"
+    ]
   }
 }

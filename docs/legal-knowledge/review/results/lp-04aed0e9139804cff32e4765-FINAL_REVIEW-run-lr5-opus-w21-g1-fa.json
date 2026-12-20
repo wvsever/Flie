@@ -1,0 +1,572 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-04aed0e9139804cff32e4765",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w21-g1-fa",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "e965518c01474d920a262622a53b622103ebd78e",
+  "startedAt": "2026-12-16T21:53:51Z",
+  "completedAt": "2026-12-16T21:56:28Z",
+  "assigned": [
+    "lk-690f254e-cdec-424f-aa1d-c1a61849b3f5",
+    "lk-944c1352-d9b8-4010-977c-fce0a8ebe086",
+    "lk-ea6567a9-d93c-44e8-9111-2b61635fc5bf",
+    "lk-6690c8fa-1994-48f7-abd7-74be22a8134f",
+    "lk-d22378bb-cc9b-4783-9e04-b51919e8763d",
+    "lk-c20d0686-24cb-421b-9c76-8a520382fdf7",
+    "lk-f917b531-6442-4c6f-a007-c8a25908ba22",
+    "lk-e89f4232-c7f8-4d2d-b328-593159a9bf43",
+    "lk-14b85e41-31ef-49e9-80cd-d3f2529c6d4a",
+    "lk-c13240a5-bc6e-4839-8d61-713637ed4d37"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-690f254e-cdec-424f-aa1d-c1a61849b3f5",
+      "inputSha256": "881e7b73eb0b3759e72497b884597cecc513557a38cec937ae063cc64f910472",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The action says elements 1 to 5, 8 and 9 are required 'in every case', but element 5 is the EPB proposal 'dat eventueel wordt geëist', which the record's own second condition correctly limits to cases where the 2 May 2013 Brussels Air, Climate and Energy Code requires one.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Say 'elements 1 to 4, 8 and 9 in every case, element 5 where an EPB proposal is required, element 6 where an appropriate assessment is required and element 7 according to the project's characteristics'.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/4",
+          "explanation": "The limitation puts chapter IIIter at arts. 197/15 to 197/22 and says art. 197/19 is not in the extracted passages. In the archived consolidation chapter IIIter covers only arts. 197/19 to 197/22 (arts. 197/15 to 197/18 are section III of chapter IIIbis). Art. 197/19 is archived: § 2 applies chapter III of title IV, which contains arts. 175/15 to 175/17, to those applications unless chapter IIIter expressly provides otherwise. Arts. 197/20 to 197/22 remove the advisory consultations and the special publicity for the 1° to 3° applications, but they do not remove the impact-report duty. The effect therefore does not 'stay unknown'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Correct the article range to 197/19 to 197/22. State that under art. 197/19 § 2 the impact-report duty continues to apply to renewable-only applications covered by annex B, because chapter IIIter sets no derogation from it.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f7e96d9b8bc4728a3abe8db6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6cdfd03d113dd56f0741a8c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43dfc1cd6c442368cb33d0c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f073a4c4e5acbc039aa5e86",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-94306c5774933b0c6503dfae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d1af81072f7a12b6fe5693c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f48f3c2f1b6257a58dd0d3fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9be592589690f944d17368e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French text of the Brussels Planning Code (CoBAT), not archived",
+        "Government decree of 9 July 2026 (BESL 2026-07-09/28), amending act, not archived separately"
+      ],
+      "attestation": {
+        "propositionSha256": "881e7b73eb0b3759e72497b884597cecc513557a38cec937ae063cc64f910472",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels planning, archaeological-find and enforcement rules that apply to permit applicants, permit holders and contractors on Brussels building sites.",
+        "blind": true
+      },
+      "notes": "Art. 175/16 first paragraph with art. 175/15 scope verified verbatim; nine elements, Government power, art. 175/17 completeness check and art. 300, 18° offence correct; chapter IIIter (art. 197/19 § 2) leaves the duty intact. No other ACTIVE record states the rule (lk-3c93ce18 is SPLIT)."
+    },
+    {
+      "propositionId": "lk-944c1352-d9b8-4010-977c-fce0a8ebe086",
+      "inputSha256": "5f5829afd2850bb74953592f56054b38eb441e8559c8f24e001d91e16a7380cc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The paragraph count can be resolved from the archived Dutch text. Paragraph 1 contains the introduction and elements 1° to 9°, paragraph 2 the Government's power, paragraph 3 the scoping request and its deadlines, and paragraph 4 the rule that the opinion does not prevent later requests for additional information. The renewable-energy derogation 'in afwijking van het vierde lid' therefore derogates from the later-information rule (stated in the third timing item), not from the scoping-request paragraph. Following that derogation, for renewable-only projects the authority cannot widen the scope or level of detail of the information required as a result of the opinion. The exception text is a correct translation, but the limitation's reading and the unqualified third timing item could mislead.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Link the exception to the third timing item (later requests for additional information) and replace the uncertainty in the limitation with the paragraph count. Keep the French text as unchecked.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f7e96d9b8bc4728a3abe8db6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6cdfd03d113dd56f0741a8c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43dfc1cd6c442368cb33d0c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f073a4c4e5acbc039aa5e86",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-690f254e-cdec-424f-aa1d-c1a61849b3f5": "881e7b73eb0b3759e72497b884597cecc513557a38cec937ae063cc64f910472"
+      },
+      "unreadSources": [
+        "French text of the Brussels Planning Code (CoBAT), not archived",
+        "Government decree of 9 July 2026 (BESL 2026-07-09/28), amending act, not archived separately"
+      ],
+      "attestation": {
+        "propositionSha256": "5f5829afd2850bb74953592f56054b38eb441e8559c8f24e001d91e16a7380cc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels planning, archaeological-find and enforcement rules that apply to permit applicants, permit holders and contractors on Brussels building sites.",
+        "blind": true
+      },
+      "notes": "Scoping opinion, 30/45 days, fallback and 2026-08-20 renewable derogation (BESL 2026-07-09/28) verified; dependency on lk-690f254e bound."
+    },
+    {
+      "propositionId": "lk-ea6567a9-d93c-44e8-9111-2b61635fc5bf",
+      "inputSha256": "96c78056d99e398dcf8eb399f238fdae4c41bdb9e975d43250d511ed14da00cd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7847750ecea0de5632fed44c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c2065c1bcfce6a88fde53529",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-285c6a3bf0e9520ae1c7fbe7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d1af81072f7a12b6fe5693c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f48f3c2f1b6257a58dd0d3fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9be592589690f944d17368e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["French text of the Brussels Planning Code (CoBAT), not archived"],
+      "attestation": {
+        "propositionSha256": "96c78056d99e398dcf8eb399f238fdae4c41bdb9e975d43250d511ed14da00cd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels planning, archaeological-find and enforcement rules that apply to permit applicants, permit holders and contractors on Brussels building sites.",
+        "blind": true
+      },
+      "notes": "Art. 301 powers and house-search limit verified verbatim with amendment markers; art. 300, 17° correct; no active duplicate (lk-56d56cdb is SPLIT)."
+    },
+    {
+      "propositionId": "lk-6690c8fa-1994-48f7-abd7-74be22a8134f",
+      "inputSha256": "261e6bb4e1ddb6131fad015357a0213bfa442e7221ce5505f7892737ed45ca19",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/1/text",
+          "explanation": "The text sets no period for the summary proceedings action, and 'at any time' does not appear in art. 302. Saying 'at any time' adds a claim that the archived text does not contain.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Drop 'at any time', or say that art. 302 sets no time limit for the action.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c2065c1bcfce6a88fde53529",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-285c6a3bf0e9520ae1c7fbe7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4802489ed9797f53ca9bb29e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d1af81072f7a12b6fe5693c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f48f3c2f1b6257a58dd0d3fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9be592589690f944d17368e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-06b38a4961eb1cb911c05dfd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7847750ecea0de5632fed44c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-ea6567a9-d93c-44e8-9111-2b61635fc5bf": "96c78056d99e398dcf8eb399f238fdae4c41bdb9e975d43250d511ed14da00cd"
+      },
+      "unreadSources": ["French text of the Brussels Planning Code (CoBAT), not archived"],
+      "attestation": {
+        "propositionSha256": "261e6bb4e1ddb6131fad015357a0213bfa442e7221ce5505f7892737ed45ca19",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels planning, archaeological-find and enforcement rules that apply to permit applicants, permit holders and contractors on Brussels building sites.",
+        "blind": true
+      },
+      "notes": "Art. 302 stop order, confirmation on pain of lapse, ten-day service, summary proceedings, art. 303 sealing and art. 300, 16° and 17° verified; dependency on lk-ea6567a9 bound."
+    },
+    {
+      "propositionId": "lk-d22378bb-cc9b-4783-9e04-b51919e8763d",
+      "inputSha256": "c58bf7e57948b506a5b61bd26fb4ab4841991805d111c96c18bb553ed3587d99",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-76f59b1277de55795b53cbb9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eea72aef133e190c47573fc7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ff89f29eaa1adf0fb208f5f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6b0a1409dc6339dd6fad51e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e046f08c9b193c525444bec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a5ba7c3adb3bda19244ad5a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f155e2b972acac8cbb4fc2ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d1af81072f7a12b6fe5693c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f48f3c2f1b6257a58dd0d3fe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["French text of the Brussels Planning Code (CoBAT), not archived"],
+      "attestation": {
+        "propositionSha256": "c58bf7e57948b506a5b61bd26fb4ab4841991805d111c96c18bb553ed3587d99",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels planning, archaeological-find and enforcement rules that apply to permit applicants, permit holders and contractors on Brussels building sites.",
+        "blind": true
+      },
+      "notes": "Art. 246 § 1 first paragraph with art. 206, 5° and 9° definitions and art. 300, 11° verified; no active duplicate (lk-665cc7d6 is SPLIT)."
+    },
+    {
+      "propositionId": "lk-c20d0686-24cb-421b-9c76-8a520382fdf7",
+      "inputSha256": "4f0dc19d5b8a43f45fd81eeba71c89dbeaae8e9928dd770ae510533e5ff8be97",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-76f59b1277de55795b53cbb9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eea72aef133e190c47573fc7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ff89f29eaa1adf0fb208f5f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f155e2b972acac8cbb4fc2ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d1af81072f7a12b6fe5693c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f48f3c2f1b6257a58dd0d3fe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-d22378bb-cc9b-4783-9e04-b51919e8763d": "c58bf7e57948b506a5b61bd26fb4ab4841991805d111c96c18bb553ed3587d99"
+      },
+      "unreadSources": ["French text of the Brussels Planning Code (CoBAT), not archived"],
+      "attestation": {
+        "propositionSha256": "4f0dc19d5b8a43f45fd81eeba71c89dbeaae8e9928dd770ae510533e5ff8be97",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels planning, archaeological-find and enforcement rules that apply to permit applicants, permit holders and contractors on Brussels building sites.",
+        "blind": true
+      },
+      "notes": "Art. 246 § 1 second and third paragraphs verified: twenty-one working days since 2019-09-01 (ORD 2017-11-30/19 art. 203), suspension and five-day notice on pain of lapse; dependency on lk-d22378bb bound."
+    },
+    {
+      "propositionId": "lk-f917b531-6442-4c6f-a007-c8a25908ba22",
+      "inputSha256": "cccf838bac2d034990af25f5fce8456c439081da1d8de436b71cb6b153541a47",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-76f59b1277de55795b53cbb9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eea72aef133e190c47573fc7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ff89f29eaa1adf0fb208f5f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f155e2b972acac8cbb4fc2ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d1af81072f7a12b6fe5693c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f48f3c2f1b6257a58dd0d3fe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["French text of the Brussels Planning Code (CoBAT), not archived"],
+      "attestation": {
+        "propositionSha256": "cccf838bac2d034990af25f5fce8456c439081da1d8de436b71cb6b153541a47",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels planning, archaeological-find and enforcement rules that apply to permit applicants, permit holders and contractors on Brussels building sites.",
+        "blind": true
+      },
+      "notes": "Art. 246 § 2 notices verified, including art. 300, 12° reference to 246 § 2 third paragraph; distinct from the art. 245 § 3 parallel (lk-f158739d)."
+    },
+    {
+      "propositionId": "lk-e89f4232-c7f8-4d2d-b328-593159a9bf43",
+      "inputSha256": "227dbca4422e783b708bc264ffc5e6a63544bda8df758ddea5cc6a63e53773b6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "The record is of kind exception (suspension and lapse of a permit) but has no EXCEPTION_TO relationship to the rule it restricts. That rule is the permit holder's right to carry out the permitted works, for example art. 98 § 1 (record lk-023ac60b-e625-4a63-b283-42f4746ff94f) or the art. 101 lapse rules. The art. 247 compensation is a separate entitlement and sits in the action rather than in a linked record or the limitations.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add an EXCEPTION_TO relationship to the record that states the permit right being suspended, or change the kind. Move the art. 247 compensation to the limitations, where the record already restates it.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-76f59b1277de55795b53cbb9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eea72aef133e190c47573fc7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ff89f29eaa1adf0fb208f5f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-980a70c2e693e4187e9c76d3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["French text of the Brussels Planning Code (CoBAT), not archived"],
+      "attestation": {
+        "propositionSha256": "227dbca4422e783b708bc264ffc5e6a63544bda8df758ddea5cc6a63e53773b6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels planning, archaeological-find and enforcement rules that apply to permit applicants, permit holders and contractors on Brussels building sites.",
+        "blind": true
+      },
+      "notes": "Art. 246 § 3 suspension and lapse and art. 247 compensation verified verbatim; distinct from art. 245 § 3 (lk-14f48186)."
+    },
+    {
+      "propositionId": "lk-14b85e41-31ef-49e9-80cd-d3f2529c6d4a",
+      "inputSha256": "3293dd05c460dd9d614484f621f8870d2fb03423f8fa0602aebd6d5b7c531067",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-51e791495e4e128c2cc00d7a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0b24d106a67b034a1497a69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f574acc2775ecf08c3faaf9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-554408c1a9d0ec0764ac821e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["French text of the Brussels Planning Code (CoBAT), not archived"],
+      "attestation": {
+        "propositionSha256": "3293dd05c460dd9d614484f621f8870d2fb03423f8fa0602aebd6d5b7c531067",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels planning, archaeological-find and enforcement rules that apply to permit applicants, permit holders and contractors on Brussels building sites.",
+        "blind": true
+      },
+      "notes": "Art. 313/4 § 3 verified: the resumption letter, the thirty-day defence period and the hearing request, which extends the four-month period of art. 313/5 § 2 by fifteen days. The fine procedure follows the Code itself, not Criminal Code art. 78. No duplicate: lk-7635c930 is SPLIT."
+    },
+    {
+      "propositionId": "lk-c13240a5-bc6e-4839-8d61-713637ed4d37",
+      "inputSha256": "64455fcc0ab07b6badb954b6a47e3f44eb0bfdccdeaff88ba438db338c920174",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-96f4e9587a3dc51739345ec2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f89dbf80282c9c129e25b0f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8307bcb9ef6bf88b52705f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-554408c1a9d0ec0764ac821e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3fb2ecc1ba9bc2c8668025ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f574acc2775ecf08c3faaf9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d44fd15573f3a0f0e8940c7d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["French text of the Brussels Planning Code (CoBAT), not archived"],
+      "attestation": {
+        "propositionSha256": "64455fcc0ab07b6badb954b6a47e3f44eb0bfdccdeaff88ba438db338c920174",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels planning, archaeological-find and enforcement rules that apply to permit applicants, permit holders and contractors on Brussels building sites.",
+        "blind": true
+      },
+      "notes": "Art. 313/9 appeal verified with art. 313/7 service rule; four months plus fifteen days and tacit confirmation from 2019-09-01; sixty-day payment kept as context."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.5,
+      "detail": "run once by the orchestrator at e965518c01474d920a262622a53b622103ebd78e for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.4,
+      "detail": "run once by the orchestrator at e965518c01474d920a262622a53b622103ebd78e for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-5a9c98e1-3863-4c24-86a0-0739ef8e1564",
   "kind": "prohibition",
   "title": "Stores of dangerous gases in portable containers, fire and access rules (VLAREM II art. 5.17.3.2.9 to 5.17.3.2.11): where group 1 gases are stored, electrical appliances are kept to a minimum and meet the AREI for zone 2; in open and closed stores and within the separation zones or screens it is forbidden to smoke, make fire, use appliances with unprotected fire or flame, or stack other flammable solids, category 1-3 flammable liquids or combustible materials while containers are present; the presence of GHS02 gases and the smoking and fire ban are shown with regulatory pictograms; only appointed staff have access and a clearly visible notice forbids access to outsiders; subsection 5.16.4.2 applies to the portable containers present or stored",
@@ -140,16 +140,19 @@
     "Source: VLAREM II (Flemish government decree of 1 June 1995), Codex Vlaanderen open data converted to plain text. Force (phase-2 follow-up of 2026-12-09): the Codex Vlaanderen consolidation on 9 December 2026 shows the cited versions of art. 5.17.3.2.9 to 5.17.3.2.11 (from 1 June 2015) as current, with no later or future version; the Official Gazette amending decrees were not read.",
     "Art. 5.17.3.2.9 §§ 1 and 3 and art. 5.17.3.2.10 §§ 1-2 are context passages (p-498a0d45f8cdc2a79495e7a4, p-3ba247681fefea1e3131dfc6, p-679c6a4d79ba4806f1412156, p-a18d37738d655e332f8a2a0e). Subsection 5.16.4.2 (art. 5.16.4.2.1 has an empty version date in the archive and art. 5.16.4.2.2 is about acetylene cylinders after filling) was not researched further.",
     "For Flie: a depot's gas-cylinder store could carry a short safety note for workers who fetch cylinders (no smoking, no open flame, staff only); it stays an office-configured note, off by default on worker screens, and is no rule.",
-    "Research proposition reviewed by Opus against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "Research proposition reviewed by Opus against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
+    "LR5 improvement 2026-12-15 (Opus): two blind initial reviews (run-lr5-opus-w6-9248-a and -b) found this record compound (arts. 5.17.3.2.9 to 5.17.3.2.11, mixed actors) and its first condition overgeneralised: art. 5.17.3.2.9 § 1 limits only the electrical appliances referred to in art. 5.17.3.2.8 §§ 1-2 and applies without prejudice to art. 5.17.3.1.2. Split into lk-a48faa09-00e7-4c58-b28f-9e5acad2b0ba (art. 5.17.3.2.9 § 1), lk-e56f2fad-5320-4d93-9779-50c6525224d1 (§ 2), lk-a44c9f56-23d1-49db-9c16-66afce5abe3a (§ 3), lk-8561f2fd-0adc-4b62-974c-12d25cc4f6ef (art. 5.17.3.2.10) and lk-322ffdd6-2134-44c2-9349-c4c4fe18e1cc (art. 5.17.3.2.11). Use the successors; this text is kept for history only."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-632154b9-1590-46b5-90ea-d48b126b1246",
-    "propositionSha256": "ad3daaf2578e00ba809ded9036a6c4d2e8abcc507803576d845d52457ada89a7",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: the smoking, fire and access rules of art. 5.17.3.2.9 to 5.17.3.2.11 for gas cylinder stores are quoted and correctly stated."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining three articles (arts. 5.17.3.2.9 to 5.17.3.2.11) with different duties and actors, and an overgeneralised zone 2 condition; two blind Opus initial reviews (run-lr5-opus-w6-9248-a and -b, 15 December 2026) asked for a split. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-a48faa09-00e7-4c58-b28f-9e5acad2b0ba",
+      "lk-e56f2fad-5320-4d93-9779-50c6525224d1",
+      "lk-a44c9f56-23d1-49db-9c16-66afce5abe3a",
+      "lk-8561f2fd-0adc-4b62-974c-12d25cc4f6ef",
+      "lk-322ffdd6-2134-44c2-9349-c4c4fe18e1cc"
+    ]
   }
 }

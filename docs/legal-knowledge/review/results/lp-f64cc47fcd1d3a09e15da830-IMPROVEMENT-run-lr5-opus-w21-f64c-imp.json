@@ -1,0 +1,678 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-f64cc47fcd1d3a09e15da830",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w21-f64c-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "bfb140eb7164f3cb60fbaa36ce368e35e6d7d4aa",
+  "startedAt": "2026-12-16T21:38:10Z",
+  "completedAt": "2026-12-16T21:46:04Z",
+  "assigned": [
+    "lk-378bea2c-8636-49cf-9c7a-1d557e743d79",
+    "lk-40976c29-05d4-4edc-a317-16c993a4360b",
+    "lk-5c098515-cc74-4052-b4ae-24fd434074f8",
+    "lk-5c340243-cd8a-4451-996e-b490d2f3c652",
+    "lk-6343b0bb-38aa-4515-a593-1b54bf0b67c0",
+    "lk-8c1151bc-22c6-4a65-a561-1ac48ddad778"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-378bea2c-8636-49cf-9c7a-1d557e743d79",
+      "inputSha256": "2d637311c276d27896a6a443c01e0bf6c9d6479b5b29f113e28a36b5fdae292a",
+      "outputSha256": "f0b6fd5aa7b82b0d9af3931a0ed9cf95378f8b0bd87a97f813b89f426f64dc4c",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The record joins at least three independently triggered rules of art. 80: the designation and judicial-police status of supervising officials (§ 1), their investigative powers in the exercise of their mission (§ 2, trigger: supervision), and the post-infringement warning/official-report procedure with its own deadlines and nullity sanction (§ 3, trigger: an infringement, actors include the police) plus the IT-entry duty (§ 4). Distinct triggers and independently amendable consequences need separate records.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Split into (a) art. 80 §§ 1-2: designated officials (judicial police status, oath) may enter the site at any hour except a dwelling, call the police, bring experts, question persons and consult/copy/take documents; (b) art. 80 § 3: on an infringement the police or those officials may give a warning with a deadline (oral warning confirmed within five days by registered letter or against receipt) or draw up an official report served within ten working days on pain of nullity; (c) art. 80 § 4 first paragraph: entry of warnings and reports in the IT system, keeping the note that § 4 second paragraph is not yet in force (decree of 4 April 2019 art. 49 § 1, 6°).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split as proposed into three successors: art. 80 §§ 1-2 (lk-03695294), § 3 (lk-c94d42de) and § 4 first paragraph with the deferred second paragraph quoted from decree art. 49 § 1, 6° (lk-6523ef63). Reviewer b proposed two successors joining §§ 3-4; § 4 is a separate duty with no deadline and a deferred paragraph, so it gets its own record.",
+          "resolutionEvidence": [
+            "p-8be26a7d9c7834dd4f82524e",
+            "p-dc724b7ba77b8e2727b468c1",
+            "p-3545b53a685f09a3a77e9b16"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] Art. 80 contains independently amendable rules with different triggers and consequences: designation and judicial-police status of supervising officials (§ 1), investigative powers during supervision (§ 2: entry except a dwelling, police, experts, questioning, documents), and the sanctions route on an infringement (§ 3: warning with deadline and five-day written confirmation, or official report served within ten working days on pain of nullity) plus entry in the IT system (§ 4). The record merges the investigation powers and the warning/official-report procedure, which has its own deadlines and nullity sanction.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Split into (a) art. 80 §§ 1-2 supervising officials and their investigative powers, and (b) art. 80 §§ 3-4 warning or official report on an infringement, with the five-day confirmation, the ten-working-day service on pain of nullity and entry in the IT system (keeping the note that § 4, second paragraph, is deferred). Retain this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split; see the note on [Opus a f1]: §§ 1-2, § 3 and § 4 first paragraph are separate successors, with a DEPENDS_ON edge from the § 4 record to the § 3 record.",
+          "resolutionEvidence": [
+            "p-8be26a7d9c7834dd4f82524e",
+            "p-dc724b7ba77b8e2727b468c1",
+            "p-3545b53a685f09a3a77e9b16"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus b f2] Art. 4 of the ordinance computes deadlines in working days unless otherwise provided, counted from validation in the IT system. Art. 80 § 3, 1° says 'binnen vijf dagen'; whether this is a calendar-day exception to art. 4 is not settled. The record states 'five days' without noting art. 4.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add a limitation that art. 4 sets working days as the default and that it is unclear whether 'vijf dagen' derogates from it.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 4 (working days unless otherwise provided) is quoted in the § 3 successor; the five-day confirmation is stated as written, with a limitation that whether it derogates from art. 4 is not settled ('vijf dagen' beside 'tien werkdagen' in § 3, 2°).",
+          "resolutionEvidence": [
+            "p-8be26a7d9c7834dd4f82524e",
+            "p-dc724b7ba77b8e2727b468c1",
+            "p-3545b53a685f09a3a77e9b16"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ba9d8b38de318a4b5cdd417b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8be26a7d9c7834dd4f82524e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3aca0917a507635db2869203",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc724b7ba77b8e2727b468c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Moniteur belge authentic text and French version of the ordinance of 3 May 2018 (only the Justel Dutch consolidation is archived)",
+        "Brussels amendments to the ordinance of 3 May 2018 and to the decree of 4 April 2019 after the archived Justel consolidations, and any later act fixing the deferred entry-into-force dates (not archived)"
+      ],
+      "notes": "Re-read in the archived ordinance and implementing decree; split into atomic successors; original kept as history with lifecycle SPLIT and review set to null.",
+      "successorIds": [
+        "lk-03695294-0af8-44da-a206-8aded5456f58",
+        "lk-c94d42de-72bc-4b97-8133-5944be01247d",
+        "lk-6523ef63-427f-469d-b7e9-170350d87712"
+      ]
+    },
+    {
+      "propositionId": "lk-40976c29-05d4-4edc-a317-16c993a4360b",
+      "inputSha256": "4d0a673b3fd46c62dd2949e0633b155dc837a84c33b786cbed8232f356dc0a1e",
+      "outputSha256": "0c509bb82be719189280e2d3b23c578d19188dd1c30eeccc0ca8c1e41453755f",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] Three independent rules are combined: § 4 (fine 100-6,250 euro for carrying out a site without being able to show the permit/declaration and start notice), § 5 (fine of double the bank guarantee for starting without the art. 58 guarantee, in practice only institutional applicants of art. 2, 8°, d) and j)) and § 6 (cap of 50,000 euro on cumulated §§ 1-4 fines). They have different actors, triggers and consequences and are independently amendable.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Split into three records: art. 81 § 4; art. 81 § 5 read with art. 58 § 1 and decree art. 29 (50,000 euro flat, so 100,000 euro base, noting that art. 58 § 1 asks for an amount per square metre and art. 58 § 3 exemptions were not checked); art. 81 § 6 cap (and its relation to the § 7 caps of 100,000/150,000 euro).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into three successors: § 4 document-presentation fine linked to art. 61 (quoted), § 5 bank-guarantee fine with art. 58 § 1, the art. 58 § 3 exemption power (no list found in decree arts. 28-30) and decree art. 29 (flat 50,000 euro, so 100,000 euro), and the § 6 cap with the § 7 higher caps quoted as its exception. Art. 81 § 9 joint liability added to §§ 4-5.",
+          "resolutionEvidence": [
+            "p-3aca0917a507635db2869203",
+            "p-a1eff7e515c121605ce7e85b",
+            "p-5c403d9b0444f4922ee3f232",
+            "p-c79dbb1d0ed4d455bfba8596"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] The record joins three independently amendable rules with different triggers and actors: § 4 (anyone carrying out a site who cannot show the permit or declaration, special conditions and start notice: 100-6,250 euro), § 5 (starting a site without the art. 58 bank guarantee, which binds institutional applicants: double the guarantee, 100,000 euro on the 50,000 euro flat amount of decree art. 29) and § 6 (cap of 50,000 euro on cumulated §§ 1-4 fines). The § 5 fine alone exceeds the § 6 cap, which shows they cannot be read as one rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Split into three records: art. 81 § 4 document-presentation fine (linked to art. 61), art. 81 § 5 bank-guarantee fine (linked to art. 58 and decree art. 29), and art. 81 § 6 cumulation cap (with § 7 repeat-offence caps of 100,000 and 150,000 euro noted). Retain this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split as proposed; see the note on [Opus a f1]. The § 5 and § 6 records state that on the wording the cap and the § 7 repeat increase cover §§ 1-4 only.",
+          "resolutionEvidence": [
+            "p-3aca0917a507635db2869203",
+            "p-a1eff7e515c121605ce7e85b",
+            "p-5c403d9b0444f4922ee3f232",
+            "p-c79dbb1d0ed4d455bfba8596"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/2",
+          "explanation": "[Opus b f2] § 6 caps cumulated fines at 50,000 euro only outside repeat offending; § 7, third and fourth paragraphs, raise the cap to 100,000 and 150,000 euro for repeat offences. The record does not mention these higher caps.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Note the § 7 caps in the cap record.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The § 6 successor quotes § 7, third paragraph (100,000 euro cap) and states the 150,000 euro cap as an exception, pointing to lk-9fea7664, which already states § 7.",
+          "resolutionEvidence": [
+            "p-3aca0917a507635db2869203",
+            "p-a1eff7e515c121605ce7e85b",
+            "p-5c403d9b0444f4922ee3f232",
+            "p-c79dbb1d0ed4d455bfba8596"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8be26a7d9c7834dd4f82524e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3aca0917a507635db2869203",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1eff7e515c121605ce7e85b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b81b97bd97f2c24d1ca2139",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c403d9b0444f4922ee3f232",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c207ab6320f1e3fb76981340",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c9be9591df91abc1fd930a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c79dbb1d0ed4d455bfba8596",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5d96417915507301664f0db",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Moniteur belge authentic text and French version of the ordinance of 3 May 2018 (only the Justel Dutch consolidation is archived)",
+        "Brussels amendments to the ordinance of 3 May 2018 and to the decree of 4 April 2019 after the archived Justel consolidations, and any later act fixing the deferred entry-into-force dates (not archived)"
+      ],
+      "notes": "Re-read in the archived ordinance and implementing decree; split into atomic successors; original kept as history with lifecycle SPLIT and review set to null.",
+      "successorIds": [
+        "lk-4e442cac-bf04-4d42-b038-71576b02e876",
+        "lk-859c8e04-daa9-4066-840d-4581c9e2c211",
+        "lk-dec57884-3c9f-4f5f-bf25-5470d0cff9fd"
+      ]
+    },
+    {
+      "propositionId": "lk-5c098515-cc74-4052-b4ae-24fd434074f8",
+      "inputSha256": "8b28f2415564b1649ca5ecfbb9bc1a83a4d851878675676cbc71321dfae239c0",
+      "outputSha256": "d25184fd72ad3cc597bfe1186a5efff5338d6271554d7547531b909a41eec4b6",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus a f1] Art. 65 is in Book III, whose scope article 53 says that, unless stated otherwise, Book III does not apply to worksites exempt from both the execution permit and special execution conditions; art. 65 states nothing otherwise. The record presents the duty as applying to every applicant of a worksite on the Brussels public road, so it overstates applicability. It also omits art. 54 (for a coordinated worksite the Book III duties fall on the lead applicant) and art. 55 (joint liability of all applicants).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Limit the actor/conditions to applicants of worksites subject to an execution permit or to special execution conditions (art. 53), with the lead applicant bearing the duty on a coordinated worksite (art. 54) and all applicants jointly liable (art. 55); add a negative scenario for a site exempt from both. Optionally note the fine under art. 81 § 2, 5° for breach of § 1.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. 53 (Book III not applicable to sites exempt from both the execution permit and specific execution conditions, unless stated otherwise) and art. 65 states nothing otherwise. Added as exception with art. 53 quoted; actor now names the lead applicant on a coordinated site (art. 54 quoted) and joint liability (art. 55 quoted); title narrowed; art. 81 § 2, 5° fine noted (lk-cf434c02). No scenario field exists in this schema, so the negative case is stated as the exception.",
+          "resolutionEvidence": [
+            "p-94b97f2d540930087f62017f",
+            "p-f2a90b4dc1681f077459cdb6",
+            "p-7d57f40981639244c92413bb",
+            "p-3545b53a685f09a3a77e9b16"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f2] The limitation says entry into force was not verified; the archived ordinance note and decree art. 49 § 1 put Book III in force on 1 October 2019 and do not defer art. 65.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "State that art. 65 has been in force since 1 October 2019 under decree art. 49 § 1.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Limitation now states entry into force on 1 October 2019 under decree art. 49 § 1, which does not list art. 65 among the deferred provisions.",
+          "resolutionEvidence": [
+            "p-94b97f2d540930087f62017f",
+            "p-f2a90b4dc1681f077459cdb6",
+            "p-7d57f40981639244c92413bb",
+            "p-3545b53a685f09a3a77e9b16"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f1] Art. 65 stands in Book III. Art. 53 provides that, unless stated otherwise, Book III does not apply to sites exempt from both the execution permit and special execution conditions. Art. 65 does not state otherwise, so the clearing, notice and objection procedure does not apply to such exempt sites. The title and actor ('the applicant of a worksite on the Brussels public road') suggest it applies to every site. Art. 54 also puts Book III duties on the lead applicant for a coordinated site. Neither is recorded.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add a condition: the site is subject to an execution permit or to special execution conditions (art. 53 excludes sites exempt from both); add that for a coordinated site the duty lies with the lead applicant (art. 54); give a negative scenario (a site exempt from permit and special conditions).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Resolved together with [Opus a f1]: art. 53 exception, art. 54 lead applicant and art. 55 joint liability quoted and stated.",
+          "resolutionEvidence": [
+            "p-94b97f2d540930087f62017f",
+            "p-f2a90b4dc1681f077459cdb6",
+            "p-7d57f40981639244c92413bb",
+            "p-3545b53a685f09a3a77e9b16"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus b f2] The limitation says the entry into force of each provision was not verified. Art. 49 § 1 of the archived decree of 4 April 2019 puts the ordinance in force on 1 October 2019 and does not defer art. 65; the limitation can say so.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that art. 65 entered into force on 1 October 2019 (decree of 4 April 2019 art. 49 § 1), subject to later unarchived amendments.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Resolved together with [Opus a f2].",
+          "resolutionEvidence": [
+            "p-94b97f2d540930087f62017f",
+            "p-f2a90b4dc1681f077459cdb6",
+            "p-7d57f40981639244c92413bb",
+            "p-3545b53a685f09a3a77e9b16"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-07b5cb1361b4a5b469b7ede9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f143aab933fc0c9944e5eb43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd9c9bb2368f2cc8bca39e1a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-94b97f2d540930087f62017f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f2a90b4dc1681f077459cdb6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d57f40981639244c92413bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Moniteur belge authentic text and French version of the ordinance of 3 May 2018 (only the Justel Dutch consolidation is archived)",
+        "Brussels amendments to the ordinance of 3 May 2018 and to the decree of 4 April 2019 after the archived Justel consolidations, and any later act fixing the deferred entry-into-force dates (not archived)"
+      ],
+      "notes": "Re-read arts. 53-55 and 65 and decree art. 49; corrected in place; review set to null."
+    },
+    {
+      "propositionId": "lk-5c340243-cd8a-4451-996e-b490d2f3c652",
+      "inputSha256": "8bf215eb7a6d01dbd9f6e9916f488d68c261425fab35abe2033d83a5bf1be1ea",
+      "outputSha256": "9ac6866ee7a5f11a59bd1678a7bc314e9334f7faa4b71c094298aeaec9e93c15",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The record combines the requesting party's ten-working-day deadline to refer a contested decision to the Conciliation Committee (art. 74; actor: party, trigger: the decision) with the Committee's own duties (art. 75: sit within ten days after summoning the parties, gather information, hear witnesses, closed doors and confidentiality; actor: the Committee, trigger: receipt). Different actors and triggers, independently amendable.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Split into an art. 74 deadline record for the party (ten working days after the contested decision or after the deadline to enter it in the IT system) and an art. 75 record for the Committee's procedure.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into an art. 74 deadline record (party contesting a decision; art. 36 § 4 referral right of the applicant quoted) and an art. 75 record (the Committee's hearing, investigation and confidentiality), with a DEPENDS_ON edge from art. 75 to art. 74.",
+          "resolutionEvidence": [
+            "p-d1a1697d7a5b6db1171db5f4",
+            "p-9e243e3dca1ab894e52a1958",
+            "p-cb399f8e40104e8f40a3f27e",
+            "p-dc724b7ba77b8e2727b468c1",
+            "p-858044432f0a2192f1583ca4",
+            "p-3545b53a685f09a3a77e9b16"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f2] Whether conciliation is a precondition for appeal can be settled from the archive: arts. 36 § 4 and 40 § 3 let the applicant refer the decision to the Committee 'without prejudice to' the art. 77 appeal, so conciliation is optional; the art. 77 appeal (Book VI) is itself not yet in force (decree art. 49 § 1, 5°). Decree art. 43 adds that the chair designates the assessors within seven working days.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Replace the 'not established' sentence with this reading and cite arts. 36 § 4, 40 § 3 and decree art. 43.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Replaced the 'not established' sentence in the art. 74 successor: art. 36 § 4 (quoted) lets the applicant refer 'without prejudice to' the art. 77 appeal, so conciliation is optional; Book VI (art. 77) is deferred by decree art. 49 § 1, 5° (quoted). Art. 40 § 3 has the same wording but stands in the delegation subsection, itself deferred by decree art. 49 § 1, 2°, so it is mentioned only as such. Decree art. 43 § 1 (assessors within 7 working days) quoted in the art. 75 record.",
+          "resolutionEvidence": [
+            "p-d1a1697d7a5b6db1171db5f4",
+            "p-9e243e3dca1ab894e52a1958",
+            "p-cb399f8e40104e8f40a3f27e",
+            "p-dc724b7ba77b8e2727b468c1",
+            "p-858044432f0a2192f1583ca4",
+            "p-3545b53a685f09a3a77e9b16"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] Arts. 74 and 75 have different actors and independently amendable consequences: art. 74 sets the deadline for a party to lodge a conciliation request (ten working days after the contested decision or the expiry of the deadline for entering it in the IT system); art. 75 governs the Committee's procedure (sitting within ten days after hearing the parties, power to obtain documents and hear witnesses, closed doors and confidentiality). The record merges them.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Split into (a) art. 74 conciliation request deadline for the party contesting a decision, and (b) art. 75 Committee hearing, investigation and confidentiality. Note decree art. 43 (assessors designated within 7 working days; minutes loaded within 5 working days; agreement record made available within 20 working days). Retain this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split as proposed; see the note on [Opus a f1]. Decree art. 43 (assessors 7 working days; minutes 5 working days; record of agreement 20 working days) is noted in the art. 75 successor.",
+          "resolutionEvidence": [
+            "p-d1a1697d7a5b6db1171db5f4",
+            "p-9e243e3dca1ab894e52a1958",
+            "p-cb399f8e40104e8f40a3f27e",
+            "p-dc724b7ba77b8e2727b468c1",
+            "p-858044432f0a2192f1583ca4",
+            "p-3545b53a685f09a3a77e9b16"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "[Opus b f2] The record states definitively that art. 75 says days, not working days. Art. 4 of the ordinance computes deadlines in working days unless otherwise provided; whether 'tien dagen' derogates from that default is not settled.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Say that art. 75 uses 'dagen' and that it is unclear whether this derogates from the art. 4 working-day default.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "The art. 75 successor now says the text reads 'tien dagen' and that whether this derogates from the art. 4 working-day default is not settled; art. 4 is quoted.",
+          "resolutionEvidence": [
+            "p-d1a1697d7a5b6db1171db5f4",
+            "p-9e243e3dca1ab894e52a1958",
+            "p-cb399f8e40104e8f40a3f27e",
+            "p-dc724b7ba77b8e2727b468c1",
+            "p-858044432f0a2192f1583ca4",
+            "p-3545b53a685f09a3a77e9b16"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-988baf230717a5e0f97d9c78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d1a1697d7a5b6db1171db5f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e243e3dca1ab894e52a1958",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-511d2c62939cf881e0e15ee7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb399f8e40104e8f40a3f27e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc724b7ba77b8e2727b468c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-858044432f0a2192f1583ca4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Moniteur belge authentic text and French version of the ordinance of 3 May 2018 (only the Justel Dutch consolidation is archived)",
+        "Brussels amendments to the ordinance of 3 May 2018 and to the decree of 4 April 2019 after the archived Justel consolidations, and any later act fixing the deferred entry-into-force dates (not archived)"
+      ],
+      "notes": "Re-read in the archived ordinance and implementing decree; split into atomic successors; original kept as history with lifecycle SPLIT and review set to null.",
+      "successorIds": [
+        "lk-1c37d8a1-e197-4268-94bd-fae2ce96723b",
+        "lk-d4dcefa8-7422-41fd-a975-52dd9dc8dba4"
+      ]
+    },
+    {
+      "propositionId": "lk-6343b0bb-38aa-4515-a593-1b54bf0b67c0",
+      "inputSha256": "5acb2afcd4b2d6c97db27d60b1d2fe6b60b714d8d4f2187b9a13739efc46db68",
+      "outputSha256": "f33a8f2720ef6c9f3b898ce3af3423f2b2b39791330a8390a7da5ec534f3da45",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The record bundles four separate rules of art. 82 with different actors and triggers: appointment of a sanctioning official by each road manager (§ 1), the hearing and decision procedure (§ 2: fifteen working days for written defences, reasoned decision by registered post, IT entry), the five-year limitation and its interruption (§ 3), and the offender's appeal to the civil court within two months on pain of forfeiture, with suspensive effect (§ 4).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e5", "e6", "e7"],
+          "proposedCorrection": "Split into at least: (a) § 2 procedure and the offender's fifteen-working-day defence window; (b) § 3 five-year limitation with interruption; (c) § 4 offender's two-month appeal to the civil court, suspensive. Keep § 1 as a condition/definition in (a).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into three successors: §§ 1-2 (sanctioning official, fifteen-working-day defence period, reasoned decision; § 1 kept as a condition), § 3 (five-year limitation with interruption) and § 4 (two-month appeal to the civil court on pain of forfeiture, suspensive), with DEPENDS_ON edges from §§ 3 and 4 to §§ 1-2.",
+          "resolutionEvidence": ["p-96d3175ceddcc2a727518b63", "p-a0a770dad99dbe6ea0b1fd62"]
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f2] 'Payment of the fine ends the administration's action' is not an exception to the rule; it is a consequence of payment.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Move it to the action or limitations of the procedure record.",
+          "rootCause": "OTHER",
+          "resolutionNote": "'Payment of the fine ends the administration's action' moved from exceptions into the action of the §§ 1-2 successor.",
+          "resolutionEvidence": ["p-96d3175ceddcc2a727518b63", "p-a0a770dad99dbe6ea0b1fd62"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] Art. 82 holds independently amendable rules with different actors: the road manager's appointment of a sanctioning official who is not a supervising official (§ 1); the defence and decision procedure with fifteen working days for written defences, reasoned decision by registered post and entry in the IT system (§ 2); the five-year limitation and its interruption (§ 3); and the offender's appeal to the civil court within two months on pain of forfeiture, with suspensive effect (§ 4). The offender's appeal deadline is a separate actionable deadline for the company.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e5", "e6", "e7"],
+          "proposedCorrection": "Split into at least (a) art. 82 §§ 1-2 sanctioning official and decision procedure with the fifteen-working-day defence period, (b) art. 82 § 3 five-year limitation and interruption, and (c) art. 82 § 4 offender's appeal to the civil court within two months, suspensive. Retain this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split as proposed; see the note on [Opus a f1]. The § 4 successor also quotes art. 83 (payment period runs from the final civil judgment).",
+          "resolutionEvidence": ["p-96d3175ceddcc2a727518b63", "p-a0a770dad99dbe6ea0b1fd62"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a1eff7e515c121605ce7e85b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-96d3175ceddcc2a727518b63",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0a770dad99dbe6ea0b1fd62",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Moniteur belge authentic text and French version of the ordinance of 3 May 2018 (only the Justel Dutch consolidation is archived)",
+        "Brussels amendments to the ordinance of 3 May 2018 and to the decree of 4 April 2019 after the archived Justel consolidations, and any later act fixing the deferred entry-into-force dates (not archived)"
+      ],
+      "notes": "Re-read in the archived ordinance and implementing decree; split into atomic successors; original kept as history with lifecycle SPLIT and review set to null.",
+      "successorIds": [
+        "lk-2bca9bb8-9d62-4799-bf80-dc71f1478ff2",
+        "lk-64532bee-ebd3-4ccb-9f8b-ce7e90e98aba",
+        "lk-8c3fa507-23b0-41b3-be3e-b8ed8fd81cbf"
+      ]
+    },
+    {
+      "propositionId": "lk-8c1151bc-22c6-4a65-a561-1ac48ddad778",
+      "inputSha256": "1ecee7d1a938503b7cc8248c18ecee3409534c355fab0464c14cbfff2d678646",
+      "outputSha256": "4969291a8dea075ed78712fa97d090050cfda4b9c22fd54b157aa897c336f461",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] Art. 63 § 1 (applicant's duty to manage the site through twelve listed measures) and art. 63 § 2 (road manager's power to order a reasoned stop and set the resumption date) have different actors and triggers and different sanctions (breach of § 1 under art. 81 § 2, 3°, 100-18,750 euro; ignoring a § 2 order under art. 81 § 1, 1°, b), 250-25,000 euro). The § 2 power is presented in the title and filed under timing.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e5"],
+          "proposedCorrection": "Keep this record for § 1 (with the art. 53/54 scope already noted) and create a separate record for § 2: the road manager may, with reasons and where road usability requires, order the applicant to stop the works and resume on a set date.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split: § 1 duties (art. 53 exception, art. 54 lead applicant and art. 55 joint liability quoted; breach fined under art. 81 § 2, 3°) and § 2 reasoned stop order (art. 81 § 1, 1°, b) fine of 250-25,000 euro quoted; art. 53 scope and art. 54 also apply).",
+          "resolutionEvidence": [
+            "p-9c7ea8d64fbe4baa0db53cc9",
+            "p-94b97f2d540930087f62017f",
+            "p-3aca0917a507635db2869203"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/timing/1",
+          "explanation": "[Opus b f1] Art. 63 § 2 is a separate rule with a different actor and trigger: the road manager may, with reasons and where the usability of the road requires it, order the applicant to stop the works and set the resumption date. Ignoring that order is fined under art. 81 § 1, 1°, b) (250-25,000 euro), whereas breach of the § 1 duties falls under art. 81 § 2, 3° (100-18,750 euro). The record puts the stop order in the title and in the timing field.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e5"],
+          "proposedCorrection": "Split into (a) art. 63 § 1 site-management duties of the applicant (lead applicant for a coordinated site; art. 53 scope) and (b) art. 63 § 2 road manager's reasoned stop order and the applicant's duty to comply. Retain this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split as proposed; see the note on [Opus a f1].",
+          "resolutionEvidence": [
+            "p-9c7ea8d64fbe4baa0db53cc9",
+            "p-94b97f2d540930087f62017f",
+            "p-3aca0917a507635db2869203"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4e72f7354ff8b3edf0f098b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c7ea8d64fbe4baa0db53cc9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07b5cb1361b4a5b469b7ede9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69b282a5b7078e64e294e5b4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1526e6e76a12658c3029cfe5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68c4fcdeffde31011fdca0bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-94b97f2d540930087f62017f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2a90b4dc1681f077459cdb6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d57f40981639244c92413bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3aca0917a507635db2869203",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Moniteur belge authentic text and French version of the ordinance of 3 May 2018 (only the Justel Dutch consolidation is archived)",
+        "Brussels amendments to the ordinance of 3 May 2018 and to the decree of 4 April 2019 after the archived Justel consolidations, and any later act fixing the deferred entry-into-force dates (not archived)"
+      ],
+      "notes": "Re-read in the archived ordinance and implementing decree; split into atomic successors; original kept as history with lifecycle SPLIT and review set to null.",
+      "successorIds": [
+        "lk-3008a560-4ea0-4234-ae2d-4443b5180d43",
+        "lk-ec2d91ea-9d62-49fb-9a85-f10e8be8f944"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; no error for the assigned records or their successors"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "exit 0"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w21/stage-imp/run-lr5-opus-w21-f64c-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 62
+  }
+}

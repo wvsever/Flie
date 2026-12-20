@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-8e38aa24-6c90-4263-b3a7-ee04442d472b",
   "kind": "obligation",
   "title": "VLAREMA art. 6.1.1.2 §§ 2, 4, 5 and 6 (version from 23 July 2026): the identification form for non-hazardous waste holds at least two unique numbers (a three-letter system code and a UUID), the transport date, identification of producer establishment, collector, carriers and processor with the R or D code, description, quantity in tonnes and EURAL code, and since 1 January 2023 the geolocation of start and delivery; it is completed before transport and signed and dated by the producer that makes its own arrangements or by the collector; the producer receives and keeps a copy for at least five years; the form can serve as delivery receipt",
@@ -159,7 +159,8 @@
     "Complements lk-aaf59c65-3da7-4d54-8bef-a58dee5325be, which claims § 1, the digital form and § 7, and expressly left §§ 2-6 open.",
     "The geolocation is of the transport start and delivery, recorded in the form system; it is not employee location tracking and gives Flie no basis to track workers.",
     "For Flie: a site's waste record could keep the form numbers, EURAL codes and tonnages copied by the office, and the form copy as an attachment for five years; Flie does not issue identification forms.",
-    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist.",
+    "LR5 improvement 2026-12-15: split into five atomic successors, each with a SPLIT_FROM edge, the original's regulatory links, the exclusions of art. 6.1.1.2 §§ 1 and 3 and art. 6.1.1 and the 2023 date: lk-501b9138-6676-41f4-92e8-fca9b95fc506 (minimum content of the non-hazardous form, § 2), lk-8c3f7a52-3fe5-4014-8daa-d7459f3b2212 (completion before transport and signature, with the quantity-at-destination allowance, § 2 last paragraph), lk-35424781-6c2c-42f1-9f43-651f36235cf4 (producer's copy kept five years, § 5), lk-5ab0801b-c304-4487-9374-2cfdd209741a (processor's receipt signature, 24-hour copy and five-year retention, § 6) and lk-8e5183b5-cde9-48b4-adc9-ea1e0be413df (form may serve as delivery receipt, § 4). This record keeps its text, evidence and history otherwise; read the successors for the current rules."
   ],
   "secondOpinions": [
     {
@@ -169,5 +170,16 @@
       "report": "docs/legal-knowledge/research-results/p1-116-120-review.md"
     }
   ],
-  "review": null
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the content of the non-hazardous identification form, its completion and signature, its use as delivery receipt and the retention duties of the producer and the processor under VLAREMA art. 6.1.1.2 §§ 2 and 4-6, with different actors and triggers; LR5 reviews (ATOMICITY, MAJOR). Original text and evidence kept.",
+    "successorIds": [
+      "lk-501b9138-6676-41f4-92e8-fca9b95fc506",
+      "lk-8c3f7a52-3fe5-4014-8daa-d7459f3b2212",
+      "lk-35424781-6c2c-42f1-9f43-651f36235cf4",
+      "lk-5ab0801b-c304-4487-9374-2cfdd209741a",
+      "lk-8e5183b5-cde9-48b4-adc9-ea1e0be413df"
+    ]
+  }
 }

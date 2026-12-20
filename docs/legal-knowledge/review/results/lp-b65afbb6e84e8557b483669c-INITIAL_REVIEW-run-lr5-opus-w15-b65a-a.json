@@ -1,0 +1,483 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-b65afbb6e84e8557b483669c",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w15-b65a-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "1cb8ca1542c2c0337434bcfe34f43f3767f77c87",
+  "startedAt": "2026-12-16T12:43:03Z",
+  "completedAt": "2026-12-16T12:45:11Z",
+  "assigned": [
+    "lk-19e0c468-dcb6-470a-b8be-14d3439adbb9",
+    "lk-1a67ff0f-5842-46ae-bf2f-b5cf120eb35d",
+    "lk-2471318e-6ffd-4836-861b-96b46d9623fe",
+    "lk-59d3fab5-c421-4b53-918b-526ed345cbde",
+    "lk-620cc963-8226-4486-8f3c-21d7ff28764e",
+    "lk-6bc0cfd3-b35e-4f77-9326-6882973de31a",
+    "lk-6ec62b8b-e485-48d7-a67c-381f7213c1a6",
+    "lk-738beed9-6f69-4973-aead-9f81d02d25f7",
+    "lk-73ea291b-f7e4-450e-b882-361e03090dac",
+    "lk-82be730d-22cb-4c07-b5a9-6385be482921"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-19e0c468-dcb6-470a-b8be-14d3439adbb9",
+      "inputSha256": "2251cb94704d43d82a271d0857ccad6975bb53e634e3725afa94a9529b88ba8e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The only condition is taken from RVA leaflet E21 (guidance) and concerns a different point (validity of the employer's first-day communication when sickness coincides with it), not a prerequisite of arts. 60-61. It is labelled guidance and consistent with art. 61, so it is not stated as law, but it sits in the conditions array of a binding rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e7"],
+          "proposedCorrection": "Move the E21 sentence to limitations as practical guidance, leaving conditions empty or limited to art. 60-61 text.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3ea5fb3808ad512fe6d6ee5b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-772b2db919a59c4b4cee8531",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a7bd96d43fa2dc0e29d245f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e871a165442cec9e64a0c2e2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2251cb94704d43d82a271d0857ccad6975bb53e634e3725afa94a9529b88ba8e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Temporary unemployment of construction manual workers (PC 124) for bad weather, force majeure or economic reasons falls under this decree, so the rule bears on the worker's benefits and on what Flie shows the office; Flie computes or files nothing.",
+        "blind": true
+      },
+      "notes": "Arts. 60 and 61 §§ 1-2 checked against the consolidated text (update 14 October 2026); no amendment by the Act of 18 July 2025 touches them. Combining art. 60 with art. 61 §§ 1-2 is a justified non-split: one bar (incapacity benefit excludes unemployment benefit) with one shared exception. Omitted § 1 third paragraph (PC 327), § 2 third paragraph and § 3 are listed in limitations."
+    },
+    {
+      "propositionId": "lk-1a67ff0f-5842-46ae-bf2f-b5cf120eb35d",
+      "inputSha256": "d020d5fa801ed5aa4a06657a194e23d797e0717bf5a6f00a78f26bb74bdc1d99",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-654955dfe10af3439cd8e01c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4dfec57fb3c5c213d79549f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d020d5fa801ed5aa4a06657a194e23d797e0717bf5a6f00a78f26bb74bdc1d99",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Temporary unemployment of construction manual workers (PC 124) for bad weather, force majeure or economic reasons falls under this decree, so the rule bears on the worker's benefits and on what Flie shows the office; Flie computes or files nothing.",
+        "blind": true
+      },
+      "notes": "Art. 144 § 2, 1° and 3°, and the recovery derogation with its 2° (art. 27, 2° or arts. 44 and 46 § 1, first paragraph, 1°; written defence within 10 days) match the text. The 2025 amendments (footnote 7, in force 1 March 2026) do not change these points."
+    },
+    {
+      "propositionId": "lk-2471318e-6ffd-4836-861b-96b46d9623fe",
+      "inputSha256": "b46807e9ef821c4d65f9578f8fff43a5d43f54ab7c5d4d722f82abbc3f8d7d5a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0e04fae496b27b975192dd69",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b46807e9ef821c4d65f9578f8fff43a5d43f54ab7c5d4d722f82abbc3f8d7d5a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Temporary unemployment of construction manual workers (PC 124) for bad weather, force majeure or economic reasons falls under this decree, so the rule bears on the worker's benefits and on what Flie shows the office; Flie computes or files nothing.",
+        "blind": true
+      },
+      "notes": "Art. 54 as replaced by RD 18 January 2018 (in force 19 February 2018) matches; the 'without prejudice to arts. 51 to 53bis' clause is not mentioned but changes nothing in this rule."
+    },
+    {
+      "propositionId": "lk-59d3fab5-c421-4b53-918b-526ed345cbde",
+      "inputSha256": "4c601221733934d9f9529501b09aeb411e5fa841d4c795c2743cbca19fbf9184",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The record combines the art. 106 formula with the art. 107 variant for other part-time workers (different actor), the art. 109 § 1, 3° deduction and three guidance-only conditions. I accept the non-split because all parts compute one monthly number of benefits for one claim, but the guidance items (strike/lock-out page, E21, E14, T66) are commentary rather than conditions.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e19", "e20", "e21", "e25"],
+          "proposedCorrection": "Move the four guidance conditions to limitations; optionally split the art. 107 variant into its own record if it is ever used.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-09073563713e41f1113ce950",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2313fb39aa34f75e83eff1de",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54a7c7031e0632d9a94024d3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73df3713619ef354e1a36938",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77552b50fdb7796780024d7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-942c282d94827f2a223fb786",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a5992b3545b9b89970a0c231",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6f96cd616974b411b96d092",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad5fe6eb4244821b0ae9f4aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec09eca6d69bc61f6eb297a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe5910d068de22fade52489a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial decisions under art. 74, para. 1 of the royal decree of 25 November 1991 setting categories entitled to half-day benefits (not archived; none found in the archived ministerial decree)"
+      ],
+      "attestation": {
+        "propositionSha256": "4c601221733934d9f9529501b09aeb411e5fa841d4c795c2743cbca19fbf9184",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Temporary unemployment of construction manual workers (PC 124) for bad weather, force majeure or economic reasons falls under this decree, so the rule bears on the worker's benefits and on what Flie shows the office; Flie computes or files nothing.",
+        "blind": true
+      },
+      "notes": "Arts. 99, 106, 107, 109 and 74 § 1 checked: formula (P x 6)/Q, rounding bands, full-day rule unless art. 74 § 1 derogation, art. 28 § 3, 3° repealed from 1 March 2026. No ministerial category under art. 74 § 1 for construction was found; it stays unknown, as the record says."
+    },
+    {
+      "propositionId": "lk-620cc963-8226-4486-8f3c-21d7ff28764e",
+      "inputSha256": "df19a42c67dacfb36e465c063d1d8e6d4f3028ef7685cf4ab2fdbda855dcbdae",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3307f104f5ebc0f2e7d7b0b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ea12490a08480f257e205d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-84f2f66f75d40a683bcd6e10",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "df19a42c67dacfb36e465c063d1d8e6d4f3028ef7685cf4ab2fdbda855dcbdae",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Temporary unemployment of construction manual workers (PC 124) for bad weather, force majeure or economic reasons falls under this decree, so the rule bears on the worker's benefits and on what Flie shows the office; Flie computes or files nothing.",
+        "blind": true
+      },
+      "notes": "Arts. 44 and 45 (as amended 2022-2024) and art. 18 of the ministerial decree match. Combining the art. 44 requirement with the art. 45 definition of work is a justified non-split. The self-employment preparation derogation is disclosed as not recorded."
+    },
+    {
+      "propositionId": "lk-6bc0cfd3-b35e-4f77-9326-6882973de31a",
+      "inputSha256": "e71629b67cca4d4370336e55a71e7be7d07259cad284d3d4a44d8fbac64ffb66",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-022027babebce3263ebc4ae9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-329d1fba27b19a8ac985b972",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4119770423d9dea987d8737e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4433ffbb6664d45953b28a42",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e9ff955806ecdf336802a23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96f2fd1f660ca49c6a139648",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e71629b67cca4d4370336e55a71e7be7d07259cad284d3d4a44d8fbac64ffb66",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Temporary unemployment of construction manual workers (PC 124) for bad weather, force majeure or economic reasons falls under this decree, so the rule bears on the worker's benefits and on what Flie shows the office; Flie computes or files nothing.",
+        "blind": true
+      },
+      "notes": "Art. 133 § 1, 4° a)-d) and footnote 11 (RD 20 June 2024, in force 26 June 2024) checked; art. 148, 2° and ministerial decree art. 92 § 2 (b) or d) three years since 26 June 2024; strike six months) checked. Occasions plus filing deadline form one filing obligation; guidance items are labelled."
+    },
+    {
+      "propositionId": "lk-6ec62b8b-e485-48d7-a67c-381f7213c1a6",
+      "inputSha256": "0ce8ac2103916bbacecdaf978a49cbd6f1a8e7144e354647e16b9e224eb02e54",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title ties the 4-26-week base sanction to working for an employer during notified temporary unemployment and the 27-52 weeks to bad faith. In art. 154 the base sanction covers any breach of art. 71, first paragraph, 3° or 4° (or 71ter § 2), and the aggravated case 1° (work for an employer who did not declare him) requires no bad faith. Action and conditions state this correctly.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e5"],
+          "proposedCorrection": "Retitle, for example: 'Unemployment royal decree art. 154: breach of the control-card duties can lead to exclusion for 4 to 26 weeks, or 27 to 52 weeks in aggravated cases such as work for an employer during notified suspension in bad faith or undeclared work'.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c080ddadf45495fa2db3c1dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e37d2cc2907ebd3f76f44b9a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0ce8ac2103916bbacecdaf978a49cbd6f1a8e7144e354647e16b9e224eb02e54",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Temporary unemployment of construction manual workers (PC 124) for bad weather, force majeure or economic reasons falls under this decree, so the rule bears on the worker's benefits and on what Flie shows the office; Flie computes or files nothing.",
+        "blind": true
+      },
+      "notes": "Art. 154 checked, including footnote 4 (RD 9 July 2024, from 1 January 2025) and footnote 5 (arts. 30 and 33, Act of 18 July 2025, from 1 March 2026)."
+    },
+    {
+      "propositionId": "lk-738beed9-6f69-4973-aead-9f81d02d25f7",
+      "inputSha256": "8bef4d4e37439b589d016bc6c4fc17c5433264132aedcfd636fac40e5926e511",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The actor names 'and his employer', but art. 71ter § 4 puts no duty on the employer; the employer's register entry is only the trigger of the exemption that does not apply here.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e6"],
+          "proposedCorrection": "Actor: 'A temporarily unemployed worker claiming benefits under arts. 106, 107 or 108.'",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-147cecd417acee435f0b4966",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1fafe2f78a23b33d5b92142d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23a1eafc9d2c02dcd0e8482a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-87c7db0c17cf41ba5492a5b3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8bef4d4e37439b589d016bc6c4fc17c5433264132aedcfd636fac40e5926e511",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Temporary unemployment of construction manual workers (PC 124) for bad weather, force majeure or economic reasons falls under this decree, so the rule bears on the worker's benefits and on what Flie shows the office; Flie computes or files nothing.",
+        "blind": true
+      },
+      "notes": "Art. 71ter § 4 (RD 9 July 2024, from 1 January 2025) excludes § 2, second paragraph, for the temporarily unemployed; read correctly. Art. 71, fifth paragraph (PC 124 workers always bound by the duties) is related context, not needed here."
+    },
+    {
+      "propositionId": "lk-73ea291b-f7e4-450e-b882-361e03090dac",
+      "inputSha256": "60bb51fcae9a09c56fd38ba0c9596f9a616926a01998ac2ac56e246cfb9cc2af",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The definition of 'fully unemployed' omits art. 27, 1°, c) (a recognised arts worker under chapter XII not bound by an employment contract). Not relevant to construction and does not change the temporary-unemployment definition.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e5"],
+          "proposedCorrection": "Add 'and an arts worker under chapter XII not bound by an employment contract' or note the omission in limitations.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c3738a8682aa7dff2c3f2e25",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7eaf4da05e9ae92efb99919",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "60bb51fcae9a09c56fd38ba0c9596f9a616926a01998ac2ac56e246cfb9cc2af",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Temporary unemployment of construction manual workers (PC 124) for bad weather, force majeure or economic reasons falls under this decree, so the rule bears on the worker's benefits and on what Flie shows the office; Flie computes or files nothing.",
+        "blind": true
+      },
+      "notes": "Art. 27, 1° and 2° checked against the consolidated text."
+    },
+    {
+      "propositionId": "lk-82be730d-22cb-4c07-b5a9-6385be482921",
+      "inputSha256": "14fbeb6e17566ec0263789dcebac4090faab5eb77907ffeeb6db5d767ab29545",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 46 § 2, second paragraph, in the same paragraph as the cited compensatory-rest rule, says that the mobility allowance of a manual worker under the Joint Committee for construction is not wage when it relates to a day on which the worker who cannot start work has no right to wage under the implementing decrees of art. 27, second paragraph, of the Employment Contracts Act (bad weather at the start of the day). This construction-specific exception is missing, while the record lists other exceptions and is meant for construction payroll.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Add an exception citing p-754a243ed6ab447205274a03, art. 46 § 2, second paragraph: 'The mobility allowance of a PC 124 manual worker is not wage for a day on which he cannot start work and has no right to wage under the implementing decrees of art. 27, second paragraph, of the Act of 3 July 1978.' Optionally mention the § 3 income that is not wage (municipal mandates and the like) in limitations.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Art. 46 defines wage for the unemployed worker's entitlement under art. 44; it places no duty on employers.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Actor: 'An unemployed or temporarily unemployed worker claiming benefits (definition for art. 44).'",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-754a243ed6ab447205274a03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7957e4052cbcde3a8e9c21c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "14fbeb6e17566ec0263789dcebac4090faab5eb77907ffeeb6db5d767ab29545",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Temporary unemployment of construction manual workers (PC 124) for bad weather, force majeure or economic reasons falls under this decree, so the rule bears on the worker's benefits and on what Flie shows the office; Flie computes or files nothing.",
+        "blind": true
+      },
+      "notes": "Art. 46 §§ 1, 2 and 4 checked (footnotes up to the Act of 18 July 2025); quoted items are correct, but § 2, second paragraph, is missing."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.8,
+      "detail": "run once by the orchestrator at 1cb8ca1542c2c0337434bcfe34f43f3767f77c87 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.3,
+      "detail": "run once by the orchestrator at 1cb8ca1542c2c0337434bcfe34f43f3767f77c87 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 23
+  }
+}

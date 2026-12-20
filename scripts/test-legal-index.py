@@ -20,6 +20,49 @@ class LegalIndexTests(unittest.TestCase):
         return dict(id="synthetic", title="Example", authority="LEGISLATION",
                     status="VERIFIED", sha256="a" * 64, **fields)
 
+    def test_batch_passage_rendering_extracts_once_and_matches_single(self):
+        source = self.source()
+        blocks = index.html_blocks("<p>Art. 1. First.</p><p>Art. 2. Second.</p>")
+        ids = [row["id"] for row in index.passages(source, blocks)]
+        self.assertEqual(len(ids), 2)
+        with patch.object(index, "manifest", return_value=[source]), \
+                patch.object(index, "load_source", return_value=(blocks, None, None)) as load:
+            batch = index.render_passages(None, source["id"], ids)
+            self.assertEqual(load.call_count, 1)
+            for pid in ids:
+                self.assertEqual(batch[pid], index.render_passages(None, source["id"], [pid])[pid])
+            with self.assertRaisesRegex(ValueError, "passage not found"):
+                index.render_passages(None, source["id"], [ids[0], "p-" + "0" * 24])
+            with self.assertRaises(ValueError):
+                index.render_passages(None, source["id"], [ids[0], ids[0]])
+
+    def test_topics_use_exact_source_tokens(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = pathlib.Path(temp)
+            (root / "docs").mkdir()
+            ident = "REG-" + "a" * 36
+            (root / "docs/regulations-details.md").write_text(
+                f"## {ident}\n**Example**\n(act) act-2025 prefix-act act-2025-x éacté ACT\n",
+                encoding="utf-8")
+            topics, links = index.topics_for(root, [{"id": "act"}, {"id": "act-2025"}, {"id": "missing"}])
+            self.assertEqual(topics[ident], ("Example", ["act", "act-2025"]))
+            self.assertEqual(links["act"], [ident])
+            self.assertNotIn("missing", links)
+
+    def test_ordered_load_preserves_all_results_and_propagates_failures(self):
+        sources = list(range(20))
+        with patch.object(index, "WORKERS", 2), patch.object(index, "load_source",
+                side_effect=lambda root, source: source * 2):
+            self.assertEqual(list(index.ordered_load(None, sources)), [s * 2 for s in sources])
+            self.assertEqual(list(index.ordered_load(None, [])), [])
+        def fail(root, source):
+            if source == 3:
+                raise ValueError("synthetic extraction failure")
+            return source
+        with patch.object(index, "WORKERS", 2), patch.object(index, "load_source", side_effect=fail):
+            with self.assertRaisesRegex(ValueError, "synthetic extraction failure"):
+                list(index.ordered_load(None, sources))
+
     def test_per_source_passages_roundtrip_and_stale_file(self):
         with tempfile.TemporaryDirectory() as temp:
             out = pathlib.Path(temp)

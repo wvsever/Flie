@@ -1,0 +1,735 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-a51ae6f4aac4340f18a67465",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w18-a51a-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "703e10f3f813b95a923327e453b39ad9f1ab18c0",
+  "startedAt": "2026-12-16T16:27:23Z",
+  "completedAt": "2026-12-16T16:31:06Z",
+  "assigned": [
+    "lk-6a0c85df-def4-4206-b8c0-6002e2a80b8b",
+    "lk-6cd79abb-d0d2-4f2f-9c11-513202d83914",
+    "lk-7016b71a-2f4a-42a2-af92-000000000001",
+    "lk-7016b71a-2f4a-42a2-af92-000000000002",
+    "lk-7016b71a-2f4a-42a2-af92-000000000003",
+    "lk-7016b71a-2f4a-42a2-af92-000000000004",
+    "lk-7016b71a-2f4a-42a2-af92-000000000005",
+    "lk-7016b71a-2f4a-42a2-af92-000000000006",
+    "lk-7016b71a-2f4a-42a2-af92-000000000094",
+    "lk-7016b71a-2f4a-42a2-af92-000000000095"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-6a0c85df-def4-4206-b8c0-6002e2a80b8b",
+      "inputSha256": "4026fc75af8467b491831f143282202dfb05267840a197c9d86582a89fe9308d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "VLAREBO art. 21, second paragraph (version 1494946, in force since 12 February 2024) excludes from the risk-installation concept: installations closed before 11 February 1946, temporary installations/activities (DABM art. 5.1.1, 11), mobile or movable installations (DABM art. 5.1.1, 10), functional paving with waste on existing soil, and installations within soil-remediation works covered by the conformity certificate. The record does not mention these exclusions.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add an exception (or limitation) citing VLAREBO art. 21, second paragraph, listing the five exclusions, in particular temporary and mobile installations, which matter for construction sites.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bebc3d888a9c61ad817d7a90",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe1280d007e83e5ce2779b9e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf622d7d058916cb5ee273a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bebb0078352e4f28b8f4d039",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I classification list (Annex 1) as in force on 31 May 2015, referred to by Annex I footnotes (1)-(4) - not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "4026fc75af8467b491831f143282202dfb05267840a197c9d86582a89fe9308d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to any Flemish operator, including a construction company, that ran a pesticide formulating installation begun before 1 June 2015.",
+        "blind": true
+      },
+      "notes": "Row 5.1 = B confirmed in the in-force consolidated Annex I (version 1356683, from 2019-04-01, no later version); the B legend matches art. 61 (10-year cycle). The 2026-10-16 amending decree does not touch Annex I or art. 61. Not triggered: an installation begun after 31 May 2015 (column 8 applies)."
+    },
+    {
+      "propositionId": "lk-6cd79abb-d0d2-4f2f-9c11-513202d83914",
+      "inputSha256": "8a51c1b4765ec304aab2c903e54f939e7d5c59d26d3cc430b774336dbee3c35e",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "The record is the closure-notice obligation but has empty timing. Soil Decree art. 122 §3 (version 1319827, in force; the 3000-01-01 future version only drops §6) requires the operator to notify closure within the 90-day period of §1, and requires the exploratory (or exploratory and descriptive) investigation report to be submitted no later than the notification date, on pain of inadmissibility. VLAREBO art. 151 only sets the form and channel. Without the statutory deadline and the report condition, the obligation cannot be applied correctly.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add timing: 'Within 90 days after closure of the risk installation (Soil Decree art. 122 §§1 and 3).' Add a condition: 'The exploratory investigation report is submitted to OVAM no later than the notification date, on pain of inadmissibility (art. 122 §3).' Cite flemish-soil-decree-2006 art. 122 version 1319827.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Under art. 122 §3 the duty-bearer is the operator (exploitant). VLAREBO art. 151, 7, allows another person to notify only with proof of mandate. 'Person notifying' hides who bears the duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e9"],
+          "proposedCorrection": "Actor: 'Operator of the closed risk installation (or a mandated person with proof of mandate).'",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f3",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 151, 1-7, lists the data that the ministerial model form must at least request. These are not separate conditions imposed directly on the notifier. The binding requirement is a completely filled-in, dated and signed form.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Rephrase: 'Use the completed, dated and signed ministerial closure form, which requests at least the data listed in art. 151, 1-7.'",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3bee78df6ed9bf8b52ad72cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-987cf6eaa684f45738283d65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a37bd0d900424041353bf417",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8a51c1b4765ec304aab2c903e54f939e7d5c59d26d3cc430b774336dbee3c35e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that operates a risk installation (e.g. fuel storage or a workshop) in Flanders and closes it must notify OVAM.",
+        "blind": true
+      },
+      "notes": "Art. 151 version 1356526 (from 2019-04-01) is still in force; the 2026-10-16 amending decree does not change art. 151 or 152. Not triggered: closure of an installation that is not a risk installation under art. 21."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000001",
+      "inputSha256": "5d9515e94e054dc70d2b5895d0c00ac4a590f39aa64717bdfef8409a0a79f977",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "'Professional applicant' is defined in art. 2, 18, of the Decree of 22 December 2023 on the Vastgoedinformatieplatform, which is not archived. The record should say that the definition was not verified.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation: 'VIP decree of 22 December 2023 not archived; professional-applicant definition UNKNOWN.'",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-38c41a327578e6313432f5fb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0a8606ebdbefee60f316030",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5344f5a063f5d258635c2b95",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Decree of 22 December 2023 on the Vastgoedinformatieplatform (art. 2, 18 and 20 definitions) - not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "5d9515e94e054dc70d2b5895d0c00ac4a590f39aa64717bdfef8409a0a79f977",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that requests soil certificates in the course of its business may be a professional applicant, but that definition is unread.",
+        "blind": true
+      },
+      "notes": "VLAREBO art. 17 version 1535334 has been in force since 2026-01-01; no future version or transitional rule was found in the archive. Not triggered: a private person who is not a professional applicant may still use the Datanutsbedrijf form."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000002",
+      "inputSha256": "2be1253a405d293aa78fa237c47a4d43238b45034f64a6547e15376d8738fc0d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Flemish Housing Code Government Decree art. 4.160/1 (version 1458369, in force) sets the zero fee only for certificates issued to the listed social-housing bodies and local authorities for the listed transfers, and only for requests filed with OVAM before 1 January 2028. The record should state this sunset date and the closed list of beneficiaries.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition: 'Beneficiary and transfer are those listed in art. 4.160/1 of the 2021 Housing Code Government Decree.' Add timing: 'Request filed with OVAM before 1 January 2028.'",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-38c41a327578e6313432f5fb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0a8606ebdbefee60f316030",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5344f5a063f5d258635c2b95",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2be1253a405d293aa78fa237c47a4d43238b45034f64a6547e15376d8738fc0d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The zero-fee certificates are issued only to social housing companies, woonmaatschappijen, VMSW, municipalities, OCMWs and similar bodies, not to a construction company.",
+        "blind": true
+      },
+      "notes": "Art. 17, second paragraph, version 1535334, in force since 2026-01-01. Low construction relevance."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000003",
+      "inputSha256": "bcc2282dfa198cb6c547f9ccba2d34f91adeb48b24cd09ad5046e00feb59652d",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "The O legend record lists only transfer, closure and bankruptcy as triggers. Soil Decree art. 31 §1, 1, and §2, 1 (version 1329949, in force since 2018-02-12) adds a one-time duty that refers specifically to code letter 'O'. The operator of a risk land where O installations are still operated, whose operation began before 29 October 1995 and for which the land information register shows no exploratory investigation, must have one carried out and the report filed before 31 January 2027. For any Annex 1 installation operated before that date, art. 31 §1, 2, and §2, 2, c, place a duty on the owner, with an exemption in §3. This deadline is about six weeks away. Read alone, the record suggests that an O installation has no investigation duty without a transfer, closure or bankruptcy event.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add timing or a linked record: 'Additionally, for O installations operated since before 29 October 1995 with no exploratory investigation in the land information register: one-time exploratory investigation, report filed before 31 January 2027 (Soil Decree art. 31 §§1-2); owner exemption under art. 31 §3.' Cite flemish-soil-decree-2006 art. 31 version 1329949.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "VLAREBO art. 64 §1 (version 1520649, from 23 January 2025) provides that no new exploratory investigation is needed at transfer if no risk installation has been present since the latest report, or the latest report was signed less than one year before the transfer, subject to the listed counter-exceptions. The legend record states the transfer trigger without this exception. VLAREBO art. 21, second paragraph (version 1494946, in force since 12 February 2024) excludes from the risk-installation concept: installations closed before 11 February 1946, temporary installations/activities (DABM art. 5.1.1, 11), mobile or movable installations (DABM art. 5.1.1, 10), functional paving with waste on existing soil, and installations within soil-remediation works covered by the conformity certificate. The record does not mention these exclusions.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add an exception citing VLAREBO art. 64 §1 (no new exploratory investigation at transfer in the listed cases, with its counter-exceptions), or a limitation pointing to it. Add an exception (or limitation) citing VLAREBO art. 21, second paragraph, listing the five exclusions, in particular temporary and mobile installations, which matter for construction sites.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-173acca20b88f796baccbcc9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9aff58caeb21fa7f9a20e3b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b2f2d146a4f31e42005d325c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5b42a6464c57174be2f1e1a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f004aeb39bfb58c61f35c55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0630d709cc90f4b2dcd70c12",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c34d266a7e5381b38b2e41d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-92db4e3b25536d257e3fc1bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99e973e7180e48e80a4900cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-366465094661da4f7f0ee603",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e9f1b78f2384d2661ac935a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-375d342eac61bc2b67b183df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb88e9b70b7dcae07a2b9cdb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0487c96fb04a101414e9eba5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9581318fe12441d83273fc80",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Current DABM/VLAREM classification list column 8 (risk-installation letters for operation begun after 31 May 2015) - not checked in this review"
+      ],
+      "attestation": {
+        "propositionSha256": "bcc2282dfa198cb6c547f9ccba2d34f91adeb48b24cd09ad5046e00feb59652d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies operate O-category installations (e.g. intermediate storage of excavated soil, smaller fuel or material storage) on Flemish premises.",
+        "blind": true
+      },
+      "notes": "The legend wording is identical in the in-force consolidated Annex I (1356683). The transfer trigger is art. 102 (with art. 30), closure art. 122, bankruptcy arts. 34/123 of the Soil Decree. Not triggered: an installation excluded by art. 21, second paragraph."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000004",
+      "inputSha256": "bd789f78f01c7691be23f8035c27a8b9fa950a32a181110f96f0cd140fdb66e2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "VLAREBO art. 64 §1 (version 1520649, from 23 January 2025) provides that no new exploratory investigation is needed at transfer if no risk installation has been present since the latest report, or the latest report was signed less than one year before the transfer, subject to the listed counter-exceptions. The legend record states the transfer trigger without this exception. VLAREBO art. 21, second paragraph (version 1494946, in force since 12 February 2024) excludes from the risk-installation concept: installations closed before 11 February 1946, temporary installations/activities (DABM art. 5.1.1, 11), mobile or movable installations (DABM art. 5.1.1, 10), functional paving with waste on existing soil, and installations within soil-remediation works covered by the conformity certificate. The record does not mention these exclusions.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add an exception citing VLAREBO art. 64 §1 (no new exploratory investigation at transfer in the listed cases, with its counter-exceptions), or a limitation pointing to it. Add an exception (or limitation) citing VLAREBO art. 21, second paragraph, listing the five exclusions, in particular temporary and mobile installations, which matter for construction sites.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The twenty-year cycle and the first-time schedule are in VLAREBO art. 62. The version in force since 2026-12-06 (1553778, Government decree of 16 October 2026, art. 22) only replaces the reference to the VLAREM I 'VLAREBO' column with column 8 of the DABM classification list; the cycle is unchanged. Citing art. 62 would anchor the periodic duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add art. 62 (version 1553778, from 2026-12-06) as evidence for the twenty-year timing and the first-time deadlines.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-173acca20b88f796baccbcc9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9aff58caeb21fa7f9a20e3b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b2f2d146a4f31e42005d325c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5b42a6464c57174be2f1e1a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f004aeb39bfb58c61f35c55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0630d709cc90f4b2dcd70c12",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c34d266a7e5381b38b2e41d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-92db4e3b25536d257e3fc1bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99e973e7180e48e80a4900cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-366465094661da4f7f0ee603",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e9f1b78f2384d2661ac935a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-375d342eac61bc2b67b183df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb88e9b70b7dcae07a2b9cdb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0487c96fb04a101414e9eba5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9581318fe12441d83273fc80",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Current DABM/VLAREM classification list column 8 (risk-installation letters for operation begun after 31 May 2015) - not checked in this review"
+      ],
+      "attestation": {
+        "propositionSha256": "bd789f78f01c7691be23f8035c27a8b9fa950a32a181110f96f0cd140fdb66e2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies may operate A-category installations (e.g. asphalt or pitch storage above 5,000 kg) begun before 1 June 2015.",
+        "blind": true
+      },
+      "notes": "The legend matches the in-force Annex I (1356683) and art. 62. Not triggered: an installation excluded by art. 21, second paragraph."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000005",
+      "inputSha256": "31bff7fe9267582147880990c4b84703a8c5348ec6e418b637d97a5e888e13ff",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "VLAREBO art. 64 §1 (version 1520649, from 23 January 2025) provides that no new exploratory investigation is needed at transfer if no risk installation has been present since the latest report, or the latest report was signed less than one year before the transfer, subject to the listed counter-exceptions. The legend record states the transfer trigger without this exception. VLAREBO art. 21, second paragraph (version 1494946, in force since 12 February 2024) excludes from the risk-installation concept: installations closed before 11 February 1946, temporary installations/activities (DABM art. 5.1.1, 11), mobile or movable installations (DABM art. 5.1.1, 10), functional paving with waste on existing soil, and installations within soil-remediation works covered by the conformity certificate. The record does not mention these exclusions.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add an exception citing VLAREBO art. 64 §1 (no new exploratory investigation at transfer in the listed cases, with its counter-exceptions), or a limitation pointing to it. Add an exception (or limitation) citing VLAREBO art. 21, second paragraph, listing the five exclusions, in particular temporary and mobile installations, which matter for construction sites.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The ten-year cycle and the first-time schedule are in VLAREBO art. 61 (version 1310285, in force, unchanged by the 2026-10-16 decree). Citing it would anchor the periodic duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add art. 61 (version 1310285) as evidence for the ten-year timing.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-173acca20b88f796baccbcc9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9aff58caeb21fa7f9a20e3b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b2f2d146a4f31e42005d325c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5b42a6464c57174be2f1e1a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f004aeb39bfb58c61f35c55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0630d709cc90f4b2dcd70c12",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c34d266a7e5381b38b2e41d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-92db4e3b25536d257e3fc1bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99e973e7180e48e80a4900cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-366465094661da4f7f0ee603",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e9f1b78f2384d2661ac935a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-375d342eac61bc2b67b183df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb88e9b70b7dcae07a2b9cdb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0487c96fb04a101414e9eba5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9581318fe12441d83273fc80",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Current DABM/VLAREM classification list column 8 (risk-installation letters for operation begun after 31 May 2015) - not checked in this review"
+      ],
+      "attestation": {
+        "propositionSha256": "31bff7fe9267582147880990c4b84703a8c5348ec6e418b637d97a5e888e13ff",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies may operate B-category installations begun before 1 June 2015 (e.g. large fuel storage).",
+        "blind": true
+      },
+      "notes": "The legend matches the in-force Annex I (1356683) and art. 61. Not triggered: an installation excluded by art. 21, second paragraph."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000006",
+      "inputSha256": "8ac7f11299f1965a9dd6c4cb60c72ce8f043fce7583bf7286f21cd722dea4d10",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Annex I applies only to risk installations whose operation began before 1 June 2015 (VLAREBO art. 21, first paragraph, 1, version 1494946, and the Annex I heading: 'waarvan de exploitatie voor 1 juni 2015 is aangevat'). For operation begun after 31 May 2015 the classification is column 8 of the DABM classification list (art. 21, first paragraph, 2). The record has no condition giving this reference date; 'historical' in the limitations does not state which list applies. A construction company could wrongly use the Annex I category for an installation started after 31 May 2015.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition: 'Operation of the installation began before 1 June 2015 (VLAREBO art. 21, first paragraph, 1; Annex I heading). For later operation, use column 8 of the DABM classification list (art. 21, first paragraph, 2).' Cite the Annex I heading passage p-cb728d0ab4e198c709a5925f (version 1356683) and art. 21.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "VLAREBO art. 21, second paragraph (version 1494946, in force since 12 February 2024) excludes from the risk-installation concept: installations closed before 11 February 1946, temporary installations/activities (DABM art. 5.1.1, 11), mobile or movable installations (DABM art. 5.1.1, 10), functional paving with waste on existing soil, and installations within soil-remediation works covered by the conformity certificate. The record does not mention these exclusions. Temporary storage linked to a works site may fall within the temporary or mobile exclusions.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add an exception (or limitation) citing VLAREBO art. 21, second paragraph, listing the five exclusions, in particular temporary and mobile installations, which matter for construction sites.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0d4e61040bc680532b01e772",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb88e9b70b7dcae07a2b9cdb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0487c96fb04a101414e9eba5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I classification list (Annex 1) as in force on 31 May 2015, referred to by Annex I footnotes (1)-(4) - not archived",
+        "Current DABM/VLAREM classification list column 8 (risk-installation letters for operation begun after 31 May 2015) - not checked in this review"
+      ],
+      "attestation": {
+        "propositionSha256": "8ac7f11299f1965a9dd6c4cb60c72ce8f043fce7583bf7286f21cd722dea4d10",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Intermediate storage of excavated soil above 10,000 m3 is a typical earth-moving facility used or operated by construction companies.",
+        "blind": true
+      },
+      "notes": "Row 61.2, 2 (more than 10,000 m3) = O, confirmed in the in-force consolidated Annex I 1356683 as well as fragment 1540448. Footnote (4) imports the VLAREM I notes as at 31 May 2015 (not archived). Not triggered: capacity of 10,000 m3 or less."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000094",
+      "inputSha256": "36c898f7c73a35227774ab228eb8fa95d77398ee24906e99655f50b692b2387b",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Annex I applies only to risk installations whose operation began before 1 June 2015 (VLAREBO art. 21, first paragraph, 1, version 1494946, and the Annex I heading: 'waarvan de exploitatie voor 1 juni 2015 is aangevat'). For operation begun after 31 May 2015 the classification is column 8 of the DABM classification list (art. 21, first paragraph, 2). The record has no condition giving this reference date; 'historical' in the limitations does not state which list applies. A construction company could wrongly use the Annex I category for an installation started after 31 May 2015.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition: 'Operation of the installation began before 1 June 2015 (VLAREBO art. 21, first paragraph, 1; Annex I heading). For later operation, use column 8 of the DABM classification list (art. 21, first paragraph, 2).' Cite the Annex I heading passage p-cb728d0ab4e198c709a5925f (version 1356683) and art. 21.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-173acca20b88f796baccbcc9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9aff58caeb21fa7f9a20e3b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b2f2d146a4f31e42005d325c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I classification list (Annex 1) as in force on 31 May 2015, referred to by Annex I footnotes (1)-(4) - not archived",
+        "Current DABM/VLAREM classification list column 8 (risk-installation letters for operation begun after 31 May 2015) - not checked in this review"
+      ],
+      "attestation": {
+        "propositionSha256": "36c898f7c73a35227774ab228eb8fa95d77398ee24906e99655f50b692b2387b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Road-building contractors may store asphalt, tar or pitch above 5,000 kg on Flemish premises.",
+        "blind": true
+      },
+      "notes": "Row 1.2 = A confirmed in the in-force consolidated Annex I 1356683; 'meer dan 5.000 kg' is an exclusive boundary, correctly stated. Not triggered: 5,000 kg or less."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000095",
+      "inputSha256": "778895e9c2ee5f2d37fcf6884d00871194dc4766dce73f4cbcefe75f003e6074",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Annex I applies only to risk installations whose operation began before 1 June 2015 (VLAREBO art. 21, first paragraph, 1, version 1494946, and the Annex I heading: 'waarvan de exploitatie voor 1 juni 2015 is aangevat'). For operation begun after 31 May 2015 the classification is column 8 of the DABM classification list (art. 21, first paragraph, 2). The record has no condition giving this reference date; 'historical' in the limitations does not state which list applies. A construction company could wrongly use the Annex I category for an installation started after 31 May 2015.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition: 'Operation of the installation began before 1 June 2015 (VLAREBO art. 21, first paragraph, 1; Annex I heading). For later operation, use column 8 of the DABM classification list (art. 21, first paragraph, 2).' Cite the Annex I heading passage p-cb728d0ab4e198c709a5925f (version 1356683) and art. 21.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fde99cdc8520bd4f2b384fa7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee7ff1a03f81626150843c72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1174c405435ddec8c976fdad",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I classification list (Annex 1) as in force on 31 May 2015, referred to by Annex I footnotes (1)-(4) - not archived",
+        "Current DABM/VLAREM classification list column 8 (risk-installation letters for operation begun after 31 May 2015) - not checked in this review"
+      ],
+      "attestation": {
+        "propositionSha256": "778895e9c2ee5f2d37fcf6884d00871194dc4766dce73f4cbcefe75f003e6074",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company may hold fuel storage, although storage of 25 ha or more is rare for this sector.",
+        "blind": true
+      },
+      "notes": "Row 6.3 = B confirmed in the in-force Annex I 1356683; '25 ha of meer' is an inclusive boundary, correctly stated. Low construction relevance. Not triggered: less than 25 ha."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.8,
+      "detail": "run once by the orchestrator at 703e10f3f813b95a923327e453b39ad9f1ab18c0 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.4,
+      "detail": "run once by the orchestrator at 703e10f3f813b95a923327e453b39ad9f1ab18c0 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 32
+  }
+}

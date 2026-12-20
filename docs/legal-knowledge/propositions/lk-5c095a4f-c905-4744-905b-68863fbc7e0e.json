@@ -2,38 +2,99 @@
   "schemaVersion": "1.1.0",
   "id": "lk-5c095a4f-c905-4744-905b-68863fbc7e0e",
   "kind": "obligation",
-  "title": "RVA guidance (E29): from 1 March 2026 temporarily unemployed workers register as jobseekers after 3 months",
+  "title": "A worker temporarily unemployed under the Employment Contracts Act must be registered with the competent regional employment service after the first three months; two consecutive weeks of full resumption interrupt the three months (ministerial decree of 26 November 1991 art. 34, as amended from 1 March 2026)",
   "actor": {
-    "text": "Worker on temporary unemployment (RVA guidance E29).",
-    "evidenceIds": ["e1", "e2"]
+    "text": "Worker who becomes temporarily unemployed under the Employment Contracts Act of 3 July 1978.",
+    "evidenceIds": ["e4"]
   },
   "action": {
-    "text": "Must register as a jobseeker with the competent regional employment service (VDAB, Actiris, Forem or ADG) after 3 months of temporary unemployment; previously such workers were exempt.",
-    "evidenceIds": ["e1", "e2"]
+    "text": "Must be registered with the competent regional employment service (per RVA guidance E29: VDAB, Actiris, Forem or ADG) after the first three months of temporary unemployment.",
+    "evidenceIds": ["e4", "e2"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "A temporarily unemployed worker who must be registered under art. 34 must actively cooperate with the regional employment service in a pathway offered to him (art. 35).",
+      "evidenceIds": ["e8"]
+    }
+  ],
   "exceptions": [
     {
-      "text": "A period of full resumption of work during 2 consecutive weeks starts a new 3-month period.",
-      "evidenceIds": ["e3"]
+      "text": "A period of full resumption of work during two consecutive weeks interrupts ('stuit') the three-month period; RVA guidance (E29) renders this as starting a new period of three months.",
+      "evidenceIds": ["e5", "e3"]
     }
   ],
   "timing": [
     {
-      "text": "From 1 March 2026, after 3 months of temporary unemployment.",
-      "evidenceIds": ["e2"]
+      "text": "In this wording from 1 March 2026 (first sentence amended by art. 197 of the Programme Act of 18 July 2025); art. 34 itself has been in force since 1 September 2022 (inserted by the ministerial decree cited in the consolidation as MB 2022-09-09/06).",
+      "evidenceIds": ["e6", "e7", "e2"]
+    },
+    {
+      "text": "Earlier position unknown: RVA guidance (E29, not law) states that under the rules then in force workers were exempt from registration as jobseekers, but the wording of art. 34 before 1 March 2026 is not archived, so this is not verified.",
+      "evidenceIds": ["e1", "e7"]
     }
   ],
   "quantities": [],
   "limitations": [
-    "Source is RVA information sheet E29 (archive title: update of 16 June 2026): administrative guidance (INSTRUCTION) stating the RVA's practice, not legislation. The underlying statutory rules (art. 50 of the Employment Contracts Act of 3 July 1978, the unemployment royal decree of 25 November 1991 and its ministerial decree) were not read for this proposition and prevail over the leaflet.",
-    "The legal instrument introducing the registration duty, its exact counting of '3 months' and regional implementation were not read. Worker-side formality, outside Flie's current scope.",
-    "Current version of the leaflet after the archived update, its effective period and later changes to the underlying rules were not verified. Not legal advice; no executable rule; empty collections mean not recorded, not that none exist.",
-    "Second-reader check 2026-12-08: no claim changed; the note that the legal instrument was not read is out of date. The duty is in art. 34 of the ministerial decree of 26 November 1991 (unemployment-ministerial-decree-1991; proposition lk-8659edb3-2f01-4f72-ad55-65078dd96266, same group), whose first sentence was amended by the Programme Act of 18 July 2025, art. 197, from 1 March 2026; it says a full resumption of work during two consecutive weeks interrupts ('stuit') the three months, which the leaflet renders as starting a new period. Justel shows art. 34 as inserted from 1 September 2022, and the wording before 1 March 2026 is not shown, so 'previously exempt' rests on the leaflet alone."
+    "Ministerial decree of 26 November 1991 (unemployment-ministerial-decree-1991) read in the archived Justel consolidation with text updates to 23 October 2026; force on 16 December 2026 was not verified against the Belgian Official Gazette.",
+    "The Programme Act of 18 July 2025 itself is not archived: its transitional rules, if any (for example how the three months are counted for unemployment begun before 1 March 2026), are unknown. Regional implementation of registration and pathways was not read.",
+    "Twin of lk-8659edb3-2f01-4f72-ad55-65078dd96266 (same article). Worker-side formality, outside Flie's current scope.",
+    "RVA information sheet E29 (rva-infoblad-e29-construction-bad-weather, update of 16 June 2026) is administrative guidance (INSTRUCTION): it is cited only for the RVA's practice and examples, never as law; the binding texts cited lead and prevail.",
+    "LR5 improvement 2026-12-16: two blind Opus initial reviews (run-lr5-opus-w14-883a-a and -b, package lp-883a22178c7de68e96c5cc05) found the record cited only leaflet E29 although art. 34 of the ministerial decree is archived, and that 'previously such workers were exempt' rests on the leaflet alone. Rebuilt on arts. 34 and 35 with the 1 March 2026 amendment marker; the former exemption is now stated as the leaflet's unverified statement; the stale note that the legal instrument was not read is removed.",
+    "Research proposition, not validated; not legal advice and not an executable rule; empty collections mean not recorded, not that none exist."
   ],
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd"],
   "evidence": [
+    {
+      "id": "e4",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122",
+      "passageId": "p-88da1d317f85b3d1a10bb0d3",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De werknemer die tijdelijk werkloos wordt in toepassing van de wet van 3 juli 1978 betreffende de arbeidsovereenkomsten, moet na de eerste drie maanden ingeschreven zijn bij de bevoegde gewestelijke dienst voor arbeidsbemiddeling"
+    },
+    {
+      "id": "e5",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122",
+      "passageId": "p-88da1d317f85b3d1a10bb0d3",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Een periode van volledige werkhervatting gedurende twee opeenvolgende weken stuit de voormelde periode van drie maanden."
+    },
+    {
+      "id": "e6",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122",
+      "passageId": "p-88da1d317f85b3d1a10bb0d3",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "(2)<W 2025-07-18/06, art. 197, 134; Inwerkingtreding : 01-03-2026>"
+    },
+    {
+      "id": "e7",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122",
+      "passageId": "p-88da1d317f85b3d1a10bb0d3",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "(1)<MB 2022-09-09/06, art. 1, 124; Inwerkingtreding : 01-09-2022>"
+    },
+    {
+      "id": "e8",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122",
+      "passageId": "p-cc3750937ef31ef23af1cefa",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De tijdelijk werkloze die in toepassing van artikel 34 ingeschreven moet zijn als werkzoekende is ertoe gehouden actief mee te werken met de gewestelijke dienst voor arbeidsbemiddeling"
+    },
     {
       "id": "e1",
       "sourceId": "rva-infoblad-e29-construction-bad-weather",
@@ -73,14 +134,5 @@
       "report": "docs/legal-knowledge/research-results/p1-026-030-check.md#group-bad-weather-and-the-1991-unemployment-decree"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd",
-    "propositionSha256": "45b7214806e7b7d0e5acf32c84bde985175c78c04df2361907d1efd2c91ab94d",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: leaflet E29 matches art. 34 of the ministerial decree of 26 November 1991 as amended from 1 March 2026 (registration after the first three months; two weeks of full work interrupt them); \"previously exempt\" is the leaflet's. It concerns the workers of a construction company on temporary unemployment."
-  }
+  "review": null
 }

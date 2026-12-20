@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-7d9338ea-4dd7-4d8d-b876-45fa4877e935",
   "kind": "obligation",
   "title": "Brussels Planning Code art. 193: the permitting authorities impose compliance with the conditions in the fire service (SIAMU/DBDMH) opinion, unless they harm the heritage value of a protected or listed property; once the permitted works are completed and before any use, the fire service makes a control visit, which may end with a certificate of conformity, unless the works are exempted by the Government",
@@ -58,6 +58,7 @@
     "Who must request the visit, and whether use without a certificate is an offence, is not stated in this passage; the implementing decree was not read.",
     "A site handover checklist could include 'fire service control visit requested/held' with the date and outcome as the company's own record; it is not proof of conformity.",
     "The extractor renders the paragraph and degree signs (§, °) and some accented letters as U+FFFD; the quotes keep the extracted characters. Check the original before relying on the exact wording.",
+    "LR5 improvement 2026-12-16: split into lk-07b9dd7a-4908-456e-a626-19e753788037, lk-e0c401ac-6899-438f-8c1f-a7e8315d61ec because two blind Opus initial reviews (run-lr5-opus-w21-e9d2-a and -b) found it bundled two rules of art. 193 with different actors and triggers (authorities impose the fire service conditions; fire service control visit before use) (package lp-e9d22bbacab6ad015033bfa6). This record keeps its original text and history and is no longer the active statement of these rules.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "secondOpinions": [
@@ -68,14 +69,13 @@
       "report": "docs/legal-knowledge/research-results/p1-096-100-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "9aaac6c1a5245fdf8180ee7d0dc99732a5963fa2e1737b9792b1288f6547207d",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: read the cited articles of the saved Brussels Planning Code (text to 27 October 2026) with their surrounding paragraphs; art. 193 supports the fire service conditions in the permit and the control visit after completion and before use, which concern the works a company delivers."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record; two blind Opus initial reviews (run-lr5-opus-w21-e9d2-a and -b) found it bundled two rules of art. 193 with different actors and triggers (authorities impose the fire service conditions; fire service control visit before use). Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-07b9dd7a-4908-456e-a626-19e753788037",
+      "lk-e0c401ac-6899-438f-8c1f-a7e8315d61ec"
+    ]
   }
 }

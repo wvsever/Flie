@@ -15,6 +15,8 @@ describe('YearlyHoursPage (BC22)', () => {
   let http: HttpTestingController;
 
   afterEach(() => {
+    for (const request of http.match('/api/v1/worker-categories'))
+      request.flush({ error: 'forbidden' }, { status: 403, statusText: 'Forbidden' });
     http.verify();
     fixture.destroy();
   });
@@ -231,5 +233,49 @@ describe('YearlyHoursPage (BC22)', () => {
     const root = fixture.nativeElement as HTMLElement;
     expect(root.querySelector('[role="alert"]')).not.toBeNull();
     expect(root.querySelector('li[data-worker]')).toBeNull();
+  });
+
+  // BC29, ADR 0050 amendment (item 178): royal decree no. 213 is for PC 124 manual workers.
+  it('leaves out other staff and words unknown workers "if this worker is under PC 124"', async () => {
+    TestBed.configureTestingModule({
+      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
+    });
+    http = TestBed.inject(HttpTestingController);
+    fixture = TestBed.createComponent(YearlyHoursPage);
+    fixture.detectChanges();
+    await settle(fixture);
+    http.expectOne('/api/v1/worker-categories').flush({
+      engagements: [
+        { workerId: 'w-ann', startsOn: '2020-01-01', endsOn: null, workerCategory: 'manual' },
+        { workerId: 'w-bo', startsOn: '2020-01-01', endsOn: null, workerCategory: 'other' },
+      ],
+      manualCommittee: [{ committee: '124', startsOn: '2020-01-01' }],
+    });
+    http.expectOne('/api/v1/working-time/arrangements').flush({ arrangements: [] });
+    const saturday = [0, 0, 0, 0, 0, 6 * H, 0];
+    for (;;) {
+      const pending = http.match((r) => r.url.startsWith('/api/v1/timesheets?week='));
+      if (pending.length === 0) break;
+      for (const request of pending)
+        request.flush({
+          timesheets: [
+            { workerId: 'w-ann', workerName: 'Ann (demo)', dailyMs: saturday },
+            { workerId: 'w-bo', workerName: 'Bo (demo)', dailyMs: saturday },
+            { workerId: 'w-cy', workerName: 'Cy (demo)', dailyMs: saturday },
+          ],
+        });
+      await settle(fixture);
+    }
+    await settle(fixture);
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.querySelector('li[data-worker="w-ann"]')).not.toBeNull();
+    expect(root.querySelector('li[data-worker="w-bo"]')).toBeNull();
+    expect(root.querySelector('[data-testid="pc124-left-out"]')?.textContent).toContain(
+      'Left out: 1 workers',
+    );
+    expect(root.querySelector('li[data-worker="w-ann"] [data-testid="pc124-if"]')).toBeNull();
+    expect(
+      root.querySelector('li[data-worker="w-cy"] [data-testid="pc124-if"]')?.textContent,
+    ).toContain('If this worker is under PC 124');
   });
 });

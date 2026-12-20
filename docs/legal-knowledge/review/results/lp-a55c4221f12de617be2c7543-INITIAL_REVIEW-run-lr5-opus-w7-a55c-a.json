@@ -1,0 +1,655 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-a55c4221f12de617be2c7543",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w7-a55c-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "6a06c1119add1f91db77a0e15ac57f52729457b6",
+  "startedAt": "2026-12-16T00:15:04Z",
+  "completedAt": "2026-12-16T00:18:36Z",
+  "assigned": [
+    "lk-080081fe-ee96-480e-831f-e59fa3bcdfb8",
+    "lk-837a6265-21a0-47b9-bc21-6c8f508c5bed",
+    "lk-9097b2d7-dbef-44c8-a1a9-cac55e632ef2",
+    "lk-9bfe4e7e-988e-4fe4-8000-67202c2b2d08",
+    "lk-9deeb08f-2672-4a03-b198-f6e936ca3aa6",
+    "lk-9e3aa2f3-67bf-46f3-9ffc-158b4140a7a6",
+    "lk-aaa10c49-510d-4fe9-93a5-b041a083a2bf",
+    "lk-b66a8ac3-6eb5-4e49-8ff3-0ee6a49aa2df",
+    "lk-e94a1114-409c-495b-a225-4cc82c50d931",
+    "lk-ee26f0d0-675e-4045-af0a-640105c83707"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-080081fe-ee96-480e-831f-e59fa3bcdfb8",
+      "inputSha256": "457ac26eedaa0bb0c8dd211c3fe91d0b58d691ea96d81258f41b940b135f4143",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 8.20 is read without its context in the same book: under art. 8.11 § 1 proof between or against enterprises is free (so the multiple-originals rule mainly bites when the company proves against a non-enterprise), Book 8 rules are supplementary law (art. 8.2), and art. 8.20 paragraph 4 makes a deed void for breach of paragraphs 1-2 still a beginning of proof in writing if art. 8.1, 7° is met.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation naming art. 8.11 § 1, art. 8.2 and art. 8.20 fourth paragraph (beginning of proof in writing).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "Kind 'exception' while the action states the base evidentiary rule of art. 8.20 together with its electronic deemed-fulfilment rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Either set kind to a rule/obligation kind or narrow the action to the electronic deemed-fulfilment rule.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8853b977b123015a6b882a96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc9f4e31f30b4eb1fe67ace0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e660da28dda12ef184669002",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "457ac26eedaa0bb0c8dd211c3fe91d0b58d691ea96d81258f41b940b135f4143",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies conclude bilateral contracts recorded in private deeds, including electronically signed quotes and orders with consumers.",
+        "blind": true
+      },
+      "notes": "Quotes and reading of art. 8.20 match the archived Book 8 text; the Act of 22 July 2026 amends arts. 8.11 and 8.35 but not art. 8.20."
+    },
+    {
+      "propositionId": "lk-837a6265-21a0-47b9-bc21-6c8f508c5bed",
+      "inputSha256": "3665a5cf8f9dd260bde27d699a6ff154c75287bc3561f3057336f72772c1540e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The model PPP agreement (annex 15) is adopted 'gelet op' art. 5.7, last paragraph, of the Besluit Vlaamse Codex Wonen van 2021. In the archived Codex consolidation, Book 5 Part 1 Title 2 (containing arts. 5.6-5.8) is repealed by the BVR of 10 November 2022, art. 74, with effect from 1 January 2023 (arts. 5.6-5.8 now read '...'), while annex 15 is still listed with its 2021 version and no end date. The record only says continued use was not verified and does not disclose that the enabling provision has been repealed, so the clause is presented as a live model without this currency caveat.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add a limitation: the enabling art. 5.7 (Book 5, Part 1, Title 2) was repealed from 1 January 2023 by BVR 10 November 2022, art. 74; annex 15 remains in the consolidation without end date; whether the model can still be used for new PPP agreements is unknown; the clause binds only parties to an agreement already concluded on this model.",
+          "rootCause": "STALE_VERSION"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The 'clause on to whom indemnities belong' is vague: the text says all indemnities 'in hoofde van de borgen' belong directly to the patrimony of the superficiary or of the injured third party from the moment the insurer owes them.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "State the indemnity clause content as written.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-674cc16749106a1a0060cca7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b117551270db96968a55a15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-93568c9ec5da83c77d1a5a7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-526277255a9ba11ce1360c0b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03fb812d7c3bd2dc5881d35e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a4324e9ea3f96e805f2346b",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Besluit Vlaamse Codex Wonen van 2021, art. 5.7 version before 1 January 2023 (not in the archived consolidation)",
+        "BVR of 10 November 2022 (repealing Book 5 Part 1 Title 2), not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "3665a5cf8f9dd260bde27d699a6ff154c75287bc3561f3057336f72772c1540e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant only where a construction company or its consortium is the private partner (superficiary) under a Flemish social-housing PPP agreement on this model.",
+        "blind": true
+      },
+      "notes": "Quotes match annex 15 (version 1412948). Earlier text of art. 5.7 and the BVR of 10 November 2022 are not archived and were not read."
+    },
+    {
+      "propositionId": "lk-9097b2d7-dbef-44c8-a1a9-cac55e632ef2",
+      "inputSha256": "71543ba25643665758b0f96aa58cc258c0c282b503571b24b364b7e9ce3dc5be",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record combines rules from two instruments with different triggers and independently amendable consequences: the one-year minimum interval before final acceptance (Breyne Act art. 9), proof of acceptance only by a written contradictory deed (RD art. 2 § 1), refusal notified with reasons by registered letter (RD art. 2 § 1), the rebuttable presumption of tacit provisional acceptance by occupation or use (RD art. 2 § 2), the presumption after a written request and bailiff's summons (RD art. 2 § 2), and the court decision on common parts for a non-appearing co-owner (RD art. 2 § 3). The occupation presumption, a deeming rule, is also placed in 'conditions' of an action on written proof.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Split into at least: (a) Breyne Act art. 9 timing of final acceptance; (b) RD art. 2 § 1 written contradictory deed and registered-letter refusal; (c) RD art. 2 § 2 presumption by occupation or use; (d) RD art. 2 § 2-3 presumption after bailiff's summons, not for common parts, with court decision for co-owners. Keep the existing limitations on the 2026 Book 7 Act on each successor.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-29430db3af518c9d0eac314f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8b8036ab7b68bba8070ad1e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ac752381d367e4d1758e586",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e5f071143413d5bab11dd3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6773ce067ac301f9c31860bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78828b49887d5a6ae1fe3779",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "71543ba25643665758b0f96aa58cc258c0c282b503571b24b364b7e9ce3dc5be",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies building or renovating dwellings under Breyne contracts handle provisional and final acceptance.",
+        "blind": true
+      },
+      "notes": "Each claim matches the archived texts; Act of 22 July 2026 amends only Breyne arts. 5 and 6 (checked). Defect is granularity only."
+    },
+    {
+      "propositionId": "lk-9bfe4e7e-988e-4fe4-8000-67202c2b2d08",
+      "inputSha256": "a6af1be993bea729ee8124406ec8b68ae6da4e58d0e95886185022984d989a3b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Title and limitations do not name the instrument and article (Act of 9 May 2019, art. 3, third paragraph); the title alone does not say the rule covers only employees performing architect, surveyor-expert, safety and health coordinator or other construction service provider (intellectual services) functions as defined in art. 2.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Retitle e.g. 'Act of 9 May 2019 art. 3 third paragraph: the employer insures the civil liability of an employee performing architect, surveyor-expert, safety-coordinator or other construction service provider functions (except art. 9 public-official cases; global policy under art. 8 second paragraph possible)'.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c893744171e5782bdb819d14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70697d083d4a9c116082506a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f7017abbd18c125a0c5a22c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a6af1be993bea729ee8124406ec8b68ae6da4e58d0e95886185022984d989a3b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company employing e.g. a safety and health coordinator or architect performing those functions is an employer under this paragraph.",
+        "blind": true
+      },
+      "notes": "Quote and reading match the archived consolidation (updated to 21 March 2024); art. 9 of the 2019 Act is the public-official derogation."
+    },
+    {
+      "propositionId": "lk-9deeb08f-2672-4a03-b198-f6e936ca3aa6",
+      "inputSha256": "c9be993579d080f23d14b76a2c94207e5b3e0a4fc788fcd45a3ffeb7bbeef52c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action says other copies are 'a factual presumption or a beginning of proof in writing'; art. 8.25 third paragraph makes the copy a beginning of proof only 'in voorkomend geval' when the conditions of art. 8.1, 7° are met (writing emanating from the party contesting the act that makes it probable).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add 'where the conditions of art. 8.1, 7° are met' to the beginning-of-proof alternative.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The eIDAS art. 45 decies statement is context, not a condition of art. 8.25, and kind 'definition' does not fit an evidential-value rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8", "e9", "e10"],
+          "proposedCorrection": "Move the eIDAS point to limitations or a linked proposition and use a rule kind other than definition.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dec1a974420223aa3997ce06",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05679021c8c8cf0f052094e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bdf6fbf114d9c4903923cb55",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bfcbf714b305cd30f6ed95c0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53d84d6230505a26a16c1ac1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5a3ce58da1abd2eab0ae31c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f6edba020192e7c75d858ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6665efdb0307821166abeb74",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-9bd0344149a80c42a35d1aa2",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-5633d846bcb22c45b34c3585",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-bf5c0c574b6fc2107119ca36",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-8b537aa1944dc6bd1a3b1ba9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "economic-law-code-2013 Book XII title 2 and annex I (not reread by this reviewer)"
+      ],
+      "attestation": {
+        "propositionSha256": "c9be993579d080f23d14b76a2c94207e5b3e0a4fc788fcd45a3ffeb7bbeef52c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies keep digitised copies of signed documents and may rely on them as evidence.",
+        "blind": true
+      },
+      "notes": "Quotes match art. 8.25 (incl. 2024 insertion) and ECL art. I.18, 17-18; Book XII title 2 itself not reread here."
+    },
+    {
+      "propositionId": "lk-9e3aa2f3-67bf-46f3-9ffc-158b4140a7a6",
+      "inputSha256": "480184c98a9855bcf5c6c9edc1c0cedde96f946bb65777dee0f2519b7f126280",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 8.11 § 1 second and third paragraphs are not reflected: the free-proof rule does not help an enterprise proving against a non-enterprise, and does not apply to natural persons running an enterprise for acts manifestly foreign to it; art. 8.14 (third parties may prove by all means) and art. 8.9 § 2 (value of the underlying act in a claim) are also omitted. The Act of 22 July 2026 (art. 10, in force 1 September 2027) amends the wording of art. 8.11 § 1.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Add the art. 8.11 § 1 second and third paragraph limits, art. 8.14 and art. 8.9 § 2, and note the 2027 wording change of art. 8.11.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8adf05031e45a7b43f12c71a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25be979a1109d8a80dea671f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12617943993343293eab3349",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-61c17408840e34f83fe33673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-498a3c8deb1d6748282b93af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73c2c6d0caa0e7423431d2df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66cd76ad3fe213050431ba1d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-393cd4da0f2ee842798479f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43dd546d1aa7c650edafa7c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9dd8357cd6a28774e986e303",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Any royal decree adjusting the EUR 3,500 amount of art. 8.9 (none archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "480184c98a9855bcf5c6c9edc1c0cedde96f946bb65777dee0f2519b7f126280",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies prove contracts with consumers above EUR 3,500 and are subject to these evidence rules.",
+        "blind": true
+      },
+      "notes": "Threshold, continuing-contract cap and exceptions match arts. 8.9-8.13; whether a royal decree changed EUR 3,500 was not verifiable from the archive."
+    },
+    {
+      "propositionId": "lk-aaa10c49-510d-4fe9-93a5-b041a083a2bf",
+      "inputSha256": "b6f66155d01606ed15f0d2159536e2f0c308026cdb43b4b3521d93e02fbcdc68",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "Art. 8 first paragraph of the Act of 9 May 2019 is a permission on the form of the policy (annual or per project), not an exception; the title does not name the instrument and article.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Set kind to a permission/entitlement kind and retitle 'Act of 9 May 2019 art. 8 first paragraph: professional liability insurance under this Act may be an annual policy or a per-project policy'.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dcd339282cd53a018258d208",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb5ccf567c763a8aab1a16c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a04e18598b0c42384496a347",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b6f66155d01606ed15f0d2159536e2f0c308026cdb43b4b3521d93e02fbcdc68",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies employing or acting as construction service providers under the 2019 Act choose the policy form.",
+        "blind": true
+      },
+      "notes": "Quote and reading match the archived consolidation."
+    },
+    {
+      "propositionId": "lk-b66a8ac3-6eb5-4e49-8ff3-0ee6a49aa2df",
+      "inputSha256": "b063b6161f70d860e295fea8b034d9bd55ba124a608df2359aa585442f9b23c6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "explanation": "Evidence quotes art. 24 of the Act of 9 May 2019, an amending provision, instead of the consolidated art. 9 of the Act of 31 May 2017 (archived as ten-year-liability-insurance-act-2017, where the replaced text applies from 1 July 2018). The title does not name the instrument, and the record does not state the 2017 Act's scope (works on dwellings in Belgium requiring an architect, art. 2).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Cite art. 9 of the consolidated 2017 Act, name it in the title, and add the art. 2 dwelling/architect scope.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The public body's liability where insurance is absent is a consequence of the derogation, not an exception to it; 'check the rest of the provision' is a placeholder.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Move it to the action or a consequence and state the second paragraph fully (limits of the 2014 Insurance Act, insurance rules set by the King).",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-298eb01129cc73b233636f84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ab08ef04c7d6548a44cd2fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7df450e3d77f812b244fc45a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b063b6161f70d860e295fea8b034d9bd55ba124a608df2359aa585442f9b23c6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "A private construction company does not act as a public official; the derogation concerns contractors working as civil servants.",
+        "blind": true
+      },
+      "notes": "Content matches the consolidated art. 9 of the 2017 Act (read); defects are citation and labelling only."
+    },
+    {
+      "propositionId": "lk-e94a1114-409c-495b-a225-4cc82c50d931",
+      "inputSha256": "b427b80d0a400df01cf3abaf8727a8a6ce6475ef4aa3d0427bb2cc3ace64a100",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record combines three articles of the royal decree of 14 January 2013 with different scopes, actors and triggers: art. 64 (acceptance only after satisfactory controls; provisional and final acceptance; common part for works, supplies and services), art. 65 § 2 (dated and signed report by the managing official before the end of the guarantee period, served within thirty days, as a condition of liability; also common part), and art. 84 (works contractor's liability until final acceptance, maintenance during the guarantee period, no liability for faultless damage after provisional acceptance, ten-year liability from provisional acceptance). The 'exceptions' entry also mixes an exemption with the start of ten-year liability, which is not an exception.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e4", "e5", "e6", "e7", "e8", "e9", "e10"],
+          "proposedCorrection": "Split into art. 64 (acceptance principle), art. 65 § 2 (guarantee-period damage report formality) and art. 84 (works contractor's liability), keeping the art. 5-6 and art. 9 scope limitation and the 1 September 2027 Civil Code reference note on each.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f67bacb655ca4b49d982906a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f70783c406067329513b0c63",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53eb6b234052217936e49e2a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d82ab7cbfa11005bb35240ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e6464ec498059f16dc1e739",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-34e0145a00c17725cb55a2f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22363f1786abe4bff8dd9257",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b427b80d0a400df01cf3abaf8727a8a6ce6475ef4aa3d0427bb2cc3ace64a100",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies executing public works contracts of EUR 30,000 or more are subject to these execution rules.",
+        "blind": true
+      },
+      "notes": "Each claim matches the archived text (updated to 16 September 2024); scope art. 5 (EUR 30,000) and art. 6 checked."
+    },
+    {
+      "propositionId": "lk-ee26f0d0-675e-4045-af0a-640105c83707",
+      "inputSha256": "c13e8e492aa4ba251970713212364756130c0c92fdf4c0447df2633dda4cb423",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title does not name the instrument and article (Act of 9 May 2019, art. 3, second paragraph), and the actor does not say that 'other construction service providers' are limited by art. 2, 4° to independent, mainly intellectual services for a third party.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Retitle with 'Act of 9 May 2019 art. 3 second paragraph' and add the art. 2 definitions to the actor.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c893744171e5782bdb819d14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70697d083d4a9c116082506a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f7017abbd18c125a0c5a22c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c13e8e492aa4ba251970713212364756130c0c92fdf4c0447df2633dda4cb423",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to construction companies that act as construction service providers (e.g. design or coordination services) under the 2019 Act.",
+        "blind": true
+      },
+      "notes": "Quote and three-year tail match the archived consolidation."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.8,
+      "detail": "run once by the orchestrator at 6a06c1119add1f91db77a0e15ac57f52729457b6 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.7,
+      "detail": "run once by the orchestrator at 6a06c1119add1f91db77a0e15ac57f52729457b6 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 27
+  }
+}

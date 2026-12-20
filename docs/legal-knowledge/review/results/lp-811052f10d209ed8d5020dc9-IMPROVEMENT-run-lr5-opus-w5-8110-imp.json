@@ -1,0 +1,382 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-811052f10d209ed8d5020dc9",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w5-8110-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "adb144f248da13cf8b5970de0aa17e5bb67ddb57",
+  "startedAt": "2026-12-15T21:22:35Z",
+  "completedAt": "2026-12-15T21:32:17Z",
+  "assigned": [
+    "lk-3eabb200-f6ba-477f-b7b7-c04d806b00a8",
+    "lk-415d1600-f492-4df2-b5a2-ba776e5d3c64",
+    "lk-99bd0fe1-42a0-466c-849c-52d017d18fbd"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-3eabb200-f6ba-477f-b7b7-c04d806b00a8",
+      "inputSha256": "94ed81688471247a0e8da9ef955ee92cfc5083ab7a9a5ac9f08e129f299c6cfb",
+      "outputSha256": "d06084560c386833877a054cbc0c70de0335b118ce194ddb47c0141bf4c56928",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w5-8110-a] The record joins duties of two different actors with different triggers: the P1 holder's restriction to use products only under the authority of a P2 or P3 holder (art. 21 § 1, first paragraph, with the agricultural rule of § 2 and the cap of ten in § 3), and the P2 or P3 holder's duty to draw up, date, sign and hand over the declaration in duplicate (art. 21 § 1, second paragraph, inserted separately by the royal decree of 27 February 2019 and independently amendable), plus a duty of both parties to show it on request. The record gives no justification for not splitting.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Split into (a) the P1 holder uses products for professional use only under the authority of a P2 or P3 holder, with § 2 (agriculture and horticulture: the P2/P3 holder manages the parcel or crop) and § 3 (at most ten P1 holders per P2/P3 holder); and (b) the P2 or P3 holder records the authority relationship in a dated declaration in duplicate (annex 2 model or other document), signed by both, hands the original to the P1 holder, and each party can show it on request (from 15 April 2019). Link both with SPLIT_FROM edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Confirmed against art. 21 (Justel): § 1, first paragraph binds the P1 holder; the second paragraph, inserted by KB 2019-02-27/20 art. 7 (in force 15 April 2019), binds the P2 or P3 holder (with each party showing the document on request). Split into lk-ee277b34-ed2f-4c56-828c-d849b35ccbb6 (P1 use restriction with §§ 2 and 3) and lk-4c427278-054e-4c17-9253-92dc37b8511a (declaration duty), each with SPLIT_FROM; the original is SPLIT with its text unchanged.",
+          "resolutionEvidence": ["p-86d12103bc62f336a7f13c58", "p-29e2627cbdd6553b8d565e67"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Opus run-lr5-opus-w5-8110-a] Art. 21 applies from 25 November 2015 (art. 57) and its declaration paragraph from 15 April 2019 (royal decree of 27 February 2019, art. 7); neither date is recorded.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add timing entries for 25 November 2015 (art. 57) and 15 April 2019 (declaration paragraph).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Timing added in the successors: art. 21 from 25 November 2015 (art. 57, quoted) and the declaration paragraph from 15 April 2019 (Justel annotation, quoted).",
+          "resolutionEvidence": ["p-86d12103bc62f336a7f13c58", "p-29e2627cbdd6553b8d565e67"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus run-lr5-opus-w5-8110-b] The record joins two duties with different actors: the P1 holder's restriction to use products only under the authority of a P2 or P3 holder (art. 21 § 1, first paragraph, with the cap of § 3 and the agriculture rule of § 2), and the P2 or P3 holder's duty to draw up a dated, jointly signed declaration in duplicate, hand over the original and, with the P1 holder, show it on request (art. 21 § 1, second paragraph, inserted by the royal decree of 27 February 2019, in force 15 April 2019). The declaration duty has its own actor, trigger and amendment history, so the LR5 probe requires a separate record. The record was itself split from a compound record to separate actors.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Split into (a) the P1 holder uses products for professional use only under the authority of a P2 or P3 holder, at most ten P1 holders per P2 or P3 holder, and in agriculture and horticulture only under a holder who manages the parcel or crop (art. 21 §§ 1 first paragraph, 2 and 3); and (b) the P2 or P3 holder draws up the declaration or other document of the authority relationship, dated and signed by both, gives the original to the P1 holder, and each party can show it on request (art. 21 § 1 second paragraph, from 15 April 2019). Link both with SPLIT_FROM edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same finding as above; split exactly along the proposed lines into lk-ee277b34-ed2f-4c56-828c-d849b35ccbb6 and lk-4c427278-054e-4c17-9253-92dc37b8511a.",
+          "resolutionEvidence": ["p-86d12103bc62f336a7f13c58"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-86d12103bc62f336a7f13c58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-29e2627cbdd6553b8d565e67",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f49c1344034bc5e67204fb94",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Annex 2 model declaration (not analysed)",
+        "Royal decree of 27 February 2019 (not archived; insertion read from the Justel annotation)"
+      ],
+      "notes": "Split along the actor line of art. 21; original kept as SPLIT with a dated limitation.",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-ee277b34-ed2f-4c56-828c-d849b35ccbb6",
+        "lk-4c427278-054e-4c17-9253-92dc37b8511a"
+      ]
+    },
+    {
+      "propositionId": "lk-415d1600-f492-4df2-b5a2-ba776e5d3c64",
+      "inputSha256": "f509c863e5a0262724c3ce4f6b656eb42364737c6eff2f5f1032d73c1d01336d",
+      "outputSha256": "0c5c2a5059df26d440772c31c26c2480b06bf556192ba722b903d6b97a1c7e03",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-lr5-opus-w5-8110-a] The record rests on the form MVP-03-010326 and the category page (guidance) and says the legal basis was not read, but the binding texts are archived: the Energiebesluit of 19 November 2010, art. 6.4.1/1, § 1, first paragraph, 3° and 4° (flemish-energy-decree-2010) sets the Rd minimums of 3 m²K/W (outside) and 2 m²K/W (inside) as premium conditions, and the ministerial decree of 25 February 2026 (mvp-technical-ministerial-decree-2026), art. 3, 3° and 4°, in force 1 March 2026, sets the exclusion of existing and finishing layers, ETA/CE lambda values, heated-spaces-only, no common walls and the certificate content. Its art. 8 keeps the decree of 26 June 2025 for applications made before 1 March 2026. The binding instrument should be the evidence and the default; the form only confirms.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e15", "e16"],
+          "missingSource": "mvp-technical-ministerial-decree-2026 art. 3, 3° and 4° and art. 8; flemish-energy-decree-2010 art. 6.4.1/1 § 1, 3° and 4° (archived, not cited)",
+          "proposedCorrection": "Cite Energiebesluit art. 6.4.1/1 § 1, 3° and 4° and ministerial decree of 25 February 2026 art. 3, 3° and 4° as LEGISLATION evidence for the Rd values and declarations; add timing: applies to applications from 1 March 2026, earlier applications under the decree of 26 June 2025 (art. 8); keep form and category page as confirming guidance.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Confirmed: Energiebesluit art. 6.4.1/1, § 1, first paragraph, 3° and 4° (version from 1 January 2026) states the Rd minimums of 3 and 2 m²K/W, and the decree of 25 February 2026, art. 3, 3° and 4°, a), b), d), e), f) sets the layer, lambda, heated-space and common-wall rules (art. 6 the same for the housing premium); art. 9 puts it in force on 1 March 2026 and art. 8 keeps the 2025 decree for earlier applications. All quoted as LEGISLATION evidence (e20-e33) and now lead the title, conditions, exceptions and timing; form and category page kept as confirming. Nuance recorded: in the archived Energiebesluit version the premium rows of art. 6.4.1/1 cover applications up to 28 February 2026, so the record states the scope of each route as in lk-0f5b23f0 and does not settle which route applies. IMPLEMENTS edge to lk-0f5b23f0-24a4-4c08-944e-728af591c98f added.",
+          "resolutionEvidence": [
+            "p-893a202e173824c08b9cbd68",
+            "p-7e3376ce720750c15229d546",
+            "p-7d58df3e39354d818e41cebc",
+            "p-7663b6b1b853ccb496f6e27b",
+            "p-f93bc197723d722760ce2cd6",
+            "p-785b981678b3fbf508619d1c",
+            "p-2c44e5eada698716c7a4b1b3"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus run-lr5-opus-w5-8110-a] Under the ministerial decree of 25 February 2026, art. 3, 4°, f), 10), the file states either that the works were accompanied by an architect registered with the Order of Architects who exercises a control task over them (with his registration number), or that the insulation was placed by a contractor of whom, at the time of the works, at least the manager (zaakvoerder) or an employee holds the certificate of competence of Energiebesluit art. 8.5.1, § 1, 8°, with the certification number of the contractor, manager or employee. The record says 'a contractor holding a certificate of competence', drawn from the category page, which omits that the holder may be the manager or an employee, the time-of-works condition and the architect's control task; this changes which worker's qualification a company must hold.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e7", "e8", "e15", "e16"],
+          "missingSource": "mvp-technical-ministerial-decree-2026 art. 3, 4°, f), 10)",
+          "proposedCorrection": "Restate the condition from the decree: inside insulation is accompanied by a registered architect exercising a control task, or placed by a contractor of whom at least the manager or an employee held, at the time of the works, the certificate of competence of art. 8.5.1, § 1, 8°; the certification number given is that of the contractor, manager or employee.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Confirmed against art. 3, 4°, f), 10) (and art. 6, 4°, 20)): the architect exercises a control task and gives his registration number, or at the time of the works at least the manager or an employee of the contractor holds the certificate of art. 8.5.1, § 1, 8°, with the certification number of the contractor, manager or employee. The condition is restated from the decree; the category page's 'aspirant' is marked as guidance not in the decree; the form's BIM/architect fields kept as form wording.",
+          "resolutionEvidence": ["p-7d58df3e39354d818e41cebc", "p-f93bc197723d722760ce2cd6"]
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus run-lr5-opus-w5-8110-b] The record says that the legal basis, including the technical ministerial decree of 25 February 2026, was not read. That decree (mvp-technical-ministerial-decree-2026) and Energiebesluit art. 6.4.1/1 are archived. They confirm the form's values and exclusions as law: Rd at least 3 m²K/W outside and 2 m²K/W inside (Energiebesluit art. 6.4.1/1 § 1, 3° and 4°); existing and finishing layers are not counted; only directly or indirectly heated spaces count; common walls of semi-detached or terraced buildings do not count. For inside insulation, the decree's file requirement names either an accompanying architect registered with the Order who supervises the works, or a contractor whose manager or an employee holds the certificate of competence of art. 8.5.1, § 1, 8° at the time of the works. No claim is wrong, but binding text should back the form-only evidence.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e15", "e16"],
+          "proposedCorrection": "Add the 2026 technical ministerial decree (its insulation provision, points 3° and 4° on outside and inside insulation of an outer wall, and the matching Codex Wonen provision; article number to be confirmed) and Energiebesluit art. 6.4.1/1 § 1, 3° and 4° as LEGISLATION evidence. State that the certificate may be held by the contractor's manager or an employee at the time of the works, and that the architect exercises a control task. Remove 'not read' from the limitation.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Binding evidence added as proposed: decree art. 3, 3° and 4° (and art. 6, 4°, 20), referring to Codex Wonen art. 5.189, § 2, 2°, c)) and Energiebesluit art. 6.4.1/1, § 1, 3° and 4°; the manager-or-employee and control-task points stated; the 'not read' wording removed from limitation 1.",
+          "resolutionEvidence": [
+            "p-893a202e173824c08b9cbd68",
+            "p-7e3376ce720750c15229d546",
+            "p-7d58df3e39354d818e41cebc",
+            "p-7663b6b1b853ccb496f6e27b",
+            "p-f93bc197723d722760ce2cd6"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-893a202e173824c08b9cbd68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e3376ce720750c15229d546",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d58df3e39354d818e41cebc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7663b6b1b853ccb496f6e27b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f93bc197723d722760ce2cd6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-785b981678b3fbf508619d1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c44e5eada698716c7a4b1b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9222545c952f7227151e35b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e9e5e2becee7b8e4c9a432c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a8c7078833d5d8bc1947762",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1bb121e812a192479522f44",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f320fce421604eae23ac2fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a70408ba277ba7fcefa3b02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c74da19f7d08e35c0cc05983",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a4c2e1b8e259c7b110d8d88",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Ministerial decree of 26 June 2025 (governs applications before 1 March 2026)",
+        "Single-desk decree of 4 February 2022, art. 3"
+      ],
+      "notes": "Binding Energiebesluit and 2026 decree now lead; schemaVersion 1.2.0 for the IMPLEMENTS edge.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-99bd0fe1-42a0-466c-849c-52d017d18fbd",
+      "inputSha256": "cf775ae067df0ef4e4f532ed8d0306ad1562d9d84c6d21fe647e64d509970da4",
+      "outputSha256": "6052eb8f9e04a468258cf6c6084c5f25381f3a0e22ff2df0af24d49247606911",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-lr5-opus-w5-8110-a] The non-split justification (limitation 6: 'all are declarations and questions of one administrative form, not law, whose versions change together') no longer holds: the conditions now state binding, independently amendable requirements of the ministerial decree of 25 February 2026 (art. 2, 1°, a) to h) and annex 1: air-air cooling, sole central heating, 55°C emission, hybrid definition, certificate of competence of the validating person, efficiency minima) with different subjects (the heat pump, the validating person, the application file). The record says these are 'linked to lk-5f137c2a-e16a-4e31-959b-4bb75355dcd1 rather than repeated', yet repeats them in full, and the title is a multi-rule summary.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e26", "e29", "e32", "e36", "e37", "e41", "e43"],
+          "proposedCorrection": "Keep this record to the form's own content (the contractor's declarations and questions and where the form departs from the decree), and move the decree conditions to lk-5f137c2a-e16a-4e31-959b-4bb75355dcd1 or separate atomic records (certificate of competence of the validating person; air-air cooling rule; efficiency minima of annex 1), linked by relationships.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Confirmed: the record states binding, independently amendable conditions of the decree of 25 February 2026, art. 2, 1° and annex 1, with different subjects, so the one-form justification no longer held. Split into lk-5d754906-0da6-49f9-aeff-02812bbf8afc (form questions and declarations, validator certificate), lk-6f2f05d8-a0e9-4d11-9334-10a67374926d (air-air active cooling) and lk-2012e33e-179e-4109-979d-ad65cd9fa16c (annex 1 efficiency); each successor leads with the decree text and keeps the form wording only where it departs (decree as default, D-047877e9). The decree conditions not needed for a divergence (hybrid definition, 55°C) are no longer restated and are pointed to lk-5f137c2a-e16a-4e31-959b-4bb75355dcd1. Original SPLIT, text unchanged.",
+          "resolutionEvidence": [
+            "p-0606e474f00fe97d63a01b4a",
+            "p-64acc00a6cb6cabdeb957933",
+            "p-ecff76706f78f9991acda914",
+            "p-d2ce736bf1a1c320abb08c75"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "[Opus run-lr5-opus-w5-8110-a] The record refers in text to lk-5f137c2a-e16a-4e31-959b-4bb75355dcd1 for the same decree conditions but has no relationship edge (relationships is absent).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e26"],
+          "proposedCorrection": "Add a relationship to lk-5f137c2a-e16a-4e31-959b-4bb75355dcd1 with its digest.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Edges added on the successors (the original is historical): IMPLEMENTS lk-5f137c2a-e16a-4e31-959b-4bb75355dcd1 and lk-496e5b3c-98a7-422e-bb49-086c469c521a from the form record, DEPENDS_ON lk-5f137c2a from the cooling and efficiency records.",
+          "resolutionEvidence": ["p-0606e474f00fe97d63a01b4a", "p-64acc00a6cb6cabdeb957933"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Opus run-lr5-opus-w5-8110-a] Timing is empty although the binding transition is archived: the decree of 25 February 2026 is in force on 1 March 2026 (art. 9) and art. 8 keeps the decree of 26 June 2025 for applications made before 1 March 2026; the record cites this only from the category page (guidance).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e26"],
+          "missingSource": "mvp-technical-ministerial-decree-2026 arts. 8 and 9",
+          "proposedCorrection": "Add a timing entry from arts. 8 and 9 of the decree: applies to applications from 1 March 2026; earlier applications follow the decree of 26 June 2025.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Timing from the decree added to each successor: in force 1 March 2026 (art. 9); the 2025 decree stays applicable to applications made before 1 March 2026 (art. 8).",
+          "resolutionEvidence": ["p-785b981678b3fbf508619d1c", "p-2c44e5eada698716c7a4b1b3"]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus run-lr5-opus-w5-8110-b] The 2026 decree art. 2, 1°, b) defines the hybrid air-water heat pump with a common control 'die de opwekker of opwekkers met het beste rendement selecteert'; the record's hybrid definition omits that the common control must select the most efficient generator(s).",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e38"],
+          "proposedCorrection": "Complete the hybrid definition: '... controlled by a common control that selects the generator or generators with the best efficiency'.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Correct: art. 2, 1°, b) ends 'die de opwekker of opwekkers met het beste rendement selecteert'. The original is now SPLIT and keeps its historical text; no successor restates the hybrid definition (the form record only matches the 110% package label to annex 1). The definition is held in lk-5f137c2a-e16a-4e31-959b-4bb75355dcd1, which also omits the clause; reported to the orchestrator (unassigned).",
+          "resolutionEvidence": ["p-0606e474f00fe97d63a01b4a"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0606e474f00fe97d63a01b4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64acc00a6cb6cabdeb957933",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ecff76706f78f9991acda914",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2ce736bf1a1c320abb08c75",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-785b981678b3fbf508619d1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c44e5eada698716c7a4b1b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4daaeb61aa2d5006eeec9837",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3edebdce9ebb881983cb75b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38203f32f22fc10aa9d90864",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-090ed91dbb140ed9acb081a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b51dce9c47e1c882511a81b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b03c2375566a5d3c82f5fb81",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Regulations (EU) No 813/2013, 206/2012, 2016/2281 and 626/2011 (not archived)",
+        "EN 14511 (not archived)",
+        "Ministerial decree of 26 June 2025"
+      ],
+      "notes": "Split into the form record and two binding-rule-versus-form records; original kept as SPLIT with a dated limitation.",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-5d754906-0da6-49f9-aeff-02812bbf8afc",
+        "lk-6f2f05d8-a0e9-4d11-9334-10a67374926d",
+        "lk-2012e33e-179e-4109-979d-ad65cd9fa16c"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 10
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w5/stage-imp/run-lr5-opus-w5-8110-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 75
+  },
+  "notes": "Unassigned lk-5f137c2a-e16a-4e31-959b-4bb75355dcd1 omits the best-efficiency selection clause of the hybrid definition (art. 2, 1°, b)). No unassigned record has a DEPENDS_ON or EXCEPTION_TO edge to a split original; lk-496e5b3c-98a7-422e-bb49-086c469c521a names lk-99bd0fe1 in a limitation text only."
+}

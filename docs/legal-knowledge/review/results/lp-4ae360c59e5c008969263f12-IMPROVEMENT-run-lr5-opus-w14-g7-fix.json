@@ -1,0 +1,308 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-4ae360c59e5c008969263f12",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w14-g7-fix",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "70b2c4cd17fee14582c9c2adb0199ff1388d555a",
+  "startedAt": "2026-12-16T11:44:03Z",
+  "completedAt": "2026-12-16T11:50:48Z",
+  "assigned": [
+    "lk-3e3adc46-6620-4f99-834e-9c46680aa274",
+    "lk-5ba01963-a073-4e72-95b6-3ee57e77aa05"
+  ],
+  "blocked": [],
+  "items": [
+    {
+      "propositionId": "lk-3e3adc46-6620-4f99-834e-9c46680aa274",
+      "inputSha256": "1990f1655ebc648f7243c277ebc2b66910cf59fe12ae7af05427fdb7bf130e56",
+      "outputSha256": "bf535d90cb9874c5247365aea334e9b02e4e45e6db027231c36f233044d35f6d",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "[Opus fa f1] The condition from art. 3 of the royal decree of 16 December 1981 concerns the employer's decision that bad weather stops work for the wage of hours lost on an interrupted day (art. 1/1bis payment), not the art. 50 suspension of a full day; it sits uneasily in a definition of when bad weather suspends the contract, as does the content of the RVA communication (art. 1bis, 5°-7°), which is a separate duty.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e12", "e9"],
+          "proposedCorrection": "Move the royal decree of 16 December 1981 art. 3 point to a limitation or a related record, and keep the communication content as a reference to the communication record.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Art. 3 of the royal decree of 16 December 1981 moved from the conditions to the 1981 limitation, stating that it concerns the employer's decision that bad weather stops the work for the art. 1 payment; the art. 1bis, 5° to 7°, communication content removed and referred to lk-56619d5f.",
+          "resolutionEvidence": ["p-90bc8687ca550c35b7a6d66a", "p-4dca780e033145e94c78620e"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus fa f2] The limitations say later amendments of the royal decrees of 14 November 2011 and 16 December 1981 were not verified, but the archived Justel headers state the consolidation is updated to 20 July 2016 and 23 June 1999 respectively, i.e. no later amendment is recorded in Justel.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9", "e12"],
+          "proposedCorrection": "Replace 'later amendments were not verified' with the Justel consolidation status (text updated to 20 July 2016 / 23 June 1999; no later amendment listed).",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Justel amendment lists checked: the 1981 decree lists only the royal decree of 3 May 1999 (published 23 June 1999); the limitation now says so. The 2011 decree limitation was removed with the communication content (its list ends with the royal decree of 12 July 2016, published 20 July 2016).",
+          "resolutionEvidence": ["p-90bc8687ca550c35b7a6d66a"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus fb f1] The action combines two independently amendable rules from different instruments with different subjects: the statutory effect of art. 50, first paragraph, of the Act (bad weather suspends the contract only insofar as work becomes impossible and the worker was told not to report) and the employer's duty under art. 1bis, 5° to 7°, of the royal decree of 14 November 2011 to state the weather, the work and the reason in its RVA communication. The content of the communication is already the subject of lk-56619d5f; mixing it into this definition record means a change to either instrument changes one record with two rules.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7", "e9", "e10", "e11"],
+          "proposedCorrection": "Keep this record on art. 50, first and second paragraphs (effect and its two conditions, with the E29 causal-link and force-majeure points as labelled guidance); move the art. 1bis, 5° to 7°, communication content to lk-56619d5f or a DEPENDS_ON link to it, and remove it from the action.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified: art. 50, first paragraph, of the Act states the effect and its two conditions; art. 1bis, 5° to 7°, of the royal decree of 14 November 2011 is a separate communication duty already recorded in lk-56619d5f (which quotes 5° to 7°). Instead of a split, the record is narrowed to art. 50, first and second paragraphs, with E29 guidance labelled; the communication content, its evidence and the 2011 limitation are removed and a limitation points to lk-56619d5f and lk-c158fddb. No successor needed, since the moved rule already has its own record.",
+          "resolutionEvidence": [
+            "e7",
+            "e8",
+            "p-14098c14dd502a9c0e98ccc2",
+            "p-4dca780e033145e94c78620e"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "[Opus fb f2] Art. 3 of the royal decree of 16 December 1981 lets the employer decide whether bad weather stops the work ('schorsing van de arbeid') for the payment the decree governs (wage for hours lost on a day begun, arts. 1bis and 2). It is not a condition of the art. 50 suspension of the contract, so placing it among this record's conditions invites a misreading.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e12"],
+          "proposedCorrection": "Move the art. 3 statement to a limitation or to the interrupted-day wage records (lk-7313b2b6, lk-368b19e2), stating that it concerns the stoppage of work during a day for the decree's payment.",
+          "resolutionNote": "Art. 3 ('welke aldus tot de in artikel 1 bedoelde betaling aanleiding geeft') moved to a limitation as context; no longer a condition.",
+          "resolutionEvidence": ["p-90bc8687ca550c35b7a6d66a"]
+        },
+        {
+          "id": "f5",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "[Opus fb f3] lk-c158fddb already states the art. 50, first paragraph, conditions; this record has no relationship to it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Add a relationship to lk-c158fddb or merge the art. 50 definition into one record.",
+          "resolutionNote": "DEFINES relationship to lk-c158fddb added with evidence e7 (art. 50, first paragraph); schemaVersion set to 1.2.0 for the relationships field.",
+          "resolutionEvidence": ["e7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8be670a9a4bfd16086a6af7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14098c14dd502a9c0e98ccc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00f7f97073566f20f03da580",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f76744394b2b52d6650bacea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4dca780e033145e94c78620e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b3d3ff67afd7f8765687dd0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e7e9c625e2bc683e8b5e800",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-90bc8687ca550c35b7a6d66a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f20c12e46c9d7c8f42ffd19e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ee73e4e6a6b4cb7f9a309bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4db2647c73d9e8a612fd5f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47f8b176d38b7634e7e44e4f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Narrowed to art. 50, first and second paragraphs, instead of a split: the art. 1bis, 5° to 7°, communication content already has its own record (lk-56619d5f); art. 3 of the 1981 decree moved to a limitation; DEFINES link to lk-c158fddb; review stays null."
+    },
+    {
+      "propositionId": "lk-5ba01963-a073-4e72-95b6-3ee57e77aa05",
+      "inputSha256": "ea3358cf98918ddcb97b07d2b2780e9c4165a9577479ec1a367e5969ed660885",
+      "outputSha256": "119538ffa5966bae2221985e6e967a7897b48890a1b360da7ab21c8fcc06cf99",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[Opus fa f1] The record states that the prohibition on declaring these days is 'the RVA's form practice' and rests the holiday and wage-day items on wage-duty texts only, but the unemployment royal decree of 25 November 1991, archived as unemployment-royal-decree-1991 (consolidated to 14 October 2026), is the binding basis: art. 44 requires the claimant to be without work and without wage, and art. 46, § 1, 1° and 2°, treats as wage the wage guaranteed by employment-contract legislation and the wage for public holidays and substitute days during a period of temporary unemployment (and § 2 deems compensatory rest days paid). The binding benefit rule exists in legal-sources/ but does not lead, so the legal force of items (1) and (2) is understated as guidance.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e9"],
+          "proposedCorrection": "Add art. 44 and art. 46, § 1, 1° and 2° (and § 2 where relevant), of the royal decree of 25 November 1991 as lead evidence: days covered by wage guaranteed by employment-contract law and public holidays during temporary unemployment are wage days for which no benefit is due; keep only the ASR coding and the usual-inactivity-day item as labelled RVA guidance, and revise the limitation that calls the prohibition form practice.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived royal decree of 25 November 1991 (Justel, updated to 14 October 2026): art. 44 requires the claimant to be without work and without wage; art. 46, section 1, 1° and 2°, treats as wage the wage guaranteed by employment-contract legislation and the wage for public holidays and substitute days during temporary unemployment; section 2 deems compensatory rest days paid. Added as lead evidence e11 to e14; the action states the binding benefit rule first; the 'form practice' limitation now limits that label to the declaration instruction and keeps item (3) as leaflet-only.",
+          "resolutionEvidence": [
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "p-84f2f66f75d40a683bcd6e10",
+            "p-754a243ed6ab447205274a03"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus fa f2] Three day categories with different legal bases (sanction wage, interrupted-day wage, public holidays, plus usual inactivity days) are combined in one action.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1", "e2", "e4"],
+          "proposedCorrection": "Consider one record per category, or at least separate the binding wage-day items from the guidance-only inactivity-day item.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Kept as one record because E29 states one list rule (days not to declare) resting on one benefit rule (art. 44 with art. 46); the action now separates the binding wage-day items (1) and (2) from the guidance-only item (3), which is labelled as resting on the leaflet alone.",
+          "resolutionEvidence": ["e11", "e4"]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus fb f1] The leaflet's fourth item (full compensatory rest days, art. 51bis) is stated in lk-72bdc899 and is not cross-referenced here, so a reader may take the three items as E29's full list. The 1974 and 1981 decrees are read in consolidations updated to 2008 and 1999, as the record says.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation that E29 also lists full compensatory rest days (art. 51bis), stated in lk-72bdc899.",
+          "resolutionNote": "Limitation added: E29 also lists full compensatory rest days (art. 51bis, lk-72bdc899), and art. 46, section 2, of the 1991 decree deems those days paid (e14).",
+          "resolutionEvidence": ["e14", "p-754a243ed6ab447205274a03"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8be670a9a4bfd16086a6af7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14098c14dd502a9c0e98ccc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00f7f97073566f20f03da580",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35347c55252aeb07af5a9e2c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8299b4540343c7ce4c2921ec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9a720149dbb3562e262ba60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-642f10cfc4578c5f1d10b986",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf30d417bb184a66a5246af7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-082e6dc951e2d2aeb52b2e28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd8beaf8bb54f8208a2d809b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c438d3f4110a625f0872ad3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e7e9c625e2bc683e8b5e800",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b339fa4ead9d3403e6bd58c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a3a0aea0b02f5cc1199aad9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eaa5a941b4d0181223921aff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14a9959fb7eb3282c9fff514",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5aafbe7c4992e3984758d13d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5cf60ef4f2ddbcda23b67295",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84f2f66f75d40a683bcd6e10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-754a243ed6ab447205274a03",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Binding benefit rule of arts. 44 and 46 of the royal decree of 25 November 1991 now leads; declaration instruction and usual-inactivity item labelled as E29 guidance; compensatory-rest cross-reference added; review stays null."
+    }
+  ],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; no errors for the changed records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w14/stage-fix/run-lr5-opus-w14-g7-fix",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}

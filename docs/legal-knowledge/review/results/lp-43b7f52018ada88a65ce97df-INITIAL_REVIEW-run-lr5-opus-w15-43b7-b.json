@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-43b7f52018ada88a65ce97df",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w15-43b7-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "1cb8ca1542c2c0337434bcfe34f43f3767f77c87",
+  "startedAt": "2026-12-16T12:43:02Z",
+  "completedAt": "2026-12-16T12:43:31Z",
+  "assigned": ["lk-fd5d33e8-1c43-4fdc-a321-230d7863c8f5"],
+  "items": [
+    {
+      "propositionId": "lk-fd5d33e8-1c43-4fdc-a321-230d7863c8f5",
+      "inputSha256": "deeee814ef6d9b2829762ce67ecf12940b302ebc590eb32e4bc5f957563bd700",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The condition is circular (Annex II 6.3.3 applies to accidental-release information). The actual trigger is Annex II Part A 0.1.1: the requirements bind the supplier compiling a safety data sheet provided under Article 31 for a substance or mixture. Archived consolidation of 22 June 2026 shows Annex II as replaced by Regulation (EU) 2020/878 (M58) with no later amendment marker in section 6, so the quoted 6.3.3 wording is current; the limitation saying currency was not checked can be tightened.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State the condition as: the supplier compiles a safety data sheet that must be provided under REACH Article 31 (Annex II Part A 0.1.1); note that Annex II section 6 is in the version replaced by Regulation (EU) 2020/878 per the 22 June 2026 consolidation.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6ad8524fd6d2f9c172137e73",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5bd50b8d2ba24ae9a01b9f17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        { "passageId": "p-c939ee6f4edc8b3a02b1ec53", "outcome": "CONTEXT_ONLY" }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "deeee814ef6d9b2829762ce67ecf12940b302ebc590eb32e4bc5f957563bd700",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds suppliers compiling SDSs; for a Belgian construction company it is relevant mainly to checking received SDSs, which the record's PARTIAL applicability and limitations correctly state.",
+        "blind": true
+      },
+      "notes": "Quote matches archived Annex II 6.3.3 (M58, Regulation (EU) 2020/878) in the 22 June 2026 consolidation; one atomic rule, correct actor (supplier per Annex II 0.1.1), recipient not made author. Only a minor condition refinement."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.8,
+      "detail": "run once by the orchestrator at 1cb8ca1542c2c0337434bcfe34f43f3767f77c87 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.3,
+      "detail": "run once by the orchestrator at 1cb8ca1542c2c0337434bcfe34f43f3767f77c87 for the wave"
+    }
+  ],
+  "effort": { "toolCalls": 8 }
+}

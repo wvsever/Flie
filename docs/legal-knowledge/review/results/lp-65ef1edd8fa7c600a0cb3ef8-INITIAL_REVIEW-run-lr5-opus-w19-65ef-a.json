@@ -1,0 +1,788 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-65ef1edd8fa7c600a0cb3ef8",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w19-65ef-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "75f2b3ce61ae43a7d4caf007c59ccc0a7bbf67a8",
+  "startedAt": "2026-12-16T17:41:50Z",
+  "completedAt": "2026-12-16T17:45:28Z",
+  "assigned": [
+    "lk-0d86dee8-b1c5-4ff0-9b04-ec834539a6bf",
+    "lk-0eb3ad8f-ba22-4b86-89d6-a226dabcc395",
+    "lk-21ff0c6f-9991-4a4b-b9db-75c414fb92a3",
+    "lk-220d70e6-d147-496a-839b-95f0be4b5c32",
+    "lk-275e6e10-d026-4b3e-810c-476d7523afe4",
+    "lk-28f3c7d0-b69d-48b3-8dff-702c7f41e1b8",
+    "lk-37dc62ca-0e4e-40b6-bc7e-723232ca50c8",
+    "lk-4981a3d9-e878-4c39-8b32-bf995af7eaf4",
+    "lk-c99c7e32-635a-4bdd-a09a-cdbbe7574ec8",
+    "lk-e5dc56f7-d01d-4f98-a91d-e97e0df6614c"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0d86dee8-b1c5-4ff0-9b04-ec834539a6bf",
+      "inputSha256": "21f96e42785f961a5dfa150e5a4d760f1a49b5c0734acac199e09d31499aa5a3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3304f06ada8dd3fa2367dc80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c69e1ba40654eceb8de26d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f5025b86828b8bc26ada89cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f6480546b3323e0e3525f091",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-28136c51a8ff752e516df673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dfc476515043af462dff1c4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9691dbddea79ed479596f1e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed608898a619ca194c9ecd1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee0280d08b9e5c6b36bd2608",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the VLAREM II amending decrees (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "21f96e42785f961a5dfa150e5a4d760f1a49b5c0734acac199e09d31499aa5a3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds only the operator of a rubric 60 pit-filling installation (art. 5.60.1, rubric 60 depth and capacity bands), which a construction company may operate; the record states this scope.",
+        "blind": true
+      },
+      "notes": "Art. 5.60.7 (from 4 October 2014) matches the Codex copies of 10 and 13 December 2026. Survey within 7 days and report within 90 days share actor and trigger, so keeping them together is justified. Negative scenario: an instability of 500 m³ or less, or one that affects no final slope or plot boundary, does not trigger this article (art. 5.60.6 and 5.60.8 still apply above 250 m³)."
+    },
+    {
+      "propositionId": "lk-0eb3ad8f-ba22-4b86-89d6-a226dabcc395",
+      "inputSha256": "184d3eb9d07fdc744940daea3ae4a0e2e8f4bd9e9dc3f8b06bf35faf604df7f3",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record joins all four paragraphs of art. 5.60.3: § 1 supervision and written notice of the delegate's name to the supervising authority, § 2 acceptance conditions and conformity check, § 3 delivery hours and § 4 delivery register. These are separately amendable duties with different triggers, and only §§ 3 and 4 give way to the permit. § 3 is also stated in lk-4981a3d9-e878-4c39-8b32-bf995af7eaf4, so the same rule is held twice.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split into separate records for § 1 (supervision and delegate notice), § 2 (acceptance conditions and conformity check) and § 4 (register, unless the permit provides otherwise). Hold § 3 in one record only: either a per-article successor of lk-4981a3d9 or here, not both.",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e1", "e2", "e3", "e7", "e8", "e9"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The force note relies on the Codex check of 9 December 2026 only. the archive holds Codex Vlaanderen copies of VLAREM II dated 10 and 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-10 and -2026-12-13) that show the same wording as current with no later version.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Cite the 10 and 13 December 2026 Codex copies as confirming the 1 April 2019 wording.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-da10d5cc1135ea81717b2c85",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a6d192b84dcdb5e83ea6b86",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59ce9ca44525dc3de2016390",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d06f68e6f91a5127c2d98cd6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c3aced08615a1cc32c86673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4c3a4e6ec867ac8165b6d9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f6480546b3323e0e3525f091",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-28136c51a8ff752e516df673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dfc476515043af462dff1c4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9691dbddea79ed479596f1e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed608898a619ca194c9ecd1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee0280d08b9e5c6b36bd2608",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VLAREBO title III chapter XIII (soil-movement rules) read only as a cross-reference here",
+        "Authentic Belgian Official Gazette text (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "184d3eb9d07fdc744940daea3ae4a0e2e8f4bd9e9dc3f8b06bf35faf604df7f3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Chapter 5.60 applies to rubric 60 installations (art. 5.60.1), and a construction company may operate one.",
+        "blind": true
+      },
+      "notes": "The quotes are faithful to the 1 April 2019 wording, which is unchanged in the Codex copies of 10 and 13 December 2026. The only blocking issue is that the record joins four paragraphs and duplicates § 3."
+    },
+    {
+      "propositionId": "lk-21ff0c6f-9991-4a4b-b9db-75c414fb92a3",
+      "inputSha256": "441a6f555a5aa98344d40425664f91e4b4e2d7e5e31599ce07b3bf6386bed352",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation says that force on 9 December 2026 was not checked against a current consolidation. Art. 5.61.2 (from 1 October 2019) is identical in the Codex copy of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace with: the wording from 1 October 2019 is shown as current in the Codex copies of 10 and 13 December 2026; the Official Gazette text was not checked.",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "Rubric 61 (annex 1, per-rubric source from 3 November 2026, p-ed608898a619ca194c9ecd1c) covers permanent intermediate storage sites for excavated soil, operated for more than one year, with a capacity of at least 1,000 m³ (class 3) or more than 10,000 m³ (class 2). The record does not give this negative scenario. Temporary storage on a construction site is not a rubric 61 installation.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the rubric 61 scope (permanent, longer than one year, capacity bands) and the negative scenario of temporary on-site storage.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c4c3a4e6ec867ac8165b6d9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f55d437c2e7c034ca9618721",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85f270c0bb172700c3389b8d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e75c9b3a7d2fea8074c69f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f01e6967e8f867c828a14ee3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9dbc311dc4377347ab0ec79d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Authentic Belgian Official Gazette text (not archived)"],
+      "attestation": {
+        "propositionSha256": "441a6f555a5aa98344d40425664f91e4b4e2d7e5e31599ce07b3bf6386bed352",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds the operator of a rubric 61 intermediate storage site for excavated soil (art. 5.61.1 § 1). A construction company may operate one; otherwise the hours only affect its deliveries there.",
+        "blind": true
+      },
+      "notes": "Quote and scope are correct and the permit exception is stated. The two minor points do not block."
+    },
+    {
+      "propositionId": "lk-220d70e6-d147-496a-839b-95f0be4b5c32",
+      "inputSha256": "7fb4dfc561a239005baa68b4cf95b338129acafa6a22e35a2ef814a40f75564c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The heading of rubric 17.3 excludes stores classified under 17.1, 17.4 and 48 (p-0bf3607738fe4984153fafef). Rubric 17.4 (from 3 November 2026, unchanged in the 13 December 2026 Codex copy) classifies, as class 3, stores of dangerous liquids and solids in packaging of at most 30 litres or 30 kg when total storage is between 50 kg/l and 5,000 kg/l. A contractor keeping diesel in jerrycans therefore falls under 17.4, not under 17.3.2.1.1, and from 50 kg rather than 100 kg. The record's actor is exactly that contractor, yet it lists only the residential band as an exception, so it overstates when 17.3.2.1.1 applies.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the 17.3 exclusions (stores under 17.1, 17.4 and 48) as exceptions, and state the 17.4 band for packaging of at most 30 l/30 kg (50 to 5,000 kg/l, class 3), citing the rubric 17.4 row. Add a negative scenario for packaged diesel.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e2"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The record does not check whether the version from 3 November 2026 is still in force. The 13 December 2026 Codex copy (and the per-rubric source flemish-vlarem-ii-annex-1-rubrics-16-18-2026-11-03) shows the same rubric 17.3.2.1.1 rows with no later version.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Record that the 13 December 2026 Codex copy confirms the rows.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e1a937e271eb4082f070f297",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-afccabccf53dbfaff318e710",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9be80d4a82f87227ffcdeb9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87c546f5f657a7bfbdd5f52d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bf3607738fe4984153fafef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22135b35a1b520c65918ddbf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4074acbd40bc2891ff650191",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb9d2ac2e18bdd79802a42e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32a956e5f9a96d92793b5555",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-313e72fbca6825a3a6c88a65",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Authentic Belgian Official Gazette text (not archived)"],
+      "attestation": {
+        "propositionSha256": "7fb4dfc561a239005baa68b4cf95b338129acafa6a22e35a2ef814a40f75564c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors commonly store gas oil or diesel at yards, and rubric 17 applies to stores of CLP products that carry a hazard pictogram.",
+        "blind": true
+      },
+      "notes": "The bands, classes and VLAREBO letters match the rows. The blocking issue is the missing 17.3 exclusions, in particular 17.4 for small packaging."
+    },
+    {
+      "propositionId": "lk-275e6e10-d026-4b3e-810c-476d7523afe4",
+      "inputSha256": "7fbaf66cd6ecb85aeacf53abff327bb8e9439dc74f69ccf14d515ad7aee1ecd5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation says the archive holds no later consolidated version of art. 1.1.2. The archive does hold the versions from 11 December 2026 (to 11 December) and from 12 December 2026: in the Codex copy of 10 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-10), in the Codex copy of 13 December 2026, and in flemish-vlarem-ii-art-1-1-2-2026-12-11/-12. The 'potentieel verontreinigd bemalingswater' definition is word for word the same in those versions.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace the note: the definition continues unchanged in the versions from 11 and from 12 December 2026 (cite the passages). Consider extending the period in the title, or adding a successor for the current version.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4a30d9fa6b37e3d2e557c4bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48da6d7684e6d9148a1ac489",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d26ed08da7f0a08e7467395",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447ba3d0307c36d2eeb1000f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a97b8d51be813ee378a00cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa8a2f03cb23065d2cd62f5a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Authentic Belgian Official Gazette text (not archived)"],
+      "attestation": {
+        "propositionSha256": "7fbaf66cd6ecb85aeacf53abff327bb8e9439dc74f69ccf14d515ad7aee1ecd5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction dewatering on or within 20 m of risk land, or of parcels with soil investigations or groundwater restrictions, is a common situation for construction companies.",
+        "blind": true
+      },
+      "notes": "The definition and its four alternative (OR) parcel conditions are quoted correctly, and the record is labelled with its version period. Negative scenario: filters more than 20 m from every qualifying parcel."
+    },
+    {
+      "propositionId": "lk-28f3c7d0-b69d-48b3-8dff-702c7f41e1b8",
+      "inputSha256": "17ecdbf4f8b3d7981e5801d97110075d0fc2f0ebd5e1b87da64c1fbf73ead813",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "The record treats removal item c) 'hoeveelheid aangevoerde uitgegraven bodem' as possibly an archive error. The Codex copy of 13 December 2026 has the same wording, so it is the consolidated text itself and not an extraction artefact. The limitation about checking force on 9 December 2026 is also stale.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Say that the Codex copies of 10 and 13 December 2026 show the same wording, including 'aangevoerde' under removal; read the removal quantity as a likely drafting slip, without changing the quote.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c4c3a4e6ec867ac8165b6d9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f55d437c2e7c034ca9618721",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85f270c0bb172700c3389b8d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f01e6967e8f867c828a14ee3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9dbc311dc4377347ab0ec79d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c368ad7a33ca8426fd167809",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Authentic Belgian Official Gazette text (not archived)"],
+      "attestation": {
+        "propositionSha256": "17ecdbf4f8b3d7981e5801d97110075d0fc2f0ebd5e1b87da64c1fbf73ead813",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds the operator of a rubric 61 storage site (art. 5.61.1 § 1); a construction company is the register keeper only if it operates one.",
+        "blind": true
+      },
+      "notes": "The register fields and the permit exception match § 4. This is one coherent duty."
+    },
+    {
+      "propositionId": "lk-37dc62ca-0e4e-40b6-bc7e-723232ca50c8",
+      "inputSha256": "8c18ea4853c08fd60b465961dc582331139f490374c7288e96d73ad30a7b2ac2",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "The record combines (a) the operator's material restriction on what may be used as fill (paras 1-3, with permit derogations, stricter values and the top-layer extension) and (b) the builder's ('bouwheer') duty to provide, for each filling, a study by a soil remediation expert. These have different actors and are separately amendable; the actor field itself names two parties.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split into: (1) the operator's fill-material requirements, with the permit derogation (80% of the remediation standards for destination types I-III, type III values for types IV-V, except the top 150 cm, which can be extended to 2 m) and the power to set stricter values; and (2) the builder's expert-study duty with its two proof elements and the evaluation against the receiving soil.",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e1", "e3", "e4"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The title and action state a general rule for 'filling quarries, pits and excavations'. Chapter 5.60 applies only to installations classified under rubric 60 (art. 5.60.1, e7), but the conditions omit the rubric 60 criteria: a pit whose deepest point is at least 1.5 m below ground level before the first filling, capacity of 1,000 m³ or more, and the rubric's exclusions (functional raising above ground level to make land ready for building; filling, with soil fit for use, of below-ground structures such as cellars exposed during building or demolition works; filling with waste falls under rubric 2). Limitation 2 leaves open whether backfilling a building excavation is covered, although the archived rubric 60 text (p-ed608898a619ca194c9ecd1c, from 3 November 2026) answers it in part. For a construction company, the title suggests the rule applies to ordinary excavation backfill.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the rubric 60 scope condition and exclusions, citing the per-rubric source as the companion records lk-0d86dee8 and lk-0eb3ad8f do. Narrow the title to rubric 60 installations, add a negative scenario (backfilling exposed cellars during building works with soil fit for use), and remove or narrow limitation 2.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e7"]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title presents 'stab-proof material in dry conditions' as the content of VLAREBO art. 162. In the current version (from 1 April 2019), art. 162 sets the physical limits instead: stones not naturally present at most 5 mass% and at most 50 mm, other foreign materials at most 1%, and, for a rubric 60 filling below the top 150 cm, stones up to 200 mm if they are at most 1%. The stab-proof requirement is VLAREM II's own sentence. The limitation that the VLAREBO references 'may have been renumbered' is stale, because the archived VLAREBO (flemish-vlarebo-2007) shows art. 162 and annexes IV and V in force.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Separate the VLAREM II stab-proof requirement from the art. 162 limits, mention the rubric 60 stone-size relaxation, and update the VLAREBO limitation.",
+          "rootCause": "MISREAD_TEXT",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3c70bc5d0260b18722a80c34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-81b6bad31d0cf4cf49f9650f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47b41c6dcc4cef7f7b796aea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f6480546b3323e0e3525f091",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-28136c51a8ff752e516df673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dfc476515043af462dff1c4d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Soil Decree standard procedure for the expert study (OVAM, not archived; guidance-level)",
+        "Authentic Belgian Official Gazette text (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "8c18ea4853c08fd60b465961dc582331139f490374c7288e96d73ad30a7b2ac2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Rubric 60 fillings can be run by construction or earthworks companies, but the rule applies only within rubric 60 scope.",
+        "blind": true
+      },
+      "notes": "The quotes are accurate and the wording from 26 November 2022 is unchanged in the 13 December 2026 Codex copy. The record needs to be split by actor and its scope stated."
+    },
+    {
+      "propositionId": "lk-4981a3d9-e878-4c39-8b32-bf995af7eaf4",
+      "inputSha256": "ac2a7c8a16e064565567186b09309a11834f516bd489d8b9515952ac183c0c07",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "The record joins three provisions from three chapters: art. 5.2.1.2 § 3 (waste installations, rubric 2, supply and removal), art. 5.60.3 § 3 (pit filling, rubric 60, supply only) and art. 5.63.2.3 (dredging spoil, rubric 63, supply and removal). Each has a different actor and installation type, a different scope article and a separately amendable text. The rubric 60 part duplicates § 3 in lk-0eb3ad8f-ba22-4b86-89d6-a226dabcc395.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split into one record per article, each with its own scope condition (arts. 5.2.1.1 § 1, 5.60.1 and 5.63.1.1). Keep the rubric 60 hours rule in only one record.",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e1", "e2", "e3"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The force note says the later changes from 11 December 2026 were not verified. The Codex copies of 10 and 13 December 2026 show arts. 5.2.1.2 (from 1 June 2020), 5.60.3 and 5.63.2.3 (from 1 April 2019) unchanged.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Update the limitation to cite the 10 and 13 December 2026 Codex copies.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c55341d9384d71e5657e7014",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d66803386b2aecd9b324c1c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bdc475b9562c224d0e22ab6a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59ce9ca44525dc3de2016390",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d06f68e6f91a5127c2d98cd6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c3aced08615a1cc32c86673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ad1405a0bb6209271abc068",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-992ee1b4cda37b5432635bd0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b427a9bf85ba4b754856032",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35ade0d11276f3da02893ce9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577faf214a349a9bf2fde6ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d57f2bcad2753e59ab08f457",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40fd7f22e6fbe3512eccd0e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b493723d3a4f33914d905eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a242b52e44507a68f0a8900b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3b0d39011865907aed60ac5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f2955f6e9808199007d67f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c60aaf3b2fd71ce3a2b100e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f6480546b3323e0e3525f091",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-28136c51a8ff752e516df673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dfc476515043af462dff1c4d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Authentic Belgian Official Gazette text (not archived)"],
+      "attestation": {
+        "propositionSha256": "ac2a7c8a16e064565567186b09309a11834f516bd489d8b9515952ac183c0c07",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "These rules bind the operators of rubric 2, 60 and 63 installations, and affect when contractors can deliver there.",
+        "blind": true
+      },
+      "notes": "Each quote is accurate. The blocking issue is that the record is compound and overlaps with lk-0eb3ad8f."
+    },
+    {
+      "propositionId": "lk-c99c7e32-635a-4bdd-a09a-cdbbe7574ec8",
+      "inputSha256": "ce03e7576622ce0c7e0f2558befab413031b677146db90a843a9b6b69ef684a8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says it is only an interpretation that OVAM is the 'afdeling, bevoegd voor bodembeheer'. The VLAREL definitions article (context passage p-12ac68192c4242feb91982df, 31°) defines that division as the Bodembeheer division of OVAM.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Cite the definition (31°) and remove the 'interpretation' caveat.",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The 'exception' says that VLAREL has no recognition category for soil remediation contractors. That is a negative finding drawn from reading art. 6, 7°, not an exception to the definition.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Move it to the limitations as a reading of art. 6, 7° (drilling, refrigeration and fire-protection companies only), and keep the exceptions array empty.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-418a79f396dce43d026840f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14aee1e494f1d917ca142080",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e9fe6adf8511efc897f52738",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12ac68192c4242feb91982df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f74e9e4c95cd430f64135d4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7fc6019a34d12a819c34a36c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68ecd8b3f86c39cf703d3649",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Soil Decree articles defining the expert's tasks (flemish-soil-decree-2006) not re-read for this definition"
+      ],
+      "attestation": {
+        "propositionSha256": "ce03e7576622ce0c7e0f2558befab413031b677146db90a843a9b6b69ef684a8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies hire recognised soil remediation experts for technical reports and studies of the receiving soil in soil-movement work.",
+        "blind": true
+      },
+      "notes": "I checked that the art. 6, 6° text is identical in the versions from 1 January 2026, 11 December 2026 and 1 January 2027. The competent division is OVAM Bodembeheer under art. 1, 43°, e) read with 31°."
+    },
+    {
+      "propositionId": "lk-e5dc56f7-d01d-4f98-a91d-e97e0df6614c",
+      "inputSha256": "5818d45633bb8405011145849fa94f32fc8fb9e7d41fd15c8ee0b28eca704043",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-117649a370696673d14a956e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f805f109db337597ee7e2d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08a14c0f60dad647761fb78b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3b2558ca9c7cc571dcb8111",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8df62ed7174100cace2313f2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "OVAM standard procedures listing presumed incompatibilities and management measures (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "5818d45633bb8405011145849fa94f32fc8fb9e7d41fd15c8ee0b28eca704043",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rule binds the expert, but it bears on construction companies that both hire experts and carry out remediation or other Soil Decree measures.",
+        "blind": true
+      },
+      "notes": "Art. 53/5 (from 23 January 2025) is quoted correctly: § 1 is the prohibition and § 2 the derogation where management measures are applied. The archive holds no later version. The record keeps the standard procedures unknown and does not treat them as law."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 19.9,
+      "detail": "run once by the orchestrator at 75f2b3ce61ae43a7d4caf007c59ccc0a7bbf67a8 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 7.2,
+      "detail": "run once by the orchestrator at 75f2b3ce61ae43a7d4caf007c59ccc0a7bbf67a8 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 48
+  }
+}
