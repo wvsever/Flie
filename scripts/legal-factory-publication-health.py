@@ -462,6 +462,56 @@ def reconcile(store, heads, pulls, pulls_complete, repository, marker_limit=MARK
                             "Snapshots can change during collection; recheck before any repair."]}
 
 
+def preparation_status(raw, rid, request_sha):
+    """Distinguish a bound pre-dispatch refusal from an invalid receipt."""
+    if raw is None:
+        return "UNANSWERED"
+    receipt = json_object(raw)
+    if (receipt is None or receipt.get("requestId") != rid
+            or receipt.get("requestSha256") != request_sha):
+        return "RECEIPT_BINDING_MISMATCH"
+    status = receipt.get("status")
+    if receipt.get("operation") == "publish.prepare" and status in remote.STATUSES:
+        return status
+    errors = receipt.get("errors")
+    if (receipt.get("operation") is None and status == "INVALID"
+            and isinstance(errors, list) and len(errors) == 1
+            and isinstance(errors[0], dict) and errors[0].get("code") == "REQUEST_BRANCH_NOT_CLEAN"):
+        return "INVALID"
+    return "RECEIPT_BINDING_MISMATCH"
+
+
+def input_digest_diagnostic(result, main_read, digest_fn):
+    """Match the same input proposition digest check as publish.prepare, not its full validation."""
+    items = result.get("items") if isinstance(result, dict) else None
+    if not isinstance(items, list) or not items:
+        return {"state": "UNVERIFIED", "changed": [], "missing": []}
+    changed, missing, seen = [], [], set()
+    for item in items:
+        if not isinstance(item, dict):
+            return {"state": "UNVERIFIED", "changed": [], "missing": []}
+        pid, expected = item.get("propositionId"), item.get("inputSha256")
+        if (not isinstance(pid, str) or not re.fullmatch(r"lk-[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}", pid)
+                or pid in seen or not isinstance(expected, str) or not re.fullmatch(r"[0-9a-f]{64}", expected)
+                or item.get("digestVersion") != remote.protocol.DIGEST_VERSION):
+            return {"state": "UNVERIFIED", "changed": [], "missing": []}
+        seen.add(pid)
+        raw = main_read(f"{remote.queue.PROP_DIR}/{pid}.json")
+        current = json_object(raw)
+        if current is None or current.get("id") != pid:
+            missing.append(pid)
+            continue
+        try:
+            actual = digest_fn(current)
+        except (ValueError, TypeError, KeyError, AttributeError):
+            missing.append(pid)
+            continue
+        if actual != expected:
+            changed.append(pid)
+    return {"state": "CHANGED" if changed else "UNVERIFIED" if missing else "MATCH",
+            "changed": sorted(changed), "missing": sorted(missing), "checked": len(seen)}
+
+
 def staged_diagnostic(store, rid, ledger, request_read, main_read, preparations, history_complete, now):
     """Report observations only; never authorize a new preparation or claim transition."""
     receipt = json_object(store.read(remote.response_path(rid)))
@@ -569,6 +619,9 @@ def staged_diagnostic(store, rid, ledger, request_read, main_read, preparations,
         current = main_read(path)
         main_paths[path] = "ABSENT" if current is None else "EXACT_BYTES" if current == staged else "NAME_OCCUPIED"
     row["mainPaths"] = main_paths
+    if operation == "submit.result":
+        row["inputDigestCheck"] = input_digest_diagnostic(
+            json_object(bound[prefix + "result.json"]), main_read, remote.queue.review_module().proposition_digest)
     if any(p["status"] == "OK" for p in preparations):
         row["state"] = "PREPARE_OK_WITHOUT_MARKER"
     elif any(p["status"] == "UNANSWERED" for p in preparations):
@@ -642,30 +695,173 @@ def staged_report(store, repo, remote_name, main_commit, ids):
                 if not isinstance(submissions, list) or not all(isinstance(s, str) for s in submissions):
                     complete = False
                     continue
-                receipt = json_object(store.read(remote.response_path(rid)))
-                status = "UNANSWERED" if receipt is None else receipt.get("status")
-                if receipt is not None and (receipt.get("requestId") != rid or receipt.get("requestSha256") != identity[1]
-                                            or receipt.get("operation") != "publish.prepare"):
-                    status = "RECEIPT_BINDING_MISMATCH"
+                receipt_raw = store.read(remote.response_path(rid))
+                receipt = json_object(receipt_raw)
+                status = preparation_status(receipt_raw, rid, identity[1])
+                if status == "RECEIPT_BINDING_MISMATCH":
                     complete = False
                 for submission in set(submissions) & set(ids):
                     history[submission].append({"requestId": rid, "status": status,
                                                 "errors": [e.get("code") for e in (receipt or {}).get("errors", [])
                                                            if isinstance(e, dict)]})
     main_paths = set(git("ls-tree", "-r", "--name-only", "-z", main_commit, "--",
-                         "docs/legal-knowledge/review/").stdout.decode().split("\0"))
+                         "docs/legal-knowledge/review/", remote.queue.PROP_DIR + "/").stdout.decode().split("\0"))
+    # Hydrate only proposition blobs referenced by sampled immutable result files.
+    proposition_paths = set()
+    for rid in ids:
+        result = json_object(store.read(f"submissions/{rid}/result.json"))
+        items = result.get("items") if result else None
+        if isinstance(items, list):
+            for item in items:
+                pid = item.get("propositionId") if isinstance(item, dict) else None
+                if isinstance(pid, str) and re.fullmatch(r"lk-[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}", pid):
+                    proposition_paths.add(f"{remote.queue.PROP_DIR}/{pid}.json")
+    if proposition_paths:
+        prefetch_blobs(store, tree_blobs(store, main_commit, sorted(proposition_paths)).values())
+    main_cache = {}
     def main_read(path):
-        return git("cat-file", "blob", f"{main_commit}:{path}").stdout if path in main_paths else None
+        if path not in main_cache:
+            main_cache[path] = git("cat-file", "blob", f"{main_commit}:{path}").stdout if path in main_paths else None
+        return main_cache[path]
     now = datetime.datetime.now(datetime.timezone.utc)
     rows = [staged_diagnostic(store, rid, ledger["claims"], request_read, main_read,
                               sorted(history[rid], key=lambda p: p["requestId"]), complete, now) for rid in ids]
     return {"mainCommit": main_commit, "claimCommit": claim_commit, "requestTipCount": len(heads),
             "preparationInventoryCompleteForRetainedTips": complete, "classified": len(rows),
             "states": dict(sorted(collections.Counter(row["state"] for row in rows).items())),
+            "inputDigestStates": dict(sorted(collections.Counter(
+                row.get("inputDigestCheck", {}).get("state", "NOT_CHECKED") for row in rows).items())),
             "rows": rows, "recovered": 0,
             "limitations": ["Retained request tips only; deleted branches and pruned records are not reconstructed.",
                             "Claim state is current, not a reconstruction of historical lease validity.",
                             "No semantic freshness, independence or publication eligibility is asserted."]}
+
+
+def exact_tree_entries(store, commit, paths):
+    """Return mode/type/object identity at exact literal paths; None on unreadable tree."""
+    raw = exact_git_read(store, "--literal-pathspecs", "ls-tree", "-r", "-z", commit,
+                         "--", *sorted(paths))
+    if raw is None:
+        return None
+    entries = {}
+    for entry in raw.split(b"\0"):
+        if not entry:
+            continue
+        metadata, path = entry.split(b"\t", 1)
+        path = path.decode("utf-8")
+        if path not in paths or path in entries:
+            raise ValueError("unexpected exact-tree path")
+        entries[path] = metadata.decode("ascii")
+    return entries
+
+
+def prepared_path_inventory(store, row):
+    """Independently bind the receipt's path inventory to its original commit."""
+    rid = row["publicationRequestId"]
+    receipt = json_object(store.read(remote.response_path(rid)))
+    result = receipt.get("result") if receipt else None
+    if (not isinstance(result, dict) or receipt.get("requestId") != rid
+            or receipt.get("operation") != "publish.prepare" or receipt.get("status") != "OK"
+            or result.get("branch") != remote.PUBLISH_PREFIX + rid):
+        return None, "PREPARE_RECEIPT_INVALID"
+    commit, base, paths = result.get("commit"), result.get("baseCommit"), result.get("changedFiles")
+    if (not all(isinstance(x, str) and re.fullmatch(r"[0-9a-f]{40}", x) for x in (commit, base))
+            or commit != row.get("preparedCommit") or not isinstance(paths, list) or not paths
+            or not all(isinstance(p, str) and p and not p.startswith("/")
+                       and "\0" not in p and str(pathlib.PurePosixPath(p)) == p
+                       and not {"..", "."} & set(pathlib.PurePosixPath(p).parts) for p in paths)
+            or len(paths) != len(set(paths))):
+        return None, "PREPARE_PATH_INVENTORY_INVALID"
+    metadata = exact_git_read(store, "show", "-s", "--format=%H%n%P%n%B", commit)
+    changed = exact_git_read(store, "diff-tree", "--no-commit-id", "--name-only", "-r", "-z",
+                             "--no-renames", base, commit)
+    if metadata is None or changed is None:
+        return None, "PREPARED_OBJECT_UNAVAILABLE"
+    lines = metadata.decode("utf-8", errors="replace").splitlines()
+    trailer = [line[len("Submissions: "):] for line in lines[2:] if line.startswith("Submissions: ")]
+    if (len(lines) < 3 or lines[:2] != [commit, base]
+            or lines[2:].count(f"Published by the remote factory executor for request {rid}.") != 1
+            or len(trailer) != 1 or inventory_ids(trailer[0].split(", ")) != row.get("submissionRequestIds")):
+        return None, "PREPARED_COMMIT_BINDING_MISMATCH"
+    actual = {p.decode("utf-8") for p in changed.split(b"\0") if p}
+    if set(paths) != actual:
+        return None, "PREPARED_PATH_INVENTORY_MISMATCH"
+    entries = exact_tree_entries(store, commit, actual)
+    if entries is None:
+        return None, "PREPARED_OBJECT_UNAVAILABLE"
+    return (actual, entries), None
+
+
+def merged_tree_reconciliation(store, publications, pulls, main_commit):
+    """Verify recorded merges against immutable trees, never mutate ledger or infer legal validity.
+
+    Compare the original prepared paths at the recorded merge and current main.
+    A legitimate synchronized revision may differ; differences are evidence for
+    follow-up, not a finding of failed publication.
+    """
+    ancestry = exact_git_read(store, "rev-list", main_commit)
+    ancestors = set(ancestry.decode("ascii").splitlines()) if ancestry is not None else None
+    by_number = {p["number"]: p for p in pulls if type(p.get("number")) is int}
+    candidates = []
+    all_paths = set()
+    for row in publications:
+        if row["state"] != "MERGED_PR_RECORDED":
+            continue
+        evidence = {"publicationRequestId": row["publicationRequestId"],
+                    "mergedPullRequests": row["mergedPullRequests"], "state": "MERGE_PROVENANCE_UNKNOWN"}
+        candidates.append((evidence, None, None))
+        if len(row["mergedPullRequests"]) != 1:
+            evidence["state"] = "MERGE_PROVENANCE_AMBIGUOUS"
+            continue
+        pull = by_number.get(row["mergedPullRequests"][0], {})
+        merge = pull.get("merge_commit_sha")
+        if not isinstance(merge, str) or not re.fullmatch(r"[0-9a-f]{40}", merge) or ancestors is None:
+            continue
+        evidence["mergeCommit"] = merge
+        if merge not in ancestors:
+            evidence["state"] = "MERGE_NOT_IN_PINNED_MAIN"
+            continue
+        inventory, issue = prepared_path_inventory(store, row)
+        if issue:
+            evidence["state"] = issue
+            continue
+        paths, prepared = inventory
+        all_paths.update(paths)
+        candidates[-1] = (evidence, paths, prepared)
+    # Resolve current main once, in bounded literal-path batches; no file content is loaded.
+    main_entries = {}
+    main_available = True
+    ordered = sorted(all_paths)
+    for start in range(0, len(ordered), 128):
+        entries = exact_tree_entries(store, main_commit, set(ordered[start:start + 128]))
+        if entries is None:
+            main_available = False
+            break
+        main_entries.update(entries)
+    for evidence, paths, prepared in candidates:
+        if paths is None:
+            continue
+        merged = exact_tree_entries(store, evidence["mergeCommit"], paths)
+        if merged is None or not main_available:
+            evidence["state"] = "TREE_EVIDENCE_UNAVAILABLE"
+            continue
+        merge_differences = sorted(p for p in paths if prepared.get(p) != merged.get(p))
+        main_differences = sorted(p for p in paths if prepared.get(p) != main_entries.get(p))
+        evidence.update(pathCount=len(paths), mergeDifferencePaths=merge_differences,
+                        mainDifferencePaths=main_differences)
+        if merge_differences:
+            evidence["state"] = "PREPARED_PATHS_DIFFER_AT_MERGE"
+        elif main_differences:
+            evidence["state"] = "PREPARED_PATHS_PRESENT_AT_MERGE_MAIN_DIVERGED"
+        else:
+            evidence["state"] = "PREPARED_PATHS_PRESENT_AT_MERGE_AND_MAIN"
+    rows = [evidence for evidence, _, _ in candidates]
+    return {"mainCommit": main_commit, "classified": len(rows),
+            "states": dict(sorted(collections.Counter(row["state"] for row in rows).items())),
+            "rows": rows,
+            "limitations": ["Prepared-path identity only; not a complete merge or synchronized-tree equivalence proof.",
+                            "Differences may reflect legitimate synchronization or later changes.",
+                            "No ledger synchronization, claim transition or legal validity inferred."]}
 
 
 def main():
@@ -687,6 +883,9 @@ def main():
     phase = time.monotonic()
     main_commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, env=git_env(),
                                  check=True, capture_output=True, text=True).stdout.strip()
+    report["mergedTreeReconciliation"] = merged_tree_reconciliation(store, report["publications"], pulls, main_commit)
+    print(f"Merged publication trees reconciled in {time.monotonic() - phase:.1f}s", file=sys.stderr, flush=True)
+    phase = time.monotonic()
     report["stagedReconciliation"] = staged_report(store, ROOT, args.remote, main_commit,
                                                    report["stagedWithoutMarkerSample"])
     report["stagedReconciliation"]["sampleComplete"] = (
@@ -697,6 +896,8 @@ def main():
         # Keep the summary compact; the runner log contains the detailed rows.
         summary = {k: v for k, v in report.items() if k not in ("publications", "stagedReconciliation")}
         summary["stagedReconciliation"] = {k: v for k, v in report["stagedReconciliation"].items() if k != "rows"}
+        summary["mergedTreeReconciliation"] = {k: v for k, v in report["mergedTreeReconciliation"].items()
+                                                if k != "rows"}
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as out:
             out.write("\n### Factory publication checkpoints (read-only)\n\n```json\n")
             out.write(json.dumps(summary, indent=2, sort_keys=True))

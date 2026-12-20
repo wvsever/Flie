@@ -5,6 +5,8 @@ on:
     paths:
       - '.github/scripts/*prepare-reviewed-legal-import*.py'
       - '.github/scripts/*import-reviewed-legal-sources*.py'
+      - '.github/scripts/reviewed_legal_registry.py'
+      - '.prettierrc'
       - '.github/scripts/legal-acquisition-backlog.py'
       - '.github/workflows/legal-source-reviewed-import.yml'
   push:
@@ -12,10 +14,12 @@ on:
     paths:
       - 'docs/legal-acquisition-reviewed-*.json'
       # Publisher changes must produce a fresh exact-main preparation.
-      - '.github/scripts/publish-reviewed-legal-import.py'
+      - '.github/scripts/*publish-reviewed-legal-import*.py'
       - '.github/workflows/legal-source-reviewed-import-publication.yml'
       - '.github/scripts/*prepare-reviewed-legal-import*.py'
       - '.github/scripts/*import-reviewed-legal-sources*.py'
+      - '.github/scripts/reviewed_legal_registry.py'
+      - '.prettierrc'
       - '.github/scripts/legal-acquisition-backlog.py'
       - '.github/workflows/legal-source-reviewed-import.yml'
   workflow_dispatch:
@@ -61,6 +65,8 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
         with:
           node-version-file: .nvmrc
+      - name: Install locked formatter without lifecycle scripts
+        run: npm ci --ignore-scripts --include=dev
       - name: Install existing PDF extraction dependency
         run: bash .github/scripts/apt-install.sh pdftotext poppler-utils
       - name: Prepare bounded archive and index patch
