@@ -834,7 +834,44 @@ BULK_SPLIT_ERRORS = {"PUBLICATION_CHECKS_FAILED", "DIGEST_CHANGED",
                      "DUPLICATE_SUBMISSION", "RESULT_SUBMISSION_NOT_BOUND"}
 
 
-def review_publication_plan(staged, now, target=100, maximum=200, max_age_seconds=900):
+BULK_DEFAULT_TARGET = 100
+BULK_DEFAULT_MAXIMUM = 100
+BULK_DEFAULT_MAX_AGE_SECONDS = 3600
+
+
+def bulk_publication_settings(env=None):
+    """Use one validated policy for admission and read-only health reporting.
+
+    Empty repository variables use defaults. An invalid explicit setting
+    fails closed rather than silently admitting a differently sized batch.
+    Explicit publication requests retain their protocol limits.
+    """
+    env = os.environ if env is None else env
+
+    def integer(name, default, low, high):
+        raw = env.get(name, "")
+        if raw == "":
+            return default
+        if not isinstance(raw, str) or not re.fullmatch(r"[0-9]{1,6}", raw):
+            raise ValueError(f"{name} must be an integer in {low}..{high}")
+        value = int(raw)
+        if not low <= value <= high:
+            raise ValueError(f"{name} must be in {low}..{high}")
+        return value
+
+    maximum = integer("FLIE_FACTORY_BULK_MAX_PROPOSITIONS", BULK_DEFAULT_MAXIMUM,
+                      25, remote.MAX_EXPANDED_PUBLICATION_RECORDS)
+    target = integer("FLIE_FACTORY_BULK_TARGET_PROPOSITIONS", BULK_DEFAULT_TARGET,
+                     1, maximum)
+    if target > maximum:
+        raise ValueError("bulk target cannot exceed maximum propositions")
+    max_age = integer("FLIE_FACTORY_BULK_MAX_AGE_SECONDS", BULK_DEFAULT_MAX_AGE_SECONDS,
+                      60, 86400)
+    return {"target": target, "maximum": maximum, "max_age_seconds": max_age}
+
+
+def review_publication_plan(staged, now, target=BULK_DEFAULT_TARGET,
+                            maximum=BULK_DEFAULT_MAXIMUM, max_age_seconds=BULK_DEFAULT_MAX_AGE_SECONDS):
     """Plan authenticated ordinary reviews, never transfer claims.
 
     Only deterministic automatic refusals can be retried in strictly smaller
@@ -1064,7 +1101,8 @@ def main():
         report["stagedWithoutMarkerCount"] == report["stagedReconciliation"]["classified"])
     print(f"Staged submissions reconciled in {time.monotonic() - phase:.1f}s", file=sys.stderr, flush=True)
     report["reviewPublicationPlan"] = review_publication_plan(
-        report["stagedReconciliation"], datetime.datetime.now(datetime.timezone.utc))
+        report["stagedReconciliation"], datetime.datetime.now(datetime.timezone.utc),
+        **bulk_publication_settings())
     print(json.dumps(report, indent=2, sort_keys=True))
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         # Keep the summary compact; the runner log contains the detailed rows.
