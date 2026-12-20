@@ -640,6 +640,8 @@ class Executor:
                                           "attempt", "members")}
         if claim.get("exclusiveLR7C"):
             view["exclusiveLR7C"] = True
+        if "preparedPool" in claim:
+            view["preparedPool"] = claim["preparedPool"]
         if "adversarialBinding" in claim:
             view["adversarialBinding"] = claim["adversarialBinding"]
         if "reconciliationTargetDigests" in claim:
@@ -858,6 +860,236 @@ def op_queue_build(ex, request, given):
     return result, files
 
 
+
+# ---- shared, prepared ordinary LR7-C review pool --------------------------------------------------------------
+
+PREPARED_POOL_SESSION = "flie-prepared-review-pool"
+PREPARED_POOL_TARGET = 20
+PREPARED_POOL_SECONDS = 480
+PREPARED_POOL_BYTES = 32 * 1024 * 1024
+PREPARED_POOL_MARKER = re.compile(r"[0-9]{8}T[0-9]{12}Z-(fr-[a-f0-9-]{36})\.json\Z")
+
+
+def pool_directory(base):
+    if not isinstance(base, str) or not protocol.COMMIT.fullmatch(base):
+        raise claims.LedgerError("prepared pool requires a pinned main commit")
+    return f"prepared-pools/{base}"
+
+
+def pool_refusal(message):
+    return Refusal("CONFLICT", "PREPARED_POOL_NOT_BOUND", message)
+
+
+def pool_package(package):
+    """Minimal immutable membership, independent of changes to neighboring packages."""
+    return {key: package[key] for key in ("packageId", "scope", "protocolVersion", "priority",
+                                          "rank", "members", "size")} | {"exclusiveLR7C": True}
+
+
+def pool_latest(ex, base):
+    directory = pool_directory(base)
+    names = sorted(ex.store.names(directory), reverse=True)
+    if not names:
+        return None
+    match = PREPARED_POOL_MARKER.fullmatch(names[0])
+    if not match or not REQUEST_ID.fullmatch(match[1]):
+        raise pool_refusal("invalid prepared pool marker")
+    rid = match[1]
+    receipt = ex.stored_response(rid)
+    if (not receipt or receipt.get("requestId") != rid or receipt.get("sessionId") != PREPARED_POOL_SESSION
+            or receipt.get("operation") != "queue.preparePool" or receipt.get("status") != "OK"
+            or receipt.get("execution", {}).get("executorCommit") != base):
+        raise pool_refusal("prepared pool lacks an accepted canonical receipt")
+    manifest = json.loads(repair_bound_file(ex, receipt, f"{directory}/{names[0]}"))
+    if (manifest != receipt.get("result") or manifest.get("baseCommit") != base
+            or manifest.get("requestId") != rid or not isinstance(manifest.get("entries"), list)
+            or len(manifest["entries"]) > PREPARED_POOL_TARGET):
+        raise pool_refusal("prepared pool manifest differs from its accepted receipt")
+    if manifest.get("asOf") != ex.now().date().isoformat():
+        return None
+    seen = set()
+    for entry in manifest["entries"]:
+        pack = entry["package"]
+        members = pack["members"]
+        ids = {m["id"] for m in members}
+        if (not REQUEST_ID.fullmatch(entry["preparedRequestId"])
+                or pack["scope"] != "all" or pack["exclusiveLR7C"] is not True
+                or pack["protocolVersion"] != protocol.CURRENT_PROTOCOL_VERSION
+                or not 1 <= len(members) <= 10 or len(ids) != len(members)
+                or pack["size"] != len(members) or seen & ids
+                or any(not protocol.PROP_ID.fullmatch(m["id"]) or not protocol.SHA.fullmatch(m["digest"])
+                       for m in members)
+                or pack["packageId"] != queue.package_id("all", [(m["id"], m["digest"]) for m in members],
+                                                        pack["protocolVersion"])):
+            raise pool_refusal("invalid or overlapping prepared package membership")
+        seen.update(ids)
+    return manifest
+
+
+def pool_prepared_reference(ex, base, entry):
+    """Authenticate an original preparation, including when a refill carries it forward."""
+    pack = entry["package"]
+    rid = entry["preparedRequestId"]
+    receipt = ex.stored_response(rid)
+    if (not receipt or receipt.get("requestId") != rid or receipt.get("sessionId") != PREPARED_POOL_SESSION
+            or receipt.get("status") != "OK" or receipt.get("operation") != "queue.preparePool"
+            or receipt.get("execution", {}).get("executorCommit") != base
+            or receipt.get("result", {}).get("baseCommit") != base
+            or receipt.get("result", {}).get("asOf") != ex.now().date().isoformat()
+            or entry not in receipt.get("result", {}).get("entries", [])):
+        raise pool_refusal("prepared package is not in its original accepted receipt")
+    prefix = f"packages/{pack['packageId']}/"
+    path = lambda name: response_file(rid, prefix + name)
+    # Bind metadata and navigation before issuing a lease. The agent must
+    # still retrieve the exact bundle and every material passage.
+    review = json.loads(repair_bound_file(ex, receipt, path("review.json")))
+    nav = json.loads(repair_bound_file(ex, receipt, path("review-bundle-index.json")))
+    prepared = review.get("preparation", {})
+    bound = [f for f in receipt.get("files", []) if f.get("path") == path("review-bundle.md")]
+    if (prepared.get("baseCommit") != base or prepared.get("packageId") != pack["packageId"]
+            or {m["id"]: m["digest"] for m in review.get("members", [])} !=
+            {m["id"]: m["digest"] for m in pack["members"]}
+            or len(bound) != 1 or bound[0].get("sha256") != nav.get("sha256")
+            or bound[0].get("bytes") != nav.get("bytes")):
+        raise pool_refusal("prepared review membership, snapshot or navigation binding changed")
+    return {"requestId": rid, "packageId": pack["packageId"], "baseCommit": base,
+            "bundlePath": path("review-bundle.md"), "bundleSha256": nav["sha256"],
+            "bundleBytes": nav["bytes"], "indexPath": path("review-bundle-index.json"),
+            "reviewPath": path("review.json"), "contextPrefix": path("context/"),
+            "passagePrefix": path("passages/"), "states": prepared["states"],
+            "knownReviewExposure": review.get("knownReviewExposure", [])}
+
+
+def op_prepare_pool(ex, request, given):
+    p = params(given, optional={"target": integer(1, PREPARED_POOL_TARGET)})
+    if request["sessionId"] != PREPARED_POOL_SESSION:
+        raise invalid("shared pool preparation uses the dedicated Factory session")
+    base = ex.member_base_commit()
+    if request["baseCommit"] != base or ex.head() != base:
+        raise Refusal("STALE", "PREPARATION_STALE", "rebuild the pool from current main")
+    target = p.get("target", PREPARED_POOL_TARGET)
+    old = pool_latest(ex, base)
+    started = time.monotonic()
+    _, queue_files = op_queue_build(ex, request, {"scope": "all", "size": 10, "maxSize": 10,
+                                                 "includeRejected": True})
+    built = json.loads(queue_files["queue.json"])
+    current = [pool_package(pack) for pack in built["packages"]]
+    eligible = {m["id"] for pack in current for m in pack["members"]}
+    # Preserve still-eligible preparations even if repacking adjacent work
+    # would shift package boundaries. Never carry a stale or partially claimed
+    # package forward, and never reserve a lease at preparation time.
+    carry = []
+    used = set()
+    for entry in (old or {}).get("entries", []):
+        pack = entry["package"]
+        ids = {m["id"] for m in pack["members"]}
+        if ids <= eligible and not ids & used:
+            carry.append(entry)
+            used.update(ids)
+    snap = ex.snapshot(True)
+    fresh = queue.build_queue(snap, "all", 10, 10, protocol.CURRENT_PROTOCOL_VERSION,
+                              include_rejected=True, exclude_ids=(set(snap["records"]) - eligible) | used)
+    candidates = [(entry["package"], entry) for entry in carry] + [
+        (pool_package(pack), None) for pack in fresh["packages"]]
+    candidates.sort(key=lambda pair: (pair[0]["rank"], queue.ORDER.index(pair[0]["priority"]),
+                                      min(queue._key(snap["records"][m["id"]]) for m in pair[0]["members"])))
+    entries, files, skipped = [], {}, []
+    count = size = reused = 0
+    limited = False
+    for pack, prior in candidates:
+        if len(entries) >= target:
+            break
+        if prior is not None:
+            # Authenticate carry-over against its original receipt; it is
+            # never a substitute for acquisition-time current coverage.
+            pool_prepared_reference(ex, base, prior)
+            entries.append(prior)
+            reused += 1
+            continue
+        if time.monotonic() - started >= PREPARED_POOL_SECONDS and count:
+            limited = True
+            break
+        try:
+            review, payloads = op_bundle_review(ex, request, {
+                "propositionIds": [m["id"] for m in pack["members"]],
+                "includeChecks": True, "prepared": True})
+        except Refusal as error:
+            skipped.append({"packageId": pack["packageId"], "code": error.code})
+            continue
+        review["preparation"]["packageId"] = pack["packageId"]
+        payloads["review.json"] = dumps(review)
+        added = sum(map(len, payloads.values()))
+        if size + added > PREPARED_POOL_BYTES:
+            limited = True
+            break
+        prefix = f"packages/{pack['packageId']}/"
+        files.update({prefix + name: raw for name, raw in payloads.items()})
+        entries.append({"package": pack, "preparedRequestId": request["requestId"]})
+        size += added
+        count += 1
+    manifest = {"requestId": request["requestId"], "baseCommit": base,
+                "asOf": ex.now().date().isoformat(), "targetPackages": target,
+                "entries": entries, "preparedPackages": count, "reusedPackages": reused,
+                "eligiblePropositions": len(eligible), "preparedPropositions": sum(e["package"]["size"] for e in entries),
+                "payloadBytes": size, "budgetLimited": limited, "skipped": skipped[:20],
+                "skippedCount": len(skipped), "legalApproval": False}
+    marker = f"{pool_directory(base)}/{ex.now().strftime('%Y%m%dT%H%M%S%fZ')}-{request['requestId']}.json"
+    files["/" + marker] = dumps(manifest)
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        print("Factory prepared pool v1: " + json.dumps(
+            {k: v for k, v in manifest.items() if k not in {"entries", "skipped"}}
+            | {"seconds": round(time.monotonic() - started, 3)}, sort_keys=True), flush=True)
+    return manifest, files
+
+
+def op_next_prepared(ex, request, given):
+    p = params(given, optional={"ttl": integer(60, claims.MAX_TTL)})
+    led = ex.ledger(request)
+    again = replayed(ex, led, request)
+    if again:
+        return again, {}
+    base = ex.member_base_commit()
+    empty = {"claim": None, "leaseUsable": False, "poolStatus": "POOL_EMPTY",
+             "fallback": {"operation": "queue.build", "parameters": {
+                 "scope": "all", "size": 10, "maxSize": 10, "includeRejected": True, "prepareFirst": True}}}
+    manifest = pool_latest(ex, base)
+    if not manifest or not manifest["entries"]:
+        return empty, {}
+    data = led.load()
+    live = [c for c in data["claims"] if ex.live_claim_view(c, ex.now()) is not None]
+    if any(c["session"] == request["sessionId"] for c in live):
+        raise Refusal("CONFLICT", "SESSION_ALREADY_HAS_CLAIM", "finish or release the existing claim before allocating")
+    active = {m["id"] for c in live for m in c["members"]}
+    candidates = [e for e in manifest["entries"]
+                  if not active.intersection(m["id"] for m in e["package"]["members"])]
+    if not candidates:
+        return empty, {}
+    wanted = {m["id"] for e in candidates for m in e["package"]["members"]}
+    snap = ex.snapshot(False)
+    covered = staged_lr7c_coverage(ex, snap, wanted)
+    from . import quality
+    for entry in candidates:
+        pack = entry["package"]
+        if covered.intersection(m["id"] for m in pack["members"]):
+            continue
+        if any(snap["records"].get(m["id"], {}).get("digest") != m["digest"] for m in pack["members"]):
+            continue
+        reference = pool_prepared_reference(ex, base, entry)
+        blockers = quality.package_binding_blockers(ex.root, pack["members"])
+        if remote_branch_tip(ex, ex.main_ref) != base:
+            raise Refusal("STALE", "PREPARATION_STALE", "main changed before prepared allocation")
+        # Persist the exact preparation reference in the same exclusive claim
+        # transaction, so a response lost after acquisition can be replayed.
+        allocation = dict(pack, preparedPool=reference)
+        revision = led.retrying(lambda: led.claim(allocation, request["sessionId"], "REVIEWER",
+                                                  p.get("ttl", 3600), None, base))
+        view = ex.claim_view(led, pack["packageId"], request["sessionId"], led.last_fence)
+        return {"revision": revision, "fence": led.last_fence, "claim": view,
+                "leaseUsable": view is not None, "replayed": False, "poolStatus": "ALLOCATED",
+                "preparedReview": reference, "evidenceBindingBlockers": blockers}, {}
+    return empty, {}
+
+
 def op_packages_define(ex, request, given):
     """A package for explicit IDs (a follow-up or spot check of records that are no longer queued), with the same
     identity rule as legal-review-package.py --scope (pilot.package_id, protocol 1.1.0)."""
@@ -1012,7 +1244,7 @@ def replayed(ex, led, request):
                       {"replayed": True, "packageId": claim["packageId"], "state": claim["state"]})
     answer = {"replayed": True, "packageId": claim["packageId"], "fence": claim.get("fence"),
               "state": entry["to"], "currentState": claim["state"], "at": entry["at"]}
-    if request["operation"] in ("claims.claim", "claims.renew"):
+    if request["operation"] in ("claims.claim", "claims.renew", "claims.nextPrepared"):
         # A committed historical acquisition/renewal does not imply the
         # lease survived the interruption. Never advertise a later attempt.
         view = ex.live_claim_view(claim, ex.now())
@@ -1021,6 +1253,10 @@ def replayed(ex, led, request):
                           "the original request succeeded, but its lease is no longer usable; rediscover work",
                           {**answer, "claim": None, "leaseUsable": False})
         answer.update(claim=view, leaseUsable=True)
+        if request["operation"] == "claims.nextPrepared":
+            if "preparedPool" not in view:
+                raise pool_refusal("replayed allocation has no durable preparation binding")
+            answer.update(preparedReview=view["preparedPool"], poolStatus="ALLOCATED")
     return answer
 
 
@@ -3964,6 +4200,8 @@ OPERATIONS = {
     "mapping.verify": (op_mapping_verify, "authenticate a fenced independent semantic review and retain a receipt"),
     "mapping.evaluate": (op_mapping_evaluate, "evaluate an authenticated fresh mapping receipt without runtime activation"),
     "queue.build": (op_queue_build, "build the deterministic review queue"),
+    "queue.preparePool": (op_prepare_pool, "prepare shared LR7-C packages without claiming them"),
+    "claims.nextPrepared": (op_next_prepared, "allocate one prepared exclusive LR7-C REVIEWER package"),
     "packages.find": (op_packages_find, "find packages by proposition, register, priority, batch or open finding"),
     "packages.define": (op_packages_define, "define a package for explicit records (follow-up or spot check)"),
     "claims.claim": (op_claim, "claim a package as REVIEWER or IMPROVER; returns the fencing token"),
@@ -4020,7 +4258,7 @@ OPERATIONS = {
 # write distinct publication branches; a separate single-writer group protects publication markers/replay.
 # Never run an all-lane worker concurrently with these two writer groups.
 PUBLICATION = frozenset({"publish.prepare", "publish.sync"})
-SERIALIZED = frozenset({"claims.claim", "claims.renew", "claims.release", "claims.complete", "claims.expire",
+SERIALIZED = frozenset({"claims.claim", "claims.nextPrepared", "claims.renew", "claims.release", "claims.complete", "claims.expire",
                         "submit.result", "submit.temporal", "submit.reconciliation", "submit.repair"})
 READ_ONLY = frozenset(OPERATIONS) - SERIALIZED - PUBLICATION
 LANES = ("all", "read-only", "serialized", "publication", "core")

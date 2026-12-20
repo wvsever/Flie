@@ -559,6 +559,19 @@ class WorkflowTest(unittest.TestCase):
         import yaml
         return yaml.safe_load((HERE.parent / ".github/workflows" / name).read_text())
 
+    def test_prepared_review_pool_runs_outside_claim_and_publication_writers(self):
+        jobs = self.load("legal-factory-requests.yml")["jobs"]
+        job = jobs["prepare-review-pool"]
+        self.assertNotIn("needs", job)
+        self.assertIn("github.ref == 'refs/heads/main'", job["if"])
+        self.assertIn("FLIE_FACTORY_PREPARED_POOL_ENABLED != 'false'", job["if"])
+        self.assertIn("github.event_name == 'schedule'", job["if"])
+        self.assertEqual(job["permissions"], {"contents": "write"})
+        self.assertFalse(job["concurrency"]["cancel-in-progress"])
+        self.assertNotIn(job["concurrency"]["group"], {jobs["execute"]["concurrency"]["group"],
+                                                       jobs["publish"]["concurrency"]["group"]})
+        self.assertIn("--lane read-only pool-refill", job["steps"][-1]["run"])
+
     def test_request_workflow_lanes_and_concurrency(self):
         wf = self.load("legal-factory-requests.yml")
         jobs = wf["jobs"]

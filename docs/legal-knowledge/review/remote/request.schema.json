@@ -83,7 +83,9 @@
         "mapping.discover",
         "mapping.prepare",
         "mapping.verify",
-        "mapping.evaluate"
+        "mapping.evaluate",
+        "queue.preparePool",
+        "claims.nextPrepared"
       ]
     },
     "parameters": {
@@ -2217,6 +2219,56 @@
               }
             },
             "required": ["verificationRequestId", "asOf", "facts"]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "queue.preparePool"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "target": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 20
+              }
+            },
+            "required": []
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "claims.nextPrepared"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "ttl": {
+                "type": "integer",
+                "minimum": 60,
+                "maximum": 14400
+              }
+            },
+            "required": []
           }
         }
       }

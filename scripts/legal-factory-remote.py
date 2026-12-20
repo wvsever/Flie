@@ -708,6 +708,16 @@ def newly_ready_dependencies(ex, waiting_responses):
             if own[rid] not in present and missing <= present}
 
 
+def sweep_request_heads(args):
+    heads = request_heads(args)
+    if args.lane == "read-only":
+        # The dedicated preparation job owns its durable request stream;
+        # don't duplicate expensive package preparation in read recovery.
+        heads = [(sha, branch) for sha, branch in heads
+                 if branch != remote.REQUEST_PREFIX + remote.PREPARED_POOL_SESSION]
+    return heads
+
+
 def cmd_sweep(args):
     """Answer every request branch (the --first branch before the others) and requeue expired leases. Every run of
     the workflow is a sweep in one concurrency group, so a run that GitHub cancels while pending is covered by the
@@ -739,7 +749,7 @@ def cmd_sweep(args):
     if args.lane not in ("read-only", "publication"):
         reap_leases()
     main_ref = fetch_main(args)
-    heads = request_heads(args)
+    heads = sweep_request_heads(args)
     skipped = 0
     statuses = collections.Counter()
     seen = {}
@@ -770,7 +780,7 @@ def cmd_sweep(args):
             if (pass_number >= planned_passes or time.monotonic() - started >= planned_seconds
                     or git("rev-parse", "HEAD").strip() != git("rev-parse", fetch_main(args)).strip()):
                 break
-            heads = request_heads(args)
+            heads = sweep_request_heads(args)
         changed = [(sha, branch) for sha, branch in heads if seen.get(branch) != sha or branch in deferred]
         if not changed:
             break
@@ -1085,7 +1095,8 @@ def cmd_pending(args):
     # independently fetches main and checks branch cleanliness before execution.
     store = Store(ROOT, args.remote, remote.RESPONSE_BRANCH, shallow_read_only=args.shallow_route)
     answered = {name[:-5] for name in store.names("responses") if name.endswith(".json")}
-    heads = selected_heads(args)
+    heads = (sweep_request_heads(args) if not args.branch and args.lane == "read-only"
+             else selected_heads(args))
     if args.any:
         # A workflow gate only needs existence, not exact counts. A negative result still
         # requires scanning every head; the writer independently rechecks a fresh snapshot.
@@ -1396,7 +1407,7 @@ def cmd_report(args):
     return 0
 
 
-def persist_bulk_request(remote_name, branch, parent, request_id, raw):
+def persist_bulk_request(remote_name, branch, parent, request_id, raw, message_prefix="Bulk publication request"):
     # Private index, no execution of code on the request branch, no force push.
     with tempfile.TemporaryDirectory() as tmp:
         env = git_env({"GIT_INDEX_FILE": str(pathlib.Path(tmp) / "index")})
@@ -1408,7 +1419,7 @@ def persist_bulk_request(remote_name, branch, parent, request_id, raw):
         path = f"{remote.REQUEST_DIR}/{request_id}.json"
         plumbing("update-index", "--add", "--cacheinfo", f"100644,{blob},{path}")
         tree = plumbing("write-tree")
-        commit = plumbing("commit-tree", tree, "-p", parent, "-m", f"Bulk publication request {request_id}")
+        commit = plumbing("commit-tree", tree, "-p", parent, "-m", f"{message_prefix} {request_id}")
         plumbing("push", remote_name, f"{commit}:refs/heads/{branch}")
     return commit
 
@@ -1483,6 +1494,49 @@ def cmd_bulk_plan(args):
     return 0
 
 
+
+def cmd_pool_refill(args):
+    """Durably request and execute one bounded refill on trusted main."""
+    if args.lane != "read-only":
+        raise SystemExit("pool-refill requires the read-only lane")
+    main_ref = fetch_main(args)
+    main = git("rev-parse", main_ref).strip()
+    if main != git("rev-parse", "HEAD").strip():
+        step_summary("Prepared review pool", {"trigger": "MAIN_ADVANCED"})
+        return 0
+    ex = executor(args)
+    ex.store.refresh()
+    branch = remote.REQUEST_PREFIX + remote.PREPARED_POOL_SESSION
+    tip = fetch_request_tip(args, branch)
+    if tip:
+        if branch_problem(tip, main_ref):
+            raise claims.LedgerError("prepared pool request branch is not clean")
+        answered = answered_ids(ex)
+        if any(path.rsplit("/", 1)[1][:-5] not in answered for path, _ in request_entries(tip)):
+            process_branch(ex, branch, tip, main_ref, "read-only")
+            step_summary("Prepared review pool", {"trigger": "RECOVERED_PENDING_REFILL"})
+            return 0
+    if remote.remote_branch_tip(ex, args.main) != main or fetch_request_tip(args, branch) != tip:
+        return 0
+    request_id = f"fr-{uuid.uuid4()}"
+    request = {"schemaVersion": remote.SCHEMA_VERSION, "requestId": request_id,
+               "sessionId": remote.PREPARED_POOL_SESSION, "operation": "queue.preparePool",
+               "parameters": {"target": remote.PREPARED_POOL_TARGET},
+               "baseCommit": main, "createdAt": remote.stamp(ex.now())}
+    raw = remote.pretty(request)
+    remote.validate_request(raw, request_id + ".json", remote.PREPARED_POOL_SESSION)
+    commit = persist_bulk_request(args.remote, branch, tip or main, request_id, raw,
+                                  message_prefix="Prepared review pool request")
+    process_branch(ex, branch, commit, main_ref, "read-only")
+    receipt = ex.stored_response(request_id)
+    if receipt is None:
+        raise claims.LedgerError("prepared pool refill remains unanswered")
+    report = receipt.get("result", {})
+    step_summary("Prepared review pool", {"requestId": request_id, "status": receipt["status"],
+                                          **{k: v for k, v in report.items() if k not in {"entries", "skipped"}}})
+    return 0 if receipt["status"] in {"OK", "STALE"} else 1
+
+
 def cmd_new_request(args):
     try:
         parameters = json.loads(args.parameters)
@@ -1555,6 +1609,8 @@ def main(argv=None):
     s.set_defaults(fn=cmd_report)
     s = sub.add_parser("bulk-plan")
     s.set_defaults(fn=cmd_bulk_plan)
+    s = sub.add_parser("pool-refill")
+    s.set_defaults(fn=cmd_pool_refill)
     s = sub.add_parser("new-request")
     s.add_argument("--session", required=True)
     s.add_argument("--operation", required=True, choices=sorted(remote.OPERATIONS))
