@@ -1,0 +1,55 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-20T10:29:08Z",
+  "executorCommit": "3b224cfdf6752aba9cc2ac6bf7c65641b40ea0a3",
+  "requestCommit": "a0dda18fb91dfe23a951425043a7d832f2a8c2c8",
+  "runAttempt": "1",
+  "runId": "50613223597",
+  "startedAt": "2026-12-20T10:29:06Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 39,
+   "path": "reconciliation-claims/lp-46d4d3300598c12fc6fa7fc6/571",
+   "sha256": "207473061831be2acc59bd7363cc8c748933032c4d267d5134560b94810b0a9b"
+  },
+  {
+   "bytes": 39,
+   "path": "staged-reconciliation/hr-c80db6129f4a31c8dcda97f599724d64c6710c84aa2a15d1d9d641495a0ae876",
+   "sha256": "207473061831be2acc59bd7363cc8c748933032c4d267d5134560b94810b0a9b"
+  },
+  {
+   "bytes": 39,
+   "path": "staged-reconciliation/hr-e3d26dcd1fbca73e55bee7954f542d550cc004e9897edc008da1e6559b58f5c6",
+   "sha256": "207473061831be2acc59bd7363cc8c748933032c4d267d5134560b94810b0a9b"
+  },
+  {
+   "bytes": 5787,
+   "path": "submissions/fr-6e2dc832-184f-40c1-bc78-8f25c7e38d20/reconciliation/hr-c80db6129f4a31c8dcda97f599724d64c6710c84aa2a15d1d9d641495a0ae876.json",
+   "sha256": "1c9016f6276d396618d3dd774ad100be8a50fd727bcffb0feecb1840006147eb"
+  },
+  {
+   "bytes": 5633,
+   "path": "submissions/fr-6e2dc832-184f-40c1-bc78-8f25c7e38d20/reconciliation/hr-e3d26dcd1fbca73e55bee7954f542d550cc004e9897edc008da1e6559b58f5c6.json",
+   "sha256": "949176495bb349aa10558b5ba95ad51798f1fe490d2f9e0a720566a6a5bfd04c"
+  }
+ ],
+ "operation": "submit.reconciliation",
+ "requestId": "fr-6e2dc832-184f-40c1-bc78-8f25c7e38d20",
+ "requestSha256": "4b2ab4ebcd8196a283774cf1d40dd825459a7435606f7c73c11a692302b79886",
+ "result": {
+  "fence": 571,
+  "next": "publish.prepare with submissionRequestIds",
+  "packageId": "lp-46d4d3300598c12fc6fa7fc6",
+  "reconciliations": [
+   "hr-c80db6129f4a31c8dcda97f599724d64c6710c84aa2a15d1d9d641495a0ae876",
+   "hr-e3d26dcd1fbca73e55bee7954f542d550cc004e9897edc008da1e6559b58f5c6"
+  ],
+  "reviewerSession": "gpt62-safety-reconcile-20261220-a"
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "gpt62-safety-reconcile-20261220-a",
+ "status": "OK"
+}

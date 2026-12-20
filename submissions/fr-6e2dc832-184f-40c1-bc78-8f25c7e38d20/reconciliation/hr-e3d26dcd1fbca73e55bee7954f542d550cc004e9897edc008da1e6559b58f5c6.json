@@ -1,0 +1,94 @@
+{
+  "schemaVersion": "1.0.0",
+  "target": {
+    "assessments": [],
+    "dependencyDigests": {},
+    "digestVersion": "2",
+    "phase": "INITIAL_REVIEW",
+    "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+    "policyVersion": "2.1.0",
+    "propositionDigest": "8e667e5671021cbb5b4c3bc6acd1ffdb70ec6f427a75b2afc73b3db048e1ff3b",
+    "propositionId": "lk-3d4f208d-5311-4db1-9b92-c062b30c9ee4",
+    "results": [
+      {
+        "completedAt": "2026-12-11T22:58:31Z",
+        "disposition": "CORRECT",
+        "itemSha256": "30d5ffb5548efb3f3ad9579589c5cc57e6a519629d2c690bef9762768e85188e",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-fbd0defaa1a052c236513645-INITIAL_REVIEW-run-lr5-opus-w2-fbd0-a.json",
+        "resultSha256": "e7f797ed0a58fa584dce7213b732e2c6f9f8cecbfab988cc29950378addf90fe",
+        "reviewerSession": "run-lr5-opus-w2-fbd0-a"
+      },
+      {
+        "completedAt": "2026-12-11T22:59:15Z",
+        "disposition": "SPLIT",
+        "itemSha256": "a467339901c9cb31fc5fa61bf48383238f51b83607ef09272844766740263436",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-fbd0defaa1a052c236513645-INITIAL_REVIEW-run-lr5-opus-w2-fbd0-b.json",
+        "resultSha256": "9aa2ae754992526c02339bf7522bf05bea87b8b0652392e4b3bd377d2f5ab962",
+        "reviewerSession": "run-lr5-opus-w2-fbd0-b"
+      }
+    ],
+    "sourceDigests": {
+      "royal-decree-2001-01-25": "0422bc92c04697260a63d5e362af5851ea841252673e5058b25db0b424cb3c93"
+    }
+  },
+  "packageId": "lp-46d4d3300598c12fc6fa7fc6",
+  "fence": 571,
+  "reviewerSession": "gpt62-safety-reconcile-20261220-a",
+  "reviewerFamily": "GPT-6.2",
+  "reviewedOn": "2026-12-20",
+  "outcome": "UNRESOLVED",
+  "differenceDimensions": [
+    "ACTOR",
+    "SCOPE",
+    "MATERIALITY",
+    "REMEDIATION_STRATEGY",
+    "TEMPORAL_APPLICABILITY",
+    "EVIDENCE_AVAILABILITY"
+  ],
+  "scope": "Historical archived Belgian Royal Decree 25 January 2001 consolidation dated 18 April 2023: articles 2, 4octies, 4nonies, 4decies, 13–15 and 42–43; single-contractor coordination and subsequent additional contractors. No current force certification.",
+  "conclusion": "Both historical results correctly identify the distinction between the triggering decision by principal or contractor and the legally responsible appointing actor under articles 4decies and 15. Article 2 §2 3° excludes single-contractor works at an establishment where the principal employs workers, except section VI. The force-majeure exception in articles 4nonies and 14 concerns the additional-contractor trigger and is not a blanket exemption. Combining different appointment regimes and treating the cessation of design coordination as a condition of appointment can lead to incorrect assignment or missed coordination. CORRECT versus SPLIT reflects a material unresolved remediation choice, not opposite interpretations of the statutory text. Preserve all findings and restricted retrieval; no finding is closed.",
+  "comparisons": {
+    "docs/legal-knowledge/review/results/lp-fbd0defaa1a052c236513645-INITIAL_REVIEW-run-lr5-opus-w2-fbd0-a.json": "Identifies MAJOR actor misattribution and MINOR scope exclusion; the archived articles corroborate both, but correction alone has not been demonstrated sufficient for distinct statutory duty-holders.",
+    "docs/legal-knowledge/review/results/lp-fbd0defaa1a052c236513645-INITIAL_REVIEW-run-lr5-opus-w2-fbd0-b.json": "Identifies the same MAJOR actor defect and a MAJOR compound obligation defect, proposing split by legal trigger and section. Archived articles corroborate distinct regimes, but the exact replacement and dependency closure remain unverified."
+  },
+  "evidence": [
+    {
+      "passageId": "p-34cdaf24face9d2c58c859b6",
+      "passageSha256": "c61f02f70881d41654a619db30fea538fcbba03d91c0045f130248826fe50b17",
+      "provision": "Art. 2 § 2 3°",
+      "sourceId": "royal-decree-2001-01-25",
+      "sourceSha256": "0422bc92c04697260a63d5e362af5851ea841252673e5058b25db0b424cb3c93",
+      "versionId": ""
+    },
+    {
+      "passageId": "p-f11a9dd4aa60c311d85790ad",
+      "passageSha256": "7a9d12bc497505e781dff5aba24d1005aa7da448778afeed4bcdcd5c2453d220",
+      "provision": "Art. 4octies",
+      "sourceId": "royal-decree-2001-01-25",
+      "sourceSha256": "0422bc92c04697260a63d5e362af5851ea841252673e5058b25db0b424cb3c93",
+      "versionId": ""
+    },
+    {
+      "passageId": "p-03673d47b0730b3e3aeafe67",
+      "passageSha256": "b7942d50bc5bf45257ea31daa8fc4cca07264c453fa0c53aa0719e41f55bb518",
+      "provision": "Art. 4nonies",
+      "sourceId": "royal-decree-2001-01-25",
+      "sourceSha256": "0422bc92c04697260a63d5e362af5851ea841252673e5058b25db0b424cb3c93",
+      "versionId": ""
+    },
+    {
+      "passageId": "p-69a981be0443adcdc99245c7",
+      "passageSha256": "57c34967341402f8b225761928f068c76230416521fdfd742926c7e72a501b4b",
+      "provision": "Art. 14",
+      "sourceId": "royal-decree-2001-01-25",
+      "sourceSha256": "0422bc92c04697260a63d5e362af5851ea841252673e5058b25db0b424cb3c93",
+      "versionId": ""
+    }
+  ],
+  "blockers": [
+    "Unverified post-April-2023 authoritative consolidation and complete amendment chain, including separate 2005 and 2006 amending instruments.",
+    "Independent verification of exact corrected or split proposition digests and actor-specific applicability has not occurred; materiality and remediation-strategy disagreement remains open."
+  ]
+}
