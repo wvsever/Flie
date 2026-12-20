@@ -590,6 +590,7 @@ jobs:
     permissions:
       contents: read
       pull-requests: write
+      actions: write # wake the existing queue after verified bulk admission
     steps:
       - name: Check out trusted recovery script
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -601,11 +602,14 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
           RECOVER_ALL: ${{ vars.FLIE_FACTORY_RECOVER_STRANDED_PRS }}
+          BULK_ENABLED: ${{ vars.FLIE_FACTORY_BULK_PUBLICATION_ENABLED }}
+          QUEUE_ENABLED: ${{ vars.FLIE_MERGE_QUEUE_ENABLED }}
         run: |
+          if [ "$BULK_ENABLED" != false ]; then
+            python3 .github/scripts/recover-publication-prs.py --apply --bulk-only
+          fi
           if [ "$RECOVER_ALL" = true ]; then
             python3 .github/scripts/recover-publication-prs.py --apply
-          else
-            python3 .github/scripts/recover-publication-prs.py --apply --bulk-only
           fi
 
   start-publication-ci:
