@@ -714,6 +714,40 @@ class QueueSimulation(unittest.TestCase):
         self.sweep()
         self.assertEqual(self.gh.merges(), [("/pulls/1/merge", "app")])
 
+    def test_verified_reviewed_import_uses_review_only_app_without_owner_review(self):
+        pull = self.gh.add(1, author="github-actions[bot]",
+                           branch="legal/reviewed-import/" + "a" * 40 + "-" + "b" * 24)
+        pull["user"].update(type="Bot", id=41898282)
+        with patch.dict(os.environ, {"REVIEWED_IMPORT_PUBLISH_ENABLED": "true"}), \
+                patch.object(q.reviewed_import, "verify", return_value=True) as proof:
+            self.sweep()
+            proof.assert_called_once()
+        self.assertEqual(self.gh.merges(), [("/pulls/1/merge", "app")])
+
+    def test_reviewed_import_cannot_merge_with_unverified_proof_or_failed_ci_or_review_objection(self):
+        for number, ci, proof_value, objection in (
+                (1, "success", False, False), (2, "failure", True, False), (3, "success", True, True)):
+            pull = self.gh.add(number, author="github-actions[bot]",
+                               branch="legal/reviewed-import/" + "a" * 40 + "-" + str(number) * 24,
+                               ci=ci)
+            pull["user"].update(type="Bot", id=41898282)
+            if objection:
+                self.gh.reviews[number] = [{"user": {"login": OWNER}, "state": "CHANGES_REQUESTED",
+                                            "commit_id": pull["head"]["sha"], "id": number}]
+            with patch.dict(os.environ, {"REVIEWED_IMPORT_PUBLISH_ENABLED": "true"}), \
+                    patch.object(q.reviewed_import, "verify", return_value=proof_value):
+                # Isolate each case from the other queued candidates.
+                with contextlib.redirect_stdout(io.StringIO()):
+                    q.consider(pull, OWNER, "app", True, None)
+            self.assertEqual(self.gh.merges(), [])
+        # A bot prefix by itself and a disabled reviewed-import policy grant no exemption.
+        with patch.dict(os.environ, {"REVIEWED_IMPORT_PUBLISH_ENABLED": "false"}), \
+                patch.object(q.reviewed_import, "verify", return_value=True) as proof:
+            with contextlib.redirect_stdout(io.StringIO()):
+                q.consider(self.gh.pulls[1], OWNER, "app", True, None)
+            proof.assert_not_called()
+        self.assertEqual(self.gh.merges(), [])
+
     def test_owner_pr_waits_without_app(self):
         os.environ["OWNER_MERGE_TOKEN"] = ""
         self.gh.add(1)
@@ -1899,6 +1933,13 @@ _recovery_test_spec = importlib.util.spec_from_file_location(
 _recovery_tests = importlib.util.module_from_spec(_recovery_test_spec)
 _recovery_test_spec.loader.exec_module(_recovery_tests)
 RecoveryTests = _recovery_tests.RecoveryTests
+
+
+_import_test_spec = importlib.util.spec_from_file_location(
+    "queue_reviewed_import_tests", pathlib.Path(__file__).with_name("test-merge-queue-reviewed-import.py"))
+_import_tests = importlib.util.module_from_spec(_import_test_spec)
+_import_test_spec.loader.exec_module(_import_tests)
+ReviewedImportAdmissionTests = _import_tests.ReviewedImportAdmissionTests
 
 
 if __name__ == "__main__":
