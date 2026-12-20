@@ -1044,49 +1044,86 @@ def op_prepare_pool(ex, request, given):
 
 def op_next_prepared(ex, request, given):
     p = params(given, optional={"ttl": integer(60, claims.MAX_TTL)})
+    started = time.monotonic()
+    phases, counts = {}, {}
+
+    def report(outcome):
+        if os.environ.get("GITHUB_ACTIONS") == "true":
+            try:
+                print("Factory prepared allocation v1: " + json.dumps({
+                    "outcome": outcome, "requestId": request["requestId"],
+                    "seconds": round(time.monotonic() - started, 3), **phases, **counts},
+                    sort_keys=True), flush=True)
+            except OSError:
+                pass
+
     led = ex.ledger(request)
     again = replayed(ex, led, request)
     if again:
+        report("REPLAY")
         return again, {}
     base = ex.member_base_commit()
     empty = {"claim": None, "leaseUsable": False, "poolStatus": "POOL_EMPTY",
              "fallback": {"operation": "queue.build", "parameters": {
                  "scope": "all", "size": 10, "maxSize": 10, "includeRejected": True, "prepareFirst": True}}}
+    phase_started = time.monotonic()
     manifest = pool_latest(ex, base)
+    phases["manifestSeconds"] = round(time.monotonic() - phase_started, 3)
+    counts["poolPackages"] = len(manifest["entries"]) if manifest else 0
     if not manifest or not manifest["entries"]:
+        report("NO_CURRENT_POOL" if not manifest else "EMPTY_MANIFEST")
         return empty, {}
+    phase_started = time.monotonic()
     data = led.load()
     live = [c for c in data["claims"] if ex.live_claim_view(c, ex.now()) is not None]
     if any(c["session"] == request["sessionId"] for c in live):
+        report("SESSION_ALREADY_HAS_CLAIM")
         raise Refusal("CONFLICT", "SESSION_ALREADY_HAS_CLAIM", "finish or release the existing claim before allocating")
     active = {m["id"] for c in live for m in c["members"]}
     candidates = [e for e in manifest["entries"]
                   if not active.intersection(m["id"] for m in e["package"]["members"])]
+    phases["claimFilterSeconds"] = round(time.monotonic() - phase_started, 3)
+    counts["availablePackages"] = len(candidates)
     if not candidates:
+        report("ALL_CLAIMED")
         return empty, {}
+    phase_started = time.monotonic()
     wanted = {m["id"] for e in candidates for m in e["package"]["members"]}
     snap = ex.snapshot(False)
     covered = staged_lr7c_coverage(ex, snap, wanted)
+    phases["coverageSeconds"] = round(time.monotonic() - phase_started, 3)
+    counts["coveredPropositions"] = len(covered)
+    counts["coveredPackagesSkipped"] = counts["digestPackagesSkipped"] = 0
     from . import quality
     for entry in candidates:
         pack = entry["package"]
         if covered.intersection(m["id"] for m in pack["members"]):
+            counts["coveredPackagesSkipped"] += 1
             continue
         if any(snap["records"].get(m["id"], {}).get("digest") != m["digest"] for m in pack["members"]):
+            counts["digestPackagesSkipped"] += 1
             continue
+        phase_started = time.monotonic()
         reference = pool_prepared_reference(ex, base, entry)
         blockers = quality.package_binding_blockers(ex.root, pack["members"])
+        phases["bindingSeconds"] = round(time.monotonic() - phase_started, 3)
         if remote_branch_tip(ex, ex.main_ref) != base:
+            report("MAIN_CHANGED")
             raise Refusal("STALE", "PREPARATION_STALE", "main changed before prepared allocation")
         # Persist the exact preparation reference in the same exclusive claim
         # transaction, so a response lost after acquisition can be replayed.
         allocation = dict(pack, preparedPool=reference)
+        phase_started = time.monotonic()
         revision = led.retrying(lambda: led.claim(allocation, request["sessionId"], "REVIEWER",
                                                   p.get("ttl", 3600), None, base))
         view = ex.claim_view(led, pack["packageId"], request["sessionId"], led.last_fence)
+        phases["ledgerSeconds"] = round(time.monotonic() - phase_started, 3)
+        counts["allocatedPropositions"] = pack["size"] if view else 0
+        report("ALLOCATED" if view else "LEASE_UNUSABLE")
         return {"revision": revision, "fence": led.last_fence, "claim": view,
                 "leaseUsable": view is not None, "replayed": False, "poolStatus": "ALLOCATED",
                 "preparedReview": reference, "evidenceBindingBlockers": blockers}, {}
+    report("NO_ELIGIBLE_PACKAGE")
     return empty, {}
 
 
@@ -1666,7 +1703,7 @@ def op_bundle_review(ex, request, given):
         available = [pid for pid in selected if pid in known]
         passage_files = {}
         if available:
-            _, passage_files = op_source_passages(ex, request, {"passageIds": available})
+            _, passage_files = source_passage_files(ex, available, known)
         files.update(context_files)
         files.update(passage_files)
         result["preparation"] = dict(
@@ -1702,13 +1739,18 @@ def passage_sources(root, ids):
 
 def op_source_passages(ex, request, given):
     p = params(given, required={"passageIds": PASSAGE_IDS})
-    files = {}
     sources = passage_sources(ex.root, p["passageIds"])
-    missing = [i for i in p["passageIds"] if i not in sources]
+    return source_passage_files(ex, p["passageIds"], sources)
+
+
+def source_passage_files(ex, ids, sources):
+    """Read passages using the already resolved source map from this pinned checkout."""
+    files = {}
+    missing = [i for i in ids if i not in sources]
     if missing:
         raise Refusal("NOT_FOUND", "PASSAGE_NOT_FOUND", f"not in the passage index: {', '.join(missing)}")
     groups = {}
-    for passage in p["passageIds"]:
+    for passage in ids:
         groups.setdefault(sources[passage], []).append(passage)
     for source, ids in groups.items():
         if len(ids) == 1:
