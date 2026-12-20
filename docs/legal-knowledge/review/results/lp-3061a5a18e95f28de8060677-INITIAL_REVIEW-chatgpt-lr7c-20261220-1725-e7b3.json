@@ -1,0 +1,515 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-3061a5a18e95f28de8060677",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-lr7c-20261220-1725-e7b3"
+  },
+  "baseCommit": "f7154ec95dcd1e9f656054a1f9eec402607e7df3",
+  "startedAt": "2026-12-20T18:38:00Z",
+  "completedAt": "2026-12-20T18:57:37Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "recovery-code-art-55",
+      "sourceSha256": "0f2f2fbf2e98db7d903436ef4e5849989d47999920f7100bf188fab76444cd2c"
+    },
+    {
+      "sourceId": "royal-decree-2007-12-27",
+      "sourceSha256": "f508aeb8c8683db04a46db78325f9caf20b9f72bf819d1c1b0432ece3521933b"
+    },
+    {
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890"
+    },
+    {
+      "sourceId": "social-security-act-1969",
+      "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882"
+    }
+  ],
+  "assigned": [
+    "lk-808a60a3-1118-45db-b903-5757fb793623",
+    "lk-a5852833-3e19-4d0c-a0b1-ef41055c94cb",
+    "lk-b62565af-c28c-4a48-b851-2e046f0a3d83",
+    "lk-b8f4f1dd-1473-4992-8a03-fc57f4b2ae97",
+    "lk-c25a0abb-bd45-4468-bd17-3a4f936ce93d",
+    "lk-c75d68a8-10fe-4a24-a585-b6a33eb1a7db",
+    "lk-cead0189-3e18-4ae5-ab52-d993d91b6655",
+    "lk-d2c9c337-58e2-459b-ae8b-0a12ba663a68",
+    "lk-dcdb6316-fba6-4206-8b72-2d640c025dd1",
+    "lk-e2a08d06-704a-489c-a69a-eaa2c50a73ce"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-808a60a3-1118-45db-b903-5757fb793623",
+      "inputSha256": "d5ba0bd72314c820d79d4de2a3e731b850187d47c2b73a0d4c7f2969719ace76",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"],
+          "explanation": "The report describes withholding only for indebted co-contractors and abandonment of chain liability as the policy then proposed. It is not operative law. Later archived art. 30bis §3/2 establishes cascading liability when sums remain unpaid; §4 and Recovery Code art. 55 calculate percentages excluding VAT. Historical report not necessarily incorrect as a report, but cannot establish current law.",
+          "proposedCorrection": "Keep explanatory historical context; independently verify operative withholding and cascading liability.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-95b9dd2baf6dec2ae331e522",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01fb4e9221323c1c0ea5c5c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-607c26f11d8a3271ab153e8c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0092b24d6492a5a0f04cfbbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca666b97bb201a4a20e8cb9b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Original operative 2007 statutes, subsequent complete amendment and transition chain, visual bilingual Gazette verification"
+      ],
+      "dependencyDigests": {},
+      "notes": "Bounded reassessment. No blind PASS; Factory reports prior-review exposure in seven records. Historical content is not necessarily factually wrong merely because its operative provision ended."
+    },
+    {
+      "propositionId": "lk-a5852833-3e19-4d0c-a0b1-ef41055c94cb",
+      "inputSha256": "bbb89cef20525728f4439ab17c324321690ec406914124fc84c4201af50c39e0",
+      "digestVersion": "2",
+      "disposition": "SUPERSEDE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "explanation": "Original text confirms continuation by spouse or direct-line heirs/successors, notification within 15 days, treatment as art. 3 application and interim deemed registration. Consolidated art. 6 explicitly records repeal effective 1 September 2012. Historical wording is supported in reviewed excerpt, not necessarily incorrect.",
+          "proposedCorrection": "Keep historical only and verify full historical interval.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dcae1563bd84283be0609ac2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9936ac6c2a6ecebe4cc5d1d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Historical commencement and intervening amendments, original art. 3 scope, visual Gazette verification"
+      ],
+      "dependencyDigests": {},
+      "notes": "Bounded reassessment. No blind PASS; Factory reports prior-review exposure in seven records. Historical content is not necessarily factually wrong merely because its operative provision ended."
+    },
+    {
+      "propositionId": "lk-b62565af-c28c-4a48-b851-2e046f0a3d83",
+      "inputSha256": "da2878df2e3e295a6c4765cadb857c25f63bfb04267623c8a93d7a77c3a24b29",
+      "digestVersion": "2",
+      "disposition": "SUPERSEDE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "explanation": "Original text supports PC124, penultimate-quarter gross-wage data and <= EUR 70 stamp contributions. DmfA data must be validated by RSZ before availability through the Crossroads Bank; the proposition omits this condition. Consolidated art. 26 §2 shows deletion and later archived art. 30bis contains analogous conditions. Repeal date not proved by abbreviated passage alone.",
+          "proposedCorrection": "Restrict old provision to historical scope; specify RSZ validation and review successor separately.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "evidenceIds": ["e3", "e4"],
+          "explanation": "Original DmfA branch expressly requires RSZ validation.",
+          "proposedCorrection": "Specify validation by RSZ.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1c4f02a717c577e3790389c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f651bd6c8bdf5b4baa2fc55",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-607c26f11d8a3271ab153e8c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full 2018 amendment article 47 and commencement, complete art. 30bis §3/1 context, original Gazette visual verification"
+      ],
+      "dependencyDigests": {},
+      "notes": "Bounded reassessment. No blind PASS; Factory reports prior-review exposure in seven records. Historical content is not necessarily factually wrong merely because its operative provision ended."
+    },
+    {
+      "propositionId": "lk-b8f4f1dd-1473-4992-8a03-fc57f4b2ae97",
+      "inputSha256": "4e72aed8981122bbe1b374d00b022e05ed633dc54c21fd58a6d18042411d945d",
+      "digestVersion": "2",
+      "disposition": "SUPERSEDE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"],
+          "explanation": "Original text supports described examples and database exception with inadmissibility consequence. Additional proofs include professional-register entry, incorporation/statutes, VAT attestation for defined applicants and recognition. Summary is non-exhaustive. Consolidated art. 5 explicitly records repeal on 1 September 2012.",
+          "proposedCorrection": "Keep historical and non-exhaustive; separate category-specific requirements if needed.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-af73a8d18ab29068a106cf27",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33c13974912b7010baa8df60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6dbd796f4e58768db2d5db8b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b04df1aafecf56af98f92134",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8eac12a61656e65e57edb4c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-81f50f6e86ef4be7f3769694",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full art. 2 eligibility, art. 5 §2 substitution rule, full historical amendment chain and visual Gazette verification"
+      ],
+      "dependencyDigests": {},
+      "notes": "Bounded reassessment. No blind PASS; Factory reports prior-review exposure in seven records. Historical content is not necessarily factually wrong merely because its operative provision ended."
+    },
+    {
+      "propositionId": "lk-c25a0abb-bd45-4468-bd17-3a4f936ce93d",
+      "inputSha256": "fd0c0ab2cf27c2ee29db9dcfd14d68cdc5991d7bbc76425802b963e06731f47b",
+      "digestVersion": "2",
+      "disposition": "SUPERSEDE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "explanation": "Original confirms company as notifying actor, 15 days from incorporation deed, new application under art. 3 and deemed registration pending decision. Consolidated art. 6 records repeal on 1 September 2012. Distinct from succession by heirs.",
+          "proposedCorrection": "Keep historical only.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f551df350a6a89b7f3ed3d9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9936ac6c2a6ecebe4cc5d1d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full art. 3, historical commencement/amendment interval and visual Gazette verification"
+      ],
+      "dependencyDigests": {},
+      "notes": "Bounded reassessment. No blind PASS; Factory reports prior-review exposure in seven records. Historical content is not necessarily factually wrong merely because its operative provision ended."
+    },
+    {
+      "propositionId": "lk-c75d68a8-10fe-4a24-a585-b6a33eb1a7db",
+      "inputSha256": "14296e84e44dc99739aeb16f0d3ae6edb81bad2b67010c18494f8f41d97dfcc1",
+      "digestVersion": "2",
+      "disposition": "SUPERSEDE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"],
+          "explanation": "Original confirms declarations through penultimate elapsed quarter, <= EUR 2,500 and construction derogation where no contributions owed for corresponding quarter of previous year. Consolidated §1 shows deletion. Later archived social statute visible PC124 proviso does not reproduce prior-year restriction in that sentence; no semantic continuity assumed.",
+          "proposedCorrection": "Keep historical exception distinct; assess successor and temporal boundaries separately.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8ab81a58ecbbef32588927c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08b87a9e9be09a817c70876d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-607c26f11d8a3271ab153e8c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full 2018 repeal/commencement text, complete current art. 30bis §3/1 and art. 34bis, visual original Gazette verification"
+      ],
+      "dependencyDigests": {},
+      "notes": "Bounded reassessment. No blind PASS; Factory reports prior-review exposure in seven records. Historical content is not necessarily factually wrong merely because its operative provision ended."
+    },
+    {
+      "propositionId": "lk-cead0189-3e18-4ae5-ab52-d993d91b6655",
+      "inputSha256": "53281e95383984d85ee7ccf84b55ffda54e6904f8de4425fff4ddebec01d1628",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"],
+          "explanation": "Report describes planned workflow and illustrative regularisation period, not binding deadlines. Operative art. 12 measures two months from submission through central platform, art. 33 from direct receipt until transition ends; report says complete application. Art. 12 repealed 1 September 2012. Proposed 1 January 2009 IT readiness and illustrative one week are not established operative dates.",
+          "proposedCorrection": "Keep explanatory history; distinguish operative deadlines and example dates.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-85bfd24048374c8d682b2f56",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e43ff4a625d220bc8c8acab7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54d052ca5422b4329d96b204",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-49959e7566ca8f49d9bbd226",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95b9dd2baf6dec2ae331e522",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7fc5fdb7213aefb75d6d304",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a36e495a0a96c690df0e6ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c945e4f62eed0315ba621c9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full historical radiation articles, verified actual platform commencement, amendments, visual Gazette verification"
+      ],
+      "dependencyDigests": {},
+      "notes": "Bounded reassessment. No blind PASS; Factory reports prior-review exposure in seven records. Historical content is not necessarily factually wrong merely because its operative provision ended."
+    },
+    {
+      "propositionId": "lk-d2c9c337-58e2-459b-ae8b-0a12ba663a68",
+      "inputSha256": "8490802e81dcba553c7d3fbae7c3361875f68c8f37d23b3b4a908a870a065df1",
+      "digestVersion": "2",
+      "disposition": "SUPERSEDE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "explanation": "Original and consolidated provisions confirm direct filing until inclusive last day of quarter of platform operation and two-month period from receipt. They remain printed but derogate from former art. 3 and repealed art. 12. Actual end date not established by this text alone.",
+          "proposedCorrection": "Classify as historical transition; distinguish retention from application; no invented end date.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-630755c4783a8d3868fec2d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c945e4f62eed0315ba621c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-51f7cd8e1176127c7ea6cd78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-67125bb44052a12942a457f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a36e495a0a96c690df0e6ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e7b6fdc69fb80c7804dd495",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authoritative actual platform commencement and quarter, full historical amendment chain, visual Gazette verification"
+      ],
+      "dependencyDigests": {},
+      "notes": "Bounded reassessment. No blind PASS; Factory reports prior-review exposure in seven records. Historical content is not necessarily factually wrong merely because its operative provision ended."
+    },
+    {
+      "propositionId": "lk-dcdb6316-fba6-4206-8b72-2d640c025dd1",
+      "inputSha256": "7fafcb9efd4ad381f379f45efe7c5ca0684746bd0cdce6f42c0489c7e5899e79",
+      "digestVersion": "2",
+      "disposition": "SUPERSEDE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "explanation": "Original confirms two months from submission through platform, one-month extension on timely motivated registered notice, and refusal ground for unanswered art. 10 §2 requests. Art. 33 provided alternative direct-receipt clock. Consolidated art. 12 records repeal on 1 September 2012.",
+          "proposedCorrection": "Keep historical with art. 33 exception.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f7fc5fdb7213aefb75d6d304",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a36e495a0a96c690df0e6ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c945e4f62eed0315ba621c9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full original arts. 2 and 10 §2, platform commencement, amendment chain and visual Gazette verification"
+      ],
+      "dependencyDigests": {},
+      "notes": "Bounded reassessment. No blind PASS; Factory reports prior-review exposure in seven records. Historical content is not necessarily factually wrong merely because its operative provision ended."
+    },
+    {
+      "propositionId": "lk-e2a08d06-704a-489c-a69a-eaa2c50a73ce",
+      "inputSha256": "a5b205964fd20a54851cceb21140e76450c4261831dd4e2d7c9037ff6e5d79a3",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8", "e9"],
+          "explanation": "Report describes EUR 2,500, prior-year construction derogation, third-worker interpretation and PDOK debts from EUR 70. Operative art. 26 §2 instead excludes debts not exceeding EUR 70; equality cannot be treated as debtor status on report wording. Original §1 cross-refers to art. 34bis without expressing third-worker details; consolidated art. 26 paragraphs are deleted. Report does not establish operative scope or current force.",
+          "proposedCorrection": "Keep report contextual; distinguish inclusive EUR 70 exemption, verify third-worker rule and successor legislation.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e8", "e9"],
+          "explanation": "Report's from EUR 70 wording differs from operative inclusive exemption; do not infer equality case from report.",
+          "proposedCorrection": "Distinguish report wording and operative threshold.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8587f78c7a21df03d57c618d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01fb4e9221323c1c0ea5c5c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ab81a58ecbbef32588927c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c4f02a717c577e3790389c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08b87a9e9be09a817c70876d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f651bd6c8bdf5b4baa2fc55",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-607c26f11d8a3271ab153e8c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic historical and current art. 34bis, full 2018 repeal/commencement, complete art. 30bis §3/1 and visual Gazette verification"
+      ],
+      "dependencyDigests": {},
+      "notes": "Bounded reassessment. No blind PASS; Factory reports prior-review exposure in seven records. Historical content is not necessarily factually wrong merely because its operative provision ended."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at f7154ec95dcd1e9f656054a1f9eec402607e7df3",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 13.2
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at f7154ec95dcd1e9f656054a1f9eec402607e7df3",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.3
+    }
+  ],
+  "notes": "Ten exact claimed digests from immutable bundle. Current digests and evidence bindings must be revalidated by Factory. Non-PASS assessments explicitly preserve evidence and temporal uncertainties."
+}

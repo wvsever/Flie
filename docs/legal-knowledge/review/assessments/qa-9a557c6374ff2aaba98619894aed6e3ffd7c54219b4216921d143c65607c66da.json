@@ -1,0 +1,109 @@
+{
+  "schemaVersion": "1.0.0",
+  "propositionId": "lk-e77c778a-4a46-495b-9a25-6b4567d86d1e",
+  "propositionDigest": "a36c50693864f40859b961391c9194bc3299f651663400baa4442c4629be2394",
+  "digestVersion": "2",
+  "dependencyDigests": {},
+  "sourceDigests": {
+    "royal-decree-2007-12-27": "f508aeb8c8683db04a46db78325f9caf20b9f72bf819d1c1b0432ece3521933b",
+    "royal-decree-38-1967": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+    "social-security-act-1969": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+    "subcontracting-act-2024-05-15": "3d7bc49c2139337b797768f0f484a16b8b9e8c343a394701951322d364d4968e"
+  },
+  "policyVersion": "2.1.0",
+  "asOf": "2026-12-20",
+  "reviewerSession": "chatgpt-20261220-1731-a7e4",
+  "resultReference": "docs/legal-knowledge/review/results/lp-ab6382d4a3ca8860a33b056d-INITIAL_REVIEW-chatgpt-20261220-1731-a7e4.json",
+  "resultSha256": "e8b98c3da4c8386caba4a18660208e4ccc8f9a435608574b0b837f9421da6525",
+  "provenance": "INDEPENDENT_SEMANTIC",
+  "lifecycleStage": "REASSESSMENT",
+  "dimensions": {
+    "correctness": {
+      "value": "PARTIALLY_CORRECT",
+      "rationale": "Enacted art. 203 and art. 204 support the stated retention text and conditional latest date; actual effective date is unresolved.",
+      "reviewedScope": "The stated proposition, its cited provision, and the specifically identified historical or current scenario; not the entire legislative corpus.",
+      "evidenceRefs": ["e1", "e2", "e3", "e4"],
+      "missingSources": [
+        "Earlier commencement decree under art. 204, if any, and current amendment chain after the archived consolidation's last update remain unverified."
+      ]
+    },
+    "contextCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "Read both enacted provisions and consolidation annotation; actual commencement requires further verification.",
+      "reviewedScope": "The stated proposition, its cited provision, and the specifically identified historical or current scenario; not the entire legislative corpus.",
+      "evidenceRefs": ["e1", "e4", "p-2cb6eaeb3ed75a7ea7fd01ac"],
+      "missingSources": [
+        "Earlier commencement decree under art. 204, if any, and current amendment chain after the archived consolidation's last update remain unverified."
+      ]
+    },
+    "evidenceCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "The amending act supplies primary text and commencement mechanism, but not a verified earlier decree or complete current amendment chain.",
+      "reviewedScope": "The stated proposition, its cited provision, and the specifically identified historical or current scenario; not the entire legislative corpus.",
+      "evidenceRefs": ["e2", "e3", "e4"],
+      "missingSources": [
+        "Earlier commencement decree under art. 204, if any, and current amendment chain after the archived consolidation's last update remain unverified."
+      ]
+    },
+    "legalForce": {
+      "value": "UNKNOWN",
+      "rationale": "Consolidation labels future law at 1 January 2027; the primary clause allows earlier commencement. Do not certify absence of an earlier instrument.",
+      "reviewedScope": "The stated proposition, its cited provision, and the specifically identified historical or current scenario; not the entire legislative corpus.",
+      "evidenceRefs": ["e4", "p-2cb6eaeb3ed75a7ea7fd01ac"],
+      "missingSources": []
+    },
+    "applicability": {
+      "value": "NOT_APPLICABLE",
+      "rationale": "The actor is RSZ as controller under section 7/1, not a construction company storing its own records.",
+      "reviewedScope": "The stated proposition, its cited provision, and the specifically identified historical or current scenario; not the entire legislative corpus.",
+      "evidenceRefs": ["e1"],
+      "missingSources": [],
+      "scenario": {
+        "actor": "Belgian construction employer",
+        "jurisdiction": "BE",
+        "facts": [
+          "Employer stores local declaration records",
+          "Employer is not RSZ controller under section 7/1"
+        ]
+      }
+    },
+    "atomicity": {
+      "value": "COMPOUND",
+      "rationale": "The record combines a processing-purpose/data-category provision with retention duration and commencement; retain distinctions in remediation.",
+      "reviewedScope": "The stated proposition, its cited provision, and the specifically identified historical or current scenario; not the entire legislative corpus.",
+      "evidenceRefs": ["e1", "e2", "e4"],
+      "missingSources": []
+    },
+    "uniqueness": {
+      "value": "UNKNOWN",
+      "rationale": "Preferred canonical candidate for the duplicate consolidated-text record; full corpus uniqueness not verified.",
+      "reviewedScope": "The stated proposition, its cited provision, and the specifically identified historical or current scenario; not the entire legislative corpus.",
+      "evidenceRefs": ["e1", "e2", "e3", "e4"],
+      "missingSources": []
+    },
+    "logicalCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "The three retention triggers are stated; commencement and relevant processing context must be resolved separately.",
+      "reviewedScope": "The stated proposition, its cited provision, and the specifically identified historical or current scenario; not the entire legislative corpus.",
+      "evidenceRefs": ["e2", "e3", "e4"],
+      "missingSources": [
+        "Earlier commencement decree under art. 204, if any, and current amendment chain after the archived consolidation's last update remain unverified."
+      ]
+    }
+  },
+  "productRelevance": {
+    "construction": {
+      "value": "CONTEXTUAL",
+      "rationale": "RSZ data retention provides privacy and declaration-system context, not a Flie local retention mandate.",
+      "reviewedScope": "The stated proposition, its cited provision, and the specifically identified historical or current scenario; not the entire legislative corpus.",
+      "evidenceRefs": ["e1", "e2"],
+      "missingSources": []
+    }
+  },
+  "findingSubcodes": [
+    {
+      "findingId": "f1",
+      "subcode": "INSUFFICIENT_EVIDENCE"
+    }
+  ]
+}
