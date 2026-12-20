@@ -67,6 +67,55 @@ class RecoveryTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 recover.retained_claims("example/flie")
 
+    def test_bulk_wake_counts_only_complete_distinct_packages(self):
+        spec = importlib.util.spec_from_file_location(
+            "bulk_wake", pathlib.Path(__file__).resolve().parents[2] / "scripts/legal-factory-bulk-wake.py")
+        wake = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(wake)
+        session, package = "review-session", "lp-123"
+        reviewed = {"phase": "INITIAL_REVIEW", "packageId": package,
+                    "actor": {"role": "REVIEWER", "sessionId": session},
+                    "assigned": ["lk-one"], "items": [{"propositionId": "lk-one"}], "blocked": []}
+        raw = json.dumps(reviewed).encode()
+        receipt = {"requestId": RID, "operation": "submit.result", "status": "OK",
+                   "sessionId": session, "execution": {"completedAt": "2026-12-20T17:00:00Z"},
+                   "result": {"packageId": package, "phase": "INITIAL_REVIEW", "corrections": [],
+                              "publicationMode": "BULK_CANDIDATE", "assessments": []},
+                   "files": [{"path": f"submissions/{RID}/result.json", "bytes": len(raw),
+                              "sha256": hashlib.sha256(raw).hexdigest()}]}
+        candidate = wake.accepted_candidate(receipt, raw, RID)
+        self.assertIsNotNone(candidate)
+        self.assertIsNone(wake.accepted_candidate(receipt, raw + b" ", RID))
+        self.assertIsNone(wake.accepted_candidate(dict(receipt, status="FAILED"), raw, RID))
+        self.assertIsNone(wake.accepted_candidate(
+            dict(receipt, result=dict(receipt["result"], publicationMode="EXPLICIT")), raw, RID))
+        duplicate = (candidate[0], "other", candidate[2], 1)
+        self.assertFalse(wake.hint_plan([candidate, duplicate], 2, 2)["ready"])
+        distinct = (candidate[0], "third", {"lk-two"}, 1)
+        self.assertTrue(wake.hint_plan([candidate, duplicate, distinct], 2, 2)["ready"])
+        self.assertFalse(wake.hint_plan([candidate, distinct], 2, 2, max_files=1)["ready"])
+        batches = [("2026-12-20T17:00:00Z", str(i),
+                    {str(n) for n in range(i * 10, (i + 1) * 10)}, 11) for i in range(12)]
+        self.assertEqual(wake.hint_plan(batches, 100, 100)["candidatePropositions"], 100)
+        self.assertFalse(wake.hint_plan(batches[:9], 100, 100)["ready"])
+
+    def test_bulk_wake_coalesces_only_targeted_runs(self):
+        import datetime
+        spec = importlib.util.spec_from_file_location(
+            "bulk_wake", pathlib.Path(__file__).resolve().parents[2] / "scripts/legal-factory-bulk-wake.py")
+        wake = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(wake)
+        now = datetime.datetime(2026, 12, 20, 17, 0, tzinfo=datetime.timezone.utc)
+        row = {"display_title": wake.RUN_TITLE, "event": "workflow_dispatch",
+               "head_branch": "main", "status": "queued", "created_at": "2026-12-20T16:59:30Z"}
+        self.assertTrue(wake.dispatch_allowed([], now))
+        self.assertFalse(wake.dispatch_allowed([row], now))
+        self.assertFalse(wake.dispatch_allowed([dict(row, status="completed")], now))
+        self.assertTrue(wake.dispatch_allowed(
+            [dict(row, status="completed", created_at="2026-12-20T16:58:00Z")], now))
+        self.assertTrue(wake.dispatch_allowed([dict(row, display_title="Legal factory requests (publication)")], now))
+        self.assertTrue(wake.dispatch_allowed([dict(row, head_branch="other")], now))
+
     def test_exact_content_classification(self):
         base = {"a": OLD, "b": None}
         prepared = {"a": NEW, "b": NEW}

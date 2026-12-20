@@ -276,7 +276,8 @@ class Ledger:
             if any(c["packageId"] == package["packageId"] and c["session"] == session for c in live):
                 raise ConflictError(f"{session} already holds a claim on {package['packageId']}")
             scope = package.get("scope", "")
-            exclusive_lr7c = scope == "remote:lr7c-exclusive" or scope.startswith("remote:lr7c-exclusive.")
+            exclusive_lr7c = (package.get("exclusiveLR7C") is True or scope == "remote:lr7c-exclusive"
+                              or scope.startswith("remote:lr7c-exclusive."))
             exclusive_recheck = scope.startswith("source-recheck:")
             exclusive_reconciliation = scope.startswith("reconciliation:")
             exclusive_temporal = package.get("scope", "").startswith("temporal:")
