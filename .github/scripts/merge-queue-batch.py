@@ -1992,6 +1992,72 @@ def speculative_candidates(q, listed, owner, predecessor, predecessor_head, size
             selected, coalesce_changes(q, predecessor_head, changes, cache))
 
 
+def prewarm_stale_sources(q, reserved, listed, owner, attempted, limit):
+    """Bounded source-only CI for stale, batch-compatible non-Factory heads.
+
+    Ordinary lookahead deliberately excludes stale heads. A non-Factory
+    constituent can instead reuse exact source CI and must subsequently pass
+    fresh combined-tree validation. Never sync, update, admit or merge here.
+    """
+    if limit <= 0:
+        return
+    base = q.main_sha()
+    inspected = started = occupied = 0
+    cache = {}
+    for item in listed:
+        if occupied >= limit or inspected >= 2 * limit:
+            break
+        number = item["number"]
+        head, ref = item["head"]["sha"], item["head"]["ref"]
+        key = (base, number, head)
+        if (number == reserved or key in attempted or q.publication_id(ref)
+                or not q.candidates([item]) or not q.same_repo(item)
+                or "queue:blocked" in q.labels(item)
+                or not q.lookahead_stale_snapshot(base, item)):
+            continue
+        inspected += 1
+        attempted.add(key)
+        try:
+            pr = q.api("GET", f"/pulls/{number}")
+            if (pr["head"]["sha"] != head or pr["head"]["ref"] != ref
+                    or not eligible(q, pr, owner) or q.main_sha() != base):
+                continue
+            member_changes(q, pr, owner, base, cache, preparing=True)
+            state, runs, _ = q.ci_approval_state(pr, base, q.ci_runs(head))
+            if state == "pending":
+                occupied += 1
+                continue
+            if state not in ("held", "missing"):
+                continue
+            fresh = q.api("GET", f"/pulls/{number}")
+            if (not eligible(q, fresh, owner) or fresh["head"]["sha"] != head
+                    or fresh["head"]["ref"] != ref or q.main_sha() != base
+                    or q.unresolved_threads(number)
+                    or not q.queue_merge_allowed(fresh, owner, list(q.pages(f"/pulls/{number}/reviews")))):
+                continue
+            # Re-observe exact CI immediately before any write. Hidden held
+            # suites and red validation are never retried by this optional path.
+            state, runs, _ = q.ci_approval_state(fresh, base, q.ci_runs(head))
+            if state == "pending":
+                occupied += 1
+                continue
+            if state == "held":
+                occupied += 1
+                if q.approve_held_ci(fresh, runs):
+                    started += 1
+            elif state == "missing":
+                if len([r for r in q.relevant_runs(runs, head, ref)
+                        if r["event"] == "workflow_dispatch"]) >= q.MAX_DISPATCHES:
+                    continue
+                occupied += 1
+                q.dispatch_branch_ci(ref, head)
+                started += 1
+        except Exception as error:  # noqa: BLE001 - optional, never holds the reservation
+            q.notice(f"#{number}: stale batch source lookahead deferred: {type(error).__name__}")
+    batch_diagnostic(q, "stale_source_lookahead", base=base, pr=reserved,
+                     inspected=inspected, occupied=occupied, starts=started)
+
+
 def speculative_source_ci(q, source):
     """Start at most one run for the exact source head; never retry red CI."""
     sha, ref = source["head"]["sha"], source["head"]["ref"]
