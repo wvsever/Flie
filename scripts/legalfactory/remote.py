@@ -24,7 +24,7 @@ import threading
 import time
 
 from . import acquisition, claims, contextview, guard, history_reconciliation, improvement, pilot, protocol, queue, results as results_mod, temporal_attestation
-from . import repair_publication
+from . import repair_publication, review_preparation
 from .remotestore import AlreadyExists, git_env
 
 SCHEMA_VERSION = "1.0.0"
@@ -348,6 +348,7 @@ class Executor:
         self._snapshot_fn = snapshot
         self._snapshots = {}
         self._member_digests = {}
+        self._prepared_review_checks = None
         self._remediation_reports = improvement.RunReports()
         self._staged_cache = {}
         self._assessment_context = None
@@ -1087,7 +1088,13 @@ def op_bundle_context(ex, request, given):
 def op_bundle_review(ex, request, given):
     p = params(given, optional={"propositionIds": PROP_IDS, "packageId": PACKAGE, "queueRequestId": REQUEST_REF,
                                 "lean": boolean, "withFindingsFrom": id_list(RESULT_FILE, "result file names", high=10),
-                                "includeChecks": boolean, "fence": FENCE})
+                                "includeChecks": boolean, "fence": FENCE, "prepared": boolean,
+                                "contextBudget": integer(1000, 400000), "prefetchLimit": integer(1, 50)})
+    prepared = p.get("prepared", False)
+    if not prepared and ("contextBudget" in p or "prefetchLimit" in p):
+        raise invalid("contextBudget and prefetchLimit require prepared=true")
+    if prepared and ("withFindingsFrom" in p or ("packageId" in p and "propositionIds" in p)):
+        raise invalid("prepared review requires one selection and no previous findings")
     if "packageId" in p:
         package = ex.find_package(request, p)
         if package.get("scope", "").startswith("adversarial:"):
@@ -1098,6 +1105,13 @@ def op_bundle_review(ex, request, given):
                 raise invalid("adversarial bundle must match the claimed binding")
             verify_adversarial_binding(ex, ex.snapshot(False), claim["adversarialBinding"])
     ids = package_ids(ex, request, p)
+    digests = ex.member_digests(ids)
+    if prepared and "packageId" in p:
+        package = ex.find_package(request, p)
+        if any(digests.get(m["id"]) != results_mod.member_digest(m) for m in package["members"]):
+            raise Refusal("STALE", "PACKAGE_STALE", "prepare a fresh package before review")
+        if "fence" in p:
+            ex.require_live_claim(request, package["packageId"], p["fence"], "REVIEWER")
     with tempfile.TemporaryDirectory() as temp:
         out = pathlib.Path(temp) / "bundle.md"
         index = pathlib.Path(temp) / "bundle-index.json"
@@ -1114,17 +1128,48 @@ def op_bundle_review(ex, request, given):
             args += ["--with-findings", *paths]
         checks = None
         if p.get("includeChecks"):
-            checks = precheck(ex)
+            # Reuse successful deterministic checks only inside this pinned executor.
+            if prepared and ex._prepared_review_checks is not None:
+                checks = ex._prepared_review_checks
+            else:
+                checks = precheck(ex)
+                if prepared and all(c["result"] == "PASS" for c in checks):
+                    ex._prepared_review_checks = checks
             (pathlib.Path(temp) / "checks.json").write_text(json.dumps(checks), encoding="utf-8")
             args += ["--checks", str(pathlib.Path(temp) / "checks.json")]
         tool_output(ex.tools.run("legal-review-package.py", *args), "legal-review-package.py")
         data = out.read_bytes()
         index_data = index.read_bytes()
-    digests = ex.member_digests(ids)
-    return {"members": [{"id": i, "digest": digests[i]} for i in ids if digests[i] is not None],
-            "checks": checks, "blind": "withFindingsFrom" not in p,
-            "note": "the bundle hides review and secondOpinions; read it before any other session's conclusions"}, \
-        {"review-bundle.md": data, "review-bundle-index.json": index_data}
+    records = [queue.review_module().read(ex.root / queue.PROP_DIR / f"{pid}.json")
+               for pid in ids if digests[pid] is not None]
+    exposure = sorted(record["id"] for record in records if review_preparation.exposed_review(record))
+    result = {"members": [{"id": i, "digest": digests[i]} for i in ids if digests[i] is not None],
+              "checks": checks, "blind": "withFindingsFrom" not in p and not exposure,
+              "knownReviewExposure": exposure,
+              "note": "review and secondOpinions are hidden; digest-bearing text remains intact. "
+                      "No detected exposure does not prove blindness; attest truthfully."}
+    files = {"review-bundle.md": data, "review-bundle-index.json": index_data}
+    if prepared:
+        context, context_files = op_bundle_context(ex, request, {
+            "propositionIds": ids, "budget": p.get("contextBudget", 24000)})
+        navigation = json.loads(index_data)
+        selected, omitted = review_preparation.passage_leads(
+            records, navigation, context_files, p.get("prefetchLimit", 50))
+        # An absent locator must not prevent retrieval of the available evidence.
+        known = passage_sources(ex.root, selected)
+        missing = [pid for pid in selected if pid not in known]
+        available = [pid for pid in selected if pid in known]
+        passage_files = {}
+        if available:
+            _, passage_files = op_source_passages(ex, request, {"passageIds": available})
+        files.update(context_files)
+        files.update(passage_files)
+        result["preparation"] = dict(
+            review_preparation.diagnostics(records, navigation, context_files, missing, omitted, checks),
+            baseCommit=ex.member_base_commit(), packageId=p.get("packageId"),
+            context=context, prefetchedPassageIds=available, prefetchedBytes=sum(map(len, passage_files.values())),
+            contextBytes=sum(map(len, context_files.values())))
+    return result, files
 
 
 PASSAGES = "docs/legal-knowledge/generated/passages"
@@ -1876,6 +1921,13 @@ def op_submit_result(ex, request, given):
     files = {}
     known = results_mod.plain(snap["results"]) + [r for _, r in staged_results]
     if phase in REVIEW_PHASES:
+        exposed = sorted(i["propositionId"] for i in result["items"]
+                         if i.get("attestation", {}).get("blind")
+                         and review_preparation.exposed_review(snap["raw"][i["propositionId"]]))
+        if exposed:
+            raise Refusal("INVALID", "BLINDNESS_EXPOSURE",
+                          "digest-bearing text contains known prior review commentary; attest non-blind or block",
+                          {"propositionIds": exposed})
         if p.get("propositions"):
             raise invalid("a review submits findings only; corrections are an IMPROVEMENT under an IMPROVER claim")
         # Rebuild from the complete current main + staged result population for each submission.

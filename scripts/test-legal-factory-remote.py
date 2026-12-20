@@ -4173,6 +4173,36 @@ class ReadOperationsTest(Fixture):
                     self.assertIn("## fake heading", section(entry["lines"]))
                 self.assertEqual({i for entry in index["passages"] for i in entry["members"]}, set(records))
 
+    def test_prepared_review_combines_context_and_prefetch_with_bounded_diagnostics(self):
+        from legalfactory import review_preparation
+        ex = self.runner()
+        passage = "p-" + "1" * 24
+        path = ex.root / remote.PASSAGES / "src-a.jsonl"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps({"id": passage}) + "\\n")
+        response = self.ok(ex, "bundle.review", {"propositionIds": [pid(1), pid(2)],
+                                                 "prepared": True, "prefetchLimit": 1})
+        preparation = response["result"]["preparation"]
+        self.assertFalse(preparation["legalApproval"])
+        self.assertFalse(preparation["temporalApplicabilityVerified"])
+        self.assertEqual(preparation["prefetchedPassageIds"], [passage])
+        self.assertIn("CONTEXT_INCOMPLETE", preparation["states"])
+        paths = {f["path"] for f in response["files"]}
+        self.assertTrue(any(p.endswith("context/" + pid(1) + ".md") for p in paths))
+        self.assertTrue(any(p.endswith("passages/" + passage + ".txt") for p in paths))
+        self.assertTrue(review_preparation.exposed_review({"limitations": ["Rejected by Opus; historical only"]}))
+        self.assertFalse(review_preparation.exposed_review({"review": {"status": "Rejected by Opus"},
+                                                            "limitations": ["Expired transitional period"]}))
+        self.assertFalse(review_preparation.diagnostics([], {}, {}, [], [], [])["blindnessVerified"])
+
+    def test_prepared_review_rejects_mixed_selection_and_unprepared_options(self):
+        ex = self.runner()
+        for parameters in ({"propositionIds": [pid(1)], "prefetchLimit": 1},
+                           {"propositionIds": [pid(1)], "prepared": True,
+                            "withFindingsFrom": ["lp-" + "a" * 24 + "-INITIAL_REVIEW-session-a.json"]}):
+            response = self.send(ex, self.request("bundle.review", parameters))
+            self.assertEqual(response["status"], "INVALID")
+
     def test_review_defaults_to_lean_and_preserves_explicit_verbose_mode(self):
         ex = self.runner()
         for parameters, lean in [({}, True), ({"lean": True}, True), ({"lean": False}, False)]:

@@ -329,6 +329,19 @@
               "includeChecks": {
                 "type": "boolean"
               },
+              "prepared": {
+                "type": "boolean"
+              },
+              "contextBudget": {
+                "type": "integer",
+                "minimum": 1000,
+                "maximum": 400000
+              },
+              "prefetchLimit": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 50
+              },
               "fence": {
                 "type": "integer",
                 "minimum": 1
