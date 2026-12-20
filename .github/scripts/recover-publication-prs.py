@@ -109,6 +109,92 @@ def legacy_submission_inventory(row, rid, message):
     return ordered
 
 
+def retained_claims(repo):
+    """Read the pinned ledger via the Git blob API (Contents caps base64 at 1 MiB)."""
+    commit = tip(repo, "legal-factory/claims")
+    entry = TreeReader(repo).file(commit, "claims.json")
+    if not entry or entry[0] != "100644":
+        raise ValueError("unverified claim ledger path")
+    sha = entry[1]
+    row = api("GET", f"/repos/{repo}/git/blobs/{sha}")
+    if row.get("sha") != sha or row.get("encoding") != "base64":
+        raise ValueError("unverified claim ledger blob")
+    raw = base64.b64decode(row["content"])
+    if (len(raw) != row.get("size")
+            or hashlib.sha1(f"blob {len(raw)}\\0".encode() + raw).hexdigest() != sha):
+        raise ValueError("claim ledger blob mismatch")
+    claims = json.loads(raw).get("claims")
+    if not isinstance(claims, list) or any(not isinstance(c, dict) for c in claims):
+        raise ValueError("invalid claim ledger inventory")
+    return claims
+
+
+def verified_review_submission(repo, ref, sid, submitted, claims):
+    """Recover the fence from the immutable original request, not the summary.
+
+    Successful submit.result already required the live claim. Its historical
+    lease need not remain live when the accepted preparation is published.
+    Verify retained claim membership, original request, and staged result bytes.
+    """
+    summary = submitted["result"]
+    phase, session = summary.get("phase"), submitted.get("sessionId")
+    if (submitted["operation"] != "submit.result"
+            or phase not in {"INITIAL_REVIEW", "FINAL_REVIEW"}
+            or summary.get("corrections") != [] or not isinstance(session, str) or not session):
+        return False
+    commit = (submitted.get("execution") or {}).get("requestCommit")
+    if not isinstance(commit, str) or not SHA.fullmatch(commit):
+        return False
+    raw = read_blob(repo, commit, f"factory-requests/{sid}.json")
+    if raw is None or hashlib.sha256(raw).hexdigest() != submitted.get("requestSha256"):
+        return False
+    request = json.loads(raw)
+    params = request.get("parameters")
+    if (request.get("requestId") != sid or request.get("sessionId") != session
+            or request.get("operation") != "submit.result" or not isinstance(params, dict)):
+        return False
+    fence, reviewed = params.get("fence"), params.get("result")
+    if type(fence) is not int or fence < 1 or not isinstance(reviewed, dict):
+        return False
+    if ("fence" in summary and summary["fence"] != fence
+            or "reviewerSession" in summary and summary["reviewerSession"] != session):
+        return False
+    actor = reviewed.get("actor")
+    package = summary.get("packageId")
+    if (not isinstance(package, str) or not package or reviewed.get("packageId") != package
+            or reviewed.get("phase") != phase or not isinstance(actor, dict)
+            or actor.get("sessionId") != session or actor.get("role") != "REVIEWER"
+            or reviewed.get("blocked") != [] or params.get("propositions")):
+        return False
+    path = f"submissions/{sid}/result.json"
+    files = submitted.get("files")
+    if not isinstance(files, list) or any(not isinstance(f, dict) for f in files):
+        return False
+    bound = [f for f in files if f.get("path") == path]
+    staged = read_blob(repo, ref, path)
+    if (len(bound) != 1 or staged is None or bound[0].get("bytes") != len(staged)
+            or bound[0].get("sha256") != hashlib.sha256(staged).hexdigest()
+            or json.loads(staged) != reviewed):
+        return False
+    matches = [c for c in claims if c.get("packageId") == package
+               and c.get("session") == session and c.get("fence") == fence]
+    if len(matches) != 1 or matches[0].get("role") != "REVIEWER":
+        return False
+    members = matches[0].get("members")
+    assigned, items = reviewed.get("assigned"), reviewed.get("items")
+    if (not isinstance(members, list) or not isinstance(assigned, list)
+            or not isinstance(items, list) or not assigned
+            or any(not isinstance(m, dict) for m in members + items)
+            or any(not isinstance(i, str) for i in assigned)):
+        return False
+    expected = {m.get("id"): m.get("digest") for m in members}
+    actual = {m.get("propositionId"): m.get("inputSha256") for m in items}
+    return (len(expected) == len(members) == len(assigned) == len(items) == len(actual)
+            and set(assigned) == set(expected) and actual == expected
+            and all(isinstance(d, str) and re.fullmatch(r"[a-f0-9]{64}", d)
+                    for d in expected.values()))
+
+
 def verified_preparation(repo, ref, rid, head, bulk_only=False):
     """Require the original successful prepare and exact commit, not a legacy
     replay or a later synchronized head. The existing CI gates remain mandatory."""
@@ -152,20 +238,16 @@ def verified_preparation(repo, ref, rid, head, bulk_only=False):
                 or request.get("operation") != "publish.prepare"
                 or request.get("parameters", {}).get("submissionRequestIds") != submissions):
             return None
+    claims = retained_claims(repo) if bulk_only else None
     for submission in submissions:
         if read_blob(repo, ref, f"publications/{submission}") != rid.encode():
             return None
         submitted = receipt(repo, ref, submission)
         if not accepted(submitted, submission, {"submit.result", "submit.temporal", "submit.reconciliation", "submit.repair"}):
             return None
-        if bulk_only:
-            payload = submitted["result"]
-            if (submitted["operation"] != "submit.result"
-                    or payload.get("phase") not in {"INITIAL_REVIEW", "FINAL_REVIEW"}
-                    or payload.get("corrections") != []
-                    or type(payload.get("fence")) is not int or payload["fence"] < 1
-                    or not submitted.get("sessionId") or payload.get("reviewerSession") != submitted["sessionId"]):
-                return None
+        if bulk_only and not verified_review_submission(repo, ref, submission, submitted, claims):
+            print(f"{rid}: retained review provenance mismatch for {submission}", file=sys.stderr)
+            return None
     return base
 
 
