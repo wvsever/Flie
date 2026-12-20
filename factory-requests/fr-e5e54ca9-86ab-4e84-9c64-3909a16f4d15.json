@@ -1,0 +1,2871 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-e5e54ca9-86ab-4e84-9c64-3909a16f4d15",
+  "sessionId": "chatgpt-20261220-1724-c9e8",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 604,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-41689cf7f9edf274ad7360f0",
+      "phase": "INITIAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "GPT-6.2",
+        "sessionId": "chatgpt-20261220-1724-c9e8"
+      },
+      "baseCommit": "d73553c3ba5363303ed2734d15ce4fdbb106b7ab",
+      "startedAt": "2026-12-20T18:54:07Z",
+      "completedAt": "2026-12-20T19:15:37Z",
+      "assigned": [
+        "lk-2865ad83-b079-4dd2-a617-bdb2add1c791",
+        "lk-348062cd-d180-41f7-9217-5d5bbbb6ff63",
+        "lk-37a8682d-bf59-4663-9d22-3a22a0e1c5fd",
+        "lk-51fb1c50-2f4e-43bd-a840-994e2016a668",
+        "lk-69ff8703-6f35-467e-831f-accd937bb11b",
+        "lk-72120cff-50ba-4c97-a3db-e06d2dbf26e0",
+        "lk-84de28ce-e750-4067-979b-662591f31b3c",
+        "lk-8f886b24-61e7-48f6-8c7c-441b7dc1f548",
+        "lk-ed3839c4-8dd3-45a6-b4f3-534907370e31",
+        "lk-fb36561a-db60-4f6e-a37c-6223d45f0275"
+      ],
+      "sourceSnapshot": [
+        {
+          "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+          "sourceSha256": "2e85b545ac33a24b4d6c681ba9a01021047b8abdcf256e86823bb11d1c76594c"
+        },
+        {
+          "sourceId": "privacy-act-2018",
+          "sourceSha256": "8d78c188cfab49accb7a800d35ea83b49b6d5ebb485603e92e9f26adc442f322"
+        },
+        {
+          "sourceId": "gdpr-2016-679",
+          "sourceSha256": "6d6a0dd308f05ed0b4659d759e115d57bb20ae4cc0a4dff58863435921b3976f"
+        },
+        {
+          "sourceId": "economic-law-code-2013",
+          "sourceSha256": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349"
+        },
+        {
+          "sourceId": "dpa-dpia-list-2019",
+          "sourceSha256": "e66a530513dc138e28dfdb83b53fc295bbf3a1a7900481cead810904b4da9af0"
+        },
+        {
+          "sourceId": "construction-liability-insurance-act-2019",
+          "sourceSha256": "d91585db2cfbe0d296f59f8080d6fd6bb85593e4cf0569ac2469f1383b3fc829"
+        },
+        {
+          "sourceId": "walloon-site-coordination-rules-decree-2015-07-16-gazette",
+          "sourceSha256": "e0182f57ca03f03194af310a764c31bf785e4085cfd023cf46bcf4a447629ed4"
+        },
+        {
+          "sourceId": "walloon-site-coordination-rules-decree-2015-07-16-fr",
+          "sourceSha256": "4f0d16b4b36eb8018519b7b777897567c96fdffc76658435d3e1b1358b73b070"
+        },
+        {
+          "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+          "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+        },
+        {
+          "sourceId": "flemish-air-quality-decree-2026-10-01",
+          "sourceSha256": "858513ba4003988290a4206dd54a214e57818ba7515e2e818a4e8ed43723ed0f"
+        },
+        {
+          "sourceId": "walloon-road-works-decree-2009",
+          "sourceSha256": "95ff8cdfcbf863a5e355169fa4a37418ebaff69f666347419ff473bc2c2b899b"
+        }
+      ],
+      "items": [
+        {
+          "propositionId": "lk-2865ad83-b079-4dd2-a617-bdb2add1c791",
+          "inputSha256": "f5ae213eb0d40d8ea2599ba4289995dca904068336c0675ac9ff39b7a029fd92",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MAJOR",
+              "path": "/limitations/2",
+              "explanation": "The consolidated art. 2.5.1.1 section 4 limits annex 2.5.1 and 2.5.2 limit and guide values to areas other than protection zones. Preserve this distinction and the difference between ambient standards and occupational/site limits.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "The amendment of the annex reference, repeal of section 2.5.7 and repeal of annex 2.5.8 are distinct legal changes; the unchanged annex assertion is separate contextual material.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f3",
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/timing/0/text",
+              "explanation": "The commencement date is explicitly 11 December 2026 and the 13 December consolidation confirms section 1 and 2. The complete later amendment/correction chain to the assessment date and the unchanged annex contents have not been independently established.",
+              "evidenceIds": [
+                "e6"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-abe61b33f1ef1f0216e24513",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b941a2d4822eb027685c83ba",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-91ed91276f3e9445e55e6270",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-70db2c298bb113deb83f12f6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-567b2133b12a2204ce04e989",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b6421ecf9b4749c9fd9549ba",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a1aaf7f3be5e882467b40352",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-373cbabf766284d31a30f363",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8be5beafe9774b5a31875a07",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c90ed5593e03d4c2b486bac3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-045547985e3d7e305a6b281d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7639db3215d3d9d6563feb16",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e07083c122ce08a951e49c8b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f5d8e3da607c1b7aa02d0740",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1b3baec7ac5ac4e19fad4614",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5c1df3e74eae1355ec5fdc61",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-fd93bcee6c371474c714f946",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-dffde2ef1225cdc00b7a3de4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-72640cdb1d96a5d3e231758f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-594fc5c4c740e6d679b6b52f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-409ac449c87b1c96455a0bcc",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Full annex 2.5.1 asbestos and annex 2.5.2 contents, authentic publication and subsequent correction/amendment chain through 20 December 2026; scope of protected zones and residual stack-height cross-reference.",
+            "Advisory duplicate search found zero pairs but skipped one bucket; exhaustive semantic uniqueness not established."
+          ],
+          "notes": "The operative amendments and commencement are supported by the archived decree, corroborating Justel copy and post-commencement Codex text. Art. 2.5.1.1 section 4 contains a protection-zone qualification. Repealing annex 2.5.8 does not establish removal of the pollutant standards from the entire regulation.",
+          "attestation": {
+            "propositionSha256": "f5ae213eb0d40d8ea2599ba4289995dca904068336c0675ac9ff39b7a029fd92",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "dependencyDigests": {}
+        },
+        {
+          "propositionId": "lk-348062cd-d180-41f7-9217-5d5bbbb6ff63",
+          "inputSha256": "30e82a0593283f1a84affdb1d39018bc1f1f5d8c9a6cd9dfcf4a91f6ba3b24bb",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MAJOR",
+              "path": "/actor/text",
+              "explanation": "Article 5 defines public authority beyond the federal, federated and local authorities: dependent public-law persons, qualifying general-interest legal persons subject to funding/control/appointment tests, and associations. Bind the complete definition and territorial scope.",
+              "evidenceIds": [
+                "e3"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "LOGIC",
+              "severity": "MAJOR",
+              "path": "/conditions/0/text",
+              "explanation": "The section 1 extension of corrective powers is not a condition of the section 2 fine exemption. Separate that rule and its judicial-function exception; the exemption does not remove other GDPR sanctions or corrective powers.",
+              "evidenceIds": [
+                "e2"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f3",
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/limitations/1",
+              "explanation": "The archived national consolidation was updated to 2 April 2026. A complete current amendment and relevant judicial-interpretation chain for article 221 section 2 is not established.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-264ffe75aaa351d621def37b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5c476ae8a8995b15d860c98e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d69a791731925672e87d4297",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8b8065743395230c54491edd",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b5d98621ecd749c2b646b1b0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-08d774e8e8b3e5707d4eff58",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e3bb239faac144216c22c0ff",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3d3fa949d040e296a095c05e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6a8d2ca0498f7dd225075d26",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Current article 221 and article 5 amendment/constitutional and EU case-law history, current GDPR article 58(2) full scope, actual entity legal status and market activity.",
+            "Advisory duplicate search found zero pairs but skipped one bucket; exhaustive semantic uniqueness not established."
+          ],
+          "notes": "The exemption and market-offering exception are supported by article 221 section 2 and GDPR article 83(7). Article 5 has a multi-branch public-authority definition. Article 221 section 1 has a separate judicial-function qualification; GDPR article 84 allows other sanctions. Do not equate public contractors with public authorities.",
+          "attestation": {
+            "propositionSha256": "30e82a0593283f1a84affdb1d39018bc1f1f5d8c9a6cd9dfcf4a91f6ba3b24bb",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "dependencyDigests": {}
+        },
+        {
+          "propositionId": "lk-37a8682d-bf59-4663-9d22-3a22a0e1c5fd",
+          "inputSha256": "6dbd1f4ac4e7356d2bc78c9304e66ea0ffe41316a5757b94c2abbcf82bd3aa24",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "Article VII.134 section 1 also requires specified pre-signature wording, date and exact address for consumer credit with movable purpose subject to withdrawal rights. The record's signing rule is incomplete for these cases.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "Execution on a durable medium, signature alternatives, delivery of copies, and the lender's disputed-signature burden are distinct requirements. The proposition omits the credit intermediary's copy requirement.",
+              "evidenceIds": [
+                "e5"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f3",
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/limitations/3",
+              "explanation": "The version is an archived consolidation; the signature amendment chain, eIDAS definitions and possible Royal Decree criteria remain unverified for the assessment date.",
+              "evidenceIds": [
+                "e2"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-d28563fbd22cdab8c909bdcd",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4cd6bfec28816eb40214cf42",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-eecbf18074f3cb448e70b4e7",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Full eIDAS article 3(12), (27) and amendments, actual VII.134 amendment instruments of 2016, 2017, 2018 and later changes; any implementing signature criteria.",
+            "Advisory duplicate search found zero pairs but skipped one bucket; exhaustive semantic uniqueness not established."
+          ],
+          "notes": "The mortgage-credit-specific signature alternatives and lender's burden are directly supported; the same paragraph includes additional consumer formalities and intermediary copy requirements. The wording must not be generalized to ordinary construction work orders.",
+          "attestation": {
+            "propositionSha256": "6dbd1f4ac4e7356d2bc78c9304e66ea0ffe41316a5757b94c2abbcf82bd3aa24",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "dependencyDigests": {}
+        },
+        {
+          "propositionId": "lk-51fb1c50-2f4e-43bd-a840-994e2016a668",
+          "inputSha256": "2bbefd2c53f4e432d90a927e38ebb9f374faff17b95a77a762f78eb9313c2f4b",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/conditions/0/text",
+              "explanation": "GDPR article 35(10) can disapply paragraphs 1-7 for certain legally regulated processing already covered by a legislative impact assessment unless the Member State requires another assessment. The interaction with the Belgian list must be verified, not assumed away.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/limitations/0",
+              "explanation": "Decision point 11 establishes entry into force on 1 April 2019; point 10 explicitly permits updating the list. Current list status and later changes remain unverified.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-e44a31f99e795318033d2914",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-85e7f21af37880d130053f61",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9dec58f51e4ce26b19c9112d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2bbc310631ed9488a643713d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2bd2595cbfb4a8d325c24e23",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b152b696e2d6fae2ea671dd5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4e36b8bc3e1c39037e415844",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Current published Belgian DPA list, any successor decision and national application of GDPR article 35(10); exact processing scenario.",
+            "Advisory duplicate search found zero pairs but skipped one bucket; exhaustive semantic uniqueness not established."
+          ],
+          "notes": "The decision requires a controller to conduct a DPIA before automated health-data collection by an active implantable medical device; footnote 2 defines the device. GDPR article 35(4) supplies the delegated list basis and article 35(10) a potential exception. The 2019 decision is an instruction with delegated force, not an Act of Parliament.",
+          "attestation": {
+            "propositionSha256": "2bbefd2c53f4e432d90a927e38ebb9f374faff17b95a77a762f78eb9313c2f4b",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": true
+          },
+          "dependencyDigests": {}
+        },
+        {
+          "propositionId": "lk-69ff8703-6f35-467e-831f-accd937bb11b",
+          "inputSha256": "49ea35bff308a3d69cf71ac668dbdd0ebe144f8e53b90f0a6f96a4ac1b8399cf",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MAJOR",
+              "path": "/actor/text",
+              "explanation": "Article 2 confines the surveyor definition to authorized natural or legal persons providing intellectual services for immovable works performed in Belgium. The cancellation obligation concerns insurance within this statutory regime, not every surveyor policy.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/limitations/0",
+              "explanation": "The archived art. 13 specifies the Federal Council and 15-day notice; current professional-body legislation, any replacement of the designated recipient, and later insurance amendments are not established.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-0739f9f17e6662ec5bc9d81c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-51cb3af4b6e610df2a75dd09",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5546674b7bfa8a1a76c7b8d5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-70697d083d4a9c116082506a",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Current surveyor professional-body statute and transitional provisions, 2019 Act article 13 amendment history and insurance scope/implementing instruments.",
+            "Advisory duplicate search found zero pairs but skipped one bucket; exhaustive semantic uniqueness not established."
+          ],
+          "notes": "The statutory wording supports registered notice at latest 15 days before cancellation, with simultaneous date communication, including the EEA insurer provision. Actor scope follows art. 2; current Council identity remains to be verified.",
+          "attestation": {
+            "propositionSha256": "49ea35bff308a3d69cf71ac668dbdd0ebe144f8e53b90f0a6f96a4ac1b8399cf",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": true
+          },
+          "dependencyDigests": {}
+        },
+        {
+          "propositionId": "lk-72120cff-50ba-4c97-a3db-e06d2dbf26e0",
+          "inputSha256": "b7db074843dc6f25f4899ee60a1b262ec185982b0c71bd6f965bc24982d06f9b",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MAJOR",
+              "path": "/title",
+              "explanation": "Article 19/1 explicitly concerns infringements by architects of this Act and its implementing decrees. The generic professional-insurance title and conditions do not bind the architect-specific enforcement scope.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "CONDITIONS",
+              "severity": "MAJOR",
+              "path": "/conditions/0/text",
+              "explanation": "The other triggers are prosecutor declining criminal proceedings, settlement or criminal mediation. Article XV.60/3 excludes an administrative fine when criminal prosecution, settlement or mediation occurs; XV.60/4 identifies designated Economic Inspection officials. Preserve the alternatives and exclusion.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f3",
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/limitations/0",
+              "explanation": "The insertion marker confirms 31 March 2024. Current consolidated versions and later criminal-procedure changes through the assessment date are not established.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-c50f0401c45e6bb5d5cf126a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-64b3d5dff0545d8db522019b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c2e14b3ace1749ca47ec82f9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-70697d083d4a9c116082506a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-930741533bd6ba46e7f159bc",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-19e047d615b7fea1e5bb511d",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Current article 19/2 and XV.60/1-5 amendment chain, criminal-procedure arts. 216bis and 216ter after the 2026 criminal-law changes, appointment instruments.",
+            "Advisory duplicate search found zero pairs but skipped one bucket; exhaustive semantic uniqueness not established."
+          ],
+          "notes": "The three-month period begins on receipt of the infringement report, and expiry triggers a decision whether to start proceedings, not automatic imposition of a fine. Article 19/1 restricts the enforcement scope to architects. The Economic Law Code confirms designated officials and mutually exclusive enforcement paths.",
+          "attestation": {
+            "propositionSha256": "b7db074843dc6f25f4899ee60a1b262ec185982b0c71bd6f965bc24982d06f9b",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "dependencyDigests": {}
+        },
+        {
+          "propositionId": "lk-84de28ce-e750-4067-979b-662591f31b3c",
+          "inputSha256": "b911992e4bbc44f371d3148789d26f6264b1bbfc273b7ed8e1422feb4baef16b",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MAJOR",
+              "path": "/actor/text",
+              "explanation": "The duty applies to agreements for authorized surveyor-expert intellectual services for immovable works performed in Belgium, as defined in article 2, not unrestricted services agreements.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/limitations/0",
+              "explanation": "Current statutory identity of the Federal Council and any successor order or transitional requirements have not been verified; the archived provision alone cannot establish the present contact-details requirement.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-0739f9f17e6662ec5bc9d81c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-51cb3af4b6e610df2a75dd09",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5546674b7bfa8a1a76c7b8d5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-70697d083d4a9c116082506a",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Current surveyor professional-body statute, transitional rules and article 13 amendment chain; implementing instruments.",
+            "Advisory duplicate search found zero pairs but skipped one bucket; exhaustive semantic uniqueness not established."
+          ],
+          "notes": "Article 13 section 3 explicitly requires the contact details of the body consulted on insurance compliance; article 14 separately requires insurer name/enterprise number and policy number. The rule is a bounded contract-content requirement, not a complete contract checklist.",
+          "attestation": {
+            "propositionSha256": "b911992e4bbc44f371d3148789d26f6264b1bbfc273b7ed8e1422feb4baef16b",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": true
+          },
+          "dependencyDigests": {}
+        },
+        {
+          "propositionId": "lk-8f886b24-61e7-48f6-8c7c-441b7dc1f548",
+          "inputSha256": "6e34e3ab30a689c25098f86a7aab799ef87f127d74f5fbc5f1559ee683199576",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "MODALITY",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "The Dutch term hoofdelijk gehouden means joint and several liability, not merely a joint contribution. Preserve liability for the full contribution under the relevant legal regime.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "CONDITIONS",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "Article 10 applies to bureau-tariffed risks, with an application following at least three refusals and possible additional conditions; article 11 section 3 separately provides ministerial calculation rules if the minister establishes the fund.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f3",
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/limitations/0",
+              "explanation": "The current implementing rules, compensation fund status and later amendment chain are not verified.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-9b8a1f94c3eaeebbcd536811",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7b5a14f1f0db0017e80fc5e4",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0739f9f17e6662ec5bc9d81c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-70697d083d4a9c116082506a",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Applicable Royal and ministerial decrees governing the bureau/fund, actual recognition or establishment status, current statutory amendment chain.",
+            "Advisory duplicate search found zero pairs but skipped one bucket; exhaustive semantic uniqueness not established."
+          ],
+          "notes": "Article 11 section 3 expressly binds insurers offering operating and construction professional civil liability insurance jointly and severally for bureau-tariffed risks; no direct payment duty on ordinary construction firms follows. Article 10 and the conditional ministerial calculation procedure delimit the rule.",
+          "attestation": {
+            "propositionSha256": "6e34e3ab30a689c25098f86a7aab799ef87f127d74f5fbc5f1559ee683199576",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "dependencyDigests": {}
+        },
+        {
+          "propositionId": "lk-ed3839c4-8dd3-45a6-b4f3-534907370e31",
+          "inputSha256": "e34b920f52373c529c4fdbbfd90ad9ebe6f6a0cbfd0d497c991e0741e7dca548",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "The power relates to architect infringements of this Act and implementing decrees under article 19/1. Economic Law Code article XV.30 bars the transaction procedure following a provisional closure decision where applicable; applicability of that general provision must be resolved rather than imply an unconditional settlement option.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "COVERAGE",
+              "severity": "MAJOR",
+              "path": "/quantities/0/text",
+              "explanation": "The ceiling is the maximum criminal fine for the established infringement plus surcharges, not a fixed fine. Article 19 also delegates payment and collection methods to the King, and full article XV.61 and the applicable fine/surcharge provisions require verification.",
+              "evidenceIds": [
+                "e2"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f3",
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/limitations/0",
+              "explanation": "The ceiling amendment entered into force 31 March 2024; the current criminal fine and surcharge framework, implementing measures and amendment chain through the assessment date remain unverified.",
+              "evidenceIds": [
+                "e2"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-37159422a96ab75abb419214",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-13ad20cbb7c05652c4593104",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c50f0401c45e6bb5d5cf126a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-70697d083d4a9c116082506a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-eb294d0a7565348bd459bcb2",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Full Economic Law Code article XV.61 (search excerpt only), architect-specific underlying penalty and current criminal surcharge provisions, applicable payment/collection implementing instruments.",
+            "Advisory duplicate search found zero pairs but skipped one bucket; exhaustive semantic uniqueness not established."
+          ],
+          "notes": "The archive supports a discretionary architect settlement offer and a ceiling of the maximum criminal fine plus statutory surcharges. The search result for XV.61 corroborates the ceiling and voluntary-payment mechanism, but only an excerpt was read and it is not asserted as a fully reviewed passage.",
+          "attestation": {
+            "propositionSha256": "e34b920f52373c529c4fdbbfd90ad9ebe6f6a0cbfd0d497c991e0741e7dca548",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "dependencyDigests": {}
+        },
+        {
+          "propositionId": "lk-fb36561a-db60-4f6e-a37c-6223d45f0275",
+          "inputSha256": "d10757beb1191a07b240c08fcba61191d1f08f91fca7cc6085b494a83c2efa8d",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/conditions/0/text",
+              "explanation": "Parent decree art. 29 section 3 explicitly provides that no guarantee is constituted when the project owner is the manager. Section 1 also allows an agreement on another form of guarantee. The technical regulation cannot be applied without these superior-law boundaries.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "EVIDENCE",
+              "severity": "MAJOR",
+              "path": "/evidence",
+              "explanation": "Six evidence IDs e3,e4,e5,e8,e9,e10 refer to three Gazette passages classified SECONDARY_SOURCE. Their text corroborates the French Wallex wording but does not constitute a verified primary binding; retain the defect and seek reviewed replacement evidence.",
+              "evidenceIds": [
+                "e3",
+                "e4",
+                "e5",
+                "e8",
+                "e9",
+                "e10"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f3",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "Annual proof, replenishment deadline, amount bands, discretionary specific guarantee and tacit renewal are separate predicates with different actors and triggers.",
+              "evidenceIds": [
+                "e2"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f4",
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/limitations/0",
+              "explanation": "The 2015 technical regulation archive shows commencement on 12 September 2015; the parent decree and amendments are now available but complete current amendment, scope and exemption chains have not been verified.",
+              "evidenceIds": [
+                "e11"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-cd571fe52d5c5f6d690638b7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2b813fd5b9b3d9befe825903",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ec7fee2b29c314e6d8eb0a88",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-00cdacee434c2922e4c704be",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-79af082e491e321ae334be26",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b5e7ddc50b35dbafd2cd0254",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2f6139dd790f359fa7d47cfd",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8b1f74bf98c2b0089274eb18",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-efcec649cbc9f88be2a4b7d7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-77820d8495111190ac66684c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b91bdcdd744c87fab167c66b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1cf2ce81a45f4a49fec5c687",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0e6386bf43d20f66067e2ac8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-eb978c2e47064ac253163d52",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f37b8afe4cb32f7085145de3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2bc894f3cfd2e49679c40cce",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-af73e24a693b5eb3329ab0d6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-98faba5fa9e37dac0ba1290f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6567be951cbce0935e99ad27",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-24f20a5f29e08c79c934745e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-be1f064e9cb8b2e8729274bc",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-dc32524d744259a83c354bed",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Full parent decree art. 29 section 2, current parent decree and technical regulation versions, associated exemptions decree, current amendment chain, reviewed primary Gazette binding for six evidence IDs.",
+            "Advisory duplicate search found zero pairs but skipped one bucket; exhaustive semantic uniqueness not established."
+          ],
+          "notes": "The authoritative French text supports the three amount bands, 30-day replenishment, optional EUR 4/m2 specific guarantee and tacit renewal. The verified parent decree introduces a no-guarantee exception when the project owner is the infrastructure manager, and permits agreement on another guarantee form. The three secondary Gazette extracts were read as corroboration, not verified legal evidence.",
+          "attestation": {
+            "propositionSha256": "d10757beb1191a07b240c08fcba61191d1f08f91fca7cc6085b494a83c2efa8d",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "dependencyDigests": {}
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at d73553c3ba5363303ed2734d15ce4fdbb106b7ab",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 13.1
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at d73553c3ba5363303ed2734d15ce4fdbb106b7ab",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 5.1
+        }
+      ],
+      "notes": "Independent bounded semantic reassessment of the exact claimed digests. Seven digest-bearing records expose earlier review conclusions; those are not attested blind. No current legal approval is asserted. Unverified Gazette bindings are explicitly distinguished from authoritative French text. Source/version and semantic uniqueness gaps remain."
+    },
+    "assessments": [
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-2865ad83-b079-4dd2-a617-bdb2add1c791",
+        "propositionDigest": "f5ae213eb0d40d8ea2599ba4289995dca904068336c0675ac9ff39b7a029fd92",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01": "2e85b545ac33a24b4d6c681ba9a01021047b8abdcf256e86823bb11d1c76594c",
+          "privacy-act-2018": "8d78c188cfab49accb7a800d35ea83b49b6d5ebb485603e92e9f26adc442f322",
+          "gdpr-2016-679": "6d6a0dd308f05ed0b4659d759e115d57bb20ae4cc0a4dff58863435921b3976f",
+          "economic-law-code-2013": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349",
+          "dpa-dpia-list-2019": "e66a530513dc138e28dfdb83b53fc295bbf3a1a7900481cead810904b4da9af0",
+          "construction-liability-insurance-act-2019": "d91585db2cfbe0d296f59f8080d6fd6bb85593e4cf0569ac2469f1383b3fc829",
+          "walloon-site-coordination-rules-decree-2015-07-16-gazette": "e0182f57ca03f03194af310a764c31bf785e4085cfd023cf46bcf4a447629ed4",
+          "walloon-site-coordination-rules-decree-2015-07-16-fr": "4f0d16b4b36eb8018519b7b777897567c96fdffc76658435d3e1b1358b73b070",
+          "flemish-vlarem-ii-1995-codex-2026-12-13": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5",
+          "flemish-air-quality-decree-2026-10-01": "858513ba4003988290a4206dd54a214e57818ba7515e2e818a4e8ed43723ed0f",
+          "walloon-road-works-decree-2009": "95ff8cdfcbf863a5e355169fa4a37418ebaff69f666347419ff473bc2c2b899b"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-20",
+        "reviewerSession": "chatgpt-20261220-1724-c9e8",
+        "resultReference": "docs/legal-knowledge/review/results/lp-41689cf7f9edf274ad7360f0-INITIAL_REVIEW-chatgpt-20261220-1724-c9e8.json",
+        "resultSha256": "84af7a3e2ad8187979cc5a9625393d63b84482e74eac1138d6c113b7c32ea178",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "The operative amendments and commencement are supported by the archived decree, corroborating Justel copy and post-commencement Codex text. Art. 2.5.1.1 section 4 contains a protection-zone qualification. Repealing annex 2.5.8 does not establish removal of the pollutant standards from the entire regulation.",
+            "reviewedScope": "VLAREM II art. 2.5.1.1 and amending decree arts. 2, 27, 38 and 42",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "p-e07083c122ce08a951e49c8b",
+              "p-f5d8e3da607c1b7aa02d0740",
+              "p-1b3baec7ac5ac4e19fad4614",
+              "p-5c1df3e74eae1355ec5fdc61",
+              "p-fd93bcee6c371474c714f946",
+              "p-dffde2ef1225cdc00b7a3de4",
+              "p-72640cdb1d96a5d3e231758f",
+              "p-594fc5c4c740e6d679b6b52f",
+              "p-409ac449c87b1c96455a0bcc"
+            ],
+            "missingSources": [
+              "Full annex 2.5.1 asbestos and annex 2.5.2 contents, authentic publication and subsequent correction/amendment chain through 20 December 2026; scope of protected zones and residual stack-height cross-reference."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The assigned text and targeted statutory context support the bounded reading; the remaining material scope, exception or temporal dependencies are listed.",
+            "reviewedScope": "VLAREM II art. 2.5.1.1 and amending decree arts. 2, 27, 38 and 42",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "p-e07083c122ce08a951e49c8b",
+              "p-f5d8e3da607c1b7aa02d0740",
+              "p-1b3baec7ac5ac4e19fad4614",
+              "p-5c1df3e74eae1355ec5fdc61",
+              "p-fd93bcee6c371474c714f946",
+              "p-dffde2ef1225cdc00b7a3de4",
+              "p-72640cdb1d96a5d3e231758f",
+              "p-594fc5c4c740e6d679b6b52f",
+              "p-409ac449c87b1c96455a0bcc"
+            ],
+            "missingSources": [
+              "Full annex 2.5.1 asbestos and annex 2.5.2 contents, authentic publication and subsequent correction/amendment chain through 20 December 2026; scope of protected zones and residual stack-height cross-reference."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The archived target text is corroborated by the reviewed material, but the identified current-source and dependency gaps remain.",
+            "reviewedScope": "VLAREM II art. 2.5.1.1 and amending decree arts. 2, 27, 38 and 42",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "p-e07083c122ce08a951e49c8b",
+              "p-f5d8e3da607c1b7aa02d0740",
+              "p-1b3baec7ac5ac4e19fad4614",
+              "p-5c1df3e74eae1355ec5fdc61",
+              "p-fd93bcee6c371474c714f946",
+              "p-dffde2ef1225cdc00b7a3de4",
+              "p-72640cdb1d96a5d3e231758f",
+              "p-594fc5c4c740e6d679b6b52f",
+              "p-409ac449c87b1c96455a0bcc"
+            ],
+            "missingSources": [
+              "Full annex 2.5.1 asbestos and annex 2.5.2 contents, authentic publication and subsequent correction/amendment chain through 20 December 2026; scope of protected zones and residual stack-height cross-reference."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Commencement on 11 December 2026 and the 13 December consolidation are verified; complete coverage through the assessment date is not established.",
+            "reviewedScope": "VLAREM II art. 2.5.1.1 and amending decree arts. 2, 27, 38 and 42",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "p-e07083c122ce08a951e49c8b",
+              "p-f5d8e3da607c1b7aa02d0740",
+              "p-1b3baec7ac5ac4e19fad4614",
+              "p-5c1df3e74eae1355ec5fdc61",
+              "p-fd93bcee6c371474c714f946",
+              "p-dffde2ef1225cdc00b7a3de4",
+              "p-72640cdb1d96a5d3e231758f",
+              "p-594fc5c4c740e6d679b6b52f",
+              "p-409ac449c87b1c96455a0bcc"
+            ],
+            "missingSources": [
+              "Full annex 2.5.1 asbestos and annex 2.5.2 contents, authentic publication and subsequent correction/amendment chain through 20 December 2026; scope of protected zones and residual stack-height cross-reference."
+            ]
+          },
+          "applicability": {
+            "value": "UNKNOWN",
+            "rationale": "The record does not establish application to a specific current actor and fact pattern without the missing scope and temporal verification.",
+            "reviewedScope": "VLAREM II art. 2.5.1.1 and amending decree arts. 2, 27, 38 and 42",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "p-e07083c122ce08a951e49c8b",
+              "p-f5d8e3da607c1b7aa02d0740",
+              "p-1b3baec7ac5ac4e19fad4614",
+              "p-5c1df3e74eae1355ec5fdc61",
+              "p-fd93bcee6c371474c714f946",
+              "p-dffde2ef1225cdc00b7a3de4",
+              "p-72640cdb1d96a5d3e231758f",
+              "p-594fc5c4c740e6d679b6b52f",
+              "p-409ac449c87b1c96455a0bcc"
+            ],
+            "missingSources": [
+              "Full annex 2.5.1 asbestos and annex 2.5.2 contents, authentic publication and subsequent correction/amendment chain through 20 December 2026; scope of protected zones and residual stack-height cross-reference."
+            ]
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Several legally distinct predicates are combined in the record.",
+            "reviewedScope": "VLAREM II art. 2.5.1.1 and amending decree arts. 2, 27, 38 and 42",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "p-e07083c122ce08a951e49c8b",
+              "p-f5d8e3da607c1b7aa02d0740",
+              "p-1b3baec7ac5ac4e19fad4614",
+              "p-5c1df3e74eae1355ec5fdc61",
+              "p-fd93bcee6c371474c714f946",
+              "p-dffde2ef1225cdc00b7a3de4",
+              "p-72640cdb1d96a5d3e231758f",
+              "p-594fc5c4c740e6d679b6b52f",
+              "p-409ac449c87b1c96455a0bcc"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "Advisory duplicate search found zero pairs but skipped one bucket; exhaustive semantic uniqueness not established.",
+            "reviewedScope": "VLAREM II art. 2.5.1.1 and amending decree arts. 2, 27, 38 and 42",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "p-e07083c122ce08a951e49c8b",
+              "p-f5d8e3da607c1b7aa02d0740",
+              "p-1b3baec7ac5ac4e19fad4614",
+              "p-5c1df3e74eae1355ec5fdc61",
+              "p-fd93bcee6c371474c714f946",
+              "p-dffde2ef1225cdc00b7a3de4",
+              "p-72640cdb1d96a5d3e231758f",
+              "p-594fc5c4c740e6d679b6b52f",
+              "p-409ac449c87b1c96455a0bcc"
+            ],
+            "missingSources": [
+              "Advisory duplicate search found zero pairs but skipped one bucket; exhaustive semantic uniqueness not established."
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The consolidated art. 2.5.1.1 section 4 limits annex 2.5.1 and 2.5.2 limit and guide values to areas other than protection zones. Preserve this distinction and the difference between ambient standards and occupational/site limits. The amendment of the annex reference, repeal of section 2.5.7 and repeal of annex 2.5.8 are distinct legal changes; the unchanged annex assertion is separate contextual material.",
+            "reviewedScope": "VLAREM II art. 2.5.1.1 and amending decree arts. 2, 27, 38 and 42",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "p-e07083c122ce08a951e49c8b",
+              "p-f5d8e3da607c1b7aa02d0740",
+              "p-1b3baec7ac5ac4e19fad4614",
+              "p-5c1df3e74eae1355ec5fdc61",
+              "p-fd93bcee6c371474c714f946",
+              "p-dffde2ef1225cdc00b7a3de4",
+              "p-72640cdb1d96a5d3e231758f",
+              "p-594fc5c4c740e6d679b6b52f",
+              "p-409ac449c87b1c96455a0bcc"
+            ],
+            "missingSources": [
+              "Full annex 2.5.1 asbestos and annex 2.5.2 contents, authentic publication and subsequent correction/amendment chain through 20 December 2026; scope of protected zones and residual stack-height cross-reference."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Ambient environmental standards provide context; they are not automatically demolition worker exposure or site-emission obligations.",
+            "reviewedScope": "VLAREM II art. 2.5.1.1 and amending decree arts. 2, 27, 38 and 42",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "p-e07083c122ce08a951e49c8b",
+              "p-f5d8e3da607c1b7aa02d0740",
+              "p-1b3baec7ac5ac4e19fad4614",
+              "p-5c1df3e74eae1355ec5fdc61",
+              "p-fd93bcee6c371474c714f946",
+              "p-dffde2ef1225cdc00b7a3de4",
+              "p-72640cdb1d96a5d3e231758f",
+              "p-594fc5c4c740e6d679b6b52f",
+              "p-409ac449c87b1c96455a0bcc"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_CONTEXT"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "NON_ATOMIC"
+          },
+          {
+            "findingId": "f3",
+            "subcode": "INCORRECT_LEGAL_FORCE"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-348062cd-d180-41f7-9217-5d5bbbb6ff63",
+        "propositionDigest": "30e82a0593283f1a84affdb1d39018bc1f1f5d8c9a6cd9dfcf4a91f6ba3b24bb",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01": "2e85b545ac33a24b4d6c681ba9a01021047b8abdcf256e86823bb11d1c76594c",
+          "privacy-act-2018": "8d78c188cfab49accb7a800d35ea83b49b6d5ebb485603e92e9f26adc442f322",
+          "gdpr-2016-679": "6d6a0dd308f05ed0b4659d759e115d57bb20ae4cc0a4dff58863435921b3976f",
+          "economic-law-code-2013": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349",
+          "dpa-dpia-list-2019": "e66a530513dc138e28dfdb83b53fc295bbf3a1a7900481cead810904b4da9af0",
+          "construction-liability-insurance-act-2019": "d91585db2cfbe0d296f59f8080d6fd6bb85593e4cf0569ac2469f1383b3fc829",
+          "walloon-site-coordination-rules-decree-2015-07-16-gazette": "e0182f57ca03f03194af310a764c31bf785e4085cfd023cf46bcf4a447629ed4",
+          "walloon-site-coordination-rules-decree-2015-07-16-fr": "4f0d16b4b36eb8018519b7b777897567c96fdffc76658435d3e1b1358b73b070",
+          "flemish-vlarem-ii-1995-codex-2026-12-13": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5",
+          "flemish-air-quality-decree-2026-10-01": "858513ba4003988290a4206dd54a214e57818ba7515e2e818a4e8ed43723ed0f",
+          "walloon-road-works-decree-2009": "95ff8cdfcbf863a5e355169fa4a37418ebaff69f666347419ff473bc2c2b899b"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-20",
+        "reviewerSession": "chatgpt-20261220-1724-c9e8",
+        "resultReference": "docs/legal-knowledge/review/results/lp-41689cf7f9edf274ad7360f0-INITIAL_REVIEW-chatgpt-20261220-1724-c9e8.json",
+        "resultSha256": "84af7a3e2ad8187979cc5a9625393d63b84482e74eac1138d6c113b7c32ea178",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "The exemption and market-offering exception are supported by article 221 section 2 and GDPR article 83(7). Article 5 has a multi-branch public-authority definition. Article 221 section 1 has a separate judicial-function qualification; GDPR article 84 allows other sanctions. Do not equate public contractors with public authorities.",
+            "reviewedScope": "Privacy Act arts. 4, 5 and 221; GDPR arts. 83(7), 84 and corrective powers",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Current article 221 and article 5 amendment/constitutional and EU case-law history, current GDPR article 58(2) full scope, actual entity legal status and market activity."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The assigned text and targeted statutory context support the bounded reading; the remaining material scope, exception or temporal dependencies are listed.",
+            "reviewedScope": "Privacy Act arts. 4, 5 and 221; GDPR arts. 83(7), 84 and corrective powers",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Current article 221 and article 5 amendment/constitutional and EU case-law history, current GDPR article 58(2) full scope, actual entity legal status and market activity."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The archived target text is corroborated by the reviewed material, but the identified current-source and dependency gaps remain.",
+            "reviewedScope": "Privacy Act arts. 4, 5 and 221; GDPR arts. 83(7), 84 and corrective powers",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Current article 221 and article 5 amendment/constitutional and EU case-law history, current GDPR article 58(2) full scope, actual entity legal status and market activity."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "The archive establishes the quoted historical or version-specific wording, not a complete current validity interval.",
+            "reviewedScope": "Privacy Act arts. 4, 5 and 221; GDPR arts. 83(7), 84 and corrective powers",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Current article 221 and article 5 amendment/constitutional and EU case-law history, current GDPR article 58(2) full scope, actual entity legal status and market activity."
+            ]
+          },
+          "applicability": {
+            "value": "UNKNOWN",
+            "rationale": "The record does not establish application to a specific current actor and fact pattern without the missing scope and temporal verification.",
+            "reviewedScope": "Privacy Act arts. 4, 5 and 221; GDPR arts. 83(7), 84 and corrective powers",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Current article 221 and article 5 amendment/constitutional and EU case-law history, current GDPR article 58(2) full scope, actual entity legal status and market activity."
+            ]
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Several legally distinct predicates are combined in the record.",
+            "reviewedScope": "Privacy Act arts. 4, 5 and 221; GDPR arts. 83(7), 84 and corrective powers",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "Advisory duplicate search found zero pairs but skipped one bucket; exhaustive semantic uniqueness not established.",
+            "reviewedScope": "Privacy Act arts. 4, 5 and 221; GDPR arts. 83(7), 84 and corrective powers",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Advisory duplicate search found zero pairs but skipped one bucket; exhaustive semantic uniqueness not established."
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Article 5 defines public authority beyond the federal, federated and local authorities: dependent public-law persons, qualifying general-interest legal persons subject to funding/control/appointment tests, and associations. Bind the complete definition and territorial scope. The section 1 extension of corrective powers is not a condition of the section 2 fine exemption. Separate that rule and its judicial-function exception; the exemption does not remove other GDPR sanctions or corrective powers.",
+            "reviewedScope": "Privacy Act arts. 4, 5 and 221; GDPR arts. 83(7), 84 and corrective powers",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Current article 221 and article 5 amendment/constitutional and EU case-law history, current GDPR article 58(2) full scope, actual entity legal status and market activity."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONDITIONAL",
+            "rationale": "Potentially relevant to municipal and public-sector construction clients; a private construction contractor cannot assume exemption.",
+            "reviewedScope": "Privacy Act arts. 4, 5 and 221; GDPR arts. 83(7), 84 and corrective powers",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_DEFINITION"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "AMBIGUOUS_LOGIC"
+          },
+          {
+            "findingId": "f3",
+            "subcode": "INCORRECT_LEGAL_FORCE"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-37a8682d-bf59-4663-9d22-3a22a0e1c5fd",
+        "propositionDigest": "6dbd1f4ac4e7356d2bc78c9304e66ea0ffe41316a5757b94c2abbcf82bd3aa24",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01": "2e85b545ac33a24b4d6c681ba9a01021047b8abdcf256e86823bb11d1c76594c",
+          "privacy-act-2018": "8d78c188cfab49accb7a800d35ea83b49b6d5ebb485603e92e9f26adc442f322",
+          "gdpr-2016-679": "6d6a0dd308f05ed0b4659d759e115d57bb20ae4cc0a4dff58863435921b3976f",
+          "economic-law-code-2013": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349",
+          "dpa-dpia-list-2019": "e66a530513dc138e28dfdb83b53fc295bbf3a1a7900481cead810904b4da9af0",
+          "construction-liability-insurance-act-2019": "d91585db2cfbe0d296f59f8080d6fd6bb85593e4cf0569ac2469f1383b3fc829",
+          "walloon-site-coordination-rules-decree-2015-07-16-gazette": "e0182f57ca03f03194af310a764c31bf785e4085cfd023cf46bcf4a447629ed4",
+          "walloon-site-coordination-rules-decree-2015-07-16-fr": "4f0d16b4b36eb8018519b7b777897567c96fdffc76658435d3e1b1358b73b070",
+          "flemish-vlarem-ii-1995-codex-2026-12-13": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5",
+          "flemish-air-quality-decree-2026-10-01": "858513ba4003988290a4206dd54a214e57818ba7515e2e818a4e8ed43723ed0f",
+          "walloon-road-works-decree-2009": "95ff8cdfcbf863a5e355169fa4a37418ebaff69f666347419ff473bc2c2b899b"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-20",
+        "reviewerSession": "chatgpt-20261220-1724-c9e8",
+        "resultReference": "docs/legal-knowledge/review/results/lp-41689cf7f9edf274ad7360f0-INITIAL_REVIEW-chatgpt-20261220-1724-c9e8.json",
+        "resultSha256": "84af7a3e2ad8187979cc5a9625393d63b84482e74eac1138d6c113b7c32ea178",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "The mortgage-credit-specific signature alternatives and lender's burden are directly supported; the same paragraph includes additional consumer formalities and intermediary copy requirements. The wording must not be generalized to ordinary construction work orders.",
+            "reviewedScope": "Economic Law Code art. VII.134 section 1 mortgage-credit conclusion",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7"
+            ],
+            "missingSources": [
+              "Full eIDAS article 3(12), (27) and amendments, actual VII.134 amendment instruments of 2016, 2017, 2018 and later changes; any implementing signature criteria."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The assigned text and targeted statutory context support the bounded reading; the remaining material scope, exception or temporal dependencies are listed.",
+            "reviewedScope": "Economic Law Code art. VII.134 section 1 mortgage-credit conclusion",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7"
+            ],
+            "missingSources": [
+              "Full eIDAS article 3(12), (27) and amendments, actual VII.134 amendment instruments of 2016, 2017, 2018 and later changes; any implementing signature criteria."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The archived target text is corroborated by the reviewed material, but the identified current-source and dependency gaps remain.",
+            "reviewedScope": "Economic Law Code art. VII.134 section 1 mortgage-credit conclusion",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7"
+            ],
+            "missingSources": [
+              "Full eIDAS article 3(12), (27) and amendments, actual VII.134 amendment instruments of 2016, 2017, 2018 and later changes; any implementing signature criteria."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "The archive establishes the quoted historical or version-specific wording, not a complete current validity interval.",
+            "reviewedScope": "Economic Law Code art. VII.134 section 1 mortgage-credit conclusion",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7"
+            ],
+            "missingSources": [
+              "Full eIDAS article 3(12), (27) and amendments, actual VII.134 amendment instruments of 2016, 2017, 2018 and later changes; any implementing signature criteria."
+            ]
+          },
+          "applicability": {
+            "value": "UNKNOWN",
+            "rationale": "The record does not establish application to a specific current actor and fact pattern without the missing scope and temporal verification.",
+            "reviewedScope": "Economic Law Code art. VII.134 section 1 mortgage-credit conclusion",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7"
+            ],
+            "missingSources": [
+              "Full eIDAS article 3(12), (27) and amendments, actual VII.134 amendment instruments of 2016, 2017, 2018 and later changes; any implementing signature criteria."
+            ]
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Several legally distinct predicates are combined in the record.",
+            "reviewedScope": "Economic Law Code art. VII.134 section 1 mortgage-credit conclusion",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "Advisory duplicate search found zero pairs but skipped one bucket; exhaustive semantic uniqueness not established.",
+            "reviewedScope": "Economic Law Code art. VII.134 section 1 mortgage-credit conclusion",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7"
+            ],
+            "missingSources": [
+              "Advisory duplicate search found zero pairs but skipped one bucket; exhaustive semantic uniqueness not established."
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Article VII.134 section 1 also requires specified pre-signature wording, date and exact address for consumer credit with movable purpose subject to withdrawal rights. The record's signing rule is incomplete for these cases. Execution on a durable medium, signature alternatives, delivery of copies, and the lender's disputed-signature burden are distinct requirements. The proposition omits the credit intermediary's copy requirement.",
+            "reviewedScope": "Economic Law Code art. VII.134 section 1 mortgage-credit conclusion",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7"
+            ],
+            "missingSources": [
+              "Full eIDAS article 3(12), (27) and amendments, actual VII.134 amendment instruments of 2016, 2017, 2018 and later changes; any implementing signature criteria."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Sector-specific mortgage-credit formality is not a general legal standard for construction work-order signatures.",
+            "reviewedScope": "Economic Law Code art. VII.134 section 1 mortgage-credit conclusion",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_CONDITION"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "NON_ATOMIC"
+          },
+          {
+            "findingId": "f3",
+            "subcode": "INCORRECT_LEGAL_FORCE"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-51fb1c50-2f4e-43bd-a840-994e2016a668",
+        "propositionDigest": "2bbefd2c53f4e432d90a927e38ebb9f374faff17b95a77a762f78eb9313c2f4b",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01": "2e85b545ac33a24b4d6c681ba9a01021047b8abdcf256e86823bb11d1c76594c",
+          "privacy-act-2018": "8d78c188cfab49accb7a800d35ea83b49b6d5ebb485603e92e9f26adc442f322",
+          "gdpr-2016-679": "6d6a0dd308f05ed0b4659d759e115d57bb20ae4cc0a4dff58863435921b3976f",
+          "economic-law-code-2013": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349",
+          "dpa-dpia-list-2019": "e66a530513dc138e28dfdb83b53fc295bbf3a1a7900481cead810904b4da9af0",
+          "construction-liability-insurance-act-2019": "d91585db2cfbe0d296f59f8080d6fd6bb85593e4cf0569ac2469f1383b3fc829",
+          "walloon-site-coordination-rules-decree-2015-07-16-gazette": "e0182f57ca03f03194af310a764c31bf785e4085cfd023cf46bcf4a447629ed4",
+          "walloon-site-coordination-rules-decree-2015-07-16-fr": "4f0d16b4b36eb8018519b7b777897567c96fdffc76658435d3e1b1358b73b070",
+          "flemish-vlarem-ii-1995-codex-2026-12-13": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5",
+          "flemish-air-quality-decree-2026-10-01": "858513ba4003988290a4206dd54a214e57818ba7515e2e818a4e8ed43723ed0f",
+          "walloon-road-works-decree-2009": "95ff8cdfcbf863a5e355169fa4a37418ebaff69f666347419ff473bc2c2b899b"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-20",
+        "reviewerSession": "chatgpt-20261220-1724-c9e8",
+        "resultReference": "docs/legal-knowledge/review/results/lp-41689cf7f9edf274ad7360f0-INITIAL_REVIEW-chatgpt-20261220-1724-c9e8.json",
+        "resultSha256": "84af7a3e2ad8187979cc5a9625393d63b84482e74eac1138d6c113b7c32ea178",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "The decision requires a controller to conduct a DPIA before automated health-data collection by an active implantable medical device; footnote 2 defines the device. GDPR article 35(4) supplies the delegated list basis and article 35(10) a potential exception. The 2019 decision is an instruction with delegated force, not an Act of Parliament.",
+            "reviewedScope": "DPA Decision AS 01/2019 points 6(3), 8-11 and GDPR art. 35",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-b152b696e2d6fae2ea671dd5",
+              "p-4e36b8bc3e1c39037e415844"
+            ],
+            "missingSources": [
+              "Current published Belgian DPA list, any successor decision and national application of GDPR article 35(10); exact processing scenario."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The assigned text and targeted statutory context support the bounded reading; the remaining material scope, exception or temporal dependencies are listed.",
+            "reviewedScope": "DPA Decision AS 01/2019 points 6(3), 8-11 and GDPR art. 35",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-b152b696e2d6fae2ea671dd5",
+              "p-4e36b8bc3e1c39037e415844"
+            ],
+            "missingSources": [
+              "Current published Belgian DPA list, any successor decision and national application of GDPR article 35(10); exact processing scenario."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The archived target text is corroborated by the reviewed material, but the identified current-source and dependency gaps remain.",
+            "reviewedScope": "DPA Decision AS 01/2019 points 6(3), 8-11 and GDPR art. 35",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-b152b696e2d6fae2ea671dd5",
+              "p-4e36b8bc3e1c39037e415844"
+            ],
+            "missingSources": [
+              "Current published Belgian DPA list, any successor decision and national application of GDPR article 35(10); exact processing scenario."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "The archive establishes the quoted historical or version-specific wording, not a complete current validity interval.",
+            "reviewedScope": "DPA Decision AS 01/2019 points 6(3), 8-11 and GDPR art. 35",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-b152b696e2d6fae2ea671dd5",
+              "p-4e36b8bc3e1c39037e415844"
+            ],
+            "missingSources": [
+              "Current published Belgian DPA list, any successor decision and national application of GDPR article 35(10); exact processing scenario."
+            ]
+          },
+          "applicability": {
+            "value": "UNKNOWN",
+            "rationale": "The record does not establish application to a specific current actor and fact pattern without the missing scope and temporal verification.",
+            "reviewedScope": "DPA Decision AS 01/2019 points 6(3), 8-11 and GDPR art. 35",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-b152b696e2d6fae2ea671dd5",
+              "p-4e36b8bc3e1c39037e415844"
+            ],
+            "missingSources": [
+              "Current published Belgian DPA list, any successor decision and national application of GDPR article 35(10); exact processing scenario."
+            ]
+          },
+          "atomicity": {
+            "value": "ATOMIC",
+            "rationale": "The central claim is a single bounded obligation, deadline, permission or ceiling; adjacent context does not create another asserted duty.",
+            "reviewedScope": "DPA Decision AS 01/2019 points 6(3), 8-11 and GDPR art. 35",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-b152b696e2d6fae2ea671dd5",
+              "p-4e36b8bc3e1c39037e415844"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "Advisory duplicate search found zero pairs but skipped one bucket; exhaustive semantic uniqueness not established.",
+            "reviewedScope": "DPA Decision AS 01/2019 points 6(3), 8-11 and GDPR art. 35",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-b152b696e2d6fae2ea671dd5",
+              "p-4e36b8bc3e1c39037e415844"
+            ],
+            "missingSources": [
+              "Advisory duplicate search found zero pairs but skipped one bucket; exhaustive semantic uniqueness not established."
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "GDPR article 35(10) can disapply paragraphs 1-7 for certain legally regulated processing already covered by a legislative impact assessment unless the Member State requires another assessment. The interaction with the Belgian list must be verified, not assumed away.",
+            "reviewedScope": "DPA Decision AS 01/2019 points 6(3), 8-11 and GDPR art. 35",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-b152b696e2d6fae2ea671dd5",
+              "p-4e36b8bc3e1c39037e415844"
+            ],
+            "missingSources": [
+              "Current published Belgian DPA list, any successor decision and national application of GDPR article 35(10); exact processing scenario."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "INDIRECT",
+            "rationale": "Highly specialized health-data processing; not a routine construction attendance or safety feature.",
+            "reviewedScope": "DPA Decision AS 01/2019 points 6(3), 8-11 and GDPR art. 35",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-b152b696e2d6fae2ea671dd5",
+              "p-4e36b8bc3e1c39037e415844"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_EXCEPTION"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "INCORRECT_LEGAL_FORCE"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-69ff8703-6f35-467e-831f-accd937bb11b",
+        "propositionDigest": "49ea35bff308a3d69cf71ac668dbdd0ebe144f8e53b90f0a6f96a4ac1b8399cf",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01": "2e85b545ac33a24b4d6c681ba9a01021047b8abdcf256e86823bb11d1c76594c",
+          "privacy-act-2018": "8d78c188cfab49accb7a800d35ea83b49b6d5ebb485603e92e9f26adc442f322",
+          "gdpr-2016-679": "6d6a0dd308f05ed0b4659d759e115d57bb20ae4cc0a4dff58863435921b3976f",
+          "economic-law-code-2013": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349",
+          "dpa-dpia-list-2019": "e66a530513dc138e28dfdb83b53fc295bbf3a1a7900481cead810904b4da9af0",
+          "construction-liability-insurance-act-2019": "d91585db2cfbe0d296f59f8080d6fd6bb85593e4cf0569ac2469f1383b3fc829",
+          "walloon-site-coordination-rules-decree-2015-07-16-gazette": "e0182f57ca03f03194af310a764c31bf785e4085cfd023cf46bcf4a447629ed4",
+          "walloon-site-coordination-rules-decree-2015-07-16-fr": "4f0d16b4b36eb8018519b7b777897567c96fdffc76658435d3e1b1358b73b070",
+          "flemish-vlarem-ii-1995-codex-2026-12-13": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5",
+          "flemish-air-quality-decree-2026-10-01": "858513ba4003988290a4206dd54a214e57818ba7515e2e818a4e8ed43723ed0f",
+          "walloon-road-works-decree-2009": "95ff8cdfcbf863a5e355169fa4a37418ebaff69f666347419ff473bc2c2b899b"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-20",
+        "reviewerSession": "chatgpt-20261220-1724-c9e8",
+        "resultReference": "docs/legal-knowledge/review/results/lp-41689cf7f9edf274ad7360f0-INITIAL_REVIEW-chatgpt-20261220-1724-c9e8.json",
+        "resultSha256": "84af7a3e2ad8187979cc5a9625393d63b84482e74eac1138d6c113b7c32ea178",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "The statutory wording supports registered notice at latest 15 days before cancellation, with simultaneous date communication, including the EEA insurer provision. Actor scope follows art. 2; current Council identity remains to be verified.",
+            "reviewedScope": "Construction professional liability insurance act arts. 2 and 13 sections 1-2",
+            "evidenceRefs": [
+              "e1",
+              "p-70697d083d4a9c116082506a"
+            ],
+            "missingSources": [
+              "Current surveyor professional-body statute and transitional provisions, 2019 Act article 13 amendment history and insurance scope/implementing instruments."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The assigned text and targeted statutory context support the bounded reading; the remaining material scope, exception or temporal dependencies are listed.",
+            "reviewedScope": "Construction professional liability insurance act arts. 2 and 13 sections 1-2",
+            "evidenceRefs": [
+              "e1",
+              "p-70697d083d4a9c116082506a"
+            ],
+            "missingSources": [
+              "Current surveyor professional-body statute and transitional provisions, 2019 Act article 13 amendment history and insurance scope/implementing instruments."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The archived target text is corroborated by the reviewed material, but the identified current-source and dependency gaps remain.",
+            "reviewedScope": "Construction professional liability insurance act arts. 2 and 13 sections 1-2",
+            "evidenceRefs": [
+              "e1",
+              "p-70697d083d4a9c116082506a"
+            ],
+            "missingSources": [
+              "Current surveyor professional-body statute and transitional provisions, 2019 Act article 13 amendment history and insurance scope/implementing instruments."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "The archive establishes the quoted historical or version-specific wording, not a complete current validity interval.",
+            "reviewedScope": "Construction professional liability insurance act arts. 2 and 13 sections 1-2",
+            "evidenceRefs": [
+              "e1",
+              "p-70697d083d4a9c116082506a"
+            ],
+            "missingSources": [
+              "Current surveyor professional-body statute and transitional provisions, 2019 Act article 13 amendment history and insurance scope/implementing instruments."
+            ]
+          },
+          "applicability": {
+            "value": "UNKNOWN",
+            "rationale": "The record does not establish application to a specific current actor and fact pattern without the missing scope and temporal verification.",
+            "reviewedScope": "Construction professional liability insurance act arts. 2 and 13 sections 1-2",
+            "evidenceRefs": [
+              "e1",
+              "p-70697d083d4a9c116082506a"
+            ],
+            "missingSources": [
+              "Current surveyor professional-body statute and transitional provisions, 2019 Act article 13 amendment history and insurance scope/implementing instruments."
+            ]
+          },
+          "atomicity": {
+            "value": "ATOMIC",
+            "rationale": "The central claim is a single bounded obligation, deadline, permission or ceiling; adjacent context does not create another asserted duty.",
+            "reviewedScope": "Construction professional liability insurance act arts. 2 and 13 sections 1-2",
+            "evidenceRefs": [
+              "e1",
+              "p-70697d083d4a9c116082506a"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "Advisory duplicate search found zero pairs but skipped one bucket; exhaustive semantic uniqueness not established.",
+            "reviewedScope": "Construction professional liability insurance act arts. 2 and 13 sections 1-2",
+            "evidenceRefs": [
+              "e1",
+              "p-70697d083d4a9c116082506a"
+            ],
+            "missingSources": [
+              "Advisory duplicate search found zero pairs but skipped one bucket; exhaustive semantic uniqueness not established."
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Article 2 confines the surveyor definition to authorized natural or legal persons providing intellectual services for immovable works performed in Belgium. The cancellation obligation concerns insurance within this statutory regime, not every surveyor policy.",
+            "reviewedScope": "Construction professional liability insurance act arts. 2 and 13 sections 1-2",
+            "evidenceRefs": [
+              "e1",
+              "p-70697d083d4a9c116082506a"
+            ],
+            "missingSources": [
+              "Current surveyor professional-body statute and transitional provisions, 2019 Act article 13 amendment history and insurance scope/implementing instruments."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONDITIONAL",
+            "rationale": "Relevant to covered surveyors and their insurers, not ordinary construction execution contractors.",
+            "reviewedScope": "Construction professional liability insurance act arts. 2 and 13 sections 1-2",
+            "evidenceRefs": [
+              "e1",
+              "p-70697d083d4a9c116082506a"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "INCORRECT_SCOPE"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "INCORRECT_LEGAL_FORCE"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-72120cff-50ba-4c97-a3db-e06d2dbf26e0",
+        "propositionDigest": "b7db074843dc6f25f4899ee60a1b262ec185982b0c71bd6f965bc24982d06f9b",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01": "2e85b545ac33a24b4d6c681ba9a01021047b8abdcf256e86823bb11d1c76594c",
+          "privacy-act-2018": "8d78c188cfab49accb7a800d35ea83b49b6d5ebb485603e92e9f26adc442f322",
+          "gdpr-2016-679": "6d6a0dd308f05ed0b4659d759e115d57bb20ae4cc0a4dff58863435921b3976f",
+          "economic-law-code-2013": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349",
+          "dpa-dpia-list-2019": "e66a530513dc138e28dfdb83b53fc295bbf3a1a7900481cead810904b4da9af0",
+          "construction-liability-insurance-act-2019": "d91585db2cfbe0d296f59f8080d6fd6bb85593e4cf0569ac2469f1383b3fc829",
+          "walloon-site-coordination-rules-decree-2015-07-16-gazette": "e0182f57ca03f03194af310a764c31bf785e4085cfd023cf46bcf4a447629ed4",
+          "walloon-site-coordination-rules-decree-2015-07-16-fr": "4f0d16b4b36eb8018519b7b777897567c96fdffc76658435d3e1b1358b73b070",
+          "flemish-vlarem-ii-1995-codex-2026-12-13": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5",
+          "flemish-air-quality-decree-2026-10-01": "858513ba4003988290a4206dd54a214e57818ba7515e2e818a4e8ed43723ed0f",
+          "walloon-road-works-decree-2009": "95ff8cdfcbf863a5e355169fa4a37418ebaff69f666347419ff473bc2c2b899b"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-20",
+        "reviewerSession": "chatgpt-20261220-1724-c9e8",
+        "resultReference": "docs/legal-knowledge/review/results/lp-41689cf7f9edf274ad7360f0-INITIAL_REVIEW-chatgpt-20261220-1724-c9e8.json",
+        "resultSha256": "84af7a3e2ad8187979cc5a9625393d63b84482e74eac1138d6c113b7c32ea178",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "The three-month period begins on receipt of the infringement report, and expiry triggers a decision whether to start proceedings, not automatic imposition of a fine. Article 19/1 restricts the enforcement scope to architects. The Economic Law Code confirms designated officials and mutually exclusive enforcement paths.",
+            "reviewedScope": "Construction liability insurance act arts. 2, 19/1-19/3 and Economic Law Code arts. XV.60/1-5",
+            "evidenceRefs": [
+              "e1",
+              "p-70697d083d4a9c116082506a",
+              "p-930741533bd6ba46e7f159bc",
+              "p-19e047d615b7fea1e5bb511d"
+            ],
+            "missingSources": [
+              "Current article 19/2 and XV.60/1-5 amendment chain, criminal-procedure arts. 216bis and 216ter after the 2026 criminal-law changes, appointment instruments."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The assigned text and targeted statutory context support the bounded reading; the remaining material scope, exception or temporal dependencies are listed.",
+            "reviewedScope": "Construction liability insurance act arts. 2, 19/1-19/3 and Economic Law Code arts. XV.60/1-5",
+            "evidenceRefs": [
+              "e1",
+              "p-70697d083d4a9c116082506a",
+              "p-930741533bd6ba46e7f159bc",
+              "p-19e047d615b7fea1e5bb511d"
+            ],
+            "missingSources": [
+              "Current article 19/2 and XV.60/1-5 amendment chain, criminal-procedure arts. 216bis and 216ter after the 2026 criminal-law changes, appointment instruments."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The archived target text is corroborated by the reviewed material, but the identified current-source and dependency gaps remain.",
+            "reviewedScope": "Construction liability insurance act arts. 2, 19/1-19/3 and Economic Law Code arts. XV.60/1-5",
+            "evidenceRefs": [
+              "e1",
+              "p-70697d083d4a9c116082506a",
+              "p-930741533bd6ba46e7f159bc",
+              "p-19e047d615b7fea1e5bb511d"
+            ],
+            "missingSources": [
+              "Current article 19/2 and XV.60/1-5 amendment chain, criminal-procedure arts. 216bis and 216ter after the 2026 criminal-law changes, appointment instruments."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "The archive establishes the quoted historical or version-specific wording, not a complete current validity interval.",
+            "reviewedScope": "Construction liability insurance act arts. 2, 19/1-19/3 and Economic Law Code arts. XV.60/1-5",
+            "evidenceRefs": [
+              "e1",
+              "p-70697d083d4a9c116082506a",
+              "p-930741533bd6ba46e7f159bc",
+              "p-19e047d615b7fea1e5bb511d"
+            ],
+            "missingSources": [
+              "Current article 19/2 and XV.60/1-5 amendment chain, criminal-procedure arts. 216bis and 216ter after the 2026 criminal-law changes, appointment instruments."
+            ]
+          },
+          "applicability": {
+            "value": "UNKNOWN",
+            "rationale": "The record does not establish application to a specific current actor and fact pattern without the missing scope and temporal verification.",
+            "reviewedScope": "Construction liability insurance act arts. 2, 19/1-19/3 and Economic Law Code arts. XV.60/1-5",
+            "evidenceRefs": [
+              "e1",
+              "p-70697d083d4a9c116082506a",
+              "p-930741533bd6ba46e7f159bc",
+              "p-19e047d615b7fea1e5bb511d"
+            ],
+            "missingSources": [
+              "Current article 19/2 and XV.60/1-5 amendment chain, criminal-procedure arts. 216bis and 216ter after the 2026 criminal-law changes, appointment instruments."
+            ]
+          },
+          "atomicity": {
+            "value": "ATOMIC",
+            "rationale": "The central claim is a single bounded obligation, deadline, permission or ceiling; adjacent context does not create another asserted duty.",
+            "reviewedScope": "Construction liability insurance act arts. 2, 19/1-19/3 and Economic Law Code arts. XV.60/1-5",
+            "evidenceRefs": [
+              "e1",
+              "p-70697d083d4a9c116082506a",
+              "p-930741533bd6ba46e7f159bc",
+              "p-19e047d615b7fea1e5bb511d"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "Advisory duplicate search found zero pairs but skipped one bucket; exhaustive semantic uniqueness not established.",
+            "reviewedScope": "Construction liability insurance act arts. 2, 19/1-19/3 and Economic Law Code arts. XV.60/1-5",
+            "evidenceRefs": [
+              "e1",
+              "p-70697d083d4a9c116082506a",
+              "p-930741533bd6ba46e7f159bc",
+              "p-19e047d615b7fea1e5bb511d"
+            ],
+            "missingSources": [
+              "Advisory duplicate search found zero pairs but skipped one bucket; exhaustive semantic uniqueness not established."
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Article 19/1 explicitly concerns infringements by architects of this Act and its implementing decrees. The generic professional-insurance title and conditions do not bind the architect-specific enforcement scope. The other triggers are prosecutor declining criminal proceedings, settlement or criminal mediation. Article XV.60/3 excludes an administrative fine when criminal prosecution, settlement or mediation occurs; XV.60/4 identifies designated Economic Inspection officials. Preserve the alternatives and exclusion.",
+            "reviewedScope": "Construction liability insurance act arts. 2, 19/1-19/3 and Economic Law Code arts. XV.60/1-5",
+            "evidenceRefs": [
+              "e1",
+              "p-70697d083d4a9c116082506a",
+              "p-930741533bd6ba46e7f159bc",
+              "p-19e047d615b7fea1e5bb511d"
+            ],
+            "missingSources": [
+              "Current article 19/2 and XV.60/1-5 amendment chain, criminal-procedure arts. 216bis and 216ter after the 2026 criminal-law changes, appointment instruments."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Architect enforcement context, not a general employer compliance deadline.",
+            "reviewedScope": "Construction liability insurance act arts. 2, 19/1-19/3 and Economic Law Code arts. XV.60/1-5",
+            "evidenceRefs": [
+              "e1",
+              "p-70697d083d4a9c116082506a",
+              "p-930741533bd6ba46e7f159bc",
+              "p-19e047d615b7fea1e5bb511d"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "INCORRECT_SCOPE"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "MISSING_CONDITION"
+          },
+          {
+            "findingId": "f3",
+            "subcode": "INCORRECT_LEGAL_FORCE"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-84de28ce-e750-4067-979b-662591f31b3c",
+        "propositionDigest": "b911992e4bbc44f371d3148789d26f6264b1bbfc273b7ed8e1422feb4baef16b",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01": "2e85b545ac33a24b4d6c681ba9a01021047b8abdcf256e86823bb11d1c76594c",
+          "privacy-act-2018": "8d78c188cfab49accb7a800d35ea83b49b6d5ebb485603e92e9f26adc442f322",
+          "gdpr-2016-679": "6d6a0dd308f05ed0b4659d759e115d57bb20ae4cc0a4dff58863435921b3976f",
+          "economic-law-code-2013": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349",
+          "dpa-dpia-list-2019": "e66a530513dc138e28dfdb83b53fc295bbf3a1a7900481cead810904b4da9af0",
+          "construction-liability-insurance-act-2019": "d91585db2cfbe0d296f59f8080d6fd6bb85593e4cf0569ac2469f1383b3fc829",
+          "walloon-site-coordination-rules-decree-2015-07-16-gazette": "e0182f57ca03f03194af310a764c31bf785e4085cfd023cf46bcf4a447629ed4",
+          "walloon-site-coordination-rules-decree-2015-07-16-fr": "4f0d16b4b36eb8018519b7b777897567c96fdffc76658435d3e1b1358b73b070",
+          "flemish-vlarem-ii-1995-codex-2026-12-13": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5",
+          "flemish-air-quality-decree-2026-10-01": "858513ba4003988290a4206dd54a214e57818ba7515e2e818a4e8ed43723ed0f",
+          "walloon-road-works-decree-2009": "95ff8cdfcbf863a5e355169fa4a37418ebaff69f666347419ff473bc2c2b899b"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-20",
+        "reviewerSession": "chatgpt-20261220-1724-c9e8",
+        "resultReference": "docs/legal-knowledge/review/results/lp-41689cf7f9edf274ad7360f0-INITIAL_REVIEW-chatgpt-20261220-1724-c9e8.json",
+        "resultSha256": "84af7a3e2ad8187979cc5a9625393d63b84482e74eac1138d6c113b7c32ea178",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "Article 13 section 3 explicitly requires the contact details of the body consulted on insurance compliance; article 14 separately requires insurer name/enterprise number and policy number. The rule is a bounded contract-content requirement, not a complete contract checklist.",
+            "reviewedScope": "Construction professional liability insurance act arts. 2, 13 section 3 and 14",
+            "evidenceRefs": [
+              "e1",
+              "p-70697d083d4a9c116082506a"
+            ],
+            "missingSources": [
+              "Current surveyor professional-body statute, transitional rules and article 13 amendment chain; implementing instruments."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The assigned text and targeted statutory context support the bounded reading; the remaining material scope, exception or temporal dependencies are listed.",
+            "reviewedScope": "Construction professional liability insurance act arts. 2, 13 section 3 and 14",
+            "evidenceRefs": [
+              "e1",
+              "p-70697d083d4a9c116082506a"
+            ],
+            "missingSources": [
+              "Current surveyor professional-body statute, transitional rules and article 13 amendment chain; implementing instruments."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The archived target text is corroborated by the reviewed material, but the identified current-source and dependency gaps remain.",
+            "reviewedScope": "Construction professional liability insurance act arts. 2, 13 section 3 and 14",
+            "evidenceRefs": [
+              "e1",
+              "p-70697d083d4a9c116082506a"
+            ],
+            "missingSources": [
+              "Current surveyor professional-body statute, transitional rules and article 13 amendment chain; implementing instruments."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "The archive establishes the quoted historical or version-specific wording, not a complete current validity interval.",
+            "reviewedScope": "Construction professional liability insurance act arts. 2, 13 section 3 and 14",
+            "evidenceRefs": [
+              "e1",
+              "p-70697d083d4a9c116082506a"
+            ],
+            "missingSources": [
+              "Current surveyor professional-body statute, transitional rules and article 13 amendment chain; implementing instruments."
+            ]
+          },
+          "applicability": {
+            "value": "UNKNOWN",
+            "rationale": "The record does not establish application to a specific current actor and fact pattern without the missing scope and temporal verification.",
+            "reviewedScope": "Construction professional liability insurance act arts. 2, 13 section 3 and 14",
+            "evidenceRefs": [
+              "e1",
+              "p-70697d083d4a9c116082506a"
+            ],
+            "missingSources": [
+              "Current surveyor professional-body statute, transitional rules and article 13 amendment chain; implementing instruments."
+            ]
+          },
+          "atomicity": {
+            "value": "ATOMIC",
+            "rationale": "The central claim is a single bounded obligation, deadline, permission or ceiling; adjacent context does not create another asserted duty.",
+            "reviewedScope": "Construction professional liability insurance act arts. 2, 13 section 3 and 14",
+            "evidenceRefs": [
+              "e1",
+              "p-70697d083d4a9c116082506a"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "Advisory duplicate search found zero pairs but skipped one bucket; exhaustive semantic uniqueness not established.",
+            "reviewedScope": "Construction professional liability insurance act arts. 2, 13 section 3 and 14",
+            "evidenceRefs": [
+              "e1",
+              "p-70697d083d4a9c116082506a"
+            ],
+            "missingSources": [
+              "Advisory duplicate search found zero pairs but skipped one bucket; exhaustive semantic uniqueness not established."
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The duty applies to agreements for authorized surveyor-expert intellectual services for immovable works performed in Belgium, as defined in article 2, not unrestricted services agreements.",
+            "reviewedScope": "Construction professional liability insurance act arts. 2, 13 section 3 and 14",
+            "evidenceRefs": [
+              "e1",
+              "p-70697d083d4a9c116082506a"
+            ],
+            "missingSources": [
+              "Current surveyor professional-body statute, transitional rules and article 13 amendment chain; implementing instruments."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONDITIONAL",
+            "rationale": "Relevant to covered surveyor service contracts; distinct from execution-contract insurance requirements.",
+            "reviewedScope": "Construction professional liability insurance act arts. 2, 13 section 3 and 14",
+            "evidenceRefs": [
+              "e1",
+              "p-70697d083d4a9c116082506a"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "INCORRECT_SCOPE"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "INCORRECT_LEGAL_FORCE"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-8f886b24-61e7-48f6-8c7c-441b7dc1f548",
+        "propositionDigest": "6e34e3ab30a689c25098f86a7aab799ef87f127d74f5fbc5f1559ee683199576",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01": "2e85b545ac33a24b4d6c681ba9a01021047b8abdcf256e86823bb11d1c76594c",
+          "privacy-act-2018": "8d78c188cfab49accb7a800d35ea83b49b6d5ebb485603e92e9f26adc442f322",
+          "gdpr-2016-679": "6d6a0dd308f05ed0b4659d759e115d57bb20ae4cc0a4dff58863435921b3976f",
+          "economic-law-code-2013": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349",
+          "dpa-dpia-list-2019": "e66a530513dc138e28dfdb83b53fc295bbf3a1a7900481cead810904b4da9af0",
+          "construction-liability-insurance-act-2019": "d91585db2cfbe0d296f59f8080d6fd6bb85593e4cf0569ac2469f1383b3fc829",
+          "walloon-site-coordination-rules-decree-2015-07-16-gazette": "e0182f57ca03f03194af310a764c31bf785e4085cfd023cf46bcf4a447629ed4",
+          "walloon-site-coordination-rules-decree-2015-07-16-fr": "4f0d16b4b36eb8018519b7b777897567c96fdffc76658435d3e1b1358b73b070",
+          "flemish-vlarem-ii-1995-codex-2026-12-13": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5",
+          "flemish-air-quality-decree-2026-10-01": "858513ba4003988290a4206dd54a214e57818ba7515e2e818a4e8ed43723ed0f",
+          "walloon-road-works-decree-2009": "95ff8cdfcbf863a5e355169fa4a37418ebaff69f666347419ff473bc2c2b899b"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-20",
+        "reviewerSession": "chatgpt-20261220-1724-c9e8",
+        "resultReference": "docs/legal-knowledge/review/results/lp-41689cf7f9edf274ad7360f0-INITIAL_REVIEW-chatgpt-20261220-1724-c9e8.json",
+        "resultSha256": "84af7a3e2ad8187979cc5a9625393d63b84482e74eac1138d6c113b7c32ea178",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "Article 11 section 3 expressly binds insurers offering operating and construction professional civil liability insurance jointly and severally for bureau-tariffed risks; no direct payment duty on ordinary construction firms follows. Article 10 and the conditional ministerial calculation procedure delimit the rule.",
+            "reviewedScope": "Construction professional liability insurance act arts. 2, 10 and 11 section 3",
+            "evidenceRefs": [
+              "e1",
+              "p-70697d083d4a9c116082506a"
+            ],
+            "missingSources": [
+              "Applicable Royal and ministerial decrees governing the bureau/fund, actual recognition or establishment status, current statutory amendment chain."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The assigned text and targeted statutory context support the bounded reading; the remaining material scope, exception or temporal dependencies are listed.",
+            "reviewedScope": "Construction professional liability insurance act arts. 2, 10 and 11 section 3",
+            "evidenceRefs": [
+              "e1",
+              "p-70697d083d4a9c116082506a"
+            ],
+            "missingSources": [
+              "Applicable Royal and ministerial decrees governing the bureau/fund, actual recognition or establishment status, current statutory amendment chain."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The archived target text is corroborated by the reviewed material, but the identified current-source and dependency gaps remain.",
+            "reviewedScope": "Construction professional liability insurance act arts. 2, 10 and 11 section 3",
+            "evidenceRefs": [
+              "e1",
+              "p-70697d083d4a9c116082506a"
+            ],
+            "missingSources": [
+              "Applicable Royal and ministerial decrees governing the bureau/fund, actual recognition or establishment status, current statutory amendment chain."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "The archive establishes the quoted historical or version-specific wording, not a complete current validity interval.",
+            "reviewedScope": "Construction professional liability insurance act arts. 2, 10 and 11 section 3",
+            "evidenceRefs": [
+              "e1",
+              "p-70697d083d4a9c116082506a"
+            ],
+            "missingSources": [
+              "Applicable Royal and ministerial decrees governing the bureau/fund, actual recognition or establishment status, current statutory amendment chain."
+            ]
+          },
+          "applicability": {
+            "value": "UNKNOWN",
+            "rationale": "The record does not establish application to a specific current actor and fact pattern without the missing scope and temporal verification.",
+            "reviewedScope": "Construction professional liability insurance act arts. 2, 10 and 11 section 3",
+            "evidenceRefs": [
+              "e1",
+              "p-70697d083d4a9c116082506a"
+            ],
+            "missingSources": [
+              "Applicable Royal and ministerial decrees governing the bureau/fund, actual recognition or establishment status, current statutory amendment chain."
+            ]
+          },
+          "atomicity": {
+            "value": "ATOMIC",
+            "rationale": "The central claim is a single bounded obligation, deadline, permission or ceiling; adjacent context does not create another asserted duty.",
+            "reviewedScope": "Construction professional liability insurance act arts. 2, 10 and 11 section 3",
+            "evidenceRefs": [
+              "e1",
+              "p-70697d083d4a9c116082506a"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "Advisory duplicate search found zero pairs but skipped one bucket; exhaustive semantic uniqueness not established.",
+            "reviewedScope": "Construction professional liability insurance act arts. 2, 10 and 11 section 3",
+            "evidenceRefs": [
+              "e1",
+              "p-70697d083d4a9c116082506a"
+            ],
+            "missingSources": [
+              "Advisory duplicate search found zero pairs but skipped one bucket; exhaustive semantic uniqueness not established."
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The Dutch term hoofdelijk gehouden means joint and several liability, not merely a joint contribution. Preserve liability for the full contribution under the relevant legal regime. Article 10 applies to bureau-tariffed risks, with an application following at least three refusals and possible additional conditions; article 11 section 3 separately provides ministerial calculation rules if the minister establishes the fund.",
+            "reviewedScope": "Construction professional liability insurance act arts. 2, 10 and 11 section 3",
+            "evidenceRefs": [
+              "e1",
+              "p-70697d083d4a9c116082506a"
+            ],
+            "missingSources": [
+              "Applicable Royal and ministerial decrees governing the bureau/fund, actual recognition or establishment status, current statutory amendment chain."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "An insurer-side funding mechanism, not a contractor contribution obligation.",
+            "reviewedScope": "Construction professional liability insurance act arts. 2, 10 and 11 section 3",
+            "evidenceRefs": [
+              "e1",
+              "p-70697d083d4a9c116082506a"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "INCORRECT_INTERPRETATION"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "MISSING_CONDITION"
+          },
+          {
+            "findingId": "f3",
+            "subcode": "INCORRECT_LEGAL_FORCE"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-ed3839c4-8dd3-45a6-b4f3-534907370e31",
+        "propositionDigest": "e34b920f52373c529c4fdbbfd90ad9ebe6f6a0cbfd0d497c991e0741e7dca548",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01": "2e85b545ac33a24b4d6c681ba9a01021047b8abdcf256e86823bb11d1c76594c",
+          "privacy-act-2018": "8d78c188cfab49accb7a800d35ea83b49b6d5ebb485603e92e9f26adc442f322",
+          "gdpr-2016-679": "6d6a0dd308f05ed0b4659d759e115d57bb20ae4cc0a4dff58863435921b3976f",
+          "economic-law-code-2013": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349",
+          "dpa-dpia-list-2019": "e66a530513dc138e28dfdb83b53fc295bbf3a1a7900481cead810904b4da9af0",
+          "construction-liability-insurance-act-2019": "d91585db2cfbe0d296f59f8080d6fd6bb85593e4cf0569ac2469f1383b3fc829",
+          "walloon-site-coordination-rules-decree-2015-07-16-gazette": "e0182f57ca03f03194af310a764c31bf785e4085cfd023cf46bcf4a447629ed4",
+          "walloon-site-coordination-rules-decree-2015-07-16-fr": "4f0d16b4b36eb8018519b7b777897567c96fdffc76658435d3e1b1358b73b070",
+          "flemish-vlarem-ii-1995-codex-2026-12-13": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5",
+          "flemish-air-quality-decree-2026-10-01": "858513ba4003988290a4206dd54a214e57818ba7515e2e818a4e8ed43723ed0f",
+          "walloon-road-works-decree-2009": "95ff8cdfcbf863a5e355169fa4a37418ebaff69f666347419ff473bc2c2b899b"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-20",
+        "reviewerSession": "chatgpt-20261220-1724-c9e8",
+        "resultReference": "docs/legal-knowledge/review/results/lp-41689cf7f9edf274ad7360f0-INITIAL_REVIEW-chatgpt-20261220-1724-c9e8.json",
+        "resultSha256": "84af7a3e2ad8187979cc5a9625393d63b84482e74eac1138d6c113b7c32ea178",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "The archive supports a discretionary architect settlement offer and a ceiling of the maximum criminal fine plus statutory surcharges. The search result for XV.61 corroborates the ceiling and voluntary-payment mechanism, but only an excerpt was read and it is not asserted as a fully reviewed passage.",
+            "reviewedScope": "Construction liability insurance act art. 19 and 19/1; Economic Law Code arts. XV.30, XV.61",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-70697d083d4a9c116082506a",
+              "p-eb294d0a7565348bd459bcb2"
+            ],
+            "missingSources": [
+              "Full Economic Law Code article XV.61 (search excerpt only), architect-specific underlying penalty and current criminal surcharge provisions, applicable payment/collection implementing instruments."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The assigned text and targeted statutory context support the bounded reading; the remaining material scope, exception or temporal dependencies are listed.",
+            "reviewedScope": "Construction liability insurance act art. 19 and 19/1; Economic Law Code arts. XV.30, XV.61",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-70697d083d4a9c116082506a",
+              "p-eb294d0a7565348bd459bcb2"
+            ],
+            "missingSources": [
+              "Full Economic Law Code article XV.61 (search excerpt only), architect-specific underlying penalty and current criminal surcharge provisions, applicable payment/collection implementing instruments."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The archived target text is corroborated by the reviewed material, but the identified current-source and dependency gaps remain.",
+            "reviewedScope": "Construction liability insurance act art. 19 and 19/1; Economic Law Code arts. XV.30, XV.61",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-70697d083d4a9c116082506a",
+              "p-eb294d0a7565348bd459bcb2"
+            ],
+            "missingSources": [
+              "Full Economic Law Code article XV.61 (search excerpt only), architect-specific underlying penalty and current criminal surcharge provisions, applicable payment/collection implementing instruments."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "The archive establishes the quoted historical or version-specific wording, not a complete current validity interval.",
+            "reviewedScope": "Construction liability insurance act art. 19 and 19/1; Economic Law Code arts. XV.30, XV.61",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-70697d083d4a9c116082506a",
+              "p-eb294d0a7565348bd459bcb2"
+            ],
+            "missingSources": [
+              "Full Economic Law Code article XV.61 (search excerpt only), architect-specific underlying penalty and current criminal surcharge provisions, applicable payment/collection implementing instruments."
+            ]
+          },
+          "applicability": {
+            "value": "UNKNOWN",
+            "rationale": "The record does not establish application to a specific current actor and fact pattern without the missing scope and temporal verification.",
+            "reviewedScope": "Construction liability insurance act art. 19 and 19/1; Economic Law Code arts. XV.30, XV.61",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-70697d083d4a9c116082506a",
+              "p-eb294d0a7565348bd459bcb2"
+            ],
+            "missingSources": [
+              "Full Economic Law Code article XV.61 (search excerpt only), architect-specific underlying penalty and current criminal surcharge provisions, applicable payment/collection implementing instruments."
+            ]
+          },
+          "atomicity": {
+            "value": "ATOMIC",
+            "rationale": "The central claim is a single bounded obligation, deadline, permission or ceiling; adjacent context does not create another asserted duty.",
+            "reviewedScope": "Construction liability insurance act art. 19 and 19/1; Economic Law Code arts. XV.30, XV.61",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-70697d083d4a9c116082506a",
+              "p-eb294d0a7565348bd459bcb2"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "Advisory duplicate search found zero pairs but skipped one bucket; exhaustive semantic uniqueness not established.",
+            "reviewedScope": "Construction liability insurance act art. 19 and 19/1; Economic Law Code arts. XV.30, XV.61",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-70697d083d4a9c116082506a",
+              "p-eb294d0a7565348bd459bcb2"
+            ],
+            "missingSources": [
+              "Advisory duplicate search found zero pairs but skipped one bucket; exhaustive semantic uniqueness not established."
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The power relates to architect infringements of this Act and implementing decrees under article 19/1. Economic Law Code article XV.30 bars the transaction procedure following a provisional closure decision where applicable; applicability of that general provision must be resolved rather than imply an unconditional settlement option. The ceiling is the maximum criminal fine for the established infringement plus surcharges, not a fixed fine. Article 19 also delegates payment and collection methods to the King, and full article XV.61 and the applicable fine/surcharge provisions require verification.",
+            "reviewedScope": "Construction liability insurance act art. 19 and 19/1; Economic Law Code arts. XV.30, XV.61",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-70697d083d4a9c116082506a",
+              "p-eb294d0a7565348bd459bcb2"
+            ],
+            "missingSources": [
+              "Full Economic Law Code article XV.61 (search excerpt only), architect-specific underlying penalty and current criminal surcharge provisions, applicable payment/collection implementing instruments."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Architect-specific enforcement and settlement limits, not general construction company liability.",
+            "reviewedScope": "Construction liability insurance act art. 19 and 19/1; Economic Law Code arts. XV.30, XV.61",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-70697d083d4a9c116082506a",
+              "p-eb294d0a7565348bd459bcb2"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_CONDITION"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "MISSING_CONTEXT"
+          },
+          {
+            "findingId": "f3",
+            "subcode": "INCORRECT_LEGAL_FORCE"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-fb36561a-db60-4f6e-a37c-6223d45f0275",
+        "propositionDigest": "d10757beb1191a07b240c08fcba61191d1f08f91fca7cc6085b494a83c2efa8d",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01": "2e85b545ac33a24b4d6c681ba9a01021047b8abdcf256e86823bb11d1c76594c",
+          "privacy-act-2018": "8d78c188cfab49accb7a800d35ea83b49b6d5ebb485603e92e9f26adc442f322",
+          "gdpr-2016-679": "6d6a0dd308f05ed0b4659d759e115d57bb20ae4cc0a4dff58863435921b3976f",
+          "economic-law-code-2013": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349",
+          "dpa-dpia-list-2019": "e66a530513dc138e28dfdb83b53fc295bbf3a1a7900481cead810904b4da9af0",
+          "construction-liability-insurance-act-2019": "d91585db2cfbe0d296f59f8080d6fd6bb85593e4cf0569ac2469f1383b3fc829",
+          "walloon-site-coordination-rules-decree-2015-07-16-gazette": "e0182f57ca03f03194af310a764c31bf785e4085cfd023cf46bcf4a447629ed4",
+          "walloon-site-coordination-rules-decree-2015-07-16-fr": "4f0d16b4b36eb8018519b7b777897567c96fdffc76658435d3e1b1358b73b070",
+          "flemish-vlarem-ii-1995-codex-2026-12-13": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5",
+          "flemish-air-quality-decree-2026-10-01": "858513ba4003988290a4206dd54a214e57818ba7515e2e818a4e8ed43723ed0f",
+          "walloon-road-works-decree-2009": "95ff8cdfcbf863a5e355169fa4a37418ebaff69f666347419ff473bc2c2b899b"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-20",
+        "reviewerSession": "chatgpt-20261220-1724-c9e8",
+        "resultReference": "docs/legal-knowledge/review/results/lp-41689cf7f9edf274ad7360f0-INITIAL_REVIEW-chatgpt-20261220-1724-c9e8.json",
+        "resultSha256": "84af7a3e2ad8187979cc5a9625393d63b84482e74eac1138d6c113b7c32ea178",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "The authoritative French text supports the three amount bands, 30-day replenishment, optional EUR 4/m2 specific guarantee and tacit renewal. The verified parent decree introduces a no-guarantee exception when the project owner is the infrastructure manager, and permits agreement on another guarantee form. The three secondary Gazette extracts were read as corroboration, not verified legal evidence.",
+            "reviewedScope": "Walloon 2015 technical regulation arts. 1, 14 sections 2-4, 15 section 2; 2009 parent decree arts. 29, 38bis and 42",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11",
+              "e12",
+              "e13",
+              "e14",
+              "p-98faba5fa9e37dac0ba1290f",
+              "p-6567be951cbce0935e99ad27",
+              "p-24f20a5f29e08c79c934745e",
+              "p-be1f064e9cb8b2e8729274bc",
+              "p-dc32524d744259a83c354bed"
+            ],
+            "missingSources": [
+              "Full parent decree art. 29 section 2, current parent decree and technical regulation versions, associated exemptions decree, current amendment chain, reviewed primary Gazette binding for six evidence IDs."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The assigned text and targeted statutory context support the bounded reading; the remaining material scope, exception or temporal dependencies are listed.",
+            "reviewedScope": "Walloon 2015 technical regulation arts. 1, 14 sections 2-4, 15 section 2; 2009 parent decree arts. 29, 38bis and 42",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11",
+              "e12",
+              "e13",
+              "e14",
+              "p-98faba5fa9e37dac0ba1290f",
+              "p-6567be951cbce0935e99ad27",
+              "p-24f20a5f29e08c79c934745e",
+              "p-be1f064e9cb8b2e8729274bc",
+              "p-dc32524d744259a83c354bed"
+            ],
+            "missingSources": [
+              "Full parent decree art. 29 section 2, current parent decree and technical regulation versions, associated exemptions decree, current amendment chain, reviewed primary Gazette binding for six evidence IDs."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The French primary text supports the core wording; six evidence bindings use unverified secondary Gazette extracts.",
+            "reviewedScope": "Walloon 2015 technical regulation arts. 1, 14 sections 2-4, 15 section 2; 2009 parent decree arts. 29, 38bis and 42",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11",
+              "e12",
+              "e13",
+              "e14",
+              "p-98faba5fa9e37dac0ba1290f",
+              "p-6567be951cbce0935e99ad27",
+              "p-24f20a5f29e08c79c934745e",
+              "p-be1f064e9cb8b2e8729274bc",
+              "p-dc32524d744259a83c354bed"
+            ],
+            "missingSources": [
+              "Full parent decree art. 29 section 2, current parent decree and technical regulation versions, associated exemptions decree, current amendment chain, reviewed primary Gazette binding for six evidence IDs."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "The archive establishes the quoted historical or version-specific wording, not a complete current validity interval.",
+            "reviewedScope": "Walloon 2015 technical regulation arts. 1, 14 sections 2-4, 15 section 2; 2009 parent decree arts. 29, 38bis and 42",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11",
+              "e12",
+              "e13",
+              "e14",
+              "p-98faba5fa9e37dac0ba1290f",
+              "p-6567be951cbce0935e99ad27",
+              "p-24f20a5f29e08c79c934745e",
+              "p-be1f064e9cb8b2e8729274bc",
+              "p-dc32524d744259a83c354bed"
+            ],
+            "missingSources": [
+              "Full parent decree art. 29 section 2, current parent decree and technical regulation versions, associated exemptions decree, current amendment chain, reviewed primary Gazette binding for six evidence IDs."
+            ]
+          },
+          "applicability": {
+            "value": "UNKNOWN",
+            "rationale": "The record does not establish application to a specific current actor and fact pattern without the missing scope and temporal verification.",
+            "reviewedScope": "Walloon 2015 technical regulation arts. 1, 14 sections 2-4, 15 section 2; 2009 parent decree arts. 29, 38bis and 42",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11",
+              "e12",
+              "e13",
+              "e14",
+              "p-98faba5fa9e37dac0ba1290f",
+              "p-6567be951cbce0935e99ad27",
+              "p-24f20a5f29e08c79c934745e",
+              "p-be1f064e9cb8b2e8729274bc",
+              "p-dc32524d744259a83c354bed"
+            ],
+            "missingSources": [
+              "Full parent decree art. 29 section 2, current parent decree and technical regulation versions, associated exemptions decree, current amendment chain, reviewed primary Gazette binding for six evidence IDs."
+            ]
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Several legally distinct predicates are combined in the record.",
+            "reviewedScope": "Walloon 2015 technical regulation arts. 1, 14 sections 2-4, 15 section 2; 2009 parent decree arts. 29, 38bis and 42",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11",
+              "e12",
+              "e13",
+              "e14",
+              "p-98faba5fa9e37dac0ba1290f",
+              "p-6567be951cbce0935e99ad27",
+              "p-24f20a5f29e08c79c934745e",
+              "p-be1f064e9cb8b2e8729274bc",
+              "p-dc32524d744259a83c354bed"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "Advisory duplicate search found zero pairs but skipped one bucket; exhaustive semantic uniqueness not established.",
+            "reviewedScope": "Walloon 2015 technical regulation arts. 1, 14 sections 2-4, 15 section 2; 2009 parent decree arts. 29, 38bis and 42",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11",
+              "e12",
+              "e13",
+              "e14",
+              "p-98faba5fa9e37dac0ba1290f",
+              "p-6567be951cbce0935e99ad27",
+              "p-24f20a5f29e08c79c934745e",
+              "p-be1f064e9cb8b2e8729274bc",
+              "p-dc32524d744259a83c354bed"
+            ],
+            "missingSources": [
+              "Advisory duplicate search found zero pairs but skipped one bucket; exhaustive semantic uniqueness not established."
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Parent decree art. 29 section 3 explicitly provides that no guarantee is constituted when the project owner is the manager. Section 1 also allows an agreement on another form of guarantee. The technical regulation cannot be applied without these superior-law boundaries. Six evidence IDs e3,e4,e5,e8,e9,e10 refer to three Gazette passages classified SECONDARY_SOURCE. Their text corroborates the French Wallex wording but does not constitute a verified primary binding; retain the defect and seek reviewed replacement evidence. Annual proof, replenishment deadline, amount bands, discretionary specific guarantee and tacit renewal are separate predicates with different actors and triggers.",
+            "reviewedScope": "Walloon 2015 technical regulation arts. 1, 14 sections 2-4, 15 section 2; 2009 parent decree arts. 29, 38bis and 42",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11",
+              "e12",
+              "e13",
+              "e14",
+              "p-98faba5fa9e37dac0ba1290f",
+              "p-6567be951cbce0935e99ad27",
+              "p-24f20a5f29e08c79c934745e",
+              "p-be1f064e9cb8b2e8729274bc",
+              "p-dc32524d744259a83c354bed"
+            ],
+            "missingSources": [
+              "Full parent decree art. 29 section 2, current parent decree and technical regulation versions, associated exemptions decree, current amendment chain, reviewed primary Gazette binding for six evidence IDs."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONDITIONAL",
+            "rationale": "Relevant to cable/pipe managers and authorized Walloon road/waterway works only; do not extend to every contractor.",
+            "reviewedScope": "Walloon 2015 technical regulation arts. 1, 14 sections 2-4, 15 section 2; 2009 parent decree arts. 29, 38bis and 42",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11",
+              "e12",
+              "e13",
+              "e14",
+              "p-98faba5fa9e37dac0ba1290f",
+              "p-6567be951cbce0935e99ad27",
+              "p-24f20a5f29e08c79c934745e",
+              "p-be1f064e9cb8b2e8729274bc",
+              "p-dc32524d744259a83c354bed"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_EXCEPTION"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "INSUFFICIENT_EVIDENCE"
+          },
+          {
+            "findingId": "f3",
+            "subcode": "NON_ATOMIC"
+          },
+          {
+            "findingId": "f4",
+            "subcode": "INCORRECT_LEGAL_FORCE"
+          }
+        ]
+      }
+    ]
+  },
+  "baseCommit": "3cea9c7005869b12f5ac3ab230ad4199c40640b5",
+  "createdAt": "2026-12-20T19:15:37Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
