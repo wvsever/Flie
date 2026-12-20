@@ -1,0 +1,119 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-4b5c6ab5d67d0eead950abf5",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w14-g3-fix",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "70b2c4cd17fee14582c9c2adb0199ff1388d555a",
+  "startedAt": "2026-12-16T11:44:03Z",
+  "completedAt": "2026-12-16T11:49:51Z",
+  "assigned": ["lk-b6cf08f4-43aa-470e-bfcb-1f7b1e256f67"],
+  "items": [
+    {
+      "propositionId": "lk-b6cf08f4-43aa-470e-bfcb-1f7b1e256f67",
+      "inputSha256": "623f6c7110a50e2767d9056b996c8ceb118eabfe055553db3dc2d585447dec9c",
+      "outputSha256": "816d10914b54fc9d02a0ff4c7b0f256ece7f239d3fa42835a618b143cbc9cef4",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus fa f1] The record rests on E21 only and declares the employer of an agency worker 'unknown', but the binding texts are archived: art. 137 § 1, 2°, b) and art. 138bis § 1 of the royal decree of 25 November 1991 place the monthly temporary-unemployment certificate and its electronic transmission on 'de werkgever', and arts. 7, 2°, and 8 § 1 of the Act of 24 July 1987 (temporary-work-act-1987) make the agency work contract an employment contract between the agency worker and the temporary work agency. The binding text must lead where it exists.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Rebuild on arts. 137 § 1, 2°, b) and 138bis § 1 of the unemployment royal decree with arts. 7 and 8 of the Act of 24 July 1987 (agency as employer); keep only the ASR scenario 5 label and the user's KBO number as E21 guidance; remove the 'stays unknown' limitation.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Verified: art. 137 § 1, 2°, b) and art. 138bis § 1 of the royal decree of 25 November 1991 place the monthly certificate and its electronic transmission on 'de werkgever'; art. 7, 1° and 2°, and art. 8 § 1 of the Act of 24 July 1987 make the agency work contract an (irrebuttably presumed) employment contract between agency worker and agency. Record rebuilt on these texts; the agency-as-employer step is labelled a reading because no text names the agency for this certificate; E21 kept only for the ASR scenario 5 label and the user's KBO number; the 'stays unknown' statement is removed.",
+          "resolutionEvidence": [
+            "e3",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "p-03f9c371ff57b0670446cdde",
+            "p-b5bba7cf68e41e6eaae4606b",
+            "p-0bd06f56040565c07efd725f",
+            "p-e04a92885deedab6ceea2b3f"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus fa f2] E21 allows economic temporary unemployment for agency workers only where they were hired to replace incapacitated manual workers; the actor does not mention this.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add E21's condition (guidance) that agency workers can be put on economic temporary unemployment when they replace manual workers unfit for work.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added E21's agency-worker condition as a guidance-only condition (no binding text read states it).",
+          "resolutionEvidence": ["e12", "p-cbed162168a88bd458e9c8fd"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8eb4836635779f3cbf047c73",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9607fbe840456fc2f8e159e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cbed162168a88bd458e9c8fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03f9c371ff57b0670446cdde",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5bba7cf68e41e6eaae4606b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bd06f56040565c07efd725f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e04a92885deedab6ceea2b3f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 24 February 2003 on the modernisation of social security management (not archived)"
+      ],
+      "notes": "Rebuilt on unemployment RD 1991 arts. 137/138bis and Act of 24 July 1987 arts. 7-8; E21 kept as labelled guidance. Reviewer fb (PASS) had no findings."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; no warning for the assigned record"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w14/stage-fix/run-lr5-opus-w14-g3-fix",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 27
+  }
+}

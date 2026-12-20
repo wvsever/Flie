@@ -1,0 +1,221 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-888640a7010a6e589d9c12bd",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w13p132-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "cf1503d79c5c39f4ac544fdd1cf6201f1ef17535",
+  "startedAt": "2026-12-15T21:50:39Z",
+  "completedAt": "2026-12-15T21:52:52Z",
+  "assigned": [
+    "lk-f6e5f11a-59c9-41a1-92f6-0fe10ff8d4ad",
+    "lk-c7abb21f-7150-4695-b9fb-c9532d36c318",
+    "lk-c6fc3274-ffe6-4173-bf07-f28faa5a9f3e"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-f6e5f11a-59c9-41a1-92f6-0fe10ff8d4ad",
+      "inputSha256": "a415850b241ee04f99cf8d15c41174ad431dd5e1a37d9aeb3cf1e6b222796a6d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-32b2b19009bb24d4edb37aae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-29fca285325490240506693a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad10a47392abdb9656cf827e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a415850b241ee04f99cf8d15c41174ad431dd5e1a37d9aeb3cf1e6b222796a6d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. IV.3-7 of the Code binds every employer whose workers use mobile work equipment, which includes construction companies using site machinery; no derogation found in Title 3 of Book IV.",
+        "blind": true
+      },
+      "notes": "Quotes match art. IV.3-7 in both the cited passage and the consolidated Code text (only amendment: KB 12 May 2024 art. 103 changing point 5 wording, in force 20 June 2024). Point 2 is a parallel duty of the employer under the chapeau; record states it atomically and correctly. Negative scenario: equipment that does not move within a work zone does not trigger point 2."
+    },
+    {
+      "propositionId": "lk-c7abb21f-7150-4695-b9fb-c9532d36c318",
+      "inputSha256": "e3c3b1484cc7f4e1bb441664325a4555bcd60a3810937035ba24c5a6deeae517",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1d1763f37f7b884e9b264f87",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8998b17a9ba5eba30a82f93c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a79fe9184cbfc119db562bad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01442ca29e77657470f5e7f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9aebf9c2a9e70f7d959465fa",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-68ccb5f905bf4e4148011a54",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e3c3b1484cc7f4e1bb441664325a4555bcd60a3810937035ba24c5a6deeae517",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. I.3-62 of the Code applies to any employer with an internal prevention service and no confidential person, including construction employers; the fewer-than-20 exception is reproduced.",
+        "blind": true
+      },
+      "notes": "Checked against the consolidated Code (wellbeing-at-work-code-2017): art. I.3-62 still reads as replaced by KB 12 May 2024 art. 14, in force 20 June 2024, with no later amendment marker. Arts. I.3-11 and I.3-58 also read; they do not change the rule (I.3-58 is the confidential-person training duty the record says is not required). Record mirrors the text's own tension between the first paragraph (no prior agreement needed) and the second (not applicable where the person or the union delegation/all workers disagree) without inventing a reconciliation."
+    },
+    {
+      "propositionId": "lk-c6fc3274-ffe6-4173-bf07-f28faa5a9f3e",
+      "inputSha256": "f1629b434f00a4b8fab64cbd9370baa3a9c67690a36f4434a5ccd367f46e7dcd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "The third condition presents the rule that the 280-hour ceiling can only be claimed through codes 82 or 83 as an explanatory reading of the report to the King. The royal decree of 20 December 2024 itself (art. 2, j), adding 'Bijzondere regels met betrekking tot de toepassing van de codes voor overwerk' to annex IIIbis KB/WIB 92, applicable to overtime performed from 1 June 2024 under its art. 4, third paragraph) makes this binding: codes 82/83 may be used only if the employer has not yet claimed the overtime exemption for the same worker in the same year under codes 44, 45, 51, 52, 55, 58 or 59. The substance is right and is recorded in lk-7801bf03-6473-42f5-a903-064dd8a2c1dd, so this only understates authority.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e13"],
+          "proposedCorrection": "Reword the third condition: 'Royal decree of 20 December 2024, art. 2, j) (annex IIIbis KB/WIB 92, special rules on overtime codes; overtime from 1 June 2024): the exemption under codes 82 or 83 may be claimed only if no other overtime exemption code (44, 45, 51, 52, 55, 58, 59) was used for the same worker in the same year; the report to the King gives a worked example in which claiming 180 hours under the general codes is more favourable.' Cite the annex passage of the decree as evidence.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1a43f4d596ed6eebfcecb89d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-02ad4c95f890cf73374f1ce0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-141e866512378dda94ee4b0f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4025ec83925091df3ef7cc7e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-339778fe3192c901481f11f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fee3bfac3d569f2235fc79c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e409bb31c9deec5af3084c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37e6893031054149d376ced9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-18ce0a54a1e4769fa28bdb6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-669bc7eac53eb13a42f1e380",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-ef72e969dcd96fb71f971e83",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8f95c7194d40eae7e49cb27",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-d03fc06e3dd6188a0260f476",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a8f45901d2b6dd94223209b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcda5d880c95a41919c0c26f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8667bfabf2ab633b8052b27",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a782c83d8bbe0f03aaf18e5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Erratum to the Act of 12 May 2024 (Belgian Official Gazette 8 July 2024, p. 81276) not archived; the Fisconet consolidation of art. 275/1 (income-tax-code-art-275-1-historical) shows the eighth paragraph unchanged for 1 June 2024 to 31 December 2025, so it does not appear to affect this dash."
+      ],
+      "attestation": {
+        "propositionSha256": "f1629b434f00a4b8fab64cbd9370baa3a9c67690a36f4434a5ccd367f46e7dcd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 275/1, eighth paragraph, second dash WIB 92 targets employers mainly doing road or rail works, a construction activity; the record bounds it to overtime performed 1 June 2024 to 31 December 2025.",
+        "blind": true
+      },
+      "notes": "Verified art. 66 and 67 of the Act of 12 May 2024 (Justel: arts. 64-66 in force 1 June 2024), the Fisconet historical consolidation of art. 275/1 (eighth paragraph unchanged until replaced by art. 48, 3°, Act of 15 July 2026 with effect 1 January 2026 under art. 49; the 2025 programme act changed only the seventh paragraph), and the 2026 wording quoted in the timing claim. The 220/280 version of the programme act of 27 December 2021 never entered into force and was withdrawn by art. 64 of the 2024 Act. Exclusion of underground pipes and cables, registration condition and the all-overtime condition are correctly stated. Negative scenario: an employer mainly laying underground cables, or one whose worker also had warehouse overtime exempted that year, cannot use the 280-hour ceiling for that worker."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 8.3,
+      "detail": "run once by the orchestrator at 5329d379e7247fb7439a774606a6305881d5741a for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.4,
+      "detail": "run once by the orchestrator at 5329d379e7247fb7439a774606a6305881d5741a for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}

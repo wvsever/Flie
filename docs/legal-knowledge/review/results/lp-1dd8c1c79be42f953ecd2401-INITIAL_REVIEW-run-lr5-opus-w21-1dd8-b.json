@@ -1,0 +1,540 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-1dd8c1c79be42f953ecd2401",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w21-1dd8-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "e965518c01474d920a262622a53b622103ebd78e",
+  "startedAt": "2026-12-16T20:46:28Z",
+  "completedAt": "2026-12-16T20:49:10Z",
+  "assigned": [
+    "lk-958945b2-0d43-4cb1-b578-bd7e90ec84be",
+    "lk-96cad648-d312-42fc-9c10-cb34fcfe4935",
+    "lk-9a681e76-15af-468c-adfd-c95a13b17563",
+    "lk-9fea7664-bb8f-4c6d-b47c-6c1d9e2381d6",
+    "lk-abdc3c2d-b5f6-4435-a46c-6ceb5490cf18",
+    "lk-b162e4bb-54e8-4ad8-b5bd-fd44804caffa",
+    "lk-c7aee0b2-97d1-49fe-92e6-287a802de3d3",
+    "lk-cf434c02-6499-45eb-a250-046101bf72c4",
+    "lk-f1e1ecf9-da63-415c-a7d6-6ce9dcb04ded",
+    "lk-f456eb77-f2b9-4ad8-b89c-4bac2252d513"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-958945b2-0d43-4cb1-b578-bd7e90ec84be",
+      "inputSha256": "d0f23ab7d6b7e405b7b8b4e6bdbef082ceb4e54db819bb5558d0f56ee8a70b22",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1526e6e76a12658c3029cfe5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68c4fcdeffde31011fdca0bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-93ba9a7ed521b6787d66602e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d0f23ab7d6b7e405b7b8b4e6bdbef082ceb4e54db819bb5558d0f56ee8a70b22",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Works on the Brussels public road (scaffolds, containers, connections, trenches) are routine for a Belgian construction company acting as applicant or for the applicant's account.",
+        "blind": true
+      },
+      "notes": "Art. 2, 14° read in full in the archived Justel text: alternative risk limbs under a) cumulative with b); goods limb confirmation and environment proviso correctly placed; five-day repaving rule correct. Arts. 11 § 2, 49 and 51 checked for the limitation; art. 2 in force since 1 October 2019 (art. 95 note, decree of 4 April 2019 art. 49 § 1)."
+    },
+    {
+      "propositionId": "lk-96cad648-d312-42fc-9c10-cb34fcfe4935",
+      "inputSha256": "d23460b24c062c5a8935a1d9fbb2d84c51ede7f54e499549fc2120de46ef162c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8be26a7d9c7834dd4f82524e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3aca0917a507635db2869203",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1eff7e515c121605ce7e85b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d23460b24c062c5a8935a1d9fbb2d84c51ede7f54e499549fc2120de46ef162c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Works on the Brussels public road (scaffolds, containers, connections, trenches) are routine for a Belgian construction company acting as applicant or for the applicant's account.",
+        "blind": true
+      },
+      "notes": "Art. 81 § 3, 1° to 5° match the archived text; amount range correct; §§ 6-8 and art. 44 of the implementing decree (index formula, base month April 2019) checked. Administrative fines follow the ordinance, Criminal Code art. 78 not relevant."
+    },
+    {
+      "propositionId": "lk-9a681e76-15af-468c-adfd-c95a13b17563",
+      "inputSha256": "96ad40f8276b6bc64e1d1f1bc205e74a312692dbf23207602825e34edf94995b",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The record joins the applicant's declaration duty and filing deadlines (arts. 47 and 49) with two independently amendable rules of different actor or consequence: the road manager's power to impose special execution conditions limited to road usability (art. 48 § 1, actor road manager; stated as a 'condition' and in the title) and the art. 52 rule that a declared worksite exempt from special conditions must be completed on the day it starts (a separate substantive obligation hidden in the conditions list). No other proposition records art. 48 or art. 52.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e6"],
+          "proposedCorrection": "Keep this record for arts. 47 and 49 (declaration to every competent road manager, minimum content, three filing deadlines; the art. 48 § 2 exemption only as the criterion for the 'day of start' deadline). Create a successor for art. 48 § 1 (road manager may impose special execution conditions, exclusively on road usability; Government exemption under § 2 and decree art. 24) and a successor for art. 52 (no manager intervention; declarant completes the worksite on the same day it starts). Link them with relationships and remove art. 48 § 1 from the title.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f63ca7606c62303063df7d6e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9cfa586425a28e3be644e667",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5c928854f6467cff483cde3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af4f3c2973f443fad94c2528",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-403b7522f838e92730c09802",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a607ef15341492e5f56abca9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62803eb56b32de6f839c90c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94b97f2d540930087f62017f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "96ad40f8276b6bc64e1d1f1bc205e74a312692dbf23207602825e34edf94995b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Works on the Brussels public road (scaffolds, containers, connections, trenches) are routine for a Belgian construction company acting as applicant or for the applicant's account.",
+        "blind": true
+      },
+      "notes": "Arts. 47-52 read in full; deadlines in art. 49 correctly stated (urgency: first working day after start; exempt from special conditions: start day; otherwise ten working days before). Split needed for actor and consequence separation."
+    },
+    {
+      "propositionId": "lk-9fea7664-bb8f-4c6d-b47c-6c1d9e2381d6",
+      "inputSha256": "99dd4dfab7fada1c330bab70666cd7b640ceba1b38c5bcaa45385c124fc4a189",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "Art. 81 § 9 (all persons with applicant status on the same worksite answer jointly and severally for payment of the fines) is a distinct rule with a different actor (co-applicants who need not be the offender, e.g. the client and the executing contractor) and a different consequence (joint liability for payment) from the repeat-offence doubling/tripling and caps of § 7. It is independently amendable and no other proposition records it; combining them makes the actor field mix offenders and non-offending co-applicants.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Keep this record for § 7 (doubling for a second identical infringement within one year after a final administrative conviction; tripling for further infringements within one year after the conviction for the second; cumulation caps 100,000 and 150,000 euro), with the § 8 / decree art. 44 indexation as a quantity note. Create a successor record for § 9: every person having the status of applicant (verzoeker, art. 2, 6°) on the same worksite is jointly liable for payment of art. 81 fines; note art. 55 (joint liability for the Book III obligations) as context. Remove § 9 from this title and actor.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3aca0917a507635db2869203",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1eff7e515c121605ce7e85b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96d3175ceddcc2a727518b63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-858044432f0a2192f1583ca4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a2a07d7d8478d7442d84e68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20593c0c10ea16f25e8dde37",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "99dd4dfab7fada1c330bab70666cd7b640ceba1b38c5bcaa45385c124fc4a189",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Works on the Brussels public road (scaffolds, containers, connections, trenches) are routine for a Belgian construction company acting as applicant or for the applicant's account.",
+        "blind": true
+      },
+      "notes": "§ 7 wording, caps and indexation formula (decree art. 44, published 29 April 2019, in force 1 October 2019) verified; the substance is correct, only the joint-liability rule must be split off."
+    },
+    {
+      "propositionId": "lk-abdc3c2d-b5f6-4435-a46c-6ceb5490cf18",
+      "inputSha256": "1923e34c822426426c8d9d4749194cb04eaaaa58bcc33f99c8bd514ef5ac66c6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The Government decree of 14 February 2019 on the flat-rate compensation for shops (listed in the archived Justel implementing-decree list) sets amount, procedure and excluded sectors but is not archived; the record correctly leaves these unknown. Art. 84 § 1 fifth paragraph (Government may exclude sectors) is only mentioned indirectly.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Optionally add that the Government may exclude sectors (art. 84 § 1, fifth paragraph) and name the 14 February 2019 decree as not archived in unread sources.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a0a770dad99dbe6ea0b1fd62",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ae44d83f23de9e416a052e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e0ef82e3371720371ebc00d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0e640d8bea41d7ef94d883a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Brussels Government decree of 14 February 2019 on the flat-rate compensation for shops affected by a worksite on the public road (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "1923e34c822426426c8d9d4749194cb04eaaaa58bcc33f99c8bd514ef5ac66c6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The construction company is neither grantor nor claimant; the rule is context for the permit's phase classification only, as the record states.",
+        "blind": true
+      },
+      "notes": "Arts. 84-86 read; thresholds (fewer than ten FTE excluding agency workers and students, two million euro), exclusions, 180-day repeat request and 29-day level 2 definition correct; entry into force 25 March 2019 per art. 95 note; coordination title not yet in force is disclosed."
+    },
+    {
+      "propositionId": "lk-b162e4bb-54e8-4ad8-b5bd-fd44804caffa",
+      "inputSha256": "b37d7a95d0ca39c1fc61edf17783612ecc23e3996727a83d6e74906eee15896f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Arts. 68-69 sit in Book III, which under art. 53 does not apply, unless stated otherwise, to worksites exempt from both the execution permit and special execution conditions; the record does not say so. Ignoring a manager's art. 68 order is also fined under art. 81 § 1, 1°, b) (250 to 25,000 euro).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add a limitation on the art. 53 scope exclusion and a cross-reference to art. 81 § 1 (lk-38a3ecd7).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-89a4bc14346b7003d5f60f1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-462c06bc4713b48df00691f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad3dd55470d3617b6beeb521",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37448996c33a756b842bd569",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b37d7a95d0ca39c1fc61edf17783612ecc23e3996727a83d6e74906eee15896f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Works on the Brussels public road (scaffolds, containers, connections, trenches) are routine for a Belgian construction company acting as applicant or for the applicant's account.",
+        "blind": true
+      },
+      "notes": "Arts. 68-70 read in full; five working days from entry in the information system, ex officio measures at the applicant's cost and risk, loss of permit benefit from notification unless the manager decides otherwise, all correct."
+    },
+    {
+      "propositionId": "lk-c7aee0b2-97d1-49fe-92e6-287a802de3d3",
+      "inputSha256": "15dfc971b8bc8a96276951c0c32bcf2557d57b2517b30d3e5f3f8c4eac0d7aee",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b2983cd1e722c5b58c0f14ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00febc4a32d4d822fb089790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2248d7132323e57edd320352",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "15dfc971b8bc8a96276951c0c32bcf2557d57b2517b30d3e5f3f8c4eac0d7aee",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Works on the Brussels public road (scaffolds, containers, connections, trenches) are routine for a Belgian construction company acting as applicant or for the applicant's account.",
+        "blind": true
+      },
+      "notes": "Art. 88 §§ 1-2 match the archived text; issuers, grounds (arts. 10, 81, 87, 69), registered post or electronic registered mail and visa requirement correct. Decree of 4 April 2019 art. 47 § 1 links the designation of recovery officials."
+    },
+    {
+      "propositionId": "lk-cf434c02-6499-45eb-a250-046101bf72c4",
+      "inputSha256": "2cac09fbb9aba427f5737e5130034dc1d0dab51d28865c953ea4bbd21e06cfb6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8be26a7d9c7834dd4f82524e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3aca0917a507635db2869203",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1eff7e515c121605ce7e85b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2cac09fbb9aba427f5737e5130034dc1d0dab51d28865c953ea4bbd21e06cfb6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Works on the Brussels public road (scaffolds, containers, connections, trenches) are routine for a Belgian construction company acting as applicant or for the applicant's account.",
+        "blind": true
+      },
+      "notes": "Art. 81 § 2, 1° to 5° and range 100-18,750 euro match the archived text; cross-references to arts. 47, 49, 63 § 1, 64 § 1 and 65 § 1 correctly described; indexation by decree art. 44 noted."
+    },
+    {
+      "propositionId": "lk-f1e1ecf9-da63-415c-a7d6-6ce9dcb04ded",
+      "inputSha256": "43022dbf1d0aac4ff4cd743fabb03e23e0dde2d198e58d4ca5b54b58c3effe16",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The archived Justel implementing-decree list shows special-powers decrees 2020/034 (11 June 2020) and 2020/048 (17 December 2020) creating and extending a temporary exception regime for execution permits; they are not archived. They appear to be temporary historical measures, so the current rule is unaffected, but historical validity for 2020-2021 is not covered. The art. 81 § 1 fine for starting without a permit is also not cross-referenced.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation naming the 2020 temporary exception regime as not archived (historical periods only) and cross-reference lk-38a3ecd7 (art. 81 § 1).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-82060a439406e3c6c59b6545",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59b681e32a6dfee04542af2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06915e770d4c018b607b3d58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69b282a5b7078e64e294e5b4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1526e6e76a12658c3029cfe5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68c4fcdeffde31011fdca0bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-93ba9a7ed521b6787d66602e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-762ef082c06b8b4163261238",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca90905b49478bc865cbf3dd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb399f8e40104e8f40a3f27e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-baa8870c1067fda7d15ad612",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Brussels special-powers decrees 2020/034 of 11 June 2020 and 2020/048 of 17 December 2020 on a temporary exception regime for road works execution permits (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "43022dbf1d0aac4ff4cd743fabb03e23e0dde2d198e58d4ca5b54b58c3effe16",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Works on the Brussels public road (scaffolds, containers, connections, trenches) are routine for a Belgian construction company acting as applicant or for the applicant's account.",
+        "blind": true
+      },
+      "notes": "Art. 11 §§ 1-2 and art. 2, 1°, 2°, 6° and 17° verified; prohibition applies to everyone ('niemand'), exceptions correct, applicant definition covers client and executing contractor. In force 1 October 2019."
+    },
+    {
+      "propositionId": "lk-f456eb77-f2b9-4ad8-b89c-4bac2252d513",
+      "inputSha256": "4c45fe92c28efadc71f557b63d64a1e06c1121803f66a9d521f4ee320d8d7ef4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The lead-applicant rule of art. 54 concerns coordinated worksites, whose title (Book II title 4) is not yet in force; and art. 55 makes all applicants on the same worksite jointly liable for Book III obligations, which bears on who must ensure the notice is filed. Art. 56 § 3 also requires re-confirming the end date where relevant; the record omits it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Note that the coordination title is not yet in force, add art. 55 joint liability as context and mention the end-date reconfirmation of § 3.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7d57f40981639244c92413bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-731f741450df289ed4ed7933",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b81b97bd97f2c24d1ca2139",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-94b97f2d540930087f62017f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2a90b4dc1681f077459cdb6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-62803eb56b32de6f839c90c6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4c45fe92c28efadc71f557b63d64a1e06c1121803f66a9d521f4ee320d8d7ef4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Works on the Brussels public road (scaffolds, containers, connections, trenches) are routine for a Belgian construction company acting as applicant or for the applicant's account.",
+        "blind": true
+      },
+      "notes": "Art. 56 §§ 1-3 read; five working days before start, alternative start notice or notice of abandonment, start blocked while a change request is pending, immediate modified notice; correct."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.5,
+      "detail": "run once by the orchestrator at e965518c01474d920a262622a53b622103ebd78e for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.4,
+      "detail": "run once by the orchestrator at e965518c01474d920a262622a53b622103ebd78e for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 32
+  }
+}

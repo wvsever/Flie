@@ -1,0 +1,156 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-04e94939-a336-4f5c-bb96-f286cbd7a96f",
+  "kind": "definition",
+  "title": "From 1 January 2027 (not yet in force): Brussels gas distribution technical regulation as amended by Brugel decision 414 of 20 October 2026, art. 1.3 and art. 1.2, 40°: unless stated otherwise, periods in days run from six o'clock to six o'clock, start on the working day after the day the official notification is received (or, without official notification, after the day the event became known) and are expressed in working days; the expiry day is included and, when it is a Saturday, Sunday or legal public holiday, moves to the next working day; response periods in market processes start on the date in the DSO's acceptance message, and the response period for an acceptance message is 48 hours",
+  "jurisdiction": "BE-BRU",
+  "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "brugel-decision-414-2026-gas-technical-regulation",
+      "sourceSha256": "c4c5b6fff553b770165bcc9604470ac2c8b59ca4b961224fd50173e6a454889c",
+      "passageId": "p-a11182030f716c5d317f30bd",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 1.3. §1er. Sauf disposition contraire, les délais exprimés en jours, indiqués dans le présent\nrèglement technique, se comptent de six heures à six heures. Ils commencent à courir le jour ouvrable\nqui suit le jour de la réception de la notification officielle. En l'absence de notification officielle, les\ndélais commencent à courir le jour ouvrable qui suit le jour de la prise de connaissance de l'événement\nen cause.\nSauf indication contraire, les délais sont exprimés en jours ouvrables.\nLe jour de l'échéance est compris dans le délai. Toutefois lorsque ce jour est un samedi, un dimanche\nou un jour férié légal, le jour de l'échéance est reporté au prochain jour ouvrable."
+    },
+    {
+      "id": "e2",
+      "sourceId": "brugel-decision-414-2026-gas-technical-regulation",
+      "sourceSha256": "c4c5b6fff553b770165bcc9604470ac2c8b59ca4b961224fd50173e6a454889c",
+      "passageId": "p-e69e3ab0de399bd414c0b298",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "§2. Les délais de réponse établis dans les processus de marché commencent à la date indiquée dans le\nmessage d’acceptation du gestionnaire du réseau de distribution. Le délai de réponse pour un message\nd’acceptation s’élève à 48 heures."
+    },
+    {
+      "id": "e3",
+      "sourceId": "brugel-decision-414-2026-gas-technical-regulation",
+      "sourceSha256": "c4c5b6fff553b770165bcc9604470ac2c8b59ca4b961224fd50173e6a454889c",
+      "passageId": "p-11fea4c3c713d35be8df5617",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "40°) Jour ouvrable : jour de la semaine, à l’exception du samedi, du dimanche et des jours fériés\nlégaux ;"
+    },
+    {
+      "id": "e4",
+      "sourceId": "brugel-decision-414-2026-gas-technical-regulation",
+      "sourceSha256": "c4c5b6fff553b770165bcc9604470ac2c8b59ca4b961224fd50173e6a454889c",
+      "passageId": "p-ebcff402a6d76d87e13a15d5",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 1.1. Le présent Règlement technique est adopté en exécution de l’article 9 de l’Ordonnance\ndu 1er avril 2004 relative à l’organisation du marché du gaz en Région de Bruxelles-Capitale.\nIl définit les prescriptions et les règles relatives à la gestion du réseau de distribution de gaz et l’accès\nà celui-ci."
+    },
+    {
+      "id": "e5",
+      "sourceId": "brugel-decision-414-2026-gas-technical-regulation",
+      "sourceSha256": "c4c5b6fff553b770165bcc9604470ac2c8b59ca4b961224fd50173e6a454889c",
+      "passageId": "p-6acbe183a7517c0dae80a5be",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Article 2. Que les modifications du règlement technique entrent en vigueur au 1er janvier 2027."
+    },
+    {
+      "id": "e6",
+      "sourceId": "brugel-decision-414-2026-gas-technical-regulation",
+      "sourceSha256": "c4c5b6fff553b770165bcc9604470ac2c8b59ca4b961224fd50173e6a454889c",
+      "passageId": "p-6a9fbdee04caf202bd029c85",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Article 1er. D’approuver la proposition de SIBELGA de modification du règlement technique pour la\ngestion de réseau de distribution d’électricité et l'accès à celui-ci."
+    }
+  ],
+  "actor": {
+    "text": "Anyone computing a period under the Brussels gas distribution technical regulation from 1 January 2027 (the DSO, network users, access holders and their contractors).",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "action": {
+    "text": "Unless the regulation provides otherwise, count periods in days from six o'clock to six o'clock, starting on the working day after the day the official notification is received, and in working days; include the expiry day, moving it to the next working day if it is a Saturday, Sunday or legal public holiday.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [
+    {
+      "text": "Without an official notification, the period starts on the working day after the day the event concerned became known.",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "Scope: the regulation sets the rules for the management of, and access to, the Brussels gas distribution network (art. 1.1).",
+      "evidenceIds": ["e4"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "The counting rules yield to a contrary provision of the regulation ('Sauf disposition contraire', 'Sauf indication contraire').",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "Response periods set in market processes start on the date given in the DSO's acceptance message; the response period for an acceptance message is 48 hours (§ 2).",
+      "evidenceIds": ["e2"]
+    },
+    {
+      "text": "Working day (art. 1.2, 40°): any weekday except Saturday, Sunday and legal public holidays.",
+      "evidenceIds": ["e3"]
+    },
+    {
+      "text": "Applies from 1 January 2027 (decision 414, art. 2); before that date periods are counted under 2018 gas art. 3.",
+      "evidenceIds": ["e5"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "Response period for an acceptance message in market processes: 48 hours.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "limitations": [
+    "Brugel decision 414 of 20 October 2026 (archived, registry status FUTURE_EFFECTIVE, extracted with gaps) approves Sibelga's proposed amendment of the gas technical regulation with the full amended and renumbered text as annex, in force on 1 January 2027 (art. 2, e5). Its art. 1 speaks of the 'règlement technique pour la gestion de réseau de distribution d’électricité' while its title, its legal basis (art. 9 of the gas ordinance) and the annexed text concern gas (e6); this looks like a clerical slip and is not resolved here. Publication in the Belgian Gazette was not checked. This rule does not apply before 1 January 2027; until then the 2018 rule recorded in lk-e45cbba3-ae0a-48b9-a279-6d64cc0c6cd9 (2018 gas art. 3) applies.",
+    "Change of substance against 2018 gas art. 3: counting 'de six heures à six heures' instead of 'de minuit à minuit', the new expiry-day rule and the new § 2 on market-process response periods; the start of the period and the working-day definition are unchanged. Whether the market processes are those of the MIG is not stated in this article.",
+    "LR5 improvement 2026-12-16: created as a successor of the split record lk-a2ceb55d-20b1-41a6-b896-92949238c1f8 because Brugel decision 414 (archived, readable for this article) changes the gas counting rule from 1 January 2027.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
+    }
+  ],
+  "review": null,
+  "legalValidity": {
+    "entryIntoForce": {
+      "status": "KNOWN",
+      "value": "2027-01-01",
+      "evidenceIds": ["e5", "e6"],
+      "note": "Brugel decision 414 art. 2: the amendments of the gas technical regulation enter into force on 1 January 2027."
+    },
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2027-01-01",
+      "evidenceIds": ["e5"],
+      "note": "Not applicable before 1 January 2027; until then the 2018 gas regulation as amended applies."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived decision; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-16"
+  },
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-a2ceb55d-20b1-41a6-b896-92949238c1f8",
+      "evidenceIds": ["e1"],
+      "note": "Successor for the gas period-counting rule as it applies from 1 January 2027 (decision 414), replacing 2018 gas art. 3 (lk-e45cbba3-ae0a-48b9-a279-6d64cc0c6cd9) from that date."
+    }
+  ]
+}

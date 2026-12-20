@@ -1,0 +1,574 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-49833ff08b9a2ee50a2002ea",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w19-4983-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "75f2b3ce61ae43a7d4caf007c59ccc0a7bbf67a8",
+  "startedAt": "2026-12-16T17:37:45Z",
+  "completedAt": "2026-12-16T17:40:34Z",
+  "assigned": [
+    "lk-7fdbc851-d4a2-404a-93de-04e67e1184a9",
+    "lk-81011fb1-884b-4f10-8937-0013f95c5ac8",
+    "lk-81b07b52-33ee-41e1-b31c-ad6246415d89",
+    "lk-86de62e5-1c49-405d-8190-28d436cecfc9",
+    "lk-8787ca72-6e5b-46a3-928e-f9467b5b474e",
+    "lk-87b478c4-8d8a-4821-bb54-b398eaaa42bd",
+    "lk-88716755-3149-41ac-a093-3d06318d9cfb",
+    "lk-8a6c8a5a-cb16-4785-9f09-6dffd86785b8",
+    "lk-8c41c4a0-424b-4220-8c85-ab9bc01ceb8a",
+    "lk-8c465fd2-5a2c-4ad0-8c29-875b6de23244"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-7fdbc851-d4a2-404a-93de-04e67e1184a9",
+      "inputSha256": "33e114b03e79ec64bce48ad6592a8afc46ed1a76613324d3d14604e424380b94",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "VLAREBO art. 161, § 4, third paragraph, provides that the valorisation referred to in § 3 is assessed in accordance with a code of good practice set by the minister on a proposal of OVAM. Whether dredging or clearance sediment is 'not valorisable' (the trigger of the derogation) therefore depends on that binding assessment, which the record omits; the record presents the derogation as available on the actor's own view.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition citing art. 161, § 4, third paragraph (passage p-219013ce0d38d0a56b7e895d): non-valorisability as soil is assessed under the ministerial code of good practice adopted on OVAM's proposal; record that the code itself is not archived and its content stays unknown.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The derogation applies 'in afwijking van paragraaf 1 en 2' of art. 161; the record does not name what it derogates from, and the actor is generic rather than the chapter's 'initiatiefnemer van de werken' (art. 158, 4°, b) for dredging or clearance).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that § 3 derogates from art. 161, §§ 1 and 2 (use as soil) and that removal then follows the Materials Decree of 23 December 2011.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bec5af8153da5412d4e43dc7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2cbe065bf1affb44895dc88f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-219013ce0d38d0a56b7e895d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Ministerial code of good practice for assessing cleanability and valorisation under VLAREBO art. 161, § 4 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "33e114b03e79ec64bce48ad6592a8afc46ed1a76613324d3d14604e424380b94",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies excavating or dredging in Flanders handle bodemmaterialen and dredging sediment under VLAREBO chapter XIII (art. 159 scope).",
+        "blind": true
+      },
+      "notes": "Art. 161 current version 1356532 (from 2019-04-01); no later or future version archived and the 16 October 2026 amending decree does not touch art. 161. Wording of § 3 is accurately rendered; blocking gap is the omitted § 4 code-of-good-practice assessment."
+    },
+    {
+      "propositionId": "lk-81011fb1-884b-4f10-8937-0013f95c5ac8",
+      "inputSha256": "b32cac47ceaf04490e216cfb5e57b7400b98334acb77ef45e6ab79b8163a64c8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "VLAREBO art. 21, second paragraph, excludes from risk-installation status installations closed before 11 February 1946, temporary and mobile installations, waste used for functional paving and installations covered by a remediation-project conformity attest. The record only says historical rubric exceptions must match. Annex I footnote (4) also imports the notes and exceptions of the VLAREM I list as in force on 31 May 2015; that list is not archived.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add a limitation or exception citing VLAREBO art. 21, second paragraph, and state that the VLAREM I classification list as in force on 31 May 2015 (Annex I footnotes (2) to (4)) is not archived.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-42c76697d5a57ad55e198e42",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b6f54b4f5555349ba6bdca58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3b6c37772b1182450375ee9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VLAREM I classification list (annex 1) as in force on 31 May 2015, referred to in VLAREBO Annex I footnotes (1) to (4)"
+      ],
+      "attestation": {
+        "propositionSha256": "b32cac47ceaf04490e216cfb5e57b7400b98334acb77ef45e6ab79b8163a64c8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Annex I applies under VLAREBO art. 21 to any operator, transferor or owner of Flemish land where a listed installation was operated before 1 June 2015, which can include construction companies acquiring, operating or transferring such sites.",
+        "blind": true
+      },
+      "notes": "Rubric 20.1.4.3 'installaties voor de fabricage van steenkoolproducten en vaste rookvrije brandstof' with category B and the B legend (transfer, closure, bankruptcy, every ten years) match the archived table. Row verified in Annex I current version 1356683 (from 2019-04-01, no later or future version archived); VLAREBO art. 21 (version from 2024-02-12) confirms Annex I governs installations started before 1 June 2015. The 16 October 2026 amending decree (in force 6 December 2026) changes art. 62 but not Annex I or art. 21."
+    },
+    {
+      "propositionId": "lk-81b07b52-33ee-41e1-b31c-ad6246415d89",
+      "inputSha256": "9c72ab9e8641c0399037e2fbfcfff3625f44bff3cddb9fd57c9d55d4fec96a86",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "VLAREBO art. 21, second paragraph, excludes from risk-installation status installations closed before 11 February 1946, temporary and mobile installations, waste used for functional paving and installations covered by a remediation-project conformity attest. The record only says historical rubric exceptions must match. Annex I footnote (4) also imports the notes and exceptions of the VLAREM I list as in force on 31 May 2015; that list is not archived.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add a limitation or exception citing VLAREBO art. 21, second paragraph, and state that the VLAREM I classification list as in force on 31 May 2015 (Annex I footnotes (2) to (4)) is not archived.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-19ec668b8dd7e3f32ed9153f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f621760f385383ec722e5c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-930b5bb9a65680fa9807228a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VLAREM I classification list (annex 1) as in force on 31 May 2015, referred to in VLAREBO Annex I footnotes (1) to (4)"
+      ],
+      "attestation": {
+        "propositionSha256": "9c72ab9e8641c0399037e2fbfcfff3625f44bff3cddb9fd57c9d55d4fec96a86",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Annex I applies under VLAREBO art. 21 to any operator, transferor or owner of Flemish land where a listed installation was operated before 1 June 2015, which can include construction companies acquiring, operating or transferring such sites.",
+        "blind": true
+      },
+      "notes": "Rubric 43.4 (combustion installations above 20 MW, excluding hazardous or household waste incineration) with category A and the A legend (every twenty years) match the archived table. Row verified in Annex I current version 1356683 (from 2019-04-01, no later or future version archived); VLAREBO art. 21 (version from 2024-02-12) confirms Annex I governs installations started before 1 June 2015. The 16 October 2026 amending decree (in force 6 December 2026) changes art. 62 but not Annex I or art. 21."
+    },
+    {
+      "propositionId": "lk-8787ca72-6e5b-46a3-928e-f9467b5b474e",
+      "inputSha256": "e0cc6a3d44608f7ec785bb761bf2af3996de681ee11cc8c35f6bb38d62d9f07e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "VLAREBO art. 21, second paragraph, excludes from risk-installation status installations closed before 11 February 1946, temporary and mobile installations, waste used for functional paving and installations covered by a remediation-project conformity attest. The record only says historical rubric exceptions must match. Annex I footnote (4) also imports the notes and exceptions of the VLAREM I list as in force on 31 May 2015; that list is not archived.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add a limitation or exception citing VLAREBO art. 21, second paragraph, and state that the VLAREM I classification list as in force on 31 May 2015 (Annex I footnotes (2) to (4)) is not archived.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c13565f3000b6ac114f8a196",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01a9e18589a3176ed5a71227",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f7513715f9a14aa43a23a8e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-016b0e140bfb2035e850a47b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VLAREM I classification list (annex 1) as in force on 31 May 2015, referred to in VLAREBO Annex I footnotes (1) to (4)"
+      ],
+      "attestation": {
+        "propositionSha256": "e0cc6a3d44608f7ec785bb761bf2af3996de681ee11cc8c35f6bb38d62d9f07e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Annex I applies under VLAREBO art. 21 to any operator, transferor or owner of Flemish land where a listed installation was operated before 1 June 2015, which can include construction companies acquiring, operating or transferring such sites.",
+        "blind": true
+      },
+      "notes": "Rubric 27.1 (matches, torches and analogous products) is followed by category O in the next passage; verified in the continuous Annex I text. O legend (transfer, closure, bankruptcy only) correct. Row verified in Annex I current version 1356683 (from 2019-04-01, no later or future version archived); VLAREBO art. 21 (version from 2024-02-12) confirms Annex I governs installations started before 1 June 2015. The 16 October 2026 amending decree (in force 6 December 2026) changes art. 62 but not Annex I or art. 21."
+    },
+    {
+      "propositionId": "lk-87b478c4-8d8a-4821-bb54-b398eaaa42bd",
+      "inputSha256": "438aadc7729250ef5171349b266e612ce37724144e04daf4a1bd83f360da7984",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "VLAREBO art. 21, second paragraph, excludes from risk-installation status installations closed before 11 February 1946, temporary and mobile installations, waste used for functional paving and installations covered by a remediation-project conformity attest. The record only says historical rubric exceptions must match. Annex I footnote (4) also imports the notes and exceptions of the VLAREM I list as in force on 31 May 2015; that list is not archived.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add a limitation or exception citing VLAREBO art. 21, second paragraph, and state that the VLAREM I classification list as in force on 31 May 2015 (Annex I footnotes (2) to (4)) is not archived.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b36ac06a44a7fc0b04408e1b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75a3705da6fb6336f7edd42d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0b513b80139d5c91fff9601",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VLAREM I classification list (annex 1) as in force on 31 May 2015, referred to in VLAREBO Annex I footnotes (1) to (4)"
+      ],
+      "attestation": {
+        "propositionSha256": "438aadc7729250ef5171349b266e612ce37724144e04daf4a1bd83f360da7984",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Annex I applies under VLAREBO art. 21 to any operator, transferor or owner of Flemish land where a listed installation was operated before 1 June 2015, which can include construction companies acquiring, operating or transferring such sites.",
+        "blind": true
+      },
+      "notes": "Rubric 2.3.9 (disposal of non-hazardous waste above 50 t/day, excluding 2.4.3 a) i and ii) with category A and the A legend match the archived table. Row verified in Annex I current version 1356683 (from 2019-04-01, no later or future version archived); VLAREBO art. 21 (version from 2024-02-12) confirms Annex I governs installations started before 1 June 2015. The 16 October 2026 amending decree (in force 6 December 2026) changes art. 62 but not Annex I or art. 21."
+    },
+    {
+      "propositionId": "lk-88716755-3149-41ac-a093-3d06318d9cfb",
+      "inputSha256": "90c813edaaaef079c41d267f0865828cf6a7851215383321af6c26e5d101f79d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "VLAREBO art. 21, second paragraph, excludes from risk-installation status installations closed before 11 February 1946, temporary and mobile installations, waste used for functional paving and installations covered by a remediation-project conformity attest. The record only says historical rubric exceptions must match. Annex I footnote (4) also imports the notes and exceptions of the VLAREM I list as in force on 31 May 2015; that list is not archived.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add a limitation or exception citing VLAREBO art. 21, second paragraph, and state that the VLAREM I classification list as in force on 31 May 2015 (Annex I footnotes (2) to (4)) is not archived.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-068d7820ee369a04e469000a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d94f80cf0710c7d5819ef11b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-014329f0bb5614ce959f38b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VLAREM I classification list (annex 1) as in force on 31 May 2015, referred to in VLAREBO Annex I footnotes (1) to (4)"
+      ],
+      "attestation": {
+        "propositionSha256": "90c813edaaaef079c41d267f0865828cf6a7851215383321af6c26e5d101f79d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Annex I applies under VLAREBO art. 21 to any operator, transferor or owner of Flemish land where a listed installation was operated before 1 June 2015, which can include construction companies acquiring, operating or transferring such sites.",
+        "blind": true
+      },
+      "notes": "Rubric 4.2 (application of coatings by immersion) with category B and the B legend match the archived table. Row verified in Annex I current version 1356683 (from 2019-04-01, no later or future version archived); VLAREBO art. 21 (version from 2024-02-12) confirms Annex I governs installations started before 1 June 2015. The 16 October 2026 amending decree (in force 6 December 2026) changes art. 62 but not Annex I or art. 21."
+    },
+    {
+      "propositionId": "lk-86de62e5-1c49-405d-8190-28d436cecfc9",
+      "inputSha256": "da54f53d17966f2ec8a8189ba8b0d0da1704a56a23b7549ce83a954c2bba5d7f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action joins the optional pre-notice submission 'op elk tijdstip' (first paragraph of VLAREBO art. 52) with the 90-day post-notice deadline on pain of inadmissibility (third paragraph). Both are accurate and concern the same submission, so this is not blocking, but the record is a deadline record and the permissive limb could stand alone.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Optionally keep only the 90-day deadline in this record and move the pre-notice permission and OVAM's 60-day decision period (fourth paragraph, quoted as e4 but not stated) to separate records.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Soil Decree arts. 22 and 23 have archived future versions with the placeholder start 3000-01-01 (commencement unknown); the current versions (art. 22 from 2024-07-20, art. 23 from 2015-01-01) govern. The limitation does not mention the pending versions.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation that future versions of Soil Decree arts. 22-23 exist with unknown commencement and are not applied.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-402347c1d482ed3b0251cdc7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-321a38526ba36df224103d6a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-063c24b0f5dccc09772e2a04",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "da54f53d17966f2ec8a8189ba8b0d0da1704a56a23b7549ce83a954c2bba5d7f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that operates or uses Flemish land, or owns it, can be the person ordered to remediate historical contamination under Soil Decree art. 22.",
+        "blind": true
+      },
+      "notes": "VLAREBO art. 52 current version 1356483 (from 2019-04-01), unchanged by the 16 October 2026 decree; 90 days after receipt of the formal notice or OVAM decision on nature and seriousness, on pain of inadmissibility, verified. Soil Decree art. 22 (2024-07-20) and art. 23 (2015-01-01) current versions read."
+    },
+    {
+      "propositionId": "lk-8a6c8a5a-cb16-4785-9f09-6dffd86785b8",
+      "inputSha256": "b94d4dc9ab9649df2ab042a0114bbf2851b237423301685223cb63c9c2373265",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 213 (version 1106270, from 2008-06-01) is unchanged, but art. 212, which defines the persons and the admissibility notice, was amended by art. 29 of the Flemish Government decree of 16 October 2026 with effect from 6 December 2026: the notice is no longer sent 'bij aangetekende brief' and 'het risicobeheer' was removed from 2°, b). Art. 211 was also amended. The 30-day period still runs from receipt of the admissibility notice.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation that art. 212 changed on 6 December 2026 (no registered letter; risk-management client no longer listed) and that the persons referred to are those in the art. 212 version in force.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6dd40e711064aa0886ad8a63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bae3c28787e2a499a7a7389a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b05b39e3ad2fc1714c533f1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b94d4dc9ab9649df2ab042a0114bbf2851b237423301685223cb63c9c2373265",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company acting as remediation-obliged party or as client of a soil investigation or remediation project can be a person notified under art. 212 and may file observations.",
+        "blind": true
+      },
+      "notes": "Art. 213 wording (30 days after receipt of admissibility notice; persons in art. 212 except the appellant; registered post with receipt or handover against receipt; Flemish Government, legal service) verified. Appeals are those under Soil Decree arts. 146 and 153."
+    },
+    {
+      "propositionId": "lk-8c41c4a0-424b-4220-8c85-ab9bc01ceb8a",
+      "inputSha256": "94d0101a3d9fecba68fcea4945432f3583c3abd0c0730388ee0722c57c2ee2d3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ed69c18feee6f9dd2e55d2c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2cca5fe81c1c67f60c764283",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-904736a7f6c20137a91abee8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "94d0101a3d9fecba68fcea4945432f3583c3abd0c0730388ee0722c57c2ee2d3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Soil investigations and earth-moving tests for Flemish construction projects compare heavy-metal results with Annex III target values.",
+        "blind": true
+      },
+      "notes": "Annex III (target values, VLAREBO art. 3, current version 1277615 from 2016-02-01, no later version archived): clay 2-50 % and organic matter 1-10 % bounds with substitution of 2/50 % and 1/10 % verified; footnote (1) scope (heavy metals and metalloids except cadmium and mercury) is in the limitations. Formula text is garbled in the archive and correctly not reproduced."
+    },
+    {
+      "propositionId": "lk-8c465fd2-5a2c-4ad0-8c29-875b6de23244",
+      "inputSha256": "ba84b6236f470264aa278d76cf4c75d33d259d2a5f8268a2e3712466f8ddb526",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ed69c18feee6f9dd2e55d2c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2cca5fe81c1c67f60c764283",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-904736a7f6c20137a91abee8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ba84b6236f470264aa278d76cf4c75d33d259d2a5f8268a2e3712466f8ddb526",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Soil quality reports used in Flemish construction projects read Annex III target values, including those marked (d).",
+        "blind": true
+      },
+      "notes": "Annex III note (d) 'De streefwaarde voor de bodemkwaliteit houdt rekening met de detectielimiet' verified in current version 1277615; it applies to values marked (d) in both the solid-earth and groundwater columns."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 19.9,
+      "detail": "run once by the orchestrator at 75f2b3ce61ae43a7d4caf007c59ccc0a7bbf67a8 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 7.2,
+      "detail": "run once by the orchestrator at 75f2b3ce61ae43a7d4caf007c59ccc0a7bbf67a8 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 27
+  }
+}

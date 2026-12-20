@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-681d55c9-644d-421d-91ba-2b4826fbc67c",
   "kind": "obligation",
-  "title": "Gas boiler-room manual emergency shutoff",
+  "title": "Gas-fired boiler room of at least 75 kW: manual shutoff of energy supply from outside, with a sectioning valve in the gas supply",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-632154b9-1590-46b5-90ea-d48b126b1246"],
   "evidence": [
@@ -45,42 +45,117 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "- Punten 4.5.2.1, 4.5.2.3 en 4.5.2.4: Enkel van toepassing op stooklokalen waarin ��n of meerdere verbrandingstoestellen ge�nstalleerd of gemoderniseerd werden vanaf 1 juli 2022;"
+    },
+    {
+      "id": "e5",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf",
+      "passageId": "p-78eef66e950c559626319777",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De manuele uitschakeling van de brandstoftoevoer wordt verzekerd door een handmatig bediende sectioneerkraan voorzien in de gastoevoer naar de stookafdeling, zodat de gastoevoer van buiten de stookafdeling, op een bereikbare plaats buiten het gebouw of een ruimte binnen het gebouw waartoe men toegang heeft zonder sleutel, op een afstand van maximum 20 van de stookafdeling, zonder hulpmiddelen kan worden bediend in geval van nood."
+    },
+    {
+      "id": "e6",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf",
+      "passageId": "p-2b875e301a928e0600cc0a97",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "4.5 Stooklokalen met verbrandingstoestellen met een gecumuleerd verbrandingsdebiet groter dan of gelijk aan 75 kW"
+    },
+    {
+      "id": "e7",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf",
+      "passageId": "p-2b875e301a928e0600cc0a97",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "4.5.2 Stooklokalen die gevoed worden met gasvormige brandstof"
+    },
+    {
+      "id": "e8",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf",
+      "passageId": "p-3263ada213a4e01118f846d1",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De bepalingen van dit hoofdstuk zijn van toepassing op de stookafdelingen bedoeld in het punt 5.1.2.2 van de bijlagen 2/1, 3/1 en 4/1 van dit besluit."
+    },
+    {
+      "id": "e9",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf",
+      "passageId": "p-cf0feb19503e93013f112731",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De basisnormen zijn niet van toepassing op bestaande gebouwen."
+    },
+    {
+      "id": "e10",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf",
+      "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "(5)<KB 2022-05-20/16, art. 52, 010; Inwerkingtreding : 01-07-2022>"
     }
   ],
   "actor": {
-    "text": "Covered boiler-room installation; explicit duty-holder not stated.",
-    "evidenceIds": ["e1", "e2"]
+    "text": "The text names no duty-holder; it states requirements for the boiler room and its gas supply.",
+    "evidenceIds": ["e1", "e5"]
   },
   "action": {
-    "text": "Provide a way to manually disconnect electricity and fuel using a control outside the boiler room.",
-    "evidenceIds": ["e1", "e2"]
+    "text": "It must be possible to switch off the energy supply (electricity and fuel) of the boiler room manually with a control located outside the boiler room. The manual shutoff of the fuel supply is ensured by a manually operated sectioning valve in the gas supply to the heating department, so that the gas supply can be operated in an emergency without tools from outside the heating department, at an accessible place outside the building or in a space inside the building that can be entered without a key, at a distance of at most 20 (unit missing in the archived text) from the heating department. The valve of the gas meter or intermediate gas meter may serve as this sectioning valve if it meets these same conditions.",
+    "evidenceIds": ["e1", "e5", "e2"]
   },
-  "conditions": [],
-  "exceptions": [
+  "conditions": [
     {
-      "text": "A gas-meter or intermediate gas-meter valve may serve as the sectioning valve if the preceding conditions are met.",
-      "evidenceIds": ["e1", "e2"]
+      "text": "Point 4.5.2.4 belongs to point 4.5 (boiler rooms with combustion appliances of a cumulative combustion input of at least 75 kW) and to point 4.5.2 (boiler rooms fed with gaseous fuel).",
+      "evidenceIds": ["e6", "e7"]
     },
     {
-      "text": "For buildings whose building application was submitted before 1 July 2022, points 4.5.2.1, 4.5.2.3 and 4.5.2.4 apply only if one or more combustion appliances were installed or modernised from 1 July 2022.",
+      "text": "Chapter 4 of annex 7 applies to the heating departments referred to in point 5.1.2.2 of annexes 2/1, 3/1 and 4/1 (point 4.2); those annexes are archived only as images, so which heating departments are covered stays unknown.",
+      "evidenceIds": ["e8"]
+    },
+    {
+      "text": "Royal decree art. 1: the basic standards do not apply to existing buildings; they apply to buildings to be erected and to extensions, limited to the extension.",
+      "evidenceIds": ["e9"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "For buildings whose building application was submitted before 1 July 2022, points 4.5.2.1, 4.5.2.3 and 4.5.2.4 apply only to boiler rooms in which one or more combustion appliances were installed or modernised from 1 July 2022 (point 4.9).",
       "evidenceIds": ["e3", "e4"]
     }
   ],
-  "timing": [],
-  "quantities": [],
-  "limitations": [
-    "Read alongside chapter 4.2 and 4.5: gas-fired boiler rooms with aggregate combustion input >=75 kW; scope and valve details require separate verification. The archived distance wording lacks a unit; do not infer one.",
-    "Archived source wording only. Verify authentic publication, later amendments, effective dates, related provisions and actual applicability. Empty arrays do not establish absence of conditions or exceptions. Not an executable rule.",
-    "Point 4.9 transition explicitly recorded. The index decodes this Latin-1 HTML as UTF-8, producing U+FFFD in accented words; compare the original wording before review."
+  "timing": [
+    {
+      "text": "Chapter 4 of annex 7, including points 4.5.2.4 and 4.9, was inserted by the royal decree of 20 May 2022 (art. 52) with effect from 1 July 2022.",
+      "evidenceIds": ["e10"]
+    }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-632154b9-1590-46b5-90ea-d48b126b1246",
-    "propositionSha256": "bf701be34bce435447ed224dee6c5a7a1d4410e67a03643087296cef9cf7578c",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: point 4.5.2.4 (manual shut-off outside the boiler room, gas-meter valve allowed) read with chapter 4 of annex 7 (points 4.1 to 4.9, including the 4.9 transition for applications before 1 July 2022) of the royal decree of 7 July 1994. The scope reference to point 5.1.2.2 of annexes 2/1, 3/1 and 4/1 is an image not in the copy and is kept as a condition; it is a fire safety design rule a contractor building or fitting out such a room must meet, which fits the fire safety entry."
-  }
+  "quantities": [
+    {
+      "text": "Threshold: cumulative combustion input of the combustion appliances of at least 75 kW.",
+      "evidenceIds": ["e6"]
+    },
+    {
+      "text": "Maximum distance of the sectioning valve from the heating department: 20, unit not stated in the archived text (not inferred).",
+      "evidenceIds": ["e5"]
+    }
+  ],
+  "limitations": [
+    "The archived distance wording lacks a unit; do not infer one. Terms such as heating department (stookafdeling) and boiler room (stooklokaal) are defined in annex 1, archived only as an image.",
+    "Archived source wording only. Verify authentic publication, later amendments, effective dates, related provisions and actual applicability. Empty arrays do not establish absence of conditions or exceptions. Not an executable rule.",
+    "Point 4.9 transition explicitly recorded. The index decodes this Latin-1 HTML as UTF-8, producing U+FFFD in accented words; compare the original wording before review.",
+    "LR5 improvement 2026-12-16 (Opus): after two blind Opus initial reviews (run-lr5-opus-w11-763d-a and -b) the sectioning-valve requirements of the second paragraph of point 4.5.2.4 were added to the action, the gas-meter valve is now stated as an alternative that must meet the same conditions rather than as an exception, and the 75 kW and gaseous-fuel scope (points 4.5 and 4.5.2), the chapter scope (point 4.2), art. 1 and the 1 July 2022 start date were added with evidence."
+  ],
+  "review": null
 }

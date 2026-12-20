@@ -1,0 +1,526 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-dc417d32e8ba20dda8fbe83b",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w8-dc41-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "0e863dc9c8d5178523f311258f510af4785346ba",
+  "startedAt": "2026-12-16T01:18:35Z",
+  "completedAt": "2026-12-16T01:30:01Z",
+  "assigned": [
+    "lk-0071098e-ff0b-40b7-a598-2c57e0caad04",
+    "lk-2ced9cc1-d2ab-4ca5-933e-0d3cfa70bd51",
+    "lk-52fb547c-0681-407b-aaca-1b4ffa3923fc",
+    "lk-b89bbc6c-ed5b-4564-976b-0617e89cd4e1",
+    "lk-e20323f8-2496-4353-b62f-5a0ef3e6d2b2"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0071098e-ff0b-40b7-a598-2c57e0caad04",
+      "inputSha256": "e29148fad2dda2746f12e09dbd2f9f3e33a3c0244c9230ef1630c04ea8e2676e",
+      "outputSha256": "bda699dbc98ace2080c917d56c2ca7a3eaba48b0fd08fc4109b073b44cbe4335",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The record bundles at least three independently amendable rules with different actors: (a) the authorities keeping the art. 2 registers must communicate the art. 3 data ex officio and answer for their conformity (art. 4, first and second paragraphs); (b) the probative value of Register data until proof to the contrary and their lawful use instead of the register data (art. 4, third paragraph, first two sentences); (c) anyone who finds a difference must report it without delay, with the procedure of the royal decree of 19 March 2008, arts. 1-2. The actor field merges the authorities and 'anyone', so neither obligation is self-contained.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e6", "e8", "e9"],
+          "proposedCorrection": "Split into (a) the authorities' communication duty, (b) the probative-value rule (not an obligation) and (c) the reporting duty of anyone who finds a difference, with the RD 19 March 2008 procedure; keep the composite as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in art. 4 (p-a84f88bcc03e22ab6639b672): the first two paragraphs bind the register-keeping authorities, the third paragraph's first two sentences state a probative-value rule, and its third sentence binds 'Iedereen'; RD 19 March 2008 arts. 1-2 (p-9965afbc5bc81ae4a0191206, p-311fa63c2dedb5a1fe8b40eb) set the reporting procedure. Split into lk-0d862f44 (authorities' duty, with art. 4bis and the 2018 amendment), lk-f9ecfc32 (probative value, kind definition) and lk-08b18889 (reporting duty with the RD procedure and the Report to the King labelled explanatory).",
+          "resolutionEvidence": [
+            "p-a84f88bcc03e22ab6639b672",
+            "p-9965afbc5bc81ae4a0191206",
+            "p-311fa63c2dedb5a1fe8b40eb",
+            "p-bcbe3bad8953a363be502f44"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "[Opus a f2] Art. 6, par. 1 (authorised users may not ask the person or the municipality again for the data) is a separate rule of a different article and actor, not a condition of the art. 4 duties.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Remove the art. 6 item from conditions or move it to its own record/limitation.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Art. 6, § 1 (p-a81cb54316900c8187af69f9) is a different article and actor; it is no longer a condition in any successor and is mentioned only as context in a limitation of lk-f9ecfc32.",
+          "resolutionEvidence": ["p-a81cb54316900c8187af69f9"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] The record joins at least four independently amendable rules with different actors and triggers: (a) the register-keeping authorities' ex officio communication duty and responsibility for conformity (art. 4, first and second paragraphs); (b) the probative value and substitution rule for Register data (art. 4, third paragraph, first two sentences); (c) anyone's duty to report a difference without delay, with the procedure of the royal decree of 19 March 2008 (arts. 1-2); and (d) art. 6, § 1 (authorised users may not ask the person or municipality again), a different article and actor, presented as a 'condition'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e8", "e9"],
+          "proposedCorrection": "Split into separate records: authorities' communication duty; probative value of Register data; duty of anyone to report differences with the RD 2008 procedure (arts. 1-2) and the Report-to-the-King note as non-normative context; and, if needed, a separate art. 6 record. Link the successors to this composite.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same as a-f1: three atomic successors; art. 6 treated as context, not a separate record (it lies outside the research package).",
+          "resolutionEvidence": [
+            "p-a84f88bcc03e22ab6639b672",
+            "p-a81cb54316900c8187af69f9",
+            "p-d669113b0f44ea34674328a3"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "[Opus b f2] Art. 6, § 1 is not a prerequisite of any art. 4 duty; listing it under conditions misstates the logic.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Move art. 6, § 1 out of conditions (own record or limitation).",
+          "resolutionNote": "Art. 6, § 1 removed from the conditions; see a-f2.",
+          "resolutionEvidence": ["p-a81cb54316900c8187af69f9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a84f88bcc03e22ab6639b672",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bcbe3bad8953a363be502f44",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a3b8f4dc2e504570c4506ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9965afbc5bc81ae4a0191206",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-311fa63c2dedb5a1fe8b40eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d9a6bd19e124acabbcce64e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d669113b0f44ea34674328a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a81cb54316900c8187af69f9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Split into lk-0d862f44-36d5-4878-8c56-414ab4c4b860 (authorities' communication duty, art. 4 first and second paragraphs), lk-f9ecfc32-820f-4c1c-9d68-bd4a3992f22f (probative value) and lk-08b18889-f3e9-4b81-b655-c5ba3326e51d (reporting duty with RD 19 March 2008). Original marked SPLIT with an LR5 limitation.",
+      "successorIds": [
+        "lk-0d862f44-36d5-4878-8c56-414ab4c4b860",
+        "lk-f9ecfc32-820f-4c1c-9d68-bd4a3992f22f",
+        "lk-08b18889-f3e9-4b81-b655-c5ba3326e51d"
+      ]
+    },
+    {
+      "propositionId": "lk-2ced9cc1-d2ab-4ca5-933e-0d3cfa70bd51",
+      "inputSha256": "52dbb4f4bae411fcd0f7dc7ebd78b8370fcedc3b5a6ab24915d0fc9bb0960410",
+      "outputSha256": "e08177e4bd5e6c4d29e4c19082c65f5585854c3858d36ff759fd6e6ab232da9b",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The title and the Flie limitation state that access to or communication of Register data requires a ministerial authorisation given 'only' to the art. 5 recipients, and that a private construction company would need a general-interest task or a subcontracting role to receive Register data. Art. 5ter ('Onverminderd artikel 5') lets an adult authorise the Register to communicate changes of name, main residence and death to any private or public institution under Belgian law with which they have a qualifying contract, without a ministerial authorisation. The 'only' statement and the Flie conclusion overgeneralise.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Qualify the title ('apart from the consent mechanism of art. 5ter'), add art. 5ter as an exception or linked record (lk-28e6b2d8-8bfd-44c8-81a0-02700936c515), and correct the Flie limitation accordingly.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. 5ter, § 1 opens 'Onverminderd artikel 5' and lets an adult consent to change notifications to Belgian-law institutions (p-fd629cbe6957777c57645f97), inserted 23 December 2018 (p-436e79c4c146aa770bf01d32). Title limited to the art. 5, § 1 route; art. 5ter added as an exception naming lk-28e6b2d8; Flie limitation corrected (art. 5ter purposes are commercial; personnel administration not listed).",
+          "resolutionEvidence": [
+            "p-fd629cbe6957777c57645f97",
+            "p-436e79c4c146aa770bf01d32",
+            "p-1359ec4093b414f79d061fc5"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus a f2] The exemptions list omits par. 6 (FPS Interior for electoral lists, limited to art. 3, 1°, 4° and 5° data) and does not mention par. 2 (authorisation for municipal population data not kept in the Register).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7", "e8"],
+          "proposedCorrection": "Add par. 6 to the list of exempt bodies and mention par. 2.",
+          "resolutionNote": "§ 6 (FPS Interior, electoral lists, art. 3, first paragraph, 1°, 4° and 5°) added to the exemptions and § 2 (municipal data not kept in the Register) added as a condition, both quoted from p-1359ec4093b414f79d061fc5.",
+          "resolutionEvidence": ["p-1359ec4093b414f79d061fc5"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] The title states that access to or communication of Register data requires a ministerial authorisation 'given only to' the art. 5 recipients. The same Act provides other routes the record omits: art. 5ter ('Onverminderd artikel 5') lets the Register services communicate changes of art. 3, first paragraph, 1°, 5° and 6° data to any Belgian-law public or private institution with the adult's consent, under the § 2 conditions and without an art. 5 authorisation (see lk-28e6b2d8-8bfd-44c8-81a0-02700936c515); art. 5bis has the Minister of Foreign Affairs authorise access for art. 2bis persons; art. 5, § 2 covers municipal data not kept in the Register. The 'For Flie' limitation therefore overstates that an employer can only obtain data through a general-interest task or subcontracting.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e6"],
+          "proposedCorrection": "Narrow the title to the art. 5, § 1 authorisation route; add art. 5ter (consent-based change notifications, with a GRAPH link to lk-28e6b2d8-8bfd-44c8-81a0-02700936c515) and art. 5bis as other routes, and art. 5, § 2; qualify the Flie limitation accordingly (art. 5ter purposes are commercial, not personnel administration).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "As a-f1; art. 5bis (Minister of Foreign Affairs for art. 2bis persons, p-41a4b9d26c084b5e4c38f865) and § 1, 2°/1 (expressly authorised associations and natural persons) also added; timing states the 2018 insertions and the 2026 § 9.",
+          "resolutionEvidence": [
+            "p-41a4b9d26c084b5e4c38f865",
+            "p-fd629cbe6957777c57645f97",
+            "p-1359ec4093b414f79d061fc5",
+            "p-8c3e391756918b03afd73c80"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1359ec4093b414f79d061fc5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c3e391756918b03afd73c80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2bea69a8507c0c88b56fc73d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd629cbe6957777c57645f97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-436e79c4c146aa770bf01d32",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-41a4b9d26c084b5e4c38f865",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Title narrowed to art. 5, § 1; arts. 5ter and 5bis and § 6 as exceptions, § 2 as condition, § 1, 2°/1 in the action, timing added, Flie limitation corrected; review cleared."
+    },
+    {
+      "propositionId": "lk-52fb547c-0681-407b-aaca-1b4ffa3923fc",
+      "inputSha256": "a8101b583f1829964954caf17e182f8fcf6db3723da26505acaa497f08aa5fdf",
+      "outputSha256": "33ab4ce9e431ae96e5ff38569e2583bbdd7f43dbbcea4f5c3f6e7acd84e0838a",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus a f1] The record combines three independent rules with different actors: art. 8, par. 2 (taking note of the number when reading an eID or receiving a certificate is not a use needing authorisation; this applies to anyone, not only Belgian-law institutions), art. 8, par. 3 (authorisation-free use solely for identification and authentication in an IT application of a Belgian-law institution, with the conversion-file and no-other-use conditions and the foreign-undertaking rule) and art. 8, par. 5 (recognised eID services of level high or substantial and public user-and-access-management services). The action attributes par. 2 to the institution only, narrowing its scope.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e7"],
+          "proposedCorrection": "Split into par. 2 (any reader), par. 3 (application providers, with the conversion file, the foreign-undertaking rule and the certificate-retention sentence) and par. 5 (eID service providers); keep the composite as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in art. 8 (p-4ba614e5fb72acf6a03e0022): § 2 is worded passively and names no addressee, § 3 concerns application providers and § 5 eID service providers. Split into lk-1060b859 (§ 2, any reader), lk-1bf39e4b (§ 3 with conversion file, no-other-use, foreign undertakings and certificate retention) and lk-e523f5ba (§ 5).",
+          "resolutionEvidence": ["p-4ba614e5fb72acf6a03e0022"]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "[Opus a f2] Art. 8, par. 1, third paragraph (no authorisation is needed where the use is expressly provided for by or under a law, decree or ordinance) is the provision that governs Dimona or Checkinatwork-type uses mentioned in the Flie limitation; it is not cited.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Cite art. 8, par. 1, third paragraph in the limitation or link a record for it.",
+          "resolutionNote": "Each successor cites § 1, third paragraph and § 8, second paragraph (p-454c1ec471d505503a300a2e) as the framework, and the 2018 replacement of art. 8 (in force 23 December 2018) as timing.",
+          "resolutionEvidence": ["p-4ba614e5fb72acf6a03e0022", "p-454c1ec471d505503a300a2e"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus b f1] § 5 (recognised eID services) is a separate exemption with its own actor, not an exception to § 3; § 2 (mere reading of the number) also has a different actor. The joint treatment is justifiable for one sign-in scenario but should be explained.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e7"],
+          "proposedCorrection": "Record § 5 as a separate exemption or explain the non-split.",
+          "resolutionNote": "§ 5 is now its own successor lk-e523f5ba; § 2 has its own actor in lk-1060b859.",
+          "resolutionEvidence": ["p-4ba614e5fb72acf6a03e0022"]
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "[Opus b f2] Art. 8, § 1, third paragraph (no authorisation where use is expressly provided by or under a law, decree or ordinance) and § 8 (no use without authorisation) frame this exemption and bear on Dimona/Checkinatwork uses; they are not referenced.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add a limitation pointing to art. 8, § 1, third paragraph and § 8.",
+          "resolutionNote": "As a-f2.",
+          "resolutionEvidence": ["p-454c1ec471d505503a300a2e"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4ba614e5fb72acf6a03e0022",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-454c1ec471d505503a300a2e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82254d01597b7b72bd945013",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Split into lk-1060b859-e128-446f-9526-3a085a2f2cc3 (§ 2), lk-1bf39e4b-f1c7-4670-93cc-821011185316 (§ 3) and lk-e523f5ba-d876-4a45-8664-0a33e3c20bae (§ 5). Original marked SPLIT; its review cleared.",
+      "successorIds": [
+        "lk-1060b859-e128-446f-9526-3a085a2f2cc3",
+        "lk-1bf39e4b-f1c7-4670-93cc-821011185316",
+        "lk-e523f5ba-d876-4a45-8664-0a33e3c20bae"
+      ]
+    },
+    {
+      "propositionId": "lk-b89bbc6c-ed5b-4564-976b-0617e89cd4e1",
+      "inputSha256": "b6639cdd174c697048dfd915bf28870f782a192a6bddebac4c2417fcaaf44f34",
+      "outputSha256": "49776d74c525b6a835c6f4619dab8be1f82569482be06e9c093e704d27fba982",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus a f1] Art. 37(4) lets member-state law make designation mandatory, and the archived Belgian Act of 30 July 2018 (privacy-act-2018) does so in art. 21: a private body that processes personal data on behalf of a federal public authority, or to which a federal public authority transfers personal data, must designate a DPO where the processing may entail a high risk within art. 35 GDPR. The record says this Act was not read and concludes in its limitations that a construction company usually needs no DPO, which omits an archived Belgian mandatory case.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add the Belgian art. 21 case (privacy-act-2018) as a condition or linked record, cite its text, and qualify the Flie limitation: a DPO may be mandatory where the company receives personal data from, or processes them for, a federal public authority and the processing may be high risk.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: privacy act art. 21 (p-21662ea6d8834a734c70acf2) 'In uitvoering van artikel 37.4 van de Verordening' obliges a private body processing personal data for, or receiving them from, a federal authority to designate a DPO where the processing may entail a high risk under art. 35. Added as an exception with art. 5 (definition of 'overheid'), art. 281 and the header (in force 5 September 2018); National Register Act art. 5ter, § 2, 5° added as a second Belgian case; Flie limitation qualified.",
+          "resolutionEvidence": [
+            "p-21662ea6d8834a734c70acf2",
+            "p-b5d98621ecd749c2b646b1b0",
+            "p-b3881941a63e92065c607bb6",
+            "p-fd629cbe6957777c57645f97"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus a f2] The designation duty, the qualification and status of the DPO (art. 37(5)-(6)) and the duty to publish and communicate contact details (art. 37(7)) are separable obligations; acceptable as one record only if the title stays readable.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e7", "e8"],
+          "proposedCorrection": "Consider splitting art. 37(7) into its own record."
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus b f1] Art. 37(4) is implemented in Belgium by art. 21 of the Act of 30 July 2018 (privacy-act-2018, archived, passage p-21662ea6d8834a734c70acf2): a private body that processes personal data on behalf of a federal public authority, or to which a federal public authority transfers personal data, must designate a DPO where the processing may involve a high risk within art. 35 GDPR. The record leaves this archived text unread and its Flie limitation says a DPO is 'usually not required' for a construction company without this qualification.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add the Belgian art. 21 case as a member-state obligation under art. 37(4), with its conditions (private body; processing for, or data received from, a federal authority as defined in art. 5 of the Act; possible high risk), and qualify the Flie limitation.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "As a-f1; the section context (Title 1, Chapter IV, Section 2, art. 19) is recorded as not analysed and 'federal' as not separately defined.",
+          "resolutionEvidence": [
+            "p-21662ea6d8834a734c70acf2",
+            "p-b5d98621ecd749c2b646b1b0",
+            "p-21289a5bc73c89b6f3c174b0"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b f2] Art. 37(1)(a) excludes courts acting in their judicial capacity; art. 37(3) allows one DPO for several public bodies. Not relevant to construction but omitted.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Mention the court exclusion.",
+          "resolutionNote": "Court exclusion of art. 37(1)(a) quoted and added to title and action; art. 37(3) (one DPO for several public bodies) is not relevant to construction and was not added.",
+          "resolutionEvidence": ["p-82530e8d6c8fcb5907aadfbc"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-82530e8d6c8fcb5907aadfbc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f9101c82b45df617d8a0758",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36f235da62bfe09e1ad6619e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21662ea6d8834a734c70acf2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5d98621ecd749c2b646b1b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3881941a63e92065c607bb6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21289a5bc73c89b6f3c174b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd629cbe6957777c57645f97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63d30d204adad61af351dabe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Belgian art. 21 DPO case and art. 5ter, § 2, 5° added as exceptions with entry into force; court exclusion added; Flie limitation qualified; review cleared. Minor a-f2 (optional split of art. 37(7)) left open: the publication duty is a consequence of the same designation and the reviewer marked it optional."
+    },
+    {
+      "propositionId": "lk-e20323f8-2496-4353-b62f-5a0ef3e6d2b2",
+      "inputSha256": "475fc3bf2b334ade0fc82802f8eaff64d276ee3c09870cc4979741123334d2af",
+      "outputSha256": "6518f52c8c6a403f57178dcca1841c8f19d261124289e945ff91f7d3102deb58",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] Art. 21(1) (objection with balancing), art. 21(2)-(3) (absolute objection to direct marketing) and art. 21(4) (information duty) have different triggers and consequences; the content is accurate, but the direct-marketing rule could be split.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e4"],
+          "proposedCorrection": "Consider separate records for the art. 21(1) objection and the direct-marketing objection.",
+          "resolutionNote": "Split as proposed; see b-f1.",
+          "resolutionEvidence": ["p-f19d3ae34a2d7168472543f5"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] The record joins three rules with distinct triggers and consequences: (a) the objection under art. 21(1) on grounds of the person's particular situation against processing based on art. 6(1)(e) or (f), with the compelling-grounds and legal-claims test; (b) the unconditional objection to direct marketing (art. 21(2)-(3)); and (c) the controller's duty to bring the right to attention at the latest at first communication (art. 21(4)). (c) is listed as a 'condition', but it is an independent obligation with its own trigger and does not condition the right.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Split into: objection under art. 21(1); direct-marketing objection under art. 21(2)-(3); information duty under art. 21(4). Link the successors to this composite.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in GDPR art. 21 (p-f19d3ae34a2d7168472543f5): paragraph 1 (balancing), paragraphs 2-3 (absolute direct-marketing objection) and paragraph 4 (information duty) have distinct triggers. Split into lk-d73a9fb8 (21(1), with the Belgian art. 24, § 2 journalistic exception), lk-2182af7a (21(2)-(3)) and lk-2cbe26f7 (21(4), stated as an obligation, not a condition); each states the Belgian restrictions of privacy act arts. 11 and 14 and the dates of application.",
+          "resolutionEvidence": [
+            "p-f19d3ae34a2d7168472543f5",
+            "p-1670c8e7852fbcae2da9ca75",
+            "p-c77561df9e8dbb9df174fc9b",
+            "p-e22d19f6c38dbd4bf08f60fe",
+            "p-b3881941a63e92065c607bb6"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f2] Art. 21(5) (exercise by automated means) and 21(6) (research/statistics objection, unless public-interest task) are omitted.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Mention them or state they were left out.",
+          "resolutionNote": "Art. 21(5) (automated means) added as a condition in the 21(1) and 21(2)-(3) successors; art. 21(6) (research and statistics) stated in each successor's scope limitation as a separate rule not covered.",
+          "resolutionEvidence": ["p-f19d3ae34a2d7168472543f5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f19d3ae34a2d7168472543f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36f235da62bfe09e1ad6619e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1670c8e7852fbcae2da9ca75",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c77561df9e8dbb9df174fc9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e22d19f6c38dbd4bf08f60fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3881941a63e92065c607bb6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21289a5bc73c89b6f3c174b0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Split into lk-d73a9fb8-5ab3-4042-986b-755c53a58422 (art. 21(1)), lk-2182af7a-7d5e-4126-ae56-aabfe32e1ba9 (art. 21(2)-(3)) and lk-2cbe26f7-727e-47f9-b768-5a231cb62274 (art. 21(4)). Original marked SPLIT; its review cleared.",
+      "successorIds": [
+        "lk-d73a9fb8-5ab3-4042-986b-755c53a58422",
+        "lk-2182af7a-7d5e-4126-ae56-aabfe32e1ba9",
+        "lk-2cbe26f7-727e-47f9-b768-5a231cb62274"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 7581 propositions (9 new split successors); no errors"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "0 errors, 0 cycles; no warning on the changed records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w8/stage-imp/run-lr5-opus-w8-dc41-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 50
+  }
+}

@@ -1,0 +1,241 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-0f3a9921154b380547b9d73a",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "gpt-p1019-sync2-20261213"
+  },
+  "baseCommit": "9e49014a40d043372274f9664f10897b1a4b6374",
+  "startedAt": "2026-12-14T17:33:00Z",
+  "completedAt": "2026-12-14T20:23:12Z",
+  "assigned": [
+    "lk-06108d05-439a-49ec-a8b4-557ba7c49b00",
+    "lk-441cd0bf-1c71-48e3-a915-7777a7c49b01",
+    "lk-467244ff-e31f-4389-aa22-bbeda7c49b02",
+    "lk-9901f32a-ffe2-4d74-aa00-12f5a7c49b04",
+    "lk-e8fd0bb3-bf80-4414-ae54-8aa2a7c49b03"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-06108d05-439a-49ec-a8b4-557ba7c49b00",
+      "inputSha256": "86baab860b5a45303f592285caa4d9db4df10438d3d41d0db2e3a99a44d04ed8",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Art. 5.2.2.4.3 comprises separate storage, no processing except sorting, and prevention of fibre spread. The bundled action has independently testable requirements.",
+          "proposedCorrection": "Separate the requirements as linked successors while preserving the original ID and history; retain sorting exception and bonded-waste context.",
+          "evidenceIds": ["e1"],
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "The article belongs to sectoral waste installation rules, not a blanket rule for all construction-site waste handling.",
+          "proposedCorrection": "Verify and cite the subafdeling scope in art. 5.2.2.4.1 and identify the operator of a covered facility. Keep separate construction-site, transport and occupational safety rules distinct.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-06108d05439a19ec28b4557b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Full authentic Gazette amendment chain and all installation-specific classifications/permit conditions not verified; see findings for targeted outstanding cross-references."
+      ],
+      "notes": "Review findings recorded previously at PR #357 comment 7711238838, checked against current main records and prior archived context bundles. No blind or PASS attestation asserted. Official consolidated text https://codex.vlaanderen.be/PrintDocument.ashx?datum=&geannoteerd=false&id=1003794&print=false ; EU reporting amendment https://eur-lex.europa.eu/eli/dir/2018/850/oj/eng ."
+    },
+    {
+      "propositionId": "lk-441cd0bf-1c71-48e3-a915-7777a7c49b01",
+      "inputSha256": "24fc86b208c94c5f6706b60703e4a3df4d19d8908125839c533824b6beb6ff3d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "Applicable spray work is too generic without the vehicle refinishing subafdeling scope.",
+          "proposedCorrection": "Identify the covered vehicle refinishing installation under art. 5.4.3.2.1, cite that scope, validate the existing scope record lk-e8e9ccdb-c348-4429-b339-e048b8d51c20 before linking it. Do not treat ordinary construction painting as within this provision.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The 65% minimum, 70 kPa maximum at the air cap and pressure measuring device are distinct requirements; the last sentence permits other equipment based on demonstrated efficiency. The current action does not make the alternative's relationship to the air-cap condition clear.",
+          "proposedCorrection": "Preserve inclusive thresholds and separately state the demonstrated-efficiency alternative; investigate applicability of the air-cap conditions to alternative equipment lacking an air cap before making a definitive exception claim.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-441cd0bf1c71e8e3f9157777",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Full authentic Gazette amendment chain and all installation-specific classifications/permit conditions not verified; see findings for targeted outstanding cross-references."
+      ],
+      "notes": "Review findings recorded previously at PR #357 comment 7711238838, checked against current main records and prior archived context bundles. No blind or PASS attestation asserted. Official consolidated text https://codex.vlaanderen.be/PrintDocument.ashx?datum=&geannoteerd=false&id=1003794&print=false ; EU reporting amendment https://eur-lex.europa.eu/eli/dir/2018/850/oj/eng ."
+    },
+    {
+      "propositionId": "lk-467244ff-e31f-4389-aa22-bbeda7c49b02",
+      "inputSha256": "48c82eb73d0c4048be90b1f97f219ef69dd48867034f3bed03f9a8209eff20c0",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "Generic cleaning operator lacks the covered installation scope.",
+          "proposedCorrection": "Identify the covered vehicle refinishing installation under art. 5.4.3.2.1, cite that scope, validate the existing scope record lk-e8e9ccdb-c348-4429-b339-e048b8d51c20 before linking it. Do not treat ordinary construction painting as within this provision.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Liquid collection applies whenever cleaning; the closed automatic cleaner or equal/lower-emission machine requirement applies only when organic solvents are used.",
+          "proposedCorrection": "Separate unconditional capture and conditional equipment requirements, retaining the OR alternative and shared scope.",
+          "evidenceIds": ["e1"],
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-467244ffe31f33893a22bbed",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Full authentic Gazette amendment chain and all installation-specific classifications/permit conditions not verified; see findings for targeted outstanding cross-references."
+      ],
+      "notes": "Review findings recorded previously at PR #357 comment 7711238838, checked against current main records and prior archived context bundles. No blind or PASS attestation asserted. Official consolidated text https://codex.vlaanderen.be/PrintDocument.ashx?datum=&geannoteerd=false&id=1003794&print=false ; EU reporting amendment https://eur-lex.europa.eu/eli/dir/2018/850/oj/eng ."
+    },
+    {
+      "propositionId": "lk-e8fd0bb3-bf80-4414-ae54-8aa2a7c49b03",
+      "inputSha256": "4455c26a1fe8112b36894faff7320fc0f75b6eee9818df1c79bcf2cdbbfa446a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "The actor is any spray-gun tester rather than the covered vehicle refinishing operator.",
+          "proposedCorrection": "Identify the covered vehicle refinishing installation under art. 5.4.3.2.1, cite that scope, validate the existing scope record lk-e8e9ccdb-c348-4429-b339-e048b8d51c20 before linking it. Do not treat ordinary construction painting as within this provision.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The extracted cleaning machine OR separate extracted room and the separate mandatory capture receptacle are independently verifiable.",
+          "proposedCorrection": "Represent extraction alternatives and capture requirement explicitly; split if necessary to retain atomicity.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e8fd0bb3bf80e4140e548aa2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Full authentic Gazette amendment chain and all installation-specific classifications/permit conditions not verified; see findings for targeted outstanding cross-references."
+      ],
+      "notes": "Review findings recorded previously at PR #357 comment 7711238838, checked against current main records and prior archived context bundles. No blind or PASS attestation asserted. Official consolidated text https://codex.vlaanderen.be/PrintDocument.ashx?datum=&geannoteerd=false&id=1003794&print=false ; EU reporting amendment https://eur-lex.europa.eu/eli/dir/2018/850/oj/eng ."
+    },
+    {
+      "propositionId": "lk-9901f32a-ffe2-4d74-aa00-12f5a7c49b04",
+      "inputSha256": "2fa572a9948741803898ae0c10cca4207652a75ef4f33e5d06f200fb48fb22c5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "The solvent-container and cloth duties are stated generically without the vehicle refinishing installation scope.",
+          "proposedCorrection": "Identify the covered vehicle refinishing installation under art. 5.4.3.2.1, cite that scope, validate the existing scope record lk-e8e9ccdb-c348-4429-b339-e048b8d51c20 before linking it. Do not treat ordinary construction painting as within this provision.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Closed product/waste receptacles and closed containers for used organic-solvent-soaked cleaning cloths have distinct triggers.",
+          "proposedCorrection": "Model separately where independently applicable; preserve the after-use condition for cloths and distinguish organic solvents.",
+          "evidenceIds": ["e1"],
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9901f32affe21d748a0012f5",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Full authentic Gazette amendment chain and all installation-specific classifications/permit conditions not verified; see findings for targeted outstanding cross-references."
+      ],
+      "notes": "Review findings recorded previously at PR #357 comment 7711238838, checked against current main records and prior archived context bundles. No blind or PASS attestation asserted. Official consolidated text https://codex.vlaanderen.be/PrintDocument.ashx?datum=&geannoteerd=false&id=1003794&print=false ; EU reporting amendment https://eur-lex.europa.eu/eli/dir/2018/850/oj/eng ."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 9e49014a40d043372274f9664f10897b1a4b6374",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 9.5
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 9e49014a40d043372274f9664f10897b1a4b6374",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 2.9
+    }
+  ]
+}

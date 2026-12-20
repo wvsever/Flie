@@ -1,0 +1,150 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-51ed3e164c42c295d7169601",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w14-51ed-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "86da769f73af76a42867233a7350944efa4dce1d",
+  "startedAt": "2026-12-16T11:09:16Z",
+  "completedAt": "2026-12-16T11:15:04Z",
+  "assigned": [
+    "lk-f3313f0f-9669-470b-8c32-3079d474ae23",
+    "lk-fb4a76d0-a38d-42a9-ad64-4f392a61caf1"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-f3313f0f-9669-470b-8c32-3079d474ae23",
+      "inputSha256": "5819439582e41b3deddb55f92904b3df9e1e2931536f868fe01a32d780a7b367",
+      "outputSha256": "ae166c26c91ec8bfc9154eac6253812c3d63db6720c64f756c694cead32e4116",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f1] Art. 4 of the royal decree of 14 November 2011 (rva-communications-royal-decree-2011, passage p-c2b4a63e0c2d0bf2160597fc; in force on publication, 30 November 2011, art. 6) amended art. 3 of this decree: it deleted 'by registered letter or fax to the unemployment office', replaced the RSZ number by the enterprise number, deleted the identity-card reference and the worker's postcode, and repealed the third paragraph on electronic communication. From 30 November 2011 to 30 September 2012 the method was the electronic communication of arts. 2-3 of the 2011 decree (registered letter or fax only in the listed cases). The title and conditions present the original 2011 wording as the rule for the decree's whole life.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e5", "e6"],
+          "proposedCorrection": "Date the registered-letter/fax method, the RSZ number and the postcode to the original text (applicable from publication on 28 March 2011, ten-day rule unverified, until 29 November 2011); add that from 30 November 2011 art. 4 of the royal decree of 14 November 2011 removed them, so that communication followed arts. 2-3 of that decree (electronic, registered letter or fax only in the listed cases) until the repeal on 1 October 2012; adjust the title accordingly.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Verified: art. 4 of the royal decree of 14 November 2011 (in force on publication, 30 November 2011, art. 6) deleted the registered-letter/fax words, replaced the RSZ number by the enterprise number, deleted the identity-card and postcode words and repealed the third paragraph of art. 3. Conditions and title now date these elements to the original text (28 March to 29 November 2011) and state their removal from 30 November 2011. The reviewer's further claim that the method then followed arts. 2-3 of the 2011 decree is not adopted as fact: only later consolidated versions of those articles are archived (art. 2's reference to art. 51 § 3quater was inserted in 2016), so the interim method is stated as not reconstructed.",
+          "resolutionEvidence": [
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "p-c2b4a63e0c2d0bf2160597fc",
+            "p-b1bfffb7a7b5e088efa6abf5"
+          ]
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Reviewer b passed the record; reviewer a's MAJOR verified in the archived 2011 decree and resolved. Formal review set to null.",
+      "passages": [
+        {
+          "passageId": "p-b773abc0e2296a577a06ce7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1736148401d4666772e026de",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2b4a63e0c2d0bf2160597fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1bfffb7a7b5e088efa6abf5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7207acb34779fd684049f3ff",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-fb4a76d0-a38d-42a9-ad64-4f392a61caf1",
+      "inputSha256": "3d0feda9661932489fbb216b1dba656754d62730ac79d42842174ec2cb86b9bd",
+      "outputSha256": "a634ed2db35a1a33ba1846955ecc7d7e1d94d8834ba23725d3e7628e475f41ce",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus b f1] Art. 32 of the Act of 5 December 1968 (archived, collective-agreements-act-1968) says the general-binding royal decree takes effect from the agreement's entry into force but can never take effect more than one year before its publication. The decree was published on 12 November 2026, so general binding effect for non-member employers starts on 12 November 2025, not on 1 October 2025. The record leaves this 'not analysed', suggests the effect is 'normally the agreement's own start, retroactively', and its Flie note says the agreement applies to every PC 124 employer without a date; the binding text that settles the point is archived and must lead.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e4"],
+          "proposedCorrection": "State in timing: under art. 32 of the Act of 5 December 1968 the royal decree of 22 October 2026 (Official Gazette 12 November 2026) takes effect from the agreement's start (1 October 2025) but not earlier than one year before publication, i.e. from 12 November 2025; before that date the agreement binds only the signatory organisations' members under the Act. Remove the 'normally ... retroactively' wording and date the Flie note. Art. 33 (effect ends when the fixed-term agreement expires on 30 September 2027) may be added.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified art. 32 of the Act of 5 December 1968: effect from the agreement's entry into force, never more than one year before publication. Publication 12 November 2026, so effect from 12 November 2025. Timing item added with art. 19 (binding on signatories and members before that) and art. 33 (end at expiry of the fixed term, 30 September 2027); 'normally ... retroactively' wording removed; Flie note dated. Reviewer a's note that the date was 'correctly left open' is overruled by the archived art. 32.",
+          "resolutionEvidence": [
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "p-0bdd4ed71d11f396d4bbc92d",
+            "p-6f9801d9ef90a1d85a94b6e4",
+            "p-384076158ee5caffb9ca3388"
+          ]
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Reviewers disagreed; decided from art. 32 of the archived Act of 5 December 1968. Twin defect in unassigned lk-86a0cd96 (limitation says the binding-effect date was not analysed) not edited. Formal review set to null.",
+      "passages": [
+        {
+          "passageId": "p-ce04b1587e2c6c7ba1095a3a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-384076158ee5caffb9ca3388",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; no warning for the assigned records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "exit 0"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w14/stage-imp/run-lr5-opus-w14-51ed-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 20
+  }
+}

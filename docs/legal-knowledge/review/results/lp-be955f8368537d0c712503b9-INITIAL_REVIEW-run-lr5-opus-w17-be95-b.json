@@ -1,0 +1,536 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-be955f8368537d0c712503b9",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w17-be95-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "54ba1fb8540020549be7c212be58b4f8b5452775",
+  "startedAt": "2026-12-16T15:23:38Z",
+  "completedAt": "2026-12-16T15:26:22Z",
+  "assigned": [
+    "lk-05668929-f86d-4854-8234-3bdf2d8a4b39",
+    "lk-06b860d6-cff6-4f8e-898b-0812d82b5209",
+    "lk-06ce493b-c668-4eec-a8b5-e0ab9e5c2887",
+    "lk-0718b226-107b-485b-a718-037c97c30338",
+    "lk-0b0de976-a97c-404c-9778-39bce6ef86a8",
+    "lk-1241ac74-12bd-45b8-9241-925e1d39cefe",
+    "lk-c23504bf-1170-45d4-bfeb-f0763415208c",
+    "lk-e70f8c51-92f3-4755-88a1-2699ab3b27af",
+    "lk-fab47f37-2b5b-40a6-96c1-6ad7d5978e25",
+    "lk-fea057ef-38ce-496b-a0c0-cc80d62e9a58"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-05668929-f86d-4854-8234-3bdf2d8a4b39",
+      "inputSha256": "d4bbd19b9c649d68791b16cd303c98f328dc828fa7dcdeb8225daea5eb1fc66e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d72bfa64d923795dc21819e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d4bbd19b9c649d68791b16cd303c98f328dc828fa7dcdeb8225daea5eb1fc66e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Earth-moving and reuse of excavated soil in works by construction companies falls under VLAREBO Chapter XIII where this definition governs.",
+        "blind": true
+      },
+      "notes": "VLAREBO art. 158, 1° (version 1494947, from 2024-09-01, no archived future version) verified verbatim; art. 158 sits in Title IV Chapter XIII (use and traceability of soil materials), so the Chapter XIII scope in the actor is correct. Single definition, atomic."
+    },
+    {
+      "propositionId": "lk-06b860d6-cff6-4f8e-898b-0812d82b5209",
+      "inputSha256": "74f355539406b35e6b72da801a580611cce73dde6568232bd7a29461a6041d9f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The rule is VLAREBO Annex IV art. 7 § 3; Annex IV soil remediation standards are those referred to in VLAREBO arts. 47, 161 § 2, 3° and 164. The record names neither the Annex IV article number nor the provisions that use the destination type, and does not note that § 1 (actual agricultural use -> type II) and § 2 (actual residential use -> type III) of the same article take precedence for those uses.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the provision as Annex IV art. 7 § 3 and add a limitation that it applies where Annex IV standards are applied (VLAREBO arts. 47, 161 § 2, 3°, 164) and that art. 7 §§ 1-2 govern actual agricultural or residential use.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-81a9c9b89244205e13290fee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e8d4ae2265ea56b3723060d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b6c4c4874283773c85656ff",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "74f355539406b35e6b72da801a580611cce73dde6568232bd7a29461a6041d9f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Destination type determines soil remediation standards relevant to excavation and soil reuse on construction sites in Flanders.",
+        "blind": true
+      },
+      "notes": "Annex IV (version 1356702, from 2019-04-01) art. 7 § 3 verified verbatim. Conditions (type V via Annex IV arts. 2, 3 or 4) correct; art. 4/1 and art. 6 reclassifications do not lead to type V."
+    },
+    {
+      "propositionId": "lk-06ce493b-c668-4eec-a8b5-e0ab9e5c2887",
+      "inputSha256": "5bf2bfc9d438cc4a57e7328b3160a6078df037d3d1bd4dc48ba045fbab8379ed",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The cap sits in Annex IV footnote (1), which converts only the heavy-metal standards for arsenic, cadmium, copper and zinc (types I and II) and copper and zinc (type III) to clay, organic matter and pH-KCl. The record's title, actor and action state a general cap on 'the normalized standard' for types I-III and drop the text's qualifier 'na omrekening naar het gehalte aan klei, organisch materiaal en pH-KCl'; read alone it can be applied to the organic-matter conversions of footnotes (3) and (6), where the text sets no such cap. The record's own limitation admits the footnote scope was not verified. SELF_CONTAINED probe fails.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add conditions: applies only to Annex IV footnote (1) normalisation of solid-soil standards for As, Cd, Cu, Zn (types I and II) and Cu, Zn (type III) to the sample's clay, organic matter and pH-KCl; the normalised value is capped at the unconverted type IV standard for that substance. Cite the footnote (1) passage p-682a9e55e9049414fa092eea as evidence, retitle accordingly and remove the 'verify preceding passage' limitation once done.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-682a9e55e9049414fa092eea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c5868c4e981ff95882954dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4e08f15c54d44f912507579",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "5bf2bfc9d438cc4a57e7328b3160a6078df037d3d1bd4dc48ba045fbab8379ed",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Normalised remediation standards are used to assess excavated soil and contamination on Flemish construction sites.",
+        "blind": true
+      },
+      "notes": "Quote verified verbatim in Annex IV version 1356702 (from 2019-04-01, current). Defect is scope of the threshold, not wording."
+    },
+    {
+      "propositionId": "lk-0718b226-107b-485b-a718-037c97c30338",
+      "inputSha256": "ffde88fa5346336b2c048b03c6d6896a22dfcb6b1f191fd7ad876caae440f12d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-275a7ab8bc2dc879000dafe7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2fec9a6ae9ef50980dfefdd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-274654b9aaab19d3017fdebb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ffde88fa5346336b2c048b03c6d6896a22dfcb6b1f191fd7ad876caae440f12d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Commencement of the Flemish soil regime that governs construction-site soil investigations and earth-moving.",
+        "blind": true
+      },
+      "notes": "VLAREBO art. 236 (version 1106293) verified: Bodemdecreet (except art. 176 § 2) and VLAREBO in force 1 June 2008. Historical commencement reference only; later amendments carry their own dates."
+    },
+    {
+      "propositionId": "lk-0b0de976-a97c-404c-9778-39bce6ef86a8",
+      "inputSha256": "933e54ea709fcd7ada87249b4b9694099d0c9d2bbe5e2dce0b97a5e53ada7f1a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Besides the legend's transfer/closure/bankruptcy triggers, Bodemdecreet art. 31 (version 1329949, from 2018-02-12) imposes a one-off exploratory investigation on risk land with Annex I installations whose operation began before 29 October 1995 (operator for category O, owner otherwise), with deadlines up to 31 January 2027; an archived future version of art. 31 has placeholder start 3000-01-01 (commencement unknown). The limitation points only to VLAREBO arts. 61-62 and 64.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add Bodemdecreet art. 31 to the limitation as a linked schedule, keeping its future version as unknown.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0b564fa0820959decd886341",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e6a6b51961651870335f8bc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b294012d1bf4cfa391bfff1b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed03268162a6e284f069ec81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6eb8cbd8867e4d5b38d788c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "933e54ea709fcd7ada87249b4b9694099d0c9d2bbe5e2dce0b97a5e53ada7f1a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant when a construction company acquires, transfers or works on land where this historical risk installation was operated; no generic construction obligation is claimed.",
+        "blind": true
+      },
+      "notes": "Annex I (version 1356683, from 2019-04-01) row 33.1 category O verified in the table and in the separately archived annex part 1540328; legend, toelichting (1) and (4) and VLAREBO art. 21 (version 1494946) quotes verified. Art. 21 3° (PFAS fire-fighting exercises) is not relevant to this row. No archived future version of Annex I or art. 21."
+    },
+    {
+      "propositionId": "lk-1241ac74-12bd-45b8-9241-925e1d39cefe",
+      "inputSha256": "44943388450fecc6986d8e52e3197da6de4b2543ac6499bc19eef5157c0011da",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Besides the legend's transfer/closure/bankruptcy triggers, Bodemdecreet art. 31 (version 1329949, from 2018-02-12) imposes a one-off exploratory investigation on risk land with Annex I installations whose operation began before 29 October 1995 (owner of risk land where installations were operated), with deadlines up to 31 January 2027; an archived future version of art. 31 has placeholder start 3000-01-01 (commencement unknown). The limitation points only to VLAREBO arts. 61-62 and 64.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add Bodemdecreet art. 31 to the limitation as a linked schedule, keeping its future version as unknown.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5f83ff6dde1a5a1aef8be61f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73f4066aabe0c68c1915ab42",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-667a627ee408a6e85ee980a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed03268162a6e284f069ec81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6eb8cbd8867e4d5b38d788c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "44943388450fecc6986d8e52e3197da6de4b2543ac6499bc19eef5157c0011da",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company's own vehicle workshop or garage on its premises may fall under this historical rubric if operated before 1 June 2015.",
+        "blind": true
+      },
+      "notes": "Annex I row 15.5 'STANDAARDGARAGES EN -CAROSSERIEBEDRIJVEN' category A verified in version 1356683 and annex part 1540305; legend A (transfer, closure, bankruptcy and every twenty years) matches VLAREBO art. 62 2°, including its archived version from 2026-12-06 that keeps the twenty-year period."
+    },
+    {
+      "propositionId": "lk-c23504bf-1170-45d4-bfeb-f0763415208c",
+      "inputSha256": "84cc043c6bf6a66aae352367937e7477296bd34fa4ad31d9036bade2a34644ef",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitation says the start date is unknown, but VLAREBO art. 236 puts the Bodemdecreet, except art. 176 § 2, into force on 1 June 2008, so § 3 applies from that date.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Record 1 June 2008 as the commencement of art. 176 § 3 with VLAREBO art. 236 as evidence; consider kind 'reference' rather than 'amendment'.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3d7408b9940fbf65162fbb66",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cfe0f5404a9f5aea595be73e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d552ec4666873af1e35b3a36",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "84cc043c6bf6a66aae352367937e7477296bd34fa4ad31d9036bade2a34644ef",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Interpretive rule for older texts referring to the 1995 soil decree that may still govern construction-site soil matters.",
+        "blind": true
+      },
+      "notes": "Bodemdecreet art. 176 § 3 (version 1083156) verified verbatim; no archived future version."
+    },
+    {
+      "propositionId": "lk-e70f8c51-92f3-4755-88a1-2699ab3b27af",
+      "inputSha256": "043db4ad821740e8c83b553cced43409e6958b372f9a3cc6690ad7ba74b6fa86",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 65 (current version, end placeholder 2999-12-31; an archived future version with placeholder start 3000-01-01 empties it, commencement unknown) lets all interested parties appeal OVAM's art. 64 decision to the Flemish Government under arts. 153-155. The record does not mention the appeal. Kind 'obligation' also understates that the operative norm is an OVAM discretionary power ('kan ... opleggen'); the addressee is not named in art. 64.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add the art. 65 appeal as a linked provision (stating its future repeal as unknown) and phrase the actor as OVAM with the addressee unspecified in art. 64.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-12efa0a57e1be1d0aa94dcab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4e58a1ec9e4c885bd802b7e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-83d5f8b683a96fb93e7be36d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "043db4ad821740e8c83b553cced43409e6958b372f9a3cc6690ad7ba74b6fa86",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to remediation works that construction companies may carry out or commission on Flemish land.",
+        "blind": true
+      },
+      "notes": "Bodemdecreet art. 64 (version 1083043, from 2008-06-01, no future version) verified verbatim; the action keeps the modal 'may'."
+    },
+    {
+      "propositionId": "lk-fab47f37-2b5b-40a6-96c1-6ad7d5978e25",
+      "inputSha256": "0837c2d74a02a95d02213795fa362f663256be94fd83d6a9cd779743465bb26e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Bodemdecreet art. 102 § 1, second paragraph, disapplies arts. 104 to 115 to the transfer of a private part of co-owned property where art. 30 requires no exploratory investigation. The archived future version of art. 115 (placeholder start 3000-01-01, commencement unknown) leaves § 1 unchanged and only empties the § 5 appeal.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the art. 102 § 1 / art. 30 co-ownership carve-out as a limitation.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c5803b5221c7ce3804a8e1e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aaa729f70ffdbec0071a2e19",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ebf46cecadaf3691d40b3e8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0837c2d74a02a95d02213795fa362f663256be94fd83d6a9cd779743465bb26e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to construction or development companies acquiring or transferring contaminated risk land in Flanders.",
+        "blind": true
+      },
+      "notes": "Art. 115 § 1 (version 1505141, from 2024-06-22) verified verbatim; arts. 104 § 2 (new contamination above standards) and 109 § 2 (serious historical contamination) checked."
+    },
+    {
+      "propositionId": "lk-fea057ef-38ce-496b-a0c0-cc80d62e9a58",
+      "inputSha256": "8e4e1e06dd1f106965b47ae41342c2ab43de3b21c7e69700a3ee6690ebd3ad1c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-afbbbca6a379b2bcccfa9445",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e9c803f27d5726fe378b9f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3e0cb660bbb4244bdd9bebc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8e4e1e06dd1f106965b47ae41342c2ab43de3b21c7e69700a3ee6690ebd3ad1c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to owners of risk land, which can include construction companies holding land in Flanders.",
+        "blind": true
+      },
+      "notes": "Art. 156, first paragraph (version 1505151, from 2024-06-22, no future version) verified verbatim; the record covers only that power, the lapse of exemptions in the second paragraph is a separate rule. Art. 31 § 1 exemptions are granted under art. 31 §§ 3-4."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 14.0,
+      "detail": "run once by the orchestrator at 54ba1fb8540020549be7c212be58b4f8b5452775 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.4,
+      "detail": "run once by the orchestrator at 54ba1fb8540020549be7c212be58b4f8b5452775 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}

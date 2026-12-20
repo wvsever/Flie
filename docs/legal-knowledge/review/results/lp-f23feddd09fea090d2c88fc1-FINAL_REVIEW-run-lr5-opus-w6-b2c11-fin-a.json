@@ -1,0 +1,769 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-f23feddd09fea090d2c88fc1",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w6-b2c11-fin-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "8f8c55c099b07745ba69539eb4a193fd21d4bba9",
+  "startedAt": "2026-12-15T23:18:37Z",
+  "completedAt": "2026-12-15T23:20:38Z",
+  "assigned": [
+    "lk-20873a46-e37e-47e9-8193-9adfda06c73a",
+    "lk-2b89ecb3-7e88-45dd-be44-ab6fd959f89f",
+    "lk-30702c3b-45a2-4310-97bb-89b655c0ab97",
+    "lk-35424781-6c2c-42f1-9f43-651f36235cf4",
+    "lk-501b9138-6676-41f4-92e8-fca9b95fc506",
+    "lk-5ab0801b-c304-4487-9374-2cfdd209741a",
+    "lk-631aae84-9f77-44aa-ad6a-ddbb58b25d4d",
+    "lk-693087cd-9cf4-4c45-a6da-8dba4439501d"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-20873a46-e37e-47e9-8193-9adfda06c73a",
+      "inputSha256": "8f47d35c2e8a80fb61e6b11d1b4432df3e64380bdce7e7ead00059e352cf59ee",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation says Regulation (EU) 2024/1157 and Regulation (EU) 910/2014 are not archived, but legal-sources/ holds eu-waste-shipment-regulation-2024-1157.txt and eidas-regulation-910-2014*.html. No claim of this record depends on their content, so the effect is limited to an inaccurate coverage statement.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace 'not archived' with 'archived but not read for this record' for the EU regulations concerned.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e787f5859422be3ef7b571da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b1b768d2d9b8d8524ed4193f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be18b6b93f65bc655e5cda3b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3dfc4130cb203197cba5e1a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bde5aea1c8e6ae8b253fd14c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-829637951309e1486bd5123c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d92cf4cf1a938383b68242d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3193c092592ebe43b3c7d295",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-223ee0b029f8dfad11e7e4e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-882e66e082e820c47e4f227a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-10b72ef9e354bb6d80be1779",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88f45a9bab34a643ea16d2b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1873238f2a3be0f8dcba01e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c01ffbc7ada3ea6561c2732f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0f89f1c3f20b87b56179c08",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Regulation (EU) 2024/1157",
+        "Regulation (EU) 910/2014 (eIDAS)",
+        "Flemish government decree of 21 June 2013 on animal by-products",
+        "Materialendecreet"
+      ],
+      "attestation": {
+        "propositionSha256": "8f47d35c2e8a80fb61e6b11d1b4432df3e64380bdce7e7ead00059e352cf59ee",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that produces waste and uses a digital identification form is among the companies concerned by the five-year retention of form data and logs.",
+        "blind": true
+      },
+      "notes": "Verified art. 6.1.5.3, 6° (v1512919, 2024-07-01) and arts. 6.1.5.1/6.1.5.4/6.1.1/6.1.1.2 versions against the archive; one subpoint, approval-condition context disclosed; no later versions archived."
+    },
+    {
+      "propositionId": "lk-2b89ecb3-7e88-45dd-be44-ab6fd959f89f",
+      "inputSha256": "e7142d081d23d3b2cfbee17162e213f70f30907ba223f9092fbb51922e36a186",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "Art. 6.1.5.3, 2° requires the system's terms of use to state the responsibility; the 'For Flie' note states as a fact that the self-arranging company 'stays responsible' even if a carrier enters data, which goes slightly beyond the text (a mandated contractual clause, not a direct statutory allocation).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Rephrase: 'the approved system's terms of use must state that the actor drawing up the form (for example a self-arranging construction company) is responsible for the data, whoever entered them'.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation says Regulation (EU) 2024/1157 and Regulation (EU) 910/2014 are not archived, but legal-sources/ holds eu-waste-shipment-regulation-2024-1157.txt and eidas-regulation-910-2014*.html. No claim of this record depends on their content, so the effect is limited to an inaccurate coverage statement.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace 'not archived' with 'archived but not read for this record' for the EU regulations concerned.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e787f5859422be3ef7b571da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b1b768d2d9b8d8524ed4193f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be18b6b93f65bc655e5cda3b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3dfc4130cb203197cba5e1a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bde5aea1c8e6ae8b253fd14c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-829637951309e1486bd5123c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d92cf4cf1a938383b68242d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3193c092592ebe43b3c7d295",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-223ee0b029f8dfad11e7e4e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-882e66e082e820c47e4f227a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-10b72ef9e354bb6d80be1779",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88f45a9bab34a643ea16d2b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1873238f2a3be0f8dcba01e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c01ffbc7ada3ea6561c2732f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0f89f1c3f20b87b56179c08",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Regulation (EU) 2024/1157",
+        "Regulation (EU) 910/2014 (eIDAS)",
+        "Flemish government decree of 21 June 2013 on animal by-products",
+        "Materialendecreet"
+      ],
+      "attestation": {
+        "propositionSha256": "e7142d081d23d3b2cfbee17162e213f70f30907ba223f9092fbb51922e36a186",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that makes its own arrangements for its waste draws up the form and is the actor the terms-of-use clause names.",
+        "blind": true
+      },
+      "notes": "Verified art. 6.1.5.3, 2° verbatim; atomic system condition; actor and scope correct."
+    },
+    {
+      "propositionId": "lk-30702c3b-45a2-4310-97bb-89b655c0ab97",
+      "inputSha256": "aea05e3310cf6e9dfbef580fa428942d8891713490f35cb1f55ae81c53faee55",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The archive holds future versions of the referenced arts. 4.3.2 (from 1 January 2027) and 5.2.16.7 (from 1 January 2027, adding mineral wool and bituminous roofing to the zero lists); the record's trigger refers to art. 4.3.2 and its post-sorting to art. 5.2.16.7, so what counts as wrongly mixed waste changes from that date. The rule of art. 5.2.16.3 § 3 itself is unchanged.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add to the limitations that arts. 4.3.2 and 5.2.16.7 have archived versions applying from 1 January 2027, read dynamically through this record.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6b440d07304bad0abd01c46d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-faf06847c0103cc268b69249",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0f7c0e664c29f10f9305d17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-02cf5a0514e5295d6c906d16",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9461182c19a8252caa10c25d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c1c486ba3a9fb5abf462881",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Regulation (EU) 2024/1157",
+        "Regulation (EU) 910/2014 (eIDAS)",
+        "Flemish government decree of 21 June 2013 on animal by-products",
+        "Materialendecreet"
+      ],
+      "attestation": {
+        "propositionSha256": "aea05e3310cf6e9dfbef580fa428942d8891713490f35cb1f55ae81c53faee55",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rule governs mixed construction and demolition waste produced by construction companies; the actor is their collector or processor, and the company is the producer affected by the non-conformity.",
+        "blind": true
+      },
+      "notes": "Verified arts. 5.2.16.1 and 5.2.16.3 (2024-07-01) verbatim; § 3 split from § 2 zero-tolerance rule; scope exclusions complete."
+    },
+    {
+      "propositionId": "lk-35424781-6c2c-42f1-9f43-651f36235cf4",
+      "inputSha256": "c5c2d1cb17d5357b8da9ae33ccb216e5f3e68bf923213e1af2a43de254418163",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation says Regulation (EU) 2024/1157 are not archived, but legal-sources/ holds eu-waste-shipment-regulation-2024-1157.txt and eidas-regulation-910-2014*.html. No claim of this record depends on their content, so the effect is limited to an inaccurate coverage statement.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace 'not archived' with 'archived but not read for this record' for the EU regulations concerned.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-223ee0b029f8dfad11e7e4e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2837848adf8dbb038d22fc76",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7f18f3eb38ae45e394bd261",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3dfc4130cb203197cba5e1a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bde5aea1c8e6ae8b253fd14c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-829637951309e1486bd5123c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d92cf4cf1a938383b68242d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3193c092592ebe43b3c7d295",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-882e66e082e820c47e4f227a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-10b72ef9e354bb6d80be1779",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88f45a9bab34a643ea16d2b1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Regulation (EU) 2024/1157",
+        "Regulation (EU) 910/2014 (eIDAS)",
+        "Flemish government decree of 21 June 2013 on animal by-products",
+        "Materialendecreet"
+      ],
+      "attestation": {
+        "propositionSha256": "c5c2d1cb17d5357b8da9ae33ccb216e5f3e68bf923213e1af2a43de254418163",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company is a waste producer whose transports need an identification form unless an art. 6.1.1.2 § 1 exception applies.",
+        "blind": true
+      },
+      "notes": "Verified art. 6.1.1.2 § 5 (v1546449, 2026-07-23, only archived version); atomic; exceptions from § 1, § 3 and art. 6.1.1 correct."
+    },
+    {
+      "propositionId": "lk-501b9138-6676-41f4-92e8-fca9b95fc506",
+      "inputSha256": "725cc7866fe68f398611c1304541917ffeb4869411762d8f0306dcf937c75894",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/conditions/4",
+          "explanation": "The EURAL codes are those of bijlage 2.1; the archive holds a replacement of bijlage 2.1 applying from 9 December 2026, which is already in force at review date. The record does not mention the annex version.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Note in the limitations that bijlage 2.1 was replaced with effect from 9 December 2026 and that the codes are read from the annex in force on the transport date.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation says Regulation (EU) 2024/1157 are not archived, but legal-sources/ holds eu-waste-shipment-regulation-2024-1157.txt and eidas-regulation-910-2014*.html. No claim of this record depends on their content, so the effect is limited to an inaccurate coverage statement.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace 'not archived' with 'archived but not read for this record' for the EU regulations concerned.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bde5aea1c8e6ae8b253fd14c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-829637951309e1486bd5123c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d92cf4cf1a938383b68242d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3193c092592ebe43b3c7d295",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3dfc4130cb203197cba5e1a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-223ee0b029f8dfad11e7e4e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-882e66e082e820c47e4f227a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-10b72ef9e354bb6d80be1779",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88f45a9bab34a643ea16d2b1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Regulation (EU) 2024/1157",
+        "Regulation (EU) 910/2014 (eIDAS)",
+        "Flemish government decree of 21 June 2013 on animal by-products",
+        "Materialendecreet"
+      ],
+      "attestation": {
+        "propositionSha256": "725cc7866fe68f398611c1304541917ffeb4869411762d8f0306dcf937c75894",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that makes its own arrangements draws up the non-hazardous form; otherwise its collector does.",
+        "blind": true
+      },
+      "notes": "Verified all eight items of § 2 first list against v1546449; hazardous list excluded and disclosed."
+    },
+    {
+      "propositionId": "lk-5ab0801b-c304-4487-9374-2cfdd209741a",
+      "inputSha256": "08a576e4f7f3106510279f250e8e56fc097df96c787ee818e087789828f8d235",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation says Regulation (EU) 2024/1157 are not archived, but legal-sources/ holds eu-waste-shipment-regulation-2024-1157.txt and eidas-regulation-910-2014*.html. No claim of this record depends on their content, so the effect is limited to an inaccurate coverage statement.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace 'not archived' with 'archived but not read for this record' for the EU regulations concerned.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2837848adf8dbb038d22fc76",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7f18f3eb38ae45e394bd261",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53e772339e680deb170671f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3dfc4130cb203197cba5e1a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bde5aea1c8e6ae8b253fd14c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-829637951309e1486bd5123c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d92cf4cf1a938383b68242d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3193c092592ebe43b3c7d295",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-223ee0b029f8dfad11e7e4e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-882e66e082e820c47e4f227a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-10b72ef9e354bb6d80be1779",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88f45a9bab34a643ea16d2b1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Regulation (EU) 2024/1157",
+        "Regulation (EU) 910/2014 (eIDAS)",
+        "Flemish government decree of 21 June 2013 on animal by-products",
+        "Materialendecreet"
+      ],
+      "attestation": {
+        "propositionSha256": "08a576e4f7f3106510279f250e8e56fc097df96c787ee818e087789828f8d235",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only where it is itself the processor at destination, as the record states.",
+        "blind": true
+      },
+      "notes": "Verified § 6 verbatim; actor processor; 24 hours and five years correct."
+    },
+    {
+      "propositionId": "lk-631aae84-9f77-44aa-ad6a-ddbb58b25d4d",
+      "inputSha256": "6339f77349a911431a58cdbae0f5a574324ecd757ccb8822e181068abeb3ad06",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation says Regulation (EU) 2024/1157 and Regulation (EU) 910/2014 are not archived, but legal-sources/ holds eu-waste-shipment-regulation-2024-1157.txt and eidas-regulation-910-2014*.html. No claim of this record depends on their content, so the effect is limited to an inaccurate coverage statement.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace 'not archived' with 'archived but not read for this record' for the EU regulations concerned.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-be01e6a2ede72a0d4baa74ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1685ef233b4e3e608b882ca5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8232dc4efda64077fc58d1a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3dfc4130cb203197cba5e1a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bde5aea1c8e6ae8b253fd14c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-829637951309e1486bd5123c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d92cf4cf1a938383b68242d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3193c092592ebe43b3c7d295",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-223ee0b029f8dfad11e7e4e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-882e66e082e820c47e4f227a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-10b72ef9e354bb6d80be1779",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88f45a9bab34a643ea16d2b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1873238f2a3be0f8dcba01e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c01ffbc7ada3ea6561c2732f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0f89f1c3f20b87b56179c08",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Regulation (EU) 2024/1157",
+        "Regulation (EU) 910/2014 (eIDAS)",
+        "Flemish government decree of 21 June 2013 on animal by-products",
+        "Materialendecreet"
+      ],
+      "attestation": {
+        "propositionSha256": "6339f77349a911431a58cdbae0f5a574324ecd757ccb8822e181068abeb3ad06",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The duty rests on approved form systems, which construction companies must use under art. 6.1.1.2 § 1; relevance is indirect, as the record states.",
+        "blind": true
+      },
+      "notes": "Verified art. 6.1.5.4 (v1499494, 2024-04-08) verbatim; all conditions of one article on one actor; omitted started-transports access disclosed."
+    },
+    {
+      "propositionId": "lk-693087cd-9cf4-4c45-a6da-8dba4439501d",
+      "inputSha256": "cbdfc22581335f1cea033c913a57b56501de0d12db03e0574833c02d247c8a9f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 6.1.1.2 § 2, last paragraph (cited in the bundle as context) allows the quantity to be filled in at the destination when it cannot be determined before departure, and art. 6.1.1.1, 8° requires the carrier to register the start and hand-over in the digital form; both are post-departure additions consistent with the logging rule, but the record does not cross-reference them, so the freeze could be read as covering every field.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a note: additions after departure permitted by art. 6.1.1.2 § 2, last paragraph (quantity at destination) and art. 6.1.1.1, 8° (carrier's start and hand-over registration) are logged and frozen under this article, not barred by it.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation says Regulation (EU) 2024/1157 and Regulation (EU) 910/2014 are not archived, but legal-sources/ holds eu-waste-shipment-regulation-2024-1157.txt and eidas-regulation-910-2014*.html. No claim of this record depends on their content, so the effect is limited to an inaccurate coverage statement.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace 'not archived' with 'archived but not read for this record' for the EU regulations concerned.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c01ffbc7ada3ea6561c2732f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0f89f1c3f20b87b56179c08",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-117d7c1ce9742aab6f469d74",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3dfc4130cb203197cba5e1a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bde5aea1c8e6ae8b253fd14c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-829637951309e1486bd5123c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d92cf4cf1a938383b68242d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3193c092592ebe43b3c7d295",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-223ee0b029f8dfad11e7e4e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-882e66e082e820c47e4f227a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-10b72ef9e354bb6d80be1779",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88f45a9bab34a643ea16d2b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1873238f2a3be0f8dcba01e0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Regulation (EU) 2024/1157",
+        "Regulation (EU) 910/2014 (eIDAS)",
+        "Flemish government decree of 21 June 2013 on animal by-products",
+        "Materialendecreet"
+      ],
+      "attestation": {
+        "propositionSha256": "cbdfc22581335f1cea033c913a57b56501de0d12db03e0574833c02d247c8a9f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that makes its own arrangements enters the transport data in the digital form before departure.",
+        "blind": true
+      },
+      "notes": "Verified art. 6.1.5.5 (v1431715, 2021-08-27) verbatim; passive actor correctly stated."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 9.9,
+      "detail": "run once by the orchestrator at 8f8c55c099b07745ba69539eb4a193fd21d4bba9 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.9,
+      "detail": "run once by the orchestrator at 8f8c55c099b07745ba69539eb4a193fd21d4bba9 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}

@@ -10,6 +10,7 @@ import pathlib
 import random
 import subprocess
 import time
+import uuid
 
 from . import protocol
 
@@ -33,6 +34,10 @@ ROLE_STATES = {"IMPROVER": {"IMPROVING", "AWAITING_REVIEW"}, "REVIEWER": {"REVIE
 
 class ConflictError(Exception):
     """The ledger changed, or the request conflicts with a live claim."""
+
+
+class ReplayedRequest(Exception):
+    """The request was committed by another worker before this transaction acquired the ledger."""
 
 
 class StaleError(ConflictError):
@@ -125,15 +130,22 @@ class GitBackend:
 
     def fetch(self):
         """(parent commit or None, data). An absent remote branch is an empty ledger."""
-        done = self.git("fetch", "--quiet", "--no-tags", self.remote, f"refs/heads/{self.branch}", check=False)
+        # FETCH_HEAD and remote-tracking refs are shared by concurrent workers in a
+        # clone. Fetch to a private per-read ref and pin that exact commit.
+        private_ref = "refs/legal-factory/ledger/" + uuid.uuid4().hex
+        done = self.git("fetch", "--quiet", "--no-tags", "--no-write-fetch-head", "--refmap=", self.remote,
+                        f"+refs/heads/{self.branch}:{private_ref}", check=False)
         if done.returncode:
             err = done.stderr.decode(errors="replace")
             if "couldn't find remote ref" in err:
                 return None, empty_ledger()
             raise LedgerError(f"git fetch failed: {err.strip()[:300]}")
-        parent = self.git("rev-parse", "FETCH_HEAD").stdout.decode().strip()
-        blob = self.git("show", f"{parent}:{self.FILE}").stdout
-        return parent, json.loads(blob)
+        try:
+            parent = self.git("rev-parse", private_ref).stdout.decode().strip()
+            blob = self.git("show", f"{parent}:{self.FILE}").stdout
+            return parent, json.loads(blob)
+        finally:
+            self.git("update-ref", "-d", private_ref)
 
     def read(self):
         return self.fetch()[1]
@@ -167,11 +179,12 @@ class Ledger:
         self.last_fence = None
         self.last_expired = []
         self.request_id = None  # remote request ID stored in history entries, so a replayed request is recognised
+        self.request_digest = None  # canonical request content binding for new remote history entries
 
-    def find_request(self, request_id):
+    def find_request(self, request_id, data=None):
         """(claim, last history entry) of the transitions a remote request made, or (None, None)."""
         found = None, None
-        for claim in self.load()["claims"]:
+        for claim in (self.load() if data is None else data)["claims"]:
             for entry in claim["history"]:
                 if entry.get("requestId") == request_id:
                     found = claim, entry
@@ -184,6 +197,12 @@ class Ledger:
     def _mutate(self, base_revision, change, message="ledger"):
         """Check the revision, apply change(data, now) -> bool (changed) in the backend's transaction. Returns revision."""
         def apply(data):
+            # The executor's preflight replay lookup is not atomic with the
+            # mutation. Recheck under the file lock / Git CAS on every attempt.
+            if self.request_id and (self.request_id in data.get("expireReceipts", {}) or
+                                    any(entry.get("requestId") == self.request_id
+                                        for claim in data["claims"] for entry in claim["history"])):
+                raise ReplayedRequest(self.request_id)
             if base_revision is not None and data["revision"] != base_revision:
                 raise ConflictError(f"ledger revision is {data['revision']}, not {base_revision}")
             failure = None
@@ -202,9 +221,14 @@ class Ledger:
         entry = {"at": _stamp(now), "actor": actor, "from": claim["state"], "to": to,
                  "reason": reason, "baseCommit": commit or claim.get("baseCommit")}
         if self.request_id and actor != "ledger":
-            entry["requestId"] = self.request_id
+            self._bind_request(entry)
         claim["history"].append(entry)
         claim["state"] = to
+
+    def _bind_request(self, entry):
+        entry["requestId"] = self.request_id
+        if self.request_digest is not None:
+            entry["requestDigest"] = self.request_digest
 
     def _reap(self, data, now):
         """Expired leases go back to QUEUED. Runs under the lock, so a heartbeat cannot be missed."""
@@ -251,6 +275,63 @@ class Ledger:
             live = [c for c in data["claims"] if c["state"] in ACTIVE]
             if any(c["packageId"] == package["packageId"] and c["session"] == session for c in live):
                 raise ConflictError(f"{session} already holds a claim on {package['packageId']}")
+            scope = package.get("scope", "")
+            exclusive_lr7c = scope == "remote:lr7c-exclusive" or scope.startswith("remote:lr7c-exclusive.")
+            exclusive_recheck = scope.startswith("source-recheck:")
+            exclusive_reconciliation = scope.startswith("reconciliation:")
+            exclusive_temporal = package.get("scope", "").startswith("temporal:")
+            adversarial = package.get("scope", "").startswith("adversarial:")
+            overlap = lambda c: bool(ids & {m["id"] for m in c["members"]})
+            # Targeted reassessment leases are opt-in. Ordinary independent reviews
+            # may overlap (including the independent second review required by policy).
+            if any(c.get("reconciliationTargetDigests") and overlap(c) for c in live):
+                raise ConflictError("overlapping history reconciliation claim is active")
+            if exclusive_reconciliation:
+                bindings = package.get("reconciliationTargetDigests", {})
+                if (role != "REVIEWER" or not 1 <= len(ids) <= 10 or len(ids) != len(package["members"])
+                        or set(bindings) != ids or not all(isinstance(h, str) and protocol.SHA.fullmatch(h)
+                                                           for h in bindings.values())):
+                    raise ConflictError("reconciliation requires an exact bound REVIEWER package")
+                if any(overlap(c) for c in live):
+                    raise ConflictError("history reconciliation overlaps an active claim")
+            if any(c.get("exclusiveLR7C") and overlap(c) for c in live):
+                raise ConflictError("overlapping exclusive LR7-C reassessment claim is active")
+            if exclusive_lr7c:
+                if role != "REVIEWER" or not 1 <= len(ids) <= 10 or len(ids) != len(package["members"]):
+                    raise ConflictError("exclusive LR7-C requires a REVIEWER package of one to ten distinct propositions")
+                if any(overlap(c) for c in live):
+                    raise ConflictError("exclusive LR7-C reassessment overlaps an active claim")
+            if any(c.get("adversarialBinding") and overlap(c) for c in live):
+                raise ConflictError("overlapping adversarial review claim is active")
+            if adversarial:
+                if role != "REVIEWER" or not package.get("adversarialBinding") or not 1 <= len(ids) <= 10:
+                    raise ConflictError("adversarial review requires a bound REVIEWER package of at most ten")
+                if any(overlap(c) for c in live):
+                    raise ConflictError("adversarial review overlaps an active claim")
+                member_digests = {(m["id"], m["digest"]) for m in package["members"]}
+                if any(c["state"] == "BLOCKED" and member_digests &
+                       {(m["id"], m["digest"]) for m in c["members"]} for c in data["claims"]):
+                    raise ConflictError("adversarial review overlaps a blocked current revision")
+                if any(c["packageId"] == package["packageId"] and c["state"] == "COMPLETE" for c in data["claims"]):
+                    raise ConflictError("adversarial review package already completed")
+            if any(c.get("exclusiveTemporal") and ids & {m["id"] for m in c["members"]} for c in live):
+                raise ConflictError("overlapping temporal verification claim is active")
+            if exclusive_temporal:
+                if role != "REVIEWER":
+                    raise ConflictError("temporal verification requires REVIEWER")
+                if any(ids & {m["id"] for m in c["members"]} for c in live):
+                    raise ConflictError("temporal verification overlaps an active claim")
+                if any(c["packageId"] == package["packageId"] and c["state"] == "COMPLETE" for c in data["claims"]):
+                    raise ConflictError("temporal verification package already completed")
+            if any(c.get("exclusiveSourceRecheck") and ids & {m["id"] for m in c["members"]} for c in live):
+                raise ConflictError("overlapping source recheck claim is active")
+            if exclusive_recheck:
+                if role != "REVIEWER":
+                    raise ConflictError("source recheck requires REVIEWER")
+                if any(ids & {m["id"] for m in c["members"]} for c in live):
+                    raise ConflictError("source recheck overlaps an active claim")
+                if any(c["packageId"] == package["packageId"] and c["state"] == "COMPLETE" for c in data["claims"]):
+                    raise ConflictError("source recheck package already completed")
             if role == "IMPROVER":
                 for c in live:
                     if c["role"] == "IMPROVER" and ids & {m["id"] for m in c["members"]}:
@@ -267,10 +348,25 @@ class Ledger:
                      "claimedAt": _stamp(now), "heartbeatAt": _stamp(now),
                      "expiresAt": _stamp(now + datetime.timedelta(seconds=ttl)), "attempt": attempt,
                      "baseCommit": base_commit, "history": [], "completion": None, "fence": fence}
+            if adversarial:
+                claim["adversarialBinding"] = package["adversarialBinding"]
+            if exclusive_lr7c:
+                claim["exclusiveLR7C"] = True
+            if exclusive_reconciliation:
+                claim["reconciliationTargetDigests"] = package["reconciliationTargetDigests"]
+            if exclusive_recheck:
+                claim["exclusiveSourceRecheck"] = True
+            if exclusive_temporal:
+                claim["exclusiveTemporal"] = True
+                claim["temporalAssessmentIds"] = package["assessmentIds"]
+            if "findingTargets" in package:
+                if role != "IMPROVER":
+                    raise ConflictError("finding-bound remediation requires IMPROVER")
+                claim["findingTargets"] = package["findingTargets"]
             entry = {"at": _stamp(now), "actor": session, "from": "QUEUED", "to": "CLAIMED",
                      "reason": f"claimed as {role}", "baseCommit": base_commit}
             if self.request_id:
-                entry["requestId"] = self.request_id
+                self._bind_request(entry)
             claim["history"].append(entry)
             data["claims"].append(claim)
             return True
@@ -286,6 +382,10 @@ class Ledger:
             claim = self._find(data, package_id, session, fence)
             claim["heartbeatAt"] = _stamp(now)
             claim["expiresAt"] = _stamp(now + datetime.timedelta(seconds=ttl or claim["ttl"]))
+            if self.request_id:
+                # Renewal changes a lease, not its lifecycle state. Persist an
+                # auditable same-state event so a crash cannot extend it twice.
+                self._step(claim, claim["state"], now, session, "lease renewed")
             return True
 
         return self._mutate(base_revision, change, f"heartbeat {package_id} {session}")
@@ -353,9 +453,25 @@ class Ledger:
         return self._mutate(base_revision, change, f"complete {package_id} {session}")
 
     def expire_stale(self, base_revision=None):
-        """Requeue every expired lease (listed in last_expired). The revision only advances when something expired."""
+        """Requeue expired leases; explicit remote requests also persist an exact replay receipt.
+
+        Unbound maintenance sweeps still advance the revision only when a lease expires.
+        A bound no-op must be recorded too, so a lost response cannot expire later claims.
+        """
         self.last_expired = []
-        return self._mutate(base_revision, self._reap, "expire")
+
+        def change(data, now):
+            changed = self._reap(data, now)
+            if self.request_id:
+                data.setdefault("expireReceipts", {})[self.request_id] = {
+                    "requestDigest": self.request_digest,
+                    "revision": data["revision"] + 1,
+                    "requeued": self.last_expired,
+                }
+                return True
+            return changed
+
+        return self._mutate(base_revision, change, "expire")
 
     def retrying(self, operation, attempts=6, pause=0.2, sleep=time.sleep):
         """Run operation() again after a lost shared-ledger race (PushRejected), with growing pauses. Only for
@@ -374,11 +490,11 @@ class Ledger:
         now = now or self.now()
         return [c for c in self.load()["claims"] if c["state"] in ACTIVE and _parse(c["expiresAt"]) > now]
 
-    def status(self, now=None):
-        """Live, expired (lease over but not yet requeued) and stale claims."""
+    def status(self, now=None, *, data=None):
+        """Live, expired and stale claims from a single read-only ledger snapshot."""
         now = now or self.now()
         out = {"live": [], "expired": [], "stale": []}
-        for c in self.load()["claims"]:
+        for c in (self.load() if data is None else data)["claims"]:
             row = {"packageId": c["packageId"], "session": c["session"], "role": c["role"], "state": c["state"],
                    "fence": c.get("fence"), "expiresAt": c["expiresAt"]}
             if c["state"] in ACTIVE:
@@ -387,9 +503,13 @@ class Ledger:
                 out["stale"].append(row)
         return out
 
-    def summary(self):
-        """Counts of claims by state and of members completed or blocked by completed claims."""
-        data = self.load()
+    def summary(self, *, data=None):
+        """Raw attempt totals plus a read-only latest-attempt projection.
+
+        A QUEUED entry is a released/expired attempt, not an independently
+        eligible package. Never use this projection to acquire or release a claim.
+        """
+        data = self.load() if data is None else data
         states = {s: 0 for s in STATES}
         completed = blocked = 0
         for c in data["claims"]:
@@ -397,5 +517,30 @@ class Ledger:
             done = c.get("completion") or {}
             completed += len(done.get("completed", []))
             blocked += len(done.get("blocked", []))
+        # A retry appends a new fenced attempt, retaining prior attempts for audit.
+        # Group only identical session/role/package/member-digest bindings; independent
+        # reviewers and new digests must not disappear from the projection.
+        groups = {}
+        for c in data["claims"]:
+            key = (c["packageId"], c["role"], c["session"],
+                   tuple(sorted((m["id"], m["digest"]) for m in c["members"])))
+            groups.setdefault(key, []).append(c)
+        latest_states = {s: 0 for s in STATES}
+        historical_states = {s: 0 for s in STATES}
+        for attempts in groups.values():
+            latest = max(attempts, key=lambda c: c.get("fence", 0))
+            latest_states[latest["state"]] += 1
+            for c in attempts:
+                if c is not latest:
+                    historical_states[c["state"]] += 1
         return {"revision": data["revision"], "states": states, "membersCompleted": completed,
-                "membersBlocked": blocked}
+                "membersBlocked": blocked,
+                "attemptProjection": {
+                    "totalAttempts": len(data["claims"]),
+                    "distinctSessionPackageRoleDigestBindings": len(groups),
+                    "latestAttemptStates": latest_states,
+                    "earlierAttemptStates": historical_states,
+                    "notice": ("Latest attempt states are diagnostic, not eligible work, live leases, "
+                               "unique accepted propositions or legal acceptance. Use claims.status "
+                               "and current-digest planning for operational eligibility.")
+                }}

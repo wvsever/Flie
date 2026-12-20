@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-58f9df75-0b93-4df5-be4c-ea6862e62aa2",
   "kind": "definition",
   "title": "Using a qualified electronic archiving service is deemed to meet statutory duties to keep data or documents, and a digital copy of a paper document made and kept by such a service is deemed faithful and durable, so the paper original may be destroyed (Code of Economic Law art. XII.25 §§ 5-6)",
@@ -122,6 +122,7 @@
     "The extracted text replaces accented characters, degree signs and the section sign with a replacement character; quotes are cut to avoid those characters, so some quotes stop mid-sentence. Read the original article before relying on the wording.",
     "The presumptions apply only to a qualified electronic archiving service (arts. XII.28 and annex I). Flie is not such a service; a company keeping records in Flie must meet each retention rule (for example art. III.86, seven years for accounting vouchers) on its own terms, and paper originals scanned into Flie are not covered by the destruction permission. This is an interpretation, not stated in the text.",
     "Sector-specific retention rules for social documents and tax were not compared with this article.",
+    "LR5 improvement 2026-12-16 (Opus, run-lr5-opus-w7-1b18-imp, after blind initial reviews run-lr5-opus-w7-1b18-a and -b): split into lk-62935395-7d0c-45b9-a182-06bb864fc3a4 (§ 5) and lk-85b227d0-7de4-4067-b3bd-26b4d97aeadf (§ 6); this record keeps its text and history.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -132,14 +133,13 @@
       "report": "docs/legal-knowledge/research-results/p1-051-055-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-5a30188b-8bc3-42d2-917c-918d4c67b5fd",
-    "propositionSha256": "a00d124631b6544443cc9cbc556603bb0547370afb039d126b7a166b4c40cf83",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: read art. XII.25 in full with its amendment notes; the presumptions of §§ 5 and 6, the reservations and the undetermined commencement of the added sentence match. It applies to a company with retention duties; the presumptions cover only a qualified archiving service, which Flie is not."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining art. XII.25 § 5 (retention deeming and integrity presumption) with § 6 (faithful digital copy and permission to destroy the paper original, with its own reservation); two blind Opus initial reviews (run-lr5-opus-w7-1b18-a and -b, package lp-1b18d5372212e535e9a58d02) asked for a split. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-62935395-7d0c-45b9-a182-06bb864fc3a4",
+      "lk-85b227d0-7de4-4067-b3bd-26b4d97aeadf"
+    ]
   }
 }

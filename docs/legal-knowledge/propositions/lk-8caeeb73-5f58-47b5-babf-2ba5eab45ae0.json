@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-8caeeb73-5f58-47b5-babf-2ba5eab45ae0",
   "kind": "obligation",
   "title": "Public contracts, tenders by a group of economic operators (royal decree of 18 April 2017 on award in the classic sectors, arts. 40 and 44 § 1, original 2017 text): the participants in a group must designate the one who represents the group towards the contracting authority (in part II.B of the ESPD when it is required); the signatures of the tender are given by the person or persons competent or mandated to bind the tenderer, and when a group submits the tender this applies to each participant; the participants are jointly and severally liable, except an architect in a group that also includes a contractor",
@@ -188,6 +188,7 @@
     "Quoted from the original publication of the royal decree of 18 April 2017 on the award of public contracts in the classic sectors in the Belgian Official Gazette of 9 May 2017, archived as source flemish-lez-annex-gazette-2017-05-09 (SHA-256 2788a896…; the archive is the whole Gazette issue, although the source is named after the Flemish low-emission-zone annex). The page is set in two columns, French and Dutch, extracted line by line, so each quotation is a fragment of one column line; the other language version was read alongside. Passage labels such as 'Art. 164' or 'Art. 50' are mechanical and sometimes name a cross-reference rather than the article.",
     "Compared with the Justel consolidation archived as public-procurement-award-royal-decree-2017-04-18 (text updated to 14 January 2026): arts. 40 and 44 § 1 read the same in passages p-c8751efddf98a2ae60a79ee7 and p-f83a5ffc4f008b41a1c90a60; art. 44 § 2 on signature by a proxy holder (stating the principal, attaching the power of attorney or referring to its Gazette annex or deposit) is in both the 2017 text (passage p-12c7fb09e2b81de2b392dd10, read as context) and the consolidation, and is not covered here. Whether that wording is still in force on 9 December 2026, and any amendment after the consolidation date, was not verified.",
     "Whether the provision applies to a given contract (procedure, estimated value, contract documents that derogate) was not verified.",
+    "LR5 improvement 2026-12-16: split. Two blind Opus initial reviews (run-lr5-opus-w10-931b-a and -b, package lp-931b0ad05d4c438eb9fc010f) found this record combined three independently amendable rules and that art. 44 § 1 concerns the signature of the submission report of art. 43, not the tender generally. Successors: lk-fe8b2b49-1c6a-4ecf-951e-4e6fe5d99442 (art. 40 representative), lk-46f93450-2161-4571-ae98-b1e7d7436053 (art. 44 § 1 signature), lk-e489909a-8156-41e2-92ce-6751b24e87be (joint and several liability and architect exception). This record keeps its original text and history and is no longer current.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -204,14 +205,14 @@
       "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-600e2dda-9c52-4d23-9743-554e20fddcca",
-    "propositionSha256": "3077b9abd554112860066dc927404c889d3d866dcb2e3fc865932e36356a3495",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: read arts. 40 and 44 in full; the representative of the group, signature per participant, joint and several liability and the architect exception are as stated; the ESPD part II.B sentence is now quoted and the limitation on art. 44 § 2 corrected. The Dutch wording was compared with the Justel consolidation to 14 January 2026 and is the same. It applies to a company that tenders for public contracts in the classic sectors."
-  }
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining art. 40 (designation of a group's representative), art. 44 § 1 (signature of the submission report by the persons competent to bind each participant) and the joint and several liability of group participants with the architect exception; two blind Opus initial reviews (run-lr5-opus-w10-931b-a and -b, package lp-931b0ad05d4c438eb9fc010f) asked for a split. Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-fe8b2b49-1c6a-4ecf-951e-4e6fe5d99442",
+      "lk-46f93450-2161-4571-ae98-b1e7d7436053",
+      "lk-e489909a-8156-41e2-92ce-6751b24e87be"
+    ]
+  },
+  "review": null
 }

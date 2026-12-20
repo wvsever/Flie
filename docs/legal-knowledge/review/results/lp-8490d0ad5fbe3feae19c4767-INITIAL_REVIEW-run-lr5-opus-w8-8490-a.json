@@ -1,0 +1,535 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-8490d0ad5fbe3feae19c4767",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w8-8490-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "86905295058f173b5e03006be6e2356b38405997",
+  "startedAt": "2026-12-16T01:09:05Z",
+  "completedAt": "2026-12-16T01:11:34Z",
+  "assigned": [
+    "lk-2a59db47-8fbf-4810-a6db-5cfb971671b8",
+    "lk-4d424513-e0ba-43c2-8a89-060b5f540994",
+    "lk-6f057b52-eb2d-4dc2-ab62-492002809d84",
+    "lk-73e38075-a369-497f-b5eb-86b263971eba",
+    "lk-752764c5-187a-4725-bfa6-8963841f2f3e",
+    "lk-8a386fa6-d3a5-4775-9c43-20b7f7d9569b",
+    "lk-9ecc87fb-356a-4e71-8e4c-8d946410117e",
+    "lk-a6d40ae7-0df1-45be-af85-8205bf1b05ae",
+    "lk-a70d4b5b-9600-430f-92c3-7b480d7461e6",
+    "lk-b04249eb-c21e-41fa-9ab3-34a24b2b9058"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-2a59db47-8fbf-4810-a6db-5cfb971671b8",
+      "inputSha256": "fc41c923e593d7ba08ab8ad9231e6760860c728dd9227d72d0fcaacaa26e33ba",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The archived Justel page lists the Act of 22 July 2026 as amending art. 5.89, to which art. 5.88 para. 6 refers; that amending act is archived (civil-code-book-7-act-2026, art. 8 replaces 'of de fysieke integriteit' by ', de fysieke of psychische integriteit' in art. 5.89 para. 1, in force ten days after publication under art. 50). Art. 5.88 itself is not amended. The limitation says only that later amendments were not verified.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "State that art. 5.88 is not among the articles amended by the Act of 22 July 2026 and that art. 5.89, applied by analogy under para. 6, was amended by its art. 8 (in force ten days after publication of 23 September 2026).",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The actor example cites late-payment interest on invoices, but for commercial transactions the archived Late Payment Act of 2 August 2002 (late-payment-act-2002, arts. 5-7) sets statutory default interest, a mandatory rate where a public authority is the debtor and revision of clauses manifestly unfair to the creditor. The limitation calls this 'not verified' although the text is archived.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Replace 'not verified' with a pointer to the archived Late Payment Act arts. 5-7 as a separate regime for B2B and public-authority invoices, or drop the invoice example from the actor."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e28f6fe0cce4a4628ec4d2c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f93f03e2b7f45e7e466bf29f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e95bda19ccd47edbbe9998ba",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any royal decree under Civil Code art. 5.88 para. 4 (not archived; existence unknown)"
+      ],
+      "attestation": {
+        "propositionSha256": "fc41c923e593d7ba08ab8ad9231e6760860c728dd9227d72d0fcaacaa26e33ba",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Civil Code Book 5 general contract and obligations rules apply to the contracts of a Belgian construction company with clients, suppliers and subcontractors.",
+        "blind": true
+      },
+      "notes": "Art. 5.88 paras 1-7 verified against the archived text; one article regime on damages clauses, all paragraphs qualify the same clause, so kept as one record. Minor currency and Late Payment Act pointers."
+    },
+    {
+      "propositionId": "lk-4d424513-e0ba-43c2-8a89-060b5f540994",
+      "inputSha256": "ff3a87e92262e7e09e691be3094d717b153a04809e90c5af455bd992f8659275",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitation describes arts. 5.228-5.229 as 'liability for auxiliaries and exemption clauses'; in the archived text art. 5.228 is purging of default (zuivering van het verzuim) and art. 5.229 attributes the fault of auxiliaries to the debtor; neither concerns exemption clauses (art. 5.89).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Describe art. 5.228 as purging of default and art. 5.229 as attribution of the fault of auxiliary persons, and note that art. 5.229 is a related attribution rule not claimed here.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "'Behoudens overmacht' in art. 5.230 reserves force majeure for the non-performance; the exception text says 'where the use of the defective object amounts to force majeure', which slightly shifts the object. Art. 5.72 (presumed fault for obligations of result) is referenced only parenthetically although it materially changes who must prove fault.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Reword to 'unless the debtor shows force majeure (art. 5.226)'; add a limitation that under art. 5.72 fault is presumed for an obligation of result and must be proved by the creditor for an obligation of means."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6bb41cecc58406c53f501640",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca68629469110d8b7ac66a5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9e5420f14b3f69486f5b5f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c53dc2ac535adfc4a2b4a5d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9358eb2ed9fafe4a2f45a3a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-402b986f8f146875e5221b3d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ff3a87e92262e7e09e691be3094d717b153a04809e90c5af455bd992f8659275",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Civil Code Book 5 general contract and obligations rules apply to the contracts of a Belgian construction company with clients, suppliers and subcontractors.",
+        "blind": true
+      },
+      "notes": "Arts. 5.225 and 5.230 verified; same consequence (attributability), justified as one record. Neither article amended by the Act of 22 July 2026."
+    },
+    {
+      "propositionId": "lk-6f057b52-eb2d-4dc2-ab62-492002809d84",
+      "inputSha256": "348cdb948c84b4e624c286db9d56c6343946b5da6c6acb48eaa692104537f56a",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins two independently amendable rules with different triggers and consequences: art. 5.76 (a fixed-term contract cannot be unilaterally terminated before its term; irregular or abusive termination has no effect; 99-year cap) and art. 5.78 (renewal by law or agreement, tacit renewal on continued performance at expiry creating an identical contract of indefinite duration). Tacit renewal is placed in 'exceptions' to the no-termination rule, which it is not; it is a separate consequence triggered by expiry.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4", "e6", "e7"],
+          "proposedCorrection": "Split into (a) fixed-term contract: definition, 99-year cap and no unilateral early termination save law, contract or usage (art. 5.76), with art. 5.70 (mutual consent) and dissolution for non-performance (art. 5.90) noted as other routes; and (b) renewal of a fixed-term contract (art. 5.78), with the art. 5.75 termination rule for the renewed indefinite contract as a consequence and art. 5.77 (agreed extension before expiry) as a distinguishing note.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ae55e817f5d4c23bdffa92e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f6af1ca987dca0b4b04bc465",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-612771a4301d11141fe906fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eeee1c325ba931d533b0d5cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8eea96d45fd3849fc3e201f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-053c2d5997cd6ed8be36b88f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "348cdb948c84b4e624c286db9d56c6343946b5da6c6acb48eaa692104537f56a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Civil Code Book 5 general contract and obligations rules apply to the contracts of a Belgian construction company with clients, suppliers and subcontractors.",
+        "blind": true
+      },
+      "notes": "Quotes of arts. 5.75, 5.76 and 5.78 accurate; compound of two rules with different triggers."
+    },
+    {
+      "propositionId": "lk-73e38075-a369-497f-b5eb-86b263971eba",
+      "inputSha256": "ae2731526c0af97df262f497b4e26768f6f08d274b0b55615335619ffd0c8f6e",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record combines two distinct legal institutions in different chapters of Book 5 Subtitle 4: transfer of a debt (Chapter 2, arts. 5.187-5.192: creditor consent, release for the future, lapse of securities, imperfect transfer with joint liability) and transfer of a contract position (Chapter 3, art. 5.193: co-contractor consent, release for debts falling due later, transfer without consent). They have different actors' consents, triggers and consequences; art. 5.193 only applies the debt-transfer chapter 'van overeenkomstige toepassing'. The 'timing' entry also carries the substantive debt-transfer and security rules.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e5", "e6", "e7", "e8"],
+          "proposedCorrection": "Split into (a) transfer of a contract position (art. 5.193 paras 1-2, with the analogous application of chapters 1 and 2 and art. 5.191 stated), and (b) transfer of a debt (arts. 5.187, 5.188, 5.190, 5.191 including its second paragraph: the intention to bind oneself is presumed where the transferee notified the creditor; and later acceptance bringing arts. 5.187-5.190 into play).",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-aac7f837d5991b4d5e154ee5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed1f7bd300ed39ecf1b8d1a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21a593de78538d2df742a6af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bdb7b040f1267f86c597b917",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31a60dbc1e6b9a3404a84ee6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1a3a39f5adcbe6a94aefa47",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2248f63f6d9ad64c457bc0c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf0b7f0819e99f6cbf650b80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3fee4bed63ec0124e5265a7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ae2731526c0af97df262f497b4e26768f6f08d274b0b55615335619ffd0c8f6e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Civil Code Book 5 general contract and obligations rules apply to the contracts of a Belgian construction company with clients, suppliers and subcontractors.",
+        "blind": true
+      },
+      "notes": "Quotes of arts. 5.187-5.193 accurate; debt transfer and contract transfer are separate chapters and institutions."
+    },
+    {
+      "propositionId": "lk-752764c5-187a-4725-bfa6-8963841f2f3e",
+      "inputSha256": "1c8a7ad920f1b91dd715fe8f897589b2b7fbda53aa2abd36edcea52f7dee7612",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2dc3af942bb49c64548af10a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91366592756776a31ef5f02b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e8daef4a6c2f72484f2319b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a91a997c8cc8d7f821c35343",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1c8a7ad920f1b91dd715fe8f897589b2b7fbda53aa2abd36edcea52f7dee7612",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Civil Code Book 5 general contract and obligations rules apply to the contracts of a Belgian construction company with clients, suppliers and subcontractors.",
+        "blind": true
+      },
+      "notes": "Arts. 5.20-5.21 verified; acceptance and time and place of formation are one formation sequence. Not amended by the Act of 22 July 2026."
+    },
+    {
+      "propositionId": "lk-8a386fa6-d3a5-4775-9c43-20b7f7d9569b",
+      "inputSha256": "966f152ee44dc6a1f3398b986a3f2eff4790ec3c3e5474fe7532f976c5bfe5be",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitation says art. 5.267 was not read, but it is in the same archived source: even a debtor in default who has not assumed force majeure is released if the object would equally have perished at the creditor's, applied by analogy to obligations to do or not to do, except for an object taken by intentional fault. This is the exception referred to in the art. 5.227 condition.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Replace 'Art. 5.267 was not read' with a one-sentence summary of art. 5.267 as the exception to the default rule of art. 5.227."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ca68629469110d8b7ac66a5c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9e5420f14b3f69486f5b5f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-442cb7c36cafb6ff66893cd1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35c0017866e3a265c7b087a1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "966f152ee44dc6a1f3398b986a3f2eff4790ec3c3e5474fe7532f976c5bfe5be",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Civil Code Book 5 general contract and obligations rules apply to the contracts of a Belgian construction company with clients, suppliers and subcontractors.",
+        "blind": true
+      },
+      "notes": "Arts. 5.226-5.227 verified; default rule is the exception to release by force majeure, kept together. Art. 5.267 archived and could be summarised."
+    },
+    {
+      "propositionId": "lk-9ecc87fb-356a-4e71-8e4c-8d946410117e",
+      "inputSha256": "26a985346359dbbd2fdf54c878ca6d9a406ef813ca862d23d244113a3c064e0a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The archived Act of 22 July 2026 (civil-code-book-7-act-2026) inserts art. 7.4.31, a direct action of an auxiliary (subcontractor) against the principal, whose para. 2 expressly makes art. 5.110 govern the defences the principal may raise, and repeals old art. 1798; in force 1 September 2027 with the transitional rule of its art. 49. This is the main construction application of art. 5.110 after that date and is missing from the limitations and the actor example.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Add that from 1 September 2027 (subject to art. 49 of the Act of 22 July 2026) the subcontractor's direct action is art. 7.4.31 Civil Code, which refers to art. 5.110 for defences; keep art. 1798 as the rule for earlier contracts.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-10135e04f4a17d79f7141ac8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d45b0f312956144e00408f4c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b113875808d3b0c4e4a172f9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "26a985346359dbbd2fdf54c878ca6d9a406ef813ca862d23d244113a3c064e0a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Civil Code Book 5 general contract and obligations rules apply to the contracts of a Belgian construction company with clients, suppliers and subcontractors.",
+        "blind": true
+      },
+      "notes": "Art. 5.110 verified; not amended. Successor art. 7.4.31 (from 1 September 2027) refers back to art. 5.110."
+    },
+    {
+      "propositionId": "lk-a6d40ae7-0df1-45be-af85-8205bf1b05ae",
+      "inputSha256": "e09eb7611a7f19b7d93e0bc72368eb2c80537fe028d8262551bed705b250fc36",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Art. 5.97 sits in Book 5, Title (contracts) Section 5, Subsection 1 'Toerekenbare niet-nakoming van de schuldenaar', and art. 5.83 lists price reduction (4°) among the sanctions for attributable non-performance, which, unless the parties agreed otherwise, must be preceded by a formal notice of default under arts. 5.231-5.233. The record states the right for any non-performance not serious enough for termination and lets the creditor 'apply it by written notice', without the attributability condition or the prior formal notice; the limitation defers the latter as 'not researched' although the text is explicit. A creditor reading the record could apply a reduction for a non-attributable failure or without a notice of default.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add conditions: the non-performance is attributable to the debtor (arts. 5.83 and 5.225, Subsection 1 scope), and, unless the parties agreed otherwise, the reduction is preceded by a formal notice of default under arts. 5.231-5.233 (art. 5.83, last paragraph), subject to the exceptions of art. 5.233; cite the art. 5.83 passage as evidence and remove the 'not researched' limitation.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4f5893c83a4c27c294817f05",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70f891a83b44955bf235944d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-937075ea541c976929ab841d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e09eb7611a7f19b7d93e0bc72368eb2c80537fe028d8262551bed705b250fc36",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Civil Code Book 5 general contract and obligations rules apply to the contracts of a Belgian construction company with clients, suppliers and subcontractors.",
+        "blind": true
+      },
+      "notes": "Art. 5.97 quotes accurate, but the attributability scope and the prior formal notice of art. 5.83 are missing."
+    },
+    {
+      "propositionId": "lk-a70d4b5b-9600-430f-92c3-7b480d7461e6",
+      "inputSha256": "a4eebad7ea0843168245d436c1985bd57cf931d88be768a68f6b64b56a734d67",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3c2772edfe1a1a6ef6a97046",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-779b93a962820fcc0c038f08",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e637cccb427771925ddb9e5e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a4eebad7ea0843168245d436c1985bd57cf931d88be768a68f6b64b56a734d67",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Civil Code Book 5 general contract and obligations rules apply to the contracts of a Belgian construction company with clients, suppliers and subcontractors.",
+        "blind": true
+      },
+      "notes": "Art. 5.160 verified; art. 9 of the Act of 22 July 2026 deleting the CEL art. I.1 reference confirmed in the archived act, in force 1 September 2027 under its art. 50."
+    },
+    {
+      "propositionId": "lk-b04249eb-c21e-41fa-9ab3-34a24b2b9058",
+      "inputSha256": "65016111775ab5de193728283c8d9d0081b0d46f6912c1f7fc5a91916916f893",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5bb21785428e8593ab887314",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-17f57feec4146aa35ce0f6df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85cdbdbfc79f7ccab89869f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad4e85e5fbc3650ca97f7e0a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "65016111775ab5de193728283c8d9d0081b0d46f6912c1f7fc5a91916916f893",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Civil Code Book 5 general contract and obligations rules apply to the contracts of a Belgian construction company with clients, suppliers and subcontractors.",
+        "blind": true
+      },
+      "notes": "Arts. 5.168-5.169 verified; not amended by the Act of 22 July 2026."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.8,
+      "detail": "run once by the orchestrator at 86905295058f173b5e03006be6e2356b38405997 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.2,
+      "detail": "run once by the orchestrator at 86905295058f173b5e03006be6e2356b38405997 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  }
+}

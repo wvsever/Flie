@@ -1,0 +1,100 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-214263de770f08e73946883d",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w18-2142-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "6de84bffca7dbb1678315ec8dda0b5e0bdc98974",
+  "startedAt": "2026-12-16T16:34:40Z",
+  "completedAt": "2026-12-16T16:37:47Z",
+  "assigned": ["lk-7a945a4e-caac-492a-8705-bd404c149137"],
+  "items": [
+    {
+      "propositionId": "lk-7a945a4e-caac-492a-8705-bd404c149137",
+      "inputSha256": "292bf3b8ecbbf84ae18546ab14e95e706fab0b68f39b751d34fd8d20231d5c0a",
+      "outputSha256": "b92a78ff70cf0cfdc1f7e852fcf41a93259be6bf4a030926f86cc17f91e67b5d",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f1] Art. 168, par. 5, second paragraph (same version 1356539) provides that the valorisation referred to in par. 4 is assessed according to a code of good practice adopted by the minister on a proposal from OVAM; the record omits this, so it reads as if the actor may self-assess non-recoverability. The BAT sentence concerns how the recovery potential of suitable sediment is determined, not a prerequisite for disposal.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition, with evidence from p-8f35e07cd7ab84c0668ecf47, that non-recoverability (valorisation under par. 4) is assessed according to the code of good practice adopted by the minister on OVAM's proposal; restate the BAT sentence as the method for determining recovery potential, and note that the code's content is not archived (unknown).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in archived VLAREBO art. 168 version 1356539 (from 2019-04-01, no end): para. 5 reads 'De reinigbaarheid, vermeld in paragraaf 3, tweede lid, laatste zin, en de valorisatie, vermeld in paragraaf 4, worden beoordeeld conform een code van goede praktijk die op voorstel van de OVAM wordt vastgesteld door de minister.' Added e2 quoting that sentence and a first condition that valorisation under para. 4 is assessed according to that code (content not archived, unknown); the BAT sentence is restated as the method for determining recovery potential of suitable sediment. Chapter scope art. 159 (e3) added.",
+          "resolutionEvidence": [
+            "e2",
+            "p-8f35e07cd7ab84c0668ecf47",
+            "e3",
+            "p-f80ce151c8ea2359416d4352"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus b f2] The title 'non-recoverable dredging sediment construction use' suggests a use permission; the provision is a derogation allowing removal (disposal) under the Materials Decree of 23 December 2011 of sediment that cannot be used for constructional soil use or in a shaped product.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Retitle e.g. 'VLAREBO art. 168 par. 4: removal of non-recoverable dredging and clearance sediment under the Materials Decree'.",
+          "resolutionNote": "Retitled as proposed; action now states the derogation from paras. 1 to 3 ('In afwijking van paragraaf 1 tot en met 3 ... kan ... worden verwijderd').",
+          "resolutionEvidence": ["e1", "p-eb92c516f96038dc542bba95"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-99bfa51589617adb04793bab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eb92c516f96038dc542bba95",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f35e07cd7ab84c0668ecf47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f80ce151c8ea2359416d4352",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Ministerial code of good practice on valorisation of dredging and clearance sediment (art. 168, par. 5): not archived",
+        "Materials decree of 23 December 2011 removal provisions: not read for this record"
+      ],
+      "notes": "Reviewer a PASS, reviewer b CORRECT with one MAJOR; b's finding verified in the archived text (art. 168 para. 5, only archived version 1356539) and resolved. No GPT-6.2 result mentions this ID. No other active record quotes art. 168 paras. 4-5. Formal review set to null; no split."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; no warning for the assigned record"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w18/stage-imp/run-lr5-opus-w18-2142-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 22
+  }
+}

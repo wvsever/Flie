@@ -1,0 +1,162 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-f23feddd09fea090d2c88fc1",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w6-b2c11-fix",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "a398f3a9cafbd58ca0d1f10c78db7e7b6bc39c4d",
+  "startedAt": "2026-12-15T23:25:26Z",
+  "completedAt": "2026-12-15T23:30:46Z",
+  "assigned": ["lk-631aae84-9f77-44aa-ad6a-ddbb58b25d4d"],
+  "items": [
+    {
+      "propositionId": "lk-631aae84-9f77-44aa-ad6a-ddbb58b25d4d",
+      "inputSha256": "6339f77349a911431a58cdbae0f5a574324ecd757ccb8822e181068abeb3ad06",
+      "outputSha256": "2a19895875b0dfcd72a3abce4d357ffc9e427fcf5d82709e3103821fc9a950df",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus run-lr5-opus-w6-b2c11-fin-a f1] The limitation says Regulation (EU) 2024/1157 and Regulation (EU) 910/2014 are not archived, but legal-sources/ holds eu-waste-shipment-regulation-2024-1157.txt and eidas-regulation-910-2014*.html. No claim of this record depends on their content, so the effect is limited to an inaccurate coverage statement.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace 'not archived' with 'archived but not read for this record' for the EU regulations concerned.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Verified: legal-sources/ holds eu-waste-shipment-regulation-2024-1157.txt and eidas-regulation-910-2014*.html. Both successors now say the two regulations are archived but not read for this record, which depends on neither; the original carries a dated line that its coverage note is outdated.",
+          "resolutionEvidence": ["e8", "p-1685ef233b4e3e608b882ca5"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/2",
+          "explanation": "[Opus run-lr5-opus-w6-b2c11-fin-b f1] Art. 6.1.5.4 sets distinct requirements with different triggers and recipients: online access and display to supervisors at the inspection of a transport (first to third paragraphs), accessibility of all started transports to OVAM and inspection services (fourth paragraph, not claimed) and the exchange of data on completed transports with OVAM's materials information system on OVAM's request for traceability (last paragraph). The record bundles the OVAM exchange into the inspection-access rule and lists it as a 'condition' of that access, although it is an independent duty with its own trigger (OVAM's request) and object (completed transports).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e4"],
+          "proposedCorrection": "Keep this record for inspection access and display at a transport check (paragraphs 1 to 3, including the immediate and readable consultation sentence); move the exchange of completed-transport data with OVAM's materials information system on OVAM's request into its own successor record, and drop it from the title and conditions here.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified against art. 6.1.5.4 (version 1499494, from 8 April 2024): the last paragraph has its own trigger ('op verzoek van de OVAM') and object ('gegevens over afgeronde transporten'). Split: lk-28af8089-bdf3-4a80-a27f-c9f1979eec37 keeps inspection access and display (first to fourth paragraphs); lk-a3f4fb5b-32bd-448f-86f7-f94c21a0d509 records the exchange with OVAM's materials information system. The original is SPLIT with both successorIds and a dated limitation.",
+          "resolutionEvidence": ["e2", "e3", "e4", "p-1685ef233b4e3e608b882ca5"]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w6-b2c11-fin-b f2] The second paragraph (data of an inspected transport must be immediately and easily consultable and sufficiently readable during the inspection) is part of the inspection-access rule but is not reflected in the action or conditions.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add the 'immediately and easily consultable, sufficiently readable during inspection' requirement with a quote from the second paragraph.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Successor lk-28af8089-bdf3-4a80-a27f-c9f1979eec37 adds a condition quoting the second paragraph verbatim (evidence e12): data immediately and easily consultable by all supervisors and inspection services and sufficiently readable during the inspection.",
+          "resolutionEvidence": ["p-1685ef233b4e3e608b882ca5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1685ef233b4e3e608b882ca5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be01e6a2ede72a0d4baa74ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8232dc4efda64077fc58d1a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3dfc4130cb203197cba5e1a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bde5aea1c8e6ae8b253fd14c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-829637951309e1486bd5123c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d92cf4cf1a938383b68242d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3193c092592ebe43b3c7d295",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-223ee0b029f8dfad11e7e4e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-882e66e082e820c47e4f227a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-10b72ef9e354bb6d80be1779",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88f45a9bab34a643ea16d2b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1873238f2a3be0f8dcba01e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c01ffbc7ada3ea6561c2732f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0f89f1c3f20b87b56179c08",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Regulation (EU) 2024/1157 (archived, not read for this record)",
+        "Regulation (EU) 910/2014 (eIDAS) (archived, not read for this record)",
+        "OVAM standard procedure and ministerial technical specifications under VLAREMA arts. 6.1.5.7 and 6.1.5.8, not archived",
+        "Flemish government decree of 21 June 2013 on animal by-products"
+      ],
+      "notes": "Split into lk-28af8089-bdf3-4a80-a27f-c9f1979eec37 (art. 6.1.5.4, first to fourth paragraphs: inspection access and display, digest a2f513051a2aa7c999945ceedb5fdfbe6951031cd32a460a54e34424fcf7d0f4) and lk-a3f4fb5b-32bd-448f-86f7-f94c21a0d509 (last paragraph: exchange of completed-transport data with OVAM's materials information system on OVAM's request, digest c58248db61f9f1eebe6bca360e10d029e6689053a9d9df5a48a7e1d4a7f6c914); both carry SPLIT_FROM, the original's regulatory links, scope, art. 6.1.1.2 exceptions and 2023 date; review null. Original kept with lifecycle SPLIT and a dated limitation. No unassigned record has a typed relationship to the original (lk-12408587-962e-4ca1-8bf1-39f9f5f39d2d lists it only as a split successor).",
+      "successorIds": [
+        "lk-28af8089-bdf3-4a80-a27f-c9f1979eec37",
+        "lk-a3f4fb5b-32bd-448f-86f7-f94c21a0d509"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 60.0,
+      "detail": "exit 0 (duration not timed precisely, under 280 s); version-status warnings only, none on the assigned or new propositions"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.2,
+      "detail": "7474 records, 1008 edges: 0 errors, 14 warnings (none on assigned or new propositions), 0 cycles; register 0 errors"
+    }
+  ],
+  "effort": {
+    "toolCalls": 17
+  }
+}

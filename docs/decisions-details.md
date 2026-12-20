@@ -1462,6 +1462,8 @@ The saved texts fix the legal start of the new presence registration for constru
 
 **Owning detail** — [construction plan](belgian-construction-plan.md#ticket-bc27), [reading of 6 December 2026](open-questions-analysis-2026-12-06.md#regional-scope-permits-and-inspection-evidence)
 
+**Correction note, 15 December 2026** (the decision text above is unchanged) — Two facts behind *Held back for now* were not as stated. The saved copy of the Walloon decree of 30 April 2009 (`walloon-road-works-decree-2009`) is the French text from Wallex, not a Dutch translation: the file has kept the same hash and `lang="fr"` since it was saved on 5 December 2026, and [legal sources](legal-sources.md#sources) lists it as French. Art. 34, § 1 reads "au plus tard dans les 24 heures". On KLIP, the saved amending decree of 17 January 2014 (`klip-amendment-decree-2014-01-17`) amends an existing art. 17, 3°/1 and replaces only § 1 of art. 11, so 3°/1 and art. 11, § 2 existed before 17 January 2014. The day they were inserted, by the unsaved decree of 10 December 2010 by inference, is still unknown. [ADR 0069](adr/0069-ground-works-gap-and-walloon-notice.md) proposes the KLIP note and a Walloon notice note to the owner ([owner item 192](owner-decisions.md#4-older-designs-still-marked-proposed)). Nothing changes until the owner decides.
+
 ## D-6e2af670-66bc-4d72-9359-e5607cbd63d0
 
 **Foreman crew entry first, then the shared clock with printed QR badges, NFC after that; no official registration through a company badge until RSZ confirms in writing**
@@ -1710,3 +1712,75 @@ This generalises how the Check in and out at work start date is already handled 
 **Decision and reason** — Add GPT-6.2 to recognized review and formal research-review families in policy 2.1.0. It can provide independent review and material findings at any priority. It can occupy the ordinary review slot in P1, UNKNOWN, P2 and P3; P1 and UNKNOWN retain a separate Opus pass, and the existing deterministic Opus audit sample and rates are unchanged. P0 retains two blind independent Opus sessions pending a separate owner decision on replacement. GPT-6.2 may additionally review P0; open material objections still block. It may also act as an improver, but never approve a revision it wrote or authored. Automatic scheduling remains unchanged: an external GPT-6.2 review is assigned manually with a real, non-secret session identifier and pinned evidence. Policies 1.0.0 and 2.0.0 remain immutable and honoured.
 
 **Conditions** — Formal recording requires the same readiness, evidence, applicability, context and independence checks as before. No invented reviewer identity, blind attestation or test outcome. No retrospective approval of previous spot checks. This extends [D-837fb9d3-b08d-4746-a4c2-f556658b28f7](#d-837fb9d3-b08d-4746-a4c2-f556658b28f7) and the formal review authorization in [D-9583b168-c77c-49d4-9987-ef999f187fab](#d-9583b168-c77c-49d4-9987-ef999f187fab), only for the legal knowledge factory; no legal certification, compliance rule, runtime block or live integration.
+
+## D-ef9c8105-bb9b-4a86-9da3-3bbdef1bc6d5
+
+**BC27 first slice: ground-works records and on-site findings, no rule**
+
+**Status** — Accepted by the agent on 7 December 2026 under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6). Built locally with synthetic data. Not validated by a specialist.
+
+**Decision and reason** — The first slice of BC27 ships the records [D-659ee5a9-aba1-4633-b78f-e4f390e8a727](#d-659ee5a9-aba1-4633-b78f-e4f390e8a727) asked for first: the office's mark and KLIP plan request details per work order, a finding of an unexpected cable or pipe recorded offline with photos, and which organisation the office told and when. It adds no rule and blocks nothing. The agent may accept it because it stores no new kind of personal data (a finding is handled like a snag: recorder, time, photos; whom the office told is an organisation, never a person) and turns no legal rule into a block.
+
+**Alternatives considered** — Building the ready-to-start note "ground works planned, no plans recorded as received" in the same slice: not done, because [D-9adaa761-e128-4acb-9d71-4ce982a5802a](#d-9adaa761-e128-4acb-9d71-4ce982a5802a) requires its legal text and effective date to be recorded and its own ADR, and the date KLIP decree art. 17, 3°/1 was inserted is not in the saved copies. A company choice to show the finding to workers: not added, because the link appears only on orders the office marked; it can be added without a migration if the owner prefers.
+
+**Affected tickets** — BC27, BC11.
+
+**Owning detail** — [ADR 0066](adr/0066-ground-works-and-utility-plans.md).
+
+## D-95bf27ec-6d38-47f7-8251-9e29a63142f1
+
+**B1 first slice: itemised quotations as versions per project, one rounding rule in browser and server, the accepted version frozen as the budget, administrators only, no tax rate shipped**
+
+**Status** — Accepted by the agent on 7 December 2026 under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6); built locally with synthetic data. None of the owner's exceptions applies: nothing deployed, paid, filed or sent; no change to sign-in, sessions or personal-data handling; no legal rule turned into a block.
+
+**Decision and reason** — A quotation is a series of numbered versions on one project; only a draft changes, a sent version is accepted or refused, and an amendment copies lines into a new draft, each copy naming its source line. The accepted version with the highest number is the quotation's part of the project budget, so no earlier version is ever written again. Money is whole cents and quantities whole thousandths; each line is rounded half up to a cent and tax is rounded once per tax code on the sum of its lines (once per rate since the [amendment of 15 December 2026](adr/0067-itemised-quotations.md#amendment-tax-per-rate-15-december-2026), as for invoices), the same in the browser (for display) and on the server (which recomputes and stores the totals). Tax codes are the company's own labels and rates, because the regulations register records no instrument and effective date for the standard VAT rate; BC10 adds VAT treatment with its sources. Cost rates and margins belong to the company's commercial position, so every quotation route is for administrators only.
+
+**Alternatives considered** — Rounding tax per line, refused: it drifts from the total a customer or accountant recomputes. Editing lines one by one with a version per line, refused for this slice: a whole-draft save against one version is simpler to keep consistent and to replay. A supervisor view without costs, deferred: no ticket asks for it yet. Shipping Belgian VAT rates, refused until BC10 records their sources.
+
+**Affected tickets** — B1; later B2, B3, BC10 and BC24 read the accepted-quotation line shape documented in the ADR.
+
+**Owning detail** — [ADR 0067](adr/0067-itemised-quotations.md).
+
+## D-7de8cdc7-616d-40ff-a2be-da845efdb268
+
+**The joint committee helper names PC 200 for a construction company's white-collar staff**
+
+**Status** — Decided by the project owner on 15 December 2026; built locally the same day. It replaces, for [BC29](belgian-construction-plan.md#ticket-bc29) only, the wording kept by item 140 of [D-afb0994f-6af7-4eb8-9c6f-ca0cb7db2776](#d-afb0994f-6af7-4eb8-9c6f-ca0cb7db2776) (the helper named no committee for office staff).
+
+**Decision and reason** — On **Settings → Joint committee** the helper now says that white-collar staff of a construction company are normally under joint committee 200, the auxiliary joint committee for white-collar workers, and that the social secretariat confirms it; **In force today** says the same when nothing, or none, is recorded for other staff. The saved sector agreements for construction white-collar staff are concluded in PC 200: since 1 January 2026 the pension agreement 192922/CO/200 (`pc200-cao-2025-03-13-construction-white-collar-pension`) for "PC 200 Bedienden die werkzaam zijn in de Ondernemingsactiviteit Bouw", reviewed in [lk-e8642c11](legal-knowledge/propositions/lk-e8642c11-37a2-4f1c-8de3-3c9f61fb7c89.json) and, for its 2024 predecessor 186314/CO/200, [lk-54f4d192](legal-knowledge/propositions/lk-54f4d192-62c0-4e64-9e57-b16bf1cc398d.json) (both research-reviewed). The royal decree of 4 November 1974, art. 1 (`pc200-royal-decree-1974`), covers employees who mainly do intellectual work and fall under no committee of their own and does not name construction, and FOD WASO (`fps-employment-competent-joint-committee`, not law) says the employer's main activity decides the committee; so the helper says "normally", not "always".
+
+**Conditions** — Advice only ([D-935cac80-74d5-4432-a859-66e6421db681](#d-935cac80-74d5-4432-a859-66e6421db681)): Flie records no committee for the company, stores nothing new and blocks nothing; the administrator still records what the social secretariat uses. Owner checklist item 107 stays partly answered: the agreements presuppose PC 200 for these staff, and the 2027 agreement 202739/CO/200 adds conditions for its own scope ([lk-25e0b00a](legal-knowledge/propositions/lk-25e0b00a-01a3-4001-b60d-e2f51e5399d4.json), proposed). Not checked by a specialist.
+
+**Alternatives considered** — Keeping the 6 December wording, which hid what the saved agreements show; stating PC 200 without "normally", which the 1974 decree and FOD WASO's main-activity rule do not support.
+
+**Affected tickets** — BC29, BC35.
+
+**Owning detail** — [ADR 0050 amendment](adr/0050-joint-committee-per-staff-group.md#amendment-naming-pc-200-for-a-construction-companys-white-collar-staff-15-december-2026)
+
+## D-6b0ae46c-f56d-497e-996a-5f12097b712d
+
+**The owner accepts ADR 0064 (BC42, Part A) and ADR 0069 (BC27's ground-works notes)**
+
+**Status** — Accepted by the project owner on 16 December 2026, answering [owner checklist](owner-decisions.md) items 191 and 192 ("Both accepted").
+
+**Decision and reason** — Item 191: the RVA's E21 leaflet, read beside the saved royal decrees of 30 July 2010, 14 November 2011 (as amended on 20 September 2012 and 3 February 2014), is enough to lift BC42's gate for Part A of [ADR 0064](adr/0064-economic-unemployment-pc124.md), a page that works out the notice dates in the browser and stores nothing. Part B (per-worker days, notices and the RVA reference) stays behind the gate: it still needs checklist item 178, the RVA application's fields and a decision on the personal data it would hold. Item 192: [ADR 0069](adr/0069-ground-works-gap-and-walloon-notice.md) is accepted, so the ready-to-start note "ground works planned, no plans recorded as received" may cite the Flemish KLIP decree art. 11, § 2, in force at least since 1 January 2016, with no penalty wording; and the hold [D-9adaa761-e128-4acb-9d71-4ce982a5802a](#d-9adaa761-e128-4acb-9d71-4ce982a5802a) placed on the Walloon 24-hour note is lifted, since its stated reason (a Dutch translation) did not hold: the saved copy is the authentic French text. Both stay advice: nothing blocks a plan, a shift or time recording.
+
+**Alternatives considered** — Keeping BC42's gate closed until a social secretariat confirms the count and the RVA application's fields are known; keeping the Walloon note held. The owner chose to build the advice now and keep Part B gated.
+
+**Affected tickets** — BC42, BC27, BC11.
+
+**Owning detail** — ADR 0064 and ADR 0069.
+
+## D-8decdb08-01de-49df-bb37-6c2b38d7e1bf
+
+**The owner accepts the manual-or-not mark per engagement and BC42 Part B**
+
+**Status** — Accepted by the project owner on 16 December 2026, answering the question after the BC42 Part A and BC27 delivery ("Accepted": the work delivered, item 178, BC42 Part B and B3's open points).
+
+**Decision and reason** — Item 178: [ADR 0050's amendment](adr/0050-joint-committee-per-staff-group.md#proposed-amendment-manual-or-not-per-engagement-6-december-2026) is accepted. Each engagement records whether the worker is a manual worker (`manual`, `other`, `unknown` by default), set by administrators, in the person's data export, deleted with the engagement and on erasure, so that PC 124 notes show only for PC 124 manual workers. BC42 Part B of [ADR 0064](adr/0064-economic-unemployment-pc124.md) is accepted: the economic-unemployment day kind on the plan, the notice record with the RVA's communication number typed by the office, the per-worker counts and the RVA checklist with the INSZ for administrators only. The RVA application's fields are still not known; the checklist shows them as unknown or blank and Flie never claims a message was received. Invoices ([ADR 0068](adr/0068-invoices.md)): the owner keeps the yearly restart of the number series as built (no saved text requires or forbids it; recorded as unknown), leaves partial credits unbuilt and leaves Peppol or a PDF for business customers open until B4.
+
+**Alternatives considered** — Keeping Part B gated until the RVA application's fields are known; building Part B without the manual mark, with every note worded "if this worker is a PC 124 manual worker". The owner chose to collect the mark and build Part B with the unknown fields left blank.
+
+**Affected tickets** — BC29, BC42, B3.
+
+**Owning detail** — ADR 0050 and ADR 0064; ADR 0068 for the invoice points.

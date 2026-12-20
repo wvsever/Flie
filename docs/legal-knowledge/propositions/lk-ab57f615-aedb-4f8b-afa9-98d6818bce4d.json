@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-ab57f615-aedb-4f8b-afa9-98d6818bce4d",
   "kind": "obligation",
   "title": "Walloon gas connection regulation ≥250 m³(n)/h (CWaPE-approved 26 March 2015), IV.k: the network user guarantees the GRD easy access at all times to its installations and the connection including the meter; any change in or to the room housing the connection that affects its accessibility or visibility may only be carried out in consultation with the GRD, and surveillance of the connection must always remain possible",
@@ -105,7 +105,8 @@
     "Applies only to network users (URD) whose connection capacity is 250 m³(n)/h or more, i.e. large industrial connections, as defined in section I; smaller connections fall under a different operator regulation (for ORES below 250 m³(n)/h see ores-gas-connection-regulation-2014). The R.T. GAZ (Walloon government decree of 12 July 2007) prevails in case of conflict; it is archived as walloon-gas-distribution-technical-regulation-2007 (Wallex web text; whether it includes all later amendments was not verified) and was read for the follow-up of 10 December 2026: art. 17, recorded above, and art. 20, § 3 (access to the URD's own installations when safety, operation or network management requires it); the R.T. Gaz passages read say nothing about changes to the meter room, and its other provisions were not compared.",
     "'Consultation' (concertation) is not defined and no lead time is set. Whether partitions, cladding, boxing-in or a change of use of the meter room counts as affecting accessibility or visibility is a matter of fact for the GRD.",
     "Flie could flag renovation work in a room holding a ≥250 m³(n)/h gas connection as needing the GRD's prior consultation; it cannot record the GRD's agreement as given unless the company enters it.",
-    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions, deadlines or quantities exist."
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions, deadlines or quantities exist.",
+    "LR5 improvement 2026-12-16: split after the blind reviews run-lr5-opus-w22-b78f-a and -b (ATOMICITY, AUTHORITY): the access duty is lk-745c08a6 (led by R.T. Gaz art. 17, § 2) and the meter-room rule is lk-1e2de4d7 (led by R.T. Gaz art. 105, which applies to every Walloon gas connection). The second limitation of this record wrongly says the R.T. Gaz passages read say nothing about changes to the meter room; art. 105 does. This record is kept unchanged as history."
   ],
   "secondOpinions": [
     {
@@ -121,14 +122,13 @@
       "report": "docs/legal-knowledge/research-results/p1-101-105-followup.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46",
-    "propositionSha256": "35b23c7b934de6584a01f3c739eed6cf1a044d77d721e44bfccbf42fe9624d2a",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Re-checked by Opus after merging later corrections (first decided by Opus): IV.k still supports access and consultation before changes; the merge kept 'R.T. Gaz not read' next to main's art. 17 § 2 claim, so main's limitation (arts. 17 and 20 § 3 read) was adopted; both match the saved text. Operator conditions, not law."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the URD's access duty and the consultation duty for changes to the room housing the connection, led by contract terms although binding R.T. Gaz arts. 17, § 2 and 105 exist; split after the blind reviews run-lr5-opus-w22-b78f-a and -b. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-745c08a6-6658-4489-bc10-6a69d60a40ef",
+      "lk-1e2de4d7-be16-4e36-955b-4cfac967c5d0"
+    ]
   }
 }

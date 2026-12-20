@@ -1,0 +1,622 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-bee20584f1da5d27251469c7",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w5-fix1-codex-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "139cdb68248839f01af39719b3994b81e39fa5d2",
+  "startedAt": "2026-12-15T21:51:29Z",
+  "completedAt": "2026-12-15T22:01:44Z",
+  "assigned": [
+    "lk-0856a4cc-72e3-4f80-9184-2f0696259190",
+    "lk-c0f1a25b-f315-4f0e-81f6-11687761b501",
+    "lk-cfcf26f5-8bae-431c-93e7-c73a3a2969fd",
+    "lk-cff95251-7ead-4272-9af0-b9c852369c3b",
+    "lk-0800be5b-b37a-4cf1-9494-1c2f9e40c194",
+    "lk-a70cddcd-ba21-47a9-944f-627c4af862df",
+    "lk-584fa5af-a224-4f07-93e1-a39a45d8087f",
+    "lk-4f171887-890d-4694-9aad-91f296aa6168",
+    "lk-e54bfca3-43e4-4bb4-af28-72cb30143add"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0856a4cc-72e3-4f80-9184-2f0696259190",
+      "inputSha256": "f6834d08ba3f6fd5adb26bfd8fdb176aebaf335d43cb1738f61a72454ca7c96f",
+      "outputSha256": "8593d0ef4802ef6064e0fa530c547e797a1251a0819a2395f698cf00982ec90a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-lr5-opus-w5-20321-fin-a f1] Art. III.1-46 § 1 of the same chapter (Book III title 1 chapter VI, general provisions on social facilities) lets the social facilities of the employer's own dwelling replace the facilities of art. III.1-39, which include the refectory, when no more than five workers must use them, no specific risk of soiling, intoxication or contamination is found, the dwelling contains or adjoins the workplace, the facilities are actually made available, the competent prevention adviser gave a favourable opinion and has access during working hours, and the inspector has access during working hours; § 2 lets several employers using the same building set up common facilities in a shared room. The record lists only the two art. III.1-58 exceptions, so a small employer meeting these conditions would wrongly be told it must set up a separate refectory or obtain the Committee's agreement.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add an exception citing art. III.1-46 § 1 (employer's dwelling facilities may replace the refectory under the six cumulative conditions, at most five workers) and § 2 (common facilities for several employers using the same building), with new evidence quotes from the archived Codex; optionally note in a limitation that the underlying duty to provide a refectory is art. III.1-39, 2°, and that art. III.1-40 and annex III.1-1 set minimum requirements not modelled here.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed in Codex art. III.1-46: added paragraph 1 (dwelling facilities replacing the art. III.1-39 facilities, incl. the refectory, under six cumulative conditions, at most five workers) and paragraph 2 (common facilities of several employers in the same building) as exceptions; art. III.1-39, 2 cited as the source of the duty and art. III.1-40 noted in a limitation.",
+          "resolutionEvidence": [
+            "p-75a904cafe8e8d0d928d838d",
+            "p-35d7c8bc2703d7cb0b12bcc9",
+            "p-ef86947d74fde23782eb21a6"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-lr5-opus-w5-20321-fin-b f1] Art. III.1-46 § 1 (same chapter VI on social facilities) lets the social facilities of the employer's dwelling replace those of art. III.1-39, including the refectory, where at most five workers use them, no specific soiling/intoxication/contamination risk exists, the dwelling includes or adjoins the workplace, the facilities are actually available, the competent prevention adviser gave a favourable opinion with access, and the inspector has access. § 2 allows common facilities for several employers using the same building. The record lists exceptions as if complete but omits these derogations, which matter to small employers.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e8"],
+          "proposedCorrection": "Add art. III.1-46 § 1 (dwelling facilities replacing the refectory, six cumulative conditions) and § 2 (shared facilities for several employers in one building) as exceptions, with evidence from the art. III.1-46 passage.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same as the other review: art. III.1-46, paragraphs 1 and 2 added as exceptions with quotations from the article.",
+          "resolutionEvidence": ["p-75a904cafe8e8d0d928d838d"]
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-lr5-opus-w5-20321-fin-b f2] The duty to provide a refectory at all comes from art. III.1-39, 2°, with location and layout after advice of the occupational physician and the Committee; art. III.1-58 only governs its arrangement and the Committee waiver. Art. III.1-40 also lets sector rules or an equivalent risk-analysis result displace the annex III.1-1 minimum requirements.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Cite art. III.1-39 as the source of the provision duty and mention art. III.1-40 as context.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added a condition citing art. III.1-39, 2 as the source of the refectory duty; art. III.1-39, second paragraph and art. III.1-40 with annex III.1-1 noted as context not modelled.",
+          "resolutionEvidence": ["p-35d7c8bc2703d7cb0b12bcc9", "p-ef86947d74fde23782eb21a6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2baf0f771f56030dcdc825f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa0e03bae59da47b0a11d80b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0701321eb9b851f63a8831d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75a904cafe8e8d0d928d838d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35d7c8bc2703d7cb0b12bcc9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef86947d74fde23782eb21a6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Added art. III.1-46 paragraphs 1 and 2 derogations as exceptions and art. III.1-39, 2 as the source of the duty.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-c0f1a25b-f315-4f0e-81f6-11687761b501",
+      "inputSha256": "c91b4e76859c259c7c6c6a5f8baa1dfd8d9c20a30d9a279bd787c87d5776e179",
+      "outputSha256": "09e0ca0c59611ae0140f38ce883d624d4422eee270c9bdd5b4ea23713e9f71e1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus run-lr5-opus-w5-35352-fin-a f1] The sentence that collective fall protection may be interrupted only at an access to a ladder or stair is a restriction on the protection, not a prerequisite of the duty; filing it under conditions is a structural slip. Annex IX.1-2, point 1, applying para. 4, allows interruption only at the access to a ladder.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Move the ladder-or-stair interruption sentence from conditions into the action (or limitations), and note that annex IX.1-2, point 1 states only ladder access for its quantified guardrails.",
+          "resolutionNote": "Moved the ladder-or-stair interruption rule from the conditions into the action. The annex IX.1-2 wording was not re-read and is not added.",
+          "resolutionEvidence": ["p-a6db2d698c9b283a7f624174"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus run-lr5-opus-w5-35352-fin-b f1] The record states that collective fall protection may be interrupted only where there is an access to a ladder or stair (art. IV.5-2, para. 4, third sentence), but the same article, para. 6, allows a collective fall-protection device to be removed temporarily when specific work requires it, provided effective substitute safety measures are in place first and the device is put back afterwards (also annex IX.1-2, point 8). The record lists no exception and no relationship to the para. 6 record, so it presents a qualified rule as absolute.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add an exception: 'Art. IV.5-2, para. 6: where specific work requires a collective fall-protection device to be removed temporarily, this is allowed only once effective substitute safety measures are in place, and the device is put back after the specific work ends (recorded in lk-e852c1b2-e29a-430c-b9ab-ec0ab63ce8a2)', with a quote from para. 6 and a relationship to lk-e852c1b2-e29a-430c-b9ab-ec0ab63ce8a2.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed in art. IV.5-2, paragraph 6: added the temporary-removal exception with substitute measures first and reinstatement afterwards, quoting paragraph 6 and naming lk-e852c1b2-e29a-430c-b9ab-ec0ab63ce8a2. No typed edge added here: its direction (lk-e852c1b2 EXCEPTION_TO this record) belongs to the unassigned record.",
+          "resolutionEvidence": ["p-a6db2d698c9b283a7f624174"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a6db2d698c9b283a7f624174",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-149bf87c41266bd6a5a1312f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Added the paragraph 6 temporary-removal exception (cross-reference lk-e852c1b2-e29a-430c-b9ab-ec0ab63ce8a2); ladder rule moved into the action.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-cfcf26f5-8bae-431c-93e7-c73a3a2969fd",
+      "inputSha256": "db720534b7d0e90a633de86b3e87a1b9f411eaf2ea6a6b29cf00098dd7405533",
+      "outputSha256": "5b2181f13369421c6df93c86f5f5e67ff6f64bdcfc8e4631218826185889f26f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus run-lr5-opus-w5-20322-fin-a f1] Art. IV.4-7, second paragraph, allows the exceptional use only in accordance with chapters IV and V of Book IV title 4. Chapter IV (arts. IV.4-18 to IV.4-20) and chapter V (art. IV.4-21) are short and archived; IV.4-19 is even in the bundle. They add binding conditions to the exception: the adapted equipment is assimilated to lifting devices of ARAB art. 267.2.1 with pre-use and periodic inspections covering equipment and basket; total payload at most half the load-lifting payload with 80 kg per person plus at least 40 kg equipment per person (IV.4-19); the control post permanently manned while workers are in a raised basket, a suitable means of communication and evacuation provisions (IV.4-20); ARAB art. 453 for crane-suspended baskets (IV.4-21). The record states the exception as satisfied by the risk analysis and the listed equipment types and says these articles were not read, so the permission is overstated.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e8"],
+          "proposedCorrection": "Add to the exception the cumulative conditions of arts. IV.4-19, IV.4-20 and (for crane-suspended baskets) IV.4-21 with quotes from the archived text, or narrow the exception text to say that it also requires compliance with those articles and name them; remove the statement that chapter IV and V articles were not read.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed: arts. IV.4-19 to IV.4-21 are archived. Added their conditions to the exception (assimilation to ARAB art. 267.2.1 lifting devices with pre-use and periodic inspections of equipment and basket, payload at most half with 80 kg plus at least 40 kg per person, manned control post, communication and evacuation, ARAB art. 453 for crane-suspended baskets), a quantity, and replaced the not-read statement; ARAB itself is not archived and stays unknown.",
+          "resolutionEvidence": [
+            "p-8b34e1a24ce046dd0b2da04b",
+            "p-6df431e940c20909896319dd",
+            "p-6b35d6ba6af79cf7f95cb9e1"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus run-lr5-opus-w5-20322-fin-b f1] Art. IV.4-7 makes the exceptional use subject to chapters IV and V of title 4. The archived chapter IV also contains art. IV.4-19 (adapted equipment equated with lifting machines under ARAB art. 267.2.1, inspection before use and periodic inspections covering the whole, total payload at most half the load capacity, 80 kg per person plus at least 40 kg equipment) and art. IV.4-20 (control post permanently manned while workers are in the raised basket), and chapter V (art. IV.4-21) applies ARAB art. 453. The limitation says these were not read, although they are archived; the record warns that further conditions exist, so this does not block.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e8"],
+          "proposedCorrection": "Add arts. IV.4-19 and IV.4-20 (and the reference of art. IV.4-21 to ARAB art. 453, marked as not read) to the exception's conditions, and replace 'were not read' by the actual extent read.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Resolved by the same change: arts. IV.4-19, IV.4-20 and IV.4-21 added; ARAB art. 453 marked as not read.",
+          "resolutionEvidence": [
+            "p-8b34e1a24ce046dd0b2da04b",
+            "p-6df431e940c20909896319dd",
+            "p-6b35d6ba6af79cf7f95cb9e1"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-544f13940d6ad4faf09f3aee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4050d668394067574cf5365e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f53c5e648e403ad239fe2bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b34e1a24ce046dd0b2da04b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6df431e940c20909896319dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b35d6ba6af79cf7f95cb9e1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Added the binding conditions of arts. IV.4-19 to IV.4-21 to the exception and a payload quantity; ARAB not archived.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-cff95251-7ead-4272-9af0-b9c852369c3b",
+      "inputSha256": "0bfd6b12a00d6a9b2977a07afdc8c19fc6b1cdbcc71d64c04c0456b8394fd150",
+      "outputSha256": "58aa7f46e58c7bfb35cb2609b7a39fdcb9c38ecc4c13a4874565c68d49ccc047",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus run-lr5-opus-w5-6966-fin-b f1] Art. V.4-31 (register forms part of the coordination journal) sits in chapter IV of book V title 4 ('Werkzaamheden in persluchtcaissons', section 2), whose scope article V.4-26 limits the chapter to work in compressed-air caissons. The record states it as a general condition of the register for all hyperbaric work, and the title repeats it without the limitation, so it extends a caisson-only rule to diving work.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e22", "e23", "e24"],
+          "proposedCorrection": "Limit the art. V.4-31 condition (and the title wording) to compressed-air caisson work, citing art. V.4-26 ('is dit hoofdstuk van toepassing op de werkzaamheden die verricht worden in persluchtcaissons'), or move it to the caisson successor lk-491b0b6b-3004-4a59-b545-ee780133495c; state that for diving work the Codex does not make the register part of the coordination journal.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Confirmed: art. V.4-31 is in chapter IV (Werkzaamheden in persluchtcaissons), which art. V.4-26 limits to caisson work. The condition and the title now limit the coordination-journal rule to compressed-air caisson work and state that the articles read do not extend it to diving work.",
+          "resolutionEvidence": ["p-34fc9c268e6e9a8268a08fb5", "p-748e7a6d97d07f8428ee9b87"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-748e7a6d97d07f8428ee9b87",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34fc9c268e6e9a8268a08fb5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-825e69065c58db1905037a48",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Coordination-journal rule of art. V.4-31 limited to compressed-air caisson work (art. V.4-26).",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-0800be5b-b37a-4cf1-9494-1c2f9e40c194",
+      "inputSha256": "d382bf4c7210910247f1cf3df269e2ec9dc3bcbfea95219c4819ce178a232027",
+      "outputSha256": "ea44eff6ef771450f42b3da5c8dea6b90f4fed7bde32b3eb6c46563a8281ec82",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/limitations/3",
+          "explanation": "[Opus run-lr5-opus-w5-abe9-fin-a f1] The limitation states that prior notification concerns deliberate use of biological agents and not typical construction work. Codex art. VII.1-18 (as replaced by the royal decree of 6 October 2024, in force 31 October 2024) obliges an employer whose risk analysis shows that the activity involves no deliberate intention to work with biological agents but may involve unintentional exposure (indicative list incl. waste processing and waste-water treatment installations) to apply arts. VII.1-10 to VII.1-13, VII.1-15 to VII.1-17 and VII.1-33 to VII.1-81 - which includes the notifications of arts. VII.1-77 to VII.1-80 - unless the risk assessment shows this is not necessary. The record neither cites nor reflects this scope provision and its risk-assessment exception, and its applicability statement contradicts the text.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Cite art. VII.1-18 (passage of art. VII.1-18 in wellbeing-at-work-code-2017). Replace the 'deliberate use, not typical construction work' sentence by: art. VII.1-18 applies arts. VII.1-33 to VII.1-81, including the notification and its renewal, also to activities with possible unintentional exposure unless the employer's risk assessment shows it is not necessary; how a notification of 'first use' applies to unintentional exposure is not settled by the text and is left unknown. Add the risk-assessment exception to /exceptions and a negative scenario (group 1 only, art. VII.1-17).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed: art. VII.1-18 (KB 2024-10-06/03, in force 31 October 2024) applies arts. VII.1-33 to VII.1-81 to activities with possible unintentional exposure unless the risk assessment shows it is not necessary. Added that exception, replaced the deliberate-use-only limitation, kept the application of a first-use notification to unintentional exposure as unknown and added the group 1 scenario (art. VII.1-17).",
+          "resolutionEvidence": ["p-edf28d32bf0df7f72e2dab72", "p-ee077b1b70ee34f7e9520e45"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2fcae9958bcfc8e2d636f7c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-edf28d32bf0df7f72e2dab72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee077b1b70ee34f7e9520e45",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Scope corrected by art. VII.1-18 (unintentional exposure, unless the risk assessment shows it is not necessary); group 1 scenario added.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-a70cddcd-ba21-47a9-944f-627c4af862df",
+      "inputSha256": "dabcbcc4f4b4ed600aa591444828d20d9c946e3330641cafa47f33db0482f019",
+      "outputSha256": "fae3f27cd16137f2c3c565c8a191cc9b258e5247e15410622f3fc25ff39f0424",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-lr5-opus-w5-abe9-fin-a f1] Art. VII.1-76 lies in the range VII.1-33 to VII.1-81 that art. VII.1-18 (in force 31 October 2024) applies to activities without deliberate use but with possible unintentional exposure 'tenzij uit de risicobeoordeling blijkt dat dit niet noodzakelijk is'. For such activities - the typical construction case - the immediate notice duty therefore applies unless the risk assessment shows it is not necessary; art. VII.1-17 also limits group 1 exposure without identifiable risk to good safety and hygiene practice. The record states the duty for every employer within art. VII.1-1 with an empty exceptions array, so a reader cannot see the risk-assessment derogation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Cite art. VII.1-18 and add as exception: for activities that do not involve deliberate work with biological agents but may involve unintentional exposure, art. VII.1-76 applies unless the employer's risk assessment shows it is not necessary (art. VII.1-18). Mention art. VII.1-17 (group 1 without identifiable risk) as a non-triggering scenario.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed: art. VII.1-76 lies within arts. VII.1-33 to VII.1-81 that art. VII.1-18 (in force 31 October 2024) applies to activities with possible unintentional exposure unless the risk assessment shows it is not necessary. Added that exception; art. VII.1-17 noted in a limitation, its effect on art. VII.1-76 left unknown.",
+          "resolutionEvidence": ["p-edf28d32bf0df7f72e2dab72", "p-ee077b1b70ee34f7e9520e45"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e70a1865380e215119dee0af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-edf28d32bf0df7f72e2dab72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee077b1b70ee34f7e9520e45",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Added the art. VII.1-18 risk-assessment exception for unintentional exposure.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-584fa5af-a224-4f07-93e1-a39a45d8087f",
+      "inputSha256": "cacc8bf1578c5b9fd2ea2c9ff616130c6c7135e60f7bd67a4c12c441134131d8",
+      "outputSha256": "ffd8a99bc82a3c38a088ee7db43b157870140dd2876a87cec46a6b9069019f3f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w5-abe9-fin-a f1] Codex book II title 2 was restructured by the royal decree of 26 March 2024 (KB 2024-03-26/08, art. 1), in force 1 July 2024, i.e. after the 20 June 2024 entry into force of the 12 May 2024 wording of art. II.2-3 relied on. In the consolidated Codex the new title distinguishes a small common internal service, for which one of the employers only notifies the creation to the general directorate HUA as soon as possible with a list of employers (art. II.2-5), and a large one, for which the responsible employer acting for the group files an application for authorisation with HUA on the FPS form with the documents listed in art. II.2-10, section 2 (arts. II.2-9 to II.2-13). Art. II.2-3 is still displayed but sits outside the new chapter structure, and whether it survived the replacement of the title is not established. The record presents a single application duty for every common internal service by an unspecified 'applicant', omits the small/large distinction and the notification route, and states that the procedure articles were not re-read.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Supersede with atomic records based on the current title II.2: (a) art. II.2-10 - the responsible employer for a group meeting a criterion of art. II.2-1, 1 (more than ten employers, more than 2000 workers or own medical-supervision department) files the application for a large common internal service with HUA on the FPS form, with the documents of section 2; (b) art. II.2-5 - for a small common internal service one of the employers notifies HUA of its creation as soon as possible with a current list of employers. Record the status of art. II.2-3 after 1 July 2024 as unknown, citing the KB 2024-03-26/08 markers, and archive that decree.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Confirmed that the consolidated title II.2 is restructured from 1 July 2024 (KB 2024-03-26/08 markers). Not superseded: the consolidated Codex still shows art. II.2-3 in its 12 May 2024 wording, and the 26 March 2024 decree is not archived, so its status cannot be shown. The record now names the responsible employer of a large service (arts. II.2-9, II.2-10) as applicant, adds the notification-only route for a small service (art. II.2-5) as an exception, cites the current articles, records the II.2-3/II.2-10 relation as unknown and points to lk-d5c8df29-9f47-4fa2-b8a2-80bd7153d527 for the current procedure.",
+          "resolutionEvidence": [
+            "p-8647453ddc771bdab898e1b9",
+            "p-4ac301ea67946bf09c997a19",
+            "p-0316f9bfcfcf57a498a7b09f",
+            "p-6feae6c64c281cf6426a2ea8",
+            "p-e4f88de8c78c2ea7342936c2",
+            "p-2a7609ac4c0ff3053431146d"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus run-lr5-opus-w5-abe9-fin-b f1] Since 1 July 2024 the royal decree of 26 March 2024 (KB 2024-03-26/08, art. 1) restructured Codex book II, title 2: a small common internal service is set up by a notification by one of the employers (art. II.2-5), not by an application, and only a large common internal service needs the Minister's permission on an application filed by the responsible employer (arts. II.2-9 and II.2-10, which already require the FPS Employment form). Art. II.2-3, as replaced on 20 June 2024, still sits in the consolidated text under a repealed chapter heading. The record presents II.2-3 as the general procedure for every common internal service and leaves the applicant unidentified, which misstates the current procedure for small services.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Keep the II.2-3 text but add, from consolidated arts. II.2-1, II.2-2, II.2-5, II.2-9 and II.2-10 (version from 1 July 2024): the distinction between small and large common internal services; that small services are set up by notification without an application; that the application with the form is filed by the responsible employer for a large service; and that the relation between II.2-3 and II.2-10 is not settled by the text (record as unknown, not as a rule).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Applied as proposed: II.2-3 text kept, small/large distinction, notification route for small services (exception), responsible employer of a large service as applicant, relation between II.2-3 and II.2-10 recorded as unknown.",
+          "resolutionEvidence": [
+            "p-8647453ddc771bdab898e1b9",
+            "p-4ac301ea67946bf09c997a19",
+            "p-0316f9bfcfcf57a498a7b09f",
+            "p-6feae6c64c281cf6426a2ea8",
+            "p-e4f88de8c78c2ea7342936c2",
+            "p-2a7609ac4c0ff3053431146d"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-34728f89d676e9fd1969eb7e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8647453ddc771bdab898e1b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ac301ea67946bf09c997a19",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0316f9bfcfcf57a498a7b09f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6feae6c64c281cf6426a2ea8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e4f88de8c78c2ea7342936c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a7609ac4c0ff3053431146d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8830999138076d0b85675dd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Restated with the title II.2 structure from 1 July 2024: responsible employer of a large service as applicant, notification-only route for small services, II.2-3/II.2-10 relation unknown.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-4f171887-890d-4694-9aad-91f296aa6168",
+      "inputSha256": "cbf4d2bd62e7d02874440e3d1a80ee115cea13d7bbf1cb6cdbf4bd07c0e14b44",
+      "outputSha256": "d0d73af4f69f9fd610bf6e79a5d59cf29fdcfa57b1ab07c0ce0db35ae68db08a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus run-lr5-opus-w5-abe9-fin-a f1] Under art. VI.4-1 (as amended 22 December 2025) the applicant and the 'sloop- of verwijderingswerkzaamheden' concerned are those where important quantities of asbestos may be released (art. 6bis of the Act); the actor speaks of demolition or asbestos-removal work generally.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Qualify the actor: an undertaking applying for accreditation to carry out demolition or removal work in which important quantities of asbestos may be released (art. VI.4-1, 1 and 2, art. 6bis Act).",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Actor now qualified by art. VI.4-1, 1 and 2: work of art. 6bis of the Act, demolition or removal work in which important quantities of asbestos may be released.",
+          "resolutionEvidence": ["p-8662a5687d6e965715d351ce"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-lr5-opus-w5-abe9-fin-b f1] Consolidated Codex art. VI.4-13, para. 2, second sentence (as amended by art. 51 of the royal decree of 19 December 2025, in force 22 December 2025) says that with a renewal application the documents referred to in art. VI.4-5, para. 1 need not be attached again where they have not changed. The record states without exception that a renewal applicant files the application with its supporting documents, so it overstates the renewal duty that the same chapter relieves.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add an exception: for a renewal, the documents of art. VI.4-5, para. 1 need not be attached again where no change has occurred in them (Codex art. VI.4-13, para. 2, second paragraph, version from 22 December 2025). Note in limitations that art. VI.4-13, para. 2 sets the renewal deadline (at the latest six months before expiry, otherwise the accreditation lapses), modelled elsewhere or as a separate record.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed in consolidated art. VI.4-13, paragraph 2, second paragraph (reference changed to art. VI.4-5, paragraph 1 by art. 51 of the archived royal decree of 19 December 2025, in force 22 December 2025): added the exception for unchanged documents on renewal; the six-month renewal deadline is noted in a limitation as not modelled.",
+          "resolutionEvidence": [
+            "p-faa609bd6e87ac040d9373a1",
+            "p-3b06ca722c66054e4b4eca98",
+            "p-045c78685d1a0fd3205db4b9"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus run-lr5-opus-w5-abe9-fin-b f2] The royal decree of 19 December 2025 rewrote the surrounding accreditation procedure (arts. VI.4-1 to VI.4-13, sections renamed, art. VI.4-6 first paragraph repealed, art. VI.4-10 repealed); the record only mentions its art. 44 marker. The consolidated text of these articles was read and should be cited as context.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Mention that the 19 December 2025 decree (in force 22 December 2025) amended arts. VI.4-1 to VI.4-13 as shown in the consolidated Codex, and that the applicant is defined in art. VI.4-1, 1 deg.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The 19 December 2025 decree is in fact archived (asbestos-codex-amendment-royal-decree-2025-12-19); its arts. 44, 51 and 64 are now cited, the wrong not-archived statement is corrected, and the other amendments to arts. VI.4-1 to VI.4-13 are noted as not modelled.",
+          "resolutionEvidence": [
+            "p-a43792f916423326cfcca3d4",
+            "p-3b06ca722c66054e4b4eca98",
+            "p-045c78685d1a0fd3205db4b9"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-45a98a69b63c4a1f4588852e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-faa609bd6e87ac040d9373a1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8662a5687d6e965715d351ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a43792f916423326cfcca3d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b06ca722c66054e4b4eca98",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-045c78685d1a0fd3205db4b9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Added the VI.4-13 paragraph 2 renewal relief; actor qualified; 19 December 2025 decree (archived) cited.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-e54bfca3-43e4-4bb4-af28-72cb30143add",
+      "inputSha256": "a87c2238e9ff4e9c743c76b05b7d0b754dd665e53b87ec6967f843f7f720cb72",
+      "outputSha256": "97fd52d3fb839d4989391eb8dcddf5e349d385ecaa0e937dd1b6af88cb0602c4",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w5-abe9-fin-a f1] Points 3.2 and 8 of annex III.2-1 (unprotected circuits, signalling) are conditions that old installations may meet by way of derogation from art. III.2-6 (art. III.2-7), and art. III.2-8 excludes installations outside the AREI scope; the action states them as general employer duties, though the third condition gives the derogation context. The currency note also says force on 8 December 2026 was not verified.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e9"],
+          "proposedCorrection": "In the action, say the annex III.2-1 points apply to old installations relying on the art. III.2-7 derogation, and mention the art. III.2-8 exclusion.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Resolved by the split: successor lk-4bf19b2c-17bd-4482-acf2-7d660562f5a1 states the annex III.2-1 changes only for old installations relying on art. III.2-7, with the art. III.2-2 definition and the art. III.2-8 exclusion; currency note updated to 15 December 2026.",
+          "resolutionEvidence": [
+            "p-836c0a8d1e1b64423ffe9e7c",
+            "p-5396b2eb7edf86e8e07e5f7d",
+            "p-578b14f1501bd12570d144d9",
+            "p-fb93acbb30197f540d3f5ed9"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus run-lr5-opus-w5-abe9-fin-b f1] The changes to annex III.2-1 (points 1, 3.2 and 8) are conditions that only old electrical installations may meet instead of the AREI, by way of derogation from art. III.2-6 (art. III.2-7). Art. III.2-2, para. 1, 2 deg. defines an old installation as one whose execution on site started at the latest on 1 October 1981 or 1 January 1983. Art. III.2-8 also excludes installations outside the AREI scope. The action states signalling under AREI chapter 9.4 and the overcurrent-protection rule as general employer duties for every installation, which overgeneralises them; condition 3 mentions the derogation but leaves the action unqualified.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e9"],
+          "proposedCorrection": "State that annex III.2-1, as amended, sets the conditions that old installations (art. III.2-2, para. 1, 2 deg.: execution started by 1 October 1981 or 1 January 1983) may meet instead of the AREI (art. III.2-7), excluding installations outside the AREI scope (art. III.2-8).",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Successor lk-4bf19b2c-17bd-4482-acf2-7d660562f5a1 limits art. 94 to old installations (art. III.2-2, paragraph 1, 2: execution started by 1 October 1981 or 1 January 1983) using the art. III.2-7 derogation and excludes installations outside the AREI scope (art. III.2-8).",
+          "resolutionEvidence": [
+            "p-836c0a8d1e1b64423ffe9e7c",
+            "p-5396b2eb7edf86e8e07e5f7d",
+            "p-578b14f1501bd12570d144d9",
+            "p-fb93acbb30197f540d3f5ed9"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w5-abe9-fin-b f2] The record joins two amendments with different scopes and actors: art. 94 (annex III.2-1, an optional alternative regime for old installations) and art. 95 (annex III.2-2, minimum contents of the installation file that every employer keeps under art. III.2-21). They cannot be applied as one rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e4"],
+          "proposedCorrection": "Split into two records: (a) art. 94 of the royal decree of 12 May 2024, annex III.2-1 for old installations; (b) art. 95, annex III.2-2 point 1, diagrams and plans in the employer's file by start date of execution (from 1 June 2020 current AREI, before that former AREI arts. 16 and 17).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-4bf19b2c-17bd-4482-acf2-7d660562f5a1 (art. 94, annex III.2-1, old installations) and lk-8f89a00d-30e1-4d2f-bdba-1ee8211683ed (art. 95, annex III.2-2, point 1, diagrams and plans in the file of art. III.2-21); original kept as history with lifecycle SPLIT.",
+          "resolutionEvidence": [
+            "p-836c0a8d1e1b64423ffe9e7c",
+            "p-30f7356d67018811d068dd22",
+            "p-643bc074ef6a1d9757888c7c"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-836c0a8d1e1b64423ffe9e7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30f7356d67018811d068dd22",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5396b2eb7edf86e8e07e5f7d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-578b14f1501bd12570d144d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb93acbb30197f540d3f5ed9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-643bc074ef6a1d9757888c7c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Split into lk-4bf19b2c-17bd-4482-acf2-7d660562f5a1 (art. 94) and lk-8f89a00d-30e1-4d2f-bdba-1ee8211683ed (art. 95); original kept as history with lifecycle SPLIT and a dated limitation.",
+      "changeKind": "NON_MATERIAL",
+      "successorIds": [
+        "lk-4bf19b2c-17bd-4482-acf2-7d660562f5a1",
+        "lk-8f89a00d-30e1-4d2f-bdba-1ee8211683ed"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 10.3,
+      "detail": "exit 0; 7333 propositions; version-status warnings only, none on assigned or new propositions"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.2,
+      "detail": "7333 records, 840 edges: 0 errors, 13 warnings (none on assigned or new propositions), 0 cycles; register 0 errors"
+    }
+  ],
+  "effort": {
+    "toolCalls": 48
+  }
+}

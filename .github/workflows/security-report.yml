@@ -1,0 +1,57 @@
+name: Security report
+
+on:
+  workflow_run:
+    workflows: [CodeQL]
+    branches: [main]
+    types: [completed]
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/security-report.yml'
+      - '.github/scripts/security-report.py'
+
+permissions: {}
+
+jobs:
+  test:
+    name: Test security reporting
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 .github/scripts/security-report.py --self-test
+
+  report:
+    name: Read-only CodeQL alert snapshot
+    # Never check out a triggering PR, run its code or consume its artifacts.
+    if: >-
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
+      (github.event_name == 'workflow_run' &&
+       github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.head_branch == 'main' &&
+       github.event.workflow_run.head_repository.full_name == github.repository &&
+       contains(fromJSON('["push","schedule","workflow_dispatch"]'), github.event.workflow_run.event))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      security-events: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - run: python3 .github/scripts/security-report.py --self-test
+      - name: Report aggregate alert metrics
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_RUN_ID: ${{ github.event.workflow_run.id }}
+          SOURCE_SCAN_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: python3 .github/scripts/security-report.py

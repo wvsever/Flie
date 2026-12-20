@@ -1,0 +1,570 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-5a0b26824af4b6f718af2bd5",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w23-5a0b-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "e9b324ab89cad8bcb3559ea23e373fbc723cd4fe",
+  "startedAt": "2026-12-17T00:30:30Z",
+  "completedAt": "2026-12-17T00:38:45Z",
+  "assigned": [
+    "lk-a630c5e1-d1a6-4e09-a7c3-0529b8e4f61d",
+    "lk-a690eb3d-f06d-43e8-841a-7b6c293ed1af",
+    "lk-a908c15e-76da-4c3b-82a9-1f5e07d8b632",
+    "lk-ae5099d6-55a1-4f04-b284-3d240b38b19d",
+    "lk-afe34239-0d12-42db-ba41-5d4e4e117c63",
+    "lk-b2ea670d-8a72-4d3e-9b01-fc6475a18e32"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; only an ENDS_SOON warning for lk-afe34239 (art. 1.1.1 version ending 31 December 2026, identical 2027 wording noted)"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "exit 0"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w23/stage-imp/run-lr5-opus-w23-5a0b-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  },
+  "items": [
+    {
+      "propositionId": "lk-a630c5e1-d1a6-4e09-a7c3-0529b8e4f61d",
+      "inputSha256": "c934ff5ff9dee0983f9f87482109a993d3f79cdc8b05a631fe8830b348395304",
+      "outputSha256": "637233e3f11ff5e53ce3acde6ae93f867a41f41273ffc0ec51b9d24220b48d54",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f1] The record only says to verify present scheme availability. Binding art. 7.15.2, § 1 (version from 1 January 2026) limits the interest subsidy of arts. 7.15.1-7.15.5 to natural persons who become new owners of non-energy-efficient homes or apartments acquired by authentic deed from 1 January 2021 up to and including 31 December 2024. No new subsidy can arise from later acquisitions; the transitional rule only matters for running subsidies on main credits applied for from 1 January 2023.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation and title wording: historical/closed scheme, acquisitions 1 January 2021 - 31 December 2024 only (art. 7.15.2, § 1); the transitional rule governs the discount-rate calculation (art. 7.15.4, second paragraph: 3.5/3/2.5/2% by targeted label A/B/C/D) for running subsidies where the main-credit application was submitted from 1 January 2023; the earlier wording for older applications is not archived and stays unknown.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added the closed scheme period of art. 7.15.2, § 1 (acquisitions by authentic deed from 1 January 2021 up to and including 31 December 2024) as a condition with quoted evidence, the discount percentages of art. 7.15.4 as quantities, and a limitation that the pre-2023 wording is not archived (unknown).",
+          "resolutionEvidence": ["e4", "e2", "p-6eba81b569cfe9050f394056"]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus a f2] Applicants for principal loans do not apply art. 7.15.4; the rule determines which wording VEKA uses to calculate and pay the interest subsidy (art. 7.15.4, last paragraph). The beneficiaries are the new owners who took the renovation credit.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Actor: VEKA (calculating the interest subsidy); affected party: borrowers/new owners whose main-credit application was submitted from 1 January 2023.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Actor is now VEKA, which grants and pays the interest subsidy (art. 7.15.4, last paragraph); the new owners are named as affected persons.",
+          "resolutionEvidence": ["e3"]
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus b f1] Art. 12.3.35 is a transitional application rule: it fixes which version of art. 7.15.4, second paragraph (the interest-subsidy calculation with label-dependent discount percentages, applied by VEKA under art. 7.15.4, last paragraph) governs a file. It imposes nothing on applicants; actor \"Applicants for principal loans\" and action \"Apply the amended second paragraph\" misstate the duty holder and modality.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Restate as: the version of art. 7.15.4, second paragraph, as replaced by the BVR of 8 July 2022 (rentesubsidie = paid interest x discount percentage 3.5/3/2.5/2 % for targeted label A/B/C/D divided by the initial loan rate) applies to files whose principal credit (hoofdkrediet) was applied for from 1 January 2023; earlier files keep the previous wording, which is not archived (unknown). Actor: VEKA (grant and payment) / affected interest-subsidy beneficiaries.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Actor and action restated: the transitional rule fixes which wording of art. 7.15.4, second paragraph, VEKA applies to files whose principal-credit application is submitted from 1 January 2023; no duty on applicants.",
+          "resolutionEvidence": ["e1", "e2", "e3", "p-4a44814030a1243a693dce52"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[Opus b f2] The record does not state the period of the underlying scheme. Art. 7.15.2, § 1 (version from 1 January 2026) limits the interest subsidy to natural persons who acquire a non-energy-efficient home or apartment by authentic deed from 1 January 2021 to 31 December 2024; new acquisitions no longer qualify, so the transitional rule only concerns existing files. \"Verify present scheme availability\" leaves an answer that the archived text gives.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add: scheme closed for acquisitions after 31 December 2024 (art. 7.15.2, § 1); the rule only affects running subsidies for principal credits applied for from 1 January 2023; no new applications for new acquisitions.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same as a/f1: art. 7.15.2, § 1 acquisition window added as condition; no new subsidy for later acquisitions.",
+          "resolutionEvidence": ["e4", "p-6eba81b569cfe9050f394056"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a5a6e61e9528422c5078a8e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a44814030a1243a693dce52",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6eba81b569cfe9050f394056",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Earlier wording of Energiebesluit art. 7.15.4, second paragraph (before the decree of 8 July 2022), not archived",
+        "Flemish government decree of 8 July 2022 (amending act), not archived as a separate text"
+      ],
+      "notes": "All findings verified against the archived Energiebesluit/Energy Decree texts and resolved; no split, no future (2027) version of the cited articles in the archive."
+    },
+    {
+      "propositionId": "lk-a690eb3d-f06d-43e8-841a-7b6c293ed1af",
+      "inputSha256": "24883ab7d8de753ffab7e6895ad1cdafdfa461a8d0c63ee63787ddc1690d45e7",
+      "outputSha256": "3ef3a6b0a16e0c01968aef3f896cc530579409fa6517364364c6de1d4f4e5ad7",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f1] The conditions leave out the scope of the EPB chapter. Binding Energiebesluit art. 9.1.1 (version 1285873, archived) limits the chapter to buildings in which energy is used to reach a specific indoor temperature and for which an urban-planning permit is applied for or a notification is made. Non-industrial buildings in which people live, work and so on, and buildings whose climatisation is unknown at application, are always treated as climatised (art. 9.1.1). Unconditioned storage rooms fall outside only under art. 9.1.3. The limitation wrongly says that the heated/cooled condition rests on VEKA EPB-pedia guidance and the unarchived ministerial decision, and is not established by binding text.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the condition: the building falls within the EPB chapter scope of art. 9.1.1 (energy used for a specific indoor temperature, permit application or notification), with the art. 9.1.1 presumption of climatisation and the art. 9.1.3 storage-room rule, citing art. 9.1.1. Keep the VEKA aggregation reading as guidance only and the exact 1,000 m2 gap as unresolved.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added the binding EPB chapter scope of art. 9.1.1 (climatised building, permit application or notification, presumption of climatisation for buildings where people live, work etc. and for unknown climatisation) as a condition and the art. 9.1.3 storage-room rule as an exception; limitation no longer attributes the scope to VEKA guidance.",
+          "resolutionEvidence": [
+            "e3",
+            "e4",
+            "e5",
+            "p-16488804c1df152158ee3dab",
+            "p-52b3e017a2290864ebecda93"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f2] The VEKA EPB-pedia reading about adding up the floor areas of several buildings in one application is guidance. It should be labelled as guidance, not as a scope condition. Evidence e2 (general study below 1,000 m2) is attached to the actor, action and timing, but it supports only the gap note.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Mark the aggregation point as agency guidance (not law). Cite e2 only in the limitation on the general feasibility study.",
+          "resolutionNote": "Aggregation reading labelled as VEKA guidance, not law; e2 (general study below 1,000 m2) removed from actor, action and timing and cited only in the threshold quantity.",
+          "resolutionEvidence": ["e2"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f1] The EPB chapter applies only to buildings where energy is used to reach a specific indoor temperature and for which a permit for urban-planning acts is applied for or a notification is made (Energiebesluit art. 9.1.1, version from 23 February 2017); buildings where people live, work etc., other than industrial buildings and non-residential farm buildings, are always deemed klimatiseerd. The record omits this binding scope condition and instead attributes the heated/cooled condition to VEKA EPB-pedia guidance, telling users to verify it elsewhere; guidance leads the scope while the binding text is archived.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add condition: building within art. 9.1.1 scope (klimatiseerd / deemed klimatiseerd; permit application or notification); cite art. 9.1.1 as evidence. Keep the EPB-pedia aggregation statement as guidance only, explicitly not law, or remove it.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Same as a/f1: art. 9.1.1 scope condition and art. 9.1.3 exception added with quoted evidence.",
+          "resolutionEvidence": ["e3", "e4", "e5", "p-16488804c1df152158ee3dab"]
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus b f2] The limitation points to a ministerial decision of 11 January 2008, annex I, which is not archived; the archived ministerial decree of 28 December 2018, arts. 68/1 to 68/3 (from 2020/2021) governs the technologies to study (annex 18/1, not acquired), the VEKA web reporting form and a three-year retention duty. Evidence e2 (general study below 1,000 m2) is a separate rule but is attached to actor, action and timing.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace the 2008 reference with ministerial decree of 28 December 2018 arts. 68/1-68/3 (annex 18/1 unknown); restrict e2 to a limitation or a separate record.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Replaced the unarchived 2008 ministerial decision reference with the archived ministerial decree of 28 December 2018, art. 68/1 (technologies of annex 18/1, not archived: unknown) and art. 68/3 (web reporting form; three-year retention noted in a limitation as a separate rule); e2 restricted to the threshold note.",
+          "resolutionEvidence": [
+            "e6",
+            "e7",
+            "p-5189acd03c0c08484d7c4722",
+            "p-9b93ebcec5348a2418917912"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-66f868e1908a9c0c3965d05c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16488804c1df152158ee3dab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-52b3e017a2290864ebecda93",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5189acd03c0c08484d7c4722",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b93ebcec5348a2418917912",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Annexes 18/1 and 18/2 to the ministerial decree of 28 December 2018, not acquired",
+        "Ministerial decision of 11 January 2008, not archived"
+      ],
+      "notes": "All findings verified against the archived Energiebesluit/Energy Decree texts and resolved; no split, no future (2027) version of the cited articles in the archive."
+    },
+    {
+      "propositionId": "lk-a908c15e-76da-4c3b-82a9-1f5e07d8b632",
+      "inputSha256": "3b3f56156db4e2ebca53b0bccebdea84ff99d578f7959bb30ad7e84f9111ee71",
+      "outputSha256": "0f10f880f80cec675302317e4096dec1bb3b690003f0a4719123657394543729",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] The exceptions array is empty, but the cited § 4 itself contains a derogation. For installations put into service in 2021, the complete application could be filed up to fifteen months after commissioning, not nine (§ 4, last paragraph). For those installations, the date of the first complete application, not the commissioning date, sets the premium amount and conditions (§ 4, sixth paragraph).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the exception: for installations commissioned in 2021, the deadline is 15 months after commissioning (art. 7.14.1, § 4, last paragraph), with the premium year set by the first complete application date.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added both 2021 derogations of art. 7.14.1, § 4 as exceptions: fifteen-month deadline for installations commissioned in 2021 (last paragraph) and premium year set by the first full application date (the paragraph derogating from the fifth). Reviewer b's paragraph numbering (seventh/eighth) does not match the text, which calls the premium-year rule 'het vijfde lid'; the record cites 'last paragraph'.",
+          "resolutionEvidence": ["e6", "e7", "p-cea9718b9d51d70189c5fb6a"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f2] The third mandatory attachment in the same paragraph is left out: the electrotechnical installer's declaration on honour on battery type, usable capacity, investment cost, hybrid inverter cost and the two-way communication interface. The limitation defers attachments that are in the cited passage. The scheme period should be stated explicitly: premium granted up to and including 31 March 2023 (§ 1); no new applications are possible.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the third attachment and state that the scheme closed (premiums up to and including 31 March 2023); the deadlines have lapsed.",
+          "resolutionNote": "Third attachment (installer declaration on honour) added with its own quotation; closing date 31 March 2023 stated as timing with evidence from § 1.",
+          "resolutionEvidence": ["e5", "e8"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] Art. 7.14.1, § 4, last paragraph derogates from the first paragraph: for installations commissioned in 2021 the full application may be submitted up to fifteen months after commissioning. The record gives only the nine-month deadline and lists no exception.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add exception: installations commissioned in 2021 - deadline fifteen months after commissioning (§ 4, eighth paragraph); also note § 4, seventh paragraph (2021 installations: premium amount set by date of first full application).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same as a/f1: fifteen-month 2021 derogation and the premium-year rule added as exceptions.",
+          "resolutionEvidence": ["e6", "e7"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus b f2] State the period expressly: § 1 grants the premium only until 31 March 2023, only to natural persons (including traders and self-employed) owning or leasing a decentralised production installation; no new applications are possible. The condition also names the electrical inspection certificate (§ 4, 2°) and omits the installer sworn statement (3°), neither of which is quoted in evidence.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Quote § 1 last sentence and § 4, second paragraph, 2° and 3°; state closed scheme.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Quoted § 1 closing sentence and applicant categories, and § 4, second paragraph, 2° and 3°; closed scheme stated.",
+          "resolutionEvidence": ["e4", "e5", "e8", "e9", "p-c381791c9aef7f416c1ded18"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cea9718b9d51d70189c5fb6a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c381791c9aef7f416c1ded18",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "All findings verified against the archived Energiebesluit/Energy Decree texts and resolved; no split, no future (2027) version of the cited articles in the archive."
+    },
+    {
+      "propositionId": "lk-ae5099d6-55a1-4f04-b284-3d240b38b19d",
+      "inputSha256": "77f647b3c81cd36709313a95154898bc6df3624369a98f08888a044d31459480",
+      "outputSha256": "bead8aceff5c83a14e6df48bcf585e39d2eb866ea7f53608a5853d8cc1e58bc0",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] The same article has a derogation (second paragraph). Where an association of co-owners (VME) exists for the building, the loan to individual borrowers under art. 7.9.2/0/8, first paragraph, 2° and 5° is granted on the basis of the quotations or bills of quantities in the VME general-meeting minutes that back the financing of works on the common parts, not on documents the borrower presents. The record states the borrower-presented basis without condition.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the exception: if a VME has been set up, the loan to the individual borrowers under art. 7.9.2/0/8, first paragraph, 2° and 5°, rests on the quotations/bills of quantities in the VME general-meeting minutes; without a VME, the main rule applies. Note that the text says \"In afwijking van het tweede lid\" while it apparently derogates from the first paragraph; quote it as written.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added the association-of-co-owners derogation for borrowers under art. 7.9.2/0/8, first paragraph, 2° and 5° as an exception, quoted as written ('In afwijking van het tweede lid') with a note on the apparent cross-reference slip.",
+          "resolutionEvidence": ["e2", "p-9618b334e0927385f9876041"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f2] The quotations must be dated at most six months (twelve months for a VME under 8°) before the loan application, and a quotation can support a loan only once (third paragraph). If these are not split into their own record, they should be referenced, because they limit which documents can serve as the basis.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Reference or add the six/twelve-month age limit and the single-use rule (art. 7.9.2/0/15, third paragraph) as separate atomic records.",
+          "resolutionNote": "Added the six/twelve-month age limit and the single-use rule of the third paragraph as conditions; no separate record exists for that paragraph.",
+          "resolutionEvidence": ["e3"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] Art. 7.9.2/0/15, second paragraph derogates: where an association of co-owners exists for the building, the loan to individual borrowers of art. 7.9.2/0/8, first paragraph, 2° and 5° (works on common parts) is granted on the basis of the quotes or bills of quantities included in the minutes of the general meeting of the association; only without an association do the borrower's own quotes apply. The record states the general rule without this exception.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the exception for borrowers under art. 7.9.2/0/8, first paragraph, 2° and 5° where a VME exists; mention that the age limits of the quotes (6/12 months) and one-use rule in the third paragraph are separate rules, and that applications are possible until 31 July 2032, with restricted categories afterwards (art. 7.9.2/0/14 context).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same as a/f1: co-owners derogation added; application period up to 31 July 2032 (art. 7.9.2/0/14, first paragraph) added as timing; the post-2032 window noted as a separate rule.",
+          "resolutionEvidence": ["e2", "e4", "p-d7afa8c9e794645a045f69bf"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9618b334e0927385f9876041",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7afa8c9e794645a045f69bf",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "All findings verified against the archived Energiebesluit/Energy Decree texts and resolved; no split, no future (2027) version of the cited articles in the archive."
+    },
+    {
+      "propositionId": "lk-afe34239-0d12-42db-ba41-5d4e4e117c63",
+      "inputSha256": "72489a7578cf2ae4343e300f21ed20401874c597be1615ad4b48bc341d1eef6e",
+      "outputSha256": "75e9abc0e34aaf87af1dbf367a6cc366112a1c774ada7199596f7c86a1049224",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus a f1] The actor is given as the building or unit. The third paragraph of art. 9.2.7/3 says that the owner complies, or the erfpachter or opstalhouder where a long lease or building right exists.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Actor: the owner of the small non-residential building or unit, or the erfpachter or opstalhouder where an erfpacht or opstalrecht exists (art. 9.2.7/3, third paragraph).",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Actor corrected to the owner, or the erfpachter or opstalhouder where such a right exists (third paragraph).",
+          "resolutionEvidence": ["e3"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f2] The exceptions array is empty, but the article has (a) an alternative compliance route: small non-residential units may choose to meet, from 1 January 2030, the art. 9.2.6/3 duty for large units (EPC non-residential showing at least label E) (second paragraph); and (b) the demolition exemption under cumulative conditions (demolition permit, notification to VEKA one month in advance, proof of completed demolition within five years) (fourth and fifth paragraphs).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add both exceptions; link the demolition exemption to the existing record lk-c8fc7cc6-3b58-4232-8088-fde52a529511 instead of restating it.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added the art. 9.2.6/3 opt-in alternative and the demolition exemption as exceptions; the demolition exception refers to the detailed record lk-c8fc7cc6-3b58-4232-8088-fde52a529511.",
+          "resolutionEvidence": ["e4", "e5", "e6"]
+        },
+        {
+          "id": "f3",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "explanation": "[Opus a f3] The label table is readable in the archived version, and the record should state it: units in a multi-unit building or in closed construction must reach label D (2030), C (2035) and C (2040); units in open or half-open construction must reach E (2030), D (2035) and C (2040). The limitation that defers the table is not needed.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the label schedule to quantities with e1, aligned to the archived table.",
+          "resolutionNote": "Label schedule added as two quantities (D/C/C for multi-unit or closed construction; E/D/C for open or half-open), with a limitation that the table was read from the flattened extraction.",
+          "resolutionEvidence": ["e2"]
+        },
+        {
+          "id": "f4",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus b f1] The actor is given as the building or unit itself. The third paragraph of art. 9.2.7/3 says the obligation is met by the owner or, where a long lease (erfpacht) or building right (opstal) exists, by the erfpachter or opstalhouder.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Actor: owner; or erfpachter / opstalhouder where such a right exists (art. 9.2.7/3, third paragraph).",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Same as a/f1.",
+          "resolutionEvidence": ["e3"]
+        },
+        {
+          "id": "f5",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f2] Exceptions empty. Art. 9.2.7/3 itself allows small units to opt instead for the large-unit duty of art. 9.2.6/3 (label E from 2030), and exempts units demolished in full under cumulative conditions (demolition permit, notification to VEKA one month before, proof of end of demolition within five years). Art. 9.2.7/0 (from 8 January 2026) applies the art. 9.2.6/3 duties where the owner holds an EPC NR under art. 9.2.6, § 2, and art. 9.2.10 lets an owner use a valid EPC at construction for the duty of art. 9.2.6/3.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the opt-in alternative, the demolition exemption (or link lk-c8fc7cc6-3b58-4232-8088-fde52a529511 by EXCEPTION_TO with digest) and the art. 9.2.7/0 route.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Opt-in, demolition exemption and the art. 9.2.7/0 route (version from 8 January 2026) added as exceptions; art. 9.2.10 explained in a limitation because it covers only the art. 9.2.6/3 duty. No typed relationship added (schema 1.1.0 record); lk-c8fc7cc6 is referenced in the exception text.",
+          "resolutionEvidence": [
+            "e4",
+            "e5",
+            "e7",
+            "p-e487a1c26dd98bcd437093f4",
+            "p-e172165596d972044ecf078b"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "[Opus b f3] The archived table is readable: units in a multi-unit building or closed construction need label D (2030), C (2035), C (2040); units in open or semi-open construction E (2030), D (2035), C (2040). The record states no label values, so the operative requirement is absent.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the label schedule as quantities, with the type-of-construction distinction.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Same as a/f3: label schedule added as quantities.",
+          "resolutionEvidence": ["e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-26c8c70646ccbcfd45e8f678",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-250ccb99a9311fb47c8e0214",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e487a1c26dd98bcd437093f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00fe90f3698c193dcca0fcde",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e172165596d972044ecf078b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7fb04f81bac8b86c5357a5c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "All findings verified against the archived Energiebesluit/Energy Decree texts and resolved; no split, no future (2027) version of the cited articles in the archive."
+    },
+    {
+      "propositionId": "lk-b2ea670d-8a72-4d3e-9b01-fc6475a18e32",
+      "inputSha256": "bc26b22f4e5f81fba01aa7efedbdfb434cc169773c6092257ac3af7be64a16d4",
+      "outputSha256": "6c15f6a1f5db6949d7f55148fce546b9231b25a3f701647b5a54726e6c13648f",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] The record turns a qualifying list into a duty for developers to use a renewable system. Art. 3.1.62, § 3 only lists which renewable systems count as main heating under Energy Decree art. 4.1.16/1. That article, by derogation from arts. 4.1.15-4.1.16, lets the gas distribution network operator connect new large subdivisions, group-housing projects and apartment buildings (permit applied for from 1 January 2021) only where collective heating runs by CHP or in combination with such a renewable system as main heating. A developer can also go without a gas connection. Nothing obliges it to install a listed system.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Reframe as a definition or condition: for the gas-connection restriction of Energy Decree art. 4.1.16/1, a renewable main-heating system qualifies only if it is one of the listed collective systems (collective electric heat pump; external heat delivery with at least 45% renewable heat; collective biomass boiler/stove/building-related qualitative biomass CHP) covering at least 85% of each unit's gross space-heating demand. Actor: gas DSO (connection decision); affected: developers/building clients of projects within art. 3.1.62, §§ 1-2.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Restated as a definition (kind changed to definition): the listed systems qualify as main heating for Energy Decree art. 4.1.16/1, which restricts the gas DSO's connections; no duty on developers. Art. 4.1.16/1 quoted from the archived Energy Decree.",
+          "resolutionEvidence": ["e1", "e6", "p-2fe9eb14015243bfad0b59f3"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f2] The second paragraph of § 3 excludes individual renewable systems under 1° and 3° that do not serve collective heating. The record leaves this out of the exceptions.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the exclusion of individual (non-collective) heat pumps and biomass systems (art. 3.1.62, § 3, second paragraph).",
+          "resolutionNote": "Exclusion of individual heat pumps and biomass systems not serving collective heating added as exception.",
+          "resolutionEvidence": ["e5"]
+        },
+        {
+          "id": "f3",
+          "code": "MODALITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] Art. 3.1.62, § 3 lists which renewable systems qualify (\"komen in aanmerking\") as main heating for Energy Decree art. 4.1.16/1, which restricts the gas DSO: for new large projects applied for from 1 January 2021 it may connect to the gas network only for collective heating by CHP or combined with a renewable main-heating system. Neither text obliges the developer or building client to use one of these systems; the record turns a qualifying definition into an obligation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Restate as a definition/threshold: for Energy Decree art. 4.1.16/1, a renewable main-heating system qualifies only if it is one of the three listed systems covering at least 85% of the gross space-heating demand of each dwelling/unit (external heat at least 45% renewable); consequence: gas connection allowed only in the CHP or renewable-main-heating case.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Same as a/f1.",
+          "resolutionEvidence": ["e1", "e6"]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f2] Scope omitted: only new large subdivisions, group housing projects (art. 3.1.62, § 1) and large apartment buildings (§ 2, thresholds 25/15/5 units by application date) with a permit applied for from 1 January 2021. The exclusion of individual heat pumps and biomass systems not serving collective heating (§ 3, second paragraph) is not listed in exceptions, and the CHP alternative of art. 4.1.16/1 is not mentioned.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the project-size scope (link lk-d1b8049e-b80e-4a65-a17c-92f3d54e6b18 and lk-7f59a4c3-1b3a-4d90-8c72-f69e4a3b51d2), the individual-system exclusion and the CHP alternative.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Project scope from art. 4.1.16/1 (permit applied for from 1 January 2021, complex-project decisions) added as condition with references to the size-criteria records lk-d1b8049e and lk-7f59a4c3; CHP alternative and individual-system exclusion added.",
+          "resolutionEvidence": ["e5", "e6", "e7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-283d6d373497468c1cdc129b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2fe9eb14015243bfad0b59f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78467324d6058a71f30cc091",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5fbe9d7b1a32c3a4e823810d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "All findings verified against the archived Energiebesluit/Energy Decree texts and resolved; no split, no future (2027) version of the cited articles in the archive."
+    }
+  ]
+}

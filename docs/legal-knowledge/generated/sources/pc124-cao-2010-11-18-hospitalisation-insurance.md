@@ -1,0 +1,87 @@
+# PC 124 collective agreement of 18 November 2010 on hospitalisation insurance (102745/CO/124)
+
+[Back to generated index](../README.md)
+
+- Source ID: pc124-cao-2010-11-18-hospitalisation-insurance
+- Authority: CAO
+- Registry status: VERIFIED
+- Extraction: EXTRACTED
+- SHA-256: 942498a23ea369cf55010d85b752abf5d9569711597e3f6c87ae118ac982aca8
+- Recorded effective from: unknown
+- Recorded effective to: unknown
+- Recheck after: not recorded
+
+[Original archived file](../../../../legal-sources/pc124-cao-2010-11-18-hospitalisation-insurance.pdf)
+
+Navigation only. Article and paragraph labels are mechanical candidates, not verified legal interpretation. Read the original, including surrounding provisions and applicable versions.
+
+- PDF line order is Poppler layout extraction, not printed line numbering; columns, footnotes and annexes require visual checking.
+
+| Passage | Article context | Paragraph context | Heading / kind | Original locator |
+|---|---|---|---|---|
+| <a id="p-d5f394cd5dd19bcbb213ddd2"></a>p-d5f394cd5dd19bcbb213ddd2 |  |  | text-range | [PDF page 1, extracted line 1 — PDF page 1, extracted line 21](../../../../legal-sources/pc124-cao-2010-11-18-hospitalisation-insurance.pdf#page=1) |
+| <a id="p-6242ef526bb74fed875ab2bc"></a>p-6242ef526bb74fed875ab2bc | Art. 1 |  | article-candidate | [PDF page 1, extracted line 23 — PDF page 1, extracted line 43](../../../../legal-sources/pc124-cao-2010-11-18-hospitalisation-insurance.pdf#page=1) |
+| <a id="p-1e4fa469a1ea3ad675512843"></a>p-1e4fa469a1ea3ad675512843 | Art. 1 |  | text-range | [PDF page 1, extracted line 44 — PDF page 1, extracted line 55](../../../../legal-sources/pc124-cao-2010-11-18-hospitalisation-insurance.pdf#page=1) |
+| <a id="p-3606c74fff3ba05771debbcd"></a>p-3606c74fff3ba05771debbcd | Art. 2 | §1 | paragraph-candidate | [PDF page 1, extracted line 57 — PDF page 2, extracted line 4](../../../../legal-sources/pc124-cao-2010-11-18-hospitalisation-insurance.pdf#page=1) |
+| <a id="p-2ce1604b903c5443c4d15faf"></a>p-2ce1604b903c5443c4d15faf | Art. 2 | §2 | paragraph-candidate | [PDF page 2, extracted line 6 — PDF page 2, extracted line 11](../../../../legal-sources/pc124-cao-2010-11-18-hospitalisation-insurance.pdf#page=2) |
+| <a id="p-261e3af0cbfea49f53c04115"></a>p-261e3af0cbfea49f53c04115 | Art. 3 |  | article-candidate | [PDF page 2, extracted line 13 — PDF page 2, extracted line 17](../../../../legal-sources/pc124-cao-2010-11-18-hospitalisation-insurance.pdf#page=2) |
+| <a id="p-e650aadbab3b17b4cdd6900a"></a>p-e650aadbab3b17b4cdd6900a | Art. 4 | § 1 | paragraph-candidate | [PDF page 2, extracted line 19 — PDF page 2, extracted line 30](../../../../legal-sources/pc124-cao-2010-11-18-hospitalisation-insurance.pdf#page=2) |
+| <a id="p-ffdafe5d15e69d12e50f105e"></a>p-ffdafe5d15e69d12e50f105e | Art. 4 | § 2 | paragraph-candidate | [PDF page 2, extracted line 31 — PDF page 2, extracted line 36](../../../../legal-sources/pc124-cao-2010-11-18-hospitalisation-insurance.pdf#page=2) |
+| <a id="p-a819d82be11e068f74903228"></a>p-a819d82be11e068f74903228 | Art. 5 | § 1 | paragraph-candidate | [PDF page 2, extracted line 38 — PDF page 2, extracted line 41](../../../../legal-sources/pc124-cao-2010-11-18-hospitalisation-insurance.pdf#page=2) |
+| <a id="p-19ab6d64d7be2a14f623c53a"></a>p-19ab6d64d7be2a14f623c53a | Art. 5 | § 2 | paragraph-candidate | [PDF page 2, extracted line 43 — PDF page 2, extracted line 45](../../../../legal-sources/pc124-cao-2010-11-18-hospitalisation-insurance.pdf#page=2) |
+| <a id="p-94edec334e1d3dd320d1da3e"></a>p-94edec334e1d3dd320d1da3e | Art. 5 | § 3 | paragraph-candidate | [PDF page 2, extracted line 47 — PDF page 2, extracted line 53](../../../../legal-sources/pc124-cao-2010-11-18-hospitalisation-insurance.pdf#page=2) |
+| <a id="p-df0a76bba795a801335a4bca"></a>p-df0a76bba795a801335a4bca | Art. 5 | § 4 | paragraph-candidate | [PDF page 2, extracted line 55 — PDF page 3, extracted line 15](../../../../legal-sources/pc124-cao-2010-11-18-hospitalisation-insurance.pdf#page=2) |
+| <a id="p-0ca51e93d39148999f22f6e5"></a>p-0ca51e93d39148999f22f6e5 | Art. 6 | § 1 | paragraph-candidate | [PDF page 3, extracted line 17 — PDF page 3, extracted line 22](../../../../legal-sources/pc124-cao-2010-11-18-hospitalisation-insurance.pdf#page=3) |
+| <a id="p-7b9f2b98d1021c7b01c1417d"></a>p-7b9f2b98d1021c7b01c1417d | Art. 6 | § 2 | paragraph-candidate | [PDF page 3, extracted line 23 — PDF page 3, extracted line 26](../../../../legal-sources/pc124-cao-2010-11-18-hospitalisation-insurance.pdf#page=3) |
+| <a id="p-3cb8c54eb042a81559bbcf2c"></a>p-3cb8c54eb042a81559bbcf2c | Art. 1 |  | article-candidate | [PDF page 3, extracted line 27 — PDF page 3, extracted line 44](../../../../legal-sources/pc124-cao-2010-11-18-hospitalisation-insurance.pdf#page=3) |
+| <a id="p-723358be8f95289383d49673"></a>p-723358be8f95289383d49673 | Art. 7 |  | article-candidate | [PDF page 3, extracted line 46 — PDF page 4, extracted line 1](../../../../legal-sources/pc124-cao-2010-11-18-hospitalisation-insurance.pdf#page=3) |
+| <a id="p-4717917d967fdd8fc4af9331"></a>p-4717917d967fdd8fc4af9331 | Art. 8 |  | article-candidate | [PDF page 4, extracted line 3 — PDF page 5, extracted line 18](../../../../legal-sources/pc124-cao-2010-11-18-hospitalisation-insurance.pdf#page=4) |
+| <a id="p-47aa73d1c36c80e686efd16b"></a>p-47aa73d1c36c80e686efd16b | Art. 8 |  | text-range | [PDF page 5, extracted line 23 — PDF page 6, extracted line 31](../../../../legal-sources/pc124-cao-2010-11-18-hospitalisation-insurance.pdf#page=5) |
+| <a id="p-28c378f028d23d3f1186f995"></a>p-28c378f028d23d3f1186f995 | Art. 8 |  | text-range | [PDF page 6, extracted line 33 — PDF page 7, extracted line 26](../../../../legal-sources/pc124-cao-2010-11-18-hospitalisation-insurance.pdf#page=6) |
+| <a id="p-2c083b91e6843b8d005656d4"></a>p-2c083b91e6843b8d005656d4 | Art. 8 |  | text-range | [PDF page 7, extracted line 27 — PDF page 8, extracted line 14](../../../../legal-sources/pc124-cao-2010-11-18-hospitalisation-insurance.pdf#page=7) |
+| <a id="p-6876e99b837f4eed230ae4d4"></a>p-6876e99b837f4eed230ae4d4 | Art. 8 |  | text-range | [PDF page 8, extracted line 16 — PDF page 9, extracted line 3](../../../../legal-sources/pc124-cao-2010-11-18-hospitalisation-insurance.pdf#page=8) |
+| <a id="p-3b2588ac9db5f9496c5b2835"></a>p-3b2588ac9db5f9496c5b2835 | Art. 8 |  | text-range | [PDF page 9, extracted line 5 — PDF page 9, extracted line 38](../../../../legal-sources/pc124-cao-2010-11-18-hospitalisation-insurance.pdf#page=9) |
+| <a id="p-30e9d133942582b52794caba"></a>p-30e9d133942582b52794caba | Art. 8 |  | text-range | [PDF page 9, extracted line 39 — PDF page 10, extracted line 20](../../../../legal-sources/pc124-cao-2010-11-18-hospitalisation-insurance.pdf#page=9) |
+| <a id="p-8cc0c719cd4fd60744f55e7f"></a>p-8cc0c719cd4fd60744f55e7f | Art. 8 |  | text-range | [PDF page 10, extracted line 22 — PDF page 10, extracted line 55](../../../../legal-sources/pc124-cao-2010-11-18-hospitalisation-insurance.pdf#page=10) |
+| <a id="p-aefd23dfe7ca3bab7c524b68"></a>p-aefd23dfe7ca3bab7c524b68 | Art. 8 |  | text-range | [PDF page 10, extracted line 57 — PDF page 11, extracted line 26](../../../../legal-sources/pc124-cao-2010-11-18-hospitalisation-insurance.pdf#page=10) |
+| <a id="p-82c06b82061497233979a1a1"></a>p-82c06b82061497233979a1a1 | Art. 8 |  | text-range | [PDF page 11, extracted line 27 — PDF page 11, extracted line 49](../../../../legal-sources/pc124-cao-2010-11-18-hospitalisation-insurance.pdf#page=11) |
+| <a id="p-19ffa49a763b01373cd03e0f"></a>p-19ffa49a763b01373cd03e0f | Art. 8 |  | text-range | [PDF page 11, extracted line 50 — PDF page 12, extracted line 12](../../../../legal-sources/pc124-cao-2010-11-18-hospitalisation-insurance.pdf#page=11) |
+| <a id="p-30b205c98a1e5ea6e64a5a30"></a>p-30b205c98a1e5ea6e64a5a30 | Art. 8 |  | text-range | [PDF page 12, extracted line 13 — PDF page 12, extracted line 35](../../../../legal-sources/pc124-cao-2010-11-18-hospitalisation-insurance.pdf#page=12) |
+| <a id="p-ec37ed6b87a08305e65b080f"></a>p-ec37ed6b87a08305e65b080f | Art. 8 |  | text-range | [PDF page 12, extracted line 36 — PDF page 13, extracted line 3](../../../../legal-sources/pc124-cao-2010-11-18-hospitalisation-insurance.pdf#page=12) |
+| <a id="p-c12817ad9903e42494421058"></a>p-c12817ad9903e42494421058 | Art. 8 |  | text-range | [PDF page 13, extracted line 4 — PDF page 13, extracted line 27](../../../../legal-sources/pc124-cao-2010-11-18-hospitalisation-insurance.pdf#page=13) |
+| <a id="p-db63a81a22d602eddcddb8ce"></a>p-db63a81a22d602eddcddb8ce | Art. 8 |  | text-range | [PDF page 13, extracted line 29 — PDF page 14, extracted line 11](../../../../legal-sources/pc124-cao-2010-11-18-hospitalisation-insurance.pdf#page=13) |
+| <a id="p-f2f5240121835dfd8f3bfa37"></a>p-f2f5240121835dfd8f3bfa37 | Art. 8 |  | text-range | [PDF page 14, extracted line 12 — PDF page 14, extracted line 41](../../../../legal-sources/pc124-cao-2010-11-18-hospitalisation-insurance.pdf#page=14) |
+| <a id="p-7c8fb824a1f4d47070b785fc"></a>p-7c8fb824a1f4d47070b785fc | Art. 8 |  | text-range | [PDF page 14, extracted line 42 — PDF page 15, extracted line 23](../../../../legal-sources/pc124-cao-2010-11-18-hospitalisation-insurance.pdf#page=14) |
+| <a id="p-fc43a5890d3a50d8a3564b24"></a>p-fc43a5890d3a50d8a3564b24 | Art. 8 |  | text-range | [PDF page 15, extracted line 25 — PDF page 15, extracted line 51](../../../../legal-sources/pc124-cao-2010-11-18-hospitalisation-insurance.pdf#page=15) |
+| <a id="p-9fd66ab1dbdfd42e029f0ad2"></a>p-9fd66ab1dbdfd42e029f0ad2 | Art. 8 |  | text-range | [PDF page 15, extracted line 52 — PDF page 16, extracted line 36](../../../../legal-sources/pc124-cao-2010-11-18-hospitalisation-insurance.pdf#page=15) |
+| <a id="p-e3328a55fe802fdcbf2d7ce0"></a>p-e3328a55fe802fdcbf2d7ce0 | Art. 8 |  | text-range | [PDF page 16, extracted line 37 — PDF page 17, extracted line 5](../../../../legal-sources/pc124-cao-2010-11-18-hospitalisation-insurance.pdf#page=16) |
+| <a id="p-24a9db1655ec7100c9112296"></a>p-24a9db1655ec7100c9112296 | Art. 8 |  | text-range | [PDF page 17, extracted line 6 — PDF page 17, extracted line 33](../../../../legal-sources/pc124-cao-2010-11-18-hospitalisation-insurance.pdf#page=17) |
+| <a id="p-8367d28365bd74af2a065a53"></a>p-8367d28365bd74af2a065a53 | Art. 8 |  | text-range | [PDF page 17, extracted line 34 — PDF page 18, extracted line 8](../../../../legal-sources/pc124-cao-2010-11-18-hospitalisation-insurance.pdf#page=17) |
+| <a id="p-2e6e132965062a0c98b1b4d2"></a>p-2e6e132965062a0c98b1b4d2 | Art. 8 |  | text-range | [PDF page 18, extracted line 9 — PDF page 18, extracted line 33](../../../../legal-sources/pc124-cao-2010-11-18-hospitalisation-insurance.pdf#page=18) |
+| <a id="p-430201dfd47f3ad8bc2494ae"></a>p-430201dfd47f3ad8bc2494ae | Art. 8 |  | text-range | [PDF page 18, extracted line 35 — PDF page 19, extracted line 9](../../../../legal-sources/pc124-cao-2010-11-18-hospitalisation-insurance.pdf#page=18) |
+| <a id="p-897fea6211b71be3ee0f26ea"></a>p-897fea6211b71be3ee0f26ea | Art. 8 |  | text-range | [PDF page 19, extracted line 10 — PDF page 20, extracted line 15](../../../../legal-sources/pc124-cao-2010-11-18-hospitalisation-insurance.pdf#page=19) |
+| <a id="p-97a9e0c76ca3459cdb524736"></a>p-97a9e0c76ca3459cdb524736 | Art. 8 |  | text-range | [PDF page 20, extracted line 16 — PDF page 21, extracted line 23](../../../../legal-sources/pc124-cao-2010-11-18-hospitalisation-insurance.pdf#page=20) |
+| <a id="p-88c3dd9364acd04b1647a4f6"></a>p-88c3dd9364acd04b1647a4f6 | Art. 8 |  | text-range | [PDF page 21, extracted line 25 — PDF page 22, extracted line 25](../../../../legal-sources/pc124-cao-2010-11-18-hospitalisation-insurance.pdf#page=21) |
+| <a id="p-3c11dab96179bbec9e8dff96"></a>p-3c11dab96179bbec9e8dff96 | Art. 8 |  | text-range | [PDF page 22, extracted line 26 — PDF page 23, extracted line 21](../../../../legal-sources/pc124-cao-2010-11-18-hospitalisation-insurance.pdf#page=22) |
+| <a id="p-5d5de9afb637b66aa939436f"></a>p-5d5de9afb637b66aa939436f | Art. 8 |  | text-range | [PDF page 23, extracted line 22 — PDF page 24, extracted line 3](../../../../legal-sources/pc124-cao-2010-11-18-hospitalisation-insurance.pdf#page=23) |
+| <a id="p-904c2cac7a5ebaed2890d645"></a>p-904c2cac7a5ebaed2890d645 | Art. 8 |  | text-range | [PDF page 24, extracted line 5 — PDF page 24, extracted line 38](../../../../legal-sources/pc124-cao-2010-11-18-hospitalisation-insurance.pdf#page=24) |
+| <a id="p-bc149d1e66c907577a7d5fa3"></a>p-bc149d1e66c907577a7d5fa3 | Art. 8 |  | text-range | [PDF page 24, extracted line 39 — PDF page 25, extracted line 21](../../../../legal-sources/pc124-cao-2010-11-18-hospitalisation-insurance.pdf#page=24) |
+| <a id="p-a518dc03706cb31b7df71fd3"></a>p-a518dc03706cb31b7df71fd3 | Art. 8 |  | text-range | [PDF page 25, extracted line 23 — PDF page 25, extracted line 55](../../../../legal-sources/pc124-cao-2010-11-18-hospitalisation-insurance.pdf#page=25) |
+| <a id="p-3c902c32349f1865165ac7a4"></a>p-3c902c32349f1865165ac7a4 | Art. 8 |  | text-range | [PDF page 25, extracted line 57 — PDF page 26, extracted line 27](../../../../legal-sources/pc124-cao-2010-11-18-hospitalisation-insurance.pdf#page=25) |
+| <a id="p-d78216bba22e4793bb65ec35"></a>p-d78216bba22e4793bb65ec35 | Art. 8 |  | text-range | [PDF page 26, extracted line 28 — PDF page 26, extracted line 50](../../../../legal-sources/pc124-cao-2010-11-18-hospitalisation-insurance.pdf#page=26) |
+| <a id="p-0a93ce2928ad814fdcbaa40e"></a>p-0a93ce2928ad814fdcbaa40e | Art. 8 |  | text-range | [PDF page 26, extracted line 51 — PDF page 27, extracted line 15](../../../../legal-sources/pc124-cao-2010-11-18-hospitalisation-insurance.pdf#page=26) |
+| <a id="p-2e53ffe82e82b4bee222e133"></a>p-2e53ffe82e82b4bee222e133 | Art. 8 |  | text-range | [PDF page 27, extracted line 17 — PDF page 27, extracted line 38](../../../../legal-sources/pc124-cao-2010-11-18-hospitalisation-insurance.pdf#page=27) |
+| <a id="p-9c026ca24bb13e99d52e4c2d"></a>p-9c026ca24bb13e99d52e4c2d | Art. 8 |  | text-range | [PDF page 27, extracted line 39 — PDF page 28, extracted line 4](../../../../legal-sources/pc124-cao-2010-11-18-hospitalisation-insurance.pdf#page=27) |
+| <a id="p-4a9b3442280a51dcd8ee5b5d"></a>p-4a9b3442280a51dcd8ee5b5d | Art. 8 |  | text-range | [PDF page 28, extracted line 5 — PDF page 28, extracted line 28](../../../../legal-sources/pc124-cao-2010-11-18-hospitalisation-insurance.pdf#page=28) |
+| <a id="p-bdb5ad8d61812a71aa818030"></a>p-bdb5ad8d61812a71aa818030 | Art. 8 |  | text-range | [PDF page 28, extracted line 29 — PDF page 29, extracted line 8](../../../../legal-sources/pc124-cao-2010-11-18-hospitalisation-insurance.pdf#page=28) |
+| <a id="p-4489e5dfe7a980cf4e216ad9"></a>p-4489e5dfe7a980cf4e216ad9 | Art. 8 |  | text-range | [PDF page 29, extracted line 9 — PDF page 29, extracted line 34](../../../../legal-sources/pc124-cao-2010-11-18-hospitalisation-insurance.pdf#page=29) |
+| <a id="p-6dc4117ad93046d0ba3abce5"></a>p-6dc4117ad93046d0ba3abce5 | Art. 8 |  | text-range | [PDF page 29, extracted line 35 — PDF page 30, extracted line 15](../../../../legal-sources/pc124-cao-2010-11-18-hospitalisation-insurance.pdf#page=29) |
+| <a id="p-ae6d1bdccaa348d925212b22"></a>p-ae6d1bdccaa348d925212b22 | Art. 8 |  | text-range | [PDF page 30, extracted line 16 — PDF page 30, extracted line 40](../../../../legal-sources/pc124-cao-2010-11-18-hospitalisation-insurance.pdf#page=30) |
+| <a id="p-7d928d13888520d54de1260d"></a>p-7d928d13888520d54de1260d | Art. 8 |  | text-range | [PDF page 30, extracted line 45 — PDF page 31, extracted line 24](../../../../legal-sources/pc124-cao-2010-11-18-hospitalisation-insurance.pdf#page=30) |
+| <a id="p-200c2fe408bbdd2e02859fb9"></a>p-200c2fe408bbdd2e02859fb9 | Art. 8 |  | text-range | [PDF page 31, extracted line 26 — PDF page 31, extracted line 56](../../../../legal-sources/pc124-cao-2010-11-18-hospitalisation-insurance.pdf#page=31) |
+| <a id="p-8c880f79e573c621125456b6"></a>p-8c880f79e573c621125456b6 | Art. 8 |  | text-range | [PDF page 31, extracted line 60 — PDF page 32, extracted line 27](../../../../legal-sources/pc124-cao-2010-11-18-hospitalisation-insurance.pdf#page=31) |
+| <a id="p-06fab484685cc1e65f5b6c13"></a>p-06fab484685cc1e65f5b6c13 | Art. 8 |  | text-range | [PDF page 32, extracted line 29 — PDF page 32, extracted line 55](../../../../legal-sources/pc124-cao-2010-11-18-hospitalisation-insurance.pdf#page=32) |
+| <a id="p-f42b836defebf668e3acf009"></a>p-f42b836defebf668e3acf009 | Art. 8 |  | text-range | [PDF page 32, extracted line 60 — PDF page 33, extracted line 24](../../../../legal-sources/pc124-cao-2010-11-18-hospitalisation-insurance.pdf#page=32) |
+| <a id="p-8a9c041f07c8d1a9fca79d51"></a>p-8a9c041f07c8d1a9fca79d51 | Art. 8 |  | text-range | [PDF page 33, extracted line 26 — PDF page 33, extracted line 53](../../../../legal-sources/pc124-cao-2010-11-18-hospitalisation-insurance.pdf#page=33) |
+| <a id="p-7901f76ae7f5c54095fe93c9"></a>p-7901f76ae7f5c54095fe93c9 | Art. 8 |  | text-range | [PDF page 33, extracted line 54 — PDF page 34, extracted line 27](../../../../legal-sources/pc124-cao-2010-11-18-hospitalisation-insurance.pdf#page=33) |
+| <a id="p-74128ea0fec35e48cc5be29f"></a>p-74128ea0fec35e48cc5be29f | Art. 8 |  | text-range | [PDF page 34, extracted line 29 — PDF page 34, extracted line 37](../../../../legal-sources/pc124-cao-2010-11-18-hospitalisation-insurance.pdf#page=34) |

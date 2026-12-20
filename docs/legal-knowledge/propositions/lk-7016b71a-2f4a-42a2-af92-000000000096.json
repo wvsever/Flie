@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-7016b71a-2f4a-42a2-af92-000000000096",
   "kind": "threshold",
   "title": "VLAREBO archived 26.2 adhesives and non-food gelatin storage",
@@ -37,7 +37,13 @@
   "limitations": [
     "Archived Codex wording only. Verify effective date, applicable classification list, Bodemdecreet, exceptions, transitional measures and authentic publication before applying.",
     "Research proposition only; empty arrays do not establish absence of conditions. No executable rule.",
-    "Classification labels are historical; no implication that the activity is permitted. Preserve original table hierarchy and footnotes."
+    "Classification labels are historical; no implication that the activity is permitted. Preserve original table hierarchy and footnotes.",
+    "LR5 improvement 2026-12-16: merged into lk-9e899ce8-d7f2-432d-868b-54ae9a513844. Both blind Opus reviews (run-lr5-opus-w18-3bdc-a and -b) found that this record gave the rubric 26.2 category without the VLAREBO art. 21 scope (Annex I covers only risk establishments whose exploitation began before 1 June 2015; later ones follow column 8 of the DABM classification list) and exclusions, and that it duplicated lk-9e899ce8-d7f2-432d-868b-54ae9a513844. The row wording and category A were checked against the fragment 1540322 and the consolidated Annex I 1356683 and are the same; the survivor states the scope and exclusions. Do not use this record; it is kept as history."
   ],
-  "review": null
+  "review": null,
+  "lifecycle": {
+    "state": "MERGED",
+    "reason": "Verified duplicate (blind reviews run-lr5-opus-w18-3bdc-a and -b): lk-9e899ce8-d7f2-432d-868b-54ae9a513844 states the same VLAREBO Annex I row (rubric 26.2, category A) with the same wording, cited from the consolidated Annex I version 1356683, together with the VLAREBO art. 21 scope (exploitation begun before 1 June 2015) and exclusions this record lacked. This record is kept as history.",
+    "successorIds": ["lk-9e899ce8-d7f2-432d-868b-54ae9a513844"]
+  }
 }

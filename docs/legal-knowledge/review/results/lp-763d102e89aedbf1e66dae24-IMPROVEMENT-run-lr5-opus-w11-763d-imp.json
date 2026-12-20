@@ -1,0 +1,482 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-763d102e89aedbf1e66dae24",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w11-763d-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "cee53d3e4ff45f04bc00b57f59bd9e1531e50663",
+  "startedAt": "2026-12-16T06:10:40Z",
+  "completedAt": "2026-12-16T06:19:35Z",
+  "assigned": [
+    "lk-56f2ac91-3e84-4b57-8da6-0e61c7f93b25",
+    "lk-681d55c9-644d-421d-91ba-2b4826fbc67c",
+    "lk-68f735df-6c8c-46c5-af3a-0411fcb4a771",
+    "lk-8c045b57-94f1-419e-8484-f4e25b2c3195"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-56f2ac91-3e84-4b57-8da6-0e61c7f93b25",
+      "inputSha256": "1404ae48cdd52927db73339d49c65fd848b258aac6c4f9987444ca57ef91e044",
+      "outputSha256": "66d4e6f3d509301e353b726b11a6ddad1655a26b490204f98ea9e8f20c59770f",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f1] Annex 6 point 1.2.1 (archived) limits annex 6 to industrial buildings to be erected and extensions (and qualifying non-industrial parts) for which the building application was filed from 15 August 2009, and point 1.2.2 excludes single-storey industrial buildings of at most 100 m2, industrial installations not in buildings and certain non-industrial parts; art. 1 excludes existing buildings. The record states the duty for any 'industrial building operator' with empty conditions, so title and actor suggest blanket applicability.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add conditions: industrial building or extension within annex 6 point 1.2.1 with building application filed on or after 15 August 2009; add exceptions for annex 6 point 1.2.2 (single-storey <=100 m2, installations outside buildings, excluded non-industrial parts); cite the annex 6 scope passage.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Conditions now state annex 6 point 1.2.1 (new industrial buildings and extensions, applications from 15 August 2009, qualifying non-industrial rooms) and royal decree art. 1 (no existing buildings); exceptions list the point 1.2.2 exclusions. Verified in the archived annex 6 text.",
+          "resolutionEvidence": [
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e14"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus a f2] The text puts the presence of extinguishing means as a state of the building; only the determination of nature and quantity (in consultation with the territorially competent fire brigade) is assigned to the 'exploitant'. Say so rather than making the operator the sole duty-holder of the presence.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Actor: the operator (exploitant) determines nature and quantity in consultation with the territorially competent fire brigade; the presence requirement itself names no duty-holder.",
+          "resolutionNote": "Actor now says the presence requirement names no duty-holder and the operator determines nature and quantity in consultation with the fire brigade.",
+          "resolutionEvidence": ["e1", "e2"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f1] The duty is stated with empty conditions, but annex 6 only applies (point 1.2.1) to new industrial buildings and extensions that become industrial buildings for which the building application was filed from 15 August 2009, plus certain non-industrial rooms <= 500 m2 per compartment under listed conditions; point 1.2.2 excludes single-storey industrial buildings with a total area <= 100 m2, industrial installations outside buildings, non-industrial parts > 100 m2 per compartment and rooms covered by point 3 of point 0.2.1 of annexes 2 to 4/1. Art. 1 also excludes existing buildings. A generic 'verify exclusions' limitation does not bound an actionable obligation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add conditions quoting annex 6 points 1.2.1 and 1.2.2 (application filed from 15 August 2009; new industrial building or extension; exclusions incl. single-storey <= 100 m2 and installations outside buildings) and art. 1 (new buildings/extensions only); add a negative scenario (single-storey industrial building of 80 m2 is out of scope).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same as a/f1: scope (point 1.2.1), exclusions incl. single-storey of at most 100 and installations outside buildings (point 1.2.2) and art. 1 added with quotations; the 100 and 500 figures are kept without the unit lost in the archive.",
+          "resolutionEvidence": ["e3", "e7", "e8", "e9", "e12", "e13", "e14"]
+        },
+        {
+          "id": "f4",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b f2] The text makes the exploitant determine nature and quantity 'in overleg met' the territorially competent fire brigade; the action reads as if the brigade co-determines. Point 8 was replaced by KB 2016-12-07 art. 91 (in force 1 April 2017); earlier wording is not archived.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Reword: 'The operator determines the nature and quantity, in consultation with the territorially competent fire brigade, according to the nature and extent of the fire risk.' Note the 2017 replacement of point 8 in limitations.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Action reworded: the operator determines nature and quantity, in consultation with the fire brigade; timing records the replacement of points 1.2 to 8.3 by the royal decree of 7 December 2016 (art. 91) from 1 April 2017 and that earlier wording is not archived.",
+          "resolutionEvidence": ["e2", "e15", "e16"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-27d6753db17f3229c5b9ca96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d49c680e04eff7146a085b71",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e99e147582f9239107ca3408",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c0fb7880965a83132f48876",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcc659e703cd72986f0939b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "fire-safety-royal-decree-1994 annexes 1, 2/1, 3/1 and 4/1 (published as images in the Belgian Official Gazette, not in the archived consolidated text)"
+      ],
+      "notes": "Review set to null; the formal review no longer binds the new digest."
+    },
+    {
+      "propositionId": "lk-681d55c9-644d-421d-91ba-2b4826fbc67c",
+      "inputSha256": "bf701be34bce435447ed224dee6c5a7a1d4410e67a03643087296cef9cf7578c",
+      "outputSha256": "a8cfdb3593d78f8f686dd77e0c304940d06d2851150faf0d22a4365960159e52",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] Point 4.5.2.4 second paragraph prescribes how the manual fuel shutoff is ensured: a manually operated sectioning valve in the gas supply to the heating department, operable without tools in an emergency from an accessible place outside the building or a space reachable without a key, at a maximum distance of '20' (unit missing in the archived text) from the heating department. The record omits these requirements while its 'exception' (gas meter valve may serve 'if the above conditions are met') depends on them, so the record is incomplete and the alternative cannot be applied.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add the sectioning-valve requirements of point 4.5.2.4 second paragraph as conditions of the manual fuel shutoff (keeping the distance unit as unknown), and present the gas meter or intermediate gas meter valve as an alternative means meeting those same conditions, not an exception.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Action now states the sectioning-valve requirements of point 4.5.2.4, second paragraph (manual valve in the gas supply, operable without tools from an accessible place outside the building or a keyless space, at most 20 with unit unknown); the gas-meter valve is stated as an alternative meeting the same conditions, no longer as an exception.",
+          "resolutionEvidence": ["e1", "e2", "e5"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f2] The 75 kW aggregate combustion-input threshold and gas-fuel condition of points 4.5 and 4.5.2 are only in limitations; the title reads as any gas boiler room.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add condition: boiler room with combustion appliances of aggregate input >= 75 kW fed with gaseous fuel; also note the unarchived point 5.1.2.2 of annexes 2/1, 3/1, 4/1.",
+          "resolutionNote": "Conditions now quote the 4.5 (at least 75 kW) and 4.5.2 (gaseous fuel) headings and the point 4.2 scope with the unarchived point 5.1.2.2 of annexes 2/1, 3/1 and 4/1 marked unknown.",
+          "resolutionEvidence": ["e6", "e7", "e8"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f1] Point 4.5.2.4 only applies to boiler rooms fed with gaseous fuel (4.5.2) with a cumulative combustion input >= 75 kW (4.5), within the stookafdelingen of point 5.1.2.2 of annexes 2/1, 3/1 and 4/1 (4.2). Conditions and quantities are empty; these prerequisites appear only in a limitation, without evidence, so the action reads as applying to every boiler room.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add conditions with evidence quoting the 4.5 and 4.5.2 headings (gas-fired, >= 75 kW) and point 4.2 scope; add the 75 kW threshold to quantities.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same as a/f2: conditions quote points 4.5, 4.5.2 and 4.2 and art. 1; the 75 kW threshold is in quantities; chapter 4 start date 1 July 2022 in timing.",
+          "resolutionEvidence": ["e6", "e7", "e8", "e9", "e10"]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus b f2] The gas-meter valve substitution refers to 'the preceding conditions', which are the sectioning-valve requirements of the second paragraph of 4.5.2.4 (manually operated valve in the gas supply, operable without tools from an accessible place outside the building or a keyless space, within 'maximum 20' of the stookafdeling, unit absent). Those conditions are not in the record, so the alternative cannot be applied from the record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "State the sectioning-valve conditions (or split them into their own record) and keep the unit of the 20 distance as unknown.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same as a/f1: the sectioning-valve conditions are in the action and the distance unit stays unknown.",
+          "resolutionEvidence": ["e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2b875e301a928e0600cc0a97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78eef66e950c559626319777",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9132d78cf8069fe6fb3f442",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ae280be87ceb59a7c68ba7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3263ada213a4e01118f846d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "fire-safety-royal-decree-1994 annexes 1, 2/1, 3/1 and 4/1 (published as images in the Belgian Official Gazette, not in the archived consolidated text)"
+      ],
+      "notes": "Review set to null; the formal review no longer binds the new digest."
+    },
+    {
+      "propositionId": "lk-68f735df-6c8c-46c5-af3a-0411fcb4a771",
+      "inputSha256": "ba377a47df342eed43ee1b76434e82545bd1bab431d47eb7079f6ac9323a093d",
+      "outputSha256": "1e373f6b4a9f7d6da5f7b5552623945776b8abc9305ab9f882427f1b4bcd0e8f",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] Annex 7 chapter 5 is not a freestanding duty on all green roofs: annex 5/1 point 8.1 and annex 6 point 6.6 require roof coverings of class BROOF(t1) and exempt green roofs that comply with point 5 of annex 7; chapter 5's scope (5.2) is those green roofs. The vegetation-height limit at facade openings is therefore a condition for using the green-roof derogation from BROOF(t1), not an unconditional obligation on a designer or installer.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Reframe as a condition of the derogation: a green roof that does not meet BROOF(t1) is exempted under annex 5/1 point 8.1 or annex 6 point 6.6 only if, among the other chapter 5 requirements, vegetation height near facade openings stays within the limit of point 5.7. Cite annex 5/1 point 8.1 and annex 6 point 6.6.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Reframed as a condition of the green-roof exemption from BROOF(t1): quotations of annex 5/1 point 8.1 and annex 6 point 6.6 added, kind changed to exception, and the text records that whether point 5.7 binds a roof whose covering meets BROOF(t1) is not stated.",
+          "resolutionEvidence": ["e5", "e6", "e7", "e8", "e1"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f2] The limit 'grens van de omliggende vegetatie' and 'he' are defined in annex 1 (terminology) and plate 7.6, neither of which is archived; the record cannot state the calculated limit.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Name annex 1 and plate 7.6 as unarchived and the limit as unknown.",
+          "resolutionNote": "Limitation names annex 1 (terminology) and plate 7.6 as archived only as images; the calculated vegetation limit stays unknown.",
+          "resolutionEvidence": ["e3", "e4"]
+        },
+        {
+          "id": "f3",
+          "code": "MODALITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] Annex 7 chapter 5 is the route by which a green roof is exempted from the BROOF(t1) roof-covering requirement: annex 5/1 point 8.1 and annex 6 point 6.6 state that the BROOF(t1) requirement 'is niet van toepassing op groendaken die beantwoorden aan de bepalingen van punt 5 van bijlage 7', and point 5.2 applies chapter 5 to the green roofs referred to there. The record presents the vegetation limit as an unconditional obligation for every green roof, omitting that it is a condition for relying on that exemption (a green roof whose covering meets BROOF(t1) is not shown to be bound by it).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Reframe as a condition of the green-roof exemption from BROOF(t1) in annex 5/1 point 8.1 and annex 6 point 6.6 (quote both), or record that applicability to green roofs that meet BROOF(t1) is unknown; keep 'he' and the vegetation limit as defined in annex 1, which is not archived.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same as a/f1; building scope (annex 5/1 point 1, annex 6 points 1.2.1-1.2.2, art. 1), the 1 July 2022 start of chapter 5 and of the exemption sentences, and the art. 2 rule on later specifications added.",
+          "resolutionEvidence": ["e6", "e8", "e9", "e10", "e11", "e12", "e13", "e14", "e15", "e16"]
+        },
+        {
+          "id": "f4",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus b f2] The text names no duty-holder; 'responsible green-roof designer or installer' is an inference.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that the duty-holder is not named in the text.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Actor now states that the text names no duty-holder.",
+          "resolutionEvidence": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8ae280be87ceb59a7c68ba7c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91b384087c9ead6fedf813f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4a78e8f2a68352b36815597f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-319a66ef291578190b0e6c61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6db266901b33ad7e4380dbc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c0fb7880965a83132f48876",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcc659e703cd72986f0939b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e99e147582f9239107ca3408",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "fire-safety-royal-decree-1994 annexes 1, 2/1, 3/1 and 4/1 (published as images in the Belgian Official Gazette, not in the archived consolidated text)"
+      ],
+      "notes": "Review set to null; the formal review no longer binds the new digest."
+    },
+    {
+      "propositionId": "lk-8c045b57-94f1-419e-8484-f4e25b2c3195",
+      "inputSha256": "a9038f3b785367d456b78bc57b896a2b39064ec7cde594ed5ab68ca7500d0335",
+      "outputSha256": "de59cc918842d2c1a6a37bb7ba564076ffe47ed6fa14c79ee5d66723d6e4ecbf",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] The record combines (a) the reference making Codex Book III title 5 apply to liquid fuel storage rooms, also in buildings without workplaces, and (b) a separate duty on a different actor, the building manager, to keep test and leak-tightness reports available to inspectors. The text makes (b) one of the modifications for buildings without workplaces only; the action states it generally, so actor and condition are blurred.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e4"],
+          "proposedCorrection": "Split: (1) reference record for point 4.6.2 first and second sentence with the art. III.5-8/annex III.5-1 point 2.1 exclusion for buildings without workplaces; (2) obligation record: in buildings without workplaces, the building manager keeps test and leak-tightness reports available to supervising officials. Keep the 4.9 exclusion in both.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-0d3844cb-7bf3-4bf3-8789-aab06356aa06 (reference: title 5 of Book III applies to liquid fuel storage rooms, also in buildings without workplaces, with the III.5-8 and annex III.5-1 point 2.1 disapplication for those buildings) and lk-fc0e8306-6b5a-489c-b8ba-42a417f410fa (obligation of the building manager, only in buildings without workplaces); both keep the point 4.9 derogation, point 4.2 scope, art. 1 and the 1 July 2022 start.",
+          "resolutionEvidence": [
+            "p-c9132d78cf8069fe6fb3f442",
+            "p-097bcd5d7ec882c4a7d2202b",
+            "p-3263ada213a4e01118f846d1"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f2] Codex art. III.5-1 (archived) has its own exclusions (e.g. quantities below 50/500/3000 litres by flammability class, vehicle tanks); a reference record should note that title 5's own scope applies.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add limitation pointing to Codex art. III.5-1 scope and exclusions.",
+          "resolutionNote": "The reference successor lk-0d3844cb-7bf3-4bf3-8789-aab06356aa06 states Codex art. III.5-1 scope and its exclusions (transport vehicles, production equipment, quantities below 50/500/3 000 litres, vehicle tanks, liquefied gases, dispensers) from the archived well-being code.",
+          "resolutionEvidence": ["p-9731886e2fcce40d31195b68"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] Point 4.6.2 contains two independently amendable rules with different actors and triggers: (a) title 5 of book III of the Codex applies to liquid fuel storage rooms; (b) in buildings without workplaces it also applies with modifications, one of which is that the building manager keeps test and leak-tightness reports available to inspectors. The record merges them and, through the actor and the semicolon in the action, presents the building manager's retention duty as general, although the text attaches it only to buildings without workplaces.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e4"],
+          "proposedCorrection": "Split into (1) a reference record: Codex book III title 5 applies to liquid fuel storage rooms of stookafdelingen in scope; (2) an obligation for buildings without workplaces: art. III.5-8 and point 2.1 of annex III.5-1 do not apply and the building manager keeps the reports available to the supervising officials. Keep the point 4.9 derogation in both.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same as a/f1: split into a reference record and a retention obligation limited to buildings without workplaces; the retention successor depends on the reference successor.",
+          "resolutionEvidence": ["p-c9132d78cf8069fe6fb3f442"]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus b f2] Disapplication of art. III.5-8 and annex III.5-1 point 2.1 is a modification for buildings without workplaces, not an exception to the general reference; it belongs to the second record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Move it to the record for buildings without workplaces.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "The disapplication is now stated in lk-0d3844cb-7bf3-4bf3-8789-aab06356aa06 explicitly as a modification limited to buildings without workplaces (point 4.6.2, second sentence), not as an exception to the general reference; it stays with the reference because it modifies which title 5 provisions apply, while lk-fc0e8306-6b5a-489c-b8ba-42a417f410fa carries the retention modification and depends on lk-0d3844cb-7bf3-4bf3-8789-aab06356aa06.",
+          "resolutionEvidence": ["p-c9132d78cf8069fe6fb3f442"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-78eef66e950c559626319777",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9132d78cf8069fe6fb3f442",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ae280be87ceb59a7c68ba7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9dca0cac0892553208bed84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3263ada213a4e01118f846d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b875e301a928e0600cc0a97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9731886e2fcce40d31195b68",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "fire-safety-royal-decree-1994 annexes 1, 2/1, 3/1 and 4/1 (published as images in the Belgian Official Gazette, not in the archived consolidated text)",
+        "Codex on well-being at work title 5 of Book III beyond art. III.5-1 (art. III.5-8, annex III.5-1 point 2.1) and art. 52 ARAB"
+      ],
+      "successorIds": [
+        "lk-0d3844cb-7bf3-4bf3-8789-aab06356aa06",
+        "lk-fc0e8306-6b5a-489c-b8ba-42a417f410fa"
+      ],
+      "notes": "LR5 improvement 2026-12-16: split into lk-0d3844cb-7bf3-4bf3-8789-aab06356aa06 (reference, digest 62eb2e26b16a477129e0a810eb8af7ddaa25240f830fdd985e8575f3baabaf73) and lk-fc0e8306-6b5a-489c-b8ba-42a417f410fa (obligation, digest 6c7ff4f6e9126d9675c6616c4798822755e0f50c62294e309e47e04964d9fb34). Original migrated to schema 1.2.0 for the lifecycle field; review set to null. No other proposition points at the original."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; no warning for the assigned records or the two successors"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w11/stage-imp/run-lr5-opus-w11-763d-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 32
+  }
+}

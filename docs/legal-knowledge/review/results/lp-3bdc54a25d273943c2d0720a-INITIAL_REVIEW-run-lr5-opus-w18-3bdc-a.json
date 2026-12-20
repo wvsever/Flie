@@ -1,0 +1,729 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-3bdc54a25d273943c2d0720a",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w18-3bdc-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "703e10f3f813b95a923327e453b39ad9f1ab18c0",
+  "startedAt": "2026-12-16T16:27:24Z",
+  "completedAt": "2026-12-16T16:29:53Z",
+  "assigned": [
+    "lk-7016b71a-2f4a-42a2-af92-000000000096",
+    "lk-7016b71a-2f4a-42a2-af92-000000000097",
+    "lk-7016b71a-2f4a-42a2-af92-000000000098",
+    "lk-7016b71a-2f4a-42a2-af92-000000000099",
+    "lk-7016b71a-2f4a-42a2-af92-000000000100",
+    "lk-7016b71a-2f4a-42a2-af92-000000000101",
+    "lk-7016b71a-2f4a-42a2-af92-000000000102",
+    "lk-7016b71a-2f4a-42a2-af92-000000000103",
+    "lk-7016b71a-2f4a-42a2-af92-000000000104",
+    "lk-7016b71a-2f4a-42a2-af92-000000000105"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000096",
+      "inputSha256": "105ff76e9019ad06bd5254aa0bf47631b8075df1244f3343f26e55e1f42b3791",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The record states the Annex I category for this rubric with empty conditions and exceptions, and its title and actor read as covering every such installation. VLAREBO art. 21 (Codex version 1494946, in force from 12 February 2024) limits the Annex I list to risk establishments whose exploitation began before 1 June 2015 (later ones are governed by column 8 of the current VLAREM indelingslijst, art. 5.2.1 DABM) and excludes closures before 11 February 1946, temporary and mobile/movable installations (art. 5.1.1, 10 and 11, DABM title V), waste used for functional paving and remediation installations covered by a conformity certificate. The consolidated Annex I (version 1356683, from 1 April 2019) repeats the before-1-June-2015 scope in its heading, and footnote (4) imports the VLAREM I (31 May 2015) explanations and exceptions for the rubric. A generic 'verify applicable classification list' limitation does not make the record self-contained; a construction operator who started such an installation after 31 May 2015, or runs a mobile installation, would be misclassified.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Restate as: for risk establishments whose exploitation began before 1 June 2015 and that art. 21, second paragraph, does not exclude, rubric 26.2 of Annex I is category A; add art. 21 (passage p-b564b7b32e629bfb1133cd69) as evidence and condition, add the art. 21 exclusions and the footnote (4) import of VLAREM I (31 May 2015) exceptions, state what the category letter entails per the Annex I legend (and art. 62 periodic schedule for A/B), and add DEPENDS_ON links to lk-5ad870ce-8a2c-4fe2-ae17-16438461e650 (art. 21 list/commencement split) and the matching legend record (lk-7016b71a-2f4a-42a2-af92-000000000003/4/5), as in sibling records lk-7016b71a-2f4a-42a2-af92-000000000108/109.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/evidence/0/versionId",
+          "explanation": "Evidence cites Codex fragment version 1540322 (start 2014-10-04) although the same row appears in the consolidated Annex I version 1356683 (from 2019-04-01, EindDatum null) whose heading ties the list to art. 21, first paragraph, 1 (exploitation begun before 1 June 2015). Wording is identical, so this is not material, but the 2014 start is anachronistic for text referring to 31 May 2015 and the consolidated version should be cited.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Cite or add the consolidated Annex I version 1356683 (start 2019-04-01) and record that Codex fragment start dates are publisher metadata.",
+          "rootCause": "STALE_VERSION"
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/",
+          "explanation": "Duplicate of existing record lk-9e899ce8-d7f2-432d-868b-54ae9a513844 (same Annex I rubric and category, cited from the consolidated annex version 1356683).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Merge with or supersede by lk-9e899ce8-d7f2-432d-868b-54ae9a513844, keeping one record per rubric with successor edges.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The rubric 48 exclusion is folded into the actor text while /exceptions is empty; move it to exceptions.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "The rubric 48 exclusion is folded into the actor text while /exceptions is empty; move it to exceptions.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c5b42a6464c57174be2f1e1a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f004aeb39bfb58c61f35c55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0630d709cc90f4b2dcd70c12",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I Annex 1 classification list as in force on 31 May 2015 (referenced by footnotes (1)-(4), not archived)",
+        "DABM title V art. 5.1.1 and 5.2.1 (current indelingslijst column 8, not read)"
+      ],
+      "attestation": {
+        "propositionSha256": "105ff76e9019ad06bd5254aa0bf47631b8075df1244f3343f26e55e1f42b3791",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Annex I rubric relevant to construction-material, waste or soil installations of a Flemish construction company, but only for pre-1 June 2015 establishments not excluded by VLAREBO art. 21.",
+        "blind": true
+      },
+      "notes": "Rubric 26.2 wording and category A match the archived fragment and the consolidated Annex I (1356683). Blocking gap: art. 21 commencement scope (before 1 June 2015) and exclusions missing."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000097",
+      "inputSha256": "4e7f025e69e98af98a6223f87400c25991a6a3424b7ae02e56278034434cd307",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The record states the Annex I category for this rubric with empty conditions and exceptions, and its title and actor read as covering every such installation. VLAREBO art. 21 (Codex version 1494946, in force from 12 February 2024) limits the Annex I list to risk establishments whose exploitation began before 1 June 2015 (later ones are governed by column 8 of the current VLAREM indelingslijst, art. 5.2.1 DABM) and excludes closures before 11 February 1946, temporary and mobile/movable installations (art. 5.1.1, 10 and 11, DABM title V), waste used for functional paving and remediation installations covered by a conformity certificate. The consolidated Annex I (version 1356683, from 1 April 2019) repeats the before-1-June-2015 scope in its heading, and footnote (4) imports the VLAREM I (31 May 2015) explanations and exceptions for the rubric. A generic 'verify applicable classification list' limitation does not make the record self-contained; a construction operator who started such an installation after 31 May 2015, or runs a mobile installation, would be misclassified.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Restate as: for risk establishments whose exploitation began before 1 June 2015 and that art. 21, second paragraph, does not exclude, rubric 30.2, 1 of Annex I is category O; add art. 21 (passage p-b564b7b32e629bfb1133cd69) as evidence and condition, add the art. 21 exclusions and the footnote (4) import of VLAREM I (31 May 2015) exceptions, state what the category letter entails per the Annex I legend (and art. 62 periodic schedule for A/B), and add DEPENDS_ON links to lk-5ad870ce-8a2c-4fe2-ae17-16438461e650 (art. 21 list/commencement split) and the matching legend record (lk-7016b71a-2f4a-42a2-af92-000000000003/4/5), as in sibling records lk-7016b71a-2f4a-42a2-af92-000000000108/109.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/evidence/0/versionId",
+          "explanation": "Evidence cites Codex fragment version 1540326 (start 2014-10-04) although the same row appears in the consolidated Annex I version 1356683 (from 2019-04-01, EindDatum null) whose heading ties the list to art. 21, first paragraph, 1 (exploitation begun before 1 June 2015). Wording is identical, so this is not material, but the 2014 start is anachronistic for text referring to 31 May 2015 and the consolidated version should be cited.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Cite or add the consolidated Annex I version 1356683 (start 2019-04-01) and record that Codex fragment start dates are publisher metadata.",
+          "rootCause": "STALE_VERSION"
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The exclusions of rubrics 20.3.5, 30.2.2 and 30.9 are only summarised as listed exclusions; name them in /exceptions.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "The exclusions of rubrics 20.3.5, 30.2.2 and 30.9 are only summarised as listed exclusions; name them in /exceptions.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2a96ffdefbe9e7699cec3bda",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b64933fbc3944967935420ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88fa5f212359d51c074da825",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I Annex 1 classification list as in force on 31 May 2015 (referenced by footnotes (1)-(4), not archived)",
+        "DABM title V art. 5.1.1 and 5.2.1 (current indelingslijst column 8, not read)"
+      ],
+      "attestation": {
+        "propositionSha256": "4e7f025e69e98af98a6223f87400c25991a6a3424b7ae02e56278034434cd307",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Annex I rubric relevant to construction-material, waste or soil installations of a Flemish construction company, but only for pre-1 June 2015 establishments not excluded by VLAREBO art. 21.",
+        "blind": true
+      },
+      "notes": "Rubric 30.2, 1 wording and category O match the archived fragment and the consolidated Annex I (1356683). Blocking gap: art. 21 commencement scope (before 1 June 2015) and exclusions missing."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000098",
+      "inputSha256": "de0a0de8ce93e9c856c09c76245eaaaca8019c3fc252f2f4db3fa74ee87befad",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The record states the Annex I category for this rubric with empty conditions and exceptions, and its title and actor read as covering every such installation. VLAREBO art. 21 (Codex version 1494946, in force from 12 February 2024) limits the Annex I list to risk establishments whose exploitation began before 1 June 2015 (later ones are governed by column 8 of the current VLAREM indelingslijst, art. 5.2.1 DABM) and excludes closures before 11 February 1946, temporary and mobile/movable installations (art. 5.1.1, 10 and 11, DABM title V), waste used for functional paving and remediation installations covered by a conformity certificate. The consolidated Annex I (version 1356683, from 1 April 2019) repeats the before-1-June-2015 scope in its heading, and footnote (4) imports the VLAREM I (31 May 2015) explanations and exceptions for the rubric. A generic 'verify applicable classification list' limitation does not make the record self-contained; a construction operator who started such an installation after 31 May 2015, or runs a mobile installation, would be misclassified.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Restate as: for risk establishments whose exploitation began before 1 June 2015 and that art. 21, second paragraph, does not exclude, rubric 30.2, 2 of Annex I is category O; add art. 21 (passage p-b564b7b32e629bfb1133cd69) as evidence and condition, add the art. 21 exclusions and the footnote (4) import of VLAREM I (31 May 2015) exceptions, state what the category letter entails per the Annex I legend (and art. 62 periodic schedule for A/B), and add DEPENDS_ON links to lk-5ad870ce-8a2c-4fe2-ae17-16438461e650 (art. 21 list/commencement split) and the matching legend record (lk-7016b71a-2f4a-42a2-af92-000000000003/4/5), as in sibling records lk-7016b71a-2f4a-42a2-af92-000000000108/109.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/evidence/0/versionId",
+          "explanation": "Evidence cites Codex fragment version 1540326 (start 2014-10-04) although the same row appears in the consolidated Annex I version 1356683 (from 2019-04-01, EindDatum null) whose heading ties the list to art. 21, first paragraph, 1 (exploitation begun before 1 June 2015). Wording is identical, so this is not material, but the 2014 start is anachronistic for text referring to 31 May 2015 and the consolidated version should be cited.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Cite or add the consolidated Annex I version 1356683 (start 2019-04-01) and record that Codex fragment start dates are publisher metadata.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2a96ffdefbe9e7699cec3bda",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b64933fbc3944967935420ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88fa5f212359d51c074da825",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I Annex 1 classification list as in force on 31 May 2015 (referenced by footnotes (1)-(4), not archived)",
+        "DABM title V art. 5.1.1 and 5.2.1 (current indelingslijst column 8, not read)"
+      ],
+      "attestation": {
+        "propositionSha256": "de0a0de8ce93e9c856c09c76245eaaaca8019c3fc252f2f4db3fa74ee87befad",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Annex I rubric relevant to construction-material, waste or soil installations of a Flemish construction company, but only for pre-1 June 2015 establishments not excluded by VLAREBO art. 21.",
+        "blind": true
+      },
+      "notes": "Rubric 30.2, 2 wording and category O match the archived fragment and the consolidated Annex I (1356683). Blocking gap: art. 21 commencement scope (before 1 June 2015) and exclusions missing."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000099",
+      "inputSha256": "b6ff4f2fb91cb3ba32f2b954db11fd90f2422f434f94bdaab8afbe1aac3102cc",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The record states the Annex I category for this rubric with empty conditions and exceptions, and its title and actor read as covering every such installation. VLAREBO art. 21 (Codex version 1494946, in force from 12 February 2024) limits the Annex I list to risk establishments whose exploitation began before 1 June 2015 (later ones are governed by column 8 of the current VLAREM indelingslijst, art. 5.2.1 DABM) and excludes closures before 11 February 1946, temporary and mobile/movable installations (art. 5.1.1, 10 and 11, DABM title V), waste used for functional paving and remediation installations covered by a conformity certificate. The consolidated Annex I (version 1356683, from 1 April 2019) repeats the before-1-June-2015 scope in its heading, and footnote (4) imports the VLAREM I (31 May 2015) explanations and exceptions for the rubric. A generic 'verify applicable classification list' limitation does not make the record self-contained; a construction operator who started such an installation after 31 May 2015, or runs a mobile installation, would be misclassified.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Restate as: for risk establishments whose exploitation began before 1 June 2015 and that art. 21, second paragraph, does not exclude, rubric 30.4 of Annex I is category A; add art. 21 (passage p-b564b7b32e629bfb1133cd69) as evidence and condition, add the art. 21 exclusions and the footnote (4) import of VLAREM I (31 May 2015) exceptions, state what the category letter entails per the Annex I legend (and art. 62 periodic schedule for A/B), and add DEPENDS_ON links to lk-5ad870ce-8a2c-4fe2-ae17-16438461e650 (art. 21 list/commencement split) and the matching legend record (lk-7016b71a-2f4a-42a2-af92-000000000003/4/5), as in sibling records lk-7016b71a-2f4a-42a2-af92-000000000108/109.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/evidence/0/versionId",
+          "explanation": "Evidence cites Codex fragment version 1540326 (start 2014-10-04) although the same row appears in the consolidated Annex I version 1356683 (from 2019-04-01, EindDatum null) whose heading ties the list to art. 21, first paragraph, 1 (exploitation begun before 1 June 2015). Wording is identical, so this is not material, but the 2014 start is anachronistic for text referring to 31 May 2015 and the consolidated version should be cited.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Cite or add the consolidated Annex I version 1356683 (start 2019-04-01) and record that Codex fragment start dates are publisher metadata.",
+          "rootCause": "STALE_VERSION"
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/",
+          "explanation": "Duplicate of existing record lk-1516d83e-492d-4910-a844-fc92dc83624e (same Annex I rubric and category, cited from the consolidated annex version 1356683).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Merge with or supersede by lk-1516d83e-492d-4910-a844-fc92dc83624e, keeping one record per rubric with successor edges.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2a96ffdefbe9e7699cec3bda",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b64933fbc3944967935420ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88fa5f212359d51c074da825",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I Annex 1 classification list as in force on 31 May 2015 (referenced by footnotes (1)-(4), not archived)",
+        "DABM title V art. 5.1.1 and 5.2.1 (current indelingslijst column 8, not read)"
+      ],
+      "attestation": {
+        "propositionSha256": "b6ff4f2fb91cb3ba32f2b954db11fd90f2422f434f94bdaab8afbe1aac3102cc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Annex I rubric relevant to construction-material, waste or soil installations of a Flemish construction company, but only for pre-1 June 2015 establishments not excluded by VLAREBO art. 21.",
+        "blind": true
+      },
+      "notes": "Rubric 30.4 wording and category A match the archived fragment and the consolidated Annex I (1356683). Blocking gap: art. 21 commencement scope (before 1 June 2015) and exclusions missing."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000100",
+      "inputSha256": "74ca231de82491ba7bf0c0eb9c6608eb4a2904650b7d62c412b5d8c0f1f19812",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The record states the Annex I category for this rubric with empty conditions and exceptions, and its title and actor read as covering every such installation. VLAREBO art. 21 (Codex version 1494946, in force from 12 February 2024) limits the Annex I list to risk establishments whose exploitation began before 1 June 2015 (later ones are governed by column 8 of the current VLAREM indelingslijst, art. 5.2.1 DABM) and excludes closures before 11 February 1946, temporary and mobile/movable installations (art. 5.1.1, 10 and 11, DABM title V), waste used for functional paving and remediation installations covered by a conformity certificate. The consolidated Annex I (version 1356683, from 1 April 2019) repeats the before-1-June-2015 scope in its heading, and footnote (4) imports the VLAREM I (31 May 2015) explanations and exceptions for the rubric. A generic 'verify applicable classification list' limitation does not make the record self-contained; a construction operator who started such an installation after 31 May 2015, or runs a mobile installation, would be misclassified.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Restate as: for risk establishments whose exploitation began before 1 June 2015 and that art. 21, second paragraph, does not exclude, rubric 30.5 of Annex I is category B; add art. 21 (passage p-b564b7b32e629bfb1133cd69) as evidence and condition, add the art. 21 exclusions and the footnote (4) import of VLAREM I (31 May 2015) exceptions, state what the category letter entails per the Annex I legend (and art. 62 periodic schedule for A/B), and add DEPENDS_ON links to lk-5ad870ce-8a2c-4fe2-ae17-16438461e650 (art. 21 list/commencement split) and the matching legend record (lk-7016b71a-2f4a-42a2-af92-000000000003/4/5), as in sibling records lk-7016b71a-2f4a-42a2-af92-000000000108/109.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/evidence/0/versionId",
+          "explanation": "Evidence cites Codex fragment version 1540326 (start 2014-10-04) although the same row appears in the consolidated Annex I version 1356683 (from 2019-04-01, EindDatum null) whose heading ties the list to art. 21, first paragraph, 1 (exploitation begun before 1 June 2015). Wording is identical, so this is not material, but the 2014 start is anachronistic for text referring to 31 May 2015 and the consolidated version should be cited.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Cite or add the consolidated Annex I version 1356683 (start 2019-04-01) and record that Codex fragment start dates are publisher metadata.",
+          "rootCause": "STALE_VERSION"
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/",
+          "explanation": "Duplicate of existing record lk-38d20161-d11a-49e7-aadb-b9f1e1b9acc5 (same Annex I rubric and category, cited from the consolidated annex version 1356683).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Merge with or supersede by lk-38d20161-d11a-49e7-aadb-b9f1e1b9acc5, keeping one record per rubric with successor edges.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2a96ffdefbe9e7699cec3bda",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b64933fbc3944967935420ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88fa5f212359d51c074da825",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I Annex 1 classification list as in force on 31 May 2015 (referenced by footnotes (1)-(4), not archived)",
+        "DABM title V art. 5.1.1 and 5.2.1 (current indelingslijst column 8, not read)"
+      ],
+      "attestation": {
+        "propositionSha256": "74ca231de82491ba7bf0c0eb9c6608eb4a2904650b7d62c412b5d8c0f1f19812",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Annex I rubric relevant to construction-material, waste or soil installations of a Flemish construction company, but only for pre-1 June 2015 establishments not excluded by VLAREBO art. 21.",
+        "blind": true
+      },
+      "notes": "Rubric 30.5 wording and category B match the archived fragment and the consolidated Annex I (1356683). Blocking gap: art. 21 commencement scope (before 1 June 2015) and exclusions missing."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000101",
+      "inputSha256": "aeb13ce484b1f5412b8574745e40e981f98275a03abf36f13d9082e8c783b59a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The record states the Annex I category for this rubric with empty conditions and exceptions, and its title and actor read as covering every such installation. VLAREBO art. 21 (Codex version 1494946, in force from 12 February 2024) limits the Annex I list to risk establishments whose exploitation began before 1 June 2015 (later ones are governed by column 8 of the current VLAREM indelingslijst, art. 5.2.1 DABM) and excludes closures before 11 February 1946, temporary and mobile/movable installations (art. 5.1.1, 10 and 11, DABM title V), waste used for functional paving and remediation installations covered by a conformity certificate. The consolidated Annex I (version 1356683, from 1 April 2019) repeats the before-1-June-2015 scope in its heading, and footnote (4) imports the VLAREM I (31 May 2015) explanations and exceptions for the rubric. A generic 'verify applicable classification list' limitation does not make the record self-contained; a construction operator who started such an installation after 31 May 2015, or runs a mobile installation, would be misclassified.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Restate as: for risk establishments whose exploitation began before 1 June 2015 and that art. 21, second paragraph, does not exclude, rubric 30.6 of Annex I is category A (more than 10 kW to 200 kW) or B (more than 200 kW); add art. 21 (passage p-b564b7b32e629bfb1133cd69) as evidence and condition, add the art. 21 exclusions and the footnote (4) import of VLAREM I (31 May 2015) exceptions, state what the category letter entails per the Annex I legend (and art. 62 periodic schedule for A/B), and add DEPENDS_ON links to lk-5ad870ce-8a2c-4fe2-ae17-16438461e650 (art. 21 list/commencement split) and the matching legend record (lk-7016b71a-2f4a-42a2-af92-000000000003/4/5), as in sibling records lk-7016b71a-2f4a-42a2-af92-000000000108/109.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/evidence/0/versionId",
+          "explanation": "Evidence cites Codex fragment version 1540326 (start 2014-10-04) although the same row appears in the consolidated Annex I version 1356683 (from 2019-04-01, EindDatum null) whose heading ties the list to art. 21, first paragraph, 1 (exploitation begun before 1 June 2015). Wording is identical, so this is not material, but the 2014 start is anachronistic for text referring to 31 May 2015 and the consolidated version should be cited.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Cite or add the consolidated Annex I version 1356683 (start 2019-04-01) and record that Codex fragment start dates are publisher metadata.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2a96ffdefbe9e7699cec3bda",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b64933fbc3944967935420ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88fa5f212359d51c074da825",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I Annex 1 classification list as in force on 31 May 2015 (referenced by footnotes (1)-(4), not archived)",
+        "DABM title V art. 5.1.1 and 5.2.1 (current indelingslijst column 8, not read)"
+      ],
+      "attestation": {
+        "propositionSha256": "aeb13ce484b1f5412b8574745e40e981f98275a03abf36f13d9082e8c783b59a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Annex I rubric relevant to construction-material, waste or soil installations of a Flemish construction company, but only for pre-1 June 2015 establishments not excluded by VLAREBO art. 21.",
+        "blind": true
+      },
+      "notes": "Rubric 30.6 wording and category A (more than 10 kW to 200 kW) or B (more than 200 kW) match the archived fragment and the consolidated Annex I (1356683). Blocking gap: art. 21 commencement scope (before 1 June 2015) and exclusions missing."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000102",
+      "inputSha256": "9d4cd21cb1dfa4527e3c870a7cbbc3f45fac602d6d7933e17bc8f2a274d4bf71",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The record states the Annex I category for this rubric with empty conditions and exceptions, and its title and actor read as covering every such installation. VLAREBO art. 21 (Codex version 1494946, in force from 12 February 2024) limits the Annex I list to risk establishments whose exploitation began before 1 June 2015 (later ones are governed by column 8 of the current VLAREM indelingslijst, art. 5.2.1 DABM) and excludes closures before 11 February 1946, temporary and mobile/movable installations (art. 5.1.1, 10 and 11, DABM title V), waste used for functional paving and remediation installations covered by a conformity certificate. The consolidated Annex I (version 1356683, from 1 April 2019) repeats the before-1-June-2015 scope in its heading, and footnote (4) imports the VLAREM I (31 May 2015) explanations and exceptions for the rubric. A generic 'verify applicable classification list' limitation does not make the record self-contained; a construction operator who started such an installation after 31 May 2015, or runs a mobile installation, would be misclassified.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Restate as: for risk establishments whose exploitation began before 1 June 2015 and that art. 21, second paragraph, does not exclude, rubric 30.9 of Annex I is category O; add art. 21 (passage p-b564b7b32e629bfb1133cd69) as evidence and condition, add the art. 21 exclusions and the footnote (4) import of VLAREM I (31 May 2015) exceptions, state what the category letter entails per the Annex I legend (and art. 62 periodic schedule for A/B), and add DEPENDS_ON links to lk-5ad870ce-8a2c-4fe2-ae17-16438461e650 (art. 21 list/commencement split) and the matching legend record (lk-7016b71a-2f4a-42a2-af92-000000000003/4/5), as in sibling records lk-7016b71a-2f4a-42a2-af92-000000000108/109.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/evidence/0/versionId",
+          "explanation": "Evidence cites Codex fragment version 1540326 (start 2014-10-04) although the same row appears in the consolidated Annex I version 1356683 (from 2019-04-01, EindDatum null) whose heading ties the list to art. 21, first paragraph, 1 (exploitation begun before 1 June 2015). Wording is identical, so this is not material, but the 2014 start is anachronistic for text referring to 31 May 2015 and the consolidated version should be cited.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Cite or add the consolidated Annex I version 1356683 (start 2019-04-01) and record that Codex fragment start dates are publisher metadata.",
+          "rootCause": "STALE_VERSION"
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/",
+          "explanation": "Duplicate of existing record lk-93fe33b2-6e29-4891-b425-b574fc979746 (same Annex I rubric and category, cited from the consolidated annex version 1356683).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Merge with or supersede by lk-93fe33b2-6e29-4891-b425-b574fc979746, keeping one record per rubric with successor edges.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2a96ffdefbe9e7699cec3bda",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b64933fbc3944967935420ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88fa5f212359d51c074da825",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I Annex 1 classification list as in force on 31 May 2015 (referenced by footnotes (1)-(4), not archived)",
+        "DABM title V art. 5.1.1 and 5.2.1 (current indelingslijst column 8, not read)"
+      ],
+      "attestation": {
+        "propositionSha256": "9d4cd21cb1dfa4527e3c870a7cbbc3f45fac602d6d7933e17bc8f2a274d4bf71",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Annex I rubric relevant to construction-material, waste or soil installations of a Flemish construction company, but only for pre-1 June 2015 establishments not excluded by VLAREBO art. 21.",
+        "blind": true
+      },
+      "notes": "Rubric 30.9 wording and category O match the archived fragment and the consolidated Annex I (1356683). Blocking gap: art. 21 commencement scope (before 1 June 2015) and exclusions missing."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000103",
+      "inputSha256": "d05c171da7be453e853063f7005c1e05f5e4763928c6dc60808ddc75ea20612d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The footnotes only govern the Annex I list, which art. 21 VLAREBO limits to establishments whose exploitation began before 1 June 2015; for later establishments column 8 of the current VLAREM list applies and its changes do matter. The sentence 'later changes to that list do not themselves change soil obligations' should be confined to Annex I.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition citing art. 21 (p-b564b7b32e629bfb1133cd69): applies to the Annex I list for establishments whose exploitation began before 1 June 2015.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Footnote (2) fixes the referenced legislation and footnote (3) the referenced rubrics at their 31 May 2015 state; footnote (4) imports VLAREM I explanations, remarks and exceptions mutatis mutandis. The action merges these as 'the classification list'; the 'unless expressly stated otherwise' qualifier belongs only to footnote (2).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Paraphrase footnotes (2), (3) and (4) separately and keep the qualifier with (2). Note that the OVAM website reference is a consultation pointer, not law.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/evidence/0/versionId",
+          "explanation": "Evidence cites Codex fragment version 1540326 (start 2014-10-04) although the same row appears in the consolidated Annex I version 1356683 (from 2019-04-01, EindDatum null) whose heading ties the list to art. 21, first paragraph, 1 (exploitation begun before 1 June 2015). Wording is identical, so this is not material, but the 2014 start is anachronistic for text referring to 31 May 2015 and the consolidated version should be cited.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Cite or add the consolidated Annex I version 1356683 (start 2019-04-01) and record that Codex fragment start dates are publisher metadata.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b64933fbc3944967935420ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88fa5f212359d51c074da825",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-93534e04d61af0f79f95de41",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I Annex 1 classification list as in force on 31 May 2015 (referenced by footnotes (1)-(4), not archived)",
+        "DABM title V art. 5.1.1 and 5.2.1 (current indelingslijst column 8, not read)"
+      ],
+      "attestation": {
+        "propositionSha256": "d05c171da7be453e853063f7005c1e05f5e4763928c6dc60808ddc75ea20612d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Interpretive rule for the historical Annex I list used when a Flemish construction company transfers or closes land with pre-1 June 2015 risk establishments.",
+        "blind": true
+      },
+      "notes": "Footnotes (1)-(4) read correctly in substance; numbering indicative and 31 May 2015 reference state confirmed in fragment and consolidated Annex I. Minor scope/paraphrase points only."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000104",
+      "inputSha256": "dd1d1ff3dacdf07680e87e408be5ab699c4b6784d27230105054a69c2482ea20",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The record states the Annex I category for this rubric with empty conditions and exceptions, and its title and actor read as covering every such installation. VLAREBO art. 21 (Codex version 1494946, in force from 12 February 2024) limits the Annex I list to risk establishments whose exploitation began before 1 June 2015 (later ones are governed by column 8 of the current VLAREM indelingslijst, art. 5.2.1 DABM) and excludes closures before 11 February 1946, temporary and mobile/movable installations (art. 5.1.1, 10 and 11, DABM title V), waste used for functional paving and remediation installations covered by a conformity certificate. The consolidated Annex I (version 1356683, from 1 April 2019) repeats the before-1-June-2015 scope in its heading, and footnote (4) imports the VLAREM I (31 May 2015) explanations and exceptions for the rubric. A generic 'verify applicable classification list' limitation does not make the record self-contained; a construction operator who started such an installation after 31 May 2015, or runs a mobile installation, would be misclassified.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Restate as: for risk establishments whose exploitation began before 1 June 2015 and that art. 21, second paragraph, does not exclude, rubric 60, 2 of Annex I is category O; add art. 21 (passage p-b564b7b32e629bfb1133cd69) as evidence and condition, add the art. 21 exclusions and the footnote (4) import of VLAREM I (31 May 2015) exceptions, state what the category letter entails per the Annex I legend (and art. 62 periodic schedule for A/B), and add DEPENDS_ON links to lk-5ad870ce-8a2c-4fe2-ae17-16438461e650 (art. 21 list/commencement split) and the matching legend record (lk-7016b71a-2f4a-42a2-af92-000000000003/4/5), as in sibling records lk-7016b71a-2f4a-42a2-af92-000000000108/109.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/evidence/0/versionId",
+          "explanation": "Evidence cites Codex fragment version 1540345 (start 2014-10-04) although the same row appears in the consolidated Annex I version 1356683 (from 2019-04-01, EindDatum null) whose heading ties the list to art. 21, first paragraph, 1 (exploitation begun before 1 June 2015). Wording is identical, so this is not material, but the 2014 start is anachronistic for text referring to 31 May 2015 and the consolidated version should be cited.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Cite or add the consolidated Annex I version 1356683 (start 2019-04-01) and record that Codex fragment start dates are publisher metadata.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9c74c985c71f1b74d2a1adf7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a3cdf867b23d11a83f77919",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-69d966f71da0e8828495b495",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I Annex 1 classification list as in force on 31 May 2015 (referenced by footnotes (1)-(4), not archived)",
+        "DABM title V art. 5.1.1 and 5.2.1 (current indelingslijst column 8, not read)"
+      ],
+      "attestation": {
+        "propositionSha256": "dd1d1ff3dacdf07680e87e408be5ab699c4b6784d27230105054a69c2482ea20",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Annex I rubric relevant to construction-material, waste or soil installations of a Flemish construction company, but only for pre-1 June 2015 establishments not excluded by VLAREBO art. 21.",
+        "blind": true
+      },
+      "notes": "Rubric 60, 2 wording and category O match the archived fragment and the consolidated Annex I (1356683). Blocking gap: art. 21 commencement scope (before 1 June 2015) and exclusions missing."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000105",
+      "inputSha256": "1ab9c8ad450adb54ab293cb7340cdde21d177b25a33143884f5aae0bd5997947",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The record states the Annex I category for this rubric with empty conditions and exceptions, and its title and actor read as covering every such installation. VLAREBO art. 21 (Codex version 1494946, in force from 12 February 2024) limits the Annex I list to risk establishments whose exploitation began before 1 June 2015 (later ones are governed by column 8 of the current VLAREM indelingslijst, art. 5.2.1 DABM) and excludes closures before 11 February 1946, temporary and mobile/movable installations (art. 5.1.1, 10 and 11, DABM title V), waste used for functional paving and remediation installations covered by a conformity certificate. The consolidated Annex I (version 1356683, from 1 April 2019) repeats the before-1-June-2015 scope in its heading, and footnote (4) imports the VLAREM I (31 May 2015) explanations and exceptions for the rubric. A generic 'verify applicable classification list' limitation does not make the record self-contained; a construction operator who started such an installation after 31 May 2015, or runs a mobile installation, would be misclassified.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Restate as: for risk establishments whose exploitation began before 1 June 2015 and that art. 21, second paragraph, does not exclude, rubric 2.1.1 of Annex I is category A; add art. 21 (passage p-b564b7b32e629bfb1133cd69) as evidence and condition, add the art. 21 exclusions and the footnote (4) import of VLAREM I (31 May 2015) exceptions, state what the category letter entails per the Annex I legend (and art. 62 periodic schedule for A/B), and add DEPENDS_ON links to lk-5ad870ce-8a2c-4fe2-ae17-16438461e650 (art. 21 list/commencement split) and the matching legend record (lk-7016b71a-2f4a-42a2-af92-000000000003/4/5), as in sibling records lk-7016b71a-2f4a-42a2-af92-000000000108/109.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/evidence/0/versionId",
+          "explanation": "Evidence cites Codex fragment version 1540429 (start 2016-02-01) although the same row appears in the consolidated Annex I version 1356683 (from 2019-04-01, EindDatum null) whose heading ties the list to art. 21, first paragraph, 1 (exploitation begun before 1 June 2015). Wording is identical, so this is not material, but the 2014 start is anachronistic for text referring to 31 May 2015 and the consolidated version should be cited.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Cite or add the consolidated Annex I version 1356683 (start 2019-04-01) and record that Codex fragment start dates are publisher metadata.",
+          "rootCause": "STALE_VERSION"
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/",
+          "explanation": "Duplicate of existing record lk-9ffa8263-0bfb-45b5-aa76-f21f2c1e5133 (same Annex I rubric and category, cited from the consolidated annex version 1356683).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Merge with or supersede by lk-9ffa8263-0bfb-45b5-aa76-f21f2c1e5133, keeping one record per rubric with successor edges.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "kind is \"reference\" while the sibling rubric records are \"threshold\"; align the kind.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "kind is \"reference\" while the sibling rubric records are \"threshold\"; align the kind.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3a3cdf867b23d11a83f77919",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69d966f71da0e8828495b495",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a3db7343f2b9138aa331d20",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I Annex 1 classification list as in force on 31 May 2015 (referenced by footnotes (1)-(4), not archived)",
+        "DABM title V art. 5.1.1 and 5.2.1 (current indelingslijst column 8, not read)"
+      ],
+      "attestation": {
+        "propositionSha256": "1ab9c8ad450adb54ab293cb7340cdde21d177b25a33143884f5aae0bd5997947",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Annex I rubric relevant to construction-material, waste or soil installations of a Flemish construction company, but only for pre-1 June 2015 establishments not excluded by VLAREBO art. 21.",
+        "blind": true
+      },
+      "notes": "Rubric 2.1.1 wording and category A match the archived fragment and the consolidated Annex I (1356683). Blocking gap: art. 21 commencement scope (before 1 June 2015) and exclusions missing."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.8,
+      "detail": "run once by the orchestrator at 703e10f3f813b95a923327e453b39ad9f1ab18c0 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.4,
+      "detail": "run once by the orchestrator at 703e10f3f813b95a923327e453b39ad9f1ab18c0 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 34
+  }
+}

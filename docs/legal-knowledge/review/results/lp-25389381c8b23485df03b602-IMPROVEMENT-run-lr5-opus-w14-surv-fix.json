@@ -1,0 +1,240 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-25389381c8b23485df03b602",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w14-surv-fix",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "17632915c9b8de3a6443226a3187673f2fdfee09",
+  "startedAt": "2026-12-16T12:22:50Z",
+  "completedAt": "2026-12-16T12:27:00Z",
+  "assigned": [
+    "lk-c864a32d-4bb8-4d51-abe8-40c7b63222b1",
+    "lk-4d050fd4-9b8c-4a36-8f2e-9654e47d0f76",
+    "lk-fc475247-8bca-4fc1-9851-6c55a7740ae9",
+    "lk-e252f0ce-ed3d-46fb-8d0f-fc7f3249d2d0"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-c864a32d-4bb8-4d51-abe8-40c7b63222b1",
+      "inputSha256": "9ed6fa3af1b41aaa3e2ec02c3aa234e305242f9dfdcd3aad68e94803bef8a12c",
+      "outputSha256": "e8171cd3bfb38644bcc464f7cc2deb16f5ec2af92a64883235e02b8a33b8268f",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Survivor of the merge of lk-3e3adc46-6620-4f99-834e-9c46680aa274 (same art. 50, first and second paragraphs, same quotation) lacked the duplicate's unique E29 guidance and a MERGED_FROM edge; its note on the duplicate was stale.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Carry the merged duplicate's unique, verified content over to the survivor and add a MERGED_FROM relationship with evidence.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Carried over E29 guidance (bad weather as shown in the RVA communication, direct causal link, frost/heavy-rain example; indirect cause points to force majeure) as e10-e14 in a labelled guidance condition and exception; authorityType MIXED; MERGED_FROM edge; stale note replaced. Correction to the draft: the guidance condition now says E29 speaks of temporary unemployment for bad weather, not of the art. 50 suspension itself.",
+          "resolutionEvidence": ["p-b4db2647c73d9e8a612fd5f7", "p-14098c14dd502a9c0e98ccc2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-14098c14dd502a9c0e98ccc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4db2647c73d9e8a612fd5f7",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Merge survivor of lk-3e3adc46-6620-4f99-834e-9c46680aa274; all carried-over quotes checked against the archived passages; review set to null."
+    },
+    {
+      "propositionId": "lk-4d050fd4-9b8c-4a36-8f2e-9654e47d0f76",
+      "inputSha256": "821e89c2d78c9bc3de842a96a046b73ef4f7b9d9d02ef7737217717bf9b68adf",
+      "outputSha256": "999df94af253b9a8af48d719a7f1257ebf534d1ee36c60191371664be5cd151a",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Survivor of the merge of lk-7313b2b6-bc97-4d1d-816c-ce3854b4a824 (same art. 99, 3 deg. rule and art. 74, para. 1 exception) was limited to economic unemployment and E21, lacking the duplicate's bad-weather actor, E29 wording, art. 46 context and a MERGED_FROM edge.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Carry the merged duplicate's unique, verified content over to the survivor and add a MERGED_FROM relationship with evidence.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Now covers temporary unemployment for any cause: title and actor extended to bad weather (art. 50, e12), E29 full-day / not-remaining-hours wording carried over as labelled guidance (e10, e11), interrupted-day wage referenced to lk-368b19e2 and lk-c22ab872, MERGED_FROM edge. Correction to the draft: the duplicate's binding context of art. 46, para. 1, first paragraph, 1 deg. (guaranteed wage counts as wage for art. 44; wording of the royal decree of 28 July 2006, in force 1 August 2006) was missing and is added as e13, e14 with the version in the sources limitation.",
+          "resolutionEvidence": [
+            "p-5aafbe7c4992e3984758d13d",
+            "p-754a243ed6ab447205274a03",
+            "p-09073563713e41f1113ce950"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-09073563713e41f1113ce950",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5aafbe7c4992e3984758d13d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-754a243ed6ab447205274a03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14098c14dd502a9c0e98ccc2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Merge survivor of lk-7313b2b6-bc97-4d1d-816c-ce3854b4a824; all carried-over quotes checked against the archived passages; review set to null."
+    },
+    {
+      "propositionId": "lk-fc475247-8bca-4fc1-9851-6c55a7740ae9",
+      "inputSha256": "3f05e61b78f1a436ababe2848f17cada43af3cb4018c70be41b965c80dd70293",
+      "outputSha256": "57934a0b263890b3be5efd1ae2a024bc224699112b0941215262b3e0dcb7784d",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "Survivor of the merge of lk-995285c7-8619-456b-9b7d-3b1b3dd1ce1a (same art. 137, para. 1, 2 deg. b) and art. 138bis duty) lacked the duplicate's complete actor list, the art. 138bis exclusions, the language of the worker's copy, the 2017 insertion date, the E29/T79 ASR guidance and a MERGED_FROM edge.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Carry the merged duplicate's unique, verified content over to the survivor and add a MERGED_FROM relationship with evidence.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Carried over: actor incl. art. 5 of the Act of 19 March 1991 and the appointee or agent (e9); art. 138bis exclusions (e10); copy in an understandable language (e11); insertion by the royal decree of 20 January 2017 (e12); E29/T79 ASR scenario 5 guidance, code 5.2, one ASR per month (e13-e17); title says reduced or suspended; MERGED_FROM edge. Correction to the draft: added the duplicate's note that the Act of 24 February 2003 governing the transmission is not archived and was not read.",
+          "resolutionEvidence": [
+            "p-03f9c371ff57b0670446cdde",
+            "p-b5bba7cf68e41e6eaae4606b",
+            "p-27ed32f6dd14c9cd6dd0c06f",
+            "p-14a9959fb7eb3282c9fff514",
+            "p-05c6a2eb389e35a2ba2bd8c2"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-03f9c371ff57b0670446cdde",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5bba7cf68e41e6eaae4606b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef02f57890546e6dcefb4705",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27ed32f6dd14c9cd6dd0c06f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14a9959fb7eb3282c9fff514",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05c6a2eb389e35a2ba2bd8c2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Merge survivor of lk-995285c7-8619-456b-9b7d-3b1b3dd1ce1a; all carried-over quotes checked against the archived passages; review set to null.",
+      "unreadSources": [
+        "Act of 24 February 2003 on the modernisation of social-security management (not archived)"
+      ]
+    },
+    {
+      "propositionId": "lk-e252f0ce-ed3d-46fb-8d0f-fc7f3249d2d0",
+      "inputSha256": "d330e47254e6818bbb0d1f713c50d23fdfd36856064278ae86b3b3f114e0d391",
+      "outputSha256": "21e1cbe93d04e5f3312beeb147a89accb765d67fe40e80e0029ef26a0dd56259",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Survivor of the merge of lk-a01e8745-ac82-4101-b703-db2c69ea38d9 (same art. 51, para. 7, third paragraph, rule and normal-wage definition) lacked the duplicate's para. 3quater details, the art. 1ter time limit and lateness reading, the para. 3quater exemption, the amendment dates, the E21 late-communication practice with conflict 37, the E21 figure and a MERGED_FROM edge.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Carry the merged duplicate's unique, verified content over to the survivor and add a MERGED_FROM relationship with evidence.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Carried over as e18-e29: para. 3quater duty and art. 1ter time limit with the lateness reading (conditions), the para. 3quater exemption (exception), amendment dates of 1999, 2012 and 2014 (timing), E21 late-communication practice with conflict 37 of Q-e694eb3e and EUR 3,500.99 (labelled guidance); schemaVersion 1.2.0 for the relationships field; MERGED_FROM edge. Correction to the draft: the consequence of the exemption for the wage duty is now marked as a reading, not stated as fact.",
+          "resolutionEvidence": [
+            "p-d3080e58279770367262458f",
+            "p-1b253d1764db47c90e70bbce",
+            "p-8b3d3ff67afd7f8765687dd0",
+            "p-6f52595bd97801c2af40b214"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d3080e58279770367262458f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b253d1764db47c90e70bbce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b3d3ff67afd7f8765687dd0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f52595bd97801c2af40b214",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-01cf067b73faa0c2a08d2e3b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Merge survivor of lk-a01e8745-ac82-4101-b703-db2c69ea38d9; all carried-over quotes checked against the archived passages; review set to null.",
+      "registerLinks": ["Q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d"]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.1,
+      "detail": "exit 0 in /tmp/w14/wt2/surv after the edits; warnings only, none for the assigned records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "8145 records, 1860 edges, 0 errors, 0 cycles; 19 warnings, none for the assigned or merged records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w14/stage-fix/run-lr5-opus-w14-surv-fix",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "1 valid result file(s), 0 invalid"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}

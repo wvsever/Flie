@@ -1,0 +1,681 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-77854dd144b258a3f07a1e12",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w15-7785-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "1cb8ca1542c2c0337434bcfe34f43f3767f77c87",
+  "startedAt": "2026-12-16T12:43:00Z",
+  "completedAt": "2026-12-16T12:45:46Z",
+  "assigned": [
+    "lk-04ea1487-e057-4f5e-896b-e3db58107a57",
+    "lk-18865864-784f-4fad-b28b-00cc1b85655b",
+    "lk-64c686ca-3ed1-4067-ba0e-c794d5f7b280",
+    "lk-6b00cb7f-90e8-40eb-baa6-ff6ab218d957",
+    "lk-7710ef61-015a-4fb2-be14-de71231966e1",
+    "lk-9516ac11-7b2f-41dc-9cc9-7f09a7244e6b",
+    "lk-a4c3b6d1-3dfa-4286-a019-26a11aa59431",
+    "lk-ab6ec5ae-a6b2-4323-8644-3af7074ffa97",
+    "lk-e444775a-755b-4395-b6bf-274d1e920f87",
+    "lk-fe56980c-06a5-413e-b617-f2e78240fda6"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-04ea1487-e057-4f5e-896b-e3db58107a57",
+      "inputSha256": "92640b4628f7e420add95f3b1ce65839e80adcce6adefd0a7b1f192689f329e2",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "The record rests only on the FPS asbestos FAQ and says Codex art. VI.3-27 § 3 was not read, but the binding text is archived: wellbeing-at-work-code-2017 art. VI.3-27 (p-41b2119d0d8d65b66f98d5fd), inserted by KB 2025-12-19 art. 17, in force 22 December 2025. § 3 provides that for asbestos inventory work, fibre-concentration measurements, analyses of asbestos in materials and reception/processing of asbestos waste in recycling facilities an annual notification suffices and the employer keeps a detailed overview available to the inspector; § 4 requires the form on the FPS Employment website; § 1 addresses notifications to the 'plaatselijke directie TWW'. The binding text must lead; the 'single regional directorate of the registered office' is only the FPS's administrative reading and is not in the Codex.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add VI.3-27 §§ 1, 3 and 4 as leading evidence (annual notification suffices, detailed overview kept for the inspector, FPS form, in force 22 December 2025), link to lk-9712fb75-c4c4-4342-86ac-2ef2135376a4 (VI.3-27 notification record), keep the registered-office directorate as FPS guidance only, and delete the limitation saying VI.3-27 § 3 was not read.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The Codex addresses the employer (werkgever) whose workers perform these activities, not any 'undertaking'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the employer as actor."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-90de5414319118468b365f02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a17b2c439684ba793cd5277",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8eb4932f08e16edabcc571c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "92640b4628f7e420add95f3b1ce65839e80adcce6adefd0a7b1f192689f329e2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Codex Book VI title 3 applies to employers whose workers do asbestos inventory, measurement or analysis work, which a construction company may do; most will not.",
+        "blind": true
+      },
+      "notes": "Guidance label is honest, but archived binding text VI.3-27 must lead."
+    },
+    {
+      "propositionId": "lk-18865864-784f-4fad-b28b-00cc1b85655b",
+      "inputSha256": "264f19bfe3045c12feef676e21a52e0dbee4033560119b7d2e1da1d382e82465",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "One record holds two independent classifications from VLAREM II art. 1.1.2: bonded vs non-bonded asbestos, and 'use of asbestos' (>100 kg raw asbestos a year in production) vs 'work with asbestos-containing products'. They are separately amendable definitions used by different duties (waste rubrics and chapter 4.7 vs chapter 4.7/6.4 measures).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Split into (a) bonded/non-bonded asbestos definition and (b) 'use of asbestos' / 'work with asbestos-containing products' definition with the 100 kg threshold; record successor edges.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitation says the archive holds no later consolidated version of art. 1.1.2. It does: flemish-vlarem-ii-1995-codex-2026-12-10 and -2026-12-13 contain art. 1.1.2 in the versions from 11 December 2026 and from 12 December 2026, and the 'DEFINITIES ASBESTBEHEERSING' wording quoted here is unchanged in both.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Cite the version from 12 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13) as the current text and keep the 3 November–10 December 2026 version as history; remove the 'no later version archived' statement.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4a30d9fa6b37e3d2e557c4bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48da6d7684e6d9148a1ac489",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d26ed08da7f0a08e7467395",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-777020df381d12ddd1a46b58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c34eb1405cad15a0390e5756",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bdebf8379e081b0523f4f113",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-555e9159b1312deca84ce858",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "264f19bfe3045c12feef676e21a52e0dbee4033560119b7d2e1da1d382e82465",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish contractors handling asbestos-containing materials fall under VLAREM II asbestos chapters that use these definitions.",
+        "blind": true
+      },
+      "notes": "Wording verified against three archived consolidations; split needed."
+    },
+    {
+      "propositionId": "lk-64c686ca-3ed1-4067-ba0e-c794d5f7b280",
+      "inputSha256": "dd8f190bd8d123b69065ded1f398931a9e10794c16359930890948bc4ee8fa4d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "Only the FPS FAQ is cited and Codex art. I.1-5 § 2 is said to be unread, but it is archived (wellbeing-at-work-code-2017 art. I.1-5, p-3ddfff350e9c6c316da8cd1b, inserted by KB 2024-05-12, in force 20 June 2024): where the user does not use the models and forms of § 1, he bears responsibility for full conformity with their content. The asbestos-specific articles also say the FPS form or model 'is used' (VI.3-27 § 4 for notifications; the inventory model for drawing up the inventory). The binding text must lead and the record must show that the specific Codex wording prescribes the FPS form while I.1-5 § 2 is the general provision allowing own documents at the user's risk; the FAQ's 'in principle may' is the FPS reading of that interplay.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Lead with Codex art. I.1-5 §§ 1-2 (in force 20 June 2024); cite VI.3-27 § 4 and the inventory-model sentence as the specific provisions; state the FAQ only as the FPS reading; remove the 'I.1-5 § 2 not read' limitation.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "'exception' kind for a permission; the conformity responsibility is a consequence rather than a condition.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Use kind permission or keep exception with the responsibility in action/limitations."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b14af07954ba181225daf47c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7c58fa66ea5eba14fffd84c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8136b1120603cd08b80ac256",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "dd8f190bd8d123b69065ded1f398931a9e10794c16359930890948bc4ee8fa4d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies doing asbestos work produce Codex asbestos notifications and inventories for which FPS models exist.",
+        "blind": true
+      },
+      "notes": "Binding I.1-5 § 2 archived and must lead."
+    },
+    {
+      "propositionId": "lk-6b00cb7f-90e8-40eb-baa6-ff6ab218d957",
+      "inputSha256": "62ef39538e9035819362cc4e93b3f8c73c72db4d36832d0a2f2f0c8cf56fcfba",
+      "digestVersion": "2",
+      "disposition": "SUPERSEDE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "A normative obligation record is led by the committee text of the bill (DOC 55 3697/016), which is preparatory work. The enacted rule is archived: Programme Act 22 December 2023 art. 70 and royal-decree-38-1967 (Justel consolidation, amendments published to 1 June 2026, copy dated 9 June 2026) art. 23bis/2, in force 1 July 2024, with identical wording. Existing records lk-e56a6027-9a83-4511-8447-c6457d227bc3 and lk-32889860-54a3-4ce6-9144-7fe8bef704bc already state this duty from the binding text. The limitation that bill article numbers differ is also wrong for this chapter (arts. 69-78 match).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e8", "e9"],
+          "proposedCorrection": "Supersede by lk-e56a6027-9a83-4511-8447-c6457d227bc3 (RD 38 art. 23bis/2); keep this record only as legislative history or reject it as a duplicate.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-536d0a6cfaa8e770563d03f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72ed6544ba41ac1713236255",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2cfcaadcc3d49bcbb04a31d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f4bdd9392af3329b2d451f1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "62ef39538e9035819362cc4e93b3f8c73c72db4d36832d0a2f2f0c8cf56fcfba",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Self-employed persons performing art. 30bis works with helpers are construction-sector actors.",
+        "blind": true
+      },
+      "notes": "Bill text matches enacted 23bis/2; binding duplicate exists."
+    },
+    {
+      "propositionId": "lk-7710ef61-015a-4fb2-be14-de71231966e1",
+      "inputSha256": "216b9bc90775e287ae92ab66fb658dfab65b70ae7e3ce2bf13d4b91cd69f5b68",
+      "digestVersion": "2",
+      "disposition": "SUPERSEDE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "Transitional deadline taken from the bill (DOC 55 3697/016 arts. 77-78). The enacted Programme Act of 22 December 2023 is archived: art. 77 (p-c9a192b1149e2e4c883e550f) and art. 78 (p-5294aead765ac16d3fcd1313) with the same wording; RD 38 notes give 1 July 2024 as entry into force. lk-44b538b8-f7ee-4d5f-8d4d-6da301ee38c1 already records art. 78 from the enacted text.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4", "e5"],
+          "proposedCorrection": "Supersede by lk-44b538b8-f7ee-4d5f-8d4d-6da301ee38c1; if kept, re-anchor on programme-act-2023-12-22 arts. 77-78.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "Two actors and two transitional rules (§ 1 companies/working partners, § 2 self-employed/helpers) are combined in one record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "If retained, split per actor (art. 78 § 1 and § 2).",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-28253fe061a8c8c6475fb8fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4cf67fc89b737043e8628596",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-359061c3372783ba8179e3ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a5d8e96e71529b7ece7db74",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c83d87bf8b9a7f4a7eb2a2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6f861203debf6a589c6288b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "216b9bc90775e287ae92ab66fb658dfab65b70ae7e3ce2bf13d4b91cd69f5b68",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to construction companies and self-employed persons doing art. 30bis works; deadline passed on 31 December 2024.",
+        "blind": true
+      },
+      "notes": "Historical transitional rule; binding duplicate exists."
+    },
+    {
+      "propositionId": "lk-9516ac11-7b2f-41dc-9cc9-7f09a7244e6b",
+      "inputSha256": "1845c491dac86203d0c497540d7f5c04ceac95cf2e7cc91b1a2fda3103120b4f",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "Two distinct actors and infringements (company under RD 38 art. 17bis § 1ter with joint liability of directors; self-employed person under § 1quater for helpers) plus recidivism (§ 2/1), mitigation (§ 2) and the authority's 12-month notice period (art. 17ter) are combined in one financial record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Split into the company fine (§ 1ter, with directors' joint liability) and the self-employed helper fine (§ 1quater); attach mitigation and recidivism to each or record them separately; the 12-month notice period is a procedural rule for the RSVZ official.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "No entry into force is stated: art. 66 falls under the chapter whose art. 77 sets entry into force by royal decree, at the latest 1 July 2024; RD 38 note (5) to art. 17bis gives 1 July 2024.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add entry into force 1 July 2024 and cite the RD 38 consolidated art. 17bis (amendments to 1 June 2026) as the current text; the amounts verified there are unchanged.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "RD 38 art. 17bis § 2 also allows full or partial suspension (uitstel) of payment and lets labour courts reduce fines; not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Mention suspension and court reduction in limitations or a linked record."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-79932ee0d71129741260fe12",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-094699b71f8780533071e873",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c4ef53d2a8c759701a341dd7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e9d9e45ea7351d0d4b4997a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1845c491dac86203d0c497540d7f5c04ceac95cf2e7cc91b1a2fda3103120b4f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies with working partners and self-employed contractors with helpers performing art. 30bis works are the targeted actors.",
+        "blind": true
+      },
+      "notes": "Amounts verified against Programme Act art. 66 and RD 38 consolidated art. 17bis."
+    },
+    {
+      "propositionId": "lk-a4c3b6d1-3dfa-4286-a019-26a11aa59431",
+      "inputSha256": "848d0f26b8434d374ec27640c9c0023f8fe5d8697457d2dd4c14ece9a074829b",
+      "digestVersion": "2",
+      "disposition": "SUPERSEDE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "The fine is stated from the bill (DOC 55 3697/016) while the enacted text (Programme Act 22 December 2023 art. 66; RD 38 art. 17bis §§ 1ter, 1quater, 2) is archived and already recorded in lk-9516ac11-7b2f-41dc-9cc9-7f09a7244e6b.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e6"],
+          "proposedCorrection": "Supersede by the binding-text fine record(s) (lk-9516ac11-7b2f-41dc-9cc9-7f09a7244e6b, after its split).",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "The timing cites only the art. 23bis/1 deadlines (working partners) although the actor also covers the art. 23bis/2 helper formalities; two actors in one record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10"],
+          "proposedCorrection": "If retained, split per actor and cite both deadlines from the enacted text.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-63dbac2ff78a45335d6b3d19",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5f23a9a088524f8bb5df0382",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68979ea6c8e92ae1582970e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b647f371120571995cf88d3b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec13b18fb0b5b014adcca756",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5aed112199a6f254074afecd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-76d2cd3d0cd051c1162c635d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-536d0a6cfaa8e770563d03f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72ed6544ba41ac1713236255",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "848d0f26b8434d374ec27640c9c0023f8fe5d8697457d2dd4c14ece9a074829b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Fines target construction companies and self-employed contractors performing art. 30bis works.",
+        "blind": true
+      },
+      "notes": "Duplicate of binding record; bill-based."
+    },
+    {
+      "propositionId": "lk-ab6ec5ae-a6b2-4323-8644-3af7074ffa97",
+      "inputSha256": "238a9458a81b24c8b8ac73ad189d11d7324d829deec23a809e51c39667ff3764",
+      "digestVersion": "2",
+      "disposition": "SUPERSEDE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "The working-partner definition is taken from the bill although the enacted definition is archived in royal-decree-38-1967 (Justel consolidation, amendments published to 1 June 2026, copy dated 9 June 2026) art. 23bis/1, last paragraph (in force 1 July 2024, identical wording) and is relied on in lk-eaed5143-e23d-4a30-8b76-016ae9e6b671.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Re-anchor the definition on RD 38 art. 23bis/1 last paragraph (or supersede by the binding record if it already carries the definition); keep the bill only as history.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The employee-declaration element is part of the definition, not an exception.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Move it into the definition text."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-76d2cd3d0cd051c1162c635d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-536d0a6cfaa8e770563d03f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72ed6544ba41ac1713236255",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "238a9458a81b24c8b8ac73ad189d11d7324d829deec23a809e51c39667ff3764",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Companies performing art. 30bis works must identify their working partners.",
+        "blind": true
+      },
+      "notes": "Enacted wording identical; bill must not lead."
+    },
+    {
+      "propositionId": "lk-e444775a-755b-4395-b6bf-274d1e920f87",
+      "inputSha256": "69f5cc6932521bb12e8882f3d4604f26cda1f6a00271a7fe5269ad9d27f89c8a",
+      "digestVersion": "2",
+      "disposition": "SUPERSEDE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "An obligation is built on ministerial statements in a committee report (DOC 55 3697/010), which is never law. The enacted duty (RD 38 arts. 23bis/1 and 23bis/2, in force 1 July 2024) is archived and recorded in lk-eaed5143-e23d-4a30-8b76-016ae9e6b671 and lk-e56a6027-9a83-4511-8447-c6457d227bc3.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4", "e5"],
+          "proposedCorrection": "Supersede by the binding records; keep MyEnterprise and free-of-charge registration only as non-binding context.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "The record makes each mandatary of a 'construction or cleaning' company the duty-bearer with an undefined 'in time' deadline. The law puts the duty on the company subject to corporate or non-resident tax performing art. 30bis § 1, 1°, a) works (working partners) and on the self-employed person (helpers), with deadlines before the start and within 15 days after the end; cleaning is not named in the article (scope is the art. 30bis works list).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e5"],
+          "proposedCorrection": "Correct actor, scope and deadline per RD 38 arts. 23bis/1-23bis/2, or supersede.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5120472ffe190183744f2aba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e57f9c0d5395d24ade267b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70254f8d67756d2787036707",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-20f2da8c0898cedacc334a63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3367abac23e995b395d3ab57",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e3d1c47aa5313afa583b4d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ae6a0d12dcbaf57ba7e93ae",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "69f5cc6932521bb12e8882f3d4604f26cda1f6a00271a7fe5269ad9d27f89c8a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The underlying KBO registration duty applies to construction companies performing art. 30bis works.",
+        "blind": true
+      },
+      "notes": "Committee report must not lead an obligation."
+    },
+    {
+      "propositionId": "lk-fe56980c-06a5-413e-b617-f2e78240fda6",
+      "inputSha256": "c4ed0e8844f513d10498c370dc1be3b0064e6827f65d994c06b484dc56256edf",
+      "digestVersion": "2",
+      "disposition": "SUPERSEDE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "The working-partner registration duty is led by the bill (DOC 55 3697/016) although the enacted text (Programme Act 22 December 2023 art. 69; royal-decree-38-1967 (Justel consolidation, amendments published to 1 June 2026, copy dated 9 June 2026) art. 23bis/1, in force 1 July 2024, identical wording) is archived and already recorded in lk-eaed5143-e23d-4a30-8b76-016ae9e6b671. The timing still cites the bill's entry-into-force clause instead of the actual 1 July 2024 date.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e7", "e9"],
+          "proposedCorrection": "Supersede by lk-eaed5143-e23d-4a30-8b76-016ae9e6b671; if kept, re-anchor on RD 38 art. 23bis/1 with entry into force 1 July 2024.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-28cf8876ac1e46a8a49d04d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c0801c7195259c6d75e663d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-76d2cd3d0cd051c1162c635d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-536d0a6cfaa8e770563d03f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72ed6544ba41ac1713236255",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c83d87bf8b9a7f4a7eb2a2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6f861203debf6a589c6288b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28253fe061a8c8c6475fb8fc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c4ed0e8844f513d10498c370dc1be3b0064e6827f65d994c06b484dc56256edf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies performing art. 30bis works with working partners are directly targeted.",
+        "blind": true
+      },
+      "notes": "Bill text matches enacted 23bis/1; binding duplicate exists."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.8,
+      "detail": "run once by the orchestrator at 1cb8ca1542c2c0337434bcfe34f43f3767f77c87 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.3,
+      "detail": "run once by the orchestrator at 1cb8ca1542c2c0337434bcfe34f43f3767f77c87 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-c1c2a189-2ba2-41ec-b54e-be9d8d61ac17",
   "kind": "obligation",
   "title": "VLAREMA art. 6.1.1.4/1 (version from 1 April 2019): besides the general conditions, collectors, waste dealers and brokers and waste producers of contaminated soil materials from earthworks, dredging or clearing works must, for the check of the volume balance, be able to show the recognised soil management organisations that the contaminated soil went to a permitted processor; for soil applied outside Flanders, that it went to an installation authorised there to accept it",
@@ -48,6 +48,7 @@
   "timing": [],
   "quantities": [],
   "limitations": [
+    "LR5 improvement 2026-12-16: split into lk-6750c5e7-67f3-4877-926c-9c577c941ef6 (contaminated soil materials, proof to recognised soil management organisations) and lk-5771bf44-8cef-4bd4-875d-51a313fb84d6 (soil materials applied outside Flanders, not limited to contaminated soil, proof of transfer to an authorised installation, no addressee named).",
     "Archived Codex Vlaanderen consolidation of VLAREMA (SHA-256 b36642e6…); art. 6.1.1.4/1 is shown in a single version (Codex version 1356496, from 1 April 2019, no end date recorded). Whether that version is still in force on 9 December 2026, and any later amendment, was not verified.",
     "The volume balance, the soil management report and the role of soil management organisations are governed by VLAREBO (title X) and were not read here; who counts as the waste producer of excavated soil on a given job was not determined.",
     "Flie could keep the transport document and processor references per site as the company's own evidence; it must not tell a soil management organisation that the balance is closed.",
@@ -61,5 +62,13 @@
       "report": "docs/legal-knowledge/research-results/p1-116-120-review.md"
     }
   ],
-  "review": null
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound of the two paragraphs of VLAREMA art. 6.1.1.4/1, which differ in object, destination and addressee.",
+    "successorIds": [
+      "lk-6750c5e7-67f3-4877-926c-9c577c941ef6",
+      "lk-5771bf44-8cef-4bd4-875d-51a313fb84d6"
+    ]
+  }
 }

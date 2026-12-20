@@ -1,0 +1,257 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Flie independent temporal attestation 1.0.0",
+  "description": "Append-only temporal review sidecar. New fenced submissions require exact source and policy content bindings; legacy records remain diagnostic.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "assessmentId",
+    "assessmentSha256",
+    "propositionId",
+    "propositionDigest",
+    "digestVersion",
+    "dependencyDigests",
+    "originalResultReference",
+    "originalResultSha256",
+    "verificationResultReference",
+    "verificationResultSha256",
+    "reviewerSession",
+    "policyVersion",
+    "verifiedOn",
+    "verifiedThrough",
+    "dimensionDigests",
+    "jurisdiction",
+    "applicabilityScope",
+    "intervalBoundarySemantics",
+    "epochs",
+    "continuity",
+    "methodology",
+    "rationale",
+    "blockers"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "assessmentId": {
+      "type": "string",
+      "pattern": "^qa-[a-f0-9]{64}$"
+    },
+    "assessmentSha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "propositionId": {
+      "type": "string",
+      "pattern": "^lk-[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$"
+    },
+    "propositionDigest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "digestVersion": {
+      "const": "2"
+    },
+    "dependencyDigests": {
+      "type": "object",
+      "additionalProperties": {
+        "type": ["string", "null"],
+        "pattern": "^[a-f0-9]{64}$"
+      }
+    },
+    "originalResultReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "originalResultSha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "verificationResultReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "verificationResultSha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "reviewerSession": {
+      "type": "string",
+      "minLength": 1
+    },
+    "policyVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "verifiedOn": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "verifiedThrough": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "dimensionDigests": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[a-f0-9]{64}$"
+      }
+    },
+    "jurisdiction": {
+      "enum": [
+        "BE",
+        "BE-VLG",
+        "BE-WAL",
+        "BE-BRU",
+        "BE-DE",
+        "BE-LOCAL",
+        "EU",
+        "SUPRANATIONAL_APPLICABLE_BE",
+        "UNKNOWN"
+      ]
+    },
+    "applicabilityScope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "intervalBoundarySemantics": {
+      "const": "HALF_OPEN"
+    },
+    "epochs": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "from",
+            "until",
+            "legalForce",
+            "application",
+            "condition",
+            "boundaryKind",
+            "evidence",
+            "rationale"
+          ],
+          "properties": {
+            "from": {
+              "type": "string",
+              "format": "date",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+            },
+            "until": {
+              "type": ["string", "null"],
+              "format": "date",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+            },
+            "legalForce": {
+              "enum": [
+                "IN_FORCE",
+                "FUTURE",
+                "REPEALED",
+                "EXPIRED",
+                "ANNULLED",
+                "SUSPENDED",
+                "UNKNOWN"
+              ]
+            },
+            "application": {
+              "enum": ["APPLICABLE", "NOT_APPLICABLE", "UNKNOWN"]
+            },
+            "condition": {
+              "type": ["string", "null"]
+            },
+            "boundaryKind": {
+              "enum": [
+                "PUBLICATION",
+                "ENTRY_INTO_FORCE",
+                "APPLICATION",
+                "AMENDMENT",
+                "REPEAL",
+                "TRANSITION",
+                "IMPLEMENTATION",
+                "SUSPENSION",
+                "RESUMPTION",
+                "EXPIRY",
+                "OTHER"
+              ]
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["sourceId", "sourceSha256", "versionId", "passageId", "provision"],
+                "properties": {
+                  "sourceId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "sourceSha256": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  "versionId": {
+                    "type": "string"
+                  },
+                  "passageId": {
+                    "type": "string",
+                    "pattern": "^p-[a-f0-9]{24}$"
+                  },
+                  "provision": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "rationale": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "minItems": 1,
+        "uniqueItems": true
+      }
+    },
+    "continuity": {
+      "enum": ["CONFIRMED", "UNKNOWN", "DISPUTED"]
+    },
+    "methodology": {
+      "type": "string",
+      "minLength": 1
+    },
+    "rationale": {
+      "type": "string",
+      "minLength": 1
+    },
+    "blockers": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "sourceDigests": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[a-f0-9]{64}$"
+      }
+    },
+    "policySha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    }
+  }
+}

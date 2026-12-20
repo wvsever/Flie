@@ -1,0 +1,492 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-790f33943abfa32e34a13af7",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w22-790f-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "5d84d38d441471dbc064fabdbb5ee28de4b513ef",
+  "startedAt": "2026-12-16T23:11:55Z",
+  "completedAt": "2026-12-16T23:14:29Z",
+  "assigned": [
+    "lk-000628d5-763d-41a7-a4ab-a026d4e5f6a7",
+    "lk-0080b41b-efcd-4abf-8aee-7cfc59376363",
+    "lk-00c8c986-1e5c-49fa-ad48-8979d4e5f6a7",
+    "lk-04af815b-567f-45e4-ae48-a01bc3d4e5f6",
+    "lk-51506d46-fece-4f3c-9ec8-78c3a4c5107e",
+    "lk-8048817a-c9b4-48ef-9994-c50111bec685",
+    "lk-bff6e9cc-5066-4ff8-b42b-7573220947cd",
+    "lk-c3ff1747-3904-4137-9f02-09acd500b88f",
+    "lk-d33d491d-5d84-4b7d-b8f6-a04470e36413",
+    "lk-ffd6353d-e799-4525-a826-e03746455450"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-000628d5-763d-41a7-a4ab-a026d4e5f6a7",
+      "inputSha256": "d00665a71c7587fa7257fbd4070406ba5ed94a78fe7354367b7df0f65b10d79f",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Energiebesluit art. 8.8.1, § 2 (version 1407452, from 2020-11-07, still the only version) sets several independently amendable obligations for the quality-framework organiser. The record merges two of them: the qualification procedure (optional training, mandatory theoretical and practical examination; first subparagraph) and the quality-control quota (at least 10% desk and 10% on-site checks a year, topped up by targeted checks so 90% of active practitioners get both checks; second and third subparagraphs). Every field cites e1-e3 together, so the evidence binding is not atomic either.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into (a) qualification-procedure obligation (e1) and (b) annual control-quota obligation (e2, e3), each with its own evidence binding; consider separate records for the other § 2 duties (half of on-site checks on reported flow rates, blind submission, database, impartiality) or list them as uncovered in limitations.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "'Training component is optional' is not an exception or derogation; the text sets a minimum content of the procedure ('minstens ... een facultatieve opleiding'), meaning a training must be offered but attending it is optional.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Move to the action text of the qualification record: the procedure includes at least an optional training, a mandatory theory exam and a mandatory practical exam; leave exceptions empty.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "§ 1 limits the duty to an organiser of a quality framework for airtightness tests or ventilation reports 'zoals vastgelegd door de minister'; the scope condition is not recorded.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add condition: the organiser runs a quality framework for airtightness tests or ventilation reports as laid down by the minister (art. 8.8.1, § 1)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-000628d5763d81a744aba026",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea8d953ecc00d92e328f10f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b6510ac1d79bfd4a053b6b23",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "d00665a71c7587fa7257fbd4070406ba5ed94a78fe7354367b7df0f65b10d79f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The duty binds quality-framework organisers, not construction companies that commission airtightness or ventilation reports.",
+        "blind": true
+      },
+      "notes": "Wording verified against art. 8.8.1 version 1407452 (no later or future version archived). Content correct; composite of independently amendable duties.",
+      "unreadSources": [
+        "Ministerial decision fixing the quality frameworks (not checked in this review)"
+      ]
+    },
+    {
+      "propositionId": "lk-0080b41b-efcd-4abf-8aee-7cfc59376363",
+      "inputSha256": "d6b18bbe3ca6c7a83d2796abeb3a6992cc75905d736eee0fd5edefdae0c6936d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-73e8e46e11c177dc7d3e54b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1de5fa48c4eec2ea16d5d680",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f3d583ce448324f4baff332",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "d6b18bbe3ca6c7a83d2796abeb3a6992cc75905d736eee0fd5edefdae0c6936d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that owns a renewable installation can be the certificate beneficiary filing an expertise or standard dossier.",
+        "blind": true
+      },
+      "notes": "Verified against art. 6.1.2 § 5 version 1482776 (only version). Consistent with Energy Decree art. 7.1.3 (from 2025-01-01) and definition art. 1.1.3, 93°/1 (version from 2026-08-13), which the limitation correctly leaves unbound."
+    },
+    {
+      "propositionId": "lk-00c8c986-1e5c-49fa-ad48-8979d4e5f6a7",
+      "inputSha256": "8e4a8ff067bb0cdbdbaf684b221fa9f85c206aff18ae25b1514f0fe8de9f9c18",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "The record calls the scheme historical but states no period. Art. 7.14.1, § 1, third subparagraph (version 1465047) grants the premium only 'tot en met 31 maart 2023', the § 2 amounts cover commissioning in 2021, 2022 and 1 January-31 March 2023, and § 4 requires the complete application within nine months of commissioning (fifteen months for 2021 installations). Without these dates the record does not show when § 6 could apply.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add evidence from art. 7.14.1, §§ 1, 2 and 4 and timing: premium granted to 31 March 2023 for installations commissioned 2021 to 31 March 2023, application within nine months of commissioning (fifteen for 2021); closed for new installations.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "§ 6 applies the substantive premium conditions mutatis mutandis; the record does not mention the de minimis basis (Regulation 1407/2013), the budget limit or the § 3 technical conditions, nor that § 1 limits beneficiaries to natural persons (including self-employed).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Note in conditions or limitations that the § 1-§ 5 conditions (natural-person beneficiaries, de minimis, budget, § 3 technical conditions, § 5 repayment) apply correspondingly."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-00c8c9861e5cd9fa2d488979",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c4b8ac99435bf3180f9c0d1a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "8e4a8ff067bb0cdbdbaf684b221fa9f85c206aff18ae25b1514f0fe8de9f9c18",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Closed scheme; a construction company would only meet it as the installer or as a natural-person self-employed investor before 31 March 2023.",
+        "blind": true
+      },
+      "notes": "Verified against art. 7.14.1 version 1465047 (only version) and Energy Decree art. 4.7.1 § 2, 1°."
+    },
+    {
+      "propositionId": "lk-04af815b-567f-45e4-ae48-a01bc3d4e5f6",
+      "inputSha256": "0aae64838f8b935e53e4de2e610af7efa1ac48743aaa93ca904134555a2c2d03",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-04af815b567f45e46e48a01b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-76ef5d20c98565943a15292d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-741e8971c18f0ddc6742e10d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "0aae64838f8b935e53e4de2e610af7efa1ac48743aaa93ca904134555a2c2d03",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that holds an EPC energy-expert recognition type A or D, or employs such a person, is bound.",
+        "blind": true
+      },
+      "notes": "Verified against art. 8.1.1/2 version 1431004 (only version) and art. 8.1.1/1; the five-year central exam in art. 8.1.1/3 (version 1545989 from 2026-07-20) is correctly kept out of scope.",
+      "unreadSources": ["Ministerial implementing rules on hours and permitted training activities"]
+    },
+    {
+      "propositionId": "lk-51506d46-fece-4f3c-9ec8-78c3a4c5107e",
+      "inputSha256": "80165f31e689a1090f49a3453458eac85f504ec14d680065ebf9343e55fb4f1b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/exceptions/2",
+          "explanation": "The § 5/1 derogation for the art. 6.4.1/1/6 DIY roof-insulation premium is limited by the same paragraph to invoices dated 1 July 2022 to 30 June 2024, applied for within 24 months of the invoice date, so it is spent before this version starts on 1 January 2027; the exception is stated without that period.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Add that § 5/1 covers only invoices dated 1 July 2022-30 June 2024 with application within 24 months, so it has no remaining effect from 1 January 2027."
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "The art. 17/18 amendment entry explains the change of the referenced range; it is not an exception to the rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5", "e7"],
+          "proposedCorrection": "Move the art. 17/18 explanation to limitations."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-340f1787b5a6bce02506ad24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ba85ef08a11d2f6708239f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-548792c22869b91fb5037903",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e750025e269678049f07e8e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7369de9097f82bead196f68d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb907779d5159db7e3920032",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "80165f31e689a1090f49a3453458eac85f504ec14d680065ebf9343e55fb4f1b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company can be the investor in its own building for these premiums and issues the final invoices on which applications rely.",
+        "blind": true
+      },
+      "notes": "Verified art. 6.4.1/6 future version 1545978 (from 2027-01-01) against current version 1527401 (2025-07-01 to 2026-12-31): only § 5, first subparagraph changes (art. 18 of the decree of 29 May 2026); in-force date art. 69 and transitional art. 66 verified. Record is correctly framed as the 2027 version, not current law. The changed range (6.4.1/1 to 6.4.1/5/1) and art. 66 transitional for pre-2027 applications under 6.4.1/5/2 §§ 1, 2, 4 are correct."
+    },
+    {
+      "propositionId": "lk-8048817a-c9b4-48ef-9994-c50111bec685",
+      "inputSha256": "0afabe6984e07d5d0b270d626af41eaf7c611a9f7ab8113c3b4f754df1a48256",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ca73309b2420e30882c78401",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ba85ef08a11d2f6708239f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-062ea6898ae290ef6a331717",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-548792c22869b91fb5037903",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "0afabe6984e07d5d0b270d626af41eaf7c611a9f7ab8113c3b4f754df1a48256",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company can be the investor in its own building for these premiums and issues the final invoices on which applications rely.",
+        "blind": true
+      },
+      "notes": "Verified art. 6.4.1/6 future version 1545978 (from 2027-01-01) against current version 1527401 (2025-07-01 to 2026-12-31): only § 5, first subparagraph changes (art. 18 of the decree of 29 May 2026); in-force date art. 69 and transitional art. 66 verified. Record is correctly framed as the 2027 version, not current law. § 3, third subparagraph unchanged. The art. 66 transitional has no practical effect on this rule (it concerns 6.4.1/5/2, not 6.4.1/1 or 6.4.1/5); harmless."
+    },
+    {
+      "propositionId": "lk-bff6e9cc-5066-4ff8-b42b-7573220947cd",
+      "inputSha256": "891a91a6f5a666162f2a6ceb5f5df9d682d740878924d1ce48624931d33a2eca",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ca73309b2420e30882c78401",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ba85ef08a11d2f6708239f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-062ea6898ae290ef6a331717",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-548792c22869b91fb5037903",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "891a91a6f5a666162f2a6ceb5f5df9d682d740878924d1ce48624931d33a2eca",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company can be the investor in its own building for these premiums and issues the final invoices on which applications rely.",
+        "blind": true
+      },
+      "notes": "Verified art. 6.4.1/6 future version 1545978 (from 2027-01-01) against current version 1527401 (2025-07-01 to 2026-12-31): only § 5, first subparagraph changes (art. 18 of the decree of 29 May 2026); in-force date art. 69 and transitional art. 66 verified. Record is correctly framed as the 2027 version, not current law. § 3, fourth subparagraph unchanged; heat-pump premiums of 6.4.1/1/1 and 6.4.1/5/1 have rows for applications to 31 December 2027."
+    },
+    {
+      "propositionId": "lk-c3ff1747-3904-4137-9f02-09acd500b88f",
+      "inputSha256": "b92d0bf4a5e12b3b39ed41672fffdca6bef6b7fc386d27feb461c66a3c5b8a36",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-340f1787b5a6bce02506ad24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ba85ef08a11d2f6708239f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-548792c22869b91fb5037903",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e750025e269678049f07e8e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "b92d0bf4a5e12b3b39ed41672fffdca6bef6b7fc386d27feb461c66a3c5b8a36",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company can be the investor in its own building for these premiums and issues the final invoices on which applications rely.",
+        "blind": true
+      },
+      "notes": "Verified art. 6.4.1/6 future version 1545978 (from 2027-01-01) against current version 1527401 (2025-07-01 to 2026-12-31): only § 5, first subparagraph changes (art. 18 of the decree of 29 May 2026); in-force date art. 69 and transitional art. 66 verified. Record is correctly framed as the 2027 version, not current law. § 5, second subparagraph unchanged."
+    },
+    {
+      "propositionId": "lk-d33d491d-5d84-4b7d-b8f6-a04470e36413",
+      "inputSha256": "bf61752151b7210c31e4762aea8539ca34c1b6462bf8150d23a7f06012b2a9be",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e750025e269678049f07e8e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ba85ef08a11d2f6708239f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-340f1787b5a6bce02506ad24",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db54228601a030646c1d5822",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "bf61752151b7210c31e4762aea8539ca34c1b6462bf8150d23a7f06012b2a9be",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company can be the investor in its own building for these premiums and issues the final invoices on which applications rely.",
+        "blind": true
+      },
+      "notes": "Verified art. 6.4.1/6 future version 1545978 (from 2027-01-01) against current version 1527401 (2025-07-01 to 2026-12-31): only § 5, first subparagraph changes (art. 18 of the decree of 29 May 2026); in-force date art. 69 and transitional art. 66 verified. Record is correctly framed as the 2027 version, not current law. § 6 unchanged."
+    },
+    {
+      "propositionId": "lk-ffd6353d-e799-4525-a826-e03746455450",
+      "inputSha256": "10f3cadb49b0da55378d1774d47898f4d3ecb1ca08b5c73413c6808378610d24",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-db54228601a030646c1d5822",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ba85ef08a11d2f6708239f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e750025e269678049f07e8e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-10eb82579f033fdb77ad00d2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "10f3cadb49b0da55378d1774d47898f4d3ecb1ca08b5c73413c6808378610d24",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company can be the investor in its own building for these premiums and issues the final invoices on which applications rely.",
+        "blind": true
+      },
+      "notes": "Verified art. 6.4.1/6 future version 1545978 (from 2027-01-01) against current version 1527401 (2025-07-01 to 2026-12-31): only § 5, first subparagraph changes (art. 18 of the decree of 29 May 2026); in-force date art. 69 and transitional art. 66 verified. Record is correctly framed as the 2027 version, not current law. § 7 unchanged."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.1,
+      "detail": "run once by the orchestrator at 5d84d38d441471dbc064fabdbb5ee28de4b513ef for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.4,
+      "detail": "run once by the orchestrator at 5d84d38d441471dbc064fabdbb5ee28de4b513ef for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}

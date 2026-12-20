@@ -1,0 +1,1483 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ac87e7a8fd757165955bd25c",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w13-ac87-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "66a19eca92b914ab1ee63d58d58d8ed14a59900a",
+  "startedAt": "2026-12-16T08:14:41Z",
+  "completedAt": "2026-12-16T08:17:18Z",
+  "assigned": [
+    "lk-0393a23b-7f1b-493c-850a-2df217395d3d",
+    "lk-0d20bd67-a5a6-449a-b193-8618cb802d34",
+    "lk-39faef93-3381-4c7b-913d-b8d620f0baeb",
+    "lk-3ad3a46a-0797-443a-bddd-b2c1509bcb4d",
+    "lk-3fdbe3de-5f4b-4d85-9808-9691dbb646c0",
+    "lk-4bde2fc1-593a-466c-8eb6-6e8ba4f6f8b7",
+    "lk-538b2bc3-781a-4a02-b451-c88c7e40ad35",
+    "lk-95e303d4-7fe2-488e-a09b-9ff48893daf9",
+    "lk-c4b16ab1-699a-455c-933d-455f0c233db2",
+    "lk-d9e9f59b-ccab-489b-a71f-905a9bbcb03b"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0393a23b-7f1b-493c-850a-2df217395d3d",
+      "inputSha256": "6b67af113187b419a5da29f8d142ee6c218a17874a04e5d649fa48dbc30d365c",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The confiscation rule of art. 175/1 § 8 is a separate, independently amendable provision (amended on its own by art. 40 of the Act of 16 March 2026) that applies to every infringement of art. 175/1 (§§ 1-7), not only § 4. Folding it into the § 4 prohibition as a 'condition' mis-scopes it and makes the § 4 record carry the § 8 commencement conflict that does not concern § 4 at all.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9", "e10", "e15", "e16"],
+          "proposedCorrection": "Keep this record to § 4 (offences 1° to 4°, level 4, multiplication per worker, arts. 106-107, the exceptions to 1°). Move § 8 with its timing claims, the two readings and the parliamentary-document notes to a successor record on confiscation under art. 175/1 as a whole, and link it.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "Under D-047877e9 the default is the value of the legal instrument in force; the Justel footnote is an annotation, not such a value. The record says 'neither is chosen here' although art. 64 of the Act as published gives 1 September 2026.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e17", "e18", "e22", "e23", "e25", "e26", "e11"],
+          "proposedCorrection": "In the successor § 8 record, state 1 September 2026 as the default from art. 64 and keep the Justel 11 April 2026 footnote only as a documented annotation (documentation-only conflict, no behaviour depends on it).",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2f10b2e8e8d5e642e1c4f0c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-080bfe5d5561dd63a7104d8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e28083e4864339b59fe43dac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b15169ea56955cad0bea9079",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4cf88d6c1847ef827d3c09a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7318c7c430fc47838fdbad75",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b26ee2f13237428cbb3bc235",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7259d61187c678bb189301f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7dcf95969f68b56caaf0f8d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6c7165a56aea8639121a0f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3dc249a2725f0d541799a702",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16f7053000cdd5533d811b5a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b6b3771e06703926feb5c48b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-439bc5a4d1330db3b847801d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4411f702b33e46aecdc7e7e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-621b43109fb78ab91e91603b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e1f8f4f0c2455479839cf89",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7cf06b95c45c28833e9e9114",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b97025ed96caa27b486549d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c09a79238398da6e5d2ca6f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-922a420d48d23b665acd5022",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a49e10e02db9d0186b9bbc5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cadc4fa3dfa0aa4d45863fcf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bb23cd1cacfc6600a04d000",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da6e4b6519e4f893e2a7c741",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-058b79be5daa37c466aee68e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6dca19d3f9c02c42c6481a61",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b42050dde83407abf7153e9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5af8cbf5fe5f587f85776a44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb028193f1b787890a08092b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6839a807225a75185772b38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14a936265b358b337e8dfd43",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce2ef0664a868b7435acb04e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9bc665e10ac9ddfedf6f95ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eb3b4d2f89fb2ab8cff84adb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffae6cee12c09f5842d4f6ff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-41892b541e344a8b71eb9d39",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f77abb1497df4747c36be76a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5981529c13b260b829cf4b96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b32e55337e0d5bc673244098",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-93a52ff3e41fc4de4ab74d4c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9150a26dcc0ea1e74492e740",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-55cceee9ef6c832f5df1914d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4de691d1154f36a30910883b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a2462e3c84ca472e6c18716a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87409514cfd67d4856253dd1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8eabb8f56e0a34714ade81a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b343692eb316e53cad31e55",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a50be700ab1cb0f7ee5a9947",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9e74c2d81c3275faa7d35f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a7d89f8ab36a64229a39271",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c9f63e75bb62e812f2cec5b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b3e9fb3204eae90b121b252",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12fb34c15d2f400d87943b06",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-712237b4291288ef03dd4b0e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6b67af113187b419a5da29f8d142ee6c218a17874a04e5d649fa48dbc30d365c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Anyone, including a Belgian construction company or its staff, who brings in or brokers foreign nationals for work in breach of the Act of 9 May 2018 falls under art. 175/1 § 4.",
+        "blind": true
+      },
+      "notes": "§ 4 text, level 4, multiplication and the exceptions to 1° match the consolidated Code. Split needed for § 8 (confiscation, whole article)."
+    },
+    {
+      "propositionId": "lk-0d20bd67-a5a6-449a-b193-8618cb802d34",
+      "inputSha256": "cf2b2c1aa079c57b29a51f57eef57b5bd5a7e2b7a13fe944c567a54cdecefb23",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "The criminal sanction of Social Penal Code art. 177 § 1 is a separate rule in another instrument, with its own amendment history (its second paragraph was replaced by art. 41 of the Act of 16 March 2026), and it is not a condition of the civil consequences of Temporary Work Act art. 31 §§ 2-4. Recording it as a 'condition' is a COMPOUND record and a LOGIC error.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6", "e7", "e8"],
+          "proposedCorrection": "Remove the art. 177 § 1 claim and the level 3 amounts from this record and record them in a separate prohibition record for SPC art. 177 § 1 (with the level 3 / level 4 amounts before and from 1 September 2026), linked to this record.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "§ 4 joint and several liability has a further actor (the person who made the workers available) and is independently amendable from the deemed contract of § 3; consider a separate record or an explicit justified non-split.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Either split § 4 into its own record or add a note explaining why §§ 2-4 stay together as one consequence set.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The trigger 'in breach of § 1' depends on the carve-outs in art. 31 § 1 (well-being obligations; written instructions agreement) and the permitted making-available of art. 32; the record kind is 'exception' but states consequences and lists no exceptions.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation pointing to art. 31 § 1 second to fourth paragraphs and art. 32 as what determines whether § 1 is breached, and use kind 'obligation' or another fitting kind.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-acc7202f65e79283de2c099b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f81190847ad6cfd750ffd4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-598b965f8dfca25343727884",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5bb754ac3f4b194bdb74a5a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40c68aff2b8d81cb2c1407ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a45f30e899b7009a64b5439f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "cf2b2c1aa079c57b29a51f57eef57b5bd5a7e2b7a13fe944c567a54cdecefb23",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that uses workers made available by another undertaking outside the rules of the Act of 24 July 1987 is the user under art. 31 §§ 3-4.",
+        "blind": true
+      },
+      "notes": "Civil consequences §§ 2-4 match the consolidated Act. Level 3 amounts in the limitation match art. 101 from 1 September 2026. Split the SPC sanction out."
+    },
+    {
+      "propositionId": "lk-39faef93-3381-4c7b-913d-b8d620f0baeb",
+      "inputSha256": "2c430229032da5c253559607ffcf4af83dab51931c6b1c739236df703107a3fa",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "Art. 182 § 1 (employer, appointee or agent; RSZ declaration; level 4; fine multiplied per employee; arts. 106-107) and § 2 (posted self-employed person; RSVZ declaration; level 3; no multiplication sentence) have distinct actors, triggers and sanctions and are independently amendable. One record states both.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e9", "e10"],
+          "proposedCorrection": "Keep § 1, 1° and 4° (employer) in this record and move § 2 (posted self-employed person, level 3, RSVZ) with its level 3 amounts to a successor record; shorten the title accordingly.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7e5e295e69f8604d06978951",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e1fdb8648d43005aefa4b8c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac363ed9af0e03996bd29793",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-524633bdeaddcac3d434997f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ef0043927d3f7c727093a05",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af1e4ee61fa5e68faa6b8c3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff956e1f5040ea3564f20762",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a82d57cfa4ba78d7371d4f6a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6542167a0c20fcb63ebddfd8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2609d9a6aa28741b18f1bf4b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65b7ad063f5d0db8646f82b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b6a4a42c1f6f347364582ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-77d9dbf6581a389801c339c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ed616d21d3cf9c0e780426d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4811a4c5cfef356930d93b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-234ba989cb0cc89c608d26d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b6b3771e06703926feb5c48b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-439bc5a4d1330db3b847801d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4411f702b33e46aecdc7e7e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb028193f1b787890a08092b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6839a807225a75185772b38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d393b8e0105220cbd08e9584",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fec251b6d4ba6ab18f130cd2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45d3115ff5c697601d5570b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5914a66e502a7134388b09ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5d5cfd0758a573963a998bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2af3c7ea6c46fcd72dd5ed20",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89eb1a6ac3e921f13e3a70a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffcd467d4bd7204ab2e43494",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d0586e79d3bb6823797130b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-18e6e5f2c74ca7c2aeed4e4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-739c3b86722262f5c7dc1e2f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1fa7b17269a71bb96f79837b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c879b15785bfd6e695a37a1d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d65a1f4731be8238e6669c1e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea19893cef3279d9efdff27b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0dae10462ccb2b0a3afa26ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00f773a032c2b6193c2246fb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d97319f38c895d12f3f6b4c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bb23cd1cacfc6600a04d000",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da6e4b6519e4f893e2a7c741",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-058b79be5daa37c466aee68e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-621b43109fb78ab91e91603b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e1f8f4f0c2455479839cf89",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7cf06b95c45c28833e9e9114",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83ad9f25bc8520b71280633d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc4f4db8d34368ff74f1a662",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c2949054e5580e3964ee3b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bbd8cffdf2a533225d752d53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-feadb1c9ce4a0198e7e06eca",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2c430229032da5c253559607ffcf4af83dab51931c6b1c739236df703107a3fa",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A foreign construction employer posting workers to a Belgian site, and a posted self-employed person in a construction risk sector, are within art. 182; for a Belgian construction company it is context for the L-1 check.",
+        "blind": true
+      },
+      "notes": "Texts of § 1, 1° and 4°, § 2, art. 101 amounts before and from 1 September 2026 and the art. 44 commencement reading check out against the archived Code and Act. Only atomicity blocks."
+    },
+    {
+      "propositionId": "lk-3ad3a46a-0797-443a-bddd-b2c1509bcb4d",
+      "inputSha256": "1394811e0952d5b57a097a899b7e170778a392095a15c07417bdf172d370bee1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The post-employment one-year obligation of art. 6sexies § 1 is already recorded as its own obligation in lk-95e303d4-7fe2-488e-a09b-9ff48893daf9; this record repeats it. Keeping the § 2 fallback as the exemption's exception is justified.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e8"],
+          "proposedCorrection": "Replace the 6sexies § 1 timing claim by a reference to lk-95e303d4-7fe2-488e-a09b-9ff48893daf9.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The condition says the King 'may' exempt employers from providing the documents; the royal decree of 1 April 2007, art. 2 (in force 1 February 2018), actually does so for workers of art. 1, 4° to 11° of the royal decree of 20 March 2007. The twelve-month period is in art. 1 of that decree.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Add a limitation or condition citing art. 2 of the royal decree of 1 April 2007 (exemption from providing comparable documents for the Limosa-exempt worker categories) and art. 1 (twelve months).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b04323817756abfdd55d3f4b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c99ccdd889dd94338146e3a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7a296d10f012ecd0391c386",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba0f2772ec9c9232b3a3ee76",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2721b2268f7c34ea0c131f7d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e68d695bc29f708a419597f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1394811e0952d5b57a097a899b7e170778a392095a15c07417bdf172d370bee1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to foreign (including construction) employers posting workers to Belgium; for a Belgian construction company it is context only.",
+        "blind": true
+      },
+      "notes": "6quinquies and 6sexies text, 6ter scope, road-transport exclusion and one-year period verified in the consolidated decree."
+    },
+    {
+      "propositionId": "lk-3fdbe3de-5f4b-4d85-9808-9691dbb646c0",
+      "inputSha256": "0393ea25841fcb35328cafaf6cdf07967e20912e5489b0c621d6b913227027fc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "Kind 'amendment' while the record states the substantive repeat-offence rule of art. 108 as in force.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Consider kind 'financial' or another fitting kind; claims unchanged.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f90357a240feb9a697e80500",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bbb69e75b577cf817e218838",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4722bc9e6b2f524601f93cf3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ba7c41e12abbb8a7c11883f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4487473a17b66845bb92f018",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e088ac70d18909fec5a1777",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37d837a71c6bbad22eba5f70",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed36bb1af3f5528a55d74794",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6b6da9c5cf796acd52561f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bb23cd1cacfc6600a04d000",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da6e4b6519e4f893e2a7c741",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-058b79be5daa37c466aee68e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb028193f1b787890a08092b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6839a807225a75185772b38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14a936265b358b337e8dfd43",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce2ef0664a868b7435acb04e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9bc665e10ac9ddfedf6f95ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c879b15785bfd6e695a37a1d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d65a1f4731be8238e6669c1e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea19893cef3279d9efdff27b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-395fbfc139c38c2a6c2e9791",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac77a407bfbb15bc1b8b2e39",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7cee2da824e3d15a3b196ba7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6affd06ea4fa7f4a96ac1e8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d842bef04e5e17bfe606056",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb94911432f8080c435524d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44dbff1e5c209965abbb82c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9cbd76465c29c156a7cc8ea1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-896b7e4c44bf199b92deda4b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b974c2a2c46cc29a7b78252",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b17d2484ae1045d3b5bdad1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-76e0edef65b72959877512c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-218d4803b037c7e835eeeef3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89eb1a6ac3e921f13e3a70a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffcd467d4bd7204ab2e43494",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d0586e79d3bb6823797130b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-18e6e5f2c74ca7c2aeed4e4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-739c3b86722262f5c7dc1e2f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1fa7b17269a71bb96f79837b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70b20d3fbbe2e189be1bd630",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c1034a374b5e7dd7bf7ee48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c4b939e401c34ba675154bfe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0393ea25841fcb35328cafaf6cdf07967e20912e5489b0c621d6b913227027fc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Any Belgian construction employer convicted of a Social Penal Code Book 2 infringement is exposed to the doubling on a repeat within three years.",
+        "blind": true
+      },
+      "notes": "Art. 108 wording, art. 28 and art. 64 of the Act of 16 March 2026, art. 101 amounts before and from 1 September 2026 and the surcharge history verified; arithmetic factors are flagged as such."
+    },
+    {
+      "propositionId": "lk-4bde2fc1-593a-466c-8eb6-6e8ba4f6f8b7",
+      "inputSha256": "41b0f15f60b88a67d69d383b8bb62bb4455d8cc8c1390dbb52f7fd9edd7414d5",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/2",
+          "explanation": "The third 'condition' states art. 175/1 § 6 (main and intermediate contractor for an indirect subcontractor) and § 7 (principal), which are distinct actors and triggers with a knowledge requirement and no written-declaration exemption. They are not conditions of the § 5 contractor liability; a reader could take them as limiting § 5.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e12", "e13", "e15", "e16"],
+          "proposedCorrection": "Remove the § 6 and § 7 claim from this record and record § 6 and § 7 as their own records (or one each), linked to this § 5 record.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e28083e4864339b59fe43dac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-82ed5ec555cd77f3c576b183",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b15169ea56955cad0bea9079",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4cf88d6c1847ef827d3c09a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7318c7c430fc47838fdbad75",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b7ea3f7df8b65fd48581e85b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b26ee2f13237428cbb3bc235",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7259d61187c678bb189301f8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "41b0f15f60b88a67d69d383b8bb62bb4455d8cc8c1390dbb52f7fd9edd7414d5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company acting as contractor or intermediate contractor is directly within art. 175/1 § 5 when its direct subcontractor commits a § 2 infringement.",
+        "blind": true
+      },
+      "notes": "§ 5 text, the written-declaration exemption, the knowledge override and the § 2 definition verified in the consolidated Code."
+    },
+    {
+      "propositionId": "lk-538b2bc3-781a-4a02-b451-c88c7e40ad35",
+      "inputSha256": "d59ca0999d117078e35e09d028d32ddee854e23311fa397c13a7c3d9b66af5d4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9ef0043927d3f7c727093a05",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af1e4ee61fa5e68faa6b8c3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f003f96fa06c91b4fe3b5af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c9274340d5d4490480358f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff956e1f5040ea3564f20762",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a82d57cfa4ba78d7371d4f6a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6542167a0c20fcb63ebddfd8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-739c3b86722262f5c7dc1e2f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1fa7b17269a71bb96f79837b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-33834809459aa3876bca6877",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2609d9a6aa28741b18f1bf4b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65b7ad063f5d0db8646f82b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b6a4a42c1f6f347364582ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc4f4db8d34368ff74f1a662",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c2949054e5580e3964ee3b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bbd8cffdf2a533225d752d53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-feadb1c9ce4a0198e7e06eca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-77d9dbf6581a389801c339c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ed616d21d3cf9c0e780426d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4811a4c5cfef356930d93b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b6b3771e06703926feb5c48b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-439bc5a4d1330db3b847801d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4411f702b33e46aecdc7e7e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb028193f1b787890a08092b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6839a807225a75185772b38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d393b8e0105220cbd08e9584",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fec251b6d4ba6ab18f130cd2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45d3115ff5c697601d5570b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5914a66e502a7134388b09ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5d5cfd0758a573963a998bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2af3c7ea6c46fcd72dd5ed20",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89eb1a6ac3e921f13e3a70a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffcd467d4bd7204ab2e43494",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d0586e79d3bb6823797130b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-18e6e5f2c74ca7c2aeed4e4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c879b15785bfd6e695a37a1d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d65a1f4731be8238e6669c1e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea19893cef3279d9efdff27b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d59ca0999d117078e35e09d028d32ddee854e23311fa397c13a7c3d9b66af5d4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company for which or with which posted workers or posted self-employed persons work is 'iedere persoon' under art. 183.",
+        "blind": true
+      },
+      "notes": "Single actor and trigger (1° and 2° differ only in recipient), justified non-split. Art. 183 text, 2013 trainee removal, art. 101 amounts before and from 1 September 2026, art. 103 cap and surcharges verified."
+    },
+    {
+      "propositionId": "lk-95e303d4-7fe2-488e-a09b-9ff48893daf9",
+      "inputSha256": "4fdd75eb634d187350cf76ad4f1395b2bb5e2c891a78841ccb3bab0d6ed7689e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-431d71dd042ff7ce3779af7a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c894f4b171742de75ac24436",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03a7a2584610bd58bc13535f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2621d42df72c6626c78b57f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c99ccdd889dd94338146e3a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7a296d10f012ecd0391c386",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba0f2772ec9c9232b3a3ee76",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b04323817756abfdd55d3f4b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-642110724da37b91d03daa6a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c8ddc8908379382c1423fb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2780def9f4c9b12a9faee91",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-146228e2e93f307060340114",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27844b92e1ec7025e027307e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a07fc673846f06971e52fbb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e5ab9ab4c83210ad97f190e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c01867aeff8952b82293a4e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d452b6b8beec60bdfc290ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e4deb2a480a6e097166d45e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3608dcaf5d179732daf6823",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe7beacf249b3764c6c8a7be",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4fdd75eb634d187350cf76ad4f1395b2bb5e2c891a78841ccb3bab0d6ed7689e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to foreign (including construction) employers posting workers to Belgium; context for Belgian construction clients.",
+        "blind": true
+      },
+      "notes": "Current one-year period, request trigger, fallback to the individual account and road-transport exclusion verified in the consolidated decree; the 2006 two-year wording is clearly marked historical."
+    },
+    {
+      "propositionId": "lk-c4b16ab1-699a-455c-933d-455f0c233db2",
+      "inputSha256": "b2be9fe9b4e2abfa15c4b0bf27537a382653ba77cf43be9f38af6788bc3921c0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "The sentence on what art. 6octies itself provides (a separate exemption for road-transport employers, without period) is a distinct rule; it is acceptable as explanation of the exclusion but should live in its own record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e16"],
+          "proposedCorrection": "Keep the exclusion; reference a separate art. 6octies record instead of stating its content here.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c3216ec264190bf4d2fa87a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-55a09af070f1f9dd784464ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45a8cddfde7c3661467573a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03a7a2584610bd58bc13535f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2621d42df72c6626c78b57f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4bff84210ad80f7db3d9f86",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e68d695bc29f708a419597f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b04323817756abfdd55d3f4b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c99ccdd889dd94338146e3a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7a296d10f012ecd0391c386",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba0f2772ec9c9232b3a3ee76",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4eba4fa6ee3364e37106d347",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-509c0bca5ea367f578f531a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d78888a8b4c552bbcdb925c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-461311850c2e2b8b9715cfa5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-642110724da37b91d03daa6a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2780def9f4c9b12a9faee91",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d54898bf2e8bfaddfc15bfd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7537bf8d9e90aed0c6b7bb02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7e51e78cd15db92dabe4ac7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c0aab8adae346513a98dcd85",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eec3902923ef946b7f38556f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ecc345f54d2e01a2c5b2ae6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b83011f7a531b781f1a895e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcd9c5f373c3c2d67d13a501",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-146228e2e93f307060340114",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27844b92e1ec7025e027307e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a07fc673846f06971e52fbb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78e285c1db7b0c8df61d858e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a38baebea4e81fb95ea06d22",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-288a7f55b2805dda6d379c0b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b2be9fe9b4e2abfa15c4b0bf27537a382653ba77cf43be9f38af6788bc3921c0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to foreign (including construction) employers posting workers to Belgium after a Limosa declaration; context for Belgian construction clients.",
+        "blind": true
+      },
+      "notes": "6quater and 6septies wording, individual-account exception, twelve months under RD 1 April 2007 art. 1 and the 2022 road-transport exclusion verified."
+    },
+    {
+      "propositionId": "lk-d9e9f59b-ccab-489b-a71f-905a9bbcb03b",
+      "inputSha256": "0d243a03840ed1c503121e50bb5c176c9cf07d9beea8d87eac5a09b4076c056c",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 6octies is a separate exemption for a different actor (road-transport employers of drivers) with a different consequence (all chapter II documents, no period, no individual-account exception). It is recorded as a 'condition' of the art. 6quater exemption, which it is not: 6quater does not apply to those employers at all. The title also bundles 6octies.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e9", "e10", "e3"],
+          "proposedCorrection": "Move art. 6octies into its own record (actor, exemption, in force 11 July 2022), keep only the exclusion sentence here, and retitle.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The 6quater/6septies part duplicates lk-c4b16ab1-699a-455c-933d-455f0c233db2, which covers the same rule with the twelve-month period.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e5"],
+          "proposedCorrection": "After the split, merge the remaining 6quater/6septies claims with lk-c4b16ab1-699a-455c-933d-455f0c233db2 or mark one as superseded.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8e68d695bc29f708a419597f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b04323817756abfdd55d3f4b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c99ccdd889dd94338146e3a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7a296d10f012ecd0391c386",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba0f2772ec9c9232b3a3ee76",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4eba4fa6ee3364e37106d347",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-509c0bca5ea367f578f531a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2721b2268f7c34ea0c131f7d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0d243a03840ed1c503121e50bb5c176c9cf07d9beea8d87eac5a09b4076c056c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to foreign (including construction) employers posting workers to Belgium; road-transport employers under PC 124 can also be construction employers.",
+        "blind": true
+      },
+      "notes": "Quoted text matches the consolidated decree; the defect is structure, not wording."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.7,
+      "detail": "run once by the orchestrator at 66a19eca92b914ab1ee63d58d58d8ed14a59900a for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.2,
+      "detail": "run once by the orchestrator at 66a19eca92b914ab1ee63d58d58d8ed14a59900a for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

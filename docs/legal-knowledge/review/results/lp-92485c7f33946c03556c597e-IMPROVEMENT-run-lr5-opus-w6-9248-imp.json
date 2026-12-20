@@ -1,0 +1,863 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-92485c7f33946c03556c597e",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w6-9248-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "9a892b031b7ebd7a4a51311b949bdfd1e7fc328d",
+  "startedAt": "2026-12-15T22:53:04Z",
+  "completedAt": "2026-12-15T23:07:52Z",
+  "assigned": [
+    "lk-3ddd2dff-ede9-4733-8c31-a435c88180b5",
+    "lk-4d5b82ac-534d-4181-af60-a68009b434b2",
+    "lk-5a9c98e1-3863-4c24-86a0-0739ef8e1564",
+    "lk-5bc32aa7-4b80-402f-94c5-670d521c196d",
+    "lk-639f2579-f4a1-4a6c-8e50-935d48f454ac",
+    "lk-66823804-3150-4460-9b0c-8e13b858e6f9"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-3ddd2dff-ede9-4733-8c31-a435c88180b5",
+      "inputSha256": "91f85dcb088609dbf360209f7d6199c0f47aa426646365854cad25eeb42eb9cb",
+      "outputSha256": "48118da4d0ada6be576bd1b548ecd6ba6e4f547600f20faf9429de76373fd21c",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w6-9248-a f1] The record bundles five independently amendable articles of subsection 5.17.3.2 (2: safety screens; 5: open stores; 6: closed stores; 7: lighting; 8: heating), each with its own trigger and requirements.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e5", "e9", "e17", "e19"],
+          "proposedCorrection": "Split into separate records: art. 5.17.3.2.2 (screen), 5.17.3.2.5 (open store), 5.17.3.2.6 (closed store), and 5.17.3.2.7-8 (lighting and heating), each with the scope art. 5.17.3.2.1 (rubric 17.1.2.1).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Confirmed against arts. 5.17.3.2.2 and 5.17.3.2.5 to 5.17.3.2.8 (all from 1 June 2015): five separately amendable articles. Split into one record per article: lk-27c54307-c659-4b69-bd93-9be625436ca4 (screen), lk-82e9ab7d-a130-4398-9e26-b8a50cc82d87 (open store), lk-ac330be8-23f6-4ec2-bce7-40b1caf5dad4 (closed store), lk-6cae08b9-956e-4fab-a251-ef0fc36b81d4 (lighting), lk-4ff7b7eb-a45c-45e7-8e3d-b59dbb8de3c6 (heating); each states the scope art. 5.17.3.2.1 (rubric 17.1.2.1) and art. 5.17.3.1.1 § 1, and the transitional rule art. 3.2.3.3 / 3.2.3.2 for existing storage.",
+          "resolutionEvidence": [
+            "p-f5dddf9c7177d7947f7f4e93",
+            "p-33beaf826a54583fdf10ff9f",
+            "p-061c1eacd77b1e4a7d9def53",
+            "p-25e8493e4e545b289fb12986",
+            "p-7356460efaa38dfecacfb772",
+            "p-43d3c03c2e9667feaa40563a"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/2",
+          "explanation": "[Opus run-lr5-opus-w6-9248-a f2] For closed stores art. 5.17.3.2.6 § 2 also requires, for all gases, that the floor is nowhere lower than the adjoining ground and has no openings, cavities or gutters (also within the separation zone), and § 4 requires the walls to meet art. 5.17.3.2.2. The record attaches the floor-level rule only to open stores with heavier-than-air gases, so a reader would conclude closed stores of other gases have no such rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e10", "e11"],
+          "proposedCorrection": "In the closed-store record add the § 2 floor-level/no-openings rule without the gas-group limitation, and the § 4 wall requirement (walls meet art. 5.17.3.2.2), plus the rolling-panel allowance and 3 m / 1 m screen height of § 4.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Confirmed: art. 5.17.3.2.6 § 2 applies the floor-level and no-openings rule to every closed store, without a gas-group limit and without the rainwater-drain exception, and § 4 requires walls meeting art. 5.17.3.2.2, allows non-combustible rolling panels with an outward door and sets screens at the ceiling or 3 m / 1 m above cylinders. All stated with quotes in successor lk-ac330be8-23f6-4ec2-bce7-40b1caf5dad4.",
+          "resolutionEvidence": ["p-282c01a56213940ae6d09c5a", "p-4665d6b6ecf51740dfb890d0"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w6-9248-b f1] The record bundles five separately amendable articles (5.17.3.2.2 safety screen, 5.17.3.2.5 open stores, 5.17.3.2.6 closed stores, 5.17.3.2.7 lighting, 5.17.3.2.8 heating), each with its own subject and conditions; a change to one article cannot be tracked or reviewed without the others.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e5", "e9", "e17", "e19"],
+          "proposedCorrection": "Split into one record per article (screen; open store; closed store; lighting and heating may stay together only if justified), each with the subsection scope (art. 5.17.3.2.1, rubric 17.1.2.1), and retain this composite as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same as the other review's atomicity finding: split into lk-27c54307-c659-4b69-bd93-9be625436ca4, lk-82e9ab7d-a130-4398-9e26-b8a50cc82d87, lk-ac330be8-23f6-4ec2-bce7-40b1caf5dad4, lk-6cae08b9-956e-4fab-a251-ef0fc36b81d4, lk-4ff7b7eb-a45c-45e7-8e3d-b59dbb8de3c6, lighting and heating kept separate (one article each); the original is marked SPLIT with successor IDs.",
+          "resolutionEvidence": [
+            "p-f5dddf9c7177d7947f7f4e93",
+            "p-25e8493e4e545b289fb12986",
+            "p-7356460efaa38dfecacfb772"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "[Opus run-lr5-opus-w6-9248-b f2] Art. 5.17.3.2.6 § 2 also requires that the floor of every closed store is nowhere lower than the adjoining ground and has no openings, cavities or gutters, also within the separation zones, irrespective of gas group; and § 4 requires the walls of closed stores to meet art. 5.17.3.2.2. The record ties the floor-level rule only to heavier-than-air gases (open store, § 2 of art. 5.17.3.2.5) and omits both points for closed stores. The ventilation openings also need non-combustible grilles (§ 5).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e10", "e11"],
+          "proposedCorrection": "In the closed-store successor, add the floor-level and no-openings rule for all closed stores, the wall requirement by reference to art. 5.17.3.2.2 and the non-combustible grilles.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Floor rule for all closed stores, wall requirement by reference to art. 5.17.3.2.2 and the non-combustible grilles of § 5 stated in lk-ac330be8-23f6-4ec2-bce7-40b1caf5dad4.",
+          "resolutionEvidence": [
+            "p-282c01a56213940ae6d09c5a",
+            "p-4665d6b6ecf51740dfb890d0",
+            "p-06a6caea1ef42406a007a563"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f5dddf9c7177d7947f7f4e93",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-950dbf47c240ce4bd0e433d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e03e56d50c8a497c5ab9568",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-33beaf826a54583fdf10ff9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f2ecc89c0ac40b86ad29b4e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08b62cfac12bd7ac69a5bac0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-795791dc6947cbee9fcb35ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-061c1eacd77b1e4a7d9def53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a9fd5c596781393e2a740047",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-282c01a56213940ae6d09c5a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72401a8366bf991af7c2b787",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4665d6b6ecf51740dfb890d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06a6caea1ef42406a007a563",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25e8493e4e545b289fb12986",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7356460efaa38dfecacfb772",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-604beb5bd6a2eb30557634d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43d3c03c2e9667feaa40563a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b460ef8515fb95841eac9c23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85fb285e0fb4d786b5312277",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f306875d92221782b826f12f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a613ed7a2e04360c2a3b4c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7bcf00857e9a1063bbcad063",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-498a0d45f8cdc2a79495e7a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff407198d1e846efc2de940c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "successorIds": [
+        "lk-27c54307-c659-4b69-bd93-9be625436ca4",
+        "lk-82e9ab7d-a130-4398-9e26-b8a50cc82d87",
+        "lk-ac330be8-23f6-4ec2-bce7-40b1caf5dad4",
+        "lk-6cae08b9-956e-4fab-a251-ef0fc36b81d4",
+        "lk-4ff7b7eb-a45c-45e7-8e3d-b59dbb8de3c6"
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending Flemish government decrees (not archived/read)"
+      ]
+    },
+    {
+      "propositionId": "lk-4d5b82ac-534d-4181-af60-a68009b434b2",
+      "inputSha256": "335565f8f6e9ecc811fe70aa46e23b17f15e8e377edfd4cc451547d027fbd6f1",
+      "outputSha256": "6005cf48b07c8843a19ceb485d66b36fbe7a32946f13f35f00467ca854565ff4",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w6-9248-a f1] Two independently amendable articles are merged: art. 5.17.4.3.2 (tank construction under annex 5.17.2 and equipotential bonding) and art. 5.17.4.3.6 (bund and foundation, expert supervision and certificate, support and stability study, earth bunds, pipe passages, escape ladders). The actor field also names two actors (operator and supervising expert).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e4", "e5", "e6"],
+          "proposedCorrection": "Split art. 5.17.4.3.2 into its own record; keep art. 5.17.4.3.6 as the bund/foundation record with the operator as actor and the expert's supervision, certificate and stability study as conditions.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Confirmed: art. 5.17.4.3.2 and art. 5.17.4.3.6 are separate articles. Split into lk-493a7dbb-ec88-4b0a-94b2-1469ece838d9 (art. 5.17.4.3.2 § 1, annex 5.17.2), lk-0a29ce9b-0e97-4dd9-bc65-c530dc02e11c (§ 2, equipotential bonding of group 1 tanks), lk-7fb9da2f-f061-4d37-95d4-514a72f91369 (art. 5.17.4.3.6 §§ 1-2, expert supervision, certificate, support, stability study), lk-a052ff94-322a-4b11-8914-ff38ddd1d847 (§§ 3-5, bund properties, earth bunds, pipe passages) and lk-96396793-bddd-4bcd-b56c-51f2d2905984 (§ 6, escape ladders); the operator is the actor and the expert's certificate and study are conditions.",
+          "resolutionEvidence": [
+            "p-57bd58de6c89a0dc0bd54b02",
+            "p-c9ed5dd257ba3d9fa7a8bb6b",
+            "p-b3e127f17c10b0f05f73f2cc",
+            "p-8445d48035b3d15a8ac0eafb"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-lr5-opus-w6-9248-a f2] Art. 5.17.4.3.19 § 3 (version from 2026-12-06) exempts existing tanks (§§ 1-2) from the section's construction and installation rules; this is only mentioned in limitations, while exceptions[] is empty.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Move the art. 5.17.4.3.19 § 3 exemption for existing tanks into exceptions with its own evidence (and § 6: a replacement tank must comply).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 5.17.4.3.19 §§ 1-3 and 6 (version from 6 December 2026) now stand in the exceptions of every successor with quotes; art. 5.17.4.3.20 §§ 1, 2 and 4 (newly classified tanks) added as well.",
+          "resolutionEvidence": [
+            "p-baad0e64b29a1faf9b81c653",
+            "p-7e83b987aeafc0ebd7c0dbaf",
+            "p-7f7ede0f5794009c4d2c16de",
+            "p-9f4f9d1c26069a75f657aa5c"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w6-9248-b f1] Art. 5.17.4.3.2 (tank construction under annex 5.17.2 and equipotential bonding of group 1 tanks) and art. 5.17.4.3.6 (bund and foundation: expert supervision, support, stability study, bund properties, earth bunds, pipe passages, escape ladders) are separately amendable rules with different subjects and, for § 1 and § 2 of art. 5.17.4.3.6, an additional actor (the supervising expert).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e4"],
+          "proposedCorrection": "Split into a record for art. 5.17.4.3.2 and one (or more) for art. 5.17.4.3.6; retain this composite as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same as the other review's atomicity finding; split into lk-493a7dbb-ec88-4b0a-94b2-1469ece838d9, lk-0a29ce9b-0e97-4dd9-bc65-c530dc02e11c, lk-7fb9da2f-f061-4d37-95d4-514a72f91369, lk-a052ff94-322a-4b11-8914-ff38ddd1d847, lk-96396793-bddd-4bcd-b56c-51f2d2905984 and the original marked SPLIT.",
+          "resolutionEvidence": ["p-57bd58de6c89a0dc0bd54b02", "p-c9ed5dd257ba3d9fa7a8bb6b"]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-lr5-opus-w6-9248-b f2] Exceptions is empty, but art. 5.17.4.3.19 (version from 6 December 2026, in the same subsection) defines existing tanks (permitted on 1 January 1993, in use on 1 September 1991, notified before 1 July 1993; group 3: permitted at entry into force) and § 3 provides that the construction and installation rules of the section do not apply to them; § 5, 1° and 2° also exclude construction and placement of tanks and the construction and liquid-tightness of tank-park bunds from the catch-up deadlines. Art. 3.2.3.3 separately made art. 5.17.4.3.6 §§ 3-6 apply to existing stores affected by the CLP adaptation from 1 June 2018. The record mentions only § 3 of art. 5.17.4.3.19 in a limitation and omits the interplay with art. 3.2.3.3, so a reader of the structured fields would apply the bund rules to every existing tank.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Add art. 5.17.4.3.19 §§ 1, 3 and 5 (quoted) as an exception for existing tanks and art. 3.2.3.3 as a transitional rule for §§ 3-6, state that how the two interact for a given tank was not resolved, and cite both passages.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed: art. 5.17.4.3.19 §§ 1-3, 5 (1°-2°) and 6, art. 3.2.3.3 (art. 5.17.4.3.6 §§ 3-6 from 1 June 2018) and art. 5.17.4.3.20 §§ 1, 2, 4 are quoted in the successors' exceptions; each says that whether § 3 reaches the bund and how it combines with art. 3.2.3.3 for a given tank is not settled by the text and stays unknown.",
+          "resolutionEvidence": [
+            "p-baad0e64b29a1faf9b81c653",
+            "p-c9a210e837452422877c7c3c",
+            "p-7e83b987aeafc0ebd7c0dbaf",
+            "p-ca8ab011699a36bf880a2977",
+            "p-7f7ede0f5794009c4d2c16de",
+            "p-893ab63fd4143c759914c6dc"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-57bd58de6c89a0dc0bd54b02",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e62d95ccffd0aba44f67e897",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d11404f59a251fa2544769c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9ed5dd257ba3d9fa7a8bb6b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3e127f17c10b0f05f73f2cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8445d48035b3d15a8ac0eafb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b09e80e1da2c71aeed0f89d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4cb1ce02c8b2f1d25f29ac3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71b781cd54512c4e2d078f40",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3de926d61478449a41b51358",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bed215324516fc36b4f4ceb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1021c5afddf735c2b3b08030",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-baad0e64b29a1faf9b81c653",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9a210e837452422877c7c3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e83b987aeafc0ebd7c0dbaf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f7ede0f5794009c4d2c16de",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f4f9d1c26069a75f657aa5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5afc6a8316345afa73777828",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7fe55cd0474f3b2d6fe48c65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-93f969338ba0a6e5517597ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca8ab011699a36bf880a2977",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "successorIds": [
+        "lk-493a7dbb-ec88-4b0a-94b2-1469ece838d9",
+        "lk-0a29ce9b-0e97-4dd9-bc65-c530dc02e11c",
+        "lk-7fb9da2f-f061-4d37-95d4-514a72f91369",
+        "lk-a052ff94-322a-4b11-8914-ff38ddd1d847",
+        "lk-96396793-bddd-4bcd-b56c-51f2d2905984"
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending Flemish government decrees (not archived/read)"
+      ]
+    },
+    {
+      "propositionId": "lk-5a9c98e1-3863-4c24-86a0-0739ef8e1564",
+      "inputSha256": "ad3daaf2578e00ba809ded9036a6c4d2e8abcc507803576d845d52457ada89a7",
+      "outputSha256": "85b7badc0aff79b9f09550a29ce33abd74f5bce34d74a079359b2cbee9fdce1e",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w6-9248-a f1] The record merges three articles with different triggers and duties: art. 5.17.3.2.9 (electrical appliances, fire and smoking ban, pictograms), art. 5.17.3.2.10 (access limited to appointed staff, notice) and art. 5.17.3.2.11 (cross-reference applying subsection 5.16.4.2 to portable containers). The actor also mixes the operator and 'anyone'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e6", "e9"],
+          "proposedCorrection": "Split into: (a) art. 5.17.3.2.9 fire/smoking ban and pictograms, (b) art. 5.17.3.2.9 § 1 electrical appliances, (c) art. 5.17.3.2.10 access, and (d) a GRAPH edge for art. 5.17.3.2.11 to the subsection 5.16.4.2 records.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Confirmed. Split into lk-a48faa09-00e7-4c58-b28f-9e5acad2b0ba (art. 5.17.3.2.9 § 1, electrical heating appliances), lk-e56f2fad-5320-4d93-9779-50c6525224d1 (§ 2, fire, smoking and stacking ban), lk-a44c9f56-23d1-49db-9c16-66afce5abe3a (§ 3, pictograms), lk-8561f2fd-0adc-4b62-974c-12d25cc4f6ef (art. 5.17.3.2.10, access) and lk-322ffdd6-2134-44c2-9349-c4c4fe18e1cc (art. 5.17.3.2.11, reference record applying subsection 5.16.4.2, whose two articles are summarised with quotes because no record of that subsection exists to link).",
+          "resolutionEvidence": [
+            "p-072c896c429f8d036a3ac8fb",
+            "p-a549bf0ea64387f708ba7094",
+            "p-2baa2427b24a0171c9ae06fb",
+            "p-a376648d0ab0d76ba372635d"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus run-lr5-opus-w6-9248-a f2] Art. 5.17.3.2.9 § 1 limits the minimum/AREI zone 2 rule to 'de elektrische apparaten, vermeld in paragraaf 1 en 2 van artikel 5.17.3.2.8', i.e. the electric heating appliances of the heating article, and applies 'met behoud van' art. 5.17.3.1.2. The record states it for electrical appliances in general.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "State that, where group 1 gases are stored, the electrical (heating) appliances referred to in art. 5.17.3.2.8 §§ 1-2 are kept to a minimum and meet the AREI for zone 2, without prejudice to art. 5.17.3.1.2; quote the full sentence including the cross-reference.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Confirmed: § 1 covers 'de elektrische apparaten, vermeld in paragraaf 1 en 2 van artikel 5.17.3.2.8' and applies 'met behoud van de toepassing van artikel 5.17.3.1.2'. Successor lk-a48faa09-00e7-4c58-b28f-9e5acad2b0ba quotes the full sentence and limits the rule accordingly.",
+          "resolutionEvidence": ["p-498a0d45f8cdc2a79495e7a4", "p-604beb5bd6a2eb30557634d9"]
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-lr5-opus-w6-9248-a f3] Art. 5.17.3.1.2 (version from 2019-10-01) sets overlapping general rules for places where group 1 gases are stored (smoking ban signage, no combustibles within 5 m, fire ban with a maintenance and construction-work exception under the operator's precautions); it is not mentioned.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Link the art. 5.17.3.1.2 proposition (or note it as unresolved) so the construction-work exception there is not lost.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 5.17.3.1.2 (version from 1 October 2019) cited with quotes in lk-a48faa09-00e7-4c58-b28f-9e5acad2b0ba (§ 1 electrostatic), lk-e56f2fad-5320-4d93-9779-50c6525224d1 (§ 3, 1° maintenance and construction exception, stated as an unsettled possible exception) and lk-a44c9f56-23d1-49db-9c16-66afce5abe3a (§ 3 pictograms), naming the existing records lk-229cb81a and lk-8565c57f. No typed edge added: the text gives no basis for EXCEPTION_TO between the two articles.",
+          "resolutionEvidence": ["p-be47f80269f773bfc4a1e855", "p-54ab530d62c66670cbc78c31"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w6-9248-b f1] The record bundles three articles with distinct subjects and actors: electrical appliances for group 1 gases (art. 5.17.3.2.9 § 1), the smoking, fire and stacking ban and pictograms (§§ 2-3), access restriction and notice (art. 5.17.3.2.10) and a cross-reference to subsection 5.16.4.2 for portable containers (art. 5.17.3.2.11). The actor is also mixed (operator; 'anyone in the store').",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e6", "e9"],
+          "proposedCorrection": "Split into separate records for art. 5.17.3.2.9 (electrical and fire ban), art. 5.17.3.2.10 (access) and art. 5.17.3.2.11 (dependency on subsection 5.16.4.2, linked as a graph edge rather than a claim); retain the composite as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same as the other review's atomicity finding; split into lk-a48faa09-00e7-4c58-b28f-9e5acad2b0ba, lk-e56f2fad-5320-4d93-9779-50c6525224d1, lk-a44c9f56-23d1-49db-9c16-66afce5abe3a, lk-8561f2fd-0adc-4b62-974c-12d25cc4f6ef, lk-322ffdd6-2134-44c2-9349-c4c4fe18e1cc and the original marked SPLIT.",
+          "resolutionEvidence": [
+            "p-072c896c429f8d036a3ac8fb",
+            "p-a549bf0ea64387f708ba7094",
+            "p-2baa2427b24a0171c9ae06fb"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus run-lr5-opus-w6-9248-b f2] Art. 5.17.3.2.9 § 1 limits 'the electrical appliances mentioned in §§ 1 and 2 of art. 5.17.3.2.8' (the heating appliances), not all electrical appliances, and applies 'without prejudice to art. 5.17.3.1.2', which has its own fire, smoking and vehicle rules for group 1 gases; the record generalises to all electrical appliances and does not link art. 5.17.3.1.2.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "State the cross-reference as written and add art. 5.17.3.1.2 (version from 1 October 2019) as a dependency.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Cross-reference stated as written in lk-a48faa09-00e7-4c58-b28f-9e5acad2b0ba; art. 5.17.3.1.2 cited as a condition (no typed edge, see the other review's GRAPH finding).",
+          "resolutionEvidence": ["p-498a0d45f8cdc2a79495e7a4", "p-54ab530d62c66670cbc78c31"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-072c896c429f8d036a3ac8fb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-498a0d45f8cdc2a79495e7a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c8a1330510a2c9e0910027b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ba247681fefea1e3131dfc6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a549bf0ea64387f708ba7094",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-679c6a4d79ba4806f1412156",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a18d37738d655e332f8a2a0e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2baa2427b24a0171c9ae06fb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-604beb5bd6a2eb30557634d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43d3c03c2e9667feaa40563a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b460ef8515fb95841eac9c23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a613ed7a2e04360c2a3b4c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f306875d92221782b826f12f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54ab530d62c66670cbc78c31",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be47f80269f773bfc4a1e855",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a376648d0ab0d76ba372635d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8071f2906cef81ba7627fb7",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "successorIds": [
+        "lk-a48faa09-00e7-4c58-b28f-9e5acad2b0ba",
+        "lk-e56f2fad-5320-4d93-9779-50c6525224d1",
+        "lk-a44c9f56-23d1-49db-9c16-66afce5abe3a",
+        "lk-8561f2fd-0adc-4b62-974c-12d25cc4f6ef",
+        "lk-322ffdd6-2134-44c2-9349-c4c4fe18e1cc"
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending Flemish government decrees (not archived/read)"
+      ]
+    },
+    {
+      "propositionId": "lk-5bc32aa7-4b80-402f-94c5-670d521c196d",
+      "inputSha256": "8c7e22f83aad1ac1ab7d785cb3de108365d6a01d0b570d83d9a32116be48f1fa",
+      "outputSha256": "9627131a1a502384e5de244a646aee52eb41dd8648d8b600c43bbeeb5c5d3e1d",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w6-9248-a f1] Two articles from different chapters with different scopes are merged: art. 6.13.2.2 (non-classified transformers of art. 6.13.1.1, 1°-2°, incl. mobile site transformers of 100 kVA or more) and art. 5.12.0.2 (transformers and shunt reactors in rubric 12 installations). They are independently amendable and differ in wording: art. 5.12.0.2 also covers shunt reactors for rain protection and the bund, which the record drops.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e4", "e5"],
+          "proposedCorrection": "Split into one record per article: art. 6.13.2.2 (scope art. 6.13.2.1/6.13.1.1, 1°-2°) and art. 5.12.0.2 (scope art. 5.12.0.1, rubric 12, including shunt reactors), linked as parallel rules.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Confirmed. Split into lk-222bbab8-d91c-4b3c-afc5-14136ee818d9 (art. 6.13.2.2, scope art. 6.13.2.1 / 6.13.1.1, 1°-2°, Part 6 heading and art. 6.1.0.1) and lk-ddb77f9f-4190-49b3-be58-f30eb8e41d9b (art. 5.12.0.2, scope art. 5.12.0.1, rubric 12, including shunt reactors); each names the other as the parallel rule in its limitations.",
+          "resolutionEvidence": [
+            "p-e6e80961ced80856567e1114",
+            "p-8aebb31d879d55fb1eab2bea",
+            "p-36e238dc91ad289c98f8ff58",
+            "p-3321800c21df08a9860a0152",
+            "p-dc719c6bfb40c75903eb283e"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus run-lr5-opus-w6-9248-b f1] The record combines two provisions with different scopes and actors: art. 6.13.2.2 (Part 6, non-classified installations of art. 6.13.1.1, 1°-4°, including mobile site transformers of 100 kVA or more) and art. 5.12.0.2 (classified rubric 12 installations, which also covers shunt reactors). They are separately amendable and a company needs to know which one applies to a given transformer.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e4", "e5"],
+          "proposedCorrection": "Split into one record per article, each with its own scope article (art. 6.13.2.1 with 6.13.1.1; art. 5.12.0.1), and link them as parallel provisions; retain the composite as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same as the other review's atomicity finding; split into lk-222bbab8-d91c-4b3c-afc5-14136ee818d9 and lk-ddb77f9f-4190-49b3-be58-f30eb8e41d9b, original marked SPLIT.",
+          "resolutionEvidence": ["p-e6e80961ced80856567e1114", "p-3321800c21df08a9860a0152"]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w6-9248-b f2] Art. 5.12.0.2 § 1, 2° and 4° also cover shunt reactors (protection against water and a bund), which the record omits for rubric 12.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "In the rubric 12 successor, include shunt reactors.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Shunt reactors (rain and groundwater protection, bund) stated with quotes in lk-ddb77f9f-4190-49b3-be58-f30eb8e41d9b; the text names the existing-transformer bund transition for transformers only, which is said.",
+          "resolutionEvidence": ["p-3321800c21df08a9860a0152"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e6e80961ced80856567e1114",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0ec376cb411efd47c1f27e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8aebb31d879d55fb1eab2bea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3321800c21df08a9860a0152",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36e238dc91ad289c98f8ff58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3dfc7ebd22b1cfd32256f987",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b91530af477835aa355d543a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9976044fa3d49ebaa757daec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9736552cc34ff0af1e12946b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45df23815e2ad8b4fc5a0050",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc719c6bfb40c75903eb283e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "successorIds": [
+        "lk-222bbab8-d91c-4b3c-afc5-14136ee818d9",
+        "lk-ddb77f9f-4190-49b3-be58-f30eb8e41d9b"
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending Flemish government decrees (not archived/read)"
+      ]
+    },
+    {
+      "propositionId": "lk-639f2579-f4a1-4a6c-8e50-935d48f454ac",
+      "inputSha256": "1e45cceffb75b2283ab8bc8863678b7bcd88c2a539b7710c3a0a2857ba295f94",
+      "outputSha256": "32d015abe9bc56d24c49e6da8f9ffe9c199426e6cde209e2b7555120137060d7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-lr5-opus-w6-9248-a f1] Art. 5.17.4.3.19 § 3 (version from 2026-12-06, same subsection) provides that the distance and prohibition rules ('afstands- en verbodsregels') of the section do not apply to existing tanks as defined in §§ 1-2 (e.g. permitted on 1 January 1993, in use on 1 September 1991, notified before 1 July 1993; group 3 tanks permitted at entry into force), and § 6 requires a replacement tank to comply. The fixed-tank ban is stated without this transitional exemption anywhere in the record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add an exception citing art. 5.17.4.3.19 §§ 1-3 and 6: the fixed-tank location ban does not apply to existing tanks within § 1, but a replacement tank must comply; keep it limited to fixed tanks (houders), not the portable-container ban.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed: art. 5.17.4.3.19 § 3 (version from 6 December 2026) disapplies the 'afstands- en verbodsregels' to existing tanks of §§ 1-2, and § 6 makes a replacement tank comply. Added as an exception with quotes (e4-e7), limited to fixed tanks and noting that coverage of the portable-container ban is not settled; art. 5.17.4.3.20 §§ 1-2 (newly classified tanks) added too (e8-e9).",
+          "resolutionEvidence": [
+            "p-baad0e64b29a1faf9b81c653",
+            "p-7e83b987aeafc0ebd7c0dbaf",
+            "p-7f7ede0f5794009c4d2c16de",
+            "p-9f4f9d1c26069a75f657aa5c"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus run-lr5-opus-w6-9248-a f2] The limitation says currency on 9 December 2026 was not verified; the 2026-12-13 Codex copy shows art. 5.17.4.3.1 still in its version from 2025-01-01.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Update the limitation with the 2026-12-13 Codex check.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Currency limitation now cites the Codex copy of 13 December 2026, which still shows art. 5.17.4.3.1 in its version from 1 January 2025.",
+          "resolutionEvidence": ["p-f809e4d717a0251868026453"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-lr5-opus-w6-9248-b f1] Art. 5.17.4.3.19 § 3 (version from 6 December 2026, same subsection 5.17.4.3) provides that the distance and prohibition rules ('afstands- en verbodsregels') do not apply to existing tanks as defined in §§ 1-2 (group 1 and 2: permitted on 1 January 1993, in use on 1 September 1991 or notified before 1 July 1993; they stay existing on permit renewal). The fixed-tank ban of art. 5.17.4.3.1 § 2 is such a prohibition rule, so a pre-1993 group 1 tank under a building is not caught. The record lists only the permit exception and the canopy clarification.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add an exception citing art. 5.17.4.3.19 §§ 1 and 3: the fixed-tank prohibition does not apply to existing tanks as defined there; state that whether the portable-container basement ban is covered is not settled by the text, since § 1 defines existing 'houders' by permit or use dates.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same exception added (art. 5.17.4.3.19 §§ 1, 3 and 6), with the statement that whether it covers the portable-container basement ban is not settled by the text.",
+          "resolutionEvidence": ["p-baad0e64b29a1faf9b81c653", "p-7e83b987aeafc0ebd7c0dbaf"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-lr5-opus-w6-9248-b f2] The limitations say art. 1.1.2 was not re-read; the group 1 definition is now archived in the version from 12 December 2026 (flemish-vlarem-ii-art-1-1-2-2026-12-12) and could be cited.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Cite the group 1 definition from the archived version from 12 December 2026.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Group 1 definition quoted from the archived art. 1.1.2 version from 12 December 2026 (e10) and stated as a condition; the 'not re-read' limitations were updated.",
+          "resolutionEvidence": ["p-7fe55cd0474f3b2d6fe48c65"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f8d0bf10539dc2ec82eda533",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f809e4d717a0251868026453",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-baad0e64b29a1faf9b81c653",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e83b987aeafc0ebd7c0dbaf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f7ede0f5794009c4d2c16de",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f4f9d1c26069a75f657aa5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5afc6a8316345afa73777828",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7fe55cd0474f3b2d6fe48c65",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending Flemish government decrees (not archived/read)"
+      ]
+    },
+    {
+      "propositionId": "lk-66823804-3150-4460-9b0c-8e13b858e6f9",
+      "inputSha256": "5d5f5fc6f2f3b1e3cb7dcd88b24d7848531362305909588b5ea5ab86dd9ab796",
+      "outputSha256": "ed3e1450bb23928d626d2333771130dd2578140e8e1be6e2ee13dbdc8422f44a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w6-9248-b f1] The title attaches 'as far as reasonably possible' to the whole list ('including that ...'). In the text, the reasonable-means qualifier belongs to the first sentence on reducing emissions and waste at source; points 1°-4° follow a separate sentence ('Tevens dienen de nodige maatregelen getroffen om ervoor te zorgen dat') with no such qualifier. The conditions array states them correctly.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Reword the title so that points 1°-4° are additional duties ('and also ensure that ...') not qualified by reasonable means.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Confirmed: 'voor zover dat met redelijke middelen mogelijk is' is in the first sentence; points 1°-4° follow 'Tevens dienen de nodige maatregelen getroffen om ervoor te zorgen dat'. Title reworded (and now includes point 3°); a condition states the distinction with the quoted sentence (e9).",
+          "resolutionEvidence": ["p-8ea3a6976d956aa61866630c"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[GPT-6.2 chatgpt-p1020 f1] Source prevention, transport/loading loss, waste containment, product-working pollution and demolition/removal are distinct triggers and outcomes. Part 6 is for non-classified installations; the broad title/actor does not say so.",
+          "proposedCorrection": "Split by operative trigger, preserve the original as predecessor, distinguish parallel classified-installation rules and cite scope evidence.",
+          "resolution": "DISMISSED",
+          "resolutionNote": "Atomicity part dismissed: § 1 is one duty ('de nodige maatregelen getroffen') of one unnamed actor with one trigger (use of asbestos or work with asbestos-containing products), and points 1°-4° are required results of that duty in one paragraph amended as a unit; both later blind Opus reviews (run-lr5-opus-w6-9248-a and -b) found it atomic. The scope part was fixed: the record now states that Part 6 sets conditions for non-classified installations, applying generally unless otherwise provided (art. 6.1.0.1), and names the parallel art. 4.7.0.1 for classified installations.",
+          "resolutionEvidence": [
+            "p-8ea3a6976d956aa61866630c",
+            "p-b91530af477835aa355d543a",
+            "p-9976044fa3d49ebaa757daec"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 chatgpt-p1020 f2] The provision is not permission to use or remove asbestos: REACH restrictions and Belgian worker-protection/removal rules constrain it. The article also separately refers to emission limits and §2 restrictions.",
+          "proposedCorrection": "Resolve or explicitly flag canonical REACH, Belgian worker protection and removal dependencies; do not infer authorization. Check authentic annex units before numeric use.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "A limitation now says the article grants no permission to use, market or remove asbestos and names REACH Annex XVII, the Codex on well-being at work (book VI, title 3) and Flemish inventory and waste rules as unread constraints whose content stays unknown; §§ 2-5 are named as separate rules. The annex 'mo/uur' unit stays flagged as a reading in the quantities.",
+          "resolutionEvidence": ["p-8ea3a6976d956aa61866630c", "p-e15c4e2489ceef55a1caced5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8ea3a6976d956aa61866630c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e15c4e2489ceef55a1caced5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b91530af477835aa355d543a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9976044fa3d49ebaa757daec",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending Flemish government decrees (not archived/read)"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w6/stage-imp/run-lr5-opus-w6-9248-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "notes": "No typed DEPENDS_ON/EXCEPTION_TO relationship in any unassigned record targets a split original. Free-text mentions of split originals remain in lk-a12c5c98-b242-47b9-a639-ba164c465ab6 (mentions lk-5bc32aa7), lk-229cb81a-a65f-4372-96df-fa4500d5d286 and lk-82c31c7a-ad79-4481-bfc1-944cba797ec0 (mention lk-5a9c98e1); not edited (unassigned)."
+}

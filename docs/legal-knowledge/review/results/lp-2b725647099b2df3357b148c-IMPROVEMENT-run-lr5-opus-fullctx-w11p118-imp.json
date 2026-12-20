@@ -1,0 +1,134 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-2b725647099b2df3357b148c",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w11p118-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "5329d379e7247fb7439a774606a6305881d5741a",
+  "startedAt": "2026-12-15T21:34:25Z",
+  "completedAt": "2026-12-15T21:36:32Z",
+  "assigned": ["lk-e31ab330-eea3-48e1-ab4d-8fdac69a6a87"],
+  "items": [
+    {
+      "propositionId": "lk-e31ab330-eea3-48e1-ab4d-8fdac69a6a87",
+      "inputSha256": "302b0a70f1987e64a633f0c28ce668546c4d490827fd69533e4f73942fa6ed09",
+      "outputSha256": "708e06c25ed97c638fdbc1de717c7ea6a3a2f7a3e13955896510f619fbd6bff4",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus a f1] The follow-up limitation says Programme Act 26 December 2022 art. 38 requires each person to register the start and end of activities and the rest breaks, and the timing claim applies break registration to everyone, including self-employed persons. Art. 38, second paragraph, as replaced by the Act of 16 March 2026 (social-criminal-law-amendment-act-2026-03-16, art. 60; Justel marker in force 11 April 2026), requires the natural persons of art. 23, 2° and 3° (employers and assimilated persons acting as contractor or subcontractor, and contractors and subcontractors) to register only their arrival at and departure from the workplace, not the rest breaks. Over-registration, so not material, but the statement of the Act is incomplete.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Correct the follow-up: art. 38, first paragraph, requires persons of art. 23, 1° (employees and assimilated persons, including self-employed persons and helpers under 1°, g)) to register start, end and rest breaks; art. 38, second paragraph (replaced by the Act of 16 March 2026, art. 60, in force 11 April 2026) requires persons of art. 23, 2° and 3° to register only arrival and departure. Note that the RSZ page's 'rest breaks are also registered' does not reflect that distinction.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in programme-act-2022-12-26 art. 38 (p-5b3e6ec1dcce75a07c447afe): first paragraph covers art. 23, 1° (start, end, rest breaks); second paragraph covers art. 23, 2° and 3° (arrival and departure only). Follow-up corrected; binding-text timing entry added; RSZ statement kept as guidance with a note that it does not distinguish.",
+          "resolutionEvidence": ["e11", "e12", "e13", "p-5b3e6ec1dcce75a07c447afe"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "[Opus b f1] The timing claim ('in' at start, 'out' at end of the activity, rest breaks also registered) is applied to everyone named in the actor, and the 2026-12-09 follow-up says art. 38 of the Programme Act of 26 December 2022 'requires each person to register the start and end of the activities and the rest breaks'. The archived Justel text of programme-act-2022-12-26 (updated to 1 April 2026) shows art. 38 amended by the Act of 16 March 2026, art. 60 (W 2026-03-16/16, in force 11 April 2026; archived as social-criminal-law-amendment-act-2026-03-16): only persons under art. 23, 1° (workers and assimilated persons, including self-employed persons and helpers under 1°, g)) register start, end and rest breaks; natural persons under art. 23, 2° and 3° (employers acting as contractor or subcontractor, and contractors and subcontractors) register their arrival at and departure from the workplace when they occur, without breaks. A company following the record would require natural-person employers and contractors to register breaks and activity times the law does not require since 11 April 2026, and the follow-up states superseded law as current. The RSZ page (guidance) has not caught up with the amendment, which is guidance contradicting the binding text.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e8"],
+          "proposedCorrection": "Limit the start/end/break claim to workers and assimilated persons (art. 23, 1°, including self-employed persons and helpers under 1°, g)); add that since 11 April 2026 natural-person employers, contractors and subcontractors (art. 23, 2° and 3°) register only arrival and departure (Programme Act 2022 art. 38, second paragraph, inserted by the Act of 16 March 2026, art. 60), citing programme-act-2022-12-26 p-5b3e6ec1dcce75a07c447afe and social-criminal-law-amendment-act-2026-03-16 p-635972b9950236b8a8a65ea2; record that RSZ's page states the older rule; correct the 2026-12-09 follow-up and link lk-f9bf7acb-87bd-4654-9972-b0dad6a92d07.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Confirmed that art. 38 limits start/end/break registration to art. 23, 1° persons and that natural-person employers, contractors and subcontractors (art. 23, 2° and 3°) register arrival and departure only; added a binding-text timing entry (e11-e14) and corrected the 2026-12-09 follow-up. One part of the finding is not adopted: the distinction does not date only from 11 April 2026; the Act of 16 March 2026, art. 60 replaced an existing second paragraph, and the original 2022 penal provision (Programme Act art. 42, Social Penal Code art. 137/4, 2°) already punished these persons for not registering arrival and departure under art. 38, second paragraph (as lk-f9bf7acb records). The record now says so and links lk-f9bf7acb. It also notes that art. 24, § 1 requires the system to register presence and rest breaks of every natural person, a tension left unresolved.",
+          "resolutionEvidence": [
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "p-5b3e6ec1dcce75a07c447afe",
+            "p-635972b9950236b8a8a65ea2",
+            "p-a6f1cf9efffaf50b8edbdd93"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/4",
+          "explanation": "[Opus b f2] The follow-up says no implementing decree setting a date was read, so the 1 September 2024 start 'stays guidance'. The archived royal decree of 15 May 2024 on cleaning presence registration (cleaning-attendance-royal-decree-2024, art. 13) enters into force on 1 September 2024 (see lk-93775fe1-ceef-4825-9d10-0a111c8e9360). It is the implementing decree's own start, not an explicit commencement of chapter 1 under art. 48, so the art. 48 point can stay open, but the date is not guidance-only.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Note that the royal decree of 15 May 2024 (art. 13) enters into force on 1 September 2024, matching RSZ's date, and that whether it fixes chapter 1's start under art. 48 is not stated.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified cleaning-attendance-royal-decree-2024 art. 13 (p-1f28e9376a85a3ca085e3fd0): in force 1 September 2024. Added as e15 to the timing entry and corrected the follow-up; whether the decree fixes chapter 1's start under art. 48 stays unresolved.",
+          "resolutionEvidence": ["e15", "p-1f28e9376a85a3ca085e3fd0"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-eaf117bae389eaad25c77925",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6022d6527defab1c947d7bf2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf2d5860fa9e4739d2bb0668",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b3e6ec1dcce75a07c447afe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6b08808d447b97ba370501e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f28e9376a85a3ca085e3fd0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-635972b9950236b8a8a65ea2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6f1cf9efffaf50b8edbdd93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e2f13afb8ba9725839187ef",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Wording of Programme Act 2022 art. 38, second paragraph, before the Act of 16 March 2026 (not archived)"
+      ],
+      "notes": "Timing split into RSZ guidance and binding art. 38 text (art. 23, 1° vs 2°/3°); follow-up corrected; RD 15 May 2024 art. 13 added; review set to null."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "effort": {
+    "toolCalls": 20
+  }
+}

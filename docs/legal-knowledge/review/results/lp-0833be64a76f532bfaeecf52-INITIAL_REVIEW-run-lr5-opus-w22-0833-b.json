@@ -1,0 +1,456 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-0833be64a76f532bfaeecf52",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w22-0833-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "5d84d38d441471dbc064fabdbb5ee28de4b513ef",
+  "startedAt": "2026-12-16T23:16:10Z",
+  "completedAt": "2026-12-16T23:18:17Z",
+  "assigned": [
+    "lk-23aa11d8-f0f1-40d3-9f1a-917d27fbe5be",
+    "lk-25e7344b-1f73-48fa-a24c-fd4d617273ec",
+    "lk-2d4d15d5-8af6-4911-8a62-0c52edc64ea1",
+    "lk-2daf60f0-6ffb-4234-abdc-767ac3d4e5f6",
+    "lk-2df7698c-0dd5-43da-acfc-6c6ac3d4e5f6",
+    "lk-2e6d23f4-e92e-45f6-aab8-467fc3d4e5f6",
+    "lk-306f98a9-b89c-489a-af38-de43d4e5f6a7",
+    "lk-3342228a-84ff-4cff-afd8-5784d4e5f6a7",
+    "lk-33906a1a-0bb3-4e59-944f-fdba85b7f304",
+    "lk-33d7b91e-ab30-4c67-bd9a-86fe102c457b"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-23aa11d8-f0f1-40d3-9f1a-917d27fbe5be",
+      "inputSha256": "028798a55726c026e3c6529165d581178510be96c73ab2a009a8abbca7a35ff9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 9.2.5 (version 1536412, in force from 2026-01-08) derogates expressly from art. 9.2.4, first paragraph: an owner who already holds a valid EPC at construction (EPC bij de bouw) covering the whole building or unit may use it to meet art. 9.2.4, second and third paragraphs; an owner or real-right holder of a residential unit with a valid small non-residential or non-residential EPC covering the whole unit may do the same if a non-residential unit is on the same site. The record lists no exceptions and so tells a landlord of a new building that a separate residential EPC is always required.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the art. 9.2.5 derogations (EPC at construction for the whole building/unit; non-residential EPC for a residential unit where a non-residential unit is on the site; minister determines which parts must be used) as exceptions or as a linked EXCEPTION_TO record citing art. 9.2.5 version 1536412.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The same paragraph states when the EPC must be available (at first publicity, otherwise before the new lease) and the copy-to-tenant duty; timing is empty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the availability moments from art. 9.2.4, second paragraph, or link the record that holds them."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-55e530968d449954cfb67994",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9cd02c0b41add9a15bfb83fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6093259f681a8528336ec55",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "028798a55726c026e3c6529165d581178510be96c73ab2a009a8abbca7a35ff9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that lets residential buildings or units in Flanders is an owner or real-right holder under art. 9.2.4.",
+        "blind": true
+      },
+      "notes": "Art. 9.2.4 version 1483056 is the only and current version; quote exact. Art. 9.2.5 derogation omitted.",
+      "unreadSources": [
+        "Ministerial rules under Energiebesluit art. 9.2.5 on parts of the EPC at construction to be used"
+      ]
+    },
+    {
+      "propositionId": "lk-25e7344b-1f73-48fa-a24c-fd4d617273ec",
+      "inputSha256": "a214c9f4aa818adcf5f273bf8cfa32bcf3cf2ab6023cf9692a5b045c9359787c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "The record names the 'large non-residential unit' as actor. Art. 9.2.6/3, third paragraph, places the duty on the owner or, where a long lease (erfpacht) or building right (opstal) exists, on the erfpachter or opstalhouder. A building unit cannot bear an obligation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Actor: owner of the large non-residential unit, or the erfpachter or opstalhouder where an erfpacht or opstalrecht exists (art. 9.2.6/3, third paragraph); add that quote as evidence.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The same article contains two derogations from the first paragraph: (4th-5th para.) units to be fully demolished with a demolition permit, notified to VEKA at the latest one month before the obligation applies and with demolition completed within five years of the permit; (6th para.) units that already have a valid EPC at construction meeting the E-level requirement and covering the whole unit are exempt during its validity. The exceptions field is empty and no EXCEPTION_TO link exists, so the baseline is presented without them. The 2028 public-sector date is only in limitations.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "List the demolition and EPC-at-construction derogations (or link the existing art. 9.2.6/3 exception record by EXCEPTION_TO) and state the earlier 1 January 2028 date for public buildings and buildings used by the listed public authorities (education buildings excluded) as an exception or condition rather than only a limitation.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0866e6ca03d8162001af2680",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-250ccb99a9311fb47c8e0214",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26c8c70646ccbcfd45e8f678",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "a214c9f4aa818adcf5f273bf8cfa32bcf3cf2ab6023cf9692a5b045c9359787c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company owning or holding erfpacht/opstal on large non-residential units (offices, depots) in Flanders is bound from 2030.",
+        "blind": true
+      },
+      "notes": "Art. 9.2.6/3 version 1508362 (from 2024-07-05) is current; quote exact; no future version archived."
+    },
+    {
+      "propositionId": "lk-2d4d15d5-8af6-4911-8a62-0c52edc64ea1",
+      "inputSha256": "e6ec894e09c662e155ebcafafe80867fa49fbda764606fe588086116a252d50f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e330c2f301946885529868c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b96a4e8fc53106f21a3956f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-628195a9b5698b859f4e8212",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "e6ec894e09c662e155ebcafafe80867fa49fbda764606fe588086116a252d50f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company or its clients applying for Flemish renovation premiums; the version runs to 2026-12-31 with art. 66 transitional rule.",
+        "blind": true
+      },
+      "notes": "Version 1527401 (2025-07-01 to 2026-12-31) is in force on review date; successor 1545978 from 2027-01-01 keeps §7 unchanged; art. 66 of the decree of 29 May 2026 confirmed in the archived amending decree."
+    },
+    {
+      "propositionId": "lk-2daf60f0-6ffb-4234-abdc-767ac3d4e5f6",
+      "inputSha256": "3fd80fdd40f6806a965d45a755e245894600fc5f7591c62b2899f4fb8411697a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-62ba0e626f5e7bac1944ca34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2daf60f06ffb32349bdc767a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f07b3d61f555710b881307f1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "3fd80fdd40f6806a965d45a755e245894600fc5f7591c62b2899f4fb8411697a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Concerns small renewable installations of a certificate holder, which a construction company may own; it only grants VEKA a discretionary power.",
+        "blind": true
+      },
+      "notes": "Art. 6.1.9 version 1414441 single current version; §3 derogates from §2 measurement by the certificate holder; quote exact."
+    },
+    {
+      "propositionId": "lk-2df7698c-0dd5-43da-acfc-6c6ac3d4e5f6",
+      "inputSha256": "0b56a3a95ec918cf8c781829f1604716040c8a7db633057cb2831dc6ab93c3f0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Each claim cites e1, e2 and e3 together although the floor-area condition is only in e1, the lapse rule only in e2 and the 1 February 2024 submission date only in e3.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Bind each claim to its own evidence item."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d16733db86b5d91cd6bb3562",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2df7698c0dd533daccfc6c6a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94a8f039c69a392a7051b3ca",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "0b56a3a95ec918cf8c781829f1604716040c8a7db633057cb2831dc6ab93c3f0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The transitional window closed on 1 January 2025 and concerns users of public buildings; historical only.",
+        "blind": true
+      },
+      "notes": "Art. 12.3.23 version 1431035 current text; expired window correctly flagged as historical."
+    },
+    {
+      "propositionId": "lk-2e6d23f4-e92e-45f6-aab8-467fc3d4e5f6",
+      "inputSha256": "a85a277df04d756e94ee301de2f5f1f6f729add045ebd63290ec12881aee2b7d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The last sentence delegates to the minister the technical characteristics of the installations for which data must be provided; that implementing rule is not archived, so the precise reporting content (and possibly the installations covered) remains unknown.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "missingSource": "Ministerial rules determining the technical characteristics under Energiebesluit art. 10.1.4 (not archived)",
+          "proposedCorrection": "Add a limitation that the reportable technical characteristics are set by ministerial rule not archived, and that scope may depend on it."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-170fe3156cddfcfb9cc5177b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e6d23f4e92e95f6eab8467f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb76970b21dc5f7671a448be",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "a85a277df04d756e94ee301de2f5f1f6f729add045ebd63290ec12881aee2b7d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company operating a renewable-energy installation in Flanders is an operator under art. 10.1.4.",
+        "blind": true
+      },
+      "notes": "Art. 10.1.4 version 1414536 single current version; no future version; amending decree of 29 May 2026 only cites the Energy Decree art. 10.1.4 as legal basis.",
+      "unreadSources": [
+        "Ministerial implementing rules under Energiebesluit art. 10.1.4 (technical characteristics)"
+      ]
+    },
+    {
+      "propositionId": "lk-306f98a9-b89c-489a-af38-de43d4e5f6a7",
+      "inputSha256": "6ea6f9df4680f1fe658e09b6c90b5ccf95bfc6aa8e1a1975bfcad8b268c36efb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b6510ac1d79bfd4a053b6b23",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-306f98a9b89c289a9f38de43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30d8f2b778771b519108a6e3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "6ea6f9df4680f1fe658e09b6c90b5ccf95bfc6aa8e1a1975bfcad8b268c36efb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "EPB reporter requirements are relevant to construction projects needing EPB reporting; the record is an enabling reference only.",
+        "blind": true
+      },
+      "notes": "Art. 9.1.32/2 version 1407461 single current version; quote exact; correctly framed as enabling power."
+    },
+    {
+      "propositionId": "lk-3342228a-84ff-4cff-afd8-5784d4e5f6a7",
+      "inputSha256": "9431fb6d03b4fe008f9fbfc4a8280a53590881bcca323f6e0c64ad09b90c15c7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The same paragraph lets the minister extend the 1 March 2021 deadline three times by one month; the record omits this, though the window is expired in any case.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Mention the possible ministerial extension (at most to 1 June 2021)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-518de460682002824554ad79",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3342228a84fffcffffd85784",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a917db3e2b4207e53e6fafd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "9431fb6d03b4fe008f9fbfc4a8280a53590881bcca323f6e0c64ad09b90c15c7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Historical zero-emission vehicle premium with a 2021 application deadline; no current effect for a construction company.",
+        "blind": true
+      },
+      "notes": "Art. 7.8.1 version 1414502; expired scheme correctly flagged."
+    },
+    {
+      "propositionId": "lk-33906a1a-0bb3-4e59-944f-fdba85b7f304",
+      "inputSha256": "be36ba0a5acedaa68d9d8771e791513e008394381e55021edc7d044a89464e57",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The record names buildings as actor and does not say who grants the exemption; art. 9.1.30, §4 (version 1546001, from 2026-07-20) provides that the minister, after VEKA advice, sets general exemptions under art. 9.1.22/1.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the minister (after VEKA advice, art. 9.1.30 §4) as the authority that may set the exemption; keep 'not automatic'."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7baaf2b6af4214a392e95e10",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-861e5094a466b0dcb66f7439",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50c960768fc6ef558498d9b7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "be36ba0a5acedaa68d9d8771e791513e008394381e55021edc7d044a89464e57",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to construction of agricultural buildings under EPB requirements in Flanders; correctly non-automatic.",
+        "blind": true
+      },
+      "notes": "Art. 9.1.22/1 version 1483052 single current version; quote exact."
+    },
+    {
+      "propositionId": "lk-33d7b91e-ab30-4c67-bd9a-86fe102c457b",
+      "inputSha256": "b9ccb866281837e6389fede3c9e9d3c3cb2443be93511d492fd369103e6d7863",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-08869216514b6c99a32c8ff8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54e87fd1211c56b3e417f63d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66f868e1908a9c0c3965d05c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "b9ccb866281837e6389fede3c9e9d3c3cb2443be93511d492fd369103e6d7863",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to EPB reporters, which a construction company may employ or be; continuing training keeps recognition.",
+        "blind": true
+      },
+      "notes": "Art. 8.6.3 version 1414522 single current version; quotes exact; derogation correctly stated as non-automatic."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.1,
+      "detail": "run once by the orchestrator at 5d84d38d441471dbc064fabdbb5ee28de4b513ef for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.4,
+      "detail": "run once by the orchestrator at 5d84d38d441471dbc064fabdbb5ee28de4b513ef for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 27
+  }
+}

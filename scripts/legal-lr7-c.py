@@ -1,6 +1,7 @@
 """LR7-C diagnostic reconciliation: never creates semantic assessments or edits corpus."""
 import argparse
 import collections
+import functools
 import json
 import pathlib
 
@@ -49,6 +50,13 @@ def reconcile(inventory, projection, cohort, read_record=None, priorities=PRIORI
         raise ValueError("cohort or current rejection absent from projection")
     domains = sorted(projection["domains"])
     required = list(DIMENSIONS) + ["productRelevance/" + d for d in domains]
+    # Results are immutable inputs to this reconciliation, often shared by a batch.
+    # Bound memory and never reuse a result across reconciliation invocations.
+    @functools.lru_cache(maxsize=32)
+    def load_result(ref):
+        result = read_record(ref)
+        return result, queue.sha(result)
+
     rows = []
     for pid in sorted(current | set(original)):
         q = projected[pid]
@@ -61,7 +69,7 @@ def reconcile(inventory, projection, cohort, read_record=None, priorities=PRIORI
         values = {**q["dimensions"], **{"productRelevance/" + d: q["productRelevance"][d] for d in domains}}
         refs = q["assessmentReferences"]
         current_assessments = [a for a in q["assessments"]
-                               if not a["staleReasons"] and a["asOf"] == projection["asOf"]]
+                               if quality.assessment_current(a, projection["asOf"])]
         missing = [k for k in required if not refs.get(k)]
         unknown = [k for k in required if values[k] in ("UNKNOWN", "UNVERIFIED")]
         findings, details, dispositions, unread = [], [], [], set()
@@ -69,12 +77,12 @@ def reconcile(inventory, projection, cohort, read_record=None, priorities=PRIORI
             item, sidecar = None, None
             if read_record is not None:
                 sidecar = read_record(quality.ASSESSMENTS + "/" + a["id"] + ".json")
-                result = read_record(a["resultReference"])
+                result, result_sha = load_result(a["resultReference"])
                 if (quality.assessment_id(sidecar) != a["id"] or
                     sidecar["propositionDigest"] != q["propositionDigest"] or
                     sidecar["propositionId"] != pid or
                     sidecar["resultReference"] != a["resultReference"] or
-                    queue.sha(result) != sidecar["resultSha256"]):
+                    result_sha != sidecar["resultSha256"]):
                     raise ValueError("assessment/result binding mismatch: " + pid)
                 item = next(i for i in result["items"] if i["propositionId"] == pid)
                 if item["inputSha256"] != q["propositionDigest"]:
@@ -119,9 +127,11 @@ def reconcile(inventory, projection, cohort, read_record=None, priorities=PRIORI
             "state": state, "blockers": blockers, "missingDimensions": missing, "unknownDimensions": unknown,
             "dimensions": q["dimensions"], "productRelevance": q["productRelevance"],
             "assessmentReferences": refs, "currentAssessments": current_assessments,
+            "reviewLifecycle": quality.lifecycle_coverage(q["assessments"], projection["asOf"], required, q["conflicts"]),
             "conflicts": q["conflicts"], "structuredFindingLinks": sorted(findings, key=rejection_inventory.stable),
             "independentAssessmentDetails": details, "reviewDispositions": dispositions,
             "unreadOrMissingSources": sorted(unread), "assessmentHistory": q["assessments"],
+            "sourceBlockerDiagnostics": q.get("sourceBlockerDiagnostics", []),
             "originalFormalReview": i.get("formalReview") if i else None,
             "mechanicalCandidateReasons": i["candidateReasons"] if i else [],
             "sourceRegistryIssues": i["sourceRegistryIssues"] if i else [],
@@ -141,9 +151,15 @@ def reconcile(inventory, projection, cohort, read_record=None, priorities=PRIORI
         "noLongerRejectedP0P1": len(set(original) - current),
         "changedBaselineDigests": sum(r["digestChangedSinceBaseline"] is True for r in rows),
         "withUnreadOrMissingSources": sum(bool(r["unreadOrMissingSources"]) for r in rows),
+        "sourceBlockerCounts": counts(b["code"] for r in rows for b in r["sourceBlockerDiagnostics"]),
         "reviewDispositions": counts(d["disposition"] for r in rows for d in r["reviewDispositions"]),
         "findingSeverity": counts(f["finding"]["severity"] for r in rows for f in r["structuredFindingLinks"] if f["finding"]),
         "states": counts(r["state"] for r in rows),
+        "reviewLifecycle": quality.lifecycle_summary(rows),
+        "reviewLifecycleByPriority": {p: quality.lifecycle_summary([r for r in rows if r["priority"] == p])
+                                      for p in priorities},
+        "legacyAssessmentPropositions": sum(bool(r["reviewLifecycle"]["legacyAssessmentIds"]) for r in rows),
+        "ambiguousLifecyclePropositions": sum(bool(r["reviewLifecycle"]["ambiguousResultReferences"]) for r in rows),
         "currentIndependentAssessmentCoverage": sum(bool(r["currentAssessments"]) for r in rows),
         "dimensions": {k: counts(r["dimensions"][k] for r in rows) for k in DIMENSIONS},
         "productRelevance": {d: counts(r["productRelevance"][d] for r in rows) for d in domains},
@@ -180,6 +196,7 @@ def markdown(report):
                         "reviewStatus": s["reviewStatus"]}.items()):
         for value, n in v.items():
             lines.append(f"| {k} | {value} | {n} |")
+    lines += quality.lifecycle_markdown(s)
     lines += ["", "## All cohort and currently rejected IDs", "",
               "| Proposition | Priority | Assessment state | Blockers |", "|---|---|---|---|"]
     for row in report["records"]:

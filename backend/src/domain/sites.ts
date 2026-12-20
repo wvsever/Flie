@@ -46,7 +46,19 @@ export interface Engagement extends DateRange {
   readonly postingStatus?: 'unknown' | 'domestic' | 'posted' | 'exempt';
   /** Only for an exemption: why, according to the adviser. */
   readonly postingNote?: string | null;
+  /**
+   * Whether the worker mainly does manual work (BC29, ADR 0050 amendment accepted on 16 December
+   * 2026); 'unknown' until an administrator records it. Words the PC 124 notes, refuses nothing.
+   */
+  readonly workerCategory?: WorkerCategory;
   readonly version: number;
+}
+
+export const WORKER_CATEGORIES = ['manual', 'other', 'unknown'] as const;
+export type WorkerCategory = (typeof WORKER_CATEGORIES)[number];
+
+export function isWorkerCategory(value: unknown): value is WorkerCategory {
+  return typeof value === 'string' && (WORKER_CATEGORIES as readonly string[]).includes(value);
 }
 
 export interface Project {

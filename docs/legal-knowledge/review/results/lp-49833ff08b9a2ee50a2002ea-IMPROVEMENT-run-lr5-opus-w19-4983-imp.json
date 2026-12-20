@@ -1,0 +1,598 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-49833ff08b9a2ee50a2002ea",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w19-4983-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "56737b2c03c0b5fcdd5035aaef0c069936a91cdf",
+  "startedAt": "2026-12-16T17:49:27Z",
+  "completedAt": "2026-12-16T17:55:27Z",
+  "assigned": [
+    "lk-7fdbc851-d4a2-404a-93de-04e67e1184a9",
+    "lk-81011fb1-884b-4f10-8937-0013f95c5ac8",
+    "lk-81b07b52-33ee-41e1-b31c-ad6246415d89",
+    "lk-8787ca72-6e5b-46a3-928e-f9467b5b474e",
+    "lk-87b478c4-8d8a-4821-bb54-b398eaaa42bd",
+    "lk-88716755-3149-41ac-a093-3d06318d9cfb"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; no error; only pre-existing version warnings"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w19/stage-imp/run-lr5-opus-w19-4983-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  },
+  "items": [
+    {
+      "propositionId": "lk-7fdbc851-d4a2-404a-93de-04e67e1184a9",
+      "inputSha256": "33e114b03e79ec64bce48ad6592a8afc46ed1a76613324d3d14604e424380b94",
+      "outputSha256": "4d11240aa4a61d874bacfa2099987cb1a4e7bd9d605bbee3c495c69b38b9fe37",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f1] VLAREBO art. 161, § 4, third paragraph, provides that the valorisation referred to in § 3 is assessed in accordance with a code of good practice set by the minister on a proposal of OVAM. Whether dredging or clearance sediment is 'not valorisable' (the trigger of the derogation) therefore depends on that binding assessment, which the record omits; the record presents the derogation as available on the actor's own view.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition citing art. 161, § 4, third paragraph (passage p-219013ce0d38d0a56b7e895d): non-valorisability as soil is assessed under the ministerial code of good practice adopted on OVAM's proposal; record that the code itself is not archived and its content stays unknown.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in VLAREBO art. 161 version 1356532 (from 1 April 2019, the only archived version), § 4, third paragraph: the valorisation referred to in § 3 is assessed under a code of good practice adopted by the minister on OVAM's proposal. Added as a condition (e2); the code is not archived and its content is UNKNOWN. Reviewers differ on severity (a MAJOR, b MINOR); treated as material because the binding text makes the derogation depend on that assessment.",
+          "resolutionEvidence": ["e2", "p-219013ce0d38d0a56b7e895d"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f2] The derogation applies 'in afwijking van paragraaf 1 en 2' of art. 161; the record does not name what it derogates from, and the actor is generic rather than the chapter's 'initiatiefnemer van de werken' (art. 158, 4°, b) for dredging or clearance).",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that § 3 derogates from art. 161, §§ 1 and 2 (use as soil) and that removal then follows the Materials Decree of 23 December 2011.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted in part: the action now states that § 3 derogates from art. 161, §§ 1 and 2 and that removal follows the Materials Decree of 23 December 2011. The actor was not narrowed to the 'initiatiefnemer van de werken' (art. 158, 4°, b)): § 3 itself names no actor, so the actor states that and stays generic.",
+          "resolutionEvidence": ["e1", "p-2cbe065bf1affb44895dc88f"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f1] VLAREBO art. 161, § 4, third paragraph (version 1356532) makes the valorisation assessment under § 3 follow a code of good practice set by the minister on OVAM's proposal; the record does not mention this binding reference.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition citing art. 161, § 4, third paragraph: non-valorisability is assessed under the ministerial code of good practice.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in VLAREBO art. 161 version 1356532 (from 1 April 2019, the only archived version), § 4, third paragraph: the valorisation referred to in § 3 is assessed under a code of good practice adopted by the minister on OVAM's proposal. Added as a condition (e2); the code is not archived and its content is UNKNOWN. Reviewers differ on severity (a MAJOR, b MINOR); treated as material because the binding text makes the derogation depend on that assessment.",
+          "resolutionEvidence": ["e2", "p-219013ce0d38d0a56b7e895d"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bec5af8153da5412d4e43dc7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2cbe065bf1affb44895dc88f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-219013ce0d38d0a56b7e895d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f80ce151c8ea2359416d4352",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Ministerial code of good practice for assessing cleanability and valorisation under VLAREBO art. 161, § 4, third paragraph (not archived)"
+      ],
+      "notes": "Art. 161 § 3 wording unchanged; condition for the § 4 code of good practice and chapter scope (art. 159) added; review set to null."
+    },
+    {
+      "propositionId": "lk-81011fb1-884b-4f10-8937-0013f95c5ac8",
+      "inputSha256": "b32cac47ceaf04490e216cfb5e57b7400b98334acb77ef45e6ab79b8163a64c8",
+      "outputSha256": "187bbd40e6f5aa2992d53c76b32c5a2bd0339a7ab37895b0384531a698194a1b",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] VLAREBO art. 21, second paragraph, excludes from risk-installation status installations closed before 11 February 1946, temporary and mobile installations, waste used for functional paving and installations covered by a remediation-project conformity attest. The record only says historical rubric exceptions must match. Annex I footnote (4) also imports the notes and exceptions of the VLAREM I list as in force on 31 May 2015; that list is not archived.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add a limitation or exception citing VLAREBO art. 21, second paragraph, and state that the VLAREM I classification list as in force on 31 May 2015 (Annex I footnotes (2) to (4)) is not archived.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in VLAREBO art. 21 version 1494946 (from 12 February 2024, open-ended), second paragraph, 1° to 5°, and in the consolidated Annex I 1356683, footnote (4). Added the five art. 21 exclusions as exceptions (e7-e11), the footnote (4) import of the VLAREM I (31 May 2015) rubric exceptions as an exception marked UNKNOWN because that list is not archived (e12), and a condition that establishments begun after 31 May 2015 fall under column 8 of the DABM classification list (art. 21, first paragraph, 2°, e6). Fixed the same way as the wave-18 twin Annex I row records.",
+          "resolutionEvidence": [
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "p-b564b7b32e629bfb1133cd69",
+            "p-403138232dbe0e5bd7f90790"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] VLAREBO art. 21 (version 1494946, from 2024-02-12), second paragraph, excludes from risk-installation status installations closed before 11 February 1946, temporary installations, mobile or movable installations or activities, functional paving with waste and installations covered by a soil-remediation conformity certificate; the record's exceptions array does not mention them. Annex I footnote (4) also imports the explanations and exceptions of VLAREM I Annex 1 as in force on 31 May 2015, which is not archived.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add an exception citing VLAREBO art. 21, second paragraph, and note in limitations that the VLAREM I Annex 1 version of 31 May 2015 (footnote 4) is not archived.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in VLAREBO art. 21 version 1494946 (from 12 February 2024, open-ended), second paragraph, 1° to 5°, and in the consolidated Annex I 1356683, footnote (4). Added the five art. 21 exclusions as exceptions (e7-e11), the footnote (4) import of the VLAREM I (31 May 2015) rubric exceptions as an exception marked UNKNOWN because that list is not archived (e12), and a condition that establishments begun after 31 May 2015 fall under column 8 of the DABM classification list (art. 21, first paragraph, 2°, e6). Fixed the same way as the wave-18 twin Annex I row records.",
+          "resolutionEvidence": [
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "p-b564b7b32e629bfb1133cd69",
+            "p-403138232dbe0e5bd7f90790"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-42c76697d5a57ad55e198e42",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b6f54b4f5555349ba6bdca58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3b6c37772b1182450375ee9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VLAREM I classification list (annex 1) as in force on 31 May 2015, referred to in VLAREBO Annex I footnotes (1) to (4)"
+      ],
+      "notes": "Row and category unchanged and verified in Annex I 1356683; art. 21 exclusions and footnote (4) added as in the wave-18 twins; no duplicate active record of this row found; review set to null."
+    },
+    {
+      "propositionId": "lk-81b07b52-33ee-41e1-b31c-ad6246415d89",
+      "inputSha256": "9c72ab9e8641c0399037e2fbfcfff3625f44bff3cddb9fd57c9d55d4fec96a86",
+      "outputSha256": "52800673af8cd2b9d2af4d19472459defe3a780d624c637ffc1bb47ed10f31f2",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] VLAREBO art. 21, second paragraph, excludes from risk-installation status installations closed before 11 February 1946, temporary and mobile installations, waste used for functional paving and installations covered by a remediation-project conformity attest. The record only says historical rubric exceptions must match. Annex I footnote (4) also imports the notes and exceptions of the VLAREM I list as in force on 31 May 2015; that list is not archived.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add a limitation or exception citing VLAREBO art. 21, second paragraph, and state that the VLAREM I classification list as in force on 31 May 2015 (Annex I footnotes (2) to (4)) is not archived.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in VLAREBO art. 21 version 1494946 (from 12 February 2024, open-ended), second paragraph, 1° to 5°, and in the consolidated Annex I 1356683, footnote (4). Added the five art. 21 exclusions as exceptions (e7-e11), the footnote (4) import of the VLAREM I (31 May 2015) rubric exceptions as an exception marked UNKNOWN because that list is not archived (e12), and a condition that establishments begun after 31 May 2015 fall under column 8 of the DABM classification list (art. 21, first paragraph, 2°, e6). Fixed the same way as the wave-18 twin Annex I row records.",
+          "resolutionEvidence": [
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "p-b564b7b32e629bfb1133cd69",
+            "p-403138232dbe0e5bd7f90790"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] VLAREBO art. 21 (version 1494946, from 2024-02-12), second paragraph, excludes from risk-installation status installations closed before 11 February 1946, temporary installations, mobile or movable installations or activities, functional paving with waste and installations covered by a soil-remediation conformity certificate; the record's exceptions array does not mention them. Annex I footnote (4) also imports the explanations and exceptions of VLAREM I Annex 1 as in force on 31 May 2015, which is not archived.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add an exception citing VLAREBO art. 21, second paragraph, and note in limitations that the VLAREM I Annex 1 version of 31 May 2015 (footnote 4) is not archived.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in VLAREBO art. 21 version 1494946 (from 12 February 2024, open-ended), second paragraph, 1° to 5°, and in the consolidated Annex I 1356683, footnote (4). Added the five art. 21 exclusions as exceptions (e7-e11), the footnote (4) import of the VLAREM I (31 May 2015) rubric exceptions as an exception marked UNKNOWN because that list is not archived (e12), and a condition that establishments begun after 31 May 2015 fall under column 8 of the DABM classification list (art. 21, first paragraph, 2°, e6). Fixed the same way as the wave-18 twin Annex I row records.",
+          "resolutionEvidence": [
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "p-b564b7b32e629bfb1133cd69",
+            "p-403138232dbe0e5bd7f90790"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-19ec668b8dd7e3f32ed9153f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f621760f385383ec722e5c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-930b5bb9a65680fa9807228a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VLAREM I classification list (annex 1) as in force on 31 May 2015, referred to in VLAREBO Annex I footnotes (1) to (4)"
+      ],
+      "notes": "Row and category unchanged and verified in Annex I 1356683; art. 21 exclusions and footnote (4) added as in the wave-18 twins; no duplicate active record of this row found; review set to null."
+    },
+    {
+      "propositionId": "lk-8787ca72-6e5b-46a3-928e-f9467b5b474e",
+      "inputSha256": "e0cc6a3d44608f7ec785bb761bf2af3996de681ee11cc8c35f6bb38d62d9f07e",
+      "outputSha256": "def30909546652712f80ee392c9fe0fe4ace4eed0b1914f3a2186c90407c3cb8",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] VLAREBO art. 21, second paragraph, excludes from risk-installation status installations closed before 11 February 1946, temporary and mobile installations, waste used for functional paving and installations covered by a remediation-project conformity attest. The record only says historical rubric exceptions must match. Annex I footnote (4) also imports the notes and exceptions of the VLAREM I list as in force on 31 May 2015; that list is not archived.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add a limitation or exception citing VLAREBO art. 21, second paragraph, and state that the VLAREM I classification list as in force on 31 May 2015 (Annex I footnotes (2) to (4)) is not archived.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in VLAREBO art. 21 version 1494946 (from 12 February 2024, open-ended), second paragraph, 1° to 5°, and in the consolidated Annex I 1356683, footnote (4). Added the five art. 21 exclusions as exceptions (e7-e11), the footnote (4) import of the VLAREM I (31 May 2015) rubric exceptions as an exception marked UNKNOWN because that list is not archived (e12), and a condition that establishments begun after 31 May 2015 fall under column 8 of the DABM classification list (art. 21, first paragraph, 2°, e6). Fixed the same way as the wave-18 twin Annex I row records.",
+          "resolutionEvidence": [
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "p-b564b7b32e629bfb1133cd69",
+            "p-403138232dbe0e5bd7f90790"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] VLAREBO art. 21 (version 1494946, from 2024-02-12), second paragraph, excludes from risk-installation status installations closed before 11 February 1946, temporary installations, mobile or movable installations or activities, functional paving with waste and installations covered by a soil-remediation conformity certificate; the record's exceptions array does not mention them. Annex I footnote (4) also imports the explanations and exceptions of VLAREM I Annex 1 as in force on 31 May 2015, which is not archived.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add an exception citing VLAREBO art. 21, second paragraph, and note in limitations that the VLAREM I Annex 1 version of 31 May 2015 (footnote 4) is not archived.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in VLAREBO art. 21 version 1494946 (from 12 February 2024, open-ended), second paragraph, 1° to 5°, and in the consolidated Annex I 1356683, footnote (4). Added the five art. 21 exclusions as exceptions (e7-e11), the footnote (4) import of the VLAREM I (31 May 2015) rubric exceptions as an exception marked UNKNOWN because that list is not archived (e12), and a condition that establishments begun after 31 May 2015 fall under column 8 of the DABM classification list (art. 21, first paragraph, 2°, e6). Fixed the same way as the wave-18 twin Annex I row records.",
+          "resolutionEvidence": [
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "p-b564b7b32e629bfb1133cd69",
+            "p-403138232dbe0e5bd7f90790"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c13565f3000b6ac114f8a196",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01a9e18589a3176ed5a71227",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f7513715f9a14aa43a23a8e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-016b0e140bfb2035e850a47b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VLAREM I classification list (annex 1) as in force on 31 May 2015, referred to in VLAREBO Annex I footnotes (1) to (4)"
+      ],
+      "notes": "Row and category unchanged and verified in Annex I 1356683; art. 21 exclusions and footnote (4) added as in the wave-18 twins; no duplicate active record of this row found; review set to null."
+    },
+    {
+      "propositionId": "lk-87b478c4-8d8a-4821-bb54-b398eaaa42bd",
+      "inputSha256": "438aadc7729250ef5171349b266e612ce37724144e04daf4a1bd83f360da7984",
+      "outputSha256": "c39f88e2d8c8eb76555080ec54b5bf174af4153c744a7668ac17570adfb18da9",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] VLAREBO art. 21, second paragraph, excludes from risk-installation status installations closed before 11 February 1946, temporary and mobile installations, waste used for functional paving and installations covered by a remediation-project conformity attest. The record only says historical rubric exceptions must match. Annex I footnote (4) also imports the notes and exceptions of the VLAREM I list as in force on 31 May 2015; that list is not archived.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add a limitation or exception citing VLAREBO art. 21, second paragraph, and state that the VLAREM I classification list as in force on 31 May 2015 (Annex I footnotes (2) to (4)) is not archived.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in VLAREBO art. 21 version 1494946 (from 12 February 2024, open-ended), second paragraph, 1° to 5°, and in the consolidated Annex I 1356683, footnote (4). Added the five art. 21 exclusions as exceptions (e7-e11), the footnote (4) import of the VLAREM I (31 May 2015) rubric exceptions as an exception marked UNKNOWN because that list is not archived (e12), and a condition that establishments begun after 31 May 2015 fall under column 8 of the DABM classification list (art. 21, first paragraph, 2°, e6). Fixed the same way as the wave-18 twin Annex I row records.",
+          "resolutionEvidence": [
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "p-b564b7b32e629bfb1133cd69",
+            "p-403138232dbe0e5bd7f90790"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] VLAREBO art. 21 (version 1494946, from 2024-02-12), second paragraph, excludes from risk-installation status installations closed before 11 February 1946, temporary installations, mobile or movable installations or activities, functional paving with waste and installations covered by a soil-remediation conformity certificate; the record's exceptions array does not mention them. Annex I footnote (4) also imports the explanations and exceptions of VLAREM I Annex 1 as in force on 31 May 2015, which is not archived.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add an exception citing VLAREBO art. 21, second paragraph, and note in limitations that the VLAREM I Annex 1 version of 31 May 2015 (footnote 4) is not archived.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in VLAREBO art. 21 version 1494946 (from 12 February 2024, open-ended), second paragraph, 1° to 5°, and in the consolidated Annex I 1356683, footnote (4). Added the five art. 21 exclusions as exceptions (e7-e11), the footnote (4) import of the VLAREM I (31 May 2015) rubric exceptions as an exception marked UNKNOWN because that list is not archived (e12), and a condition that establishments begun after 31 May 2015 fall under column 8 of the DABM classification list (art. 21, first paragraph, 2°, e6). Fixed the same way as the wave-18 twin Annex I row records.",
+          "resolutionEvidence": [
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "p-b564b7b32e629bfb1133cd69",
+            "p-403138232dbe0e5bd7f90790"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b36ac06a44a7fc0b04408e1b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75a3705da6fb6336f7edd42d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0b513b80139d5c91fff9601",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VLAREM I classification list (annex 1) as in force on 31 May 2015, referred to in VLAREBO Annex I footnotes (1) to (4)"
+      ],
+      "notes": "Row and category unchanged and verified in Annex I 1356683; art. 21 exclusions and footnote (4) added as in the wave-18 twins; no duplicate active record of this row found; review set to null."
+    },
+    {
+      "propositionId": "lk-88716755-3149-41ac-a093-3d06318d9cfb",
+      "inputSha256": "90c813edaaaef079c41d267f0865828cf6a7851215383321af6c26e5d101f79d",
+      "outputSha256": "7ef1448971a730dd84e3cc193ee73d509459c3fe85743a41baf8ef72015a8ad8",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] VLAREBO art. 21, second paragraph, excludes from risk-installation status installations closed before 11 February 1946, temporary and mobile installations, waste used for functional paving and installations covered by a remediation-project conformity attest. The record only says historical rubric exceptions must match. Annex I footnote (4) also imports the notes and exceptions of the VLAREM I list as in force on 31 May 2015; that list is not archived.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add a limitation or exception citing VLAREBO art. 21, second paragraph, and state that the VLAREM I classification list as in force on 31 May 2015 (Annex I footnotes (2) to (4)) is not archived.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in VLAREBO art. 21 version 1494946 (from 12 February 2024, open-ended), second paragraph, 1° to 5°, and in the consolidated Annex I 1356683, footnote (4). Added the five art. 21 exclusions as exceptions (e7-e11), the footnote (4) import of the VLAREM I (31 May 2015) rubric exceptions as an exception marked UNKNOWN because that list is not archived (e12), and a condition that establishments begun after 31 May 2015 fall under column 8 of the DABM classification list (art. 21, first paragraph, 2°, e6). Fixed the same way as the wave-18 twin Annex I row records.",
+          "resolutionEvidence": [
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "p-b564b7b32e629bfb1133cd69",
+            "p-403138232dbe0e5bd7f90790"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] VLAREBO art. 21 (version 1494946, from 2024-02-12), second paragraph, excludes from risk-installation status installations closed before 11 February 1946, temporary installations, mobile or movable installations or activities, functional paving with waste and installations covered by a soil-remediation conformity certificate; the record's exceptions array does not mention them. Annex I footnote (4) also imports the explanations and exceptions of VLAREM I Annex 1 as in force on 31 May 2015, which is not archived.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add an exception citing VLAREBO art. 21, second paragraph, and note in limitations that the VLAREM I Annex 1 version of 31 May 2015 (footnote 4) is not archived.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in VLAREBO art. 21 version 1494946 (from 12 February 2024, open-ended), second paragraph, 1° to 5°, and in the consolidated Annex I 1356683, footnote (4). Added the five art. 21 exclusions as exceptions (e7-e11), the footnote (4) import of the VLAREM I (31 May 2015) rubric exceptions as an exception marked UNKNOWN because that list is not archived (e12), and a condition that establishments begun after 31 May 2015 fall under column 8 of the DABM classification list (art. 21, first paragraph, 2°, e6). Fixed the same way as the wave-18 twin Annex I row records.",
+          "resolutionEvidence": [
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "p-b564b7b32e629bfb1133cd69",
+            "p-403138232dbe0e5bd7f90790"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-068d7820ee369a04e469000a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d94f80cf0710c7d5819ef11b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-014329f0bb5614ce959f38b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VLAREM I classification list (annex 1) as in force on 31 May 2015, referred to in VLAREBO Annex I footnotes (1) to (4)"
+      ],
+      "notes": "Row and category unchanged and verified in Annex I 1356683; art. 21 exclusions and footnote (4) added as in the wave-18 twins; no duplicate active record of this row found; review set to null."
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-845c7dc5fd1ed6367d13bf3a",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w10-39521-fix",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "e4b5dbbcb630a52ccff241f26670eba996378a52",
+  "startedAt": "2026-12-16T03:52:25Z",
+  "completedAt": "2026-12-16T03:54:52Z",
+  "assigned": ["lk-2cf989c4-bca0-4d4c-b3a8-d77acbec1ccd"],
+  "items": [
+    {
+      "propositionId": "lk-2cf989c4-bca0-4d4c-b3a8-d77acbec1ccd",
+      "inputSha256": "dd5925463ffce8007b9545c5522521da9c33ffe520faf663f2288c57909a9784",
+      "outputSha256": "8e56bd19936cdfb71b4ddc744adf50a63251941291f9711f97e0617d80ff3d8b",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus a f1] Art. 62, fourth paragraph says 'De tweede en derde leden zijn niet van toepassing op de opdrachten die onder het toepassingsgebied vallen van de wet defensie en veiligheid'. In the consolidated text the second paragraph is the one beginning 'De in het eerste lid, 1°, bedoelde mogelijkheid tot verbreking is eveneens van toepassing ...': it contains the termination power for a mandatory exclusion ground at the time of award as well as the corrective-measures rule. The record labels only the corrective measures and the debt regularisation as 'these two rules (second and third paragraphs)' excluded for defence and security contracts, and states the award-time termination ground (condition 3, title) without that exclusion, so it wrongly extends that ground to defence and security contracts.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7", "e11"],
+          "proposedCorrection": "State that the whole second paragraph (termination where the contractor was in a mandatory exclusion ground of art. 67 at award, and the corrective-measures possibility within the art. 44 § 2 period) and the third paragraph (one-time regularisation of social and tax debts) do not apply to contracts within the Defence and Security Act; add that limit to condition 3 and the title.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Verified against art. 62 (p-081bf695a782c16c38659bec): the fourth paragraph disapplies 'De tweede en derde leden' to Defence and Security Act contracts; the second paragraph begins 'De in het eerste lid, 1°, bedoelde mogelijkheid tot verbreking is eveneens van toepassing ... op het moment van de gunning' (confirmed by art. 6 § 2, p-f883e0991051e43ee029f500, citing '62, eerste lid, 1°, en tweede lid'). Title, condition 3 and exception 1 now state that the award-time termination ground, the corrective-measures rule and the debt regularisation all do not apply to those contracts; condition 3 cites e11.",
+          "resolutionEvidence": [
+            "p-081bf695a782c16c38659bec",
+            "p-f883e0991051e43ee029f500",
+            "e7",
+            "e11"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "[Opus a f2] The record states an optional termination power of the aanbesteder ('kan ... verbreken'), not an exception to another rule; kind 'exception' is a loose fit.",
+          "resolution": "DISMISSED",
+          "evidenceIds": ["e12", "e1"],
+          "proposedCorrection": "Consider kind 'permission' (or the schema's equivalent for a power).",
+          "resolutionNote": "The schema's kind enum (proposition-1.2.0.schema.json; legal-review.py KINDS) has no 'permission' value; the record states an optional termination power that departs from the ordinary rule that the contract runs its course, and the action text already says the power is optional ('kan'). Kind 'exception' kept.",
+          "resolutionEvidence": ["e12", "e1"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus b f1] Art. 62, fourth paragraph ('De tweede en derde leden zijn niet van toepassing op de opdrachten die onder het toepassingsgebied vallen van de wet defensie en veiligheid') disapplies the whole second paragraph, which contains both the termination power for a contractor that was in a mandatory exclusion ground of art. 67 of the Act at the time of award and the corrective-measures rule, plus the third paragraph on regularising debts. The title and the exception describe the carve-out as covering only 'these two rules' (corrective measures and debt regularisation), and the award-time condition (/conditions/2) carries no Defence and Security limitation, so the record wrongly implies that the award-time termination ground applies to Defence and Security contracts.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7", "e8", "e11"],
+          "proposedCorrection": "State that the second and third paragraphs, i.e. the award-time mandatory-exclusion termination ground, the corrective-measures proof within the art. 44 para 2 period and the one-time regularisation of social and tax debts, do not apply to contracts within the Defence and Security Act; add that limitation to /conditions/2 and correct the title accordingly.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Verified against art. 62 (p-081bf695a782c16c38659bec): the fourth paragraph disapplies 'De tweede en derde leden' to Defence and Security Act contracts; the second paragraph begins 'De in het eerste lid, 1°, bedoelde mogelijkheid tot verbreking is eveneens van toepassing ... op het moment van de gunning' (confirmed by art. 6 § 2, p-f883e0991051e43ee029f500, citing '62, eerste lid, 1°, en tweede lid'). Title, condition 3 and exception 1 now state that the award-time termination ground, the corrective-measures rule and the debt regularisation all do not apply to those contracts; condition 3 cites e11.",
+          "resolutionEvidence": [
+            "p-081bf695a782c16c38659bec",
+            "p-f883e0991051e43ee029f500",
+            "e7",
+            "e11"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-081bf695a782c16c38659bec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4189327186275384cdffaeff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13520a31e0b7068cdf33235a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f883e0991051e43ee029f500",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c2d4a798845aba6825096cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-253c21c86a32dee3d737559c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Amendments to the royal decree of 14 January 2013 after the Justel update of 16 September 2024 (not archived)",
+        "Public Procurement Act of 17 June 2016 arts. 67 to 69 and Defence and Security Act (exclusion grounds; not read for this record)"
+      ],
+      "notes": "LR5 improvement 2026-12-16: Defence and Security carve-out of art. 62, fourth paragraph, extended to the award-time termination ground (whole second paragraph) in title, condition and exception."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "7883 records, 0 errors, 0 cycles"
+    }
+  ],
+  "effort": {
+    "toolCalls": 14
+  }
+}

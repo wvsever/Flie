@@ -49,7 +49,27 @@ export type RouteId =
   | 'agencyInvoiceLines.create'
   | 'agencyInvoiceLine.update'
   | 'agencyInvoiceLine.decide'
+  | 'invoices.list'
+  | 'invoices.create'
+  | 'invoice.get'
+  | 'invoice.update'
+  | 'invoice.discard'
+  | 'invoice.issue'
+  | 'invoice.lines.add'
+  | 'invoice.line.remove'
+  | 'project.billable'
+  | 'invoiceTaxCodes.create'
+  | 'invoiceTaxCode.update'
+  | 'invoiceSettings.save'
   | 'engagement.posting.set'
+  | 'engagement.workerCategory.set'
+  | 'workerCategories.list'
+  | 'economicUnemployment.get'
+  | 'economicUnemployment.days.create'
+  | 'economicUnemployment.day.delete'
+  | 'economicUnemployment.notices.create'
+  | 'economicUnemployment.notice.update'
+  | 'economicUnemployment.notice.delete'
   | 'safety.get'
   | 'safetyQualifications.create'
   | 'safetyQualification.update'
@@ -117,6 +137,9 @@ export type RouteId =
   | 'workingTimeArrangements.list'
   | 'workingTimeArrangements.add'
   | 'workingTimeArrangement.remove'
+  | 'workRulesHours.list'
+  | 'workRulesHours.add'
+  | 'workRulesHours.remove'
   // The joint committee per staff group, from a date (BC29, ADR 0050).
   | 'jointCommittees.list'
   | 'jointCommittees.add'
@@ -194,6 +217,13 @@ export type RouteId =
   | 'snag.act'
   | 'snag.photo.get'
   | 'snag.photo.put'
+  // Ground works and utility plans (BC27, ADR 0066): records only, no rule.
+  | 'workOrder.groundWorks.get'
+  | 'workOrder.groundWorks.put'
+  | 'workOrder.groundFindings.create'
+  | 'groundFinding.report'
+  | 'groundFinding.photo.get'
+  | 'groundFinding.photo.put'
   | 'worksite.snagLinks.list'
   | 'worksite.snagLinks.create'
   | 'snagLink.revoke'
@@ -238,6 +268,20 @@ export type RouteId =
   | 'sitePermitSettings.update'
   | 'sitePermitReminders.list'
   | 'me.sitePermits'
+  | 'welcomeRecords.create'
+  | 'welcomeRecord.remove'
+  | 'workstationSheet.save'
+  | 'workstationSheet.remove'
+  // Itemised quotations and tax codes (B1, ADR 0067): administrators only.
+  | 'taxCodes.list'
+  | 'taxCodes.create'
+  | 'taxCode.update'
+  | 'quotations.list'
+  | 'quotations.create'
+  | 'quotation.get'
+  | 'quotation.revisions.create'
+  | 'quotationRevision.save'
+  | 'quotationRevision.move'
   | 'lendingNotes.list'
   | 'lendingNotes.create'
   | 'lendingNote.update'
@@ -337,6 +381,33 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/workers/:id/engagements', methods: { POST: 'worker.engagements.create' } },
   { path: '/engagements/:id/end', methods: { POST: 'engagement.end' } },
   { path: '/engagements/:id/posting', methods: { PUT: 'engagement.posting.set' } },
+  // Manual or not, per engagement (BC29, ADR 0050 amendment of 16 December 2026).
+  {
+    path: '/engagements/:id/worker-category',
+    methods: { PUT: 'engagement.workerCategory.set' },
+  },
+  { path: '/worker-categories', methods: { GET: 'workerCategories.list' } },
+  // Economic unemployment on the plan, per worker (BC42 Part B, ADR 0064).
+  { path: '/economic-unemployment', methods: { GET: 'economicUnemployment.get' } },
+  {
+    path: '/economic-unemployment/days',
+    methods: { POST: 'economicUnemployment.days.create' },
+  },
+  {
+    path: '/economic-unemployment/days/:id',
+    methods: { DELETE: 'economicUnemployment.day.delete' },
+  },
+  {
+    path: '/economic-unemployment/notices',
+    methods: { POST: 'economicUnemployment.notices.create' },
+  },
+  {
+    path: '/economic-unemployment/notices/:id',
+    methods: {
+      PUT: 'economicUnemployment.notice.update',
+      DELETE: 'economicUnemployment.notice.delete',
+    },
+  },
   { path: '/dossier', methods: { GET: 'dossier.get' } },
   { path: '/dossier-documents', methods: { POST: 'dossierDocuments.create' } },
   { path: '/dossier-documents/:id', methods: { PATCH: 'dossierDocument.update' } },
@@ -345,6 +416,17 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/agency-invoice-lines', methods: { POST: 'agencyInvoiceLines.create' } },
   { path: '/agency-invoice-lines/:id', methods: { PATCH: 'agencyInvoiceLine.update' } },
   { path: '/agency-invoice-lines/:id/decision', methods: { PUT: 'agencyInvoiceLine.decide' } },
+  // Invoices and credit notes to customers (B3, ADR 0068), for administrators only.
+  { path: '/invoices', methods: { GET: 'invoices.list', POST: 'invoices.create' } },
+  { path: '/invoices/:id', methods: { GET: 'invoice.get', PATCH: 'invoice.update' } },
+  { path: '/invoices/:id/discard', methods: { POST: 'invoice.discard' } },
+  { path: '/invoices/:id/issue', methods: { POST: 'invoice.issue' } },
+  { path: '/invoices/:id/lines', methods: { POST: 'invoice.lines.add' } },
+  { path: '/invoices/:id/lines/:lineId/remove', methods: { POST: 'invoice.line.remove' } },
+  { path: '/projects/:id/billable', methods: { GET: 'project.billable' } },
+  { path: '/invoice-tax-codes', methods: { POST: 'invoiceTaxCodes.create' } },
+  { path: '/invoice-tax-codes/:id', methods: { PATCH: 'invoiceTaxCode.update' } },
+  { path: '/invoice-settings', methods: { PUT: 'invoiceSettings.save' } },
   { path: '/safety', methods: { GET: 'safety.get' } },
   { path: '/safety-qualifications', methods: { POST: 'safetyQualifications.create' } },
   { path: '/safety-qualifications/:id', methods: { PATCH: 'safetyQualification.update' } },
@@ -399,6 +481,20 @@ const ROUTES: readonly RouteDefinition[] = [
     path: '/snags/:id/photos/:photoId',
     methods: { GET: 'snag.photo.get', PUT: 'snag.photo.put' },
   },
+  // Ground works and utility plans (BC27, ADR 0066).
+  {
+    path: '/work-orders/:id/ground-works',
+    methods: { GET: 'workOrder.groundWorks.get', PUT: 'workOrder.groundWorks.put' },
+  },
+  {
+    path: '/work-orders/:id/ground-findings',
+    methods: { POST: 'workOrder.groundFindings.create' },
+  },
+  { path: '/ground-findings/:id/report', methods: { POST: 'groundFinding.report' } },
+  {
+    path: '/ground-findings/:id/photos/:photoId',
+    methods: { GET: 'groundFinding.photo.get', PUT: 'groundFinding.photo.put' },
+  },
   {
     path: '/worksites/:id/snag-links',
     methods: { GET: 'worksite.snagLinks.list', POST: 'worksite.snagLinks.create' },
@@ -443,6 +539,21 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/vehicles/:id/assignments', methods: { POST: 'vehicle.assignments.create' } },
   { path: '/vehicle-assignments/:id/end', methods: { POST: 'vehicleAssignment.end' } },
   { path: '/me/vehicles', methods: { GET: 'me.vehicles' } },
+  // A new worker's welcome and an agency worker's workstation sheet (BC44, ADR 0065).
+  { path: '/welcome-records', methods: { POST: 'welcomeRecords.create' } },
+  { path: '/welcome-records/:id', methods: { DELETE: 'welcomeRecord.remove' } },
+  {
+    path: '/workstation-sheets/:id',
+    methods: { PUT: 'workstationSheet.save', DELETE: 'workstationSheet.remove' },
+  },
+  // Itemised quotations (B1, ADR 0067): administrators only.
+  { path: '/tax-codes', methods: { GET: 'taxCodes.list', POST: 'taxCodes.create' } },
+  { path: '/tax-codes/:id', methods: { PATCH: 'taxCode.update' } },
+  { path: '/quotations', methods: { GET: 'quotations.list', POST: 'quotations.create' } },
+  { path: '/quotations/:id', methods: { GET: 'quotation.get' } },
+  { path: '/quotations/:id/revisions', methods: { POST: 'quotation.revisions.create' } },
+  { path: '/quotation-revisions/:id', methods: { PUT: 'quotationRevision.save' } },
+  { path: '/quotation-revisions/:id/state', methods: { PUT: 'quotationRevision.move' } },
   // Lending notes (BC26, ADR 0047 amendment): administrators only.
   { path: '/lending-notes', methods: { GET: 'lendingNotes.list', POST: 'lendingNotes.create' } },
   {
@@ -540,6 +651,12 @@ const ROUTES: readonly RouteDefinition[] = [
     path: '/working-time/arrangements/:id',
     methods: { DELETE: 'workingTimeArrangement.remove' },
   },
+  // The hours the company's work rules state (BC41, ADR 0063).
+  {
+    path: '/working-time/work-rules',
+    methods: { GET: 'workRulesHours.list', POST: 'workRulesHours.add' },
+  },
+  { path: '/working-time/work-rules/:id', methods: { DELETE: 'workRulesHours.remove' } },
   {
     path: '/joint-committees',
     methods: { GET: 'jointCommittees.list', POST: 'jointCommittees.add' },

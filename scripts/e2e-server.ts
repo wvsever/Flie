@@ -97,6 +97,11 @@ const dev = spawn(
     '127.0.0.1',
     '--port',
     port,
+    // Concurrent Wrangler processes can race while auto-selecting the default inspector
+    // port (workers-sdk#16964). Let the OS bind an ephemeral inspector port atomically.
+    // The HTTP port stays fixed for Playwright's health checks and database resets.
+    '--inspector-port',
+    '0',
     '--persist-to',
     persistDir,
     '--show-interactive-dev-session=false',

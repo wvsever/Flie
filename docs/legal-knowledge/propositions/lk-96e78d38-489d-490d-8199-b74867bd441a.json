@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-96e78d38-489d-490d-8199-b74867bd441a",
+  "kind": "financial",
+  "title": "Brussels road works ordinance art. 81, § 9: all persons having the status of applicant (verzoeker) on the same worksite are jointly and severally liable for the payment of the administrative fines of art. 81, including fines for infringements they did not commit themselves",
+  "jurisdiction": "BE-BRU",
+  "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "brussels-public-road-works-ordinance-2018",
+      "sourceSha256": "4b17bfff58bafe90fae21557f6819fd5c35f926657ce0ee7cbc8289edfc486eb",
+      "passageId": "p-a1eff7e515c121605ce7e85b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Alle personen die de hoedanigheid hebben van verzoeker op eenzelfde bouwplaats dienen solidair in te staan voor de betaling van de boeten bedoeld in onderhavig artikel."
+    },
+    {
+      "id": "e2",
+      "sourceId": "brussels-public-road-works-ordinance-2018",
+      "sourceSha256": "4b17bfff58bafe90fae21557f6819fd5c35f926657ce0ee7cbc8289edfc486eb",
+      "passageId": "p-1526e6e76a12658c3029cfe5",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "6� Verzoeker : elke persoon die de intentie heeft om een bouwplaats uit te voeren, uitvoert of heeft uitgevoerd of voor wiens rekening een bouwplaats zal worden, wordt of werd uitgevoerd ;"
+    },
+    {
+      "id": "e3",
+      "sourceId": "brussels-road-works-implementing-decree-2019-04-04",
+      "sourceSha256": "a66d566b0e9574c4f771dcd515edf4e4be1da4650d62ac6ceaca314c17d98e70",
+      "passageId": "p-3545b53a685f09a3a77e9b16",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "L'ordonnance du 3 mai 2018 relative aux chantiers en voirie publique entre en vigueur le 1er octobre 2019, sauf en ce qui concerne les dispositions suivantes"
+    }
+  ],
+  "actor": {
+    "text": "Every person having the status of applicant (verzoeker) on the same road worksite: any person who intends to carry out, carries out or has carried out a worksite, or for whose account it is carried out (art. 2, 6°), for example both the client and the executing contractor.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "action": {
+    "text": "Answer jointly and severally (solidair) for payment of the administrative fines imposed under art. 81 in respect of that worksite.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [
+    {
+      "text": "The person has the status of applicant on the worksite to which the fines relate.",
+      "evidenceIds": ["e1", "e2"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "Applies since 1 October 2019, when the ordinance entered into force (decree of 4 April 2019, art. 49, § 1); art. 81 is not among the provisions deferred to a later date.",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Archived Justel text of the ordinance of 3 May 2018 (Dutch, SHA-256 4b17bfff…). Entry into force: art. 49, § 1 of the implementing decree of 4 April 2019 (archived, quoted) puts the ordinance in force on 1 October 2019, except Book II title 4 (coordination), the delegation to the Commission, art. 45, art. 62, the appeals book, art. 80, § 4, second paragraph, and part of art. 91, which take effect on a date still to be set (no such date is archived). The articles relied on here are not among those exceptions. Justel records no amendment of the ordinance in the archived copy; later amendments and the text in force on 16 December 2026 were not verified.",
+    "The text says 'Alle personen die de hoedanigheid hebben van verzoeker'; whether a subcontractor that does not itself carry out or order the worksite in its own name has that status was not established. Recourse between co-applicants and contractual allocation of fines are not addressed by the ordinance and stay unknown.",
+    "Context: art. 55 (read, not quoted) separately makes all applicants on the same worksite jointly liable for performing the Book III obligations; Book III does not apply to worksites exempt from both the execution permit and special execution conditions (art. 53), and on a coordinated worksite the Book III duties fall on the lead applicant (art. 54); the coordination title is not yet in force (decree art. 49, § 1). Art. 81, § 9 itself has no such scope limit and covers all art. 81 fines.",
+    "The Justel copies replace accented and some other characters (§, °) with U+FFFD; quotations keep the extracted characters. Check wording against the authentic Moniteur belge publication.",
+    "LR5 improvement 2026-12-16: split from lk-9fea7664-bb8f-4c6d-b47c-6c1d9e2381d6 after two blind Opus reviews (run-lr5-opus-w21-1dd8-a and -b) found joint liability a separate rule with a different actor; the art. 2, 6° definition and the art. 55 context (read) were added from the archived text.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "authorityType": "LEGISLATION",
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-9fea7664-bb8f-4c6d-b47c-6c1d9e2381d6",
+      "evidenceIds": ["e1"],
+      "note": "Atomic successor holding the art. 81, § 9 joint liability for fines."
+    }
+  ],
+  "review": null
+}

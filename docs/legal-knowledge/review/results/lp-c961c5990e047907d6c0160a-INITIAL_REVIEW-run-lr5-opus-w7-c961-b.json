@@ -1,0 +1,684 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-c961c5990e047907d6c0160a",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w7-c961-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "6a06c1119add1f91db77a0e15ac57f52729457b6",
+  "startedAt": "2026-12-16T00:15:05Z",
+  "completedAt": "2026-12-16T00:18:02Z",
+  "assigned": [
+    "lk-0a883273-37d9-490a-a30a-62a41e58c923",
+    "lk-0b282307-282f-4da5-b428-b11ae03f133b",
+    "lk-19a836b6-8b96-45d8-af0e-eb11ee0b91c7",
+    "lk-1a8955ac-5ba5-4e6b-b3b2-d00046b7a288",
+    "lk-25769ff8-76f7-45fd-9077-567a0a36c191",
+    "lk-3d784c1c-d67e-4900-8498-07d1a0c8b8f4",
+    "lk-41f0b5ca-dc34-4f7d-8d1b-9594722497ff",
+    "lk-4b71406f-a559-411c-ab40-e11efdfc1626",
+    "lk-545ae02c-d685-4fcb-b13c-8eb39eb0ab51",
+    "lk-b8c59b20-7de7-41e8-b508-db17001361f0"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0a883273-37d9-490a-a30a-62a41e58c923",
+      "inputSha256": "19fd9b00da9fb9681046a1c10820410b4c623e7ab55eb6e4571269bc59751895",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ae2aeb2f8358322e056d7f10",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e69cc2be1cae2969d876645",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11b195d896464807a0ace355",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8731bbc619450c4968f23b57",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36f235da62bfe09e1ad6619e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88594c3fbec7935b4036125b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Corrigenda to Regulation (EU) 2016/679 (not archived)"],
+      "attestation": {
+        "propositionSha256": "19fd9b00da9fb9681046a1c10820410b4c623e7ab55eb6e4571269bc59751895",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "GDPR applies directly in Belgium to any controller processing personal data of workers, clients or subcontractors, which includes a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Art. 32(1)-(3) quoted and rendered correctly; one obligation shared by controller and processor (justified non-split); art. 32(4) is a separate duty and correctly left out. No archived amendment of the GDPR found; Belgian act of 30 July 2018 checked for art. 32 derogations: none. Negative scenario: purely household processing (art. 2(2)(c)) is outside scope."
+    },
+    {
+      "propositionId": "lk-0b282307-282f-4da5-b428-b11ae03f133b",
+      "inputSha256": "1301aa671fc12230fb9dba5dac1fb21e5b277c2c54af3e0008140ebc538e966f",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record bundles six independently amendable principles of art. 5(1) (lawfulness/fairness/transparency, purpose limitation, data minimisation, accuracy, storage limitation, integrity and confidentiality) and the separate accountability duty of art. 5(2) into one obligation. Each principle has its own content and its own exceptions (the archiving/research derogation applies only to (b) and (e)), so a retrieval or rule built on this record cannot address one principle without the others.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e11", "e12"],
+          "proposedCorrection": "Retain this record as SPLIT and create successor records per principle (at least: purpose limitation with the art. 89(1) compatibility presumption; data minimisation; accuracy incl. the duty to erase or rectify inaccurate data without delay; storage limitation with the art. 89(1) derogation; integrity and confidentiality; accountability under art. 5(2)), each citing its own clause of p-228b43cb954c8193860f462e.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The accuracy limb omits the second half of art. 5(1)(d): every reasonable step must be taken to erase or rectify inaccurate data without delay. Restrictions under art. 23 (Union or member-state law) are not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add the erase-or-rectify duty to the accuracy successor and a limitation that art. 23 restrictions were not examined.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-13511f16c1a960ef7b5fef77",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-228b43cb954c8193860f462e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa7cda433e75185e5ca8c828",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c0b074f7a3a3e81739f7cad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-feaed264473c5c6439e71334",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53b5d18ab59c4fdd4354edd7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8731bbc619450c4968f23b57",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36f235da62bfe09e1ad6619e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88594c3fbec7935b4036125b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Corrigenda to Regulation (EU) 2016/679 (not archived)"],
+      "attestation": {
+        "propositionSha256": "1301aa671fc12230fb9dba5dac1fb21e5b277c2c54af3e0008140ebc538e966f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "GDPR applies directly in Belgium to any controller processing personal data of workers, clients or subcontractors, which includes a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Content accurate against art. 5 and recital 39 (recital correctly labelled as interpretive), but the record is compound; split per principle."
+    },
+    {
+      "propositionId": "lk-19a836b6-8b96-45d8-af0e-eb11ee0b91c7",
+      "inputSha256": "1ca8a64cf55a87ca99d45458db9da31a108f9a127127de4631fb6c089771a5bd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The 'important reasons of public interest' derogation (art. 49(1)(d)) is subject to art. 49(4): the public interest must be recognised in Union or member-state law applicable to the controller. The record cites p-401360cd8502a29fefb25156 but does not state this condition, nor that (a)-(c) and the second subparagraph do not apply to public authorities (art. 49(3)).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8", "e7"],
+          "proposedCorrection": "Add a condition: the public-interest derogation requires an interest recognised in Union or member-state law applicable to the controller (art. 49(4)).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The compelling-legitimate-interests derogation of art. 49(1), second subparagraph, carries its own duties (inform the supervisory authority and the data subject, document in the art. 30 record) and could stand as its own record; acceptable as an exception here because it is the last-resort branch of the same permission.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6", "e7", "e12"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d5bf80501ed258bb3a5b56ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c9fa3bd9d1048ff06e19e12",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-401360cd8502a29fefb25156",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f40b67a36eb483780b41f886",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8731bbc619450c4968f23b57",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36f235da62bfe09e1ad6619e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88594c3fbec7935b4036125b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Corrigenda to Regulation (EU) 2016/679 (not archived)"],
+      "attestation": {
+        "propositionSha256": "1ca8a64cf55a87ca99d45458db9da31a108f9a127127de4631fb6c089771a5bd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "GDPR applies directly in Belgium to any controller processing personal data of workers, clients or subcontractors, which includes a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Derogation list, last-resort regime and art. 49(6) documentation correctly rendered; title says 'such as', and (f) and (g) are acknowledged as omitted. Arts. 44-46 are archived in the same source but not read; limitation is explicit and no claim depends on them. Negative scenario: a transfer covered by an adequacy decision or art. 46 safeguards does not rely on art. 49."
+    },
+    {
+      "propositionId": "lk-1a8955ac-5ba5-4e6b-b3b2-d00046b7a288",
+      "inputSha256": "22b086c942453b695530181a2241df3f0804f4c6e0f1f4fa568f8ef76c75ee1b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Recital 64 ('should not retain personal data solely to react to potential requests') is listed under conditions; it is not a condition of art. 11 and is non-binding. It is labelled as a recital, so not stated as law, but it belongs in limitations or context.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Move the recital 64 sentence from conditions to limitations as interpretive context.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9f2240b8152a5e63d28971b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e74b385b64091551650f5c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5348d796a151a33d4e8b3b57",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-51b9166e8eaa7a00ef48f5c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-685ea66d115c4026ccf20561",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-605adfcbd6f6729041ffc637",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8731bbc619450c4968f23b57",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36f235da62bfe09e1ad6619e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88594c3fbec7935b4036125b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Corrigenda to Regulation (EU) 2016/679 (not archived)"],
+      "attestation": {
+        "propositionSha256": "22b086c942453b695530181a2241df3f0804f4c6e0f1f4fa568f8ef76c75ee1b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "GDPR applies directly in Belgium to any controller processing personal data of workers, clients or subcontractors, which includes a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Art. 11(1)-(2) rendered correctly, including the art. 15-20 carve-out and the exception when the data subject provides identifying information; consistent with art. 12(2). Art. 21 (objection) remains applicable, which the record does not contradict."
+    },
+    {
+      "propositionId": "lk-25769ff8-76f7-45fd-9077-567a0a36c191",
+      "inputSha256": "7b2b171a6348c1c1755b2edf481cea48af05449734e36b0fb0d5cd69ab7f488a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b92227810ee17702c9d9d9c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-974ddbe718a738e1aba65024",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-831e9a3e36574444e45b880f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8731bbc619450c4968f23b57",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36f235da62bfe09e1ad6619e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88594c3fbec7935b4036125b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Corrigenda to Regulation (EU) 2016/679 (not archived)"],
+      "attestation": {
+        "propositionSha256": "7b2b171a6348c1c1755b2edf481cea48af05449734e36b0fb0d5cd69ab7f488a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "GDPR applies directly in Belgium to any controller processing personal data of workers, clients or subcontractors, which includes a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Art. 19 rendered verbatim in substance: notification of rectification/erasure/restriction under arts. 16, 17(1) and 18 to each recipient, disproportionate-effort exception, and information about recipients on request. Atomic. Negative scenario: an erasure under art. 17(3) exceptions is not an erasure under art. 17(1) and does not trigger the duty."
+    },
+    {
+      "propositionId": "lk-3d784c1c-d67e-4900-8498-07d1a0c8b8f4",
+      "inputSha256": "98b0b619b668a542c7495e9b5e506d45ee4095c0c4a69ae89ba9b16aef051f05",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The record states the art. 35(10) exception 'unless member states decide otherwise'. Belgium made that choice: art. 23 of the archived Act of 30 July 2018 (privacy-act-2018) requires a specific DPIA before the processing even where a general DPIA was carried out when the legal basis was adopted. Art. 23 sits in Title 1, chapter IV, section 2 'Publieke sector', so its reach to a private construction company is not verified; the record says the Belgian act was not read although it is archived.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e13"],
+          "proposedCorrection": "Add to the exception: 'Belgium used the art. 35(10) option in art. 23 of the Act of 30 July 2018 (section on the public sector); whether it applies to a private controller was not verified, so do not rely on the art. 35(10) exception without checking it.'",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-19b6a4e03c497e3a68b91599",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b152b696e2d6fae2ea671dd5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4e36b8bc3e1c39037e415844",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a714daf242e10b5f34ad99a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8731bbc619450c4968f23b57",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36f235da62bfe09e1ad6619e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88594c3fbec7935b4036125b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Corrigenda to Regulation (EU) 2016/679 (not archived)"],
+      "attestation": {
+        "propositionSha256": "98b0b619b668a542c7495e9b5e506d45ee4095c0c4a69ae89ba9b16aef051f05",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "GDPR applies directly in Belgium to any controller processing personal data of workers, clients or subcontractors, which includes a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Art. 35(1)-(3), (7), (9)-(11) rendered correctly; DPO advice, data-subject views and review are steps of the same DPIA procedure (justified non-split). Art. 36 prior consultation is a separate duty, correctly left out. The national DPIA list is a separate source (dpa-dpia-list-2019) and is referenced, not stated as law."
+    },
+    {
+      "propositionId": "lk-41f0b5ca-dc34-4f7d-8d1b-9594722497ff",
+      "inputSha256": "d8408e6f7a5d4d516219519033e9eacb23156786e7beccc784d6b9b60ebcd790",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d256b71d7b69a218eed64883",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4d3006571ae3933897a56368",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4e8e5f0dc60acd06cca0e6a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8731bbc619450c4968f23b57",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36f235da62bfe09e1ad6619e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88594c3fbec7935b4036125b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Corrigenda to Regulation (EU) 2016/679 (not archived)"],
+      "attestation": {
+        "propositionSha256": "d8408e6f7a5d4d516219519033e9eacb23156786e7beccc784d6b9b60ebcd790",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "GDPR applies directly in Belgium to any controller processing personal data of workers, clients or subcontractors, which includes a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Art. 26(1)-(3) rendered correctly, including the exception where Union or member-state law sets the responsibilities and the right to act against each controller. The joint-controllership example is hedged as fact-dependent; note that art. 12/4, par. 1 of the Foreign Workers Act (Flemish Region) designates each party in the chain a controller for the chain-liability data, which is the kind of legal allocation the exception covers."
+    },
+    {
+      "propositionId": "lk-4b71406f-a559-411c-ab40-e11efdfc1626",
+      "inputSha256": "eaf0f5a40493944be1e2e0d40e4a42fbeafdde8af0f73a6280820faa22dff231",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The record combines the response deadline (art. 12(3)), the form requirement (art. 12(1)), free of charge with fee/refusal for manifestly unfounded requests (art. 12(5)), the refusal notice (art. 12(4)) and identity checks (art. 12(6)). All concern the handling of one request by one controller, so the bundle is acceptable, but the free-of-charge rule could stand alone.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e6", "e10"],
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7e74b385b64091551650f5c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5348d796a151a33d4e8b3b57",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ece6a8190f5e740abea91e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53b5d18ab59c4fdd4354edd7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-51b9166e8eaa7a00ef48f5c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-685ea66d115c4026ccf20561",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8731bbc619450c4968f23b57",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36f235da62bfe09e1ad6619e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88594c3fbec7935b4036125b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Corrigenda to Regulation (EU) 2016/679 (not archived)"],
+      "attestation": {
+        "propositionSha256": "eaf0f5a40493944be1e2e0d40e4a42fbeafdde8af0f73a6280820faa22dff231",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "GDPR applies directly in Belgium to any controller processing personal data of workers, clients or subcontractors, which includes a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Deadlines (one month, extension by two months with notice within the first month), electronic reply, refusal reasons and remedies, fee or refusal for manifestly unfounded or excessive requests with burden of proof, all match art. 12. Recital 59 is labelled. Belgian act restrictions on rights (Title 1, chapter III) concern specific public bodies and do not reach a construction company."
+    },
+    {
+      "propositionId": "lk-545ae02c-d685-4fcb-b13c-8eb39eb0ab51",
+      "inputSha256": "aa8e48304ecc37348bd611b4016a318f18429fb5fef67ccab63e2a060790dbb1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Exceptions are empty, but art. 5(1)(b) presumes further processing for archiving in the public interest, scientific or historical research or statistics (art. 89(1)) not incompatible; a cross-reference would complete the compatibility test.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add an exception or limitation referring to the art. 5(1)(b) / art. 89(1) presumption of compatibility.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-aa7cda433e75185e5ca8c828",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b600878d9da485606fb7400",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ce6d20ddd6225878b309727",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-feaed264473c5c6439e71334",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53b5d18ab59c4fdd4354edd7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-51b9166e8eaa7a00ef48f5c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8731bbc619450c4968f23b57",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36f235da62bfe09e1ad6619e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88594c3fbec7935b4036125b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Corrigenda to Regulation (EU) 2016/679 (not archived)"],
+      "attestation": {
+        "propositionSha256": "aa8e48304ecc37348bd611b4016a318f18429fb5fef67ccab63e2a060790dbb1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "GDPR applies directly in Belgium to any controller processing personal data of workers, clients or subcontractors, which includes a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Art. 6(4) factors (a)-(e) and the consent/art. 23(1)-law carve-out are rendered correctly; recital 50 is labelled as such. The productivity example is a good negative-risk illustration."
+    },
+    {
+      "propositionId": "lk-b8c59b20-7de7-41e8-b508-db17001361f0",
+      "inputSha256": "b0fb80924a0ee45c90375a646601b9524d407ee4f838cc2236eac4ec9d2cf9bf",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The title, kind 'obligation', action and timing state as rules the content of a Flemish government web page (authority INSTRUCTION, guidance, not law): 'retained up to five years after the project', 'used only for this purpose', 'kept securely'. The binding text that governs is art. 12/4_VLAAMS_GEWEST, par. 1 of the Act of 30 April 1999 (foreign-workers-act-1999, inserted by the Flemish decree of 27 October 2023, art. 6, in force 1 January 2025 per Justel, amended by the decree of 27 June 2025 from 1 January 2026): the personal data are kept for the period necessary for the due-diligence purposes with a maximum of ten years after the end of the (sub)contractor's engagement, and each party acts as a controller. The limitations acknowledge the difference but call it 'unsettled', whereas under D-047877e9 the instrument in force sets the default and guidance cannot.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e8"],
+          "proposedCorrection": "Rebase the record on art. 12/4_VLAAMS_GEWEST, par. 1 (foreign-workers-act-1999): kind obligation; actor the principal, contractor, intermediate contractor and direct (sub)contractor as controllers; retention for the necessary period, at most ten years after the end of the engagement of the (sub)contractor. Keep the page's five-year figure only as guidance in limitations, explicitly not law. Move the 'recommended' contractual arrangements and the security reminders to guidance-only context.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record combines a permission to pass documents up one level, purpose limitation, data minimisation, secure storage, a retention period and a non-binding recommendation, with different authority levels and modalities (may / must / recommended).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e5", "e6", "e7"],
+          "proposedCorrection": "Split: (1) binding retention and controller rule from art. 12/4, par. 1; (2) the statutory basis for the direct (sub)contractor to provide the listed data on request ('laten ... aanbrengen door de rechtstreekse onderaannemer', art. 12/4, par. 1, third paragraph), which also answers the limitation that passing data up the chain is not addressed in the archived texts; (3) guidance-only notes.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Conditions are empty. In the version in force from 1 January 2026 (and amended from 19 July 2026), the due-diligence regime applies only where the direct (sub)contractor belongs to the risk sectors or activities set by the Flemish Government, and par. 1 does not apply to a natural-person principal acting for exclusively private purposes. The page itself says due diligence is not mandatory but recommended (p-8048b88b1fe9b1be568ec636).",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the risk-sector condition, the private-client exclusion and that due diligence is a defence rather than a stand-alone duty.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b4b7b768a69b020611a49cec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-603b19c18196140366423fde",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3cc85a142dc2cda742bf772e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78fbcd76e7e7ca52d4a9e20e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f96f22644bdd902bb6d1be4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8048b88b1fe9b1be568ec636",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Flemish decree of 27 June 2025 amending art. 12/4 (not archived; read only as consolidated in foreign-workers-act-1999)",
+        "Flemish Government decision defining risk sectors and activities (not read)"
+      ],
+      "attestation": {
+        "propositionSha256": "b0fb80924a0ee45c90375a646601b9524d407ee4f838cc2236eac4ec9d2cf9bf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Chain liability for illegal employment in the Flemish Region expressly covers contractors and subcontractors in construction, a risk sector named on the page.",
+        "blind": true
+      },
+      "notes": "Guidance stated as law; the archived binding text (foreign-workers-act-1999 art. 12/4_VLAAMS_GEWEST) gives a ten-year maximum after the end of the engagement and a statutory basis for providing data. Decree of 27 June 2025 itself not archived (Justel consolidation read)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.8,
+      "detail": "run once by the orchestrator at 6a06c1119add1f91db77a0e15ac57f52729457b6 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.7,
+      "detail": "run once by the orchestrator at 6a06c1119add1f91db77a0e15ac57f52729457b6 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

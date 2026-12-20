@@ -1,0 +1,604 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-55e7a1b26da442fe97ef25a1",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w19-55e7-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "75f2b3ce61ae43a7d4caf007c59ccc0a7bbf67a8",
+  "startedAt": "2026-12-16T17:41:52Z",
+  "completedAt": "2026-12-16T17:44:57Z",
+  "assigned": [
+    "lk-15e067d6-aac1-4b3b-8033-62330dffb7f4",
+    "lk-1d08c8ca-793d-4a58-ade5-2218425828df",
+    "lk-82d346f3-b9c5-4a1d-b6e0-7c0231991d3b",
+    "lk-90369a01-246c-4c8d-93a1-5c5252ba4b03",
+    "lk-f62dcc4d-c964-417d-a245-760779bbb859",
+    "lk-f659e0fc-5a1f-4f17-9d88-3f0869362efb",
+    "lk-f6833558-a77e-4aa5-9831-5d8fafef075c",
+    "lk-f863fcd5-7222-434f-a9fb-a0f54a66c72d",
+    "lk-f96e99c2-af3c-4b0f-9f93-6bd0df5479a4",
+    "lk-ff308850-23bc-4b9e-999d-6bcc9922027f"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-15e067d6-aac1-4b3b-8033-62330dffb7f4",
+      "inputSha256": "2563d067b9cd9f3577903e4199b66a8b61e613d98f85765f8d336df25e499d48",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins three independently amendable consequences from two articles with different version dates: (1) the recognition logo and recognised/non-recognised statement on reports (art. 49, first and second sentences, from 10 July 2021), (2) five-year retention of reports and documents (art. 49, third sentence), and (3) three-year retention of the underlying sampling, measurement and analysis data in a checkable form (art. 50, § 1, from 5 September 2016). Retention is presented under 'timing' though it is a separate duty, and no justification for the non-split is given.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e4", "e5"],
+          "proposedCorrection": "Split into a labelling record (art. 49, first two sentences) and a retention record per article (art. 49, third sentence; art. 50, § 1), each with its own version date; link them as siblings.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b836f64f4ab9dda3c95104f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9721f385ca54db1d26de835a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa235cd6f480df350cf8e847",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b0742bf4b13ffe39e5225459",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1af57f3051fc717d3181d90c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82bf3045af04f4191d993bec",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2563d067b9cd9f3577903e4199b66a8b61e613d98f85765f8d336df25e499d48",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish recognition rules for laboratories and soil remediation experts that a construction company hires (Part B reading); the duty rests on the recognised body, not the company.",
+        "blind": true
+      },
+      "notes": "Quotations match art. 49 (only version, from 10 July 2021) and art. 50, § 1 (only version, from 5 September 2016); no later version archived. Content correct; only atomicity blocks."
+    },
+    {
+      "propositionId": "lk-1d08c8ca-793d-4a58-ade5-2218425828df",
+      "inputSha256": "1e06d1a918ced9fe02b710371b44ee6da763495ff1c976192bb6fca81f1ffa8a",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "Art. 53/4, § 3 is a separate sanction regime with a different actor (head of OVAM's soil management division), trigger (finding of a serious error or repeated errors) and consequence (exam within one year, lapse of signing authority by law); it is independently amendable from the signing duty of § 1 and the grant of § 2, and the 'at least one signer' duty of the expert sits in art. 53/3, § 1, 10° (from 23 January 2025). The record bundles them without justification.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e8"],
+          "proposedCorrection": "Keep the signing rule (art. 53/4, § 1, with § 2 as the definition of the authority and art. 53/3, § 1, 10°) and move § 3 (exam obligation, lapse, notification to the expert and the signer at the expert's address) into its own record.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "Art. 53/4, § 3, third sentence (the division notifies the decision to the expert and the signer, at the expert's address) is not reflected.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the notification sentence to the § 3 record."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6108a3b54a9478f672146a7a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bba54f7b5435db6a4d364188",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f921c29a4d0cd91561fbcd8a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3fc569c64ec3090ecc83d8da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91db95012c8ec3f0330593ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b6f058103c3f2bbe9f2f64e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b14491bafda3391d2d3bff9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8df62ed7174100cace2313f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5411360676eb7e3cdffc8b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a879a1b49469f0fffe17d091",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32af783b4909785f1322ab00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12ac68192c4242feb91982df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f74e9e4c95cd430f64135d4a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1e06d1a918ced9fe02b710371b44ee6da763495ff1c976192bb6fca81f1ffa8a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish recognition rules for laboratories and soil remediation experts that a construction company hires (Part B reading); the duty rests on the recognised body, not the company.",
+        "blind": true
+      },
+      "notes": "Quotations match art. 53/4 (only version, from 1 April 2019) and art. 53/3 (from 23 January 2025); the transitional signing authority under former VLAREBO art. 36, 6° ended on 31 December 2017 and no longer applies. Art. 4, 31° wording is unchanged in the 2027 version."
+    },
+    {
+      "propositionId": "lk-82d346f3-b9c5-4a1d-b6e0-7c0231991d3b",
+      "inputSha256": "5091bd26ce987b34b9900d46ca21255c80407ae3de0b0bd605867782029cbd13",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The deemed recognition of the Flemish reference laboratory comes from VLAREL art. 5, third paragraph (from 3 May 2013), a separate provision; acceptable inside a definition record, but the article should be named.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name VLAREL art. 5, third paragraph, as the source of the exception."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-90bb5697c77a526a3d608f02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f6c6164ef053fcbf5348a2cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-249bc6a48b44d16b96006a10",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-418a79f396dce43d026840f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14aee1e494f1d917ca142080",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e9fe6adf8511efc897f52738",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0332497988aacaed421cf48f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-841d56a1f20c4cf7b72c1a7b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f4d0be9119fdb71d977fa93",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "5091bd26ce987b34b9900d46ca21255c80407ae3de0b0bd605867782029cbd13",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish recognition rules for laboratories and soil remediation experts that a construction company hires (Part B reading); the duty rests on the recognised body, not the company.",
+        "blind": true
+      },
+      "notes": "Historical definition record: art. 6, 5°, a), b), e), f) wording for 1 January to 10 December 2026 matches the archive (b) refers to the act of 28 December 1964); successor lk-90369a01 covers 11 December 2026 onwards."
+    },
+    {
+      "propositionId": "lk-90369a01-246c-4c8d-93a1-5c5252ba4b03",
+      "inputSha256": "8e047b38ea55f68db7c825cf9b72e831da05ccd9e10f4d1d7b590863b7895f8c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The deemed recognition of the Flemish reference laboratory comes from VLAREL art. 5, third paragraph, not art. 6; name it.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name VLAREL art. 5, third paragraph, as the source of the exception."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-eeeb36bf7260f9a9679f5e85",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c1c256e6620333a0ccd02fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b5e68cee2f72f0f9e49c5c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c68374504d9888f251e54f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-adf5222c998169ea3903e6c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0783415fc995ea87fa41d188",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0332497988aacaed421cf48f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-841d56a1f20c4cf7b72c1a7b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f4d0be9119fdb71d977fa93",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8e047b38ea55f68db7c825cf9b72e831da05ccd9e10f4d1d7b590863b7895f8c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish recognition rules for laboratories and soil remediation experts that a construction company hires (Part B reading); the duty rests on the recognised body, not the company.",
+        "blind": true
+      },
+      "notes": "Art. 6, 5°, a), b), e), f) version from 11 to 31 December 2026 checked; b) now refers to DABM title V, chapter 6 and title IX; the version from 1 January 2027 keeps the same wording for these points."
+    },
+    {
+      "propositionId": "lk-f62dcc4d-c964-417d-a245-760779bbb859",
+      "inputSha256": "c7789d36b72e2f78d2f3457e1551d4a03b77ef1b87c2fdba4c0bd46a66000727",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "VLAREBO art. 21, second paragraph (version from 12 February 2024, the article Annex I implements) excludes from the risk-installation concept for the Soil Decree and VLAREBO: 1° installations closed before 11 February 1946, 2° temporary installations and activities (DABM art. 5.1.1, 11°), 3° mobile or movable installations (DABM art. 5.1.1, 10°), 4° use of waste for a functional paving on existing soil, 5° installations within soil remediation works covered by the conformity certificate. The record states an investigation duty from the legend with exceptions [] and no mention of these exclusions; temporary and mobile installations are typical on construction sites, so the record would misclassify excluded installations (negative scenario missing).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add an exception citing VLAREBO art. 21, second paragraph (exact quotation of points 1° to 5°) and a negative scenario (e.g. a temporary or mobile installation, or one closed before 11 February 1946, is not a risk installation); keep the condition that operation began before 1 June 2015 (art. 21, first paragraph, 1°).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The legend's 'every ten years' is restated alone; VLAREBO art. 61 (category B) sets a first-investigation schedule (before 31 December 2011 / 31 December 2015, or within six or ten years of starting operation) before the ten-yearly cycle, and Soil Decree art. 33 is the legal basis. The record gives only the legend.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Cite VLAREBO art. 61 for the periodic schedule or state that the first-investigation deadlines are not covered."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c7789d36b72e2f78d2f3457e1551d4a03b77ef1b87c2fdba4c0bd46a66000727",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish risk-installation list that determines soil-investigation duties for land and installations a construction company owns, operates or transfers in the Flemish Region.",
+        "blind": true
+      },
+      "notes": "Row 1.1, category B, and the legend match Annex I (version 1356683, from 1 April 2019, current; no future version). Footnotes (1)-(4) fix the 31 May 2015 VLAREM I reference and make rubric numbers indicative; the record notes this. Blocking point: art. 21 exclusions missing."
+    },
+    {
+      "propositionId": "lk-f659e0fc-5a1f-4f17-9d88-3f0869362efb",
+      "inputSha256": "b6ab26ff4dfcfd25b1ed5d05bc260c70f7eb9aef203fb1338d909491a3ec7549",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "VLAREBO art. 21, second paragraph (version from 12 February 2024, the article Annex I implements) excludes from the risk-installation concept for the Soil Decree and VLAREBO: 1° installations closed before 11 February 1946, 2° temporary installations and activities (DABM art. 5.1.1, 11°), 3° mobile or movable installations (DABM art. 5.1.1, 10°), 4° use of waste for a functional paving on existing soil, 5° installations within soil remediation works covered by the conformity certificate. The record states an investigation duty from the legend with exceptions [] and no mention of these exclusions; temporary and mobile installations are typical on construction sites, so the record would misclassify excluded installations (negative scenario missing).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add an exception citing VLAREBO art. 21, second paragraph (exact quotation of points 1° to 5°) and a negative scenario (e.g. a temporary or mobile installation, or one closed before 11 February 1946, is not a risk installation); keep the condition that operation began before 1 June 2015 (art. 21, first paragraph, 1°).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The legend's 'every ten years' is restated alone; VLAREBO art. 61 (category B) sets a first-investigation schedule (before 31 December 2011 / 31 December 2015, or within six or ten years of starting operation) before the ten-yearly cycle, and Soil Decree art. 33 is the legal basis. The record gives only the legend.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Cite VLAREBO art. 61 for the periodic schedule or state that the first-investigation deadlines are not covered."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-65bea184d5d14c0141525a99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c42be50ae432ae1e943743f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-068d7820ee369a04e469000a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b6ab26ff4dfcfd25b1ed5d05bc260c70f7eb9aef203fb1338d909491a3ec7549",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish risk-installation list; temporary hazardous-waste storage is relevant to construction yards and sites in the Flemish Region.",
+        "blind": true
+      },
+      "notes": "Row 2.4.5, category B, matches Annex I (version 1356683, current), including the rubric's own exclusion of temporary storage at the place of production before collection. Blocking point: art. 21 exclusions (notably temporary and mobile installations) missing."
+    },
+    {
+      "propositionId": "lk-f6833558-a77e-4aa5-9831-5d8fafef075c",
+      "inputSha256": "e79d25ccf0a3e586d212ea5655465867dbc25989cf31963c6ada41df613208a0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. 54/1 makes cofinancing discretionary ('kan ... toekennen') within available budget credits and subject to the de minimis regulation (EU) 2023/2831; art. 54/4 limits eligible costs (works after 31 December 2015, invoices less than two years old, only the pre-29 October 1995 part of mixed contamination). The record states only art. 54/3 conditions, which it does correctly, without signalling that meeting them gives no entitlement.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation that cofinancing is discretionary and budget-bound (art. 54/1) and that eligible costs are further limited by art. 54/4 and eligible persons by art. 54/2."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f656a73c5cf267456112483f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-482caa96ceb70fe7742c87a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a357403f827100c18cab4487",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e79d25ccf0a3e586d212ea5655465867dbc25989cf31963c6ada41df613208a0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish remediation cofinancing available to qualifying landowners, which a construction company can be; not specific to construction.",
+        "blind": true
+      },
+      "notes": "Art. 54/3 (version from 23 January 2025, current, no future version) quoted and summarised correctly, including the three exclusions."
+    },
+    {
+      "propositionId": "lk-f863fcd5-7222-434f-a9fb-a0f54a66c72d",
+      "inputSha256": "dff7723a1a86fda607313cc8033a34608e45604ff5d1027f593adb53ab53a0a7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The four headings of art. 48 are cumulative ('al de volgende elementen'), but the sub-items under 1° to 3° are illustrative ('zoals'); the action reads as if every listed sub-criterion were mandatory and exhaustive.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State that the four categories must all be considered and that the sub-items are examples."
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Actor is generic; the evaluation of best available techniques belongs to the soil remediation project prepared under a soil remediation expert (Soil Decree) and OVAM's assessment.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name the context (soil remediation project / BAT evaluation under the Soil Decree)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4904b2337effea02cafe27ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db81d485ae02e4900589b970",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a8969f1c5ffec58f557c8391",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "dff7723a1a86fda607313cc8033a34608e45604ff5d1027f593adb53ab53a0a7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish soil-remediation technique evaluation that affects remediation works a construction company may carry out or commission.",
+        "blind": true
+      },
+      "notes": "Art. 48 (version from 1 April 2018, current) quoted correctly; art. 49 refers details to the standard procedure, which is guidance and not used here."
+    },
+    {
+      "propositionId": "lk-f96e99c2-af3c-4b0f-9f93-6bd0df5479a4",
+      "inputSha256": "83ac42f9eb32e3d57bc3f96a89b50272e82e73cb12d6c2271013df794b8a8a30",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-626b95a9c550efcb30e39df0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ca687835df7a3441098758f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a9824cc2f66aeabcc6d595d4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "83ac42f9eb32e3d57bc3f96a89b50272e82e73cb12d6c2271013df794b8a8a30",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish remediation-project notice procedure that reaches owners and users of land where remediation works are needed, which can include a construction company.",
+        "blind": true
+      },
+      "notes": "Art. 81 (version from 23 January 2025, current, no future version) matches: 14 days for OVAM's notice, 30 days for objections by letter, co-ownership notice to the association which informs owners and users within ten days."
+    },
+    {
+      "propositionId": "lk-ff308850-23bc-4b9e-999d-6bcc9922027f",
+      "inputSha256": "bb55fae5068e77e236aaa30a35e6e259904a992b1179bc88ae61ab64df668f65",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-682a9e55e9049414fa092eea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c5868c4e981ff95882954dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4e08f15c54d44f912507579",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "bb55fae5068e77e236aaa30a35e6e259904a992b1179bc88ae61ab64df668f65",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish soil remediation norms used in soil investigations of sites a construction company works on or owns.",
+        "blind": true
+      },
+      "notes": "Annex IV footnote (2) (version 1356702, from 1 April 2019, current) quoted exactly; the footnote occurs only in Annex IV (soil remediation norms for the solid part of the earth, art. 47), which the title states."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 19.9,
+      "detail": "run once by the orchestrator at 75f2b3ce61ae43a7d4caf007c59ccc0a7bbf67a8 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 7.2,
+      "detail": "run once by the orchestrator at 75f2b3ce61ae43a7d4caf007c59ccc0a7bbf67a8 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

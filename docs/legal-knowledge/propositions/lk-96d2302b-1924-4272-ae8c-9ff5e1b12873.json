@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-96d2302b-1924-4272-ae8c-9ff5e1b12873",
   "kind": "prohibition",
   "title": "In contracts between enterprises (other than public contracts and financial services), a term creating a manifest imbalance is unfair, and terms giving one party an irrevocable commitment on a purely potestative condition, a unilateral right to interpret, a waiver of all remedies or irrebuttable acceptance of unseen terms are always unfair and void (Code of Economic Law arts. VI.91/1-VI.91/4 and VI.91/6, from 1 December 2020)",
@@ -152,6 +152,7 @@
     "Research package rq-75b08a008cd9829f652b6e21b16aa0fc. The transitional rule of the Act of 4 April 2019 (which contracts concluded, renewed or amended before 1 December 2020 are covered) is not in the Code text and was not read. The public-contract exclusion is in art. VI.91/1 § 2 (p-6d8df4f7a057398820f3eded); the financial-services exclusion is in § 1 of the same article, quoted with the replacement character the extraction puts in 'financiële'.",
     "For Flie: subcontracting and supplier templates are the company's own; Flie may store them but provides no unfair-terms review. Public works contracts are outside this title.",
     "Evidence is the archived Dutch Justel consolidated text of the Code of Economic Law (copy updated to 4 August 2026, saved 4 December 2026). The passages have no versionId; Justel consolidations are reading aids, so check the Belgian Official Gazette, the French text and amendments after 4 August 2026. Current force not certified (research date 8 December 2026).",
+    "LR5 improvement 2026-12-16: split into lk-20d86327-ecf3-4026-9d57-e1dcf3c36118 (general unfairness test, art. VI.91/3) and lk-bde6ae5c-0b64-4ca1-82d7-de24809e2f6f (blacklist, art. VI.91/4) after a blind Opus initial review (run-lr5-opus-w9-9ae3-b) found two rules with different triggers and penalties; the successors also state the co-ownership extension of art. VI.91/1 § 3 raised by review a. This record is kept for history and its claims are unchanged.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -162,14 +163,13 @@
       "report": "docs/legal-knowledge/research-results/p1-051-055-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-600e2dda-9c52-4d23-9743-554e20fddcca",
-    "propositionSha256": "5a4f64e23b82fcc86d9bcd9cfcd2c4817354d33446590f28f2fc4798d7c594d3",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: arts. VI.91/1 to VI.91/6 read in full; the general test, the four terms of art. VI.91/4, the nullity and the exclusions for public contracts and financial services match. It applies to the company's contracts with other enterprises; the transitional rule of the Act of 4 April 2019 is not saved and stays a stated limitation."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the general unfairness test of art. VI.91/3 and the blacklist of art. VI.91/4, which have different triggers and penalties, with the art. VI.91/6 nullity filed as a condition; a blind Opus initial review (run-lr5-opus-w9-9ae3-b, package lp-9ae33530616fa4a69898429a) asked for a split. Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-20d86327-ecf3-4026-9d57-e1dcf3c36118",
+      "lk-bde6ae5c-0b64-4ca1-82d7-de24809e2f6f"
+    ]
   }
 }

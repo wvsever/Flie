@@ -1,0 +1,652 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-f0accf8a2307f02028735092",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-p1-018-20261213"
+  },
+  "baseCommit": "2c938212a5f26a4d2d9985c541ec140893ed4326",
+  "startedAt": "2026-12-15T18:47:30Z",
+  "completedAt": "2026-12-15T18:51:42Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+    }
+  ],
+  "assigned": [
+    "lk-7016b71a-2f4a-42a2-af92-000000000013",
+    "lk-7016b71a-2f4a-42a2-af92-000000000014",
+    "lk-7016b71a-2f4a-42a2-af92-000000000015",
+    "lk-7016b71a-2f4a-42a2-af92-000000000016",
+    "lk-7016b71a-2f4a-42a2-af92-000000000017",
+    "lk-7016b71a-2f4a-42a2-af92-000000000019",
+    "lk-7016b71a-2f4a-42a2-af92-000000000020",
+    "lk-7016b71a-2f4a-42a2-af92-000000000021",
+    "lk-7016b71a-2f4a-42a2-af92-000000000022",
+    "lk-7016b71a-2f4a-42a2-af92-000000000023"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000013",
+      "inputSha256": "20da401509ff89ee5348b47a9f40a69446d47fe37db4fd2b48b8284ae4355504",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "The design requirement expressly accounts for seasonal fluctuations in load; the abbreviated action omits this. The sampling requirement concerns both influent and treated effluent before discharge into receiving surface water.",
+          "proposedCorrection": "Specify seasonal load variation and representative samples of influent and treated effluent before surface-water discharge; distinguish technical design requirements from an actual monitoring frequency.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "The action combines weather resilience/design and representative sampling capability, which have different verification criteria.",
+          "proposedCorrection": "Consider separate atomic conditions while preserving the original evidence and links.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-01beb889e46389217186c73a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc5ae246d845335aba395ea3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Compared article wording in 13 December 2026 archived consolidation."
+        }
+      ],
+      "unreadSources": [
+        "Complete authentic amending-act chronology and every potentially applicable derogation, classification definition and permit condition not reconciled; original source supplies no effective date for the quoted provision. Current consolidation checked but no unsupported commencement date inferred."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "20da401509ff89ee5348b47a9f40a69446d47fe37db4fd2b48b8284ae4355504",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "5.3.1.2. Conditional for wastewater treatment installation design/construction and operation. Current Codex wording checked at https://codex.vlaanderen.be/Portals/Codex/documenten/1003794.html. No PASS asserted."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000014",
+      "inputSha256": "1180ea3349ceaefa929f0cb0cd6675a6f67d353ff0f9ee94a1111ed93c38d120",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": ["e1"],
+          "explanation": "The minimum pretreatment duty is expressly without prejudice to applicable emission limits. Generic protection of the receiving environment omits compliance with its prescribed environmental quality objectives and uninterrupted sludge treatment.",
+          "proposedCorrection": "State the public sewer trigger, five statutory purposes, minimum necessary pretreatment before discharge and independent emission-limit obligations; cross-reference chapters 4.2 and 5.3 and permit conditions rather than assume permission to discharge.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dbb91123f49de3b3af9b78c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e3c2a3e43d3bbf331eeac804",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Compared article wording in 13 December 2026 archived consolidation."
+        }
+      ],
+      "unreadSources": [
+        "Complete authentic amending-act chronology and every potentially applicable derogation, classification definition and permit condition not reconciled; original source supplies no effective date for the quoted provision. Current consolidation checked but no unsupported commencement date inferred."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "1180ea3349ceaefa929f0cb0cd6675a6f67d353ff0f9ee94a1111ed93c38d120",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "5.3.2.2. Conditional for construction activities discharging qualifying industrial wastewater into public sewers; not a blanket dewatering rule. Current Codex wording checked at https://codex.vlaanderen.be/Portals/Codex/documenten/1003794.html. No PASS asserted."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000015",
+      "inputSha256": "b742516342c2b4f8ea23952a9b78ec294e50759d351e40b6544421c574ec63b7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "evidenceIds": ["e1"],
+          "explanation": "The text is an installation construction requirement; it does not identify every builder as the statutory environmental duty holder. Scope of chapter 5.9 under art. 5.9.1.1 is missing.",
+          "proposedCorrection": "Identify the regulated stable/installation and distinguish operator responsibility from contractual construction and qualified supervision. Bind the chapter scope and avoid treating this as a universal building rule.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "Listed supervision qualifications are omitted; craftsmanship is a fallback only if a good-practice code is absent; the environmental nuisance outcome is omitted. Art. 5.9.10.1 lists §3, not §1, for its existing-stable transition.",
+          "proposedCorrection": "State the six statutory supervisor qualifications, good-practice hierarchy, nuisance prevention/normal neighbourhood burden condition, and examine the existing-installation regime without assuming a retroactive §1 obligation.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9706b9a81ae8469647d98d50",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-40e1bf4b6360212b67c46502",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Compared article wording in 13 December 2026 archived consolidation."
+        },
+        {
+          "passageId": "p-177ef3b38459a606f3451472",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Complete authentic amending-act chronology and every potentially applicable derogation, classification definition and permit condition not reconciled; original source supplies no effective date for the quoted provision. Current consolidation checked but no unsupported commencement date inferred."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "b742516342c2b4f8ea23952a9b78ec294e50759d351e40b6544421c574ec63b7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "5.9.2.1 §1. Conditional technical specification for contractors building covered animal housing; environmental compliance attaches to the regulated installation/operator, not every contractor. Current Codex wording checked at https://codex.vlaanderen.be/Portals/Codex/documenten/1003794.html. No PASS asserted."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000016",
+      "inputSha256": "23a6ab33304e9ca7a196ef6f794396b808fac01edf2742b303da7940707accb9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": ["e1"],
+          "explanation": "The rule is about solid floors of stables covered by chapter 5.9, with manure impermeability as defined in the regulation. Art. 5.9.10.1 existing-stable transition enumerates §3, not §2.",
+          "proposedCorrection": "Bind the chapter scope and manure-tight definition; distinguish solid floors from slatted flooring and existing installations from newly built/modified ones. Verify the actual permit and transition, without assuming that §2 is retroactive.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "A resistant sealing layer is necessary only if required for manure impermeability; the slope must allow easy drainage of manure, slurry or wash water.",
+          "proposedCorrection": "Preserve the conditional sealing requirement and distinguish specified liquids from ordinary stormwater drainage.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9c51ab8e48cb5b0274cd3b25",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b69f953fbf9672ada147f305",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Compared article wording in 13 December 2026 archived consolidation."
+        },
+        {
+          "passageId": "p-177ef3b38459a606f3451472",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Complete authentic amending-act chronology and every potentially applicable derogation, classification definition and permit condition not reconciled; original source supplies no effective date for the quoted provision. Current consolidation checked but no unsupported commencement date inferred."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "23a6ab33304e9ca7a196ef6f794396b808fac01edf2742b303da7940707accb9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "5.9.2.1 §2. Conditional for solid floors in covered animal housing; not a generic requirement for all building floors. Current Codex wording checked at https://codex.vlaanderen.be/Portals/Codex/documenten/1003794.html. No PASS asserted."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000017",
+      "inputSha256": "2ceadfe2ded4a006d57eb7a0f1342bcf1bbbfa4ff54dd9e3e15ba6c5fae84878",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": ["e1"],
+          "explanation": "The prohibition is in chapter 5.9, not a universal drainage prohibition. It covers specified stable floors, manure channels and cellars and four specified destinations.",
+          "proposedCorrection": "Bind art. 5.9.1.1 scope, preserve all four destinations and distinguish operator responsibility from installation works.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "evidenceIds": ["e1"],
+          "explanation": "Art. 5.9.10.1 expressly brings existing stables and manure storage within the §3 requirement within one year from the entry into force of the decree, without prejudice to permit conditions. The proposition omits that transition.",
+          "proposedCorrection": "Bind the transition and verify the original commencement date; do not calculate the one-year period from the 2017 consolidation version date.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d728504d920e414c530ce438",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9baf4d0b9b26c69f8892d133",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Compared article wording in 13 December 2026 archived consolidation."
+        },
+        {
+          "passageId": "p-177ef3b38459a606f3451472",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Complete authentic amending-act chronology and every potentially applicable derogation, classification definition and permit condition not reconciled; original source supplies no effective date for the quoted provision. Current consolidation checked but no unsupported commencement date inferred."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "2ceadfe2ded4a006d57eb7a0f1342bcf1bbbfa4ff54dd9e3e15ba6c5fae84878",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "5.9.2.1 §3. Conditional for covered stable/manure infrastructure construction and operation. Current Codex wording checked at https://codex.vlaanderen.be/Portals/Codex/documenten/1003794.html. No PASS asserted."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000019",
+      "inputSha256": "b6487354f1649271fcc446024e984da959482ecc4bf56e851bb70ffa1b8419e2",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "The operative scope is phrased tautologically as applying the section without identifying section 5.16.4. It is not a standalone action or a general exemption from other regulations.",
+          "proposedCorrection": "Identify section 5.16.4 explicitly as the applicable provisions, bind the operative classification rubric 16.4 and preserve the exclusion for loading/unloading tank trucks, tank wagons and loading tanks as specific to that section. Distinguish storage/use from filling.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f3480a381e2960978446f584",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-40ffa533c2f99c1052173a5f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Compared article wording in 13 December 2026 archived consolidation."
+        },
+        {
+          "passageId": "p-7f587e773f780f5c9fe9d66f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Complete authentic amending-act chronology and every potentially applicable derogation, classification definition and permit condition not reconciled; original source supplies no effective date for the quoted provision. Current consolidation checked but no unsupported commencement date inferred."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "b6487354f1649271fcc446024e984da959482ecc4bf56e851bb70ffa1b8419e2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "5.16.4.1.1. Contextual applicability definition for gas-filling specialists; ordinary on-site use or storage is not the same as operating a filling installation. Current Codex wording checked at https://codex.vlaanderen.be/Portals/Codex/documenten/1003794.html. No PASS asserted."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000020",
+      "inputSha256": "e4c109b1fe8979ed81d00386da2ad9be5ac523f1596352552e2a798cce90a36c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": ["e1"],
+          "explanation": "The two prohibitions are in section 5.16.4, subject to art. 5.16.4.1.1 and its excluded loading/unloading operations. The record omits that applicability and could be applied to cylinder users rather than fillers.",
+          "proposedCorrection": "Bind the scope, distinguish filling and using/storage, retain applicable product requirements as a dependency not a guessed technical limit, and check the separate vehicle LPG refuelling provisions, notably 5.16.4.4.7 §2.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "Overfilling and filling nonconforming receptacles are independently testable prohibitions.",
+          "proposedCorrection": "Preserve both independent prohibitions, splitting if required by the atomicity policy.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a376648d0ab0d76ba372635d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ec2b68e6f3a6824587337ea",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Compared article wording in 13 December 2026 archived consolidation."
+        },
+        {
+          "passageId": "p-f3480a381e2960978446f584",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Complete authentic amending-act chronology and every potentially applicable derogation, classification definition and permit condition not reconciled; original source supplies no effective date for the quoted provision. Current consolidation checked but no unsupported commencement date inferred."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "e4c109b1fe8979ed81d00386da2ad9be5ac523f1596352552e2a798cce90a36c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "5.16.4.2.1. Conditional for actual filling operators; contextual to construction companies using filled cylinders. Current Codex wording checked at https://codex.vlaanderen.be/Portals/Codex/documenten/1003794.html. No PASS asserted."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000021",
+      "inputSha256": "f8792e4066acb381f07e03e3462f25645b9b893fceb7dd378ba259c3675192fc",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": ["e1"],
+          "explanation": "Subsection 5.16.4.3 applies to LPG filling centres for movable receptacles, not all indoor filling stations. §§1–5 define the filling post, a canopy treated as outdoors and extended covered areas.",
+          "proposedCorrection": "Bind section/subsection scope and the filling-post definition, including indoor/outdoor treatment and other spaces to which the conditions extend; avoid applying to ordinary gas storage or motor-vehicle refuelling automatically.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "Natural ventilation has an express requirement for low-level openings discharging into open air, omitted from the paraphrase. Mechanical ventilation must operate during filling.",
+          "proposedCorrection": "Preserve natural and mechanical ventilation alternatives as stated; bind the original clause and avoid inventing engineering design values.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-34e0627868d6a6683164dae7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3fda1b1c39bd179a55da503a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Compared article wording in 13 December 2026 archived consolidation."
+        },
+        {
+          "passageId": "p-1bf5e024841236a2a25747f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-454f1418c0b7bd43c8494a72",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2901c5de158e68d05139612",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea26e5b91cc1b5abae5f619b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-10aaa2c61c4bdef3aaa03ef6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3480a381e2960978446f584",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Complete authentic amending-act chronology and every potentially applicable derogation, classification definition and permit condition not reconciled; original source supplies no effective date for the quoted provision. Current consolidation checked but no unsupported commencement date inferred."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "f8792e4066acb381f07e03e3462f25645b9b893fceb7dd378ba259c3675192fc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "5.16.4.3.1 §7. Conditional technical specification for specialist LPG cylinder-filling installations, not every indoor gas appliance. Current Codex wording checked at https://codex.vlaanderen.be/Portals/Codex/documenten/1003794.html. No PASS asserted."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000022",
+      "inputSha256": "b4097ae56e058782d619bd2d82d5d3ff317526ce2f829b67dbd52999b7d76700",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": ["e1"],
+          "explanation": "Permanent storage is prohibited in the defined filling post in the LPG movable-receptacle filling-centre subsection, rather than all storage at any filling facility. §8 limits use to indispensable operations, and §§1–5 define the spatial scope.",
+          "proposedCorrection": "Bind the LPG subsection and precise filling-post scope; preserve permanent storage as the prohibition and do not infer that transient storage is unrestricted or that the whole site is prohibited.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-506b6afcc26ecaaf844190b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94669fdc31e4b3d03837fe87",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Compared article wording in 13 December 2026 archived consolidation."
+        },
+        {
+          "passageId": "p-1bf5e024841236a2a25747f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-454f1418c0b7bd43c8494a72",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2901c5de158e68d05139612",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea26e5b91cc1b5abae5f619b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-10aaa2c61c4bdef3aaa03ef6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0bc58555fbbb6bf7b895d74",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Complete authentic amending-act chronology and every potentially applicable derogation, classification definition and permit condition not reconciled; original source supplies no effective date for the quoted provision. Current consolidation checked but no unsupported commencement date inferred."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "b4097ae56e058782d619bd2d82d5d3ff317526ce2f829b67dbd52999b7d76700",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "5.16.4.3.1 §9. Conditional for operators of LPG cylinder-filling centres; not a blanket ban on construction-site cylinders. Current Codex wording checked at https://codex.vlaanderen.be/Portals/Codex/documenten/1003794.html. No PASS asserted."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000023",
+      "inputSha256": "9d29e945ee680fb0c86379b0d451fa00dfc8172db4e6f4f92610a25fb5478fe8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": ["e1"],
+          "explanation": "The threshold concerns the defined filling post under the LPG movable-receptacle filling-centre subsection. The operator or designer wording does not distinguish the installation duty from the contractual designer role.",
+          "proposedCorrection": "Bind section scope and the definition in 5.16.4.3.1; distinguish technical specification from environmental duty holder, and distinguish §1 and §3 as separate requirements.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "evidenceIds": ["e1"],
+          "explanation": "The numbers match the statute, but horizontal-projection measurement is omitted from both the ordinary separation and the reduced-distance path around the wall. The wall is between the post and the relevant road or neighbouring property.",
+          "proposedCorrection": "Specify minimum rather than nominal distances, horizontal projection for both measurements and all cumulative wall conditions; do not treat the reduction as unconditional.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f0fa412639a6518aa9b7725f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5bc4d325dd9893b8575e822",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Compared article wording in 13 December 2026 archived consolidation."
+        },
+        {
+          "passageId": "p-e6249209530e21e0df7f2737",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-341271ee897eb3b3c7221689",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1bf5e024841236a2a25747f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-454f1418c0b7bd43c8494a72",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2901c5de158e68d05139612",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Complete authentic amending-act chronology and every potentially applicable derogation, classification definition and permit condition not reconciled; original source supplies no effective date for the quoted provision. Current consolidation checked but no unsupported commencement date inferred."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "9d29e945ee680fb0c86379b0d451fa00dfc8172db4e6f4f92610a25fb5478fe8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "5.16.4.3.2 §2. Conditional siting requirement for specialist LPG cylinder-filling installations. Current Codex wording checked at https://codex.vlaanderen.be/Portals/Codex/documenten/1003794.html. No PASS asserted."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 2c938212a5f26a4d2d9985c541ec140893ed4326",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 10
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 2c938212a5f26a4d2d9985c541ec140893ed4326",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 3.1
+    }
+  ],
+  "notes": "Independent review of ten previously unmodified records. Evidence and graph prechecks PASS. Original cited text and relevant article context, archived December 13 consolidated text and current official Codex consulted. All ten require correction or context clarification. No legal-force or site-specific applicability approval; no proposition changed."
+}

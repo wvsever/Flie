@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-c9abec78-fad5-4339-a7fd-a30c30c47662",
   "kind": "obligation",
   "title": "Regulation (EC) 883/2004 arts. 11-12 and 16: a person is subject to one member state's legislation, normally where the work is done; a posted employee stays under the sending state for an expected duration of up to 24 months if not replacing another posted person, the same for self-employed persons doing similar work; states may agree exceptions",
@@ -286,18 +286,10 @@
     "Source: EUR-Lex consolidated Dutch text of Regulation (EC) No 883/2004 (CELEX 02004R0883, consolidation of 31.07.2019). The archived copy itself states it is for information only and not legally binding; only the Official Journal texts are authentic. Checked 8 December 2026 against the EUR-Lex consolidation of 1 November 2026 (regulation-883-2004-consolidated-2026-11-01): the only later amending act is Regulation (EU) 2026/2359 (regulation-2026-2359), in force 1 November 2026, most of whose changes apply only from 2 November 2028 under the new art. 91. That 2026 consolidation already prints the wording applying from 2 November 2028 (for example art. 12) without marking it as not yet applicable, so the 2019 consolidation remains the cited wording for today, apart from the provisions the new art. 91 applies from 1 November 2026 (among them arts. 11(5), 86 and 87 bis(2)). It is an EU regulation, directly applicable in Belgium; no collective agreement or guidance is involved.",
     "Existing Limosa propositions (Programme Act 2006) and lk-63e46081 (Posting Act 2002) concern Belgian labour-law and declaration duties; this proposition concerns only which social security legislation applies.",
     "For Flie: a foreign subcontractor's posted worker should hold a portable document A1 showing the sending state's legislation; a Belgian company posting its own workers abroad for up to 24 months keeps them under Belgian social security. Flie may store the A1 period as an engagement attribute and warn when a posting approaches 24 months, without deciding the applicable law.",
-    "Research proposition reviewed by Opus against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "Research proposition reviewed by Opus against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
+    "LR5 improvement 2026-12-16 (Opus, run-lr5-opus-w13-df7f-imp): split into lk-3be04ade-be44-4fed-add2-46c495e60a8f, lk-12a15605-d780-473b-80eb-38c33f5b4d7d, lk-0c983594-9785-4a56-a9bb-6df8d6bef4f3, lk-2964e1e8-a35f-450e-ae5a-4809805ffd6c, lk-30a0dc9d-e08f-4e64-9afb-04400b85aea5 after blind Opus initial reviews found this record compound; the Flie note in this original states an A1 holding duty and Belgian coverage without the cumulative conditions; successor lk-0c983594-9785-4a56-a9bb-6df8d6bef4f3 corrects both. Use the successors; this record is kept unchanged for history."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-780d9ef1-f339-41fe-8732-1c158757b304",
-    "propositionSha256": "96df62a8a6a3859ddd252b3d9848b223b4a88b02b1f19497238b9b6109867b61",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: arts. 11 and 12 of Regulation 883/2004 and the 2026/2359 changes say what is claimed; a quote of the art. 11(2) exceptions was added. Relevant to posting workers."
-  },
+  "review": null,
   "secondOpinions": [
     {
       "reviewer": "Opus",
@@ -305,5 +297,16 @@
       "verdict": "CORRECTED",
       "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
     }
-  ]
+  ],
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the single-legislation and lex loci laboris rules (art. 11(1), (3)(a)), benefit recipients (art. 11(2)), posting of employees (art. 12(1)), self-employed persons (art. 12(2)) and exception agreements (art. 16) of Regulation 883/2004, which have different actors and are amended independently by Regulation (EU) 2026/2359; blind Opus initial review run-lr5-opus-w13-df7f-b (16 December 2026) found it compound. Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-3be04ade-be44-4fed-add2-46c495e60a8f",
+      "lk-12a15605-d780-473b-80eb-38c33f5b4d7d",
+      "lk-0c983594-9785-4a56-a9bb-6df8d6bef4f3",
+      "lk-2964e1e8-a35f-450e-ae5a-4809805ffd6c",
+      "lk-30a0dc9d-e08f-4e64-9afb-04400b85aea5"
+    ]
+  }
 }

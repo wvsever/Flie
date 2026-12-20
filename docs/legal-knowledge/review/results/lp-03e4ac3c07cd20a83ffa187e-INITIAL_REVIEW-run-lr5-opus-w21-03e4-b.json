@@ -1,0 +1,631 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-03e4ac3c07cd20a83ffa187e",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w21-03e4-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "e965518c01474d920a262622a53b622103ebd78e",
+  "startedAt": "2026-12-16T20:42:45Z",
+  "completedAt": "2026-12-16T20:45:04Z",
+  "assigned": [
+    "lk-00ffdbce-0c60-4c7d-9d96-baedf8418f8e",
+    "lk-02ce0e79-b046-4161-92a9-0fbdd36813fc",
+    "lk-08a129cf-0cff-45e5-93d0-c71f101547c9",
+    "lk-0e1c6e85-7e54-4f77-90bc-cb398cece94f",
+    "lk-0f15d332-a4b9-4cac-93f6-5e8a15938f94",
+    "lk-2517d7ce-33da-46a8-bd10-1651d0206841",
+    "lk-2a4e8cf3-4d84-4e10-a033-a884be733b1a",
+    "lk-9f966df4-b54a-4ff1-b005-1501ba1fdccb",
+    "lk-c4570b5f-d52e-41d8-abd6-324f2f349df8",
+    "lk-cb2e1073-29db-4f17-a645-f226e914ad10"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-00ffdbce-0c60-4c7d-9d96-baedf8418f8e",
+      "inputSha256": "d7fff5dc922a83fb06c153803f6d0663d3e44c958f4657c85e99c098ff857f55",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record combines two independently triggered duties of the applicant: the permanent § 1 duty to organise works to limit their duration using the widest authorised hours (with a Government exemption power and justification on request), and the § 3 duty, triggered only when the mayor grants an exception to the § 2 hours, to state site-related reasons and post the mayor's decision on site from the first day. They have different triggers and consequences and are separately amendable.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Split into (a) art. 64 § 1: organise works to limit duration using the widest authorised hours, justify on request, Government may exempt minor/irrelevant sites; (b) art. 64 § 3: when the mayor grants an exception to the § 2 working hours, the applicant states the site-related reasons and posts the decision visibly and legibly on site at the latest on the first day of the permission and throughout it.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The condition states that work outside the Government's working hours needs a mayor's exception. The archived implementing decree of 4 April 2019, art. 39 § 3, separately allows a site to run 24 hours a day in urgency or where the execution permit expressly allows it after finding no noise/vibration nuisance, and art. 39 §§ 1, 2 and 4 make the hours subject to limitations or wider hours in the permit or special conditions. Art. 64 § 3 makes the mayor's exception one possible route, not a necessary condition.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Reword: 'The mayor may allow work outside the hours set under § 2; the decree of 4 April 2019, art. 39 §§ 3-4, also allows 24-hour work in urgency or where the execution permit expressly allows it, and the permit or special conditions may restrict the hours.' Cite decree art. 39 (brussels-road-works-implementing-decree-2019-04-04).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Art. 53 makes Book III inapplicable, unless stated otherwise, to worksites exempt from both the execution permit and special conditions; art. 54 puts applicant duties on coordinated sites on the lead applicant. Whether 'op alle werven' in art. 64 § 1 is a contrary statement is unsettled; the record should mention art. 53.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation citing arts. 53-54 of the ordinance."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9c7ea8d64fbe4baa0db53cc9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07b5cb1361b4a5b469b7ede9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f143aab933fc0c9944e5eb43",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "d7fff5dc922a83fb06c153803f6d0663d3e44c958f4657c85e99c098ff857f55",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 64 of the Brussels road-works ordinance binds the applicant (often the contractor or its client) of a worksite on the Brussels public road; in force since 1 October 2019 (decree of 4 April 2019, art. 49 § 1).",
+        "blind": true
+      },
+      "notes": "Text matches art. 64; split the duration duty (§ 1) from the mayor-exception posting duty (§ 3) and stop presenting the mayor's exception as the only route to work outside the art. 39 hours."
+    },
+    {
+      "propositionId": "lk-02ce0e79-b046-4161-92a9-0fbdd36813fc",
+      "inputSha256": "21b8060cc738d69b25ebb372c85c3de7cc504e1eb5d3d784e06546abd39999e1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The open art. 53 question can be resolved from the text: art. 57 third indent concerns permit-exempt sites (which may still have special conditions under the declaration procedure); unlike art. 59, art. 57 does not state that it also applies to sites exempt from both permit and special conditions, so under art. 53 those sites are outside art. 57. The title's 'permit-exempt worksites' is therefore slightly broader than the operative scope.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "State that under art. 53 the duty does not apply to sites exempt from both the execution permit and special conditions (decree of 4 April 2019, art. 24), and that on coordinated sites art. 54 places it on the lead applicant."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The form is set by the archived decree of 4 April 2019, art. 27 (display panels per annex 5 within the art. 57 deadline) and art. 28 (door-to-door leaflets or information meeting where the permit imposes them); the record says the decree was not read. Also the forty-working-day notice does not cover the third indent (complaint channels) per art. 57, second-last paragraph.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Cite decree arts. 27-28 and note the third-indent carve-out of the forty-working-day notice."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-731f741450df289ed4ed7933",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b81b97bd97f2c24d1ca2139",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c403d9b0444f4922ee3f232",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "21b8060cc738d69b25ebb372c85c3de7cc504e1eb5d3d784e06546abd39999e1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 57 binds the applicant or its delegate (often the contractor) of a Brussels public-road worksite; in force since 1 October 2019.",
+        "blind": true
+      },
+      "notes": "Wording, deadlines (ten calendar days, three working days, the day before, first working day after) and the forty-working-day advance notice match art. 57. Minor scope and coverage points only."
+    },
+    {
+      "propositionId": "lk-08a129cf-0cff-45e5-93d0-c71f101547c9",
+      "inputSha256": "35b1b6adcd40b42a5eb703c51582e2706842410862a9f13f18b7e60059d2de3f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The Government's definition is archived: decree of 4 April 2019, art. 31 defines a significant disruption as any site intervention that diverts or prevents the passage of a category of road users, and a change as any change to that disruption. The record says it was not read.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the art. 31 definition with its source and passage."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5c403d9b0444f4922ee3f232",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c207ab6320f1e3fb76981340",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-844eb326da04961da6ee8123",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "35b1b6adcd40b42a5eb703c51582e2706842410862a9f13f18b7e60059d2de3f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 59 binds the applicant or delegate of any Brussels public-road worksite, including those exempt from permit and special conditions; in force since 1 October 2019.",
+        "blind": true
+      },
+      "notes": "Matches art. 59 including its express extension beyond art. 53."
+    },
+    {
+      "propositionId": "lk-0e1c6e85-7e54-4f77-90bc-cb398cece94f",
+      "inputSha256": "a7d01be4fad2dcd99aa94e0560c5eabab25e4e62ad641d54d6ba9bc3b620674d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Art. 95 leaves entry into force to the Government; the decree of 4 April 2019, art. 49 § 1, 4°, excepts art. 62 from the 1 October 2019 commencement 'à une date à déterminer ultérieurement', and art. 49 § 2, 2°, c) does the same for the QR-code rule of decree art. 33. The Justel note under art. 95 still lists art. 62 as deferred and the archived Justel list of the ordinance's eleven implementing decrees (to 2025) and of the decree's three implementing decrees contains no commencement decree. The title and action nonetheless state an unqualified current duty ('must carry'); the limitation only says 'possibly not in force'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Retitle as 'art. 62 (not yet in force: commencement left to a Government decree, decree of 4 April 2019 art. 49 § 1, 4°; no commencement decree found in the archived Justel lists)'; move the duty to a future/unknown-effective framing and keep it out of current-obligation retrieval until a commencement decree is archived.",
+          "rootCause": "STALE_VERSION"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Art. 62 names no addressee; the actor is an inference. Note art. 53 (Book III not applicable to sites exempt from both permit and special conditions).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Mark the actor as inferred and cite art. 53."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5e901a31dee60374a3f2f984",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4e72f7354ff8b3edf0f098b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c7ea8d64fbe4baa0db53cc9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1526e6e76a12658c3029cfe5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68c4fcdeffde31011fdca0bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-93ba9a7ed521b6787d66602e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "a7d01be4fad2dcd99aa94e0560c5eabab25e4e62ad641d54d6ba9bc3b620674d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 62 would bind owners/responsible persons of fencing and signalling material on Brussels public-road worksites, but it has not entered into force on the archived record.",
+        "blind": true
+      },
+      "notes": "Wording is correct, but the title and action present a current obligation for a provision whose entry into force was deferred."
+    },
+    {
+      "propositionId": "lk-0f15d332-a4b9-4cac-93f6-5e8a15938f94",
+      "inputSha256": "e57877215937faa1441ad43828d9d589578206692df2cd6197aae1052a5458cd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The presumption of good condition when photos are missing is the legal consequence of not uploading, not an exception to the duty; the 'can count against the applicant' part is inference (correctly flagged in limitations).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Move the presumption from exceptions to a consequence/condition field."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2248d7132323e57edd320352",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be35dc6e58c9bff0139560b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c74e85aba0162accda12c0b9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "e57877215937faa1441ad43828d9d589578206692df2cd6197aae1052a5458cd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 90 binds the applicant filing a start notice or execution declaration for a Brussels public-road worksite; in force since 1 October 2019 (not among the deferred provisions).",
+        "blind": true
+      },
+      "notes": "Matches art. 90."
+    },
+    {
+      "propositionId": "lk-2517d7ce-33da-46a8-bd10-1651d0206841",
+      "inputSha256": "2b3369b198e0959defe48176fe08360200710e9c9a909814aa9be1a610cc9b1f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The Government's exemptions from Commission advice and the list of municipal roads are archived in the decree of 4 April 2019, arts. 20-21; cite them instead of only 'unless the Government exempts it'. Note also that a deemed-favourable advice under art. 35 § 2 is not an advice 'given in time' for art. 36 § 2.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e6", "e8"],
+          "proposedCorrection": "Cite decree arts. 20-21 and add the deemed-advice clarification."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8620672785d067083bdd40c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b1aa4fab69be9604e47aadd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2897ee24f58827f6787dc8d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8fd5a53dde6b0c7988329b3a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0670e5e52ce32196fa09e19",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca90905b49478bc865cbf3dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb399f8e40104e8f40a3f27e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-baa8870c1067fda7d15ad612",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1526e6e76a12658c3029cfe5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68c4fcdeffde31011fdca0bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-93ba9a7ed521b6787d66602e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels special-powers decrees 2020/034 and 2020/048 (exceptional permit regime, listed in Justel as implementing decrees; not archived; presumably temporary)"
+      ],
+      "attestation": {
+        "propositionSha256": "2b3369b198e0959defe48176fe08360200710e9c9a909814aa9be1a610cc9b1f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Arts. 31-36 set the road manager's periods for an execution permit a contractor or its client applies for in Brussels; in force since 1 October 2019, delegation subsection deferred and noted.",
+        "blind": true
+      },
+      "notes": "Periods, tacit refusal and the in-time favourable-advice exception match arts. 31-36; compound but one procedural timeline for one decision, justified non-split."
+    },
+    {
+      "propositionId": "lk-2a4e8cf3-4d84-4e10-a033-a884be733b1a",
+      "inputSha256": "23b73c1b60cef2c56fa8909baf943560396c13907bb5d90e8d52c47c3f55bac3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "Book II, title 4 on coordination of worksites has not entered into force (decree of 4 April 2019, art. 49 § 1, 1°), so the 80-euro coordinated-site fee and the pro-rata sharing have limited current application; not stated.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add a limitation on the deferred coordination title."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "Where a municipality is road manager the Commission-advice part of the fee is collected by the Region (art. 87 § 1, second paragraph); omitted.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the second paragraph of § 1."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f0e640d8bea41d7ef94d883a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2983cd1e722c5b58c0f14ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00febc4a32d4d822fb089790",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "23b73c1b60cef2c56fa8909baf943560396c13907bb5d90e8d52c47c3f55bac3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 87 fees are charged to the applicant (contractor or client) of Brussels public-road worksites; in force since 1 October 2019.",
+        "blind": true
+      },
+      "notes": "Amounts, exemption, non-refund and indexation match art. 87."
+    },
+    {
+      "propositionId": "lk-9f966df4-b54a-4ff1-b005-1501ba1fdccb",
+      "inputSha256": "1ebf4aec57b19b406cc89770e7960f13b7790cf9a5047d565c9659a65471d7f7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The road users' duty to obey (§ 1) has a different actor from the signaller's powers and conditions; it is the correlative of the signaller rule and not material for the company, but could be dropped or split.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Keep the record on the signaller (site supervisor) and mention § 1 only as context."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-45d0567dfd7e6e1b8bf8fed3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fcdb5c755f3298d55eb53cbc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-498e0d7e8a7350900093648d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f368821688ec54215b77d170",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6188d3a919beb78120e861f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f28c5d71766005926f25b9c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "1ebf4aec57b19b406cc89770e7960f13b7790cf9a5047d565c9659a65471d7f7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "From 1 June 2027 art. 5 governs site supervisors acting as signallers for works on the Brussels public road; art. 5 is unamended in the consolidation to 29 June 2026.",
+        "blind": true
+      },
+      "notes": "Matches art. 5 and art. 26 as amended by the decree of 18 June 2026. The federal Code (royal decree of 3 June 2024) art. 5 has a parallel signaller rule."
+    },
+    {
+      "propositionId": "lk-c4570b5f-d52e-41d8-abd6-324f2f349df8",
+      "inputSha256": "74322a8a5b17868134b2078e7360ec5f9d37688df5597b47e28bb2e1521e63c4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "Art. 25 is a regional decree repealing the royal decree of 1 December 1975; its effect is limited to Brussels regional competence, and the federal Code (royal decree of 3 June 2024) also applies from 1 June 2027. The publication of 3 October 2024 replaces an earlier one of 30 September 2024 (preamble), which bears on the art. 24 tenth-day calculation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Note the regional reach of the art. 25 repeal and the cancelled 30 September 2024 publication."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f368821688ec54215b77d170",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6188d3a919beb78120e861f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f28c5d71766005926f25b9c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2dc7a2077e5e43de5862971",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "74322a8a5b17868134b2078e7360ec5f9d37688df5597b47e28bb2e1521e63c4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The commencement date of the Brussels Code of the public road determines when its rules on works, signallers and vehicles apply to contractors in Brussels.",
+        "blind": true
+      },
+      "notes": "Matches art. 26 as amended by decree of 18 June 2026 (in force 9 July 2026)."
+    },
+    {
+      "propositionId": "lk-cb2e1073-29db-4f17-a645-f226e914ad10",
+      "inputSha256": "37db6fe1ec75472b553fa161f7a486f3b9df0d1959fc04d769e792bcc0aaa5aa",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins (a) the art. 2 low-risk-only prohibition with its art. 3 exceptions and art. 8 commencement (user; from 1 August 2025, production surfaces from August 2030), (b) the art. 4 rule that non-low-risk use in publicly accessible spaces follows art. 10 of the ordinance, and (c) the art. 5 duty of the owner and/or manager of the area to make sure the user e-mails Leefmilieu Brussel at least 2 working days before a derogated use (in force 27 July 2024). These have different actors, triggers and commencement dates and are separately amendable.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e6", "e8", "e10"],
+          "proposedCorrection": "Split into three records: art. 2 with art. 3 exceptions and art. 8 dates; art. 4 public-space conditions; art. 5 owner/manager notification duty with its own (27 July 2024) effective date.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3b9b9a2d18feb320c241ce6e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a5c55e3ec9739a6bf12c034b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f0486a9efbb3b6f222c0044",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54c6428dcc29edf62d96a294",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f8472ad5ad8e3b9464339b53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-446ff841f1256994ff843794",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-15d13d934b36a9bb3671938e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-180df51dda5bcc5f252becfe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-628544ef645a1ebcce64f842",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd581e8555f3c269ff52a6dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffefc435d93281376bda9034",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a92553b65c94b748fa7e75e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c5cb27cd05c03ebf250cdbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6872354fed11a95f092e08ef",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "37db6fe1ec75472b553fa161f7a486f3b9df0d1959fc04d769e792bcc0aaa5aa",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The decree binds anyone using plant protection products in Brussels, including contractors treating green areas or paving, and owners/managers of treated areas.",
+        "blind": true
+      },
+      "notes": "Quotations and date counts are correct; the record bundles separate rules with different actors and triggers."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.5,
+      "detail": "run once by the orchestrator at e965518c01474d920a262622a53b622103ebd78e for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.4,
+      "detail": "run once by the orchestrator at e965518c01474d920a262622a53b622103ebd78e for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 22
+  }
+}

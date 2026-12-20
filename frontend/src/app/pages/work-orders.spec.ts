@@ -1,6 +1,7 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed, type ComponentFixture } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import type { Assignment, WorkOrder } from '../api/models';
 import { MemoryDeviceStore } from '../offline/device-store';
 import { DEVICE_STORE } from '../offline/device-store.token';
@@ -34,6 +35,7 @@ function order(overrides: Partial<WorkOrder> = {}): WorkOrder {
 function setUp(): HttpTestingController {
   TestBed.configureTestingModule({
     providers: [
+      provideRouter([]),
       provideHttpClient(),
       provideHttpClientTesting(),
       { provide: DEVICE_STORE, useValue: Promise.resolve(new MemoryDeviceStore(true)) },
@@ -66,6 +68,12 @@ describe('MyWorkOrders', () => {
 
   afterEach(() => {
     fixture.destroy();
+  });
+
+  it('links to the ground-works page only on an order the office marked (BC27)', async () => {
+    await render([order(), order({ id: 'o2', title: 'Dig trench', groundWorks: true })]);
+    const links = [...root.querySelectorAll('a')].map((a) => a.getAttribute('href'));
+    expect(links).toEqual(['/work-orders/o2/ground-works']);
   });
 
   it('starts an assigned order with the version the worker saw', async () => {

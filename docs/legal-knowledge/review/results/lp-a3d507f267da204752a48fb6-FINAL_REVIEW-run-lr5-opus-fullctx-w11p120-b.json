@@ -1,0 +1,656 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-a3d507f267da204752a48fb6",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w11p120-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "ed14d9ef19cbfdb3c889327ac28ee228ec2e09e1",
+  "startedAt": "2026-12-15T21:25:47Z",
+  "completedAt": "2026-12-15T21:28:28Z",
+  "assigned": [
+    "lk-d8af65ba-abd8-488a-a836-92173f22648a",
+    "lk-ea5cea5f-95d7-4333-8c60-11acd4743d89",
+    "lk-ed1a7b40-1029-4e8b-ab91-8960e6f431c5",
+    "lk-f9f373e8-83ab-4e9a-8d0a-ae7d76eb6d33",
+    "lk-1e726090-8493-47b8-870d-a33168998cd6",
+    "lk-267340fe-3146-4f8f-91cf-41c97bdad85f",
+    "lk-33c9a0cc-fc6f-4abf-8b9c-419fcadb458a",
+    "lk-3dcb2224-a729-4056-852f-fdc1c60917f0",
+    "lk-6c89c928-accb-4fef-8f1e-c7f42facb0a5",
+    "lk-7368c528-355c-4fa9-8f98-f4a73e8753d5"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-d8af65ba-abd8-488a-a836-92173f22648a",
+      "inputSha256": "8d1dda76f26575b16446b545266abf51cde2eae67ff074b2aac52086143cdeef",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-dde65a1ad62c83b30afffae9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be5f0ccb31b15b8d34897b36",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74e9e8b777383a4e838dd80f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8d1dda76f26575b16446b545266abf51cde2eae67ff074b2aac52086143cdeef",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal Social Penal Code offence that applies to any Belgian private-sector employer, including a construction company with workers on career break or time credit.",
+        "blind": true
+      },
+      "notes": "Art. 150 read whole; arts. 173 and 175 (referring articles) and neighbours 149/151 checked; no regional variant of art. 150 in the archive. Record matches text."
+    },
+    {
+      "propositionId": "lk-ea5cea5f-95d7-4333-8c60-11acd4743d89",
+      "inputSha256": "6f29f8c579d3b1f9a1402a77b0c852d12b6a054ac136771c9212149ee3d25291",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-14a03fda7d9a74a4cb1b8277",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c63ce8e5dfff20fd10536aa3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1dfb05b9d6901aeac6ccbb7a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6f29f8c579d3b1f9a1402a77b0c852d12b6a054ac136771c9212149ee3d25291",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal Social Penal Code offence tied to the Labour Act, which covers construction employers and their workers.",
+        "blind": true
+      },
+      "notes": "Art. 138 read whole; 'shorter maximum set by law' covers the Labour Act's lower weekly limit; level-4 concurrence in arts. 162/177 concerns those offences, not art. 138's own level. No defect."
+    },
+    {
+      "propositionId": "lk-ed1a7b40-1029-4e8b-ab91-8960e6f431c5",
+      "inputSha256": "834bc2e04aabf1d8292a86bbaed59efc1dbbf6d0abbddec98c17c063bb444212",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "The level-2 amounts quoted (criminal fine EUR 400-4,000; administrative fine EUR 200-2,000) are the wording of art. 101 as replaced by the Act of 16 March 2026, art. 21, in force 1 September 2026 (footnote in p-a82d57cfa4ba78d7371d4f6a). The record does not say so, so a reader could apply these amounts to offences committed before 1 September 2026, when the earlier art. 101 amounts applied.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e8", "e9"],
+          "proposedCorrection": "Add to quantities or timing: 'Amounts as in art. 101 in the wording in force from 1 September 2026 (Act of 16 March 2026, art. 21); earlier offences fall under the earlier wording, which was not read.'",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "'Except in the legally permitted cases' and 'within the prescribed period' point to royal decree no. 213: art. 3, second paragraph (p-a6b99715eb9397849c7d7684) allows work on those rest days where Sunday work is allowed by art. 12 of the Labour Act or for customer service at building-materials dealers, and art. 4 (p-ec7a6f5d7af3d6827faa1955) requires compensatory rest within six weeks of the day worked. The exceptions array is empty although these derogations are in a cited passage.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10"],
+          "proposedCorrection": "Add an exception citing royal decree no. 213 art. 3, second paragraph (Sunday-work cases of Labour Act art. 12; customer service at building-materials dealers) and a timing entry for art. 4 (compensatory rest within six weeks after the day worked), both subject to the same scope question on the post-2000 rest days.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f4655a331c9706d5497f381e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f3cf7a65a691c3402f999da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23188aa46b3355190fdeb038",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c9274340d5d4490480358f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff956e1f5040ea3564f20762",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a82d57cfa4ba78d7371d4f6a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6db6d9cfe8a30502780155aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6b99715eb9397849c7d7684",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec7a6f5d7af3d6827faa1955",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Earlier wording of Social Penal Code art. 101 (before 1 September 2026)"],
+      "attestation": {
+        "propositionSha256": "834bc2e04aabf1d8292a86bbaed59efc1dbbf6d0abbddec98c17c063bb444212",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Offence linked to royal decree no. 213, which applies to employers under PC 124 (construction) and their manual workers.",
+        "blind": true
+      },
+      "notes": "Art. 156, art. 101 (2026 wording) and RD 213 arts. 1-4 read; scope question on post-2000 rest days correctly kept open. Two minor gaps: in-force date of the art. 101 amounts and the RD 213 art. 3/4 derogations and six-week period."
+    },
+    {
+      "propositionId": "lk-f9f373e8-83ab-4e9a-8d0a-ae7d76eb6d33",
+      "inputSha256": "d7a453843c67945d817cd394d2c60ddf46921aa864aba9330553c77a5ff463d6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bfd51b3244a2340e25fa920d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb8d0a8245be14c27905fe4f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf8dce8d3ca3b65ff3993dc3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d09310e450ba4290581a0568",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e4c41570ac6046f041091d11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45b78460adf13790589b5532",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5a0e00693e5bd052c361646",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-abe38a8be61fbd4d86700f45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6491765f99fa656867a79d08",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdfc74aed8a9ef8bb04e6e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-67d14e3c31b3838ca624d8df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22000d71dc37426c25c9a543",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9a37c3ad6bc7fee83cbf3104",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1553893e052bafe2ceb0a38a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ef6258063525e675a39eb8c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-92b8b930523e52df4f1b5468",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-210297ba3d8d164ce2471116",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6bb4307c7c4ecf0a7782f2d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b49010060ccb2e281a2222a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de7349e7f22560d539a160b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d86ce5d023ec0adfa04ea80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b02ac756b6b83d0db22bbfa4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-48a6757a7bf9ea857c74271e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9a029ace051d70c3c019f13d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4255500b644771ffd650879f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c51cc8784af1cfa7271db4f7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Earlier wording of Social Penal Code art. 201, § 2, 12° (pre-2018 item still in force)"
+      ],
+      "attestation": {
+        "propositionSha256": "d7a453843c67945d817cd394d2c60ddf46921aa864aba9330553c77a5ff463d6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to every employer under the Work Rules Act, including construction companies.",
+        "blind": true
+      },
+      "notes": "Art. 201 read whole with the 2018 and 2026 amending acts and ELC XII.25; item 12 handling (replacement not in force, earlier wording still applies) is consistent with Act of 15 January 2018 arts. 23-24. Work Rules Act art. 6/2 does not affect § 2."
+    },
+    {
+      "propositionId": "lk-1e726090-8493-47b8-870d-a33168998cd6",
+      "inputSha256": "1c4cbebc7540a9c3c1c15c776c6bcf194357dfca148bc6855f722365cfe5c40c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0125dda8517bef7f5eef1e8c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a7969b3388c3f41a8071180",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c83819a373acc29f363b15a8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1c4cbebc7540a9c3c1c15c776c6bcf194357dfca148bc6855f722365cfe5c40c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to any employer subject to the Act of 27 June 1969 that grants voluntary extra benefits, including construction companies.",
+        "blind": true
+      },
+      "notes": "Art. 45 read whole including the three exclusions; nothing in the context changes the rule."
+    },
+    {
+      "propositionId": "lk-267340fe-3146-4f8f-91cf-41c97bdad85f",
+      "inputSha256": "dc9d81358ce895f0d981eba0557a0223c191587a67ffd609efb423666970fdb5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d256381376ae461ceb970f84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-424476065e5497d5fae724d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1cb965b4c927929995ec5798",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-607c26f11d8a3271ab153e8c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-932230bae82cddc3a1f7442d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af1069c8c6ad47cdba6ebd46",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "dc9d81358ce895f0d981eba0557a0223c191587a67ffd609efb423666970fdb5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 30bis declaration of works targets construction works within PC 124/VAT RD 1 scope; a developer or own-account contractor in construction is directly concerned.",
+        "blind": true
+      },
+      "notes": "§ 7 assimilation read in current and future-law versions; footnote 14/15 dating and the public-body and cleaning exclusions match. Future-law § 9 change (Programme Act 2022 art. 49, undetermined) does not affect this definition."
+    },
+    {
+      "propositionId": "lk-33c9a0cc-fc6f-4abf-8b9c-419fcadb458a",
+      "inputSha256": "163bc43c7b2a9a0c84a6eed392c5a793de70563436a3a2efa1253ee917bedebe",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-130787ec50606974ba1ea198",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b0f8b548ac55bd3d30918ff5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d97cb2941bb2f5199c4cefb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "163bc43c7b2a9a0c84a6eed392c5a793de70563436a3a2efa1253ee917bedebe",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to every employer filing quarterly social security declarations, including construction companies.",
+        "blind": true
+      },
+      "notes": "Art. 22 read whole with arts. 21bis and 22bis; the 2026 insertion on collecting forfeited benefit (art. 107/1/1 SPC) does not change the claims."
+    },
+    {
+      "propositionId": "lk-3dcb2224-a729-4056-852f-fdc1c60917f0",
+      "inputSha256": "e312ae5d6873071cc8783f247e0ad19731a94378ea5749cac49983c081345ff3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d256381376ae461ceb970f84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-424476065e5497d5fae724d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-932230bae82cddc3a1f7442d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af1069c8c6ad47cdba6ebd46",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2cb6eaeb3ed75a7ea7fd01ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50922e6c6af405d324353960",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f180d02a8a4d740c76cd78a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9d1a16d1e12ded46b5395e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1cb965b4c927929995ec5798",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c965ae89185548123f35deb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7092b0b16fc1422e3b900667",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-022b0220d004bc4ce915502a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-247e9e1eca6f3df6fc129252",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2846003fe10ab52a8ea7e457",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-51f7cd8e1176127c7ea6cd78",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e312ae5d6873071cc8783f247e0ad19731a94378ea5749cac49983c081345ff3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 30bis § 7-8 applies to contractors of construction works within its § 1 definition.",
+        "blind": true
+      },
+      "notes": "§ 8 first para, § 9, § 10, RD 2007 arts. 29 and 31 (Dutch and Gazette French) and RD art. 30ter/38-39 transitional text checked; thresholds, safety-notice carve-out, future-law cleaning sentence and NL/FR reduction conflict are correctly stated. Dependency digests copied from the bundle.",
+      "dependencyDigests": {
+        "lk-7368c528-355c-4fa9-8f98-f4a73e8753d5": "c32600bb43d030b6a8a6c26ed33b441d054daab7af15083703665695d408b3a7",
+        "lk-9f3491da-311e-4b14-8f67-4bf316ce87b3": "bfa987dc9b9cf74e3698c160a1ae2309f0d9ee12d212254252eb051598b862f6",
+        "lk-d82a33bc-7b72-448f-a085-2f9567c19907": "43fe1c32267b7ebc57615b87de4f724c214dc092da391161c8c9f9a18298ce35"
+      }
+    },
+    {
+      "propositionId": "lk-6c89c928-accb-4fef-8f1e-c7f42facb0a5",
+      "inputSha256": "f0a37c8aa13507cb741d06a5b6366527c2b45260d91753ae3a5d1088ffd339dc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 30bis, § 10 (p-424476065e5497d5fae724d0) states that the article does not apply to a natural-person principal who has the works carried out exclusively for private purposes. The actor ('principals ... of works covered by art. 30bis') and the principal definition ('anyone who orders works') do not mention this, while the sibling records lk-3dcb2224 and lk-7368c528 do. Not material to the definitions themselves, but worth a cross-reference.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add an exception or limitation: 'Art. 30bis, § 10: the article does not apply to a natural-person principal who has the works carried out exclusively for private purposes (effect on the contractor's and subcontractor's duties left unknown, as in lk-3dcb2224 and lk-7368c528).'",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c50b6145b1048f05bb01948d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e912ae67d2080c9e4ec2ce1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a964831a4a1f524fc32f8353",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e81f493b150b2b7a3791242",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-424476065e5497d5fae724d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1cb965b4c927929995ec5798",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6ff24808159ae86777dbf21",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8899f3390ee9a107ba7d658a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-607c26f11d8a3271ab153e8c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f0a37c8aa13507cb741d06a5b6366527c2b45260d91753ae3a5d1088ffd339dc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The § 1 definitions set the scope of art. 30bis for construction works and the parties to them.",
+        "blind": true
+      },
+      "notes": "§ 1 definitions read in current and future-law text (5° and § 2 repealed); definitions accurate. Minor: § 10 private-client exclusion not cross-referenced."
+    },
+    {
+      "propositionId": "lk-7368c528-355c-4fa9-8f98-f4a73e8753d5",
+      "inputSha256": "c32600bb43d030b6a8a6c26ed33b441d054daab7af15083703665695d408b3a7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d256381376ae461ceb970f84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-424476065e5497d5fae724d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50922e6c6af405d324353960",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f180d02a8a4d740c76cd78a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9d1a16d1e12ded46b5395e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1cb965b4c927929995ec5798",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c965ae89185548123f35deb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7092b0b16fc1422e3b900667",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-022b0220d004bc4ce915502a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c32600bb43d030b6a8a6c26ed33b441d054daab7af15083703665695d408b3a7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to subcontractors in construction chains that themselves subcontract works within art. 30bis § 1.",
+        "blind": true
+      },
+      "notes": "§ 8 second para, § 9, § 10 and RD 2007 art. 29 read; base, relief and unknowns are stated faithfully. Dependency digests copied from the bundle.",
+      "dependencyDigests": {
+        "lk-d82a33bc-7b72-448f-a085-2f9567c19907": "43fe1c32267b7ebc57615b87de4f724c214dc092da391161c8c9f9a18298ce35",
+        "lk-f33dfd11-6b4d-457b-886c-d28f27dd2a04": "f80d6df0caa54bf60d6dda99b5948fb22b68aa58763f468d8a7f9caaf10037bf"
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 11.3,
+      "detail": "run once by the orchestrator at a6d52c5bf69a8b0c0463882ee6fa5b6af6b98cfc for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.2,
+      "detail": "run once by the orchestrator at a6d52c5bf69a8b0c0463882ee6fa5b6af6b98cfc for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

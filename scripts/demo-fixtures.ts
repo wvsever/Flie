@@ -208,6 +208,16 @@ export interface DemoText {
    */
   readonly upcomingWorker: string;
   /**
+   * New workers to welcome (BC44, ADR 0065): one of the company's own who starts today and an
+   * agency worker who starts today, with an invented workstation sheet number. Outside the name
+   * lists above.
+   */
+  readonly welcome: {
+    readonly newcomer: string;
+    readonly agencyWorker: string;
+    readonly sheetNumber: string;
+  };
+  /**
    * A site in a Dutch town and two of the company's own workers planned there (BC28, ADR 0048);
    * an invented street with an example postcode, and invented names.
    */
@@ -276,9 +286,13 @@ export interface DemoText {
   readonly paperSheet: string;
   /** The reason of a planned catch-up rest day (BC22). */
   readonly catchUpRest: string;
+  /** The reason on the planned days of economic unemployment (BC42 Part B). */
+  readonly economicReason: string;
   /** Saturday work entered from the week sheet, and where the agreements are kept (BC22). */
   readonly saturdaySheet: string;
   readonly saturdayAgreementKept: string;
+  /** Where the work rules are kept, for the hours they state (BC41). */
+  readonly workRulesKept: string;
   readonly overtimeAgreementKept: string;
   readonly noPhone: string;
   readonly reopenReason: string;
@@ -334,6 +348,22 @@ export interface DemoText {
   readonly coordinatorCompany: string;
   /** A company paid without a project chain, for withholding checks (BC3, ADR 0041); invented. */
   readonly withholdingFacades: string;
+  /**
+   * An itemised quotation for the house renovation (B1, ADR 0067): its title, the company's own
+   * tax code labels (the rates are the demo company's own entries, not law) and the lines'
+   * descriptions. Invented.
+   */
+  readonly quotation: {
+    readonly title: string;
+    readonly standardTax: string;
+    readonly renovationTax: string;
+    readonly tiler: string;
+    readonly tiles: string;
+    readonly adhesive: string;
+    readonly excavator: string;
+    readonly skip: string;
+    readonly extraWall: string;
+  };
   /** Notes on expense receipts and a rejection's reason (BC14, ADR 0037); invented, no dates. */
   readonly receipts: {
     readonly parking: string;
@@ -449,6 +479,11 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     endedQualification: 'Hoogwerker (demo)',
     exemptNote: 'Adviseur: korte montage, zie dossier (demo)',
     upcomingWorker: 'Dries Hermans',
+    welcome: {
+      newcomer: 'Lotte Baert',
+      agencyWorker: 'Senne Coppens',
+      sheetNumber: 'DEMO-WPF-0001',
+    },
     abroad: {
       site: 'Werf Breda (demo, Nederland)',
       address: 'Voorbeeldstraat 1, 4811 Breda, Nederland',
@@ -472,8 +507,10 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     },
     paperSheet: 'Ingevoerd van het papieren weekblad van de onderaannemer.',
     catchUpRest: 'Inhaalrust voor de zondag van de dakherstelling',
+    economicReason: 'Geen materiaal geleverd: werf Leuven stilgelegd',
     saturdaySheet: 'Zaterdagvoormiddag, ingevoerd van het weekblad.',
     saturdayAgreementKept: 'Getekend exemplaar in de werfkeet in Gent',
+    workRulesKept: 'Arbeidsreglement op kantoor en in elke werfkeet',
     overtimeAgreementKept: 'Personeelsdossier, map op kantoor',
     noPhone: 'Werkt zonder smartphone; ingegeven door de werfleider.',
     reopenReason: 'Middagpauze op vrijdag ontbreekt.',
@@ -522,6 +559,17 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     },
     coordinatorCompany: 'Veiligheidscoördinatie Voorbeeld (demo)',
     withholdingFacades: 'Gevelwerken Voorbeeld (demo)',
+    quotation: {
+      title: 'Badkamer en keuken vernieuwen (demo)',
+      standardTax: 'Normaal tarief (demo)',
+      renovationTax: 'Renovatietarief (demo)',
+      tiler: 'Tegelzetter, per uur (demo)',
+      tiles: 'Vloertegels 60 × 60 (demo)',
+      adhesive: 'Tegellijm, zakken van 25 kg (demo)',
+      excavator: 'Minigraver met bestuurder (demo)',
+      skip: 'Container puin, forfait (demo)',
+      extraWall: 'Extra wand betegelen (demo)',
+    },
     receipts: {
       parking: 'Parkeren bij de werf (demo)',
       fuel: 'Tanken met de eigen wagen (demo)',
@@ -629,6 +677,11 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     endedQualification: 'Nacelle élévatrice (démo)',
     exemptNote: 'Conseiller : montage court, voir dossier (démo)',
     upcomingWorker: 'Quentin Lemaire',
+    welcome: {
+      newcomer: 'Manon Fontaine',
+      agencyWorker: 'Hugo Marchal',
+      sheetNumber: 'DEMO-FPT-0001',
+    },
     abroad: {
       site: 'Chantier Breda (démo, Pays-Bas)',
       address: 'Voorbeeldstraat 1, 4811 Breda, Pays-Bas',
@@ -652,8 +705,10 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     },
     paperSheet: 'Encodé depuis la feuille de semaine papier du sous-traitant.',
     catchUpRest: 'Repos compensatoire pour le dimanche de la réparation du toit',
+    economicReason: 'Matériaux non livrés : chantier de Louvain à l’arrêt',
     saturdaySheet: 'Samedi matin, encodé depuis la feuille de semaine.',
     saturdayAgreementKept: 'Exemplaire signé dans la baraque de chantier à Gand',
+    workRulesKept: 'Règlement de travail au bureau et dans chaque baraque de chantier',
     overtimeAgreementKept: 'Dossier du personnel, classeur au bureau',
     noPhone: 'Travaille sans smartphone ; encodé par le chef de chantier.',
     reopenReason: 'La pause de midi du vendredi manque.',
@@ -704,6 +759,17 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     },
     coordinatorCompany: 'Coordination Sécurité Exemple (démo)',
     withholdingFacades: 'Façades Exemple (démo)',
+    quotation: {
+      title: 'Rénovation salle de bains et cuisine (démo)',
+      standardTax: 'Taux normal (démo)',
+      renovationTax: 'Taux rénovation (démo)',
+      tiler: 'Carreleur, à l’heure (démo)',
+      tiles: 'Carrelage de sol 60 × 60 (démo)',
+      adhesive: 'Colle à carrelage, sacs de 25 kg (démo)',
+      excavator: 'Mini-pelle avec conducteur (démo)',
+      skip: 'Conteneur gravats, forfait (démo)',
+      extraWall: 'Carreler un mur supplémentaire (démo)',
+    },
     receipts: {
       parking: 'Parking près du chantier (démo)',
       fuel: 'Plein avec la voiture personnelle (démo)',
@@ -760,6 +826,51 @@ export const SNAGS: Record<
   ],
 };
 
+/**
+ * Ground works at the Bruges house (BC27, ADR 0066): a drain trench to the street, the office's
+ * plan request reference, the worker's notes on two cables and pipes, and the organisation the
+ * office told. Invented: the reference has no real KLIP format and the network is fictitious.
+ */
+export const GROUND_WORKS: Record<
+  DemoLanguage,
+  {
+    readonly title: string;
+    readonly description: string;
+    readonly reference: string;
+    readonly waterNote: string;
+    readonly telecomNote: string;
+    readonly toldWhom: string;
+    /** ADR 0069: an order at the Gent flats planned for tomorrow, plans requested, not received. */
+    readonly klipTitle: string;
+    /** ADR 0069: an order at the Namur offices, with a finding the office sees the 24-hour note on. */
+    readonly walloonTitle: string;
+    readonly walloonNote: string;
+  }
+> = {
+  nl: {
+    title: 'Sleuf voor de afvoer naar de straat',
+    description: 'Met de minigraver, 60 cm diep, van de achtergevel tot de rooilijn.',
+    reference: 'DEMO-KLIP-0001',
+    waterNote: 'Waterleiding 40 cm naast de plaats op het plan. Met de hand vrijgelegd.',
+    telecomNote: 'Oranje mantelbuis op 50 cm diepte, niet op de plannen.',
+    toldWhom: 'Voorbeeld Waternet (demo), storingslijn',
+    klipTitle: 'Sleuf voor de nieuwe elektriciteitsaansluiting',
+    walloonTitle: 'Uitgraving voor de regenwaterput',
+    walloonNote: 'Gasleiding op 70 cm diepte, niet op de plannen. Werk stilgelegd.',
+  },
+  fr: {
+    title: 'Tranchée pour l’évacuation vers la rue',
+    description: 'À la mini-pelle, 60 cm de profondeur, de la façade arrière à l’alignement.',
+    reference: 'DEMO-KLIP-0001',
+    waterNote: 'Conduite d’eau à 40 cm de l’endroit indiqué sur le plan. Dégagée à la main.',
+    telecomNote: 'Gaine orange à 50 cm de profondeur, absente des plans.',
+    toldWhom: 'Réseau d’eau Exemple (démo), ligne de dépannage',
+    klipTitle: 'Tranchée pour le nouveau raccordement électrique',
+    walloonTitle: 'Fouille pour la citerne d’eau de pluie',
+    walloonNote: 'Conduite de gaz à 70 cm de profondeur, absente des plans. Travail arrêté.',
+  },
+};
+
 /** The office's note on the read-only snag link it sent the roofer (BC19 second slice). */
 export const SNAG_LINK_LABEL: Record<DemoLanguage, string> = {
   nl: 'Gestuurd naar de dakwerker',
@@ -795,4 +906,54 @@ export const DIARY_NOTES: Record<
       note: 'Gel le matin : coulage du béton reporté à demain. Bon de livraison des briques pas encore reçu.',
     },
   ],
+};
+
+/**
+ * Invoices to the house's homeowner (B3, ADR 0068): the company's own seller details and tax
+ * codes, typed as an office would, and the wording of its lines. Invented: an example address,
+ * a placeholder VAT number and bank account, and tax codes that are the demo company's entries,
+ * not a statement of Belgian VAT law.
+ */
+export const INVOICE_TEXT: Record<
+  DemoLanguage,
+  {
+    readonly sellerAddress: string;
+    readonly vatNumber: string;
+    readonly bankAccount: string;
+    readonly customerAddress: string;
+    readonly standardRate: string;
+    readonly reducedRate: string;
+    readonly reducedNote: string;
+    readonly progress: readonly [string, string, string];
+    readonly labour: string;
+    readonly skip: string;
+    readonly creditNote: string;
+  }
+> = {
+  nl: {
+    sellerAddress: 'Voorbeeldstraat 1\n9999 Voorbeeldstad (demo)',
+    vatNumber: 'BE0000000000 (demo)',
+    bankAccount: 'BE00 0000 0000 0000 (demo)',
+    customerAddress: 'Klantenlaan 2\n9999 Voorbeeldstad (demo)',
+    standardRate: '21% (demo)',
+    reducedRate: '6% renovatie (demo)',
+    reducedNote: 'Verlaagd tarief voor renovatie: voorwaarden nakijken met de boekhouder (demo).',
+    progress: ['Vorderingsstaat 1', 'Vorderingsstaat 2', 'Vorderingsstaat 3'],
+    labour: 'Regiewerk dakherstelling',
+    skip: 'Container afval, één lediging',
+    creditNote: 'Vorderingsstaat 2 te hoog ingediend; vervangen door een nieuwe staat.',
+  },
+  fr: {
+    sellerAddress: 'Rue Exemple 1\n9999 Villexemple (démo)',
+    vatNumber: 'BE0000000000 (démo)',
+    bankAccount: 'BE00 0000 0000 0000 (démo)',
+    customerAddress: 'Avenue des Clients 2\n9999 Villexemple (démo)',
+    standardRate: '21 % (démo)',
+    reducedRate: '6 % rénovation (démo)',
+    reducedNote: 'Taux réduit pour rénovation : vérifier les conditions avec le comptable (démo).',
+    progress: ['État d’avancement 1', 'État d’avancement 2', 'État d’avancement 3'],
+    labour: 'Travaux en régie, réparation de toiture',
+    skip: 'Conteneur à déchets, une vidange',
+    creditNote: 'État d’avancement 2 trop élevé ; remplacé par un nouvel état.',
+  },
 };

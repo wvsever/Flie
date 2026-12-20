@@ -10,11 +10,19 @@ test('an administrator records the joint committee of manual workers under Setti
   await page.goto('/settings');
   await page.getByRole('link', { name: 'Joint committee' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Joint committee');
-  // The helper names no committee for other staff and blocks nothing.
+  // The helper names 200 as usual for other staff, confirmed by the social secretariat.
   // It is folded away under the short introduction, so the page ends near the form.
-  await expect(page.getByText('Flie names no committee for other staff.')).toBeHidden();
+  await expect(
+    page.getByText(
+      /^For white-collar staff of a construction company this is normally joint committee 200, the auxiliary/,
+    ),
+  ).toBeHidden();
   await page.getByText('The scope rules and the bad-weather list').click();
-  await expect(page.getByText('Flie names no committee for other staff.')).toBeVisible();
+  await expect(
+    page.getByText(
+      /^For white-collar staff of a construction company this is normally joint committee 200, the auxiliary/,
+    ),
+  ).toBeVisible();
 
   const from = testInfo.project.name === 'mobile-chromium' ? '2001-01-01' : '2001-01-02';
   const form = page.getByRole('region', { name: 'Record a value' });

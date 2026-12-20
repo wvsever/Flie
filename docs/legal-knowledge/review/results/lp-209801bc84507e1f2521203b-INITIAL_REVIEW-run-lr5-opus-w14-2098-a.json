@@ -1,0 +1,613 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-209801bc84507e1f2521203b",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w14-2098-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "2c34eac2223138238beb5168c694bb3c7e12ad1a",
+  "startedAt": "2026-12-16T10:59:26Z",
+  "completedAt": "2026-12-16T11:03:01Z",
+  "assigned": [
+    "lk-10bfa891-38fc-45d1-8197-ad9b8544843e",
+    "lk-11ed7d68-ff3b-4b48-9219-54200676283f",
+    "lk-31cb6313-9bcf-4014-a376-e54a1fa8383d",
+    "lk-46324cef-6b91-4dcf-a04c-cf2e72078f71",
+    "lk-56619d5f-c887-43d4-827d-4817ea504a58",
+    "lk-5773e314-e4ff-483e-a247-4d7e4060ecfb",
+    "lk-5faf40a4-f323-467b-9632-b78afd09f78b",
+    "lk-63945f78-47ed-4a7e-9ada-9d76aeb107b2",
+    "lk-828acfbf-cd50-49b5-8a61-60ee315a557c",
+    "lk-c7485b53-e114-4f85-a32a-6d1af727f898"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-10bfa891-38fc-45d1-8197-ad9b8544843e",
+      "inputSha256": "dcd968e3d43903a218bd70d65e7c37df618c84f1ba1c25cbf072436a5274a333",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ee2db0e5cc7af81b70ab3567",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b253d1764db47c90e70bbce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d16087473c60ef80c6e9091",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96f2fd1f660ca49c6a139648",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1284fecd2c3c20e13fb78f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f43e47e11619447b8acc12d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1987e33ea5989f40f4481755",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Later consolidated versions of the RVA leaflet E21 than the archived update of 18 March 2025"
+      ],
+      "attestation": {
+        "propositionSha256": "dcd968e3d43903a218bd70d65e7c37df618c84f1ba1c25cbf072436a5274a333",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A PC 124 construction employer that suspends manual workers' contracts under arts. 49-51 of the Act of 3 July 1978 is within the scope of these provisions and this RVA guidance.",
+        "blind": true
+      },
+      "notes": "Art. 51 para 7 fourth paragraph of the Act (archived consolidation) and art. 2 of the royal decree of 3 May 1999 read; they support the 7 + 7 days at normal wage and the capped wage after them, and the late-compliance limit. 'Rest of the month' and euro amounts are correctly labelled as guidance."
+    },
+    {
+      "propositionId": "lk-11ed7d68-ff3b-4b48-9219-54200676283f",
+      "inputSha256": "9373c5534f5081943111daa915210af52c731938875bf6030d56722ff8de330e",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record combines at least four independently amendable rules with different legal bases: (a) no unemployment on public holidays, with wage due for them (public-holidays law and royal decree of 18 April 1974 arts. 12-13); (b) no unemployment on days for which wage or guaranteed day wage is owed (art. 27 and art. 51 para 7 of the Act); (c) prior exhaustion of full catch-up rest days (art. 51bis of the Act); (d) unemployment only for a full working day. Each has its own trigger and source.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e4", "e7"],
+          "proposedCorrection": "Split into separate records: public holidays during temporary unemployment; days carrying a wage duty; art. 51bis prior exhaustion of catch-up rest; full-day-only rule (guidance unless a binding basis is found).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The binding texts are archived but not cited: art. 51bis of the Act (passage p-1480a7883b2375ca735b67a7) and the royal decree of 18 April 1974 arts. 12-13 (royal-decree-1974-04-18: art. 13 para 1 keeps the employer's duty to pay the public holiday coinciding with an unemployment day under arts. 49-51; para 2 limits it by contribution reduction from the 26th/51st... day, which is the 'vermindering' the leaflet mentions). The condition states art. 51bis as law on guidance evidence only, and omits its second paragraph (suspension postponed while, under art. 20bis of the Labour Act, performance exceeds the average weekly working time; employer may grant full rest days).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Cite art. 51bis (both paragraphs) as the leading evidence for the catch-up-rest rule and arts. 12-13 of the royal decree of 18 April 1974 for public holidays; keep E21 as guidance context; state that the full-day-only rule rests on guidance unless a binding basis is recorded.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-629c0ca711e62f962f1efa17",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 4 January 1974 on public holidays (archived as public-holidays-act-1974, not read for this review)"
+      ],
+      "attestation": {
+        "propositionSha256": "9373c5534f5081943111daa915210af52c731938875bf6030d56722ff8de330e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A PC 124 construction employer that suspends manual workers' contracts under arts. 49-51 of the Act of 3 July 1978 is within the scope of these provisions and this RVA guidance.",
+        "blind": true
+      },
+      "notes": "Guidance leaflet list mixes four rules; binding art. 51bis and royal decree of 18 April 1974 are archived and must lead."
+    },
+    {
+      "propositionId": "lk-31cb6313-9bcf-4014-a376-e54a1fa8383d",
+      "inputSha256": "30f15d4a3237150ed5511cc77b25589771ecc135711a0e01d4e7b15383255d90",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "Withholding the net benefit amount from the net wage is a permission accompanying the repayment, not an exception to the duties in the action.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Move it to conditions or the action as a permission ('may withhold'), still labelled as RVA guidance."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8e365ffeb9fcee294e3099d9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Legal basis of the employer repayment mechanism for benefits relating to periods from 1 July 2022 (not identified in the archived royal decree of 25 November 1991, arts. 169-170)"
+      ],
+      "attestation": {
+        "propositionSha256": "30f15d4a3237150ed5511cc77b25589771ecc135711a0e01d4e7b15383255d90",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A PC 124 construction employer that suspends manual workers' contracts under arts. 49-51 of the Act of 3 July 1978 is within the scope of these provisions and this RVA guidance.",
+        "blind": true
+      },
+      "notes": "Guidance-only record, labelled as such; the legal basis is correctly stated as not identified. Royal decree of 25 November 1991 arts. 169-170 read: they regulate recovery from the unemployed person and do not state this employer mechanism."
+    },
+    {
+      "propositionId": "lk-46324cef-6b91-4dcf-a04c-cf2e72078f71",
+      "inputSha256": "7079e68c6c55c8b903a41d3d613812be64795da228888b654451f539a9783ec6",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The action states the leaflet's free choice between posting and individual notice as the employer's duty, while the binding art. 2 of the royal decree of 30 July 2010 (PC 124, e6-e7) ties the form to the situation: posting when all workers of the undertaking or a site are made unemployed collectively, a written document handed to each worker when only some are, sent by post to a worker absent with good reason. The law sits only in a condition that contradicts the action; the binding text must lead.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e6", "e7"],
+          "proposedCorrection": "Restate the action from art. 2 of the royal decree of 30 July 2010 (collective: posting; partial: written document handed over; by post to a justifiably absent worker) and keep the leaflet's wording and its acceptance of electronic notice as RVA guidance only.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "The content list is presented as required content and the last limitation says art. 5 'agrees with the leaflet's list'. Art. 5 of the royal decree of 30 July 2010 and art. 51 para 1 fifth paragraph of the Act require only the start date, the end date and the dates on which the workers will be unemployed. The workers' identity and the number of unemployment days are content of the general regime notice of art. 51 para 2 (not the PC 124 regime under para 1) and of the RVA communication; for PC 124 they rest on the leaflet alone.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4", "e5"],
+          "proposedCorrection": "State the legal content from art. 5 of the royal decree of 30 July 2010 (start date, end date, unemployment dates); label identity and number of days as leaflet guidance; correct the limitation that says the lists agree.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b32c028bee5ade25dd75966d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f14f9e3c41b72a728682eb51",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f875f1ea355f55e1ae571d2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7079e68c6c55c8b903a41d3d613812be64795da228888b654451f539a9783ec6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A PC 124 construction employer that suspends manual workers' contracts under arts. 49-51 of the Act of 3 July 1978 is within the scope of these provisions and this RVA guidance.",
+        "blind": true
+      },
+      "notes": "Royal decree of 30 July 2010 arts. 1-5 and art. 51 paras 1-2 of the Act read in full."
+    },
+    {
+      "propositionId": "lk-56619d5f-c887-43d4-827d-4817ea504a58",
+      "inputSha256": "ccbc7d5cb88e472cd148fbad37a528f8b706ac8ec945bb121e1f5327c18f0af3",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 50 of the Act of 3 July 1978, which this communication implements, exempts the employer from it where a communication under art. 49 para 2 first paragraph or art. 51 para 3quater first paragraph was already made for the worker in that calendar month. The exceptions array is empty and the record does not say the Act was not checked.",
+          "resolution": "OPEN",
+          "missingSource": "employment-contracts-act-1978, art. 50 third paragraph (exemption sentence)",
+          "proposedCorrection": "Add the exemption from art. 50 of the Act (employment-contracts-act-1978) as an exception with its own evidence; also note art. 3 of the decree (registered letter or fax in three cases, record lk-c7485b53-e114-4f85-a32a-6d1af727f898) as an alternative channel.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Art. 50 also requires the employer to state in the communication whether it has a training plan under art. 51ter; that sentence's entry into force is 'onbepaald' (undetermined), so it is not in force, which the record could note.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation that the art. 51ter training-plan indication in art. 50 has no fixed entry into force."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4dca780e033145e94c78620e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Versions of the royal decree of 14 November 2011 after the Justel update of 20 July 2016"
+      ],
+      "attestation": {
+        "propositionSha256": "ccbc7d5cb88e472cd148fbad37a528f8b706ac8ec945bb121e1f5327c18f0af3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A PC 124 construction employer that suspends manual workers' contracts under arts. 49-51 of the Act of 3 July 1978 is within the scope of these provisions and this RVA guidance.",
+        "blind": true
+      },
+      "notes": "Art. 1bis wording, timing and data items match the archived decree; the statutory exemption is missing."
+    },
+    {
+      "propositionId": "lk-5773e314-e4ff-483e-a247-4d7e4060ecfb",
+      "inputSha256": "3728be8ace69d58daca99282b6a440fd0049336761b55db51fef301c5cd986e4",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 49 para 2 of the Act of 3 July 1978 (archived; the record says it was not read) imposes this monthly first-day communication and exempts the employer where a communication under art. 50 third paragraph or art. 51 para 3quater first paragraph was already made for the worker in that calendar month; late or missing communication triggers the wage sanction of para 1 seventh paragraph. The exceptions array is empty.",
+          "resolution": "OPEN",
+          "missingSource": "employment-contracts-act-1978, art. 49 para 2",
+          "proposedCorrection": "Read art. 49 of the Act, cite para 2 as the statutory basis, add the monthly exemption as an exception and note the cross-referenced wage sanction (or link a record holding it).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "Only two of the five required data items are listed; art. 1 also requires the employer's name, address and enterprise number, the worker's name, first name and social security number, and the first day of suspension in the month.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "List all five data items of art. 1, third paragraph."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f76744394b2b52d6650bacea",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Versions of the royal decree of 14 November 2011 after the Justel update of 20 July 2016"
+      ],
+      "attestation": {
+        "propositionSha256": "3728be8ace69d58daca99282b6a440fd0049336761b55db51fef301c5cd986e4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A PC 124 construction employer that suspends manual workers' contracts under arts. 49-51 of the Act of 3 July 1978 is within the scope of these provisions and this RVA guidance.",
+        "blind": true
+      },
+      "notes": "Timing and the first-month equivalence with art. 49 para 1 fifth paragraph are correct; statutory exemption missing."
+    },
+    {
+      "propositionId": "lk-5faf40a4-f323-467b-9632-b78afd09f78b",
+      "inputSha256": "2809c9ea724274a3c6445938e1410b0fdf1bfeee63479d64c437264641886705",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 2 holds three rules with different actors: the employer's duty to communicate via the RVA electronic address and form; RVA's duty to notify the workers named in first-day communications (arts. 49 para 2, 50, 51 para 3quater, 77/4 para 1/1) and cancellations through the eBox; and RVA's issue of a receipt with a unique number. RVA's eBox notification is recorded as a 'condition' of the employer's obligation, which it is not.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into (1) employer: electronic communication via RVA's address, identification procedure and form; (2) RVA: eBox notification to workers of the listed first-day communications and cancellations (from 1 August 2016); (3) RVA: electronic receipt with date, content and unique number.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 3 of the same decree lets the electronic communication be replaced by a registered letter or fax in three cases; the obligation is stated without this exception or a link to lk-c7485b53-e114-4f85-a32a-6d1af727f898.",
+          "resolution": "OPEN",
+          "missingSource": "rva-communications-royal-decree-2011 art. 3 (passage p-4898a6b9595ce88a1bdb7642)",
+          "proposedCorrection": "Add the art. 3 alternative as an exception or an EXCEPTION_TO relationship to lk-c7485b53-e114-4f85-a32a-6d1af727f898.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The eBox notification covers only communications under arts. 49 para 2, 50 third paragraph, 51 para 3quater and 77/4 para 1/1 and cancellations under art. 3bis, not all 'suspension communications' (e.g. not the art. 51 para 1 or para 2 notice communications).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Name the four provisions."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3f6f20f1d4d1cabc6038cdb5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7207acb34779fd684049f3ff",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Versions of the royal decree of 14 November 2011 after the Justel update of 20 July 2016"
+      ],
+      "attestation": {
+        "propositionSha256": "2809c9ea724274a3c6445938e1410b0fdf1bfeee63479d64c437264641886705",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A PC 124 construction employer that suspends manual workers' contracts under arts. 49-51 of the Act of 3 July 1978 is within the scope of these provisions and this RVA guidance.",
+        "blind": true
+      },
+      "notes": "Quotes and dates correct; record is compound and lacks the art. 3 exception."
+    },
+    {
+      "propositionId": "lk-63945f78-47ed-4a7e-9ada-9d76aeb107b2",
+      "inputSha256": "c70272339eb1a88efc4aec6ffa88df73385b8daa3b4506bb75ffe7991a5cb6e2",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "The record combines the electronic-channel obligation, the registered-letter exception, strike communications, agency-worker communications, the no-change-of-start-date rule and four different modification/cancellation periods for different communication types; the title itself names two rules. These have different sources and triggers.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split at least into: channel (electronic, with the art. 3 exception, link lk-c7485b53-e114-4f85-a32a-6d1af727f898); cancellation of the economic first-day communication (art. 1ter third paragraph and art. 3bis of the royal decree of 14 November 2011); bad-weather and other modification periods (portal guidance only); strike communications (art. 137 para 6 of the royal decree of 25 November 1991, guidance page); agency-worker communications (E21 guidance).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "A portal guidance page leads the obligation while the binding texts are archived: arts. 49 para 1 and 2, 50 third paragraph, 51 para 1, 2 and 3quater of the Act and art. 2 of the royal decree of 14 November 2011 impose electronic communication; the 'statutory basis' condition cites only art. 50 (bad weather). For the economic first-day cancellation the record says 'none is chosen', although the decree (art. 1ter, third paragraph) is the legal instrument in force and, under D-047877e9, is the default; the portal's 15th-of-the-following-month limit and E21's statement that later cancellations are accepted by the application are guidance on the tool and cannot displace it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e7", "e13"],
+          "proposedCorrection": "Lead with the statutory provisions for each communication type; state the art. 1ter window as the default for the economic first-day cancellation and record the portal limit as guidance on what the application accepts; keep bad-weather and other-type periods as guidance-only with unknown legal period.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-176c5ce6ad8e789febd0358c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a5753c657a672bea6fa677c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d9eda2380390bbf5bbf14fb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14098c14dd502a9c0e98ccc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4898a6b9595ce88a1bdb7642",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b3d3ff67afd7f8765687dd0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f6f20f1d4d1cabc6038cdb5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a1e5dc2b3996a89d0b84e31",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eafef34c59b4076e9712c491",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7a4cc34a52d574f644e79f51",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b28b09a7b7649dae4b80ae2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b60fa64225da59b4314b0ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ea5fb3808ad512fe6d6ee5b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-01a6584d7b2c5399bc6bfdbb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bdd25333dcb1e2e038f7fce3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-695d02adcbf06db865d8387b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 25 November 1991 art. 137 para 6 (archived as unemployment-royal-decree-1991, not read for the strike claim)",
+        "Versions of the royal decree of 14 November 2011 after the Justel update of 20 July 2016"
+      ],
+      "attestation": {
+        "propositionSha256": "c70272339eb1a88efc4aec6ffa88df73385b8daa3b4506bb75ffe7991a5cb6e2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A PC 124 construction employer that suspends manual workers' contracts under arts. 49-51 of the Act of 3 July 1978 is within the scope of these provisions and this RVA guidance.",
+        "blind": true
+      },
+      "notes": "Quotes match; record is a compound guidance-led bundle that should be split with the decree leading."
+    },
+    {
+      "propositionId": "lk-828acfbf-cd50-49b5-8a61-60ee315a557c",
+      "inputSha256": "7c178e1944ff2c537f160dfd720a24760fc56493ab5945e9294ba225b9eceac5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The binding basis of the benefit refusal (the royal decree of 25 November 1991 makes benefits depend on a validly suspended contract) is not identified; the record correctly frames the claim as guidance but could say the regulatory basis was not located.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation that the benefit-refusal and good-faith late-communication rule is RVA guidance whose regulatory basis was not located in the archived royal decree of 25 November 1991."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7409ced06e3d8766489f8aa1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e47bc3d693e96bef540935f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0cd27a55f138d1f736f7f73b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d3080e58279770367262458f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b253d1764db47c90e70bbce",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7c178e1944ff2c537f160dfd720a24760fc56493ab5945e9294ba225b9eceac5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A PC 124 construction employer that suspends manual workers' contracts under arts. 49-51 of the Act of 3 July 1978 is within the scope of these provisions and this RVA guidance.",
+        "blind": true
+      },
+      "notes": "Guidance correctly labelled; art. 51 para 7 first and fourth paragraphs correctly read (seven-day wage for notice failures; further wage only where both communications were missing)."
+    },
+    {
+      "propositionId": "lk-c7485b53-e114-4f85-a32a-6d1af727f898",
+      "inputSha256": "95714f067b41940d13aa33bf69a35812c5510f2b8786d80b234a9aa91c03684e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 3 para 1, 1° also disregards communications made during a director's exemption (case 2) when determining whether a communication is the first; the condition mentions only the 24-month look-back.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Add 'nor communications made under case 2' to case 1."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4898a6b9595ce88a1bdb7642",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b28b09a7b7649dae4b80ae2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6dd9e315468013acf0b11661",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Versions of the royal decree of 14 November 2011 after the Justel update of 20 July 2016"
+      ],
+      "attestation": {
+        "propositionSha256": "95714f067b41940d13aa33bf69a35812c5510f2b8786d80b234a9aa91c03684e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A PC 124 construction employer that suspends manual workers' contracts under arts. 49-51 of the Act of 3 July 1978 is within the scope of these provisions and this RVA guidance.",
+        "blind": true
+      },
+      "notes": "Art. 3 read in full; the three cases, the content requirement and fax equivalence are correct; RVA page E53 correctly labelled as guidance."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.5,
+      "detail": "run once by the orchestrator at 2c34eac2223138238beb5168c694bb3c7e12ad1a for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 5.7,
+      "detail": "run once by the orchestrator at 2c34eac2223138238beb5168c694bb3c7e12ad1a for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 32
+  }
+}

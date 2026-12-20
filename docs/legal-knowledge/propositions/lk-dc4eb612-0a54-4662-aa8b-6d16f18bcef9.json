@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-dc4eb612-0a54-4662-aa8b-6d16f18bcef9",
   "kind": "obligation",
   "title": "Public works, direction and control (royal decree of 14 January 2013, art. 75, with the Report to the King): the contracting authority controls the works through service orders and official reports, notified to the contractor by registered or equivalent dated electronic sending or by a document whose receipt the contractor acknowledges; the contractor directs and supervises the works personally or appoints a representative, communicates the scope of the representative's mandate in writing against a receipt, and the authority may at any time have the representative replaced",
@@ -104,6 +104,7 @@
     "Source: Justel consolidated Dutch text of the royal decree of 14 January 2013 on the general execution rules of public procurement contracts, with the Report to the King and Council of State opinion 51.586/1/V of 2 August 2012 appended (Justel note: text updated to 16 September 2024; amendments in force on 1 January 2025 are shown). The Report to the King explains the 2013 draft and is not itself law; where it differs from the operative article as later amended, the operative article is followed here. Force on 9 December 2026 and later amendments were not verified.",
     "Applies only to public contracts within the decree's scope (art. 5: not to contracts estimated below EUR 30,000, unless the contract documents make it applicable under art. 6 § 5; art. 6 lists exclusions). Under art. 9 § 4 the contract documents may derogate from art. 75 only in duly justified cases where the special requirements of the contract make it necessary. Private works for private clients are outside it. The contract documents of a specific tender must be read for the applicable rules. Arts. 5, 6 and 9 were read for this review.",
     "For Flie: a public-works site could record the contractor's named site representative and keep received service orders and reports as documents with their notification date; only the office should manage them.",
+    "LR5 improvement 2026-12-16: split into lk-c1b21b15-31e8-4082-8b21-03fa6ad17d6e (art. 75 § 1 control and notification) and lk-2463a1e0-a412-4e70-8804-6de6088639b0 (art. 75 § 2 direction and representative, replacement right as an entitlement) after two blind Opus initial reviews (run-lr5-opus-w10-017c-a and -b, package lp-017ce9faa8b3b0a3979222b6) found the record compound; the Report remarks are now explanatory only. The original text is kept for history and must not be used.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -114,14 +115,13 @@
       "report": "docs/legal-knowledge/research-results/p1-071-075-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-600e2dda-9c52-4d23-9743-554e20fddcca",
-    "propositionSha256": "2f04fbb78bd72a091f0932a1ec25d11ce55f5cb6ea403e75df7f9b0fd3f33a1c",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: art. 75 §§ 1 and 2 and the Report to the King on it were read in full with arts. 5, 6 and 9 of the decree; control by service orders and reports, their notification, the contractor's direction or representative and the replacement are each quoted. It applies to a construction company carrying out public works."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining art. 75 § 1 (control by the authority and notification modes, framed as a condition) and § 2 (contractor directs the works or appoints a representative), with the authority's replacement right and a Report remark framed as an exception; two blind Opus initial reviews (run-lr5-opus-w10-017c-a and -b, package lp-017ce9faa8b3b0a3979222b6), 16 December 2026. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-c1b21b15-31e8-4082-8b21-03fa6ad17d6e",
+      "lk-2463a1e0-a412-4e70-8804-6de6088639b0"
+    ]
   }
 }

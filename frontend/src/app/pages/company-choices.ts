@@ -27,7 +27,16 @@ export type ChoiceCard =
   | 'withholding'
   | 'invoiceArchive'
   | 'workerInvoiceFields'
-  | 'workerScreens';
+  | 'workerScreens'
+  | 'economicNotice';
+/**
+ * Which count of "vier werkdagen" the company applies to the notice of a full economic-unemployment
+ * suspension (ADR 0064 amendment): unknown (null) by default, as no legal instrument defines it.
+ */
+export type EconomicNoticeCount = 'rva-e21' | 'weekdays';
+/** On whose advice, as a kind of adviser; never a person's name. */
+export type ChoiceAdvice = 'social-secretariat' | 'accountant' | 'lawyer' | 'other';
+const ADVICES: readonly ChoiceAdvice[] = ['social-secretariat', 'accountant', 'lawyer', 'other'];
 
 /** The six choices of what a worker's phone shows, in page order; each off by default. */
 export const WORKER_SCREEN_FIELDS = [
@@ -78,6 +87,9 @@ export interface CompanyChoices {
   readonly workerTrips?: boolean;
   readonly workerMaterials?: boolean;
   readonly workerSignature?: boolean;
+  /** The company's own notice count, or null (unknown); absent from an older server. */
+  readonly economicNoticeCount?: EconomicNoticeCount | null;
+  readonly economicNoticeAdvice?: ChoiceAdvice | null;
   readonly changes: Readonly<Record<ChoiceCard, ChoiceChange | null>>;
   readonly version: number;
 }
@@ -105,6 +117,12 @@ const ARCHIVE: readonly Option<boolean>[] = [
   { value: true, label: 'choices.archive.on', isDefault: false },
 ];
 /** A worker's screens stay simple unless the company asks for more (decision of 6 December 2026). */
+/** No legal instrument says which days count: unknown until the company records its own count. */
+const NOTICE_COUNT: readonly Option<EconomicNoticeCount | null>[] = [
+  { value: null, label: 'choices.economic.unknown', isDefault: true },
+  { value: 'rva-e21', label: 'choices.economic.rva-e21', isDefault: false },
+  { value: 'weekdays', label: 'choices.economic.weekdays', isDefault: false },
+];
 const WORKER_FIELDS: readonly Option<boolean>[] = [
   { value: false, label: 'choices.workerFields.off', isDefault: true },
   { value: true, label: 'choices.workerFields.on', isDefault: false },
@@ -396,6 +414,58 @@ const WORKER_FIELDS: readonly Option<boolean>[] = [
             <p class="muted small" data-changed>{{ changed('workerScreens') }}</p>
           </section>
 
+          <section class="card" aria-labelledby="choice-economic">
+            <h2 id="choice-economic">{{ i18n.t('choices.economic.title') }}</h2>
+            <fieldset>
+              <legend class="field-label">{{ i18n.t('choices.economic.question') }}</legend>
+              @for (option of noticeCount; track option.value) {
+                <label class="choice">
+                  <input
+                    type="radio"
+                    name="economicNoticeCount"
+                    [value]="option.value ?? 'unknown'"
+                    [checked]="draftNoticeCount() === option.value"
+                    (change)="draftNoticeCount.set(option.value)"
+                  />
+                  <span
+                    >{{ i18n.t(option.label) }}
+                    @if (option.isDefault) {
+                      <span class="badge">{{ i18n.t('choices.default') }}</span>
+                    }
+                  </span>
+                </label>
+              }
+            </fieldset>
+            @if (draftNoticeCount() !== null) {
+              <div class="field">
+                <label class="field-label" for="economic-advice">{{
+                  i18n.t('choices.economic.advice')
+                }}</label>
+                <select id="economic-advice" (change)="setAdvice($any($event.target).value)">
+                  <option value="" [selected]="draftNoticeAdvice() === null">
+                    {{ i18n.t('choices.economic.advice.none') }}
+                  </option>
+                  @for (advice of advices; track advice) {
+                    <option [value]="advice" [selected]="draftNoticeAdvice() === advice">
+                      {{ i18n.t(adviceLabel(advice)) }}
+                    </option>
+                  }
+                </select>
+              </div>
+              <p class="notice small" role="note">{{ i18n.t('choices.economic.own') }}</p>
+            }
+            <dl>
+              <dt>{{ i18n.t('choices.law') }}</dt>
+              <dd>{{ i18n.t('choices.economic.law') }}</dd>
+              <dt>{{ i18n.t('choices.who') }}</dt>
+              <dd>{{ i18n.t('choices.economic.who') }}</dd>
+            </dl>
+            <p>
+              <a routerLink="/plan/economic-unemployment">{{ i18n.t('choices.economic.link') }}</a>
+            </p>
+            <p class="muted small" data-changed>{{ changed('economicNotice') }}</p>
+          </section>
+
           <section class="card" aria-labelledby="choice-receipts">
             <h2 id="choice-receipts">{{ i18n.t('choices.receipts.title') }}</h2>
             <p>{{ i18n.t('choices.receipts.question') }}</p>
@@ -460,6 +530,8 @@ export class CompanyChoicesPage implements OnInit {
   protected readonly archive = ARCHIVE;
   protected readonly workerFields = WORKER_FIELDS;
   protected readonly screenFields = WORKER_SCREEN_FIELDS;
+  protected readonly noticeCount = NOTICE_COUNT;
+  protected readonly advices = ADVICES;
 
   protected readonly stored = signal<CompanyChoices | null>(null);
   protected readonly draftCounting = signal<SubcontractorCounting>('every-level');
@@ -469,6 +541,8 @@ export class CompanyChoicesPage implements OnInit {
   protected readonly draftArchive = signal(false);
   protected readonly draftWorkerFields = signal(false);
   protected readonly draftScreens = signal<WorkerScreenValues>(NO_SCREENS);
+  protected readonly draftNoticeCount = signal<EconomicNoticeCount | null>(null);
+  protected readonly draftNoticeAdvice = signal<ChoiceAdvice | null>(null);
   protected readonly receiptYears = signal<number | null>(null);
   protected readonly payrollChoice = signal<AgencyPayrollChoice | null>(null);
   /** What the next nightly run would delete with each number of years (administrators only). */
@@ -522,6 +596,14 @@ export class CompanyChoicesPage implements OnInit {
     return `payrollSettings.choice.${choice}`;
   }
 
+  protected adviceLabel(advice: ChoiceAdvice): MessageKey {
+    return `choices.economic.advice.${advice}`;
+  }
+
+  protected setAdvice(value: string): void {
+    this.draftNoticeAdvice.set(ADVICES.find((advice) => advice === value) ?? null);
+  }
+
   protected screenLabel(field: WorkerScreenField): MessageKey {
     return SCREEN_LABELS[field];
   }
@@ -532,6 +614,7 @@ export class CompanyChoicesPage implements OnInit {
 
   /** When a card last changed and by whom, or that it still has its default. */
   protected changed(card: ChoiceCard): string {
+    // `?? null` also covers a card an older server does not send yet.
     const change = this.stored()?.changes[card] ?? null;
     if (change === null) return this.i18n.t('choices.neverChanged');
     const when = new Intl.DateTimeFormat(this.i18n.locale(), {
@@ -556,6 +639,8 @@ export class CompanyChoicesPage implements OnInit {
         WORKER_SCREEN_FIELDS.map((field) => [field, choices[field] === true]),
       ) as WorkerScreenValues,
     );
+    this.draftNoticeCount.set(choices.economicNoticeCount ?? null);
+    this.draftNoticeAdvice.set(choices.economicNoticeAdvice ?? null);
   }
 
   private text(error: unknown): string {
@@ -585,6 +670,8 @@ export class CompanyChoicesPage implements OnInit {
           invoiceArchive: this.draftArchive(),
           workerInvoiceFields: this.draftWorkerFields(),
           ...this.draftScreens(),
+          economicNoticeCount: this.draftNoticeCount(),
+          economicNoticeAdvice: this.draftNoticeCount() === null ? null : this.draftNoticeAdvice(),
           version: current.version,
         }),
       );

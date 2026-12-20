@@ -14,7 +14,7 @@
       "versionId": "",
       "versionStart": "",
       "versionEnd": "",
-      "quote": "de downstreamgebruiker gebruikt in totaal minder dan 1 ton van de stof als zodanig of in een of meer"
+      "quote": "de downstreamgebruiker gebruikt in totaal minder dan 1 ton van de stof als zodanig of in een of meer ►M3 mengsels ◄ per jaar"
     },
     {
       "id": "e2",
@@ -35,6 +35,46 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Deze informatie wordt opgenomen in de door hem opgestelde veiligheidsinformatiebladen."
+    },
+    {
+      "id": "e4",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-f4a2eef3daa1605daeeef493",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Binnen twaalf maanden na ontvangst van een registratienummer dat hun door hun leveranciers in een veiligheidsinformatieblad wordt meegedeeld, moeten de downstreamgebruikers aan de voorschriften van artikel 37 voldoen."
+    },
+    {
+      "id": "e5",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-a7ea385996f766e3e8ff88ef",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De bepalingen van de titels II, V, VI en VII zijn niet van toepassing voor zover een stof wordt gebruikt:"
+    },
+    {
+      "id": "e6",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-21c708815638de2519f21b00",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Vrijgesteld van de titels II, V en VI zijn:"
+    },
+    {
+      "id": "e7",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-b1dde55bfca38f7c8047a24c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "die zijn geregistreerd overeenkomstig titel II en die in de Gemeenschap worden teruggewonnen indien:"
     }
   ],
   "actor": {
@@ -47,16 +87,31 @@
   },
   "conditions": [
     {
-      "text": "The downstream user does not prepare a chemical safety report pursuant to Article 37(4)(c), which refers to total use of less than one tonne of the substance per year, on its own or in one or more mixtures.",
-      "evidenceIds": ["e1", "e2", "e3"]
+      "text": "The downstream user does not prepare a chemical safety report pursuant to Article 37(4)(c), which applies where the downstream user uses in total less than one tonne of the substance per year, on its own or in one or more mixtures.",
+      "evidenceIds": ["e1", "e2"]
     }
   ],
-  "exceptions": [],
-  "timing": [],
+  "exceptions": [
+    {
+      "text": "Article 2(5): Title V (downstream users, which contains Article 37) does not apply to the extent that a substance is used in medicinal products for human or veterinary use or in food or feedingstuffs within the instruments that paragraph lists; such uses are not typical of a construction company.",
+      "evidenceIds": ["e5"]
+    },
+    {
+      "text": "Article 2(7): substances listed in Annex IV or covered by Annex V, and registered substances that are re-imported or recovered under the conditions of Article 2(7)(c) and (d), are exempt from Title V, which contains Article 37. The annexes themselves are not restated here.",
+      "evidenceIds": ["e6", "e7"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "Article 39(1): downstream users must comply with Article 37 within twelve months of receiving a registration number communicated by their suppliers in a safety data sheet.",
+      "evidenceIds": ["e4"]
+    }
+  ],
   "quantities": [],
   "limitations": [
-    "Article 37(4)(c) is a chemical safety report exemption, not an exemption from workplace risk management. It is relevant when a report would otherwise be required under Article 37(4), such as use outside a communicated exposure scenario or use advised against by the supplier. Use within the communicated scenario does not by itself trigger reliance on this exemption. Read Article 38(1)(b) and 38(5): the per-use reporting exemption does not apply when relying on Article 37(4)(c). Article 39 sets separate deadlines. Do not infer a duty to issue an SDS solely from Article 37(6). The annual period in Article 37(4)(c) requires full passage context beyond the truncated quotation.",
+    "Article 37(4)(c) is a chemical safety report exemption, not an exemption from workplace risk management. It is relevant when a report would otherwise be required under Article 37(4), such as use outside a communicated exposure scenario or use advised against by the supplier. Use within the communicated scenario does not by itself trigger reliance on this exemption. Read Article 38(1)(b) and 38(5): the per-use reporting exemption does not apply when relying on Article 37(4)(c). Article 39 sets separate deadlines. Do not infer a duty to issue an SDS solely from Article 37(6). The annual period of Article 37(4)(c) is quoted in full in e1.",
     "Multilingual finding: the archived Dutch Article 37(6) quotation e3 does not express a necessity qualifier, while the English consolidation of 22 June 2026 expressly qualifies SDS inclusion with necessity and the French consolidation of 1 January 2020 uses an equivalent qualifier. The core assessment/risk-control duty is shared; whether SDS inclusion is unconditional remains unresolved. Do not automate this disputed secondary claim. Verify authentic Official Journal wording and corrigenda before acceptance. Sources: https://eur-lex.europa.eu/eli/reg/2006/1907/2026-06-22/eng and https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX%3A02006R1907-20200101 (Article 37(6)).",
+    "LR5 improvement 2026-12-16: quotation e1 now runs to 'per jaar' (Article 37(4)(c) in full) and the stale note that the annual period needed further context was removed (initial review run-lr5-opus-w15-9e77-a f1; GPT-6.2 chatgpt-p1007-20261214-2110 f1). Added from the archived consolidation: the Article 39(1) twelve-month compliance period (e4) the Article 2(5) exclusion of Title V for substances used in medicinal products and food or feed (e5) and the Article 2(7) exemption from Title V (e6). The disputed SDS qualifier of Article 37(6) stays a separate, unresolved point in the next limitation; the authentic Official Journal texts and corrigenda remain unread.",
     "Draft from archived Dutch REACH consolidation of 22 June 2026. Current applicability and authentic publication not independently checked. No executable rule."
   ],
   "priority": {
@@ -68,8 +123,8 @@
     "status": "PARTIAL",
     "jurisdiction": "EU",
     "actors": ["downstream user"],
-    "evidenceIds": ["e1", "e2", "e3"],
-    "limits": "Article 37(4)(c) is a chemical safety report exemption, not an exemption from workplace risk management. It is relevant when a report would otherwise be required under Article 37(4), such as use outside a communicated exposure scenario or use advised against by the supplier. Use within the communicated scenario does not by itself trigger reliance on this exemption. Read Article 38(1)(b) and 38(5): the per-use reporting exemption does not apply when relying on Article 37(4)(c). Article 39 sets separate deadlines. Do not infer a duty to issue an SDS solely from Article 37(6). The annual period in Article 37(4)(c) requires full passage context beyond the truncated quotation."
+    "evidenceIds": ["e1", "e2", "e3", "e5", "e6"],
+    "limits": "Article 37(4)(c) is a chemical safety report exemption, not an exemption from workplace risk management. It is relevant when a report would otherwise be required under Article 37(4), such as use outside a communicated exposure scenario or use advised against by the supplier. Use within the communicated scenario does not by itself trigger reliance on this exemption. Read Article 38(1)(b) and 38(5): the per-use reporting exemption does not apply when relying on Article 37(4)(c). Article 39 sets separate deadlines. Do not infer a duty to issue an SDS solely from Article 37(6). The annual period of Article 37(4)(c) is quoted in full in e1."
   },
   "review": null
 }

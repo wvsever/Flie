@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-bf11d1e8-488c-4681-af12-16e987d768f6",
   "kind": "obligation",
   "title": "Joint and several debtors (Civil Code arts. 5.161 and 5.164): the creditor may claim the whole debt, including damages for attributable non-performance, from any joint and several debtor until fully paid, and payment by one frees the others to that extent; between themselves the debt is split equally unless law, contract or circumstances justify another split, a debtor who paid more than its share has recourse pro rata, and the duty to repair damage from attributable non-performance rests only on those to whom it is attributable",
@@ -118,7 +118,8 @@
     "9 December 2026 follow-up: under art. 64 of the Act of 28 April 2022 (in force 1 January 2023), Book 5 governs legal acts and facts after that date, but unless the parties agreed otherwise the old Civil Code still governs the future effects of earlier acts and facts, and later acts and facts concerning an obligation that arose from them (lk-b2febcb4-a032-45aa-ba3f-f40f8833e73d).",
     "When joint and several liability arises (by law, such as the statutory joint liability for social and tax debts in construction, or by contract) is outside these articles; Art. 5.164 § 1 third paragraph (a debt that concerns only one co-debtor is borne wholly by that debtor, the others counting as its sureties), § 2 second paragraph (no recourse against a co-debtor who has a personal defence against the creditor) and § 3 (insolvency of a co-debtor) limit the equal split and the recourse; they were read but are not part of the claims.",
     "For Flie: Flie does not decide liability. At most the office can record, per site or contract, that a party is jointly and severally liable and which share it bears, as the company's own data.",
-    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
+    "LR5 improvement 2026-12-16 (Opus): Compound record joining the creditor-debtor effects of joint and several liability (art. 5.161) and contribution and recourse between co-debtors (art. 5.164), without the art. 5.164 qualifications; two blind Opus initial reviews (run-lr5-opus-w8-dd99-a and -b, package lp-dd99fb59434685f02b2b3c8b) found it compound. Split into lk-d51f45ca-7710-4697-b5ee-d30ccab86bf8, lk-f49f8dcf-54de-43c3-b437-0e9128b8b2b0, one rule each. This record is kept unchanged as history and should no longer be relied on."
   ],
   "secondOpinions": [
     {
@@ -128,14 +129,13 @@
       "report": "docs/legal-knowledge/research-results/p1-071-075-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-600e2dda-9c52-4d23-9743-554e20fddcca",
-    "propositionSha256": "0126ed0fff5b9b5769053a34c575e4b9d3178578f4645c25173e9b8857b31ef0",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: arts. 5.161 and 5.164 of Civil Code Book 5 were read in full and every claim has a quote that says it; the limitation now names the paragraphs of art. 5.164 that limit the equal split and the recourse. It applies to a construction company bound jointly and severally with another party by law or contract."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the creditor-debtor effects of joint and several liability (art. 5.161) and contribution and recourse between co-debtors (art. 5.164), without the art. 5.164 qualifications; two blind Opus initial reviews (run-lr5-opus-w8-dd99-a and -b, package lp-dd99fb59434685f02b2b3c8b) asked for a split. Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-d51f45ca-7710-4697-b5ee-d30ccab86bf8",
+      "lk-f49f8dcf-54de-43c3-b437-0e9128b8b2b0"
+    ]
   }
 }

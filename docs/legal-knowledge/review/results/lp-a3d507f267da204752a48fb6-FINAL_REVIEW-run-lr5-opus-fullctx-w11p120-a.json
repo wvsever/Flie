@@ -1,0 +1,655 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-a3d507f267da204752a48fb6",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w11p120-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "ed14d9ef19cbfdb3c889327ac28ee228ec2e09e1",
+  "startedAt": "2026-12-15T21:25:47Z",
+  "completedAt": "2026-12-15T21:27:45Z",
+  "assigned": [
+    "lk-d8af65ba-abd8-488a-a836-92173f22648a",
+    "lk-ea5cea5f-95d7-4333-8c60-11acd4743d89",
+    "lk-ed1a7b40-1029-4e8b-ab91-8960e6f431c5",
+    "lk-f9f373e8-83ab-4e9a-8d0a-ae7d76eb6d33",
+    "lk-1e726090-8493-47b8-870d-a33168998cd6",
+    "lk-267340fe-3146-4f8f-91cf-41c97bdad85f",
+    "lk-33c9a0cc-fc6f-4abf-8b9c-419fcadb458a",
+    "lk-3dcb2224-a729-4056-852f-fdc1c60917f0",
+    "lk-6c89c928-accb-4fef-8f1e-c7f42facb0a5",
+    "lk-7368c528-355c-4fa9-8f98-f4a73e8753d5"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-d8af65ba-abd8-488a-a836-92173f22648a",
+      "inputSha256": "8d1dda76f26575b16446b545266abf51cde2eae67ff074b2aac52086143cdeef",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-dde65a1ad62c83b30afffae9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be5f0ccb31b15b8d34897b36",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74e9e8b777383a4e838dd80f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8d1dda76f26575b16446b545266abf51cde2eae67ff074b2aac52086143cdeef",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian federal social legislation that applies to employers, including PC 124 construction employers and contractors of works within art. 30bis.",
+        "blind": true
+      },
+      "notes": "Art. 150 verified verbatim; arts. 173/175 references and neighbouring art. 149 change nothing. No amendment marker on art. 150."
+    },
+    {
+      "propositionId": "lk-ea5cea5f-95d7-4333-8c60-11acd4743d89",
+      "inputSha256": "6f29f8c579d3b1f9a1402a77b0c852d12b6a054ac136771c9212149ee3d25291",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. 138 punishes the employer who acts 'in strijd met de arbeidswet van 16 maart 1971'; the action text drops this qualifier and reads as if any work beyond eight hours a day or 40 hours a week is punishable. The Labour Act itself contains the permitted derogations (and its own scope exclusions); 2° confirms that the law allows the limits to be exceeded in some cases. The limitation partly covers this, so it is not material, but the action should carry the qualifier.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Action: 'Is punished with a level 2 sanction for, contrary to the Labour Act of 16 March 1971, having a worker or young worker work more than eight hours a day or 40 hours a week, ...'. Optionally note that arts. 162 and 177 raise their own sanctions to level 4 where two or more art. 138 infringements concur.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-14a03fda7d9a74a4cb1b8277",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c63ce8e5dfff20fd10536aa3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1dfb05b9d6901aeac6ccbb7a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6f29f8c579d3b1f9a1402a77b0c852d12b6a054ac136771c9212149ee3d25291",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian federal social legislation that applies to employers, including PC 124 construction employers and contractors of works within art. 30bis.",
+        "blind": true
+      },
+      "notes": "Art. 138 verified; one MINOR: the 'contrary to the Labour Act' qualifier is missing from the action. Arts. 162/177 only use art. 138 as a concurrence trigger."
+    },
+    {
+      "propositionId": "lk-ed1a7b40-1029-4e8b-ab91-8960e6f431c5",
+      "inputSha256": "834bc2e04aabf1d8292a86bbaed59efc1dbbf6d0abbddec98c17c063bb444212",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "The level 2 amounts quoted (criminal fine EUR 400-4,000, administrative fine EUR 200-2,000) are those of art. 101 as wholly replaced by the Act of 16 March 2026, art. 21, in force 1 September 2026 (footnote (1) in p-a82d57cfa4ba78d7371d4f6a). For offences committed before that date the earlier art. 101 amounts apply. The record gives no date for these amounts.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e8", "e9"],
+          "proposedCorrection": "Add to the quantity: 'as replaced by the Act of 16 March 2026, art. 21, in force 1 September 2026; earlier offences fall under the previous wording of art. 101, not read here.'",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f4655a331c9706d5497f381e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f3cf7a65a691c3402f999da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23188aa46b3355190fdeb038",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c9274340d5d4490480358f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff956e1f5040ea3564f20762",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a82d57cfa4ba78d7371d4f6a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6db6d9cfe8a30502780155aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6b99715eb9397849c7d7684",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec7a6f5d7af3d6827faa1955",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["previous wording of Social Penal Code art. 101 (before 1 September 2026)"],
+      "attestation": {
+        "propositionSha256": "834bc2e04aabf1d8292a86bbaed59efc1dbbf6d0abbddec98c17c063bb444212",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 156 and royal decree no. 213 apply to employers under the Joint Committee for construction (PC 124) and their manual workers.",
+        "blind": true
+      },
+      "notes": "Art. 156, art. 101 and RD 213 arts. 2-4 verified; open scope question correctly left to the company. MINOR: date of the art. 101 amounts."
+    },
+    {
+      "propositionId": "lk-f9f373e8-83ab-4e9a-8d0a-ae7d76eb6d33",
+      "inputSha256": "d7a453843c67945d817cd394d2c60ddf46921aa864aba9330553c77a5ff463d6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bfd51b3244a2340e25fa920d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb8d0a8245be14c27905fe4f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf8dce8d3ca3b65ff3993dc3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d09310e450ba4290581a0568",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e4c41570ac6046f041091d11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45b78460adf13790589b5532",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5a0e00693e5bd052c361646",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-abe38a8be61fbd4d86700f45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6491765f99fa656867a79d08",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdfc74aed8a9ef8bb04e6e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-67d14e3c31b3838ca624d8df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22000d71dc37426c25c9a543",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9a37c3ad6bc7fee83cbf3104",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1553893e052bafe2ceb0a38a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ef6258063525e675a39eb8c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-92b8b930523e52df4f1b5468",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-210297ba3d8d164ce2471116",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6bb4307c7c4ecf0a7782f2d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b49010060ccb2e281a2222a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de7349e7f22560d539a160b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d86ce5d023ec0adfa04ea80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b02ac756b6b83d0db22bbfa4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-48a6757a7bf9ea857c74271e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9a029ace051d70c3c019f13d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4255500b644771ffd650879f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c51cc8784af1cfa7271db4f7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d7a453843c67945d817cd394d2c60ddf46921aa864aba9330553c77a5ff463d6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian federal social legislation that applies to employers, including PC 124 construction employers and contractors of works within art. 30bis.",
+        "blind": true
+      },
+      "notes": "Art. 201 § 2, the Act of 18 May 2026 arts. 12-13, the Act of 15 January 2018 arts. 20, 23-24 and CEL art. XII.25 § 5 verified; item 12 analysis is cautious and bounded."
+    },
+    {
+      "propositionId": "lk-1e726090-8493-47b8-870d-a33168998cd6",
+      "inputSha256": "1c4cbebc7540a9c3c1c15c776c6bcf194357dfca148bc6855f722365cfe5c40c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0125dda8517bef7f5eef1e8c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a7969b3388c3f41a8071180",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c83819a373acc29f363b15a8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1c4cbebc7540a9c3c1c15c776c6bcf194357dfca148bc6855f722365cfe5c40c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian federal social legislation that applies to employers, including PC 124 construction employers and contractors of works within art. 30bis.",
+        "blind": true
+      },
+      "notes": "Art. 45 and its three exclusions verified against the text."
+    },
+    {
+      "propositionId": "lk-267340fe-3146-4f8f-91cf-41c97bdad85f",
+      "inputSha256": "dc9d81358ce895f0d981eba0557a0223c191587a67ffd609efb423666970fdb5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d256381376ae461ceb970f84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-424476065e5497d5fae724d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1cb965b4c927929995ec5798",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-607c26f11d8a3271ab153e8c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-932230bae82cddc3a1f7442d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af1069c8c6ad47cdba6ebd46",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["royal decree of 9 February 1971 (joint committees)"],
+      "attestation": {
+        "propositionSha256": "dc9d81358ce895f0d981eba0557a0223c191587a67ffd609efb423666970fdb5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian federal social legislation that applies to employers, including PC 124 construction employers and contractors of works within art. 30bis.",
+        "blind": true
+      },
+      "notes": "Art. 30bis § 7 assimilation a)-c) and the 2024 exclusions verified in current and future-law texts (footnotes 14/15)."
+    },
+    {
+      "propositionId": "lk-33c9a0cc-fc6f-4abf-8b9c-419fcadb458a",
+      "inputSha256": "163bc43c7b2a9a0c84a6eed392c5a793de70563436a3a2efa1253ee917bedebe",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-130787ec50606974ba1ea198",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b0f8b548ac55bd3d30918ff5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d97cb2941bb2f5199c4cefb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "163bc43c7b2a9a0c84a6eed392c5a793de70563436a3a2efa1253ee917bedebe",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian federal social legislation that applies to employers, including PC 124 construction employers and contractors of works within art. 30bis.",
+        "blind": true
+      },
+      "notes": "Art. 22 verified; art. 22bis (basis when wages unknown) and the 2026 paragraph on art. 107/1/1 do not change the claim."
+    },
+    {
+      "propositionId": "lk-3dcb2224-a729-4056-852f-fdc1c60917f0",
+      "inputSha256": "e312ae5d6873071cc8783f247e0ad19731a94378ea5749cac49983c081345ff3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d256381376ae461ceb970f84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-424476065e5497d5fae724d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-932230bae82cddc3a1f7442d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af1069c8c6ad47cdba6ebd46",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2cb6eaeb3ed75a7ea7fd01ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50922e6c6af405d324353960",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f180d02a8a4d740c76cd78a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9d1a16d1e12ded46b5395e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1cb965b4c927929995ec5798",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c965ae89185548123f35deb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7092b0b16fc1422e3b900667",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-022b0220d004bc4ce915502a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-247e9e1eca6f3df6fc129252",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2846003fe10ab52a8ea7e457",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-51f7cd8e1176127c7ea6cd78",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e312ae5d6873071cc8783f247e0ad19731a94378ea5749cac49983c081345ff3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian federal social legislation that applies to employers, including PC 124 construction employers and contractors of works within art. 30bis.",
+        "blind": true
+      },
+      "notes": "§ 8 first paragraph, § 9, § 10 and RD 27 Dec 2007 arts. 29 and 31 (NL and FR) verified; thresholds, safety-notice carve-out and undetermined future-law sentence correctly stated.",
+      "dependencyDigests": {
+        "lk-7368c528-355c-4fa9-8f98-f4a73e8753d5": "c32600bb43d030b6a8a6c26ed33b441d054daab7af15083703665695d408b3a7",
+        "lk-9f3491da-311e-4b14-8f67-4bf316ce87b3": "bfa987dc9b9cf74e3698c160a1ae2309f0d9ee12d212254252eb051598b862f6",
+        "lk-d82a33bc-7b72-448f-a085-2f9567c19907": "43fe1c32267b7ebc57615b87de4f724c214dc092da391161c8c9f9a18298ce35"
+      }
+    },
+    {
+      "propositionId": "lk-6c89c928-accb-4fef-8f1e-c7f42facb0a5",
+      "inputSha256": "f0a37c8aa13507cb741d06a5b6366527c2b45260d91753ae3a5d1088ffd339dc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 30bis, § 10 (p-424476065e5497d5fae724d0 / p-af1069c8c6ad47cdba6ebd46) makes the article inapplicable to a natural-person principal who has the works carried out exclusively for private purposes. The definition of 'opdrachtgever' given here (anyone who orders works for a price) is correct as worded, but without this scope note the record suggests every private homeowner is a principal for chain liability. Sibling records lk-3dcb2224 and lk-7368c528 already carry § 10.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add an exception or limitation citing § 10: the article does not apply to a natural-person principal who has the works carried out exclusively for private purposes; its effect on the contractor's duties is recorded as unknown in lk-3dcb2224-a729-4056-852f-fdc1c60917f0.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c50b6145b1048f05bb01948d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e912ae67d2080c9e4ec2ce1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a964831a4a1f524fc32f8353",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e81f493b150b2b7a3791242",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-424476065e5497d5fae724d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1cb965b4c927929995ec5798",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6ff24808159ae86777dbf21",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8899f3390ee9a107ba7d658a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-607c26f11d8a3271ab153e8c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["VAT Code art. 19, § 2"],
+      "attestation": {
+        "propositionSha256": "f0a37c8aa13507cb741d06a5b6366527c2b45260d91753ae3a5d1088ffd339dc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian federal social legislation that applies to employers, including PC 124 construction employers and contractors of works within art. 30bis.",
+        "blind": true
+      },
+      "notes": "§ 1 definitions verified in current and future-law texts. MINOR: § 10 private-principal exclusion not mentioned."
+    },
+    {
+      "propositionId": "lk-7368c528-355c-4fa9-8f98-f4a73e8753d5",
+      "inputSha256": "c32600bb43d030b6a8a6c26ed33b441d054daab7af15083703665695d408b3a7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d256381376ae461ceb970f84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-424476065e5497d5fae724d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50922e6c6af405d324353960",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f180d02a8a4d740c76cd78a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9d1a16d1e12ded46b5395e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1cb965b4c927929995ec5798",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c965ae89185548123f35deb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7092b0b16fc1422e3b900667",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-022b0220d004bc4ce915502a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c32600bb43d030b6a8a6c26ed33b441d054daab7af15083703665695d408b3a7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian federal social legislation that applies to employers, including PC 124 construction employers and contractors of works within art. 30bis.",
+        "blind": true
+      },
+      "notes": "§ 8 second paragraph verified; relief, § 10 and RD art. 31 uncertainty correctly bounded as unknown.",
+      "dependencyDigests": {
+        "lk-d82a33bc-7b72-448f-a085-2f9567c19907": "43fe1c32267b7ebc57615b87de4f724c214dc092da391161c8c9f9a18298ce35",
+        "lk-f33dfd11-6b4d-457b-886c-d28f27dd2a04": "f80d6df0caa54bf60d6dda99b5948fb22b68aa58763f468d8a7f9caaf10037bf"
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 11.3,
+      "detail": "run once by the orchestrator at a6d52c5bf69a8b0c0463882ee6fa5b6af6b98cfc for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.2,
+      "detail": "run once by the orchestrator at a6d52c5bf69a8b0c0463882ee6fa5b6af6b98cfc for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 26
+  }
+}

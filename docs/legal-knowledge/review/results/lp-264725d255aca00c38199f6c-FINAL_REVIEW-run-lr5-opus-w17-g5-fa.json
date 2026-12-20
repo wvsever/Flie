@@ -1,0 +1,257 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-264725d255aca00c38199f6c",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w17-g5-fa",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "899608ccdc4fdd26ec2c1e21848b18b59057de7c",
+  "startedAt": "2026-12-16T16:01:55Z",
+  "completedAt": "2026-12-16T16:04:42Z",
+  "assigned": [
+    "lk-0cbb4de1-3aa6-4587-ae79-2a30bc886502",
+    "lk-5c3eb7bc-d2bb-42f8-ba4f-0ec6f216e7a9",
+    "lk-bade3536-61e5-46c2-adce-1a0866dab9c0",
+    "lk-fe42950a-a033-4972-a2bf-87fee35d18c0"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0cbb4de1-3aa6-4587-ae79-2a30bc886502",
+      "inputSha256": "51322e9f0455c17b5e363ec7193ea805b28d00125a19f1977f47921af94c13ac",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bcb362d4612071d6ae150623",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d20fa8782c8bd5c6a173584",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91b257234afbfd0f06fd8b1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bacf8683910d5749eca62bf4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-3822e406-7c93-48de-b95e-4255060ffcd3": "05608340bbaba492fa511fe6031dd99479a9907d7cb52e0f481bd99c79e7258a"
+      },
+      "unreadSources": [
+        "Flemish decree of 17 May 2024 amending the Soil Decree (not archived; its arts. 5 and 9 commence with art. 22 of the government decree of 16 October 2026 under that decree's art. 68, and their content is unread)"
+      ],
+      "attestation": {
+        "propositionSha256": "51322e9f0455c17b5e363ec7193ea805b28d00125a19f1977f47921af94c13ac",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Soil Decree art. 27 decides whether the historical or new regime applies to mixed contamination on any Flemish land, including a construction company's own sites or worksites where it is operator, user or owner.",
+        "blind": true
+      },
+      "notes": "Checked against archived Codex JSON: art. 27 version 1248593 (from 2015-01-01; only open version), future version 1429113 (start 3000-01-01, DateToBeDeterminedByFlemishGovernment) drops only the appeal sentence in § 1 and keeps § 2 identical; art. 2, 8° version 1505113. Both branches, the 29/28 October 1995 boundary and the equality-to-historical rule match the text; place in Title III, ch. III, section III confirmed. Dependency digest recomputed with legal-review.py proposition_digest and matches. The decree of 16 October 2026 (government decree) does not amend the Soil Decree; its art. 68 commences arts. 5 and 9 of the unarchived decree of 17 May 2024, whose targets are unknown (no Codex version of art. 27 or art. 2 starting in December 2026 is archived)."
+    },
+    {
+      "propositionId": "lk-5c3eb7bc-d2bb-42f8-ba4f-0ec6f216e7a9",
+      "inputSha256": "e1f6687371424863b05910252375e2a1a8981dfb16689d4d94285294a24dea26",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a37bd0d900424041353bf417",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-987cf6eaa684f45738283d65",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e1f6687371424863b05910252375e2a1a8981dfb16689d4d94285294a24dea26",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that operates a risk installation (for example a depot or fuel storage on the VLAREBO risk list) in Flanders and closes it can receive OVAM's summons and file a reasoned exemption position to which this OVAM decision period applies.",
+        "blind": true
+      },
+      "notes": "VLAREBO art. 152/1 version 1356528 (from 2019-04-01) is the only archived version; Title III, ch. X confirmed in the table of contents. The nine VLAREBO future versions (start 2026-12-06, from the government decree of 16 October 2026) concern arts. 62, 135, 137, 140, 155, 157/1, 157/2, 211 and 212 only, as the record says; art. 22-29 of that decree confirm it. Soil Decree art. 122, § 5, unchanged in future version 1429130. Quotes, actor, 60-day period and the unknown consequence of a late decision are correctly stated."
+    },
+    {
+      "propositionId": "lk-bade3536-61e5-46c2-adce-1a0866dab9c0",
+      "inputSha256": "3b7dc6214ac295fa42ad4afec1ed0ab0270693a52b69ad5d13986925f82338ae",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "The art. 155, § 1, scope of review (full appeal versus marginal review) is listed as a condition, but it governs how the Flemish Government reviews the appeal, not a prerequisite for lodging it; the record otherwise stays one appeal procedure with one actor and one trigger.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6"],
+          "proposedCorrection": "Move the art. 155, § 1, scope-of-review text from conditions to limitations (or a separate record), keeping its evidence, so conditions hold only the lodging requirements of arts. 153 and 154, § 1.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fee08f0fb91634344777a0e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79fe547ed71c75817acf51e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e354834b6aef262b42c395a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee692fe745af6021a41f48ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9be3b495b3658523159c337e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13e51997d1c93dcd4f24d7c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b3e197738f65128461ebd22",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-77e160a1c0cd4549bcb8e9b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a237270a7b9f6297d0ff84d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aeb9447882a808f53b660a05",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-5c3eb7bc-d2bb-42f8-ba4f-0ec6f216e7a9": "e1f6687371424863b05910252375e2a1a8981dfb16689d4d94285294a24dea26"
+      },
+      "unreadSources": [
+        "Flemish decree of 17 May 2024 amending the Soil Decree (not archived; its arts. 5 and 9 commence with art. 22 of the government decree of 16 October 2026 under that decree's art. 68, and their content is unread)",
+        "Earlier versions of Soil Decree arts. 154 and 155 (before 20 August 2026) and the act that introduced versions 1548629 and 1548630 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "3b7dc6214ac295fa42ad4afec1ed0ab0270693a52b69ad5d13986925f82338ae",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company operating a closed risk installation in Flanders, or another interested party, can appeal OVAM's summons or exemption decision under art. 122, § 6.",
+        "blind": true
+      },
+      "notes": "Verified in Codex JSON: art. 122 version 1319827 § 6 and future version 1429130 (§ 6 '....', § 5 unchanged, start 3000-01-01); art. 153 version 1124492; arts. 154 and 155 versions 1548629/1548630 from 2026-08-20 are the only archived current versions, future versions 1429133-1429135 read '...'; art. 4 version 1329939. Title III ch. X and ch. XV section II confirmed. Form, 30-day term, inadmissibility, non-suspensive effect, art. 146-152 carve-out and full/marginal review match the text. Dependency digest recomputed and matches."
+    },
+    {
+      "propositionId": "lk-fe42950a-a033-4972-a2bf-87fee35d18c0",
+      "inputSha256": "8878bde8ed23cd2179e62b42869a7c1d3317b948671f3d05fa6a6704c01ab8bf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e50149cf17823eb94175777e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0cd6e0f9ce2f1ef2ee74479a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b3997170ee9cfef5e708127",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-219013ce0d38d0a56b7e895d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-076afcae3964e32dd8156f0e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0dfbed23beb1fdb6b44613b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2bd4eaeb9b52bfb1552de0d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-947aa2e237806c240ebe27e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9781992a08b361cbe2e1c2c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-31a7c23e2c6b78c388223247",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f827bd794bd26d7d207b97fa",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial standard procedure for the receiving-land study and the codes of good practice for cadastral work zones and zones for on-site use (VLAREBO arts. 163, 164, 166, 167, 181, § 1; not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "8878bde8ed23cd2179e62b42869a7c1d3317b948671f3d05fa6a6704c01ab8bf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Earth moving on Flemish construction sites routinely uses supplied soil materials as soil; the owner, operator or user of the receiving land who orders that use, often with the contractor's involvement, bears this study duty.",
+        "blind": true
+      },
+      "notes": "Checked VLAREBO Title III ch. XIII in the archived Codex JSON: art. 181 version 1526758 (from 2025-06-02), arts. 178/179 versions 1356551/1356552, art. 161 version 1356532, arts. 164/167 versions 1356535/1356538, art. 163 version 1494948, art. 166 version 1356537; art. 177 has the two open versions the record mentions. No future version of these articles; the 16 October 2026 decree (arts. 22-29) does not touch them. Exceptions for arts. 164 and 167 correctly derogate from art. 161, § 2 (and 162) and are stated as inference where the study's absence follows. Art. 173 exemptions concern the technical report and soil-movement documents, not the study, and do not change this rule."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.5,
+      "detail": "run once by the orchestrator at 656feb3eba48b5546f374bf5d069892d0924e634 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.5,
+      "detail": "run once by the orchestrator at 656feb3eba48b5546f374bf5d069892d0924e634 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 38
+  }
+}

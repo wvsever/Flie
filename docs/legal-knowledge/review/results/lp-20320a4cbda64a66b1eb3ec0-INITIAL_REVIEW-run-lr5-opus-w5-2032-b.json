@@ -1,0 +1,685 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-20320a4cbda64a66b1eb3ec0",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w5-2032-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "406361ec2ca900b30289fa3c43c186668127a4a4",
+  "startedAt": "2026-12-15T21:08:01Z",
+  "completedAt": "2026-12-15T21:11:18Z",
+  "assigned": [
+    "lk-d947128d-aa98-48b0-a707-7a8e5093c464",
+    "lk-d98c21bf-4dad-4f4e-a0df-5a19e9e68f49",
+    "lk-d9b41498-aa06-4f37-8ef4-eab575e7c804",
+    "lk-de868649-83c3-4e2d-a304-72bbb714022f",
+    "lk-def01fda-50d5-4f5b-a464-679b5a9b819b",
+    "lk-df14dedc-74e2-4f51-b5ba-a788c28bc09e",
+    "lk-e15ff631-ff39-4f9f-9389-8932cf0e33f5",
+    "lk-e27e32ef-d8a4-48d7-ad97-669173a34162",
+    "lk-e91e482f-325a-43d5-91c4-1da287dbf718",
+    "lk-e93bac25-ee41-4fca-823f-d263d14c4fde"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-d947128d-aa98-48b0-a707-7a8e5093c464",
+      "inputSha256": "e23418a5d7b4f04c4ad040cad238730e8dcf2bf861bd4a0e9a9f620cd2252b04",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "Art. I.2-27 § 7 places a separate duty on employer, workers and other persons present to apply the measures in force; the record mixes it with the employer's duties (§§ 1, 5, 6: take measures after advice, inform workers and third parties, train). Distinct actors (workers and third parties) and an independently amendable consequence belong in their own record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e10"],
+          "proposedCorrection": "Keep this record for the employer's duties (§§ 1, 5, 6) and create a successor for § 7 (employer, workers and other persons at the workplace must apply the measures in force), with successor edges.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "§ 3 phases 2 and 3 (activation by the employer after advice of the occupational physician, by a sector protocol of the joint committee, or by the competent authority) are not mentioned; only phase 1 for the two-month tail is covered. The presumption in § 5 is a rebuttable presumption, not a condition of the duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e7"],
+          "proposedCorrection": "Add a limitation or condition stating that stricter phase 2 or 3 measures may be activated per § 3 and that the record does not model phases; describe the Generic Guide presumption as a presumption of compliance."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-63ef3bb4b25786522038ba19",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a2ffa2118c7b2dfe71e0d9e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eeba4bf7d2a750aef1e48dd2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99fce003013385e573d49fcf",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 14 August 2021 on administrative police measures during an epidemic emergency: whether an emergency is declared on any date was not checked",
+        "FPS Employment Generic Guide on safe work during an epidemic or pandemic and sector additions (guidance, not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "e23418a5d7b4f04c4ad040cad238730e8dcf2bf861bd4a0e9a9f620cd2252b04",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. I.2-27 applies to every employer under the Code, including Belgian construction employers with off-site work on sites (§ 2, 4°), but only while an epidemic emergency is declared and for two months after.",
+        "blind": true
+      },
+      "notes": "Text, conditions and timing are accurate; the record bundles employer duties with the § 7 duty of workers and other persons present."
+    },
+    {
+      "propositionId": "lk-d98c21bf-4dad-4f4e-a0df-5a19e9e68f49",
+      "inputSha256": "f9ab2424351a776468b84516c3fe38f484e0bc1076ce186f9dcf064462305a93",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record bundles four independently amendable duties from four articles: lifting persons only with dedicated equipment (IV.4-7), suspended loads (IV.4-8), stability of demountable or mobile lifting equipment (IV.4-6) and choice and marking of lifting accessories (IV.4-9). Each has its own trigger and consequence.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e4", "e6", "e7", "e8"],
+          "proposedCorrection": "Split into at least: (a) IV.4-7 lifting persons with its exception; (b) IV.4-8 suspended loads with its procedures fallback; (c) IV.4-6 stability; (d) IV.4-9 accessories. Keep IV.4-5 as the employer-actor basis in each.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The two 'conditions' (stability, accessory selection and marking) are not prerequisites of the prohibition but separate positive duties; classing them as conditions misstates the Boolean structure.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e7", "e8"],
+          "proposedCorrection": "Move them to the action of their own successor records."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0ac318a8e7fdc091d7a1eb94",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-544f13940d6ad4faf09f3aee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ea990d5614e5d8d2b625b7f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-623d0f17a6e1b823f9d7a048",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4050d668394067574cf5365e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b69fc134c4838ca38c295ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aad9c0bd7ff91b616aba2927",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f9ab2424351a776468b84516c3fe38f484e0bc1076ce186f9dcf064462305a93",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book IV title 4 applies to every employer whose workers use lifting equipment, which includes cranes and hoists on Belgian construction sites.",
+        "blind": true
+      },
+      "notes": "Quotes and readings correct; four articles with distinct duties are bundled, and independent duties are filed as conditions."
+    },
+    {
+      "propositionId": "lk-d9b41498-aa06-4f37-8ef4-eab575e7c804",
+      "inputSha256": "cb3ed177ee3802dad4af5a237dc81eec0174234fb54f13273dee31d536ca1547",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Art. VI.3-42 (prior examination whether asbestos must first be treated, priority to removal, removal under chapter X; amended by royal decree 19 December 2025) and art. VI.3-43 (work plan with contents, copy to inspectors, kept on site, followed, addendum; amended 2023 and 2024) are separate, independently amendable duties with distinct consequences.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e9", "e10"],
+          "proposedCorrection": "Split into a VI.3-42 examination record and a VI.3-43 work-plan record, both conditioned on the chapter IX scope of VI.3-41.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "'Inspectors receive a copy on request before the works start' is a duty of the employer, not a condition; 'before the start of the work' belongs in timing.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e11"],
+          "proposedCorrection": "Move the inspector copy to the action and add a timing entry: examination and plan before the works start."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-313c70db84f1b5c0babc80f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d318244f777fa2aef748ae0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8dd9b31d16f11672b1396068",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c4ca5166393446c3050cd98",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8cb19f28e8b0de08efebca09",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "cb3ed177ee3802dad4af5a237dc81eec0174234fb54f13273dee31d536ca1547",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Chapter IX of the asbestos title applies to employers doing repair or maintenance where the asbestos limit value may be exceeded, which Belgian construction and installation firms can do.",
+        "blind": true
+      },
+      "notes": "Scope (VI.3-41), wording and amendment dates verified; two independently amendable duties bundled."
+    },
+    {
+      "propositionId": "lk-de868649-83c3-4e2d-a304-72bbb714022f",
+      "inputSha256": "3ebb872b6b2cccf787a3752abf89b83b00bfd8e0d031c0e3726d57961d197057",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "The only timing claim (validation of general work methods by representative measurements at the latest 2 years after the notification) comes from point 2.1.3 (simple handling technique), not from point 1.6.1. It is a different duty with a different scope and does not govern the notification procedure, so it misattributes a deadline to this record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Remove the timing entry and evidence e8 from this record (cover 2.1.3 in its own record if needed); state that point 1.6.1 sets no deadline.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The referential is a recognition or listing condition: the applicant must show it can comply with annex VI.4-2 (VI.4-4, 3°, for chosen techniques), and undertakings doing simple handling must too (VI.4-21, 2°; VI.4-20 second paragraph for own-undertaking work). The actor citing only VI.4-4, 3° and 'undertaking that demolishes or removes asbestos' is imprecise.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "State the actor as an undertaking applying for or holding recognition under VI.4-4, or doing simple-handling work under VI.4-20/VI.4-21, and add VI.4-21, 2° as a source."
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "Annex VI.4-2 in its current form was replaced by the royal decree of 19 December 2025 (art. 57), in force 22 December 2025 with no transitional provision for the annex; the record gives no version date.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Add timing: annex text as replaced by royal decree 19 December 2025, in force 22 December 2025."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5bb591b9e4c5200eb9e12aed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c67d6e7c728f1ce7b3ae9ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b7126437dc6e0a17eee30d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d985b08439fc581460de921",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-a2a55746f9a8cda20111157c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fbdb98407469154f1598eb6d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3ebb872b6b2cccf787a3752abf89b83b00bfd8e0d031c0e3726d57961d197057",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Annex VI.4-2 binds asbestos removal undertakings seeking recognition (VI.4-4, 3°) or listing for simple handling (VI.4-21, 2°), which includes Belgian construction firms doing asbestos removal.",
+        "blind": true
+      },
+      "notes": "Notification content list is correct; an unrelated timing claim from point 2.1.3 is attached."
+    },
+    {
+      "propositionId": "lk-def01fda-50d5-4f5b-a464-679b5a9b819b",
+      "inputSha256": "a113d539b2cbdd68976288ff0d2c2b80382ec9a6898c208441d3f9dfb1ef26e7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. II.7-3, 2° excludes from prior advice on new technologies those consequences to which a collective labour agreement with equivalent guarantees applies. This express exclusion in the cited passage is left out of the exceptions array (noted only as 'not modelled' in limitations), while the title states prior advice on new technologies without qualification.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Add exception: for new technologies, no prior advice on consequences covered by a collective labour agreement providing equivalent guarantees (art. II.7-3, 2°); qualify the title accordingly.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "'Advice not given unanimously records dissenting views' is a content rule for the advice (II.7-27), not a condition of the duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Move it to the action or a limitation."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cb742eab4573fdba157aeacd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6fbb3207f1a5a28c65a58fae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a988f3b8f53269fd46472da3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3667144da37cc089afb9845b",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-7d62f0d9cd6867c1f5e39516",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-842093d2b21213be64d8705a",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a113d539b2cbdd68976288ff0d2c2b80382ec9a6898c208441d3f9dfb1ef26e7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book II title 7 applies to every employer; via art. II.7-1 a small construction firm without a Committee consults its union delegation or its workers directly.",
+        "blind": true
+      },
+      "notes": "Topics and timing accurately quoted; the express collective-agreement exclusion in 2° is omitted from exceptions."
+    },
+    {
+      "propositionId": "lk-df14dedc-74e2-4f51-b5ba-a788c28bc09e",
+      "inputSha256": "4b40a8ec6ab4d222d6afcd46e0dee2bb3ad4ff30c21bdf53ce52dba9ded8da8f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "The agent definitions of art. VI.2-2 (CLP categories 1A/1B, annexes VI.2-1, VI.2-2, VI.2-4) determine the scope but are not linked; the record correctly notes the annexes were not read.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Optionally link a definitions record for art. VI.2-2 when one exists."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7e5e3f75c83ccee2a4f92def",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-30a8fb87e84f43be3ba121eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2aedfc5afd1cc9b7f694d1c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c007f4ad41551c69d32ec042",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1dc1dd5ffd87e4997d176178",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4b40a8ec6ab4d222d6afcd46e0dee2bb3ad4ff30c21bdf53ce52dba9ded8da8f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book VI title 2 applies to any employer whose workers may be exposed to CMR or endocrine-disrupting agents, e.g. construction work with crystalline silica or wood dust processes listed in its annexes.",
+        "blind": true
+      },
+      "notes": "Scope, exclusion, annex VI.2-3 restriction, yearly repetition and inspector access verified against arts. VI.2-1 and VI.2-3 and their amendment notes. Negative scenario: exposure to ionising radiation only is excluded."
+    },
+    {
+      "propositionId": "lk-e15ff631-ff39-4f9f-9389-8932cf0e33f5",
+      "inputSha256": "629426cfed945508351c9c08b2e1e8c0dbe8e8e8e6c68286eaceb7919ef857e0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The 'conditions' are a representatives' entitlement (copy of safety data sheets), the form of the information and the diisocyanate training content; none is a prerequisite of the duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e6", "e7"],
+          "proposedCorrection": "Move these to the action or a modality note in a later revision."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-44eaf19339b2822e6b3f6a27",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-b57d005042e78362282c4565",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bab7fd6afb7948387b197b1b",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "629426cfed945508351c9c08b2e1e8c0dbe8e8e8e6c68286eaceb7919ef857e0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book VI title 1 applies wherever hazardous chemical agents are present or used at work (art. VI.1-1), common in construction; 'Committee' falls back to the union delegation or workers (art. I.1-3, 14°).",
+        "blind": true
+      },
+      "notes": "All five information items, form, update and diisocyanate sentence verified against art. VI.1-27 and amendment notes."
+    },
+    {
+      "propositionId": "lk-e27e32ef-d8a4-48d7-ad97-669173a34162",
+      "inputSha256": "9a2da27b4269f2da3230807bff884c90ddb539c9ce1d392d127f2b44a68d6399",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Art. IX.3-1 limits 'work clothing' to clothing worn for soiling activities that carry no risks requiring protective clothing; clothing meant to protect against risks is PPE under title 2, and uniforms or standardised clothing prescribed by royal decree or a generally binding agreement are not work clothing unless also meant against soiling (§ 2). With empty conditions the record reads as applying to all clothing, including PPE such as high-visibility or protective garments common on sites.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add conditions citing art. IX.3-1 § 1 and § 2 (soiling activities, not PPE, uniform exclusion), with a negative scenario: protective clothing on a site is governed by Book IX title 2, not this record.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "The ban on wearing loose work clothing near moving dangerous work equipment is addressed to the worker ('mag geen loshangende werkkledij dragen'), while the clothing requirements and inscription rule concern the clothing the employer provides (IX.3-3). Distinct actors; the action also recasts the worker prohibition as an employer duty without textual support.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Split the worker prohibition (IX.3-2 § 1, last paragraph) into its own record with the worker as actor; keep the requirements and the inscription rule (§ 2) here.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Requirements 3° (adapted to the activity and working conditions) and 4° (ergonomic requirements) of § 1 are omitted from title and action.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add items 3° and 4°."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-420c1171c6e51b8783b725d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d00fbcc373fc1768252c4a41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2a0708a07465d43696a1539",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9a2da27b4269f2da3230807bff884c90ddb539c9ce1d392d127f2b44a68d6399",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book IX title 3 applies to construction employers whose workers do soiling work, but only to work clothing as defined in art. IX.3-1.",
+        "blind": true
+      },
+      "notes": "Wording accurate; scope definition of IX.3-1 missing and a worker prohibition is bundled with employer duties."
+    },
+    {
+      "propositionId": "lk-e91e482f-325a-43d5-91c4-1da287dbf718",
+      "inputSha256": "ff56f8828c7a0b4a9da18d5979322a6f751a0e1459024323dd47e275d3b16a11",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Art. III.1-1 limits Book III title 1 to workplaces in buildings of the undertaking and its grounds and excludes, among others, temporary or mobile construction sites (2°) and transport means. The record does not state this title-wide scope; the actor says only 'for its own premises' and the limitation 'none for sites' without citing the exclusion. For a construction company this exclusion is the decisive negative scenario.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition citing art. III.1-1: applies to workplaces in the undertaking's buildings and grounds; not to temporary or mobile construction sites, transport means outside the undertaking, extractive industries, fishing vessels or outlying farm and forest land.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "Art. III.1-59 imposes a duty on workers (wash hands and change or cover clothing before entering the refectory when in contact with dirt or at risk of intoxication or contamination); it is filed as a condition of the employer's refectory duty but is a separate duty of a different actor.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Split III.1-59 into its own record with workers as actor; keep III.1-58 here.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "'Committee' here means, by art. I.1-3, 14°, the Committee or failing it the union delegation or the workers themselves; worth stating for small firms.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add the I.1-3, 14° fallback to the exceptions' wording."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5b675885483b339dec519e21",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-2baf0f771f56030dcdc825f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73bd2121d39f9470dea8614f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa1f56790a630683192bb86e",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ff56f8828c7a0b4a9da18d5979322a6f751a0e1459024323dd47e275d3b16a11",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book III title 1 applies to a construction company's own buildings and grounds but, by art. III.1-1, not to temporary or mobile construction sites.",
+        "blind": true
+      },
+      "notes": "Wording accurate; title-wide exclusion of temporary or mobile construction sites not recorded; worker hygiene duty bundled."
+    },
+    {
+      "propositionId": "lk-e93bac25-ee41-4fca-823f-d263d14c4fde",
+      "inputSha256": "e87d79438782b3c2e52ae5a111c60c524c98c4c90d2f6b416282e5fce01af1db",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Three articles with distinct triggers and consequences are bundled: VI.2-6 (planned work with foreseeable large exposure increase, after Committee consultation), VI.2-7 (unforeseen incident or accident causing abnormal exposure: inform as soon as possible, restricted access until normal conditions), VI.2-8 (permanent access restriction to risk zones identified by the VI.2-3 analysis). The incident measures are filed partly as a condition and partly as timing.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e5", "e6", "e8"],
+          "proposedCorrection": "Split into VI.2-6, VI.2-7 and VI.2-8 records with their own triggers.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Omitted measures: VI.2-6 1° exposure limited to the strictly necessary and never permanent, 3° measures to deny access to unauthorised persons; VI.2-7 2° protective clothing and respiratory equipment that the workers must wear during the incident.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e4", "e7"],
+          "proposedCorrection": "Add these measures to the successor records."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0c04bc041080345d7a888945",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66fdefc9ac47f78bd0e83b8d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10095ac89e63e527cbf87cc9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-887df3f08e1bd749be9530ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8a6106a699af85a56ea7c22",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e87d79438782b3c2e52ae5a111c60c524c98c4c90d2f6b416282e5fce01af1db",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book VI title 2 applies to construction employers whose workers may be exposed to CMR agents, including maintenance work with foreseeable high exposure.",
+        "blind": true
+      },
+      "notes": "Wording accurate; three articles with distinct triggers bundled and some measures omitted."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 10.6,
+      "detail": "run once by the orchestrator at 406361ec2ca900b30289fa3c43c186668127a4a4 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.9,
+      "detail": "run once by the orchestrator at 406361ec2ca900b30289fa3c43c186668127a4a4 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 27
+  }
+}

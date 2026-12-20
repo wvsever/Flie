@@ -1,0 +1,466 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-65825f48ae6140b88ebcf4a4",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-lr7-agent15-20261217"
+  },
+  "baseCommit": "53ed176683bd4a9ac3e83834e13741994228c9b4",
+  "startedAt": "2026-12-17T16:36:00Z",
+  "completedAt": "2026-12-17T16:41:05Z",
+  "assigned": [
+    "lk-12f0c281-ed6b-45e9-801d-deef7709f0b8",
+    "lk-1b1b8c0b-fce1-43b0-a468-f07f264b2e95",
+    "lk-37826276-e920-4e51-94a9-6d3b1341cd2e",
+    "lk-3b0bee40-9023-42bb-ada9-ae3ab3a61933",
+    "lk-66b6b989-f49e-417b-9638-6ab7eb597cdc",
+    "lk-6b944d97-9101-4808-9d6f-279a57e2ff05",
+    "lk-78eaecac-d5e8-4bc8-ac87-b578658131ef",
+    "lk-9b22d210-aeb7-4e4e-babb-3a929e9d9a95",
+    "lk-a3f6ad49-ff9b-4373-906b-a6e3a8bdf7ac",
+    "lk-afb018db-b83d-44b9-b87a-bf7c7ba00d78",
+    "lk-cf621860-e31f-46ec-906e-2966b0bdd132"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-12f0c281-ed6b-45e9-801d-deef7709f0b8",
+      "inputSha256": "4a391d91aee322f89f4a7d8b7af0daa44531fa189e78c5c3c91891108cd5f5ec",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Annex 1.2.4 requires recording and retaining internal inspection results for at least five years. Annex 1.1 limits this regime to specified packaging, IBCs and large packaging bearing a mark issued in Belgium, and distinguishes manufacturer internal inspection from external oversight. Remaining verification: Scope of the relevant annex version, Belgian-issued marks and current regional road/rail successor provisions and ADR/RID packaging scope.",
+          "missingSource": "Scope of the relevant annex version, Belgian-issued marks and current regional road/rail successor provisions and ADR/RID packaging scope.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "Packaging manufacturer or reconditioner, not an ordinary construction company retaining general inspection files.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d1decad2f0726a349dc29f0c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Scope of the relevant annex version, Belgian-issued marks and current regional road/rail successor provisions and ADR/RID packaging scope."
+      ],
+      "dependencyDigests": {},
+      "notes": "Annex 1.2.4 requires recording and retaining internal inspection results for at least five years. Annex 1.1 limits this regime to specified packaging, IBCs and large packaging bearing a mark issued in Belgium, and distinguishes manufacturer internal inspection from external oversight. Packaging manufacturer or reconditioner, not an ordinary construction company retaining general inspection files."
+    },
+    {
+      "propositionId": "lk-1b1b8c0b-fce1-43b0-a468-f07f264b2e95",
+      "inputSha256": "b2ffc9d75f5677c432a0ad4368be4375be26c98481850c4873a4d5f961de63c2",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "Article 25 assigns issue or extension immediately after vehicle inspection when eligible to recognised vehicle inspection institutions. It distinguishes domestic from international documentation. The Brussels version is repealed from 27 October 2022. Remaining verification: Current regional vehicle-inspection rules and ADR 9.1.3.1/9.1.3.5; territorial scope and successor provisions.",
+          "missingSource": "Current regional vehicle-inspection rules and ADR 9.1.3.1/9.1.3.5; territorial scope and successor provisions.",
+          "evidenceIds": ["e1", "e2"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "Inspection body duty; fleet operators may need to obtain the certificate but are not the issuing actor.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-95b7f18e20819c5924a6e2f7",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Current regional vehicle-inspection rules and ADR 9.1.3.1/9.1.3.5; territorial scope and successor provisions."
+      ],
+      "dependencyDigests": {},
+      "notes": "Article 25 assigns issue or extension immediately after vehicle inspection when eligible to recognised vehicle inspection institutions. It distinguishes domestic from international documentation. The Brussels version is repealed from 27 October 2022. Inspection body duty; fleet operators may need to obtain the certificate but are not the issuing actor."
+    },
+    {
+      "propositionId": "lk-37826276-e920-4e51-94a9-6d3b1341cd2e",
+      "inputSha256": "ca9e28eadfedf1864669642d3fffe6f6ed0fcf73d2c6da54c51cdabcb72d8899",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Article 21 final paragraph provides a presumption of technical competence only for the application domain where Article 18 accreditation expressly refers to or clearly covers the scope. It is not automatic authorisation; the other application conditions continue to apply. Brussels Article 21 is repealed. Remaining verification: Current accreditation and regional authorisation framework, including Article 18 and successor instruments.",
+          "missingSource": "Current accreditation and regional authorisation framework, including Article 18 and successor instruments.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "Recognition procedure for inspection bodies, not accreditation of ordinary construction or freight firms.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-416017f1609beaba3e506541",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Current accreditation and regional authorisation framework, including Article 18 and successor instruments."
+      ],
+      "dependencyDigests": {},
+      "notes": "Article 21 final paragraph provides a presumption of technical competence only for the application domain where Article 18 accreditation expressly refers to or clearly covers the scope. It is not automatic authorisation; the other application conditions continue to apply. Brussels Article 21 is repealed. Recognition procedure for inspection bodies, not accreditation of ordinary construction or freight firms."
+    },
+    {
+      "propositionId": "lk-3b0bee40-9023-42bb-ada9-ae3ab3a61933",
+      "inputSha256": "a1e2618a0d9d726c22fd78ec8b88d5a4592b05157aa684109f5de638fe6c282c",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Article 32(1) expressly repeals the 11 December 1998 rail decree. The 2009 decree archive states commencement on 10 July 2009 and subsequent repeal of its rail provisions by the 2 November 2017 decree on 7 December 2017; Brussels Article 32 was repealed on 27 October 2022. The historical repeal event is distinct from current operative law. Remaining verification: Authentic historical versions and 2017 rail successor decree; confirm scope of historical repeal and territorial history.",
+          "missingSource": "Authentic historical versions and 2017 rail successor decree; confirm scope of historical repeal and territorial history.",
+          "evidenceIds": ["e1", "e2"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "Historical rail legislative context only; not a current construction or freight operator duty.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f2358fcafc2d95c39b488de4",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic historical versions and 2017 rail successor decree; confirm scope of historical repeal and territorial history."
+      ],
+      "dependencyDigests": {},
+      "notes": "Article 32(1) expressly repeals the 11 December 1998 rail decree. The 2009 decree archive states commencement on 10 July 2009 and subsequent repeal of its rail provisions by the 2 November 2017 decree on 7 December 2017; Brussels Article 32 was repealed on 27 October 2022. The historical repeal event is distinct from current operative law. Historical rail legislative context only; not a current construction or freight operator duty."
+    },
+    {
+      "propositionId": "lk-66b6b989-f49e-417b-9638-6ab7eb597cdc",
+      "inputSha256": "4b868e991f764ff2fc428de1d1d82aab958360d98a2af7eef0810988a266fcbf",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Article 18 second paragraph ties accreditation to an RID or ADR requirement for the specified or equivalent standards. Article 17 defines recognised bodies. Brussels Article 18 is repealed. The provision cannot establish which current standards or activities require accreditation. Remaining verification: Current ADR/RID accreditation requirements, accreditation framework and regional recognition successor measures.",
+          "missingSource": "Current ADR/RID accreditation requirements, accreditation framework and regional recognition successor measures.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "Specialised inspection institution requirement, not a general obligation of carriers or construction employers.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5c652b48b1a758614b20ee41",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Current ADR/RID accreditation requirements, accreditation framework and regional recognition successor measures."
+      ],
+      "dependencyDigests": {},
+      "notes": "Article 18 second paragraph ties accreditation to an RID or ADR requirement for the specified or equivalent standards. Article 17 defines recognised bodies. Brussels Article 18 is repealed. The provision cannot establish which current standards or activities require accreditation. Specialised inspection institution requirement, not a general obligation of carriers or construction employers."
+    },
+    {
+      "propositionId": "lk-6b944d97-9101-4808-9d6f-279a57e2ff05",
+      "inputSha256": "783cf513e5d9ccef9663d22fac0106e2ab69334300895ab3ed271f9014b1c0fc",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Article 18 first paragraph lists distinct eligibility requirements for recognised institutions: resources and experience, RID/ADR compliance, legal personality with establishment in Belgium. The second paragraph adds conditional accreditation. Brussels Article 18 is repealed. Remaining verification: Current regional recognition legislation, applicable standards and current scope of the ADR/RID obligations.",
+          "missingSource": "Current regional recognition legislation, applicable standards and current scope of the ADR/RID obligations.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "Specialist inspection-body eligibility rather than a construction company or carrier eligibility rule.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5c652b48b1a758614b20ee41",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Current regional recognition legislation, applicable standards and current scope of the ADR/RID obligations."
+      ],
+      "dependencyDigests": {},
+      "notes": "Article 18 first paragraph lists distinct eligibility requirements for recognised institutions: resources and experience, RID/ADR compliance, legal personality with establishment in Belgium. The second paragraph adds conditional accreditation. Brussels Article 18 is repealed. Specialist inspection-body eligibility rather than a construction company or carrier eligibility rule."
+    },
+    {
+      "propositionId": "lk-78eaecac-d5e8-4bc8-ac87-b578658131ef",
+      "inputSha256": "a4a86d7d0478a6224cd5f2fda68baa523c7eaedc7fe50d3cc89fa35827b95f5c",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Article 21 requires the minister/delegate application, detailed requested scope, Article 18 proof, commitment to Articles 19 and 20, and audit reports when necessary. Article 22 addresses withdrawal. Brussels Article 21 is repealed; the recipient and supporting requirements cannot be assumed nationwide. Remaining verification: Current regional application procedure, Articles 18 to 20 successor instruments and accreditation audit requirements.",
+          "missingSource": "Current regional application procedure, Articles 18 to 20 successor instruments and accreditation audit requirements.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "One specialised authorisation application checklist, not a fleet operator filing obligation.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-416017f1609beaba3e506541",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Current regional application procedure, Articles 18 to 20 successor instruments and accreditation audit requirements."
+      ],
+      "dependencyDigests": {},
+      "notes": "Article 21 requires the minister/delegate application, detailed requested scope, Article 18 proof, commitment to Articles 19 and 20, and audit reports when necessary. Article 22 addresses withdrawal. Brussels Article 21 is repealed; the recipient and supporting requirements cannot be assumed nationwide. One specialised authorisation application checklist, not a fleet operator filing obligation."
+    },
+    {
+      "propositionId": "lk-9b22d210-aeb7-4e4e-babb-3a929e9d9a95",
+      "inputSha256": "d6b8936987417e80f2a6fa863649546389d20400123c6b8e36c232c0a408f480",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "Article 26 records historical applicant inspection costs and EUR 50 certificate/extension and EUR 12.50 copy fees; the Flemish version names a different collecting authority, while Brussels Article 26 is repealed. The quoted amounts cannot be treated as today's charges. Remaining verification: Current regional tariff schedules, competent authority and applicable vehicle type-approval framework.",
+          "missingSource": "Current regional tariff schedules, competent authority and applicable vehicle type-approval framework.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "Potential cost context only for actual type-approval applicants; not a general fleet fee.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7308e6b722532adde64902fc",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Current regional tariff schedules, competent authority and applicable vehicle type-approval framework."
+      ],
+      "dependencyDigests": {},
+      "notes": "Article 26 records historical applicant inspection costs and EUR 50 certificate/extension and EUR 12.50 copy fees; the Flemish version names a different collecting authority, while Brussels Article 26 is repealed. The quoted amounts cannot be treated as today's charges. Potential cost context only for actual type-approval applicants; not a general fleet fee."
+    },
+    {
+      "propositionId": "lk-a3f6ad49-ff9b-4373-906b-a6e3a8bdf7ac",
+      "inputSha256": "2f563e27e3760bcbec9c8c149d7a8f93dce6ec2304c1defdafcd2db0a1d35734",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Article 19 lists immediate notice of statutory changes, relevant organisational or technical changes, accreditation withdrawal or amendment and extension applications; separate information-on-request obligation is not part of this notification. Brussels Article 19 is repealed. Remaining verification: Current competent authority, accreditation and regional notification successor provisions.",
+          "missingSource": "Current competent authority, accreditation and regional notification successor provisions.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "Recognised inspection institution duty, not ordinary construction employer or carrier reporting.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d5bb16d5b3a3ef3b79f33a92",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Current competent authority, accreditation and regional notification successor provisions."
+      ],
+      "dependencyDigests": {},
+      "notes": "Article 19 lists immediate notice of statutory changes, relevant organisational or technical changes, accreditation withdrawal or amendment and extension applications; separate information-on-request obligation is not part of this notification. Brussels Article 19 is repealed. Recognised inspection institution duty, not ordinary construction employer or carrier reporting."
+    },
+    {
+      "propositionId": "lk-afb018db-b83d-44b9-b87a-bf7c7ba00d78",
+      "inputSha256": "13e9607bb262139442c4d79e21edb272fe72b158bffeffdb0462dfc944cb1494",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Annex 2.6 applies annual oversight only to an IBC owner or holder authorised under 2.4 to conduct periodic inspections. The 2.2-2.4 authorisation conditions and renewed visit/withdrawal following deficiencies matter; this is not annual inspection of every IBC owner. Remaining verification: Current annex version, competent regional authority, authorisation requirements and ADR/RID scope.",
+          "missingSource": "Current annex version, competent regional authority, authorisation requirements and ADR/RID scope.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "Conditional relevance for authorised self-inspecting IBC holders only; ordinary users are not assumed authorised.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9446543f63f186dd7122bcdd",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Current annex version, competent regional authority, authorisation requirements and ADR/RID scope."
+      ],
+      "dependencyDigests": {},
+      "notes": "Annex 2.6 applies annual oversight only to an IBC owner or holder authorised under 2.4 to conduct periodic inspections. The 2.2-2.4 authorisation conditions and renewed visit/withdrawal following deficiencies matter; this is not annual inspection of every IBC owner. Conditional relevance for authorised self-inspecting IBC holders only; ordinary users are not assumed authorised."
+    },
+    {
+      "propositionId": "lk-cf621860-e31f-46ec-906e-2966b0bdd132",
+      "inputSha256": "5fa7777056879f577f7898677e28136a108082de8fb2ddb7ac1a700e2718b661",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Annex 1.3 prescribes unannounced external oversight at least annually per manufacturing, reconstruction or reconditioning workshop; Annex 1.1 assigns the external oversight to a recognised institution and limits scope to specified packaging bearing Belgian-issued marks. Remaining verification: Correct current annex and territorial version, recognition rules and applicable ADR/RID packaging scope.",
+          "missingSource": "Correct current annex and territorial version, recognition rules and applicable ADR/RID packaging scope.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "Specialised manufacturing and inspection activity, not annual inspection of all construction or freight workplaces.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d1decad2f0726a349dc29f0c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Correct current annex and territorial version, recognition rules and applicable ADR/RID packaging scope."
+      ],
+      "dependencyDigests": {},
+      "notes": "Annex 1.3 prescribes unannounced external oversight at least annually per manufacturing, reconstruction or reconditioning workshop; Annex 1.1 assigns the external oversight to a recognised institution and limits scope to specified packaging bearing Belgian-issued marks. Specialised manufacturing and inspection activity, not annual inspection of all construction or freight workplaces."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 5b77f567d365536751b2f82987f8dd9d89538afe",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11.6
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 5b77f567d365536751b2f82987f8dd9d89538afe",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 3.6
+    }
+  ],
+  "notes": "Bounded independent LR7 classification of archived base and annex provisions. Read the original archived consolidated HTML and cited passages; regional repeal markers, historical rail repeal and current successor verification gaps are explicit. Existing rejection metadata visible; no blind PASS attestation. No remediation, current applicability certification or retrieval release."
+}

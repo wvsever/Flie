@@ -58,6 +58,29 @@ class Defects(unittest.TestCase):
                 self.assertFalse(ready)
                 self.assertTrue(any("CORRECT" in x for x in reasons))
 
+    def test_adversarial_purpose_cannot_supply_ordinary_quorum_or_clear_ordinary_objection(self):
+        ordinary = result(session="run-ordinary")
+        targeted = result(session="run-targeted")
+        targeted["reviewPurpose"] = "ADVERSARIAL"
+        with self.assertRaises(protocol.ProtocolError):
+            protocol.validate_result(targeted)  # legacy protocol cannot assert the new purpose
+        targeted.update(schemaVersion="1.1.0", protocolVersion="1.1.0", policyVersion="2.1.0")
+        targeted["items"][0]["attestation"] = {
+            "propositionSha256": D1, "policyVersion": "2.1.0", "evidenceRead": True,
+            "contextRead": True, "applicability": "NOT_CHECKED", "blind": True}
+        # Protocol 1.1.0 PASS fixtures require both typed validation checks.
+        for kind in ("EVIDENCE", "GRAPH"):
+            with self.assertRaisesRegex(protocol.ProtocolError, kind):
+                protocol.validate_result(targeted)
+            targeted["checks"].append({"command": f"synthetic {kind.lower()} check", "kind": kind, "result": "PASS"})
+        protocol.validate_result(targeted)
+        self.assertEqual(protocol.readiness(PID, D1, "P0", [ordinary, targeted])[0],
+                         protocol.readiness(PID, D1, "P0", [ordinary])[0])
+        self.assertFalse(protocol.readiness(PID, D1, "P0", [targeted])[0])
+        targeted["phase"] = "FINAL_REVIEW"
+        with self.assertRaises(protocol.ProtocolError):
+            protocol.validate_result(targeted)
+
     def test_pass_with_open_material_finding_is_invalid(self):
         for severity in ("CRITICAL", "MAJOR"):
             with self.assertRaises(protocol.ProtocolError):

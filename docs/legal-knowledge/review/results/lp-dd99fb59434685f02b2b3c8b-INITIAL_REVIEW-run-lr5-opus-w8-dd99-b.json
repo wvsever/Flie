@@ -1,0 +1,500 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-dd99fb59434685f02b2b3c8b",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w8-dd99-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "86905295058f173b5e03006be6e2356b38405997",
+  "startedAt": "2026-12-16T01:09:05Z",
+  "completedAt": "2026-12-16T01:11:44Z",
+  "assigned": [
+    "lk-1034cfc3-efc6-4378-b8fb-66d242f7b641",
+    "lk-3f2939f6-96f3-4e51-894a-1451b3282d8d",
+    "lk-467d1302-13b3-40a2-809a-61b16b5cea63",
+    "lk-a7fba81f-8741-4c54-a1f7-d5ad0d52d921",
+    "lk-ab3eb85b-2935-4956-a6a0-714978a8f76e",
+    "lk-b7caf01a-9431-4fe8-98c4-e3f31cd57102",
+    "lk-bf11d1e8-488c-4681-af12-16e987d768f6",
+    "lk-caaac4ec-e6ac-45c0-8b49-7e3a3190a542",
+    "lk-d3eaa748-87dd-45b5-b718-b1dafbaefb15",
+    "lk-ee0f18b1-f3d3-44c9-9c52-ee87ecd749c6"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1034cfc3-efc6-4378-b8fb-66d242f7b641",
+      "inputSha256": "d8c54a1648f98bd848a733c526acbf824f6550ce3cef06df0ef6a7492d72b5cd",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record bundles five independently amendable rules with different subjects: the supplementary character of Book 6 (art. 6.1), its non-exclusive operation (art. 6.2), its equal application to natural and legal persons (art. 6.4), the transitional rule (art. 44 of the Act of 7 February 2024) and the entry-into-force rule (art. 45). Each has its own trigger and consequence; the 'action' field states only the transitional rule while the title states all five.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Split into (a) art. 6.1 supplementary/mandatory character, (b) art. 6.2 non-exclusive operation, (c) art. 6.4 personal scope incl. 'unless the law provides otherwise', and (d) arts. 44-45 temporal application (facts after entry into force on 1 January 2025, not future consequences of earlier facts); retain this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Art. 6.4 applies 'Tenzij de wet anders bepaalt'; the actor text drops that qualifier.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add 'unless the law provides otherwise' to the actor/scope statement."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c12be7c6df30225ad66203a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85177db561baa04e1858b5e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14b82c705a9619f2b4d14511",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c1b86978080b012ff456302",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b2596cb3964db4383b81eb82",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "d8c54a1648f98bd848a733c526acbf824f6550ce3cef06df0ef6a7492d72b5cd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book 6 applies to all natural and legal persons, so it governs extracontractual liability of a Belgian construction company for facts after 1 January 2025.",
+        "blind": true
+      },
+      "notes": "Quotes match the archived Act (Gazette 1 July 2024, Justel in force 1 January 2025). Archive is the original Act, not a consolidation; no amendment to these articles found in the archived Act of 22 July 2026. Blocking only on atomicity."
+    },
+    {
+      "propositionId": "lk-3f2939f6-96f3-4e51-894a-1451b3282d8d",
+      "inputSha256": "9e2ce9e12fe1c8309b28ebd4eee7cd45d256e25baf34453147776f1bb28cacc4",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "The actor is stated as 'Everyone, including companies and their workers' with the consequence that they are liable for damage caused by their fault. Art. 6.2 preserves other laws, and art. 18 of the Employment Contracts Act of 3 July 1978 (archived, employment-contracts-act-1978) limits an employee's liability for damage caused to the employer or third parties in performing the contract to fraud, gross fault and habitually (not accidentally) occurring light fault, mandatorily. Naming workers as subject to the plain fault rule overstates their liability in exactly the workforce context Flie serves.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Drop 'and their workers' from the actor, or add a limitation/exception: employees causing damage while performing their employment contract are liable only for fraud, gross fault and habitual light fault (Employment Contracts Act art. 18), and the employer's liability for employees is governed by art. 6.14 (not part of this record).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Arts. 6.9-6.11 (minors under twelve, persons with a mental disorder) are further limits on fault liability in the same sub-section; not relevant to company operations but not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Mention in limitations that arts. 6.9-6.11 limit liability of minors and persons with a mental disorder and are not stated here."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b69d524c23a6890f49b0a568",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c80d4a0404880fcc02827137",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24e83ade47b98628b706335a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a11c78fba16677e765ec1000",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8905a30fe264c5530272ffc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "9e2ce9e12fe1c8309b28ebd4eee7cd45d256e25baf34453147776f1bb28cacc4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book 6 applies to all natural and legal persons, so it governs extracontractual liability of a Belgian construction company for facts after 1 January 2025.",
+        "blind": true
+      },
+      "notes": "Quotes and reading of arts. 6.5-6.8 correct; combining the principle, the fault definition and its exclusion grounds is a justified non-split (one actor, trigger and consequence with its exceptions). Blocking only on the worker actor scope."
+    },
+    {
+      "propositionId": "lk-467d1302-13b3-40a2-809a-61b16b5cea63",
+      "inputSha256": "427cc19df7736aa551c6f723ff1916a5e2251377e12afd220e3b2adfc6328a9f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title's parenthetical 'for example a subcontractor or employee' reads as part of the rule; the limitations correctly say it is an illustration and that employees have the separate art. 18 Employment Contracts Act regime.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Mark the example in the title as an illustration or move it to limitations."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d63b41ef1d9c9dbb31a1cc4c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "427cc19df7736aa551c6f723ff1916a5e2251377e12afd220e3b2adfc6328a9f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book 6 applies to all natural and legal persons, so it governs extracontractual liability of a Belgian construction company for facts after 1 January 2025.",
+        "blind": true
+      },
+      "notes": "Art. 6.3 correctly and completely stated; the integrity/intent exception applies to the auxiliary via the reference to § 1."
+    },
+    {
+      "propositionId": "lk-a7fba81f-8741-4c54-a1f7-d5ad0d52d921",
+      "inputSha256": "861c36b14ba421dbbd744530b3acf38f6662dddcbd29381352ee54b0360f4818",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e252f4dd4786221fdb675de9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7142d40368205f7964594d2a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "861c36b14ba421dbbd744530b3acf38f6662dddcbd29381352ee54b0360f4818",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book 6 applies to all natural and legal persons, so it governs extracontractual liability of a Belgian construction company for facts after 1 January 2025.",
+        "blind": true
+      },
+      "notes": "Art. 6.16 quoted fully and read correctly; the article has no internal exception; causation and contributory-fault rules (arts. 6.18 ff., 6.20) are separate."
+    },
+    {
+      "propositionId": "lk-ab3eb85b-2935-4956-a6a0-714978a8f76e",
+      "inputSha256": "4207601c4df8daca5d2d5818c217378d3a24decfa92834a1a228ccd473d20bbb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The court is the actor of the powers in § 1 second paragraph and of ordering restoration in § 2; the actor names only the liable and injured parties.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Name the court as the actor ordering restoration in kind."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4abcfc5c187b8d9b9f262e31",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "4207601c4df8daca5d2d5818c217378d3a24decfa92834a1a228ccd473d20bbb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book 6 applies to all natural and legal persons, so it governs extracontractual liability of a Belgian construction company for facts after 1 January 2025.",
+        "blind": true
+      },
+      "notes": "Art. 6.33 stated accurately with its exceptions."
+    },
+    {
+      "propositionId": "lk-b7caf01a-9431-4fe8-98c4-e3f31cd57102",
+      "inputSha256": "317cea3bad1abea32dbf98184a95de75fed5696554b6e1f1f386015a2f3e2e7e",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record combines four articles with different actors and triggers: who is treated as producer (importer; supplier unless it identifies producer/importer or its own supplier within a reasonable time, art. 6.44), the definition of a defective product (art. 6.45), the injured party's burden of proof (art. 6.47) and the producer's exoneration grounds (art. 6.48). The 'action' states only the supplier's identification route, while conditions and exceptions carry rules for other actors.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8", "e9"],
+          "proposedCorrection": "Split into (a) art. 6.44 importer and supplier treated as producer, with the supplier's identification within a reasonable time; (b) arts. 6.45/6.47 defect and burden of proof (including 6.45 last paragraph: not defective solely because a better product was later put into circulation); (c) art. 6.48 exoneration grounds listed in full. Keep the 2024/2853 transposition note on each successor.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4661684563d35abc0df9dfb4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00a77503e2ddd0399cc0eaf7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d39cc9d5e81be601ff9c9f6f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0228f5998925ef0cbc3c5197",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a973f6abcbe609f9885a72ae",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "317cea3bad1abea32dbf98184a95de75fed5696554b6e1f1f386015a2f3e2e7e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book 6 product liability applies where a Belgian construction company imports or supplies products that cause damage.",
+        "blind": true
+      },
+      "notes": "Quotes correct. The Belgian transposition of Directive (EU) 2024/2853 is registered as EXISTENCE_UNCONFIRMED with no copy; the record correctly leaves it unknown. Blocking only on atomicity.",
+      "unreadSources": ["belgian-product-liability-transposition-2024-2853"]
+    },
+    {
+      "propositionId": "lk-bf11d1e8-488c-4681-af12-16e987d768f6",
+      "inputSha256": "0126ed0fff5b9b5769053a34c575e4b9d3178578f4645c25173e9b8857b31ef0",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Art. 5.161 (creditor's right against each joint and several debtor, effect of payment) and art. 5.164 (contribution and recourse between co-debtors) have different actors, triggers and consequences and are independently amendable.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e4", "e6"],
+          "proposedCorrection": "Split into an art. 5.161 record (creditor-debtors) and an art. 5.164 record (co-debtors among themselves).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The title and conditions state the equal split and pro-rata recourse without the qualifications in the same cited passage: a debt concerning only one co-debtor is borne wholly by it, the others being its sureties (§ 1 third paragraph); no recourse against a co-debtor with a personal defence against the creditor (§ 2 second paragraph); insolvency loss is spread over solvent co-debtors (§ 3). The limitations mention them but say they are not part of the claims, so the stated recourse rule is overbroad.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6"],
+          "proposedCorrection": "In the art. 5.164 successor, add § 1 third paragraph and § 2 second paragraph as exceptions and § 3 as a condition, with quotes from p-3da88ce7f74d7cb21154e196.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The effect of payment (art. 5.161 § 2) is not a timing rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Move it to the action or conditions of the art. 5.161 successor."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e637cccb427771925ddb9e5e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3da88ce7f74d7cb21154e196",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-779b93a962820fcc0c038f08",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "0126ed0fff5b9b5769053a34c575e4b9d3178578f4645c25173e9b8857b31ef0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book 5 contract law governs the contracts a Belgian construction company concludes with clients, suppliers and subcontractors after 1 January 2023, unless excluded by contract or special law.",
+        "blind": true
+      },
+      "notes": "Quotes correct; the archived Act of 22 July 2026 amends Book 5 only in arts. 5.11, 5.74, 5.80, 5.89 and 5.160, not 5.161 or 5.164."
+    },
+    {
+      "propositionId": "lk-caaac4ec-e6ac-45c0-8b49-7e3a3190a542",
+      "inputSha256": "9e3cf4f76123a07629ad90bbf5844913c46e36949545601414df129c3f6998e6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. 5.23 states a requirement for incorporation ('vereist'), not a duty; 'Must ensure' recasts it as an obligation of the party.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Rephrase: 'General terms are part of the contract only if the other party actually knew them or could actually take note of them, and accepted them.'"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5026cb7213bf0aedf1b3e1ff",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "9e3cf4f76123a07629ad90bbf5844913c46e36949545601414df129c3f6998e6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book 5 contract law governs the contracts a Belgian construction company concludes with clients, suppliers and subcontractors after 1 January 2023, unless excluded by contract or special law.",
+        "blind": true
+      },
+      "notes": "All four paragraphs of art. 5.23 stated correctly; one article on one subject (which general terms bind), with the fourth paragraph an explicit derogation of the third, so a justified non-split. Not amended by the Act of 22 July 2026."
+    },
+    {
+      "propositionId": "lk-d3eaa748-87dd-45b5-b718-b1dafbaefb15",
+      "inputSha256": "2e31c6bbfea4fb5a6f35e29026651a5e2f93d33dc03d6bc129ab9d8bcac03050",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7bd549d26cbb47506caeef00",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "2e31c6bbfea4fb5a6f35e29026651a5e2f93d33dc03d6bc129ab9d8bcac03050",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book 5 contract law governs the contracts a Belgian construction company concludes with clients, suppliers and subcontractors after 1 January 2023, unless excluded by contract or special law.",
+        "blind": true
+      },
+      "notes": "Art. 5.83 stated completely and accurately, including the formal-notice requirement for points 1 to 4; not amended by the Act of 22 July 2026."
+    },
+    {
+      "propositionId": "lk-ee0f18b1-f3d3-44c9-9c52-ee87ecd749c6",
+      "inputSha256": "7fd68064d4c4d30f3d2f0f0adb1a4802b562a93387af4c6cbea7d7d0ddf2efa7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitation says clauses limiting ten-year stability liability 'are void under Book 7'; Book 7 enters into force on 1 September 2027 (art. 50 of the Act of 22 July 2026), so on the review date that rule is not yet in force.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Say 'will be void under Book 7 from 1 September 2027' or refer to the rule currently in force."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e95bda19ccd47edbbe9998ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7945411e2336a4bb984c1704",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1b1b703e0b194d9db44abbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da7fd04b0ab41bd3c847781a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b050d20d4c883a5b70e6267",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "7fd68064d4c4d30f3d2f0f0adb1a4802b562a93387af4c6cbea7d7d0ddf2efa7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book 5 contract law governs the contracts a Belgian construction company concludes with clients, suppliers and subcontractors after 1 January 2023, unless excluded by contract or special law.",
+        "blind": true
+      },
+      "notes": "Art. 5.89 § 1 correct; art. 8 of the Act of 22 July 2026 (published 23 September 2026) in force on the tenth day after publication, 3 October 2026, verified; open transitional question correctly left unsettled."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.8,
+      "detail": "run once by the orchestrator at 86905295058f173b5e03006be6e2356b38405997 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.2,
+      "detail": "run once by the orchestrator at 86905295058f173b5e03006be6e2356b38405997 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-82c31c7a-ad79-4481-bfc1-944cba797ec0",
+  "kind": "prohibition",
+  "title": "VLAREM II art. 5.17.3.1.2 § 3, 2° (rubric 17.1.2; rooms or places where GHS02 group 1 gases are produced, stored or handled): smoking is prohibited; the ban is indicated on the outside of the access doors and inside the rooms, or, where the room or place lies within a larger smoke-free zone, at all entrances to that zone",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": [
+    "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+    "REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46",
+    "REG-632154b9-1590-46b5-90ea-d48b126b1246"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-b460ef8515fb95841eac9c23",
+      "versionId": "",
+      "versionStart": "2015-06-01",
+      "versionEnd": "",
+      "quote": "Deze afdeling is van toepassing op de inrichtingen vermeld in rubriek 17.1.2 van de indelingslijst."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-54ab530d62c66670cbc78c31",
+      "versionId": "",
+      "versionStart": "2019-10-01",
+      "versionEnd": "",
+      "quote": "In de lokalen of op de plaatsen waar gassen gekenmerkt door gevarenpictogram GHS02 (groep 1) geproduceerd, opgeslagen of behandeld worden"
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-be47f80269f773bfc4a1e855",
+      "versionId": "",
+      "versionStart": "2019-10-01",
+      "versionEnd": "",
+      "quote": "2° is het verboden te roken; dit rookverbod is aangegeven op de buitenwand van de toegangsdeuren en binnen de lokalen; dit rookverbod dient niet aangegeven als het lokaal of de plaats gelegen is binnen een grotere rookvrije zone; het rookverbod is dan aangegeven bij alle toegangen tot de rookvrije zone;"
+    }
+  ],
+  "actor": {
+    "text": "The operator (exploitant) of an installation of rubric 17.1.2, or the operator's appointee, for the rooms or places where GHS02 group 1 gases are produced, stored or handled. VLAREM II conditions bind the operator; workers, drivers and contractors are concerned only as persons whose conduct the operator must control.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "action": {
+    "text": "Ensure that nobody smokes in those rooms or places and indicate the smoking ban on the outer wall of the access doors and inside the rooms.",
+    "evidenceIds": ["e3"]
+  },
+  "conditions": [],
+  "exceptions": [
+    {
+      "text": "The ban need not be indicated at the room or place if it lies within a larger smoke-free zone; the ban is then indicated at all entrances to that smoke-free zone.",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Archived VLAREM II consolidation (Codex Vlaanderen open data, SHA-256 1acee144…) as plain text; art. 5.17.3.1.2 is shown '(vanaf 2019-10-01)' and the table of contents of the 13 December 2026 copy lists it as '01/10/2019 - ...' with no end date. Force on the date of use, later amendments and the authentic Belgian Official Gazette text were not verified.",
+    "Section 5.17.3 applies to installations of rubric 17.1.2 (art. 5.17.3.1.1 § 1, read as context). Whether a company's storage of propane, acetylene or other GHS02 gas cylinders is classified under rubric 17.1.2, and from which quantity, depends on the classification list (not checked here); the environmental permit may set other or additional conditions.",
+    "The pictogram duty of the last subparagraph of § 3 (presence of the gases and the smoking and fire bans) is in lk-8565c57f-9326-4f4d-88d4-426bc800196e; for portable-receptacle stores art. 5.17.3.2.9 §§ 2-3 adds its own smoking ban and pictograms (lk-5a9c98e1-3863-4c24-86a0-0739ef8e1564).",
+    "LR5 improvement 2026-12-15: split from the compound record lk-01288f19-9684-4e17-9b7a-121f235192ac, which a blind Opus initial review (run-lr5-opus-w5-7e13-b, package lp-7e13db10fde87a2acec790ab) found bundled independently amendable bans of art. 5.17.3.1.2 §§ 3-4, each with its own exceptions; this record states the § 3, 2° smoking ban and how it is indicated. Quotations re-checked against the archived text. The original keeps its text and history.",
+    "Research proposition, not validated, not legal advice and not an executable rule; it does not establish that a company's installation is classified, which class or rubric applies, or that it complies. Empty arrays do not establish the absence of conditions or exceptions."
+  ],
+  "authorityType": "LEGISLATION",
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-01288f19-9684-4e17-9b7a-121f235192ac",
+      "evidenceIds": ["e1"],
+      "note": "Atomic successor: art. 5.17.3.1.2 § 3, 2° (smoking ban and its indication)."
+    }
+  ],
+  "review": null
+}

@@ -1,0 +1,626 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-5b724d29c2d032cc00c8f5c1",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w21-r4-fb",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "e965518c01474d920a262622a53b622103ebd78e",
+  "startedAt": "2026-12-16T22:46:02Z",
+  "completedAt": "2026-12-16T22:48:54Z",
+  "assigned": [
+    "lk-8aea765c-fc7d-472a-a8ac-382f32afd595",
+    "lk-08a129cf-0cff-45e5-93d0-c71f101547c9",
+    "lk-1d94110c-0f79-47c7-980f-bef50c984c5c",
+    "lk-3952a88c-5694-4e8d-ad71-0283ff75b183",
+    "lk-ef39a076-254d-4aa7-875f-ca1915f10af8",
+    "lk-d8636ea6-6919-4084-b3a7-5b48d42a0c93",
+    "lk-b162e4bb-54e8-4ad8-b5bd-fd44804caffa"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-8aea765c-fc7d-472a-a8ac-382f32afd595",
+      "inputSha256": "ad6bbe83aed5824587621b0d76670c0e556c44f82fbea7d14ba43f1e359d998a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "Decree art. 20, 2° requires compliance with art. 38, § 1, first paragraph, and § 2. The first paragraph of § 1 only requires a bypass corridor meeting annex 4, title III where the worksite interrupts an active users' route; the diversion of active users is the fallback in the third paragraph of § 1, which art. 20 does not reference. The parenthetical gloss 'a bypass corridor or diversion' therefore reads the exemption slightly wider than the text. Title and the cited paragraph numbers are correct.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e13"],
+          "proposedCorrection": "Replace the gloss with: '(where the worksite interrupts an active users' route, a bypass corridor meeting annex 4, title III is set up; the diversion of art. 38, § 1, third paragraph is not referenced)'.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "The exception restates decree art. 20, which is held by the ACTIVE record lk-d5e7414b-f491-4da3-b8a9-2c336aa4b0f4; the record names it only in text and has no EXCEPTION_TO or DEPENDS_ON edge to it. Not a duplicate: this record's main rule is the art. 32 referral scope.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9", "e13"],
+          "proposedCorrection": "Add a relationship to lk-d5e7414b (the art. 20 exemption record) with evidence e9 and e13, binding its digest at the next review."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9b1aa4fab69be9604e47aadd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2897ee24f58827f6787dc8d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8fd5a53dde6b0c7988329b3a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ec784a5b120977c33a5740b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f93f5f984e8e53e403abd40",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7f773d022229985e093024b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f95eff0632513e6ed8b22875",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1526e6e76a12658c3029cfe5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68c4fcdeffde31011fdca0bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-93ba9a7ed521b6787d66602e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd8a89de1a2e778e114add9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a510a8eda572446286a27ed",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels special-powers decrees 2020/034 and 2020/048 on an exceptional regime for execution permits (listed by Justel, not archived)",
+        "French text of the Brussels ordinance of 3 May 2018 (not archived; Dutch Justel text read)",
+        "Annex 2 to the decree of 4 April 2019 (list of municipal roads), archived as gazette copy and OCR, not checked road by road"
+      ],
+      "attestation": {
+        "propositionSha256": "ad6bbe83aed5824587621b0d76670c0e556c44f82fbea7d14ba43f1e359d998a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction contractor or utility applying for an execution permit for works on a Brussels regional road, listed municipal road or hypercoordination zone is subject to the Commission advice step, which affects the permit timeline.",
+        "blind": true
+      },
+      "notes": "Art. 32 read in full in the archived Dutch Justel text with decree arts. 20, 21, 38 and 49 (French). Subsection 2 in force since 1 October 2019; hypercoordination is Book II title 2 (in force), not the deferred title 4. Justel records no amendment of ordinance or decree. No ACTIVE duplicate; lk-f86f7b55 and lk-2517d7ce are SPLIT."
+    },
+    {
+      "propositionId": "lk-08a129cf-0cff-45e5-93d0-c71f101547c9",
+      "inputSha256": "ddb8dc380ef893d7058244088ba03737b8667ca7d89a88e0748289133dd54dd2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5c403d9b0444f4922ee3f232",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c207ab6320f1e3fb76981340",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-844eb326da04961da6ee8123",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69b282a5b7078e64e294e5b4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1526e6e76a12658c3029cfe5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68c4fcdeffde31011fdca0bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-94b97f2d540930087f62017f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2a90b4dc1681f077459cdb6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d57f40981639244c92413bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-731f741450df289ed4ed7933",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd8a89de1a2e778e114add9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a510a8eda572446286a27ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5d96417915507301664f0db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-faaab1d497bc4b98d2de8b43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-459a9889b046fbed8348ba5f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels special-powers decrees 2020/034 and 2020/048 on an exceptional regime for execution permits (listed by Justel, not archived)",
+        "French text of the Brussels ordinance of 3 May 2018 (not archived; Dutch Justel text read)"
+      ],
+      "attestation": {
+        "propositionSha256": "ddb8dc380ef893d7058244088ba03737b8667ca7d89a88e0748289133dd54dd2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor carrying out a worksite on the Brussels public road is a verzoeker under art. 2, 6° and must report disruptive phases in real time, also on permit-exempt worksites.",
+        "blind": true
+      },
+      "notes": "Art. 59 read with arts. 2, 6°-7°, 53-55 and decree arts. 31 and 49. Art. 59, second paragraph overrides the art. 53 exclusion. Coordination title deferred. No other ACTIVE record on art. 59."
+    },
+    {
+      "propositionId": "lk-1d94110c-0f79-47c7-980f-bef50c984c5c",
+      "inputSha256": "ea27ca5c4cd3b733a225e33d8e8bb8943f9f99cc957ee2e2d8d6620f86732da2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9b1aa4fab69be9604e47aadd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2897ee24f58827f6787dc8d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8fd5a53dde6b0c7988329b3a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0670e5e52ce32196fa09e19",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1526e6e76a12658c3029cfe5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68c4fcdeffde31011fdca0bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-93ba9a7ed521b6787d66602e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd8a89de1a2e778e114add9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a510a8eda572446286a27ed",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-582adf48-2868-4479-8889-d0ddd9e9845c": "7b8f60d65d2abd4fc570f3d3f34bc2b5d3150796ca5b36a384e2f6d30868b3bd",
+        "lk-8aea765c-fc7d-472a-a8ac-382f32afd595": "ad6bbe83aed5824587621b0d76670c0e556c44f82fbea7d14ba43f1e359d998a"
+      },
+      "unreadSources": [
+        "Brussels special-powers decrees 2020/034 and 2020/048 on an exceptional regime for execution permits (listed by Justel, not archived)",
+        "French text of the Brussels ordinance of 3 May 2018 (not archived; Dutch Justel text read)"
+      ],
+      "attestation": {
+        "propositionSha256": "ea27ca5c4cd3b733a225e33d8e8bb8943f9f99cc957ee2e2d8d6620f86732da2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The road manager's proposal period is a step in the permit timeline of a construction company applying for an execution permit on a Brussels road.",
+        "blind": true
+      },
+      "notes": "Art. 33 read with arts. 31, 32, 35 and 2, 10°. Delegation to the Commission (subsection 4) is deferred, so the road manager handles the file. Dependency digests match the current records."
+    },
+    {
+      "propositionId": "lk-3952a88c-5694-4e8d-ad71-0283ff75b183",
+      "inputSha256": "36e4da113147abe418d537472e32e1918b7b753859ad941eb6bebf515e973ca8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The second condition states the duty to give reasons in the light of the Commission's advice, which is art. 36, § 3, while the title and scope are limited to art. 36, § 1. It is a separate (small) duty of the same actor rather than a condition of the decision period.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Move the art. 36, § 3 reasoning duty to a limitation note (or name § 3 in the title), so the conditions only hold what determines the § 1 period."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ca90905b49478bc865cbf3dd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb399f8e40104e8f40a3f27e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-baa8870c1067fda7d15ad612",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1526e6e76a12658c3029cfe5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68c4fcdeffde31011fdca0bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-93ba9a7ed521b6787d66602e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-82060a439406e3c6c59b6545",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59b681e32a6dfee04542af2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06915e770d4c018b607b3d58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd8a89de1a2e778e114add9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a510a8eda572446286a27ed",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-582adf48-2868-4479-8889-d0ddd9e9845c": "7b8f60d65d2abd4fc570f3d3f34bc2b5d3150796ca5b36a384e2f6d30868b3bd",
+        "lk-8aea765c-fc7d-472a-a8ac-382f32afd595": "ad6bbe83aed5824587621b0d76670c0e556c44f82fbea7d14ba43f1e359d998a",
+        "lk-ef39a076-254d-4aa7-875f-ca1915f10af8": "db13eb8cf1eafaf17eface2d1b892fe5ee615b515aa3f1d9d9ae11b7a4e1325a"
+      },
+      "unreadSources": [
+        "Brussels special-powers decrees 2020/034 and 2020/048 on an exceptional regime for execution permits (listed by Justel, not archived)",
+        "French text of the Brussels ordinance of 3 May 2018 (not archived; Dutch Justel text read)"
+      ],
+      "attestation": {
+        "propositionSha256": "36e4da113147abe418d537472e32e1918b7b753859ad941eb6bebf515e973ca8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The decision periods determine when a construction company applying for a Brussels execution permit can expect a decision.",
+        "blind": true
+      },
+      "notes": "Art. 36 read in full; § 1 periods correctly rendered with both start points. Book VI appeals (art. 77) deferred by decree art. 49, § 1, 5°. Dependency digests match."
+    },
+    {
+      "propositionId": "lk-ef39a076-254d-4aa7-875f-ca1915f10af8",
+      "inputSha256": "db13eb8cf1eafaf17eface2d1b892fe5ee615b515aa3f1d9d9ae11b7a4e1325a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9b1aa4fab69be9604e47aadd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2897ee24f58827f6787dc8d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8fd5a53dde6b0c7988329b3a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0670e5e52ce32196fa09e19",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca90905b49478bc865cbf3dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb399f8e40104e8f40a3f27e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1526e6e76a12658c3029cfe5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68c4fcdeffde31011fdca0bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-93ba9a7ed521b6787d66602e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd8a89de1a2e778e114add9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a510a8eda572446286a27ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69b282a5b7078e64e294e5b4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-1d94110c-0f79-47c7-980f-bef50c984c5c": "ea27ca5c4cd3b733a225e33d8e8bb8943f9f99cc957ee2e2d8d6620f86732da2",
+        "lk-8aea765c-fc7d-472a-a8ac-382f32afd595": "ad6bbe83aed5824587621b0d76670c0e556c44f82fbea7d14ba43f1e359d998a"
+      },
+      "unreadSources": [
+        "Brussels special-powers decrees 2020/034 and 2020/048 on an exceptional regime for execution permits (listed by Justel, not archived)",
+        "French text of the Brussels ordinance of 3 May 2018 (not archived; Dutch Justel text read)"
+      ],
+      "attestation": {
+        "propositionSha256": "db13eb8cf1eafaf17eface2d1b892fe5ee615b515aa3f1d9d9ae11b7a4e1325a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Commission advice period and the deemed favourable advice determine the permit timeline for a construction company whose application is referred under art. 32.",
+        "blind": true
+      },
+      "notes": "Arts. 34 and 35 read in full; keeping art. 34 with art. 35 is justified because art. 34 steps move the art. 35 start point; one actor (Commission). Hearing right correctly limited to the aanvrager. Dependency digests match."
+    },
+    {
+      "propositionId": "lk-d8636ea6-6919-4084-b3a7-5b48d42a0c93",
+      "inputSha256": "af09d583ca333f7dee583df80077771354615bf9a5dc58b0df5cdecc5723eb39",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ca90905b49478bc865cbf3dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb399f8e40104e8f40a3f27e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-baa8870c1067fda7d15ad612",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0670e5e52ce32196fa09e19",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-82060a439406e3c6c59b6545",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59b681e32a6dfee04542af2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06915e770d4c018b607b3d58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd8a89de1a2e778e114add9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a510a8eda572446286a27ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45418a3b3e498e09103c43d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e68649fe44972cc03ca6e6e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8620672785d067083bdd40c5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-3952a88c-5694-4e8d-ad71-0283ff75b183": "36e4da113147abe418d537472e32e1918b7b753859ad941eb6bebf515e973ca8",
+        "lk-8aea765c-fc7d-472a-a8ac-382f32afd595": "ad6bbe83aed5824587621b0d76670c0e556c44f82fbea7d14ba43f1e359d998a",
+        "lk-ef39a076-254d-4aa7-875f-ca1915f10af8": "db13eb8cf1eafaf17eface2d1b892fe5ee615b515aa3f1d9d9ae11b7a4e1325a"
+      },
+      "unreadSources": [
+        "Brussels special-powers decrees 2020/034 and 2020/048 on an exceptional regime for execution permits (listed by Justel, not archived)",
+        "French text of the Brussels ordinance of 3 May 2018 (not archived; Dutch Justel text read)"
+      ],
+      "attestation": {
+        "propositionSha256": "af09d583ca333f7dee583df80077771354615bf9a5dc58b0df5cdecc5723eb39",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that applied for a Brussels execution permit must treat the road manager's silence as a refusal unless a timely favourable Commission advice exists.",
+        "blind": true
+      },
+      "notes": "Art. 36, § 2 read with § 4, art. 29, art. 35, § 2 and decree art. 49, § 1, 1° and 5°; the Dutch Gazette reading 'Boek V' was verified in the archived gazette copy. Open question on a deemed favourable advice correctly left open. Dependency digests match."
+    },
+    {
+      "propositionId": "lk-b162e4bb-54e8-4ad8-b5bd-fd44804caffa",
+      "inputSha256": "8acaeffff6953cc522d43aa01dcad98a3666693197472389f778396ceb515cef",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "In the title 'from that notification' has no clear antecedent and can be read as the entry of the order in the information system. Under art. 69, third paragraph the bar on further intervention runs from the notification of the road manager's decision to use ex officio measures (art. 69, second paragraph), which the second condition states correctly.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Write in the title: 'and from the notification, through the information system, of the road manager's decision to act ex officio the verzoeker may no longer intervene ...'."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-89a4bc14346b7003d5f60f1e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-462c06bc4713b48df00691f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad3dd55470d3617b6beeb521",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37448996c33a756b842bd569",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69b282a5b7078e64e294e5b4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1526e6e76a12658c3029cfe5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68c4fcdeffde31011fdca0bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-94b97f2d540930087f62017f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f2a90b4dc1681f077459cdb6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d57f40981639244c92413bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-731f741450df289ed4ed7933",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62803eb56b32de6f839c90c6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French text of the Brussels ordinance of 3 May 2018 (not archived; Dutch Justel text read)"
+      ],
+      "attestation": {
+        "propositionSha256": "8acaeffff6953cc522d43aa01dcad98a3666693197472389f778396ceb515cef",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor carrying out a Brussels road worksite under a permit or special conditions is a verzoeker exposed to ex officio substitution and loss of the permit's benefit if it ignores a road manager's order.",
+        "blind": true
+      },
+      "notes": "Arts. 68-70 read with arts. 2, 6°, 53-55; arts. 68-70 in force since 1 October 2019. No other ACTIVE record states art. 69."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.5,
+      "detail": "run once by the orchestrator at e965518c01474d920a262622a53b622103ebd78e for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.4,
+      "detail": "run once by the orchestrator at e965518c01474d920a262622a53b622103ebd78e for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  }
+}

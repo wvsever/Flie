@@ -25,23 +25,74 @@
       "versionStart": "2018-02-12",
       "versionEnd": "2999-12-31",
       "quote": "1° voor de risicogronden, vermeld in paragraaf 1, 1° : vóór 31 januari 2027;"
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-soil-decree-2006",
+      "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+      "passageId": "p-5ec9643f4e6c5838931d3e99",
+      "versionId": "1329949",
+      "versionStart": "2018-02-12",
+      "versionEnd": "2999-12-31",
+      "quote": "§ 1. Voor de volgende risicogronden waarop volgens de informatie in het grondeninformatieregister nog geen oriënterend bodemonderzoek is uitgevoerd, moet op initiatief en op kosten van de volgende personen een oriënterend bodemonderzoek worden uitgevoerd:"
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-soil-decree-2006",
+      "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+      "passageId": "p-5ec9643f4e6c5838931d3e99",
+      "versionId": "1329949",
+      "versionStart": "2018-02-12",
+      "versionEnd": "2999-12-31",
+      "quote": "1° risicogronden waarop een of meer risico-inrichtingen, aangeduid in bijlage 1 van het VLAREBO-besluit van 14 december 2007 met kenletter `O', worden geëxploiteerd met aanvang van de exploitatie vóór 29 oktober 1995: de exploitant van de risico-inrichting;"
+    },
+    {
+      "id": "e5",
+      "sourceId": "flemish-soil-decree-2006",
+      "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+      "passageId": "p-5ec9643f4e6c5838931d3e99",
+      "versionId": "1329949",
+      "versionStart": "2018-02-12",
+      "versionEnd": "2999-12-31",
+      "quote": "De bodemsaneringsdeskundige onder wiens leiding het oriënterend bodemonderzoek werd uitgevoerd, dient het verslag in bij de OVAM."
     }
   ],
   "actor": {
-    "text": "Responsible operator under article 31(1)(1)",
-    "evidenceIds": ["e1", "e2"]
+    "text": "The operator (exploitant) of the risk installation on a risk land described in article 31, § 1, 1°, who must have the exploratory soil investigation carried out at its own initiative and cost; the report itself is submitted to OVAM by the soil remediation expert under whose direction the investigation was carried out.",
+    "evidenceIds": ["e3", "e4", "e5"]
   },
   "action": {
-    "text": "Complete exploratory investigation and submit report to OVAM before 31 January 2027 for category identified in paragraph 1(1).",
-    "evidenceIds": ["e1", "e2"]
+    "text": "Have the exploratory soil investigation (oriënterend bodemonderzoek) carried out, and have its report submitted to OVAM by the soil remediation expert who led it, before 31 January 2027.",
+    "evidenceIds": ["e1", "e2", "e3", "e5"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "The land is a risk land on which, according to the information in the land information register (grondeninformatieregister), no exploratory soil investigation has yet been carried out.",
+      "evidenceIds": ["e3"]
+    },
+    {
+      "text": "One or more risk installations designated in Annex 1 of the VLAREBO decree of 14 December 2007 with the code letter 'O' are operated on that risk land (present tense: currently operated).",
+      "evidenceIds": ["e4"]
+    },
+    {
+      "text": "The operation of that risk installation started before 29 October 1995. The conditions are cumulative.",
+      "evidenceIds": ["e4"]
+    }
+  ],
   "exceptions": [],
-  "timing": [],
+  "timing": [
+    {
+      "text": "Deadline: the investigation must be carried out and its report submitted to OVAM before (vóór) 31 January 2027.",
+      "evidenceIds": ["e1", "e2"]
+    }
+  ],
   "quantities": [],
   "limitations": [
     "Draft reading of archived Article 31. (Codex version 1329949; publisher start 2018-02-12T00:00:00, end 2999-12-31T00:00:00). The publisher dates are not a verified effective period.",
-    "Read the entire article, cited provisions, implementing measures, authentic publication and later amendments before deciding applicability. Empty claim arrays do not establish absence of conditions, exceptions or thresholds. No executable rule; independent review required."
+    "Read the entire article, cited provisions, implementing measures, authentic publication and later amendments before deciding applicability. Empty claim arrays do not establish absence of conditions, exceptions or thresholds. No executable rule; independent review required.",
+    "LR5 improvement 2026-12-16: added the cumulative prerequisites of article 31, § 1, 1° as conditions and corrected the actor split (the operator bears initiative and cost; the soil remediation expert who led the investigation submits the report to OVAM), both read in Codex version 1329949.",
+    "LR5 improvement 2026-12-16: a future version of article 31 (Codex version 1429116) is archived with start 3000-01-01, a placeholder for a date to be set by the Flemish Government; its commencement is unknown and it is not in force. It keeps § 1, 1° and the § 2, 1° deadline unchanged and only drops the § 3 sentence on appeal to the Flemish Government under articles 153 to 155.",
+    "LR5 improvement 2026-12-16: the owner exemption of article 31, § 3 and its transfer under § 4 apply to the owner under § 1, 2°, not to the operator under § 1, 1°; the parallel owner deadlines of § 2, 2° are not stated here. Which VLAREBO Annex 1 rubrics carry code letter 'O' is not resolved in this record and must be read in the VLAREBO version in force."
   ],
   "review": null
 }

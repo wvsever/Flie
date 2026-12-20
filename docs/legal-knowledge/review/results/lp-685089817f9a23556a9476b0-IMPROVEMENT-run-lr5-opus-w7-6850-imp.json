@@ -1,0 +1,286 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-685089817f9a23556a9476b0",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w7-6850-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "151239dbde0407530c2dabef522cfae1e62b193b",
+  "startedAt": "2026-12-16T00:23:59Z",
+  "completedAt": "2026-12-16T00:29:03Z",
+  "assigned": [
+    "lk-7141ed83-1e1d-417f-b4fd-8a06bcb3710a",
+    "lk-9aa426a2-98b5-4166-bc66-de0000eb4e86"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 7518 valid propositions; version-status warnings only, none for the assigned propositions or the eight successors; all successor quotations re-verified inside their passages with the archive re-extraction"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  },
+  "items": [
+    {
+      "propositionId": "lk-7141ed83-1e1d-417f-b4fd-8a06bcb3710a",
+      "inputSha256": "e16b187f38410084be86164978d31e377d2dc6de486ffc365ff7b691b448a179",
+      "outputSha256": "302bd240d23ca7d3f6bf4da0081ea87f0af0c18e42dc652193662ed60a28c2b4",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "NON_MATERIAL",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The record bundles at least four independently amendable rules with different actors and triggers: the controller's notification to the supervisory authority (art. 33(1),(3),(4)), the processor's duty to inform the controller (art. 33(2)), the controller's duty to document every breach whether or not notified (art. 33(5)), and the communication to data subjects where the risk is high, with its own exceptions (art. 34(1)-(3)). Kind 'deadline' fits only the first.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e4", "e8", "e9", "e10"],
+          "proposedCorrection": "Retain this record as SPLIT and create successors: (a) controller notification to the authority with 72-hour timing, contents, phased information and the 'unlikely to result in a risk' exception; (b) processor informs controller without undue delay; (c) controller documents all breaches; (d) art. 34 communication to data subjects on likely high risk, with all three art. 34(3) exceptions and art. 34(4).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified against art. 33 and 34 (passages p-11b195d896464807a0ace355, p-19b6a4e03c497e3a68b91599): four rules with different actors and triggers. Split into lk-454299dd-0a9e-45bf-956c-dcc770db654c (controller notifies the authority, art. 33(1), (3), (4), with the risk exception, reasons for delay and phased information), lk-eb28a4f1-0a30-4def-90ca-5676a9694e97 (processor informs controller, art. 33(2)), lk-5504185f-fd0c-41b3-9f8f-3bc447dbbcdd (documentation of all breaches, art. 33(5)) and lk-19bd1531-1897-4fd5-86fa-a87495e7f851 (communication to data subjects, art. 34, with 34(2), all three 34(3) exceptions, 34(4), and the art. 23 GDPR / Belgian privacy act arts. 11 and 14 restrictions). Each successor states arts. 2(1), 2(2) and 3(1) scope and art. 99(2) application date and has a SPLIT_FROM edge; the original is marked SPLIT and kept as history.",
+          "resolutionEvidence": [
+            "p-11b195d896464807a0ace355",
+            "p-19b6a4e03c497e3a68b91599",
+            "p-58edb8cc9e1eb49eb93b1fc9",
+            "p-9ba7370fc5b43a7d6df58b54",
+            "p-36f235da62bfe09e1ad6619e"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "[Opus a f2] Art. 34(3) has three alternative exemptions (protective measures such as encryption, subsequent measures removing the high risk, disproportionate effort replaced by public communication) and art. 34(4) lets the authority require communication; the record mentions only (a) 'among others'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e10"],
+          "proposedCorrection": "In the art. 34 successor, list art. 34(3)(a)-(c) and art. 34(4).",
+          "resolutionNote": "Resolved in successor lk-19bd1531-1897-4fd5-86fa-a87495e7f851: art. 34(3)(a), (b) and (c) (with the public-communication substitute) are separate exceptions, and art. 34(4) is a condition.",
+          "resolutionEvidence": ["p-19b6a4e03c497e3a68b91599"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] The record bundles four independently amendable rules with different actors and triggers: the controller's notification to the supervisory authority (art. 33(1), (3), (4)), the processor's duty to inform the controller (art. 33(2)), the controller's duty to document every breach regardless of notification (art. 33(5)) and the communication to data subjects for high-risk breaches (art. 34). Art. 34 is only partly represented: its content requirement (34(2)), the exceptions of 34(3)(b) and (c) (with the public-communication substitute) and the supervisory authority's power under 34(4) are absent, although the title presents it as part of the rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e4", "e8", "e9", "e10"],
+          "proposedCorrection": "Split into: (a) controller notification to the authority under art. 33(1), (3), (4) with the risk exception and reasons for delay; (b) processor informs controller without undue delay (art. 33(2)); (c) controller documents all breaches (art. 33(5)); (d) communication to data subjects under art. 34 with 34(2) content, all three 34(3) exceptions including the public-communication substitute in (c), and 34(4). Link the successors.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same split as Opus a f1; successor lk-19bd1531-1897-4fd5-86fa-a87495e7f851 now states art. 34(2) content (clear and plain language, art. 33(3)(b)-(d) items, with a DEPENDS_ON edge to lk-454299dd-0a9e-45bf-956c-dcc770db654c), all three art. 34(3) exceptions and art. 34(4).",
+          "resolutionEvidence": [
+            "p-11b195d896464807a0ace355",
+            "p-19b6a4e03c497e3a68b91599",
+            "p-05894f4deb48ebdeb046a87b",
+            "p-c77561df9e8dbb9df174fc9b",
+            "p-e22d19f6c38dbd4bf08f60fe"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1e69cc2be1cae2969d876645",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-11b195d896464807a0ace355",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-19b6a4e03c497e3a68b91599",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b152b696e2d6fae2ea671dd5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8731bbc619450c4968f23b57",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36f235da62bfe09e1ad6619e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88594c3fbec7935b4036125b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58edb8cc9e1eb49eb93b1fc9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ba7370fc5b43a7d6df58b54",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05894f4deb48ebdeb046a87b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c77561df9e8dbb9df174fc9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e22d19f6c38dbd4bf08f60fe",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "successorIds": [
+        "lk-454299dd-0a9e-45bf-956c-dcc770db654c",
+        "lk-eb28a4f1-0a30-4def-90ca-5676a9694e97",
+        "lk-5504185f-fd0c-41b3-9f8f-3bc447dbbcdd",
+        "lk-19bd1531-1897-4fd5-86fa-a87495e7f851"
+      ],
+      "unreadSources": [
+        "Later GDPR amendments or corrigenda (none archived; currency beyond the 2016 OJ text not verified)",
+        "Belgian privacy act 2018: only the provisions named in the successors' limitations were read; force on the date of use not verified against the Official Gazette"
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-16: findings of blind reviews run-lr5-opus-w7-6850-a and -b verified against the archived texts and resolved by a split; the original keeps its claims, gains lifecycle SPLIT and one dated limitation line, and its stale Fable review binding is set to null. No GPT-6.2 result mentions this record. No other proposition points at it with DEPENDS_ON or EXCEPTION_TO."
+    },
+    {
+      "propositionId": "lk-9aa426a2-98b5-4166-bc66-de0000eb4e86",
+      "inputSha256": "41cf66c3d2b14c73b6efe380ec7b748adb59d81a87a6322e10a5a1ff1aead944",
+      "outputSha256": "20cc0ea77d3f2210e963b62a5b34ceb651061390168f0b5296733f2419a6977c",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "NON_MATERIAL",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/exceptions/1",
+          "explanation": "[Opus a f1] Art. 28(10) (a processor that determines purposes and means is deemed controller) is a separate deeming rule for a different actor, not an exception to the controller's duty to use qualified processors under a contract; listing it as an exception misstates the logic. The record also bundles the processor's own direct duties on sub-processors (art. 28(2) and (4)), a different actor and trigger.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e9", "e11", "e15"],
+          "proposedCorrection": "Keep the controller's duty (art. 28(1), (3), (9)) here; move art. 28(2)/(4) sub-processor duties of the processor and art. 28(10) requalification into separate records, and remove 28(10) from exceptions.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified against art. 28 (passages p-a49fd9d7e5a32a30ccf7a8c4, p-00b7082649a96f33f9f045e0): art. 28(10) is a deeming rule, not an exception, and art. 28(2)/(4) bind the processor. Split into lk-27ab2cb8-7b54-4bcd-b232-95c3c8881fbf (controller: art. 28(1), (3) first subparagraph, (5), (6), (9)), lk-8c7bab38-0e46-4245-a178-9da0560079f7 (processor sub-processor duties, art. 28(2), (4)), lk-24ab28c3-43c9-4e2e-a019-7c687a9e3179 (art. 28(10) requalification, kind definition) and lk-3c408df7-5608-4bff-aeff-996305cd5c0c (processor reports an infringing instruction, art. 28(3) second subparagraph). Each successor states scope (arts. 2, 3) and application date (art. 99(2)) and has a SPLIT_FROM edge.",
+          "resolutionEvidence": [
+            "p-a49fd9d7e5a32a30ccf7a8c4",
+            "p-00b7082649a96f33f9f045e0",
+            "p-58edb8cc9e1eb49eb93b1fc9",
+            "p-9ba7370fc5b43a7d6df58b54",
+            "p-36f235da62bfe09e1ad6619e"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f2] Mandatory contract terms art. 28(3)(f) (assistance with arts. 32-36) and (h) (making information available to demonstrate compliance) and the duty to inform the controller of infringing instructions are omitted or only implied.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Add art. 28(3)(f) and (h) and the second subparagraph of art. 28(3).",
+          "resolutionNote": "Successor lk-27ab2cb8-7b54-4bcd-b232-95c3c8881fbf now lists clauses (a) to (h) of art. 28(3), including (f) assistance with arts. 32 to 36 and the full (h) (information to demonstrate compliance and audits); the second subparagraph is its own successor lk-3c408df7-5608-4bff-aeff-996305cd5c0c.",
+          "resolutionEvidence": ["p-a49fd9d7e5a32a30ccf7a8c4", "p-00b7082649a96f33f9f045e0"]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] The action enumerates the clauses the art. 28(3) contract must contain but omits art. 28(3)(f): the processor must assist the controller in complying with arts. 32 to 36 (security, breach notification and communication, DPIA, prior consultation). It also omits from (h) the duty to make available all information needed to demonstrate compliance and the processor's duty to inform the controller immediately of an instruction it considers infringing. A company using this record to check a hosting or identity provider's processing agreement would accept a contract that lacks a mandatory clause, which bears directly on the breach-notification flow.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e8"],
+          "proposedCorrection": "Add to the action: assist the controller with obligations under arts. 32 to 36, taking into account the nature of processing and information available; make available all information necessary to demonstrate compliance; inform the controller immediately if an instruction infringes data-protection law. Cite art. 28(3)(f) and (h) with its second subparagraph from passages p-a49fd9d7e5a32a30ccf7a8c4 and p-00b7082649a96f33f9f045e0.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Confirmed: art. 28(3)(f) and the information limb of (h) were missing. Successor lk-27ab2cb8-7b54-4bcd-b232-95c3c8881fbf quotes and states (f) and the full (h); the processor's duty to inform the controller immediately of an infringing instruction is stated in successor lk-3c408df7-5608-4bff-aeff-996305cd5c0c.",
+          "resolutionEvidence": ["p-a49fd9d7e5a32a30ccf7a8c4", "p-00b7082649a96f33f9f045e0"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f2] Art. 28(10) (a processor that determines purposes and means in breach of the regulation is considered a controller) is a separate legal consequence, not an exception to the controller's contracting duty; the sub-processor rules of art. 28(2) and (4) bind the processor rather than the controller. Keeping the contractual regime together is defensible, but art. 28(10) should be its own record or a GRAPH link.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e11"],
+          "proposedCorrection": "Move art. 28(10) to a separate proposition or note, and label the art. 28(2)/(4) conditions as processor obligations.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Art. 28(10) moved to its own successor lk-24ab28c3-43c9-4e2e-a019-7c687a9e3179 and removed from the exceptions; the art. 28(2)/(4) duties are stated as processor obligations in successor lk-8c7bab38-0e46-4245-a178-9da0560079f7.",
+          "resolutionEvidence": ["p-00b7082649a96f33f9f045e0"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a4e8e5f0dc60acd06cca0e6a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a49fd9d7e5a32a30ccf7a8c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00b7082649a96f33f9f045e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac1e0bd09f2cf3701e730d06",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-605adfcbd6f6729041ffc637",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3f3e2f2648859e54cbd8418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f9101c82b45df617d8a0758",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8731bbc619450c4968f23b57",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36f235da62bfe09e1ad6619e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88594c3fbec7935b4036125b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58edb8cc9e1eb49eb93b1fc9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ba7370fc5b43a7d6df58b54",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "successorIds": [
+        "lk-27ab2cb8-7b54-4bcd-b232-95c3c8881fbf",
+        "lk-8c7bab38-0e46-4245-a178-9da0560079f7",
+        "lk-24ab28c3-43c9-4e2e-a019-7c687a9e3179",
+        "lk-3c408df7-5608-4bff-aeff-996305cd5c0c"
+      ],
+      "unreadSources": [
+        "Later GDPR amendments or corrigenda (none archived; currency beyond the 2016 OJ text not verified)",
+        "Belgian privacy act 2018: only the provisions named in the successors' limitations were read; force on the date of use not verified against the Official Gazette",
+        "Standard contractual clauses under GDPR art. 28(7) and (8) (not archived)"
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-16: findings of blind reviews run-lr5-opus-w7-6850-a and -b verified against the archived texts and resolved by a split; the original keeps its claims, gains lifecycle SPLIT and one dated limitation line, and its stale Fable review binding is set to null. No GPT-6.2 result mentions this record. No other proposition points at it with DEPENDS_ON or EXCEPTION_TO."
+    }
+  ]
+}

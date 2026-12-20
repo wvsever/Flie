@@ -1,0 +1,222 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-cd18a7f757d81ef196a92cb1",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w17-g3-fix",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "dd1fb3184cfad71a11cf60131290ffbd10bbce9a",
+  "startedAt": "2026-12-16T15:53:47Z",
+  "completedAt": "2026-12-16T15:59:33Z",
+  "assigned": [
+    "lk-b967ae3e-b186-4b95-bbeb-a183b159b1e3",
+    "lk-fe42950a-a033-4972-a2bf-87fee35d18c0"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; no error or warning for the assigned records or their successors"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "exit 0"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w17/stage-fix/run-lr5-opus-w17-g3-fix",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  },
+  "items": [
+    {
+      "propositionId": "lk-b967ae3e-b186-4b95-bbeb-a183b159b1e3",
+      "inputSha256": "2aacd9f9ba828875acd3db8acb109c922389a4a9098526c9aed2c59e38c823d5",
+      "outputSha256": "e247b7af6a578841e71f1cfb71ad06056ac8849987670265b280f673043a2a63",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w17-g3-fb f1] The record joins OVAM's 60-day decision period (VLAREBO art. 152/1, second paragraph; actor OVAM) with the right of all interested parties to appeal to the Flemish Government (Soil Decree art. 122, § 6, with arts. 153 to 155). The appeal has a different actor, a different instrument and is independently amendable: the archived future version 1429130 of art. 122 empties § 6 while leaving § 5 unchanged, and arts. 153 to 155 have their own current versions (arts. 154 and 155 replaced from 20 August 2026; art. 153 makes the appeal non-suspensive) and future versions. Title, timing and limitations carry both rules.",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Keep this record to OVAM's examination and 60-day notification under VLAREBO art. 152/1, second paragraph (e1, e2). Move the art. 122, § 6, appeal (e3, with the non-suspensive character of art. 153 and the procedure of arts. 154-155 in their versions from 20 August 2026, and the unknown-commencement future version) into a separate record linked by a relationship, and drop the appeal from the title.",
+          "rootCause": "COMPOUND",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified: VLAREBO art. 152/1, second paragraph (version 1356528) gives OVAM the 60-day decision period; Soil Decree art. 122, § 6 (version 1319827) gives all interested parties an appeal under arts. 153 to 155 (153 non-suspensive, 154-155 in versions from 20 August 2026), and future version 1429130 empties § 6 only. Split into lk-5c3eb7bc-d2bb-42f8-ba4f-0ec6f216e7a9 (OVAM's 60-day notification) and lk-bade3536-61e5-46c2-adce-1a0866dab9c0 (appeal, with arts. 153-155, art. 4, § 1, and the unknown-commencement future versions stated as not in force); successor B DEPENDS_ON A.",
+          "resolutionEvidence": [
+            "p-a37bd0d900424041353bf417",
+            "p-fee08f0fb91634344777a0e5",
+            "p-79fe547ed71c75817acf51e2",
+            "p-e354834b6aef262b42c395a0",
+            "p-ee692fe745af6021a41f48ef",
+            "p-7382fbf8f2d5181244c81c88"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "[Opus run-lr5-opus-w17-g3-fa f1] The appeal right of all interested parties under Soil Decree art. 122, § 6, is a separate rule with a different actor, independently amendable (the archived future version empties § 6); it is carried in the title and timing of a record whose rule is OVAM's 60-day decision period. Stated correctly and with its currency caveat, so not misleading.",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Move the art. 122, § 6, appeal into its own record (or into limitations as a cross-reference) and drop it from the title.",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Same atomicity point as the fb MAJOR; resolved by the split: the appeal is now its own record lk-bade3536-61e5-46c2-adce-1a0866dab9c0 and is dropped from the title of lk-5c3eb7bc-d2bb-42f8-ba4f-0ec6f216e7a9.",
+          "resolutionEvidence": ["p-fee08f0fb91634344777a0e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-987cf6eaa684f45738283d65",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-a37bd0d900424041353bf417",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f80ce151c8ea2359416d4352",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-13e51997d1c93dcd4f24d7c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fee08f0fb91634344777a0e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9be3b495b3658523159c337e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Split into two atomic successors on the fb MAJOR (fa raised it as MINOR): OVAM's 60-day decision period and the art. 122, § 6, appeal. Original kept as history with lifecycle SPLIT.",
+      "successorIds": [
+        "lk-5c3eb7bc-d2bb-42f8-ba4f-0ec6f216e7a9",
+        "lk-bade3536-61e5-46c2-adce-1a0866dab9c0"
+      ]
+    },
+    {
+      "propositionId": "lk-fe42950a-a033-4972-a2bf-87fee35d18c0",
+      "inputSha256": "d9103ddf98d00bca4291b1a98f2e73ca02cadbf5de8c5f9c97fd02312ad47243",
+      "outputSha256": "8878bde8ed23cd2179e62b42869a7c1d3317b948671f3d05fa6a6704c01ab8bf",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-lr5-opus-w17-g3-fb f1] The record states the trigger as use of soil materials as soil under VLAREBO art. 161, § 2 (concentrations above Annex V or presumed non-listed contaminants) and leaves exceptions empty. VLAREBO art. 164 (version 1356535, since 1 April 2019) derogates from art. 161, § 2, for use as soil within a cadastral work zone (free use up to 80% of the Annex IV standards; above that under no-additional-groundwater-contamination and no-additional-risk conditions and the code of good practice), and art. 167 (version 1356538) derogates from arts. 161 and 162 for use within a zone for on-site use under a code of good practice. In those cases art. 161, § 4, second paragraph, and art. 177 do not require a receiving-land study. Both are common in construction earth-moving, so the record overstates when the study is required.",
+          "proposedCorrection": "Add exceptions citing VLAREBO art. 164 (use within the cadastral work zone, derogating from art. 161, § 2) and art. 167 (use within a zone for on-site use, derogating from arts. 161 and 162), stating that the receiving-land study requirement tied to art. 161, § 2, does not apply there; note that the codes of good practice they refer to are ministerial and not archived.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified: VLAREBO art. 164 (version 1356535, since 1 April 2019) allows use as soil within a cadastral work zone 'in afwijking van artikel 161, § 2, en artikel 162' (free up to 80% of the Annex IV standards; above that under no-additional-groundwater-contamination, no-additional-risk and code-of-good-practice conditions), and art. 167 (version 1356538) allows use within a zone for on-site use 'in afwijking van artikel 161 en 162' under a code of good practice. Both added as exceptions with quoted evidence (e7, e8); the record states that the art. 161, § 4, study is then not required by that provision, that art. 164 does not say how its own conditions are checked, and that the codes of good practice and zone delineations (arts. 163 and 166) are ministerial, not archived and unknown. No future versions archived; not amended by the decree of 16 October 2026.",
+          "resolutionEvidence": [
+            "p-2bd4eaeb9b52bfb1552de0d6",
+            "p-947aa2e237806c240ebe27e1",
+            "p-219013ce0d38d0a56b7e895d"
+          ]
+        },
+        {
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus run-lr5-opus-w17-g3-fb f2] Art. 181, § 3, says the study contains 'al de volgende gegevens' (all of the following data); the condition renders this as 'at least', which is not in the text.",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Say 'contains all of the following data'.",
+          "rootCause": "TRANSLATION",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Art. 181, § 3 (version 1526758) reads 'bevat al de volgende gegevens'; the condition now says 'all of the following data' and lists the three items.",
+          "resolutionEvidence": ["p-0dfbed23beb1fdb6b44613b8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5b3997170ee9cfef5e708127",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e50149cf17823eb94175777e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0dfbed23beb1fdb6b44613b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9781992a08b361cbe2e1c2c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0cd6e0f9ce2f1ef2ee74479a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-076afcae3964e32dd8156f0e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffd2c1bd1894b612c1eaa928",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-2cbe065bf1affb44895dc88f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-219013ce0d38d0a56b7e895d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-190e473b2c77fe39c29bc926",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83846491dcfa1a85922a79e5",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-0dc5d2da1117dc2417ab58b6",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-2bd4eaeb9b52bfb1552de0d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-947aa2e237806c240ebe27e1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Ministerial standard procedure for the receiving-land study and the codes of good practice for the cadastral work zone and the zone for on-site use (not archived)"
+      ],
+      "notes": "Added the art. 164 and art. 167 derogations as exceptions and corrected the art. 181, § 3, wording."
+    }
+  ]
+}

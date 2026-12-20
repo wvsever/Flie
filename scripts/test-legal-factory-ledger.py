@@ -59,12 +59,50 @@ class SharedLedgerTest(unittest.TestCase):
     def ledger(self, clone, remote="origin"):
         return claims.Ledger(None, self.clock, backend=claims.GitBackend(clone, remote, BRANCH))
 
+    def test_retry_attempt_projection_preserves_history_and_independent_sessions(self):
+        self.a.claim(self.p1, "reviewer-a", "REVIEWER", 60)
+        self.clock.advance(61)
+        self.a.claim(self.p1, "reviewer-a", "REVIEWER", 60)
+        self.b.claim(self.p1, "reviewer-b", "REVIEWER", 60)
+        before = self.a.load()
+        summary = self.a.summary()
+        projection = summary["attemptProjection"]
+        self.assertEqual(summary["states"]["QUEUED"], 1)
+        self.assertEqual(projection["totalAttempts"], 3)
+        self.assertEqual(projection["distinctSessionPackageRoleDigestBindings"], 2)
+        self.assertEqual(projection["latestAttemptStates"]["QUEUED"], 0)
+        self.assertEqual(projection["latestAttemptStates"]["CLAIMED"], 2)
+        self.assertEqual(projection["earlierAttemptStates"]["QUEUED"], 1)
+        self.assertEqual(self.a.load(), before)
+
+    def test_attempt_projection_separates_changed_member_digests(self):
+        self.a.claim(self.p1, "reviewer-a", "REVIEWER", 60)
+        self.clock.advance(61)
+        revised = package(1, [1, 2])
+        revised["members"][0]["digest"] = "changed"
+        self.a.claim(revised, "reviewer-a", "REVIEWER", 60)
+        projection = self.a.summary()["attemptProjection"]
+        self.assertEqual(projection["distinctSessionPackageRoleDigestBindings"], 2)
+        self.assertEqual(projection["latestAttemptStates"]["QUEUED"], 1)
+        self.assertEqual(projection["earlierAttemptStates"]["QUEUED"], 0)
+
     def test_absent_branch_is_an_empty_ledger_and_first_claim_creates_it(self):
         self.assertEqual(self.a.load()["revision"], 0)
         self.assertEqual(self.a.claim(self.p1, "improver-1", "IMPROVER", 600), 1)
         self.assertEqual(self.b.load()["revision"], 1)  # visible from the other environment
         log = git(self.bare, "log", "--format=%s%n%an", BRANCH)
         self.assertIn("claim lp-000000000000000000000001 improver-1", log)
+
+    def test_claim_fetch_does_not_read_or_overwrite_shared_fetch_head(self):
+        self.a.claim(self.p1, "improver-1", "IMPROVER", 600)
+        clone = self.clones[0]
+        fetch_head = clone / ".git" / "FETCH_HEAD"
+        sentinel = b"unrelated fetch from another worker\n"
+        fetch_head.write_bytes(sentinel)
+        self.assertEqual(self.a.load()["revision"], 1)
+        self.assertEqual(fetch_head.read_bytes(), sentinel)
+        self.assertEqual(git(clone, "for-each-ref", "--format=%(refname)",
+                             "refs/legal-factory/ledger/").strip(), "")
 
     def test_working_tree_and_branch_untouched(self):
         clone = self.clones[0]
@@ -83,6 +121,61 @@ class SharedLedgerTest(unittest.TestCase):
         self.b.claim(self.p1, "reviewer-1", "REVIEWER", 600)  # reviewers overlap
         self.a.claim(self.p1, "reviewer-2", "REVIEWER", 600)
         self.assertEqual(len(self.b.live()), 3)
+
+    def test_exclusive_lr7c_prevents_overlap_in_both_directions(self):
+        scoped = dict(self.p1, scope="remote:lr7c-exclusive.energy")
+        self.a.claim(scoped, "reviewer-a", "REVIEWER", 60)
+        self.assertTrue(self.b.load()["claims"][0]["exclusiveLR7C"])
+        for role in ("REVIEWER", "IMPROVER"):
+            with self.assertRaises(claims.ConflictError):
+                self.b.claim(self.p2, "other-session", role, 60)
+        self.b.claim(package(3, [4]), "other-session", "REVIEWER", 60)
+        self.clock.advance(61)
+        self.b.claim(self.p2, "reviewer-b", "REVIEWER", 60)
+        with self.assertRaises(claims.ConflictError):
+            self.a.claim(scoped, "reviewer-a", "REVIEWER", 60)
+        self.assertEqual(len(self.a.live()), 1)
+
+    def test_exclusive_lr7c_preserves_independent_review_after_completion(self):
+        scoped = dict(self.p1, scope="remote:lr7c-exclusive")
+        self.a.claim(scoped, "reviewer-a", "REVIEWER", 60)
+        fence = self.a.last_fence
+        for to in ("REVIEWING", "READY"):
+            self.a.transition(scoped["packageId"], "reviewer-a", to, "test", fence=fence)
+        self.a.complete(scoped["packageId"], "reviewer-a", {pid(1): "d1", pid(2): "d2"}, fence=fence)
+        self.b.claim(scoped, "reviewer-b", "REVIEWER", 60)
+        self.assertGreater(self.b.last_fence, fence)
+        self.assertEqual(len(self.b.live()), 1)
+
+    def test_exclusive_lr7c_rejects_improver_and_oversized_or_duplicate_members(self):
+        for pkg, role in (
+            (dict(self.p1, scope="remote:lr7c-exclusive"), "IMPROVER"),
+            (dict(package(3, range(1, 12)), scope="remote:lr7c-exclusive"), "REVIEWER"),
+            (dict(package(4, [1, 1]), scope="remote:lr7c-exclusive"), "REVIEWER"),
+            (dict(package(5, []), scope="remote:lr7c-exclusive"), "REVIEWER"),
+        ):
+            with self.assertRaises(claims.ConflictError):
+                self.a.claim(pkg, "reviewer-a", role, 60)
+        self.assertEqual(self.b.load()["claims"], [])
+
+    def test_exclusive_lr7c_revision_free_race(self):
+        first = dict(self.p1, scope="remote:lr7c-exclusive.first")
+        second = dict(self.p2, scope="remote:lr7c-exclusive.second")
+        outcomes = []
+
+        def go(ledger, pkg, name):
+            try:
+                ledger.retrying(lambda: ledger.claim(pkg, name, "REVIEWER", 60), pause=0.01)
+                outcomes.append("ok")
+            except claims.ConflictError:
+                outcomes.append("conflict")
+
+        threads = [threading.Thread(target=go, args=(led, pkg, name))
+                   for led, pkg, name in ((self.a, first, "reviewer-a"), (self.b, second, "reviewer-b"))]
+        [thread.start() for thread in threads]
+        [thread.join() for thread in threads]
+        self.assertEqual(sorted(outcomes), ["conflict", "ok"])
+        self.assertEqual(len(self.a.live()), 1)
 
     def test_two_environments_race_exactly_one_wins(self):
         for round_ in range(3):

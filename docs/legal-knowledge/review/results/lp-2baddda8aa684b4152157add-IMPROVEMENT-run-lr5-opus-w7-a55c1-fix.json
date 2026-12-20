@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-2baddda8aa684b4152157add",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w7-a55c1-fix",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "14b2f93968a09298080bd20b5db833edf8bccd20",
+  "startedAt": "2026-12-16T00:46:01Z",
+  "completedAt": "2026-12-16T00:48:45Z",
+  "assigned": ["lk-837a6265-21a0-47b9-bc21-6c8f508c5bed"],
+  "items": [
+    {
+      "propositionId": "lk-837a6265-21a0-47b9-bc21-6c8f508c5bed",
+      "inputSha256": "7e0d222c0a4846de82d53e18c0556ca079a6ebaec9c40dce8e7a8dbf99e2ece2",
+      "outputSha256": "6586b2bf475f472126e4db39d59a633e9900b5cf13aa756728eb5b9216f6d53a",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus fin-a f1] The currency limitation says it is unknown whether the annex 15 model may still be used for new PPP agreements after 1 January 2023, but the archived consolidation settles the point: art. 1.2, 103°, of the same decree (version 1541682, in force from 1 July 2026, one of the art. 1.2 passages p-e39156c5bd160310b87cdaa9 to p-caaf4e0e5196ed9239b7c8fa, JSON ArtikelVersies index 809) defines a PPS-overeenkomst as 'de overeenkomst die voor 1 januari 2020 gesloten is conform het als bijlage 15 bij dit besluit gevoegde model'. The record's scope (title, actor, limitation) therefore overstates possible applicability: the clause concerns only legacy four-party PPP agreements concluded before 1 January 2020 on the annex 15 model, and the remaining 'unknown' is answered by binding text in the archive.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add evidence quoting art. 1.2, 103° (version 1541682, from 1 July 2026) and restrict the actor and title to the private partner under a four-party PPP agreement concluded before 1 January 2020 on the annex 15 model; replace the 'unknown' sentence with that definition, keep the note that art. 5.7 and Book 5, Part 1, Title 2 are repealed from 1 January 2023, and state that no new agreements fall under this definition. Earlier versions of art. 1.2 are not in the archive, so say whether the pre-2020 limit applied before 1 July 2026 is not verified.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived consolidation: art. 1.2, 103° (version 1541682, from 1 July 2026, Tekst block 153 of ArtikelVersies/809) reads \"PPS-overeenkomst: de overeenkomst die voor 1 januari 2020 gesloten is conform het als bijlage 15 bij dit besluit gevoegde model van vierpartijenovereenkomst ...\". Added as evidence e4; title, actor and a new scope condition now limit the record to four-party PPP agreements concluded before 1 January 2020; the unknown sentence is replaced by the definition, with the note that earlier versions of art. 1.2 are not archived so whether the limit applied before 1 July 2026 is not verified. Repeal of art. 5.7 and Book 5, Part 1, Title 2 from 1 January 2023 kept.",
+          "resolutionEvidence": ["e4", "p-899b90bcd466a4ac03423699"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-674cc16749106a1a0060cca7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b117551270db96968a55a15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-899b90bcd466a4ac03423699",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Flemish Government decree of 10 November 2022 (not archived)",
+        "Earlier versions of art. 1.2 of the Besluit Vlaamse Codex Wonen van 2021 (not archived)",
+        "ten-year-liability-insurance-act-2017 (not needed: record does not claim the statutory duty)"
+      ],
+      "notes": "Fin-b PASS with no findings; fin-a MAJOR f1 verified against the archived art. 1.2, 103° and resolved."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; no warning for the assigned record"
+    }
+  ],
+  "effort": {
+    "toolCalls": 17
+  }
+}

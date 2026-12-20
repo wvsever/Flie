@@ -1,0 +1,1076 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-bfa06c82be047cf713eb6984",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w20-g2-fb",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "c0b4e35e26259b29936005095079ab9fd9fb9d5c",
+  "startedAt": "2026-12-16T19:49:09Z",
+  "completedAt": "2026-12-16T19:52:53Z",
+  "assigned": [
+    "lk-04e94939-a336-4f5c-bb96-f286cbd7a96f",
+    "lk-2aa02e2f-7a49-40ea-85d5-7a9c4be5b3f5",
+    "lk-2fdddcaf-459f-4035-b0c5-7bdf2fd25a92",
+    "lk-4c72df5d-d5cf-491b-a290-b63056870b41",
+    "lk-57a8959c-795d-4cd0-9ded-0610bd1502e7",
+    "lk-66f2b626-aca2-4e60-99c5-172a4d20524f",
+    "lk-a984521c-2a0e-4f38-8a5c-03d06d96cf22",
+    "lk-c0d2cf72-ceac-424a-a69f-a882869e4179",
+    "lk-ea86cc61-dd9d-47a1-aa38-ac61f7266983",
+    "lk-f94fd352-4af9-4220-8fc2-b226e30a2b37"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-04e94939-a336-4f5c-bb96-f286cbd7a96f",
+      "inputSha256": "2f4c8bc575f6532c82442cb8ad7c044c1b9116d3c8437ae31c2bd601673c447d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "Art. 1.3 § 2 (market-process response periods start on the date in the DSO's acceptance message; 48 hours for an acceptance message) is a distinct rule for market-process participants (access holders, suppliers), independently amendable from the § 1 general counting rule; it is carried in the title, timing and quantities of a definition record about counting periods.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Either move § 2 to its own record or keep it with a limitation explaining the justified non-split (same article, same period-counting subject).",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a2dddfbedbc8ca7e21febc71",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a11182030f716c5d317f30bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e69e3ab0de399bd414c0b298",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fbe3609cee3988b72777626d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-898987424591c7b0b576d7a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-11fea4c3c713d35be8df5617",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7014f6cede406bc125847ce1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-687ec1d0700f5d32d27f4f73",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ebcff402a6d76d87e13a15d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-975cb36fced49943e2ffcad1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a9fbdee04caf202bd029c85",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6acbe183a7517c0dae80a5be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a87914c3f2f3146b8bdbbb94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2722e33c98a006a7f3a8c4b9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels gas ordinance of 1 April 2004 (not archived; art. 9 read only as quoted in Brugel decisions 260 and 414)",
+        "brugel-decision-260-2024-gas-technical-regulation-gazette (no text layer; only the first annex page image was viewed, the amended 2024 wording was not compared article by article)",
+        "Amending text of Brugel decision 136 of 17 June 2020 (archived decision lists themes and approved proposal article numbers only)",
+        "Belgian Gazette publication of Brugel decision 414 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "2f4c8bc575f6532c82442cb8ad7c044c1b9116d3c8437ae31c2bd601673c447d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that is a Brussels gas network user or works for one counts regulation periods (connection, notices) under this rule from 1 January 2027.",
+        "blind": true
+      },
+      "notes": "Decision 414 art. 1.3 §§ 1-2 and art. 1.2, 40° match the archived text; the change from 2018 gas art. 3 (midnight to six o'clock, expiry-day rule, new § 2) verified; flagged as not yet in force; no other ACTIVE record states art. 1.3 (parent lk-a2ceb55d is SPLIT)."
+    },
+    {
+      "propositionId": "lk-2aa02e2f-7a49-40ea-85d5-7a9c4be5b3f5",
+      "inputSha256": "6f5734797ee1a3bbc6a4646880b76547c8f867c02493a3840001ad5c783a07a3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4ec4e7b7900f8db2ef547205",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f161380b8c7c17b5065e7d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-696b78b9d74aaf44b9016d21",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ca692d1c1e2b3a26749a4f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ec798e0dc7c00c104e2b68f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa547c1b7984a3646d460a3d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83411fce9b3f65aea7fe6e69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a95581f99253ed223ead086",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3143b2b453878a0263d8f9b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-560a860d2b460ef4658ad2bf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e0f9a0b9c9b75931c3c4814",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae0464f7277110740d272a31",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-31b18d41fa872752c4a0c288",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a857ceacc331c962c8506296",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20798d362a7c0c8e2cc9c1ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a9fbdee04caf202bd029c85",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6acbe183a7517c0dae80a5be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a87914c3f2f3146b8bdbbb94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-edc7853204dd85ff16f1308b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-928e91a0b4b8bf6027666aa3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e12a18c8dbcb9c8cbc9b0cf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels gas ordinance of 1 April 2004 (not archived; art. 9 read only as quoted in Brugel decisions 260 and 414)",
+        "brugel-decision-260-2024-gas-technical-regulation-gazette (no text layer; only the first annex page image was viewed, the amended 2024 wording was not compared article by article)",
+        "Amending text of Brugel decision 136 of 17 June 2020 (archived decision lists themes and approved proposal article numbers only)",
+        "Belgian Gazette publication of Brugel decision 414 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "6f5734797ee1a3bbc6a4646880b76547c8f867c02493a3840001ad5c783a07a3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Renovation work that modifies a gas installation can trigger connection renewal costs for the user or building owner.",
+        "blind": true
+      },
+      "notes": "2018 gas art. 117 al. 1-4 verified; art. 3.71 of decision 414 has the same substance (fifth subparagraph refers to art. 3.17); the fifth subparagraph is in lk-44f7eea4, not duplicated; parent lk-83b5399c is SPLIT."
+    },
+    {
+      "propositionId": "lk-2fdddcaf-459f-4035-b0c5-7bdf2fd25a92",
+      "inputSha256": "7e05a23e60ff3916f08827d925d0456c0dec9b18a64556abb53892c4b53caab0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-70735b35ac9c8ec32a26c5b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e532571672ccbdb4ed3e5cae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5bd4c2954477f54235cafd18",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5cfb00092317a5a790dcb9ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eda9fd08f636ec8765c5636f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e98c0163195fdbcba07082a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-57d03791ad653d3117d37b9c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-870bd99f713ad5999f732ebc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-645fc980da1136aff997e346",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-358bee69e1c22c0b54f2266b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07210573f0d5c31d472a6e58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a5db32d2126c7b3fda9c97d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83411fce9b3f65aea7fe6e69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a95581f99253ed223ead086",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3143b2b453878a0263d8f9b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a9fbdee04caf202bd029c85",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6acbe183a7517c0dae80a5be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a87914c3f2f3146b8bdbbb94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-57ff0760d0d37f5853808301",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c3d23072bd67166d5a3329a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75107bb1a4b1304e2bbc5caa",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels gas ordinance of 1 April 2004 (not archived; art. 9 read only as quoted in Brugel decisions 260 and 414)",
+        "brugel-decision-260-2024-gas-technical-regulation-gazette (no text layer; only the first annex page image was viewed, the amended 2024 wording was not compared article by article)",
+        "Amending text of Brugel decision 136 of 17 June 2020 (archived decision lists themes and approved proposal article numbers only)",
+        "Belgian Gazette publication of Brugel decision 414 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "7e05a23e60ff3916f08827d925d0456c0dec9b18a64556abb53892c4b53caab0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company or developer applying for a non-standard gas connection receives this connection project and its deadlines, which affect site planning.",
+        "blind": true
+      },
+      "notes": "2018 gas arts. 63, 89, 100 and 101 verified; 2027 art. 3.53 adds item 5° and is recorded in lk-175f2fd3; no duplicate (parent lk-1bdcd264 is SPLIT)."
+    },
+    {
+      "propositionId": "lk-4c72df5d-d5cf-491b-a290-b63056870b41",
+      "inputSha256": "29dcbe519049cadddf51b303b908e41856232135eef6c8e4290810119bdf9335",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-070e6a59fe18b15f14146e8d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-417ec03a474949974e9a5a25",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-306276c928a9adb7a9121529",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83411fce9b3f65aea7fe6e69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a95581f99253ed223ead086",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3143b2b453878a0263d8f9b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a9fbdee04caf202bd029c85",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6acbe183a7517c0dae80a5be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a87914c3f2f3146b8bdbbb94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ebaeb67a80b903465393304",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff10080974138d352b53f9fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43ed61e92951f69fc9b83fc1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels gas ordinance of 1 April 2004 (not archived; art. 9 read only as quoted in Brugel decisions 260 and 414)",
+        "brugel-decision-260-2024-gas-technical-regulation-gazette (no text layer; only the first annex page image was viewed, the amended 2024 wording was not compared article by article)",
+        "Amending text of Brugel decision 136 of 17 June 2020 (archived decision lists themes and approved proposal article numbers only)",
+        "Belgian Gazette publication of Brugel decision 414 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "29dcbe519049cadddf51b303b908e41856232135eef6c8e4290810119bdf9335",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Renovation works in a room holding a gas connection need the DSO's prior written authorisation when they affect its accessibility or visibility.",
+        "blind": true
+      },
+      "notes": "2018 gas art. 75 both subparagraphs and decision 414 art. 3.15 compared; same substance; no other record cites these passages."
+    },
+    {
+      "propositionId": "lk-57a8959c-795d-4cd0-9ded-0610bd1502e7",
+      "inputSha256": "40ca6e7d328b9e0585e67e6d7f5fc8e04c9c44d871b21480e96b935d8566e1af",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6a9fbdee04caf202bd029c85",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6acbe183a7517c0dae80a5be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a87914c3f2f3146b8bdbbb94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-735f35a9e012dda56dea8cec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5f6acb1fa66b5888678e961e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2e4030b1a5c544891bed806",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72cb45c4f16ab80a0412bf21",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a41d93f6d195cd27a55d2147",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e126b5f18e3da13373d136c1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels gas ordinance of 1 April 2004 (not archived; art. 9 read only as quoted in Brugel decisions 260 and 414)",
+        "brugel-decision-260-2024-gas-technical-regulation-gazette (no text layer; only the first annex page image was viewed, the amended 2024 wording was not compared article by article)",
+        "Amending text of Brugel decision 136 of 17 June 2020 (archived decision lists themes and approved proposal article numbers only)",
+        "Belgian Gazette publication of Brugel decision 414 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "40ca6e7d328b9e0585e67e6d7f5fc8e04c9c44d871b21480e96b935d8566e1af",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company or developer in a non-standard gas connection procedure may face adaptation costs from 2027.",
+        "blind": true
+      },
+      "notes": "Decision 414 art. 3.55 verified, including the new regulatory-modification exception absent from 2018 art. 103 (lk-12653fc1, period until 31 December 2026); stated as applicable only from 1 January 2027 and not current law before; no duplicate."
+    },
+    {
+      "propositionId": "lk-66f2b626-aca2-4e60-99c5-172a4d20524f",
+      "inputSha256": "c54d682142f97d41271ef55f84affdca61ea141c3baa9e00211a1574fb3a1348",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-83a0923a3723a0266a21b361",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6d0293a6e653b9893fa075b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3ea0de435621a8e20b51ac2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efe18ce8f79708cebc6a4ccf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a80865a85f04afea3e8f7fc0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f3f3680c05dfcb3724bc34b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-adb4f1560095004ae2be14f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8cf01602c347f52b7a567874",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da8e41d2123685706e855e85",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb623ba115e2aa79d20845c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83411fce9b3f65aea7fe6e69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a95581f99253ed223ead086",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3143b2b453878a0263d8f9b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a9fbdee04caf202bd029c85",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6acbe183a7517c0dae80a5be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a87914c3f2f3146b8bdbbb94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a428924e5a1e310644003a74",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-613fba6fef09b576db162367",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03af2cf57081762741419e32",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-560a860d2b460ef4658ad2bf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e0f9a0b9c9b75931c3c4814",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae0464f7277110740d272a31",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39d1ec8899415f5e62dff075",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-31b18d41fa872752c4a0c288",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a857ceacc331c962c8506296",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20798d362a7c0c8e2cc9c1ff",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels gas ordinance of 1 April 2004 (not archived; art. 9 read only as quoted in Brugel decisions 260 and 414)",
+        "brugel-decision-260-2024-gas-technical-regulation-gazette (no text layer; only the first annex page image was viewed, the amended 2024 wording was not compared article by article)",
+        "Amending text of Brugel decision 136 of 17 June 2020 (archived decision lists themes and approved proposal article numbers only)",
+        "Belgian Gazette publication of Brugel decision 414 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "c54d682142f97d41271ef55f84affdca61ea141c3baa9e00211a1574fb3a1348",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Building sites must keep DSO gas installations accessible and their surroundings clear.",
+        "blind": true
+      },
+      "notes": "2018 gas art. 21 §§ 1-3, 5 and decision 414 art. 1.42 compared word by word; only 'utilisateur du réseau' changes; parent lk-c4a1d972 is SPLIT; no duplicate."
+    },
+    {
+      "propositionId": "lk-a984521c-2a0e-4f38-8a5c-03d06d96cf22",
+      "inputSha256": "fe578dde5ca212be9b377a2e3561f8faad73b1a5952653c8273933509b00dde7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f6226847cbc2a6abca604d91",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-640b70a3f2bf50eed0591ac4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8722e51bdf89069f8f93e86a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ca692d1c1e2b3a26749a4f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ec798e0dc7c00c104e2b68f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa547c1b7984a3646d460a3d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-417ec03a474949974e9a5a25",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-306276c928a9adb7a9121529",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f39117fe1d40da2c3079d769",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83411fce9b3f65aea7fe6e69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a95581f99253ed223ead086",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3143b2b453878a0263d8f9b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54a39edc252fb585d67f59bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d09be86db41fe926a3804b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-31b18d41fa872752c4a0c288",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a857ceacc331c962c8506296",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20798d362a7c0c8e2cc9c1ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a9fbdee04caf202bd029c85",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6acbe183a7517c0dae80a5be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a87914c3f2f3146b8bdbbb94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eaaeb6919192fe2aeba16e75",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87aca831ab13174b12bee955",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2161a520ea77696f31a6672f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels gas ordinance of 1 April 2004 (not archived; art. 9 read only as quoted in Brugel decisions 260 and 414)",
+        "brugel-decision-260-2024-gas-technical-regulation-gazette (no text layer; only the first annex page image was viewed, the amended 2024 wording was not compared article by article)",
+        "Amending text of Brugel decision 136 of 17 June 2020 (archived decision lists themes and approved proposal article numbers only)",
+        "Belgian Gazette publication of Brugel decision 414 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "fe578dde5ca212be9b377a2e3561f8faad73b1a5952653c8273933509b00dde7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Developers and building owners connecting new buildings must provide infrastructure for connection equipment.",
+        "blind": true
+      },
+      "notes": "2018 gas arts. 50, 56 § 1 and 76 verified; 2027 art. 3.18 § 1 changes substance and is recorded in lk-ea86cc61 for the later period; parent lk-a54ad593 is SPLIT."
+    },
+    {
+      "propositionId": "lk-c0d2cf72-ceac-424a-a69f-a882869e4179",
+      "inputSha256": "c4f5eee5f3b52a7d5cc6b47ff07a1e10805ebb723921135ed89047dddcd6fa29",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a11f3a492ca2267c15c0de95",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1aa048db6aded5d56f9a7862",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e4d5dc9b30b511d42dba8f14",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83a0923a3723a0266a21b361",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5dcc406a0ed27a5723785744",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-90f67bfef02ed0f05737da1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8cf01602c347f52b7a567874",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da8e41d2123685706e855e85",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb623ba115e2aa79d20845c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83411fce9b3f65aea7fe6e69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a95581f99253ed223ead086",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3143b2b453878a0263d8f9b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54a39edc252fb585d67f59bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d09be86db41fe926a3804b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-31b18d41fa872752c4a0c288",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a857ceacc331c962c8506296",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20798d362a7c0c8e2cc9c1ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a9fbdee04caf202bd029c85",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6acbe183a7517c0dae80a5be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a87914c3f2f3146b8bdbbb94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e396cc8af05e32c1c803da93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4957a650c38b24dacd65cb77",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30fa83e055a5f3ae1a948efc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed5dd7bc99e1850916a50f46",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels gas ordinance of 1 April 2004 (not archived; art. 9 read only as quoted in Brugel decisions 260 and 414)",
+        "brugel-decision-260-2024-gas-technical-regulation-gazette (no text layer; only the first annex page image was viewed, the amended 2024 wording was not compared article by article)",
+        "Amending text of Brugel decision 136 of 17 June 2020 (archived decision lists themes and approved proposal article numbers only)",
+        "Belgian Gazette publication of Brugel decision 414 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "c4f5eee5f3b52a7d5cc6b47ff07a1e10805ebb723921135ed89047dddcd6fa29",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "On building sites with DSO gas installations the DSO may intervene without prior authorisation in serious safety threats.",
+        "blind": true
+      },
+      "notes": "2018 gas art. 19 and decision 414 art. 1.40 compared; same substance; actor correctly framed as a DSO power; parent lk-a286d8cc is SPLIT."
+    },
+    {
+      "propositionId": "lk-ea86cc61-dd9d-47a1-aa38-ac61f7266983",
+      "inputSha256": "7cc75ad18e54d77d4aab8094197716253f3fcd794a177a6755c73320bec64632",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-eaaeb6919192fe2aeba16e75",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87aca831ab13174b12bee955",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2161a520ea77696f31a6672f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72cb45c4f16ab80a0412bf21",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a41d93f6d195cd27a55d2147",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e126b5f18e3da13373d136c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff10080974138d352b53f9fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43ed61e92951f69fc9b83fc1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a9fbdee04caf202bd029c85",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6acbe183a7517c0dae80a5be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a87914c3f2f3146b8bdbbb94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2722e33c98a006a7f3a8c4b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fce3f3215428000e04372440",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0e214cfe05a52db9226ac60",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels gas ordinance of 1 April 2004 (not archived; art. 9 read only as quoted in Brugel decisions 260 and 414)",
+        "brugel-decision-260-2024-gas-technical-regulation-gazette (no text layer; only the first annex page image was viewed, the amended 2024 wording was not compared article by article)",
+        "Amending text of Brugel decision 136 of 17 June 2020 (archived decision lists themes and approved proposal article numbers only)",
+        "Belgian Gazette publication of Brugel decision 414 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "7cc75ad18e54d77d4aab8094197716253f3fcd794a177a6755c73320bec64632",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Developers and building owners connecting new buildings from 2027 must provide infrastructure meeting the prescriptions in force.",
+        "blind": true
+      },
+      "notes": "Decision 414 arts. 3.1, 3.16 and 3.18 §§ 1-3 verified; marked not yet in force; differences from 2018 art. 56 § 1 accurately stated; CCLB 110/160 not archived and stated so."
+    },
+    {
+      "propositionId": "lk-f94fd352-4af9-4220-8fc2-b226e30a2b37",
+      "inputSha256": "bb01e43a62d7226380db4cfc441d8334e9221f52c4d67ef0b97ae3f5104362a8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The first limitation refers to evidence as 'ee6', 'ee7' and 'ee8'; the evidence IDs are e6, e7 and e8.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e7", "e8"],
+          "proposedCorrection": "Replace 'ee6', 'ee7, ee8' with 'e6', 'e7, e8'.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2deda52e3f61df4e9d784a33",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-225420ff2f5a7332ac18852a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cae2951e00478ae02965ae9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-beb11cdf33acf1c0b77c9784",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-90d9df0a74e404e863beffc5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8c78fd06175a28a2625b13a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aefa8480ae2336a4e75e1d0a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5128a80361b84d3ddaa2a5ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8cf01602c347f52b7a567874",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da8e41d2123685706e855e85",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb623ba115e2aa79d20845c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83411fce9b3f65aea7fe6e69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a95581f99253ed223ead086",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3143b2b453878a0263d8f9b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f0ce98f52452b52bf8ff3a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-31b18d41fa872752c4a0c288",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a857ceacc331c962c8506296",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-20798d362a7c0c8e2cc9c1ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a9fbdee04caf202bd029c85",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6acbe183a7517c0dae80a5be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a87914c3f2f3146b8bdbbb94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eb83991ee9085701db1f8045",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ccff4fe70a401e6217e096d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25e27eb2426971d9ff8b47c5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels gas ordinance of 1 April 2004 (not archived; art. 9 read only as quoted in Brugel decisions 260 and 414)",
+        "brugel-decision-260-2024-gas-technical-regulation-gazette (no text layer; only the first annex page image was viewed, the amended 2024 wording was not compared article by article)",
+        "Amending text of Brugel decision 136 of 17 June 2020 (archived decision lists themes and approved proposal article numbers only)",
+        "Belgian Gazette publication of Brugel decision 414 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "bb01e43a62d7226380db4cfc441d8334e9221f52c4d67ef0b97ae3f5104362a8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies with gas connections on sites or premises receive five days' notice of planned interruptions.",
+        "blind": true
+      },
+      "notes": "2018 gas arts. 3, 143 and 144 and decision 414 arts. 4.27-4.28 verified; supplier replaced by access holder from 2027; parent lk-f5f26fe7 is SPLIT; no duplicate."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 18.3,
+      "detail": "run once by the orchestrator at 0d9c81096a7d73f1baad60d8e5ae4a341a3ca52e for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 5.8,
+      "detail": "run once by the orchestrator at 0d9c81096a7d73f1baad60d8e5ae4a341a3ca52e for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 50
+  }
+}

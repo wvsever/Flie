@@ -1,0 +1,508 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-8ada4f14bd4c0ba651f52bf2",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w13-8ada-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "66a19eca92b914ab1ee63d58d58d8ed14a59900a",
+  "startedAt": "2026-12-16T08:14:44Z",
+  "completedAt": "2026-12-16T08:17:39Z",
+  "assigned": [
+    "lk-4daf0e00-26ba-4ffb-b3a3-feac3e3ea07f",
+    "lk-63e46081-3f7b-4017-bb03-0f8e1ba26855",
+    "lk-68807b89-6824-4d1a-b598-95191d8e276a",
+    "lk-82acd996-f8be-4a10-b711-21845e15ffd7",
+    "lk-a322e43e-741e-4047-87ae-9f13d4d84f86",
+    "lk-a6a08644-4b09-4c2b-8ba4-7183a911db60",
+    "lk-bb2a8ea5-786a-40c5-acbc-217c96a833bb",
+    "lk-d00e697b-397c-4417-9bb9-dd1ab133ff68",
+    "lk-f25a5845-cf0b-4211-8ad0-106ab19dd0dc",
+    "lk-f6ab9fb8-392a-4eb3-8786-0f7312e17667"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-4daf0e00-26ba-4ffb-b3a3-feac3e3ea07f",
+      "inputSha256": "ef18d8c8f2f619cec1909241f7767e2765803f3e00032d2d9993d41804aa083d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "The six-month extension (12 to 18 months) is evidenced only by e12, a recital of the preamble of the royal decree of 15 July 2020, which is not binding; the binding source is Posting Act art. 5 § 2, fourth paragraph (additional period of six months from the first day of the thirteenth month).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e12"],
+          "proposedCorrection": "Cite Posting Act art. 5 § 2, fourth paragraph, for the six months and keep e12 as context only.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "'Construction work always needs a Limosa declaration' overgeneralises: only the assembly/installation exclusion of the Limosa royal decree art. 1, 2° is closed for construction; other exclusions (e.g. art. 1, 3° urgent repair of supplied machines, up to 5 days per calendar month) are not limited to non-construction work.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Say that the eight-day assembly exclusion does not cover construction, so for construction postings the Limosa route is the usual one, without 'always'.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f46f42c198cee146393a8704",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70246f23b830ef788ec73711",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d39a3f2820fcd2d0a5cbfe9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette amendments after the Justel consolidation dates of the archived texts (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "ef18d8c8f2f619cec1909241f7767e2765803f3e00032d2d9993d41804aa083d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company engaging foreign (sub)contractors with posted workers is directly concerned by this Belgian posting rule.",
+        "blind": true
+      },
+      "notes": "Art. 4ter §§ 1-2 read in full; content, channel and the Limosa-exempt variant match the text. Posting Act art. 5 § 2 fourth and fifth paragraphs confirm the 6 months and the deadline."
+    },
+    {
+      "propositionId": "lk-63e46081-3f7b-4017-bb03-0f8e1ba26855",
+      "inputSha256": "a9fd645004f04586308d5fb797367616b8553ea18b67b1451f5857a3a083678b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f04b6fa963e2b9ea466e9cbf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30d62c2128f5b25f3392475e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette amendments after the Justel consolidation dates of the archived texts (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "a9fd645004f04586308d5fb797367616b8553ea18b67b1451f5857a3a083678b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company engaging foreign (sub)contractors with posted workers is directly concerned by this Belgian posting rule.",
+        "blind": true
+      },
+      "notes": "Art. 2, 1°-3° read in full with art. 3 § 1 scope; definitions and factual-element lists correctly rendered; 'met name' non-exhaustiveness noted."
+    },
+    {
+      "propositionId": "lk-68807b89-6824-4d1a-b598-95191d8e276a",
+      "inputSha256": "06d8ce20eb233f15e1acec53f294e8334c324e8ef28b27cc55e8f98edf93608b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c0aab8adae346513a98dcd85",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba0f2772ec9c9232b3a3ee76",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-babc0833fd791adb135df614",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette amendments after the Justel consolidation dates of the archived texts (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "06d8ce20eb233f15e1acec53f294e8334c324e8ef28b27cc55e8f98edf93608b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company engaging foreign (sub)contractors with posted workers is directly concerned by this Belgian posting rule.",
+        "blind": true
+      },
+      "notes": "Art. 1 (12 months for Posting Act art. 8, RD no. 5 arts. 6quater-6quinquies, Wage Protection Act art. 15bis § 2) and the after-period duties of RD no. 5 art. 6septies (unchanged in the Justel version of 9 December 2026) and art. 15bis § 5 confirmed; road-transport exclusion noted."
+    },
+    {
+      "propositionId": "lk-82acd996-f8be-4a10-b711-21845e15ffd7",
+      "inputSha256": "e9a6159a1fbfb3e0bc3b4d32dabf8370ed3836cbbb4949d5798865720f95d669",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "The archived Limosa royal decree of 20 March 2007, art. 4 § 1, 10°, lists the identification and contact data of the liaison person of Posting Act art. 7/2 § 1 as a data category of the Limosa declaration for posted employees. The limitation says the Limosa route was 'reportedly' used and not verified, and that no separate route exists for construction.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Replace the 'reportedly' line by a reference to Limosa royal decree art. 4 § 1, 10° (liaison person's name, date of birth or Belgian social security number, capacity, addresses and telephone in the Limosa declaration), stated as the data route for Limosa-subject employers.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8a32ba4b89e327101300a253",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a16b264f5dc946b5dc2e8a82",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette amendments after the Justel consolidation dates of the archived texts (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "e9a6159a1fbfb3e0bc3b4d32dabf8370ed3836cbbb4949d5798865720f95d669",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company engaging foreign (sub)contractors with posted workers is directly concerned by this Belgian posting rule.",
+        "blind": true
+      },
+      "notes": "Art. 2, 4° and art. 7/2 § 1 read; designation and notification before employment, road-transport exception correct."
+    },
+    {
+      "propositionId": "lk-a322e43e-741e-4047-87ae-9f13d4d84f86",
+      "inputSha256": "c1b4d110448e21f2f2b5c3d4df9755b6441df30b3847a11f9d2aeba81eef4b25",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The exception says the royal decree of 20 March 2007 was not read, but it is archived (limosa-royal-decree-2007-03-20): art. 1 excludes categories (international transport except cabotage, assembly/installation of up to eight days except construction, urgent repair up to 5 days per month, congresses, meetings and others). Art. 6 of that decree also requires cancelling a declaration when the posting does not take place.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e13"],
+          "proposedCorrection": "Name the art. 1 exclusions of the Limosa royal decree (or link the existing exception records) and drop 'not read here'.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-aeeef0ced697c0a0d1007aa8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32fb0c4d6e5f9900838228e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2451785af2eaf4b45001c283",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette amendments after the Justel consolidation dates of the archived texts (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "c1b4d110448e21f2f2b5c3d4df9755b6441df30b3847a11f9d2aeba81eef4b25",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company engaging foreign (sub)contractors with posted workers is directly concerned by this Belgian posting rule.",
+        "blind": true
+      },
+      "notes": "Arts. 137-140 and 167 read in the consolidated text (to 4 June 2024); no later amendment found in the archived programme acts of 2025-2026."
+    },
+    {
+      "propositionId": "lk-a6a08644-4b09-4c2b-8ba4-7183a911db60",
+      "inputSha256": "dee881791c3a2f24f80cda530b8d92bfba125f1bb3ffd11be890b1c10fc2f80a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3831ae20ff70fe3b1e580146",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f074a77c6a36bcc51fcbf019",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae344abbead0bee251efd65e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0adb76ae8f8ec1f969ccfd62",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Directive 96/71/EC as published in the Official Journal (only the EUR-Lex consolidation is archived)",
+        "royal decree of 29 March 2002 (archived only as a repeal stub)"
+      ],
+      "attestation": {
+        "propositionSha256": "dee881791c3a2f24f80cda530b8d92bfba125f1bb3ffd11be890b1c10fc2f80a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company engaging foreign (sub)contractors with posted workers is directly concerned by this Belgian posting rule.",
+        "blind": true
+      },
+      "notes": "Directive art. 3(2) and annex read in the 2020 consolidation; Belgian transposition in Posting Act art. 6 and RD 1 April 2007 art. 4 verified item for item."
+    },
+    {
+      "propositionId": "lk-bb2a8ea5-786a-40c5-acbc-217c96a833bb",
+      "inputSha256": "2eae01d79798a2827d63fd783286d40ead8fcf3db53f2f7873fd5adc02ce2003",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0adb76ae8f8ec1f969ccfd62",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b83011f7a531b781f1a895e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-713df18e1212fd83ef158ab0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["royal decree of 29 March 2002 (archived only as a repeal stub)"],
+      "attestation": {
+        "propositionSha256": "2eae01d79798a2827d63fd783286d40ead8fcf3db53f2f7873fd5adc02ce2003",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company engaging foreign (sub)contractors with posted workers is directly concerned by this Belgian posting rule.",
+        "blind": true
+      },
+      "notes": "RD 1 April 2007 art. 4 read in full (thirteen works incl. the duplicated 'onderhoud'); Posting Act art. 6 §§ 1-2 confirmed; art. 5 transitional rule correctly noted."
+    },
+    {
+      "propositionId": "lk-d00e697b-397c-4417-9bb9-dd1ab133ff68",
+      "inputSha256": "b8d43a263e9083e9d4c7544ee0b2628747e7c9f10ccc40a61f300563d4b6d68e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The King used the power: Limosa royal decree of 20 March 2007 art. 8 exempts any natural person for whom the posted workers or self-employed work for strictly private purposes; art. 7 sets the data of the art. 155 report. The record states only the power.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add the art. 8 private-purpose exemption (not applicable to a construction company acting in business) and the art. 7 data list as context.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2609d9a6aa28741b18f1bf4b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32fb0c4d6e5f9900838228e4",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette amendments after the Justel consolidation dates of the archived texts (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "b8d43a263e9083e9d4c7544ee0b2628747e7c9f10ccc40a61f300563d4b6d68e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company engaging foreign (sub)contractors with posted workers is directly concerned by this Belgian posting rule.",
+        "blind": true
+      },
+      "notes": "Art. 155 read in the consolidated text; actor, risk-sector scope via art. 137, 8° and timing correct."
+    },
+    {
+      "propositionId": "lk-f25a5845-cf0b-4211-8ad0-106ab19dd0dc",
+      "inputSha256": "f4ca5e34c3956617550d5c9d8ba6f8a15ada4e759fa1c70f8c3688762fe4b44f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Exceptions are empty although art. 138, third paragraph, lets the King exclude categories of posted self-employed persons and the archived Limosa royal decree of 20 March 2007, art. 2, does so (e.g. assembly/first installation of up to eight days, except construction activities; urgent repair of supplied machines up to 5 days per calendar month; and further categories). The obligation is therefore stated more broadly than the binding text.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the art. 138, third paragraph, power and the art. 2 exclusions of the Limosa royal decree (noting that the assembly exclusion does not apply to construction as defined in its art. 10), or link the existing exception records.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "The risk-sector decree is archived: Limosa royal decree art. 3, 1° defines construction as a risk sector only cumulatively, for works of VAT royal decree no. 1 art. 20 § 2 that also fall within the listed joint-committee scopes. The limitation says it was not read.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "State the cumulative art. 3, 1° test for construction instead of 'not read here'.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The cross-reference note on 'artikel 150' versus 'article 153' in art. 154 is not a condition of the obligation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e12", "e13"],
+          "proposedCorrection": "Move it to limitations.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2abb0c90b0716c1e7bff40cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32fb0c4d6e5f9900838228e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2451785af2eaf4b45001c283",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1eba9e25b0d7492a5e48327f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-def3153e633d38b2c8109f1b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-494875a935f9e4ee1752cd9a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette amendments after the Justel consolidation dates of the archived texts (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "f4ca5e34c3956617550d5c9d8ba6f8a15ada4e759fa1c70f8c3688762fe4b44f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company engaging foreign (sub)contractors with posted workers is directly concerned by this Belgian posting rule.",
+        "blind": true
+      },
+      "notes": "Arts. 153-154 and 137, 6° and 8° read; the stated duty, fallback and extension rule are correct, but binding exclusions are omitted."
+    },
+    {
+      "propositionId": "lk-f6ab9fb8-392a-4eb3-8786-0f7312e17667",
+      "inputSha256": "411c344acaf4d8d96010761288f2d24d33a10d86cc88789745fbae5c466ca948",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The royal decree of 20 March 2007 is archived and was not 'not readable': art. 8 exempts natural persons using posted workers for strictly private purposes, and art. 7 sets the report's data. The record leaves it as 'not read here'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "State the art. 8 private-purpose exemption (not available to a construction company) and drop 'not read here'.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-53f4d577d01610752fb647a8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32fb0c4d6e5f9900838228e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2451785af2eaf4b45001c283",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette amendments after the Justel consolidation dates of the archived texts (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "411c344acaf4d8d96010761288f2d24d33a10d86cc88789745fbae5c466ca948",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company engaging foreign (sub)contractors with posted workers is directly concerned by this Belgian posting rule.",
+        "blind": true
+      },
+      "notes": "Art. 141 read in the consolidated text; user/client duty, trigger (no receipt), electronic route and timing correct."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.7,
+      "detail": "run once by the orchestrator at 66a19eca92b914ab1ee63d58d58d8ed14a59900a for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.2,
+      "detail": "run once by the orchestrator at 66a19eca92b914ab1ee63d58d58d8ed14a59900a for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}

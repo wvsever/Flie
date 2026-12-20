@@ -1,0 +1,90 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-35c189c4-bfe3-412e-9067-b9b62c06d464",
+  "kind": "obligation",
+  "title": "Brussels Planning Code art. 192, first to third paragraphs: the permit may have a schedule attached that imposes the order in which the authorised works, including any planning charges, must be carried out and the period within which the permit conditions and the planning charges must be met; where a schedule is attached, the works must follow it; compliance may be secured by financial guarantees, which the issuing authority acquires if the schedule is not respected and then uses by priority on the site of the abandoned project, in consultation with the municipality; in unforeseen circumstances the issuing authority may revise the schedule on the permit holder's reasoned request",
+  "jurisdiction": "BE-BRU",
+  "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "brussels-planning-code-cobat-2004",
+      "sourceSha256": "35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9",
+      "passageId": "p-371f92e2ff434ace082234ce",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Aan de vergunning kan een planning worden gekoppeld waarin de volgorde wordt opgelegd waarin de toegelaten werken, daarin begrepen de eventuele stedenbouwkundige lasten, moeten worden uitgevoerd en de termijn waarin aan de voorwaarden van de vergunning en de stedenbouwkundige lasten moet worden voldaan."
+    },
+    {
+      "id": "e2",
+      "sourceId": "brussels-planning-code-cobat-2004",
+      "sourceSha256": "35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9",
+      "passageId": "p-371f92e2ff434ace082234ce",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De naleving van de planning kan worden verzekerd door financi�le waarborgen. Wanneer de planning niet wordt nageleefd, zijn de financi�le waarborgen verworven door de overheid die de vergunning heeft afgegeven. In dat geval zal het bedrag van deze waarborg bij voorrang worden gebruikt op de site van het prijsgegeven project, in overleg met de betrokken gemeente."
+    },
+    {
+      "id": "e3",
+      "sourceId": "brussels-planning-code-cobat-2004",
+      "sourceSha256": "35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9",
+      "passageId": "p-371f92e2ff434ace082234ce",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "In geval van onvoorziene omstandigheden en op een met redenen omkleed verzoek van de vergunninghouder, kan de planning worden herzien door de overheid die de vergunning heeft afgegeven."
+    }
+  ],
+  "actor": {
+    "text": "The holder of a permit to which a schedule is attached (the permitting authority decides whether to attach one). The contractor is not named; it is concerned only in practice, as the party executing the works for the holder.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Where the permit attaches a schedule, the authorised works and planning charges must be carried out in the order, and the permit conditions and charges met within the period, that the schedule sets.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [
+    {
+      "text": "The schedule is optional: the permit 'may' have one attached.",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "Compliance may be secured by financial guarantees; if the schedule is not respected they are acquired by the issuing authority, which uses the amount by priority on the site of the abandoned project, in consultation with the municipality.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "In unforeseen circumstances and on a reasoned request of the permit holder, the issuing authority may revise the schedule.",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Archived Justel consolidation of the Brussels Planning Code (BWRO/CoBAT, ordinance of 9 April 2004) in Dutch, SHA-256 35ad18cc…, text updated to 27 October 2026; the passages carry no version ID. Whether the quoted wording is still in force on 16 December 2026, later amendments and the equally authentic French text (not archived) were not verified.",
+    "The schedule, its dates and any guarantee amount come from the individual permit; Flie could record them from the permit, not derive them. Art. 101/1 sets the lapse periods per phase for permits executed in phases (record lk-584b9c65-7343-4db3-ac87-0a9aa4fd6207). The fourth paragraph (period set in a permit ending an art. 300 infringement) is a separate record (same split).",
+    "LR5 improvement 2026-12-16: split from the compound record lk-927153b1-e363-4cd7-89b6-787dea1c567a, which the blind Opus initial review run-lr5-opus-w21-e9d2-a (review -b passed it with a minor actor finding) (package lp-e9d22bbacab6ad015033bfa6) found bundled separate rules; this record states the optional permit schedule with its guarantees and revision under art. 192, first to third paragraphs. Quotations re-checked against the archived text. The original keeps its text and history.",
+    "The extractor renders the paragraph and degree signs (§, °) and some accented letters as U+FFFD; the quotes keep the extracted characters. Check the original before relying on the exact wording.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "authorityType": "LEGISLATION",
+  "legalValidity": {
+    "verifiedOn": "2026-12-16",
+    "entryIntoForce": {
+      "status": "UNKNOWN",
+      "note": "No Justel insertion or amendment marker for the first three paragraphs; the start date was not established."
+    }
+  },
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-927153b1-e363-4cd7-89b6-787dea1c567a",
+      "evidenceIds": ["e1"],
+      "note": "Atomic successor: art. 192, first to third paragraphs (optional schedule, guarantees, revision)."
+    }
+  ],
+  "review": null
+}

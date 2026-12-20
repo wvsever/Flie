@@ -1,0 +1,946 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-6e155d4907329519fe5ae692",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w6-r2c-fin-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "de05ca52be6badbf2585168e01e6c49138df1978",
+  "startedAt": "2026-12-15T23:44:33Z",
+  "completedAt": "2026-12-15T23:47:05Z",
+  "assigned": [
+    "lk-effb53c3-be6d-4cf9-8b60-f2adf872e029",
+    "lk-248e436c-62af-413f-951b-9d93ac05ef40",
+    "lk-2c7c762d-bb23-4f66-bad4-284f64ad022f",
+    "lk-adccbd4f-5343-4c40-8df8-b63d7e2ce3ce",
+    "lk-7b1e83f6-aa78-43ab-a70b-b8c88a3b69e9",
+    "lk-9981e677-e7f0-4971-8ebd-c498a60a5f2e",
+    "lk-7381d4ce-1ab0-45fe-bfd9-8874f7191aac",
+    "lk-c71244b4-84f3-418c-a0e9-118b689d62fa",
+    "lk-28af8089-bdf3-4a80-a27f-c9f1979eec37",
+    "lk-a3f4fb5b-32bd-448f-86f7-f94c21a0d509",
+    "lk-5922e3ca-ad90-4aac-85d6-ea461c85e977",
+    "lk-cbc28159-8717-4265-b489-8955ec17220d"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-effb53c3-be6d-4cf9-8b60-f2adf872e029",
+      "inputSha256": "6f31527b4b4569a4ebca45072073ee352fbf066ce248ed78a6cf2078eb1a612a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/6",
+          "explanation": "The shredding restriction of art. 5.5.4.4, 'both before and after 1 January 2023', point 2° (shredding before post-sorting only with an automated sorting line; shredding only to meet piece-size limits prohibited) is a separately amendable prohibition on the post-sorter, not only a counting rule for the limits. It sits closely with the limits as an anti-circumvention rule and binds the same actor, so the record can keep it, but a separate record would be cleaner.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10", "e11"],
+          "proposedCorrection": "Optionally state point 2° in its own record and keep a cross-reference here.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title summarises the post-2023 limits but leaves out some of them (30 litres packed paper and cardboard, 30 litres packed wood, green waste, textile, film package, 50 PMD pieces); they are in quantities, but the title reads like a full list.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Say 'among others' in the title or refer to the quantities for the full list."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-46b672e302a16e7e2c2770cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-02e9ea97f5d2d17760d511ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-924f69bc071cf068795c0e01",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0228b9e3e01162c7381e1ca2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d392e55afefc577de29198d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-882e66e082e820c47e4f227a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10b72ef9e354bb6d80be1779",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f74ac3fa10fe68fa7a898b7d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-926a3ee84e32955fd3f9e56c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7385820d021f903d5d89085b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2bb47cb7147d59dea3836b96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6da8c91f95933fd5e8979b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30676c7506b7b276b6797f7a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a304bfa8860d8b819899652",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a703fb544549d68b3ca06928",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-706f1c7dd0963abfbdf2aafe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["flemish-materials-decree-2011 art. 10 (not re-read)"],
+      "attestation": {
+        "propositionSha256": "6f31527b4b4569a4ebca45072073ee352fbf066ce248ed78a6cf2078eb1a612a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds collectors, dealers, brokers and processors of Flemish business residual waste, which includes construction-site residual waste; relevant to construction companies as producers whose waste is checked.",
+        "blind": true
+      },
+      "notes": "Checked art. 5.5.4.4 (version 1 July 2024 to 31 December 2026), arts. 5.5.1.1, 5.5.3.7, 5.5.4.1, 5.5.5.1, 5.5.6.1 and the subsection 5.5.4 heading in the archived JSON; quotations and limits match; the 2027 future version is noted. Only minor points."
+    },
+    {
+      "propositionId": "lk-248e436c-62af-413f-951b-9d93ac05ef40",
+      "inputSha256": "c193f0a876c64b6e6bc3cdacf11e84c516827344ea02e1d09f41d76a6bc46a0e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "The open interpretation of whether art. 4.5.1.1 § 2 (construction-works exclusion) reaches the art. 6.13.1.1 installations is correctly kept open with both readings, but the record states that no open-question register entry was made. This is an ambiguity in one instrument rather than a conflict between sources, so it is not blocking, but a register entry would let the company record its value once.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9", "e1", "e2"],
+          "proposedCorrection": "Record the question once in the open-question register and link its ID here."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-be11cca0d7a6db65f2079379",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fbe9584ff3924bf4dd5e585c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-915dd7f3d986d40fde72edae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d383e2397d2f6602ebad21a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36e238dc91ad289c98f8ff58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eaa2ce0c302c741a4ec390a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09551c0421e96ed133027ca0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b91530af477835aa355d543a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4a738f4a0c32c6646e41b2e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d416e57c6fb490d3907595e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12b7ee8841ef85945cd4f3bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36ab80914d25af064a88eda1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f21fe0699a1505330706ad70",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4a152f70eb71fc613b22634",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3dbeac4de19d4fc5100f938e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61267683ac68e45bf6c59b04",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d3751ae1c4e7764225ac315",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07565033fc984c268c7f7072",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b061f507b0a41faca9eaf0c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d9444f521eefa692a5278f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45297ed4abecc1046b30513c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fbcb8e61ce7c94326655e4fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-541a8de9aa48dc2363a2edc8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-3528d15b-a00e-4345-9908-3b3cf410626b": "d3df0f8f8c71a7218765e2d589d6a57c87e7594a92576e382bcd034376591498"
+      },
+      "unreadSources": ["VLAREM II annexes 2.2.2, 4.5.1, 4.5.5 and 4.5.6 (not read)"],
+      "attestation": {
+        "propositionSha256": "c193f0a876c64b6e6bc3cdacf11e84c516827344ea02e1d09f41d76a6bc46a0e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 6.13.1.1, 1° expressly lists mobile transformers of 100 kVA or more on a building site, so the rule can reach a Flemish construction company, subject to the open construction-works exclusion.",
+        "blind": true
+      },
+      "notes": "Checked arts. 6.13.1.1 to 6.13.1.5, 4.5.1.1 and 4.5.5.1 and Part 6 scope (art. 6.1.0.1) in the archived VLAREM II text; the cross-reference and the open construction-works reading are correctly stated."
+    },
+    {
+      "propositionId": "lk-2c7c762d-bb23-4f66-bad4-284f64ad022f",
+      "inputSha256": "7cc880ad3ca9919b75a1fcacc5fd6e33a6fc10ce138ac7d4b1dc72c81b8f9363",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "VLAREMA art. 5.2.8.5 § 2 sets 31 December 2025 as the latest removal date for uncleaned transformers with 0.05 to 0.005 per cent PCBs; at the review date that date has passed, so the exception now concerns at most transformers cleaned or being cleaned under art. 5.2.8.7 § 2. The record leaves the post-2025 position unknown, which is acceptable, but could say plainly that the removal deadline has passed.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e16"],
+          "proposedCorrection": "Add that the 31 December 2025 removal date has passed and that remaining use depends on cleaning under VLAREMA art. 5.2.8.7 § 2, not read here."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dc719c6bfb40c75903eb283e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9736552cc34ff0af1e12946b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3321800c21df08a9860a0152",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45df23815e2ad8b4fc5a0050",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7bbafd93063866bf37a58586",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3907a264618b643191ed40f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-329b06dbff83aec5966ce0bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66cdd80be9a58f8f4dc226cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e012a4dc4b62d959ec8faaf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c9c0ada545d8e0344a64f72",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ceb006e840b8c29a7e7fe96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c0339db5043f14de81a1a4f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-831591eb-6f3d-4ff7-a21b-da9c95de48c7": "6bc568f09f6132ca304fc2625dbfb35ff917df729a186e8e2114948dd3283f58",
+        "lk-a12c5c98-b242-47b9-a639-ba164c465ab6": "aa6289d42a6b5e402e5353167cc66d0ed636c6ccc1ad04aaa4f4264de8ac3730"
+      },
+      "unreadSources": ["Royal decree of 9 July 1986 on PCBs and PCTs (not archived)"],
+      "attestation": {
+        "propositionSha256": "7cc880ad3ca9919b75a1fcacc5fd6e33a6fc10ce138ac7d4b1dc72c81b8f9363",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to any operator of a classified rubric 12 transformer in Flanders, including a construction company at its own premises; mobile site transformers are excluded from rubric 12.2.",
+        "blind": true
+      },
+      "notes": "Checked art. 5.12.0.1, 5.12.0.2 in full, rubric 12.2 and VLAREMA arts. 5.2.8.5 and 5.2.8.7; quotations, exception and conditions match. Keeping § 2, 1° to 5° with the prohibition is justified because they are the conditions of the only exception."
+    },
+    {
+      "propositionId": "lk-adccbd4f-5343-4c40-8df8-b63d7e2ce3ce",
+      "inputSha256": "793aa49749721a142663b59533dddee682b4231f6b49d15cc2a3c1079dcabb22",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-dc719c6bfb40c75903eb283e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9736552cc34ff0af1e12946b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3321800c21df08a9860a0152",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45df23815e2ad8b4fc5a0050",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7bbafd93063866bf37a58586",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3907a264618b643191ed40f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-329b06dbff83aec5966ce0bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66cdd80be9a58f8f4dc226cf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-831591eb-6f3d-4ff7-a21b-da9c95de48c7": "6bc568f09f6132ca304fc2625dbfb35ff917df729a186e8e2114948dd3283f58"
+      },
+      "unreadSources": ["Royal decree of 9 July 1986 on PCBs and PCTs (not archived)"],
+      "attestation": {
+        "propositionSha256": "793aa49749721a142663b59533dddee682b4231f6b49d15cc2a3c1079dcabb22",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to any operator of a classified rubric 12 transformer or shunt reactor in Flanders, including a construction company at its own premises.",
+        "blind": true
+      },
+      "notes": "Checked art. 5.12.0.1, 5.12.0.2 § 1, 2° and rubric 12.2 exclusion; atomic and correct."
+    },
+    {
+      "propositionId": "lk-7b1e83f6-aa78-43ab-a70b-b8c88a3b69e9",
+      "inputSha256": "2c24b430847a8a02e7b3ae0424a0758689e373288d2966f3714aa552c0a6dae8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-dc719c6bfb40c75903eb283e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9736552cc34ff0af1e12946b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3321800c21df08a9860a0152",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45df23815e2ad8b4fc5a0050",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7bbafd93063866bf37a58586",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3907a264618b643191ed40f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-329b06dbff83aec5966ce0bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66cdd80be9a58f8f4dc226cf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-831591eb-6f3d-4ff7-a21b-da9c95de48c7": "6bc568f09f6132ca304fc2625dbfb35ff917df729a186e8e2114948dd3283f58"
+      },
+      "unreadSources": ["Royal decree of 9 July 1986 on PCBs and PCTs (not archived)"],
+      "attestation": {
+        "propositionSha256": "2c24b430847a8a02e7b3ae0424a0758689e373288d2966f3714aa552c0a6dae8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to any operator of a classified rubric 12 transformer in Flanders, including a construction company at its own premises.",
+        "blind": true
+      },
+      "notes": "Checked art. 5.12.0.2 § 1, 3° with its open-air and metal-cabinet exception and rubric 12.2; atomic and correct."
+    },
+    {
+      "propositionId": "lk-9981e677-e7f0-4971-8ebd-c498a60a5f2e",
+      "inputSha256": "c684734cf2f9b8b001aaa7ade68bf17387917ad9d6fbd4a0f0fdee3a6078ef80",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-dc719c6bfb40c75903eb283e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9736552cc34ff0af1e12946b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3321800c21df08a9860a0152",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45df23815e2ad8b4fc5a0050",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7bbafd93063866bf37a58586",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3907a264618b643191ed40f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-329b06dbff83aec5966ce0bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66cdd80be9a58f8f4dc226cf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-831591eb-6f3d-4ff7-a21b-da9c95de48c7": "6bc568f09f6132ca304fc2625dbfb35ff917df729a186e8e2114948dd3283f58"
+      },
+      "unreadSources": ["Royal decree of 9 July 1986 on PCBs and PCTs (not archived)"],
+      "attestation": {
+        "propositionSha256": "c684734cf2f9b8b001aaa7ade68bf17387917ad9d6fbd4a0f0fdee3a6078ef80",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to any operator of a classified rubric 12 transformer or shunt reactor in Flanders, including a construction company at its own premises.",
+        "blind": true
+      },
+      "notes": "Checked art. 5.12.0.2 § 1, 4° with the existing-transformer transition; atomic and correct."
+    },
+    {
+      "propositionId": "lk-7381d4ce-1ab0-45fe-bfd9-8874f7191aac",
+      "inputSha256": "e89e79f12396e1a0214d7acafc71de93f4da6cf04e3d85b3db8d1eb423aa3360",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-057439a9494883b3b4b750ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aebfeaa35e2e35ad48ad398b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb132bcccdcf5aa0f9698a4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe78480dc4a2bd4933e81a44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e6c12d37dc06a8a44cb0ee7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5aaf83faa9b0096411424869",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1634b1c944b114de6e20a7b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2891c03bb3f592263ca93097",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-753a0f5c3cc660c4dd19e5b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba93d4597bab6d768083e3e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58d00983b70148a53179f1fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40254d6378318b79cb429433",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ec796e74e46ce39361fe3e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd7bdf29d1cde1758af8fe6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ee5bea83819e35782dc601c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3fb8fc3fac2e6b16d7f650af",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 21 October 1968 on LPG stores (force in Flanders disputed)"
+      ],
+      "attestation": {
+        "propositionSha256": "e89e79f12396e1a0214d7acafc71de93f4da6cf04e3d85b3db8d1eb423aa3360",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds anyone, including construction workers, within the zone of a classified fixed gas tank store in Flanders, such as a propane tank at a depot or customer site.",
+        "blind": true
+      },
+      "notes": "Checked arts. 5.17.3.3.1, 5.17.3.3.3, 5.17.3.3.10, 5.17.3.3.14 and 5.17.3.3.17; zone bans correctly stated, LPG zone kept open with its register entry."
+    },
+    {
+      "propositionId": "lk-c71244b4-84f3-418c-a0e9-118b689d62fa",
+      "inputSha256": "a54cfbfa374cb57bc40584425a5bb76a8d7377769543780eb7031b07f06615c8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-057439a9494883b3b4b750ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aebfeaa35e2e35ad48ad398b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb132bcccdcf5aa0f9698a4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe78480dc4a2bd4933e81a44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e6c12d37dc06a8a44cb0ee7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5aaf83faa9b0096411424869",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1634b1c944b114de6e20a7b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2891c03bb3f592263ca93097",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-753a0f5c3cc660c4dd19e5b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba93d4597bab6d768083e3e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58d00983b70148a53179f1fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40254d6378318b79cb429433",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ec796e74e46ce39361fe3e8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Regulation prescribing the safety pictograms (not identified)"],
+      "attestation": {
+        "propositionSha256": "a54cfbfa374cb57bc40584425a5bb76a8d7377769543780eb7031b07f06615c8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company operating a classified fixed gas tank store (rubric 17.1.2.2) in Flanders, such as a depot propane tank.",
+        "blind": true
+      },
+      "notes": "Checked art. 5.17.3.3.14 § 1, second subparagraph, scope and existing-store rule; actor inference is marked as a reading."
+    },
+    {
+      "propositionId": "lk-28af8089-bdf3-4a80-a27f-c9f1979eec37",
+      "inputSha256": "a2f513051a2aa7c999945ceedb5fdfbe6951031cd32a460a54e34424fcf7d0f4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-be01e6a2ede72a0d4baa74ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1685ef233b4e3e608b882ca5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8232dc4efda64077fc58d1a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3dfc4130cb203197cba5e1a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bde5aea1c8e6ae8b253fd14c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-829637951309e1486bd5123c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d92cf4cf1a938383b68242d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3193c092592ebe43b3c7d295",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-223ee0b029f8dfad11e7e4e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-882e66e082e820c47e4f227a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-10b72ef9e354bb6d80be1779",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88f45a9bab34a643ea16d2b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1873238f2a3be0f8dcba01e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c01ffbc7ada3ea6561c2732f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0f89f1c3f20b87b56179c08",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial standard procedure and technical specifications under VLAREMA arts. 6.1.5.7 and 6.1.5.8 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "a2f513051a2aa7c999945ceedb5fdfbe6951031cd32a460a54e34424fcf7d0f4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds approved digital identification form systems, which Flemish construction companies transporting waste must use; indirect relevance only.",
+        "blind": true
+      },
+      "notes": "Checked art. 6.1.5.4 in full (version from 8 April 2024, no future version archived) and art. 6.1.1.2 (version from 23 July 2026). The fifth paragraph is noted as read but unclaimed."
+    },
+    {
+      "propositionId": "lk-a3f4fb5b-32bd-448f-86f7-f94c21a0d509",
+      "inputSha256": "c58248db61f9f1eebe6bca360e10d029e6689053a9d9df5a48a7e1d4a7f6c914",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-be01e6a2ede72a0d4baa74ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1685ef233b4e3e608b882ca5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8232dc4efda64077fc58d1a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3dfc4130cb203197cba5e1a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bde5aea1c8e6ae8b253fd14c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-829637951309e1486bd5123c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d92cf4cf1a938383b68242d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3193c092592ebe43b3c7d295",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-223ee0b029f8dfad11e7e4e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-882e66e082e820c47e4f227a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-10b72ef9e354bb6d80be1779",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88f45a9bab34a643ea16d2b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1873238f2a3be0f8dcba01e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c01ffbc7ada3ea6561c2732f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0f89f1c3f20b87b56179c08",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial standard procedure and technical specifications under VLAREMA arts. 6.1.5.7 and 6.1.5.8 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "c58248db61f9f1eebe6bca360e10d029e6689053a9d9df5a48a7e1d4a7f6c914",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds approved digital identification form systems used by Flemish construction companies for waste transport; indirect relevance only.",
+        "blind": true
+      },
+      "notes": "Checked art. 6.1.5.4, last paragraph, and the scope articles; atomic and correct."
+    },
+    {
+      "propositionId": "lk-5922e3ca-ad90-4aac-85d6-ea461c85e977",
+      "inputSha256": "1e89fa5104627d3796efb43bddc9369c881dacef6d391b5cc315e85adda10f37",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "The record joins two rules with distinct actors in two separately amendable articles: art. 5.4.10, first paragraph, 4° (a condition for a natural person to obtain the personal certificate: a declaration on honour to work independently and not to use the certificate where independence cannot be guaranteed) and art. 5.4.12, first paragraph, 2° (a condition for a company's process certificate, with a direct prohibition on the process-certified company using its certificate). The actors (natural person expert vs certified company), the legal form (honour-declaration certification condition vs direct prohibition) and the certification-regulation powers (art. 5.4.10, sixth paragraph, vs art. 5.4.12, third paragraph) differ. Under the ATOMICITY probe a distinct actor gets its own record, and no justification for the non-split is given.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Split into (a) art. 5.4.10, first paragraph, 4° and its sixth-paragraph method (personal certificate holders, including internal advisers under art. 5.4.11) and (b) art. 5.4.12, first paragraph, 2° and its third-paragraph method (process-certified companies), with SPLIT_FROM edges to this record.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ef92222e81c66dde8a3cb40c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1b6f514bf2fce0615750911",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6afa4bd3bca577e25da6973",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab23f3720ed7fbccbb7b3ed6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dbce54e3799565cab9483f55",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial asbestos certification regulation (certificatiereglement, not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "1e89fa5104627d3796efb43bddc9369c881dacef6d391b5cc315e85adda10f37",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Concerns asbestos inventory experts whose inventories construction companies rely on before renovation or demolition in Flanders, and companies employing such experts.",
+        "blind": true
+      },
+      "notes": "Checked arts. 5.4.10 to 5.4.12 (versions from 8 April 2024). Content is correct but two actors in two articles are joined."
+    },
+    {
+      "propositionId": "lk-cbc28159-8717-4265-b489-8955ec17220d",
+      "inputSha256": "0f103c47a238e6311bcded6a5550beea502d9cf751a87173043a9afa68fa8170",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ef92222e81c66dde8a3cb40c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1b6f514bf2fce0615750911",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6afa4bd3bca577e25da6973",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab23f3720ed7fbccbb7b3ed6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial asbestos certification regulation (certificatiereglement, not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "0f103c47a238e6311bcded6a5550beea502d9cf751a87173043a9afa68fa8170",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Concerns asbestos inventory experts and the internal-adviser route a Flemish construction company could use for its own constructions.",
+        "blind": true
+      },
+      "notes": "Checked arts. 5.4.10 (third paragraph), 5.4.11 and 5.4.12; the art. 5.4.11 route is correctly flagged as not expressly a derogation."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 11.7,
+      "detail": "run once by the orchestrator at de05ca52be6badbf2585168e01e6c49138df1978 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.7,
+      "detail": "run once by the orchestrator at de05ca52be6badbf2585168e01e6c49138df1978 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

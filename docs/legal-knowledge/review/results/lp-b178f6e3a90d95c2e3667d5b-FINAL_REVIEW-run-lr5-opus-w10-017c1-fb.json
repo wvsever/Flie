@@ -1,0 +1,1052 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-b178f6e3a90d95c2e3667d5b",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w10-017c1-fb",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "69728a8a34c71a69fe39c830f41813adb5e52811",
+  "startedAt": "2026-12-16T03:47:30Z",
+  "completedAt": "2026-12-16T03:49:57Z",
+  "assigned": [
+    "lk-12c96671-48db-48f3-9dea-2a9b8a22c657",
+    "lk-2463a1e0-a412-4e70-8804-6de6088639b0",
+    "lk-2d94c869-1b9a-4c78-abdd-57440d38d3a1",
+    "lk-4239a546-9ebc-45c5-94dc-1be9a4628873",
+    "lk-4927b0f3-47db-401c-977f-a4cc8c5cbf79",
+    "lk-49bef67b-6517-4524-a27f-b1f96cfb454f",
+    "lk-6218cd8e-aed6-48ef-94db-2efd92a59b11",
+    "lk-67ef0a0d-0a3b-4915-ab03-220f6da84763",
+    "lk-6f8828e1-3caa-4024-a841-97f00b57cc8c",
+    "lk-81999e15-c50a-4f95-bb5a-cd8352b8ca53",
+    "lk-826ec3a8-e0fe-406d-979d-d09f1ba28f6a",
+    "lk-8cf15c0e-cc39-45ed-8184-4b0e5e51d67a"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-12c96671-48db-48f3-9dea-2a9b8a22c657",
+      "inputSha256": "5d0b1e48a3b6aed53a982925e61db733ec739d89cc31452e7c2a7415044dda06",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2ac228f5e0746d564f9bc57d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5de9f996cbb94918fbf3c5b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-250313752ad50898308f827e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2de87bc5f4670101431b50b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-845bc1b8d414d430e5ebe823",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4189327186275384cdffaeff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2243daaf7e88c9c65cd0a3bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13520a31e0b7068cdf33235a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f883e0991051e43ee029f500",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4444dc1806b41c544e15e9f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c2d4a798845aba6825096cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35bfbb6cc2a21ad20599fa07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d080b59fa98c13d2ec0983d5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decrees of 22 May 2014 and 22 June 2017 amending the royal decree of 14 January 2013 (transitional provisions; not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "5d0b1e48a3b6aed53a982925e61db733ec739d89cc31452e7c2a7415044dda06",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Public works contracts within the royal decree of 14 January 2013 (arts. 5-6) are performed by Belgian construction companies; scope, thresholds and derogation rules were checked in the archived text.",
+        "blind": true
+      },
+      "notes": "Art. 47 read with arts. 44 § 2, 48, 49 and 9 § 4; three alternative ex officio measures under one trigger form one rule. Art. 49, 1° bond exception correctly flagged in quantities."
+    },
+    {
+      "propositionId": "lk-2463a1e0-a412-4e70-8804-6de6088639b0",
+      "inputSha256": "815fc4eeea979c6c16290f2234420cfee2b4130040c01b7ee5042963f29350a0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The authority's right to have the representative replaced at any time (art. 75 § 2, third paragraph) is an entitlement of a different actor and is listed as a condition; it is closely tied to the contractor's duty and the non-split is explained in the limitations, so it does not block. The limitation also attributes the registered/electronic sending amendment to art. 75 generally, while that marker sits in § 1, outside this record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Move the replacement right from conditions to a clearly labelled entitlement note (or a separate record) and say the 2017 sending amendment concerns § 1.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-496ab2e056ce6ee00eb8d4e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af86fce8790174f8a89b647a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9656dc660c20914187b804f8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2de87bc5f4670101431b50b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-845bc1b8d414d430e5ebe823",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4189327186275384cdffaeff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2243daaf7e88c9c65cd0a3bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13520a31e0b7068cdf33235a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f883e0991051e43ee029f500",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4444dc1806b41c544e15e9f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c2d4a798845aba6825096cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35bfbb6cc2a21ad20599fa07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d080b59fa98c13d2ec0983d5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decrees of 22 May 2014 and 22 June 2017 amending the royal decree of 14 January 2013 (transitional provisions; not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "815fc4eeea979c6c16290f2234420cfee2b4130040c01b7ee5042963f29350a0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Public works contracts within the royal decree of 14 January 2013 (arts. 5-6) are performed by Belgian construction companies; scope, thresholds and derogation rules were checked in the archived text.",
+        "blind": true
+      },
+      "notes": "Art. 75 § 2 read in full; not among the articles requiring an expressly reasoned derogation under art. 9 § 4."
+    },
+    {
+      "propositionId": "lk-2d94c869-1b9a-4c78-abdd-57440d38d3a1",
+      "inputSha256": "5fe4d6c31e2fc79509aaa609ca603b27c0dd3c6b3665476c28c89f3c5cac8721",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b7199f9690d2156e84e18a82",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c18c0fc0fd410241aa7f60e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9774902de9b36336a57ae4f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4c3dd55909ca060177d01dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f858349c523446d7bc24da6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ed078248242cd5ccd890895",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ab80b44cc05ab2c2753d33c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65be69be7d06b0a1b2a4bc96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7a4c65fa13fe146043a452c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f37caf43d940d02e7878f43",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-19238a36cd1708820ae61c8c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8249397155c39ce639b51484",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a26d660b4d9646b406fb6072",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian act transposing Directive (EU) 2024/2853 (belgian-product-liability-transposition-2024-2853, existence unconfirmed; not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "5fe4d6c31e2fc79509aaa609ca603b27c0dd3c6b3665476c28c89f3c5cac8721",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies install and modify products integrated into buildings; the record correctly limits itself to the member-state obligation and leaves Belgian transposition unknown.",
+        "blind": true
+      },
+      "notes": "Arts. 2, 3, 18, 21, 22, 24 read; maximum harmonisation correctly stated as a member-state duty with art. 18 and art. 2(4) carve-outs."
+    },
+    {
+      "propositionId": "lk-4239a546-9ebc-45c5-94dc-1be9a4628873",
+      "inputSha256": "a35dc4f3b3bc23d124eb3f421e256056080628115683477b299a6ba5f6a13b52",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-61853a49db221ad2f60bb0f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cfac0402d2629a560cc52714",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-085ea456612c944445c41b9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b7199f9690d2156e84e18a82",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c18c0fc0fd410241aa7f60e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9774902de9b36336a57ae4f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4c3dd55909ca060177d01dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f858349c523446d7bc24da6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ed078248242cd5ccd890895",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ab80b44cc05ab2c2753d33c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65be69be7d06b0a1b2a4bc96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7a4c65fa13fe146043a452c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian act transposing Directive (EU) 2024/2853 (belgian-product-liability-transposition-2024-2853, existence unconfirmed; not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "a35dc4f3b3bc23d124eb3f421e256056080628115683477b299a6ba5f6a13b52",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies install and modify products integrated into buildings; the record correctly limits itself to the member-state obligation and leaves Belgian transposition unknown.",
+        "blind": true
+      },
+      "notes": "Art. 15 read with arts. 2, 12, 14, 21, 22, 24; quote exact; no direct horizontal effect claimed."
+    },
+    {
+      "propositionId": "lk-4927b0f3-47db-401c-977f-a4cc8c5cbf79",
+      "inputSha256": "441ee1209d742c70daf8981780d5b1a20854237fd8cc433c6dfea800bc5a15a1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-66e17f31946a1222499864b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9cdc9dec807032cd80a633e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a2150d3c6178e08530b5195",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2de87bc5f4670101431b50b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-845bc1b8d414d430e5ebe823",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4189327186275384cdffaeff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2243daaf7e88c9c65cd0a3bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13520a31e0b7068cdf33235a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f883e0991051e43ee029f500",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4444dc1806b41c544e15e9f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c2d4a798845aba6825096cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35bfbb6cc2a21ad20599fa07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d080b59fa98c13d2ec0983d5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decrees of 22 May 2014 and 22 June 2017 amending the royal decree of 14 January 2013 (transitional provisions; not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "441ee1209d742c70daf8981780d5b1a20854237fd8cc433c6dfea800bc5a15a1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Public works contracts within the royal decree of 14 January 2013 (arts. 5-6) are performed by Belgian construction companies; scope, thresholds and derogation rules were checked in the archived text.",
+        "blind": true
+      },
+      "notes": "Art. 92 § 1 read; Report to the King remark correctly kept as explanatory only."
+    },
+    {
+      "propositionId": "lk-49bef67b-6517-4524-a27f-b1f96cfb454f",
+      "inputSha256": "9dc21ec113ac0488f3df1113c2bd26316da06474f4daa4458732269b76316395",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-cfac0402d2629a560cc52714",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-085ea456612c944445c41b9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-19238a36cd1708820ae61c8c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-081a4372b3bb2dd5305f326c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ed3ac0901401908de8200c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7acc945cb623d1d13123b6e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b7199f9690d2156e84e18a82",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c18c0fc0fd410241aa7f60e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9774902de9b36336a57ae4f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4c3dd55909ca060177d01dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f858349c523446d7bc24da6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ed078248242cd5ccd890895",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ab80b44cc05ab2c2753d33c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65be69be7d06b0a1b2a4bc96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7a4c65fa13fe146043a452c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian act transposing Directive (EU) 2024/2853 (belgian-product-liability-transposition-2024-2853, existence unconfirmed; not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "9dc21ec113ac0488f3df1113c2bd26316da06474f4daa4458732269b76316395",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies install and modify products integrated into buildings; the record correctly limits itself to the member-state obligation and leaves Belgian transposition unknown.",
+        "blind": true
+      },
+      "notes": "Art. 16 and Book 6 art. 6.52 read; old Civil Code art. 2277ter (archived) checked: it concerns environmental damage claims by public authorities and does not change the comparison."
+    },
+    {
+      "propositionId": "lk-6218cd8e-aed6-48ef-94db-2efd92a59b11",
+      "inputSha256": "abad765a2d5c34877ee67585c62de4a85b711d13513931710a2ed93572c4e828",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "Art. 50 § 1, 1° says interest is due 'van rechtswege' (by operation of law) at the rate set in art. 69; the title and quantities call it 'statutory interest', which could be read as the general statutory interest rate.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Say 'interest due by operation of law at the art. 69 rate' instead of 'statutory interest'.",
+          "rootCause": "TRANSLATION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5b0d549d9254dd0a6e03fb17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74f4dacf3cbe99cea51b5afe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c637bd9a99e2b743ead9cc5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1cf5bb3033dc5223879e01fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-988de3ae73e031f8a8ea7182",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-156b2966da2e51bb6d46f096",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2de87bc5f4670101431b50b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-845bc1b8d414d430e5ebe823",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4189327186275384cdffaeff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2243daaf7e88c9c65cd0a3bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13520a31e0b7068cdf33235a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f883e0991051e43ee029f500",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4444dc1806b41c544e15e9f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c2d4a798845aba6825096cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35bfbb6cc2a21ad20599fa07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d080b59fa98c13d2ec0983d5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decrees of 22 May 2014 and 22 June 2017 amending the royal decree of 14 January 2013 (transitional provisions; not archived)",
+        "Royal decree of 14 January 2013 arts. 38/15 and 69 not re-read for the record (archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "abad765a2d5c34877ee67585c62de4a85b711d13513931710a2ed93572c4e828",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Public works contracts within the royal decree of 14 January 2013 (arts. 5-6) are performed by Belgian construction companies; scope, thresholds and derogation rules were checked in the archived text.",
+        "blind": true
+      },
+      "notes": "Two alternative refund grounds share one actor, consequence and deadline; kept as one rule. Art. 9 § 4 reasoning requirement for arts. 44-61 correctly stated."
+    },
+    {
+      "propositionId": "lk-67ef0a0d-0a3b-4915-ab03-220f6da84763",
+      "inputSha256": "ea6fc41209e4c8c0caf919891a046cd1dd97c4dd8afc4627c83a4234c851df12",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-af86fce8790174f8a89b647a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9656dc660c20914187b804f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b2002b20fb1dea971c759f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2de87bc5f4670101431b50b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-845bc1b8d414d430e5ebe823",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4189327186275384cdffaeff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2243daaf7e88c9c65cd0a3bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13520a31e0b7068cdf33235a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f883e0991051e43ee029f500",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4444dc1806b41c544e15e9f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c2d4a798845aba6825096cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35bfbb6cc2a21ad20599fa07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d080b59fa98c13d2ec0983d5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decrees of 22 May 2014 and 22 June 2017 amending the royal decree of 14 January 2013 (transitional provisions; not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "ea6fc41209e4c8c0caf919891a046cd1dd97c4dd8afc4627c83a4234c851df12",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Public works contracts within the royal decree of 14 January 2013 (arts. 5-6) are performed by Belgian construction companies; scope, thresholds and derogation rules were checked in the archived text.",
+        "blind": true
+      },
+      "notes": "Art. 76 § 2, first to third paragraphs read; windows, winter exception and fifteen-day notice exceptions match the text."
+    },
+    {
+      "propositionId": "lk-6f8828e1-3caa-4024-a841-97f00b57cc8c",
+      "inputSha256": "139e0092637850b5115d0369e3d0503981aba58c21c0a5b177df4c89c035721e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a63b19bdbf9d52a16c33f876",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8de4d2539b3e4cccc7f6d96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d591b4c49667cc6cd7950339",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f37caf43d940d02e7878f43",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac0cc1a9efb4bac3e329aa69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df108af6a6ffbd33ab3cd4a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ec2c6943de8f28fad51c02b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d8a029233aa29041b5e207c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5be1e7329353f1063d3afc4c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b7199f9690d2156e84e18a82",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c18c0fc0fd410241aa7f60e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9774902de9b36336a57ae4f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4c3dd55909ca060177d01dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f858349c523446d7bc24da6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ed078248242cd5ccd890895",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ab80b44cc05ab2c2753d33c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65be69be7d06b0a1b2a4bc96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7a4c65fa13fe146043a452c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian act transposing Directive (EU) 2024/2853 (belgian-product-liability-transposition-2024-2853, existence unconfirmed; not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "139e0092637850b5115d0369e3d0503981aba58c21c0a5b177df4c89c035721e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies install and modify products integrated into buildings; the record correctly limits itself to the member-state obligation and leaves Belgian transposition unknown.",
+        "blind": true
+      },
+      "notes": "Arts. 4(18), 8(2), 11(1)(g) read; recital 39 kept as interpretive context only."
+    },
+    {
+      "propositionId": "lk-81999e15-c50a-4f95-bb5a-cd8352b8ca53",
+      "inputSha256": "b11a9e8bf85373a3e8bd0eb5f98a0d31f65a231bd52e77df96a78903e51af0b5",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record bundles several independently amendable rules with different triggers and actors from art. 92 §§ 2-4: the provisional-acceptance report deadline (triggered by the set completion date or the contractor's notice), the contractor's notice-and-request duty for earlier/later completion, the start and one-year default length of the guarantee period, the final-acceptance deadline and the post-refusal procedure, the seven-day summons, the bad-weather extension and the definition of completion. No justification for keeping them together is given.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8", "e9"],
+          "proposedCorrection": "Retain as SPLIT and create successors at least for (a) provisional acceptance report within fifteen days (with the contractor's notice/request and the bad-weather rule), (b) guarantee period start and one-year default, (c) final acceptance or refusal and the post-refusal fifteen-day acceptance, and (d) presence/seven-day summons with the completion definition, each with the existing scope, derogation and transition limitations.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-66e17f31946a1222499864b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9cdc9dec807032cd80a633e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a2150d3c6178e08530b5195",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2de87bc5f4670101431b50b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-845bc1b8d414d430e5ebe823",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4189327186275384cdffaeff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2243daaf7e88c9c65cd0a3bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13520a31e0b7068cdf33235a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f883e0991051e43ee029f500",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4444dc1806b41c544e15e9f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c2d4a798845aba6825096cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35bfbb6cc2a21ad20599fa07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d080b59fa98c13d2ec0983d5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decrees of 22 May 2014 and 22 June 2017 amending the royal decree of 14 January 2013 (transitional provisions; not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "b11a9e8bf85373a3e8bd0eb5f98a0d31f65a231bd52e77df96a78903e51af0b5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Public works contracts within the royal decree of 14 January 2013 (arts. 5-6) are performed by Belgian construction companies; scope, thresholds and derogation rules were checked in the archived text.",
+        "blind": true
+      },
+      "notes": "Content matches art. 92 §§ 2-4; the only blocking issue is granularity."
+    },
+    {
+      "propositionId": "lk-826ec3a8-e0fe-406d-979d-d09f1ba28f6a",
+      "inputSha256": "29608ca2ffc092463331afbceb48131a182c8fead971cb694c90388227ac931b",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "The record combines the definition of product (art. 4(1)), related service and component (art. 4(3)-(4)) with the separate definition of the manufacturer's control (art. 4(5)), which serves other rules (arts. 8(1)(b), 11(2)) and is independently amendable; it also adds the open-source exclusion of art. 2(2) and a Book 6 comparison to the title. The title 'what counts as a product' does not cover the control definition.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e9"],
+          "proposedCorrection": "Keep this record for the product, component and related-service definitions (art. 4(1), (3), (4)) and move the manufacturer's control definition (art. 4(5)) to its own successor linked from the component and substantial-modification records.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The condition that software is a product however supplied (cloud, SaaS) comes from recital 13, which is not an operative provision; the parallel exception on information is labelled interpretive but this condition is not.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Label the recital 13 statement as interpretive context (or move it to limitations), as done for the information exclusion.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f9774902de9b36336a57ae4f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f37caf43d940d02e7878f43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac0cc1a9efb4bac3e329aa69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6e93f3d5f8561298f37b40a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-15319f30cad0af0277761bae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ca09e490bf8b98fc3470fe7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-51b8e7c0c9bc2c9c0d3f0e6a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8fe27332304e4529be7f7d94",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a973f6abcbe609f9885a72ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b7199f9690d2156e84e18a82",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c18c0fc0fd410241aa7f60e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4c3dd55909ca060177d01dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f858349c523446d7bc24da6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ed078248242cd5ccd890895",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ab80b44cc05ab2c2753d33c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65be69be7d06b0a1b2a4bc96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7a4c65fa13fe146043a452c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian act transposing Directive (EU) 2024/2853 (belgian-product-liability-transposition-2024-2853, existence unconfirmed; not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "29608ca2ffc092463331afbceb48131a182c8fead971cb694c90388227ac931b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies install and modify products integrated into buildings; the record correctly limits itself to the member-state obligation and leaves Belgian transposition unknown.",
+        "blind": true
+      },
+      "notes": "Definitions and Book 6 art. 6.42 quotes are exact; blocking issue is granularity."
+    },
+    {
+      "propositionId": "lk-8cf15c0e-cc39-45ed-8184-4b0e5e51d67a",
+      "inputSha256": "83750eb98ec91234862cf77ecef0bf8876811fa11ed8b1f09bd1771d331484cd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-af86fce8790174f8a89b647a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9656dc660c20914187b804f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b2002b20fb1dea971c759f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2de87bc5f4670101431b50b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-845bc1b8d414d430e5ebe823",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4189327186275384cdffaeff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2243daaf7e88c9c65cd0a3bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13520a31e0b7068cdf33235a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f883e0991051e43ee029f500",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4444dc1806b41c544e15e9f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c2d4a798845aba6825096cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35bfbb6cc2a21ad20599fa07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d080b59fa98c13d2ec0983d5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decrees of 22 May 2014 and 22 June 2017 amending the royal decree of 14 January 2013 (transitional provisions; not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "83750eb98ec91234862cf77ecef0bf8876811fa11ed8b1f09bd1771d331484cd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Public works contracts within the royal decree of 14 January 2013 (arts. 5-6) are performed by Belgian construction companies; scope, thresholds and derogation rules were checked in the archived text.",
+        "blind": true
+      },
+      "notes": "Art. 76 § 3 read; 120/150-day triggers, thirty-day request window and sending form match the text."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.6,
+      "detail": "run once by the orchestrator at 69728a8a34c71a69fe39c830f41813adb5e52811 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.6,
+      "detail": "run once by the orchestrator at 69728a8a34c71a69fe39c830f41813adb5e52811 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}

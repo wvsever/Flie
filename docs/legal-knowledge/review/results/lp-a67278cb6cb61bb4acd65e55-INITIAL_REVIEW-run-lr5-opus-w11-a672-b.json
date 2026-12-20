@@ -1,0 +1,638 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-a67278cb6cb61bb4acd65e55",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w11-a672-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "f538009c4e301947002cd5370e73286a9f33bfd7",
+  "startedAt": "2026-12-16T06:02:03Z",
+  "completedAt": "2026-12-16T06:04:22Z",
+  "assigned": [
+    "lk-ace55480-b20f-4709-9634-dd265e061228",
+    "lk-af0a5504-9bc5-43a8-88ae-70646327bd19",
+    "lk-b0c17535-4ae3-4f21-a207-8af17a459cd6",
+    "lk-b0e631a5-f81c-44b0-b46b-a66395a71d09",
+    "lk-b10e7fb2-7644-4a4b-8d35-775428940dcc",
+    "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc000a",
+    "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc000b",
+    "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc000c",
+    "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc000d",
+    "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc000e"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-ace55480-b20f-4709-9634-dd265e061228",
+      "inputSha256": "2be5d56fa0af32e54f44376ab1d72633a6440025ad8e85d814064feedec125b5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Annex 7 chapter 5 (green roofs) is read with annex 5/1 point 8.1 and annex 6 point 6.6, which both require a BROOF (t1) roof covering and state that this requirement does not apply to green roofs that comply with point 5 of annex 7. The record presents the chapter 5 requirement as a free-standing obligation for every green roof and omits this link, so it overstates legal force: a consumer would treat a BROOF (t1)-compliant roof as non-compliant, and would not see that the consequence of non-compliance with chapter 5 is that the BROOF (t1) requirement applies. The record also omits that annex 5/1 and annex 6 apply only within their own scope (annex 5/1 to buildings of annexes 2/1, 3/1, 4/1; annex 6 to industrial buildings with an application from 15 August 2009, with exclusions) and art. 1 (new buildings and extensions only).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition stating that chapter 5 is the route by which a green roof is exempted from the BROOF (t1) roof-covering requirement of annex 5/1 point 8.1 or annex 6 point 6.6 (citing those passages), keep both readings if chapter 5.2 is read as applying to all green roofs within those annexes, and state the art. 1 and annex scope (new buildings and extensions; annexes 2/1, 3/1, 4/1 or annex 6) and that annex 1 terms (he, middenas, grens van de omliggende vegetatie) and plate 7.6 are not archived.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The text names no duty-holder; 'designer or installer' is an inference.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that the text names no duty-holder."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8ae280be87ceb59a7c68ba7c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91b384087c9ead6fedf813f5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "fire-safety-royal-decree-1994 annexes 2/1, 3/1 and 4/1 (images not in the archived consolidation, B.St. 23-06-2022 p. 52275), which define the chapter scope and application dates",
+        "fire-safety-royal-decree-1994 annex 1 Terminologie (not reproduced in the archived consolidation)",
+        "Royal decree of 20 May 2022 amending the basic standards (KB 2022-05-20/16), not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "2be5d56fa0af32e54f44376ab1d72633a6440025ad8e85d814064feedec125b5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Basic fire-safety standards bind the design and execution of new buildings and extensions that Belgian construction companies build or equip.",
+        "blind": true
+      },
+      "notes": "Quotes match annex 7 points 5.2 and 5.5 (inserted by KB 20-05-2022, in force 1 July 2022). No transitional rule in chapter 5."
+    },
+    {
+      "propositionId": "lk-af0a5504-9bc5-43a8-88ae-70646327bd19",
+      "inputSha256": "024173d2733265bcd437be024d3db2884fd8655b3040c05edcffc9e0d169936f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Chapter 4 scope depends on point 5.1.2.2 of annexes 2/1, 3/1 and 4/1, which are not reproduced in the archive, so the building categories and application dates covered cannot be verified.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add that the scope annexes are not archived."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b9dca0cac0892553208bed84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3263ada213a4e01118f846d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b875e301a928e0600cc0a97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78eef66e950c559626319777",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9132d78cf8069fe6fb3f442",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ae280be87ceb59a7c68ba7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "fire-safety-royal-decree-1994 annexes 2/1, 3/1 and 4/1 (images not in the archived consolidation, B.St. 23-06-2022 p. 52275), which define the chapter scope and application dates",
+        "fire-safety-royal-decree-1994 annex 1 Terminologie (not reproduced in the archived consolidation)",
+        "Royal decree of 20 May 2022 amending the basic standards (KB 2022-05-20/16), not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "024173d2733265bcd437be024d3db2884fd8655b3040c05edcffc9e0d169936f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Basic fire-safety standards bind the design and execution of new buildings and extensions that Belgian construction companies build or equip.",
+        "blind": true
+      },
+      "notes": "Annex 7 point 4.5.2.1 (solenoid valve in the boiler room where the gas pipe enters, or outdoors) and the 4.9 derogation for pre-1 July 2022 applications are stated correctly."
+    },
+    {
+      "propositionId": "lk-b0c17535-4ae3-4f21-a207-8af17a459cd6",
+      "inputSha256": "7c5cece26bcea4a212a648ff9304d01fcc13886693dd991f4a9892071fe1da8c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b9dca0cac0892553208bed84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3263ada213a4e01118f846d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b875e301a928e0600cc0a97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78eef66e950c559626319777",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9132d78cf8069fe6fb3f442",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ae280be87ceb59a7c68ba7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "fire-safety-royal-decree-1994 annexes 2/1, 3/1 and 4/1 (images not in the archived consolidation, B.St. 23-06-2022 p. 52275), which define the chapter scope and application dates",
+        "fire-safety-royal-decree-1994 annex 1 Terminologie (not reproduced in the archived consolidation)",
+        "Royal decree of 20 May 2022 amending the basic standards (KB 2022-05-20/16), not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "7c5cece26bcea4a212a648ff9304d01fcc13886693dd991f4a9892071fe1da8c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Basic fire-safety standards bind the design and execution of new buildings and extensions that Belgian construction companies build or equip.",
+        "blind": true
+      },
+      "notes": "Point 4.5.1 closed list for boiler rooms of at least 75 kW and the 4.9 derogation for equipment installed before 1 July 2022 match the text."
+    },
+    {
+      "propositionId": "lk-b0e631a5-f81c-44b0-b46b-a66395a71d09",
+      "inputSha256": "0784bd881db490a258a0f149898e9d6402ae88539a970e6569ccfc3a6537e650",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The condition should name the solid-fuel storage room (point 4.6.3) and not only heating departments in general.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Condition: solid-fuel storage room connected to the boiler room by a transport system."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-78eef66e950c559626319777",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9132d78cf8069fe6fb3f442",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ae280be87ceb59a7c68ba7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9dca0cac0892553208bed84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3263ada213a4e01118f846d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b875e301a928e0600cc0a97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "fire-safety-royal-decree-1994 annexes 2/1, 3/1 and 4/1 (images not in the archived consolidation, B.St. 23-06-2022 p. 52275), which define the chapter scope and application dates",
+        "fire-safety-royal-decree-1994 annex 1 Terminologie (not reproduced in the archived consolidation)",
+        "Royal decree of 20 May 2022 amending the basic standards (KB 2022-05-20/16), not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "0784bd881db490a258a0f149898e9d6402ae88539a970e6569ccfc3a6537e650",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Basic fire-safety standards bind the design and execution of new buildings and extensions that Belgian construction companies build or equip.",
+        "blind": true
+      },
+      "notes": "Point 4.6.3.1 and the 4.9 non-application of 4.6.3 to pre-1 July 2022 applications are correct."
+    },
+    {
+      "propositionId": "lk-b10e7fb2-7644-4a4b-8d35-775428940dcc",
+      "inputSha256": "bc320a5fe430621659183aeffaad19d3962de9d15bc37a038ebfc729b1064629",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Annex 7 chapter 5 (green roofs) is read with annex 5/1 point 8.1 and annex 6 point 6.6, which both require a BROOF (t1) roof covering and state that this requirement does not apply to green roofs that comply with point 5 of annex 7. The record presents the chapter 5 requirement as a free-standing obligation for every green roof and omits this link, so it overstates legal force: a consumer would treat a BROOF (t1)-compliant roof as non-compliant, and would not see that the consequence of non-compliance with chapter 5 is that the BROOF (t1) requirement applies. The record also omits that annex 5/1 and annex 6 apply only within their own scope (annex 5/1 to buildings of annexes 2/1, 3/1, 4/1; annex 6 to industrial buildings with an application from 15 August 2009, with exclusions) and art. 1 (new buildings and extensions only).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition stating that chapter 5 is the route by which a green roof is exempted from the BROOF (t1) roof-covering requirement of annex 5/1 point 8.1 or annex 6 point 6.6 (citing those passages), keep both readings if chapter 5.2 is read as applying to all green roofs within those annexes, and state the art. 1 and annex scope (new buildings and extensions; annexes 2/1, 3/1, 4/1 or annex 6) and that annex 1 terms (he, middenas, grens van de omliggende vegetatie) and plate 7.6 are not archived.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Duty-holder not stated; fine, but the non-combustible strip of point 5.8 (A2FL-s2 where the vegetation limit is negative or too small) is a related consequence not linked.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Link or note point 5.8."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8ae280be87ceb59a7c68ba7c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91b384087c9ead6fedf813f5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "fire-safety-royal-decree-1994 annexes 2/1, 3/1 and 4/1 (images not in the archived consolidation, B.St. 23-06-2022 p. 52275), which define the chapter scope and application dates",
+        "fire-safety-royal-decree-1994 annex 1 Terminologie (not reproduced in the archived consolidation)",
+        "Royal decree of 20 May 2022 amending the basic standards (KB 2022-05-20/16), not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "bc320a5fe430621659183aeffaad19d3962de9d15bc37a038ebfc729b1064629",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Basic fire-safety standards bind the design and execution of new buildings and extensions that Belgian construction companies build or equip.",
+        "blind": true
+      },
+      "notes": "40 m maximum compartment length and boundary vegetation limit match annex 7 point 5.4."
+    },
+    {
+      "propositionId": "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc000a",
+      "inputSha256": "288f68722829b1f49124cf3815e0d3184c9bfd893728697766563f9ee82f9d57",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Annex 6 point 1.2.1 limits the annex to industrial buildings to be erected and extensions that become industrial buildings (plus certain non-industrial rooms under strict conditions) for which the building application is filed from 15 August 2009, and point 1.2.2 excludes single-storey industrial buildings of at most 100 m2, installations outside buildings, non-industrial parts above 100 m2 per compartment and the rooms of point 0.2.1(3) of annexes 2-4/1; art. 1 of the decree excludes existing buildings. The record states the requirement for industrial buildings with no scope condition, date or exclusion, so it applies the rule to existing and excluded buildings; the generic limitation does not cure an affirmative claim with no conditions.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add conditions: new industrial building or extension that becomes an industrial building (annex 6 point 1.2.1, art. 1), building application filed from 15 August 2009 (version by application date unknown for older texts not archived), and the exclusions of point 1.2.2, citing the annex 6 point 1.2 passage.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "'Users' are the beneficiaries, not the duty-holder; the text names none.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that no duty-holder is named."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-319a66ef291578190b0e6c61",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa76fb3c5407806ed6242a6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27d6753db17f3229c5b9ca96",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "fire-safety-royal-decree-1994 annex 6 tables 5 and 6 (images, B.St. 15-07-2009 p. 49396)",
+        "fire-safety-royal-decree-1994 annex 1 Terminologie (not reproduced in the archived consolidation)",
+        "fire-safety-royal-decree-1994 annexes 2/1, 3/1 and 4/1 (images; referenced by annex 6 point 1.2.2(4))",
+        "Royal decrees of 7 December 2016 and 20 May 2022 amending annex 6, not archived (earlier annex 6 versions for older permit applications)"
+      ],
+      "attestation": {
+        "propositionSha256": "288f68722829b1f49124cf3815e0d3184c9bfd893728697766563f9ee82f9d57",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Annex 6 governs the design and construction of new industrial buildings and extensions built by construction companies.",
+        "blind": true
+      },
+      "notes": "Annex 6 points 7.1.1-7.1.3 quoted correctly; the number above 500 persons depends on table 5, not archived."
+    },
+    {
+      "propositionId": "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc000b",
+      "inputSha256": "b120ac20178894bc8a72676dbc3d9390d6bb14b63bad489f8a44be65ee20dcaa",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Annex 6 point 1.2.1 limits the annex to industrial buildings to be erected and extensions that become industrial buildings (plus certain non-industrial rooms under strict conditions) for which the building application is filed from 15 August 2009, and point 1.2.2 excludes single-storey industrial buildings of at most 100 m2, installations outside buildings, non-industrial parts above 100 m2 per compartment and the rooms of point 0.2.1(3) of annexes 2-4/1; art. 1 of the decree excludes existing buildings. The record states the requirement for industrial buildings with no scope condition, date or exclusion, so it applies the rule to existing and excluded buildings; the generic limitation does not cure an affirmative claim with no conditions.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add conditions: new industrial building or extension that becomes an industrial building (annex 6 point 1.2.1, art. 1), building application filed from 15 August 2009 (version by application date unknown for older texts not archived), and the exclusions of point 1.2.2, citing the annex 6 point 1.2 passage.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Actor is a thing (routes), not a party.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name no duty-holder or the operator explicitly as inference."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-319a66ef291578190b0e6c61",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa76fb3c5407806ed6242a6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27d6753db17f3229c5b9ca96",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "fire-safety-royal-decree-1994 annex 6 tables 5 and 6 (images, B.St. 15-07-2009 p. 49396)",
+        "fire-safety-royal-decree-1994 annex 1 Terminologie (not reproduced in the archived consolidation)",
+        "fire-safety-royal-decree-1994 annexes 2/1, 3/1 and 4/1 (images; referenced by annex 6 point 1.2.2(4))",
+        "Royal decrees of 7 December 2016 and 20 May 2022 amending annex 6, not archived (earlier annex 6 versions for older permit applications)"
+      ],
+      "attestation": {
+        "propositionSha256": "b120ac20178894bc8a72676dbc3d9390d6bb14b63bad489f8a44be65ee20dcaa",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Annex 6 governs the design and construction of new industrial buildings and extensions built by construction companies.",
+        "blind": true
+      },
+      "notes": "Annex 6 point 7.2.1 second and third paragraphs quoted correctly."
+    },
+    {
+      "propositionId": "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc000c",
+      "inputSha256": "0d20913f008f5b5218eab57a9128d7e4034dfe577ba42c1108016f3a198a0f78",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Annex 6 point 1.2.1 limits the annex to industrial buildings to be erected and extensions that become industrial buildings (plus certain non-industrial rooms under strict conditions) for which the building application is filed from 15 August 2009, and point 1.2.2 excludes single-storey industrial buildings of at most 100 m2, installations outside buildings, non-industrial parts above 100 m2 per compartment and the rooms of point 0.2.1(3) of annexes 2-4/1; art. 1 of the decree excludes existing buildings. The record states the requirement for industrial buildings with no scope condition, date or exclusion, so it applies the rule to existing and excluded buildings; the generic limitation does not cure an affirmative claim with no conditions.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add conditions: new industrial building or extension that becomes an industrial building (annex 6 point 1.2.1, art. 1), building application filed from 15 August 2009 (version by application date unknown for older texts not archived), and the exclusions of point 1.2.2, citing the annex 6 point 1.2 passage.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fa76fb3c5407806ed6242a6d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27d6753db17f3229c5b9ca96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d49c680e04eff7146a085b71",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "fire-safety-royal-decree-1994 annex 6 tables 5 and 6 (images, B.St. 15-07-2009 p. 49396)",
+        "fire-safety-royal-decree-1994 annex 1 Terminologie (not reproduced in the archived consolidation)",
+        "fire-safety-royal-decree-1994 annexes 2/1, 3/1 and 4/1 (images; referenced by annex 6 point 1.2.2(4))",
+        "Royal decrees of 7 December 2016 and 20 May 2022 amending annex 6, not archived (earlier annex 6 versions for older permit applications)"
+      ],
+      "attestation": {
+        "propositionSha256": "0d20913f008f5b5218eab57a9128d7e4034dfe577ba42c1108016f3a198a0f78",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Annex 6 governs the design and construction of new industrial buildings and extensions built by construction companies.",
+        "blind": true
+      },
+      "notes": "Annex 6 point 7.4 first paragraph quoted correctly; the floor-number sentence is a separate rule."
+    },
+    {
+      "propositionId": "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc000d",
+      "inputSha256": "fd451a27e223128a958d9fd82ccfdb7fdb752cc17c7eda221a0bcf7c9f5771bb",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Annex 6 point 1.2.1 limits the annex to industrial buildings to be erected and extensions that become industrial buildings (plus certain non-industrial rooms under strict conditions) for which the building application is filed from 15 August 2009, and point 1.2.2 excludes single-storey industrial buildings of at most 100 m2, installations outside buildings, non-industrial parts above 100 m2 per compartment and the rooms of point 0.2.1(3) of annexes 2-4/1; art. 1 of the decree excludes existing buildings. The record states the requirement for industrial buildings with no scope condition, date or exclusion, so it applies the rule to existing and excluded buildings; the generic limitation does not cure an affirmative claim with no conditions.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add conditions: new industrial building or extension that becomes an industrial building (annex 6 point 1.2.1, art. 1), building application filed from 15 August 2009 (version by application date unknown for older texts not archived), and the exclusions of point 1.2.2, citing the annex 6 point 1.2 passage.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fa76fb3c5407806ed6242a6d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27d6753db17f3229c5b9ca96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d49c680e04eff7146a085b71",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "fire-safety-royal-decree-1994 annex 6 tables 5 and 6 (images, B.St. 15-07-2009 p. 49396)",
+        "fire-safety-royal-decree-1994 annex 1 Terminologie (not reproduced in the archived consolidation)",
+        "fire-safety-royal-decree-1994 annexes 2/1, 3/1 and 4/1 (images; referenced by annex 6 point 1.2.2(4))",
+        "Royal decrees of 7 December 2016 and 20 May 2022 amending annex 6, not archived (earlier annex 6 versions for older permit applications)"
+      ],
+      "attestation": {
+        "propositionSha256": "fd451a27e223128a958d9fd82ccfdb7fdb752cc17c7eda221a0bcf7c9f5771bb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Annex 6 governs the design and construction of new industrial buildings and extensions built by construction companies.",
+        "blind": true
+      },
+      "notes": "Annex 6 point 7.5: alarm installation for industrial buildings of at least 500 m2 (inclusive) is correct."
+    },
+    {
+      "propositionId": "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc000e",
+      "inputSha256": "f09a642c08fd82f8a685710e333322aab3bd17db8d5df2690892658c0b3a279a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "Annex 7 chapter 3 applies only to the parkings referred to in point 5.2.4 of annexes 2/1, 3/1 and 4/1 (point 3.2), was inserted by KB 20 May 2022 in force 1 July 2022, and by art. 1 covers only new buildings and extensions. The record has no scope condition and names 'section 3.3.1' as the scope, so it applies the threshold to every parking. The scope annexes are not archived, so the covered buildings and application dates are unknown and must be stated as such.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition citing point 3.2 (parkings of point 5.2.4 of annexes 2/1, 3/1, 4/1; new buildings and extensions under art. 1) with the scope annexes marked as not archived, and correct the actor reference.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Which protection type is allowed on a floor depends on the table in point 3.3.1, which is not archived; 'a listed protection type' suggests a free choice.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that the permitted type per floor follows the unarchived table."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0d598006d532b120476fadf5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5058ee12799d18401111187b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d971c4afcfeeff80f5b67e5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "fire-safety-royal-decree-1994 annexes 2/1, 3/1 and 4/1 (images not in the archived consolidation, B.St. 23-06-2022 p. 52275), which define the chapter scope and application dates",
+        "fire-safety-royal-decree-1994 annex 1 Terminologie (not reproduced in the archived consolidation)",
+        "Royal decree of 20 May 2022 amending the basic standards (KB 2022-05-20/16), not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "f09a642c08fd82f8a685710e333322aab3bd17db8d5df2690892658c0b3a279a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Basic fire-safety standards bind the design and execution of new buildings and extensions that Belgian construction companies build or equip.",
+        "blind": true
+      },
+      "notes": "Thresholds 250 m2 (exclusive) and 625 m2 without car lift within 45 m of the fire brigade entrance are correct."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16.0,
+      "detail": "run once by the orchestrator at f538009c4e301947002cd5370e73286a9f33bfd7 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.7,
+      "detail": "run once by the orchestrator at f538009c4e301947002cd5370e73286a9f33bfd7 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 22
+  }
+}

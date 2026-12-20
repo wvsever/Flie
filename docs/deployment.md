@@ -138,6 +138,8 @@ The notes are deleted after 30 days.
 
 ## CI/CD
 
+Authoritative CI executes exclusively in GitHub-hosted Actions or, for approved environment-specific runtime and deployment checks, Cloudflare. No local checkout or local test run is a prerequisite for agent commits or PRs. Local development commands above remain optional for human contributors. Tests running against synthetic local emulators **inside GitHub Actions** are hosted CI, not a local agent requirement. The required GitHub check and exact-revision merge policy are unchanged; Cloudflare results do not replace them. The classification job checks the workflow runner policy and its regression cases before routing. Record hosted run URLs and tested commit/tree identities; missing, skipped, pending, cancelled or failed required checks never count as a pass. Existing deployment authorization and budget restrictions remain in force.
+
 `.github/workflows/ci.yml` runs on every pull request and on pushes to `main`. A change-classification job selects full CI, Markdown-only checks, or legal-proposition checks for pull requests. Full CI always runs on pushes to `main` because passing revisions can deploy the demo. Twelve full-suite jobs run in parallel on separate GitHub-hosted Ubuntu runners after classification. The application jobs install the locked dependency tree with `npm ci`; legal indexing uses the repository Node version, Python and Poppler:
 
 | Job | Checks |

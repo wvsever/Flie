@@ -1,0 +1,194 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-5f59a45ae1f1ab7c67871f55",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w15-fin3-fb",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "3c0416051d9f88e0236bcf385e2a7abae4d61b1b",
+  "startedAt": "2026-12-16T13:41:20Z",
+  "completedAt": "2026-12-16T13:43:50Z",
+  "assigned": [
+    "lk-0039a617-357b-4042-8062-0cc9b51403fe",
+    "lk-9c77745d-2dba-4e20-9ed3-cbca95b3707e"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0039a617-357b-4042-8062-0cc9b51403fe",
+      "inputSha256": "3422e5f42e5d889eb2285cd25ddd90d3db57de7b16c3507c5ef63f7ac817394f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "The record concludes that E21's after-30/09 ASR instruction is 'RVA practice only' and says in its limitations that only the royal decree was checked and that no archived text establishes an employer declaration in a d)-only case. The archived binding implementing ministerial decree of 26 November 1991 (unemployment-ministerial-decree-1991, art. 87, first paragraph, 3°, in force since 1 January 2004, as amended from 1 January 2018) defines the benefit application of a temporarily unemployed worker 'in de hypotheses vermeld in artikel 133, § 1, 4°' of the royal decree, i.e. including d), as form C3.2-Werknemer 'vervolledigd met het tweede exemplaar van het bewijs van tijdelijke werkloosheid C 3.2-Werkgever', and its second paragraph dispenses with the forms where the data are transmitted electronically under art. 138bis (the ASR). So binding text does treat the employer's second copy (ASR scenario 2) as part of the d) application, even though art. 137, § 1, 2°, c), of the royal decree lists an own-initiative employer duty only for a) to c). Labelling the E21 instruction as mere RVA practice and telling Flie not to present it as a legal requirement rests on an incomplete reading of archived binding texts that the brief names.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e18", "e22", "e23"],
+          "proposedCorrection": "Read and cite art. 87, first paragraph, 3°, and second paragraph, of the ministerial decree of 26 November 1991 (passage p-deff2d08edc2fe25eacb98e1). Restate the divergence: the royal decree (art. 137, § 1, 2°, c)) imposes the own-initiative employer duty only in cases a) to c); the ministerial decree makes the employer's second copy (or its electronic transmission) part of the benefit application in every art. 133, § 1, 4°, hypothesis including d), where the payment institution files ex officio. Whether that creates an employer obligation in a d)-only case is therefore unresolved between the two binding texts, not 'RVA practice only'; record it as an open question (or link the existing one) and reword the title, condition 2, limitation 2 and the Flie limitation accordingly (e.g. 'Flie must not present it as a confirmed statutory employer duty, nor as optional'). Apply the same correction to the E29/T79 counterpart lk-c099f570.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The art. 137, § 1, 2°, c), wording is attributed to the royal decree of 24 September 2006 from 1 October 2006, but the archived text also carries a later deletion [8] after 'a), b) en c)' (royal decree of 14 June 2017, from 1 January 2018), and 2°, a), was repealed by the royal decree of 9 July 2024 from 1 January 2025.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e18"],
+          "proposedCorrection": "Say 'wording as amended by the royal decrees of 24 September 2006 (from 1 October 2006) and 14 June 2017 (from 1 January 2018)'.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-879fd3386b558db11de6aacb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1d35ac24e49240a85eda1f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64c719cdb0e952b9cd0d51e9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cbed162168a88bd458e9c8fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4119770423d9dea987d8737e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03f9c371ff57b0670446cdde",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5bba7cf68e41e6eaae4606b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09073563713e41f1113ce950",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a42a60bcfe9dbc152f0f14db",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-59d3fab5-c421-4b53-918b-526ed345cbde": "4c601221733934d9f9529501b09aeb411e5fa841d4c795c2743cbca19fbf9184",
+        "lk-6bc0cfd3-b35e-4f77-9326-6882973de31a": "e71629b67cca4d4370336e55a71e7be7d07259cad284d3d4a44d8fbac64ffb66",
+        "lk-7185aca2-ee13-4646-99b3-a0a22dd653ab": "6336c0804c6eac98fe25756ef06a2f27e2c8c7e5e2941f254b5446277f47fead",
+        "lk-c099f570-7b7a-4458-909f-cc1fa10df07f": "0f3ab26a059a641dfab1c6ff72437487032bf4de7903410c197083bbda88f9bc"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3422e5f42e5d889eb2285cd25ddd90d3db57de7b16c3507c5ef63f7ac817394f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction employers using economic temporary unemployment for workers (art. 51 of the Act of 3 July 1978) are covered by arts. 133, 137 and 138bis of the royal decree of 25 November 1991 and by RVA leaflet E21 for construction.",
+        "blind": true
+      },
+      "notes": "Not a duplicate: lk-6bc0cfd3 only mentions E21 in passing and lk-c099f570 covers E29/T79 with an edge. Art. 133 regional variant (Vlaams Gewest) has identical 4° wording. E21 archived copy (update 18 March 2025) is the same in both archived E21 sources. Digests of all four DEPENDS_ON targets recomputed with scripts/legal-review.py proposition_digest and match the bundle."
+    },
+    {
+      "propositionId": "lk-9c77745d-2dba-4e20-9ed3-cbca95b3707e",
+      "inputSha256": "99c2050dd8ad22266b066b7036737c73cec74cc1a99068e5198ec117e943d8a3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The not-in-force training-plan sentence of art. 50, third paragraph, is also stated in a limitation of lk-56619d5f-c887-43d4-827d-4817ea504a58, the DEPENDS_ON target. Not a true duplicate (there it is a limitation, here the record's content, and the edge exists), but one of the two should point to the other.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e24", "e25"],
+          "proposedCorrection": "Keep the statement here and replace the lk-56619d5f limitation by a pointer to this record (or the reverse).",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The record groups three items (a not-in-force statutory sentence and two separate E29 practices) under kind 'obligation'; acceptable as a guidance/practice record on the communication's content since none is an enforceable rule, but the kind does not fit well.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e8", "e24"],
+          "proposedCorrection": "Consider a non-obligation kind (e.g. guidance/context) when the schema allows it, or split the not-in-force sentence into lk-56619d5f.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cbfe27826863c9761db862fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14098c14dd502a9c0e98ccc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4dca780e033145e94c78620e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f6f20f1d4d1cabc6038cdb5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4898a6b9595ce88a1bdb7642",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-2cfff338-7a51-4521-bad5-fc154b2d8825": "fddf6a81da3c915e7e8f7df24408e0e6e5e40193db61b8ac8863cc23a6035e38",
+        "lk-56619d5f-c887-43d4-827d-4817ea504a58": "616f9d7215e0eeadc9c02a0a6308c093c7263079c17be373cec6beb1e1db710d"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "99c2050dd8ad22266b066b7036737c73cec74cc1a99068e5198ec117e943d8a3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction employers suspending workers' contracts for bad weather must make the art. 50 communication, whose content the royal decree of 14 November 2011 and RVA leaflet E29 for construction describe.",
+        "blind": true
+      },
+      "notes": "Art. 50 Act of 3 July 1978 checked: training-plan sentence footnote (Act of 27 December 2012, art. 46) has entry into force 'onbepaald'; art. 1bis and arts. 2-3 of the royal decree of 14 November 2011 re-read; E29 practices correctly labelled as guidance. No other record holds the E29 address/grouping practice. Dependency digests recomputed and match."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 11.8,
+      "detail": "run once by the orchestrator at 3c0416051d9f88e0236bcf385e2a7abae4d61b1b for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.1,
+      "detail": "run once by the orchestrator at 3c0416051d9f88e0236bcf385e2a7abae4d61b1b for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  }
+}

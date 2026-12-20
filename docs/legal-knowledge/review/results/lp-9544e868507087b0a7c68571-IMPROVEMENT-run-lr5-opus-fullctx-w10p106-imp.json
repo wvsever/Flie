@@ -1,0 +1,97 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-9544e868507087b0a7c68571",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w10p106-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "ed14d9ef19cbfdb3c889327ac28ee228ec2e09e1",
+  "startedAt": "2026-12-15T21:18:22Z",
+  "completedAt": "2026-12-15T21:19:41Z",
+  "assigned": ["lk-4aae1a0a-cf78-49f8-ada4-a8828b0e8906"],
+  "items": [
+    {
+      "propositionId": "lk-4aae1a0a-cf78-49f8-ada4-a8828b0e8906",
+      "inputSha256": "90dee80c2c1de6261ede0c527f186ff226f9eb27ac10af0965fa48d8a4e84c9d",
+      "outputSha256": "31e300066f320a3b3d155474eeae5d048f2078a55651b11ee28be535102a2916",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus a f1] The record states art. 5 § 1 (second paragraph) without a time limit: generally binding travel, meal and lodging allowances count only for travel to or from the usual Belgian workplace or between workplaces. Art. 5 § 2 of the same article (same passage p-0dce7d590b38522112e11886, in force 30 July 2020) provides that, for work performed after 12 months of actual posting (18 after a timely motivated notification), the employer must comply with all generally binding collective-agreement provisions except those on conclusion and termination of the contract (incl. non-compete) and supplementary pension contributions; § 2 does not repeat the travel-cost limitation. The action is likewise limited to penally sanctioned statutory provisions, while § 2 extends the duty to all statutory and regulatory provisions (with the same procedural exclusions) after 12 months. A company applying this record to a long-term posting would treat the narrower § 1 set (and the travel-allowance limitation) as the whole rule. The corpus already reads it this way in lk-506b6c2c-6180-44c1-8489-fe60bf28ba48 (travel allowances limited 'for work in the first 12 months ... 18 after a timely motivated notification') and lk-735d44a9-0610-4ffe-ae6e-695ce1aef55a (§ 2); neither is mentioned or linked here.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e4", "e5"],
+          "proposedCorrection": "Bound the travel/meal/lodging exception (and the title wording) to work performed during the first 12 months of the actual posting (18 months after a timely motivated notification under § 2), add an exception or limitation that from the 13th (or 19th) month art. 5 § 2 extends the duty to all statutory and regulatory provisions and all generally binding agreement provisions except contract conclusion/termination rules (incl. non-compete) and supplementary pensions, with § 2 not repeating the travel-cost limitation; keep the pension exclusion as applying in both periods. Link lk-735d44a9-0610-4ffe-ae6e-695ce1aef55a and lk-506b6c2c-6180-44c1-8489-fe60bf28ba48 and add a negative scenario (14th month without notification: the § 1 limitation is not the applicable rule).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived posting-act-2002 text (passage p-0dce7d590b38522112e11886): the travel, meal and lodging limitation is introduced 'In afwijking van het eerste lid' of § 1 only, and § 2 (work after twelve months, eighteen with a timely motivated notification, from 30 July 2020) lists all statutory and regulatory provisions and generally binding agreement provisions with only the contract conclusion/termination (incl. non-compete) and, for agreements, supplementary-pension exclusions, without repeating the travel-cost limitation. Title, action and the travel exception now bound the § 1 set to the first 12 (18) months; the pension exclusion is stated for both periods; a § 2 exception with a negative scenario (fourteenth month, no notification) and cross-references to lk-735d44a9 and lk-506b6c2c added, with new verbatim evidence e10-e13. The § 3 wage-conditions definition (for §§ 1 and 2) is kept and its effect on § 2 is left unknown. No typed relationship added (parallel provision, not a prerequisite or derogation). Dated LR5 limitation; review null.",
+          "resolutionEvidence": [
+            "e4",
+            "e5",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "p-0dce7d590b38522112e11886"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus b f1] Art. 5 § 2 of the same article (same passage p-0dce7d590b38522112e11886) extends the conditions to almost all Belgian statutory provisions and generally binding agreements for work after 12 months of actual posting (18 months after a motivated notification), and § 3 defines wage conditions for both §§ 1 and 2. The record states §§ 1 and 3 without any pointer to § 2, so a reader could take the penally-sanctioned/generally-binding floor as the whole rule for a long posting. The rule is recorded separately in lk-735d44a9-0610-4ffe-ae6e-695ce1aef55a, so this is a cross-reference gap, not a wrong claim.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e7"],
+          "proposedCorrection": "Add a limitation: 'For work performed after 12 months of actual posting (18 months after a timely motivated notification), art. 5 § 2 adds nearly all Belgian statutory provisions and generally binding agreements, apart from contract conclusion and termination rules, non-compete clauses and supplementary pensions: see lk-735d44a9-0610-4ffe-ae6e-695ce1aef55a.' Optionally add a RELATED edge.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Resolved with f1: § 2 rule added as an exception citing lk-735d44a9-0610-4ffe-ae6e-695ce1aef55a, and the limitation and PC 124 consequence lines now point to § 2 after 12 (18) months.",
+          "resolutionEvidence": ["e10", "e11", "e12", "e13"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0dce7d590b38522112e11886",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1f67ce899a0c795fb0eb277",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8174f568efdd6658a75468e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d9cee5c8d2c750c3d3a3215f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Both findings verified against archived art. 5; travel-allowance limitation bounded to the first 12 (18) months, § 2 exception with negative scenario and cross-references added; review null.",
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ]
+}

@@ -445,7 +445,14 @@ test('Kevin Vermeulen reads the joint committee of the manual workers (BC29)', a
   await expect(today.locator('li[data-group="other"]')).toContainText('niet ingevuld');
   // The scope rules are folded away under the short introduction.
   await page.getByText('De bevoegdheidsregels en de lijst voor slecht weer').click();
-  await expect(page.getByText('Flie noemt geen comité voor ander personeel.')).toBeVisible();
+  await expect(
+    page.getByText(
+      /^Voor de bedienden van een bouwbedrijf is dat normaal paritair comité 200, het aanvullend/,
+    ),
+  ).toBeVisible();
+  await expect(today.locator('li[data-group="other"]')).toContainText(
+    'normaal paritair comité 200; je sociaal secretariaat bevestigt het',
+  );
 });
 
 test('Kevin Vermeulen reads the yearly hours of royal decree no. 213 (BC22)', async ({ page }) => {

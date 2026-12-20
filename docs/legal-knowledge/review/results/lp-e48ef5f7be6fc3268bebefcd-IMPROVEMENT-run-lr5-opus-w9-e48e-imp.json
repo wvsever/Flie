@@ -1,0 +1,332 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-e48ef5f7be6fc3268bebefcd",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w9-e48e-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "0ed52c778b3dbefb0e7494ea506d618673c7c270",
+  "startedAt": "2026-12-16T02:21:22Z",
+  "completedAt": "2026-12-16T02:30:45Z",
+  "assigned": [
+    "lk-96596f77-cab3-4f66-918a-24cd6e878d7d",
+    "lk-9c5651c0-bf66-477b-8b48-c118ba14b9be",
+    "lk-ab3dc56e-61f3-4f34-959e-00bbac23554c",
+    "lk-acb32f43-b7ac-4794-8e92-a2475ab1a0aa"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-96596f77-cab3-4f66-918a-24cd6e878d7d",
+      "inputSha256": "22c6d31a5ad2802880796630b0f49663542bafb80ab67dfc3bf43b8e87cb5420",
+      "outputSha256": "86c27b3be85e76baf8aecabdd9a7bd15d0aa4a276cca08a559acbebdaa1297db",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0/text",
+          "explanation": "[Opus a f1] Art. 7.2.44 para. 2 second subparagraph is triggered by the consumer not installing within a reasonable time and requires that the undertaking informed the consumer of availability and consequences; the text says nothing about the notice being 'timely' and the exception text omits the reasonable-time trigger.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e6", "e7"],
+          "proposedCorrection": "Reword: 'Where the consumer does not install supplied updates within a reasonable time, the undertaking is not liable for a defect resulting solely from that non-installation, provided it informed the consumer of the availability of the update and the consequences of not installing it, and the non- or incorrect installation was not due to shortcomings in the installation instructions supplied.'",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Verified against art. 7.2.44 § 2, second subparagraph: the trigger is non-installation within a reasonable time and the text has no timeliness qualifier. Successor lk-6c9be111-b7c4-4fc6-a755-5e139e5b68ef states the exemption in the text's terms.",
+          "resolutionEvidence": ["p-183a071167ff456aafeff449"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f2] Scope rests on art. 7.2.39 (B2C sale of consumer goods / supply of digital product) and art. 7.2.40 exclusions, and art. 7.2.41 makes the section mandatory in favour of the consumer; the record names 7.2.40 only as a to-check item and does not state the mandatory status.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add that the section applies under art. 7.2.39 to undertaking-to-consumer contracts, with the art. 7.2.40 exclusions for digital products, and is mandatory in favour of the consumer (art. 7.2.41).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified arts. 7.2.39 to 7.2.41: both successors (lk-b073b329-69d9-41dc-a7f6-7f1c3f5ee024 and lk-6c9be111-b7c4-4fc6-a755-5e139e5b68ef) state the art. 7.2.39 scope, the art. 7.2.40 exclusions and the mandatory status of art. 7.2.41.",
+          "resolutionEvidence": [
+            "p-a5640cb7f37f664b9a0f6970",
+            "p-91183db713c34dbf3392c9a9",
+            "p-c828c2b1535ab4194a1e0fea",
+            "p-a8d3302465ad0bd53eeb65d0"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] The record combines two independently amendable conformity rules with different triggers: art. 7.2.44 para. 1(1) (supply of the latest version available at contract formation, unless otherwise agreed) and para. 2 (duty to notify and supply necessary updates during the agreed continuous-supply period, at least two years from delivery for goods with digital elements, or otherwise the reasonably expected period, with the non-installation liability exemption). The title itself names both rules.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Split into (a) latest-version requirement at contract formation unless agreed otherwise (e1), noting that deviation for consumers is read with art. 7.2.42 para. 3 last sentence (express notice and separate express acceptance); and (b) update duty under para. 2 with its period rule (e2-e4) and the non-installation exemption as exception (e5-e7). Retain this composite as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified: § 1, 1° (latest version at contract formation, unless agreed otherwise) and § 2 (update duty with its periods and non-installation exemption) are separately triggered. Split into lk-b073b329-69d9-41dc-a7f6-7f1c3f5ee024 (latest version; notes the art. 7.2.42 § 3 formality, whose application to § 1, 1° stays unknown) and lk-6c9be111-b7c4-4fc6-a755-5e139e5b68ef (updates, periods, exemption); both carry scope, art. 7.2.41 and the art. 49/50 transition.",
+          "resolutionEvidence": [
+            "p-183a071167ff456aafeff449",
+            "p-da7fc77a3b434ca983db4573",
+            "p-a5640cb7f37f664b9a0f6970",
+            "p-91183db713c34dbf3392c9a9",
+            "p-c828c2b1535ab4194a1e0fea",
+            "p-9b050d20d4c883a5b70e6267",
+            "p-a1b1b703e0b194d9db44abbe",
+            "p-da7fd04b0ab41bd3c847781a"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus b f2] The exception says the exemption requires 'timely' notice; the text requires notice of the availability of the update and the consequences of non-installation, without a timeliness qualifier, and the trigger is the consumer not installing within a reasonable time, which the exception text omits.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e6", "e7"],
+          "proposedCorrection": "State: if the consumer does not install supplied updates within a reasonable time, the undertaking is not liable for a defect resulting solely from that non-installation, provided it informed the consumer of availability and consequences and the non-installation or faulty installation was not due to shortcomings in the installation instructions.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Same point as Opus a f1; verified and fixed in successor lk-6c9be111-b7c4-4fc6-a755-5e139e5b68ef.",
+          "resolutionEvidence": ["p-183a071167ff456aafeff449"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cb9be3cbb3472dff2c998ac4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-183a071167ff456aafeff449",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4081275645d80e1c3931ac91",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "civil-code-book-7-act-2026 Belgian Official Gazette authentic publication (only the Justel text is archived)"
+      ],
+      "notes": "Split into latest-version and update-duty records; exemption wording corrected; scope, art. 7.2.41 and the art. 49/50 transition added.",
+      "successorIds": [
+        "lk-b073b329-69d9-41dc-a7f6-7f1c3f5ee024",
+        "lk-6c9be111-b7c4-4fc6-a755-5e139e5b68ef"
+      ]
+    },
+    {
+      "propositionId": "lk-9c5651c0-bf66-477b-8b48-c118ba14b9be",
+      "inputSha256": "a03b6301e60167be9d3c9a25d69aa85e7416f0eccf553e1865191e0cf68b5cdd",
+      "outputSha256": "5eb85f95c02c682a45c07ed74146d893f84280b44c5c8625a759ced06db4e752",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f1] Art. 7.2.2 para. 2 requires the undertaking to be 'tegen een prijs in geld'; the record has no conditions and the action does not state the money-price element or that both building/conversion/demolition and transfer of ownership or real use right of the land/volume are cumulative.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add conditions: (1) undertaking against a price in money; (2) cumulative commitment to build, convert or demolish an immovable structure or an important part of it AND to transfer ownership or a real use right over the land or volume concerned.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified art. 7.2.2 § 2: conditions now state the price in money and the cumulative build/convert/demolish and land or volume transfer obligations.",
+          "resolutionEvidence": ["p-177829e6c9f65c831e94cea7"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus b f1] Self-contained probe: the actor and action omit operative elements of art. 7.2.2 para. 2: one party undertakes both obligations, against a price in money, and the work concerns an immovable structure ('onroerend bouwwerk') or an important part of it, with transfer of ownership or a real use right on the land on which or the volume in which that structure is built, converted or demolished. 'Building, conversion or demolition work' alone is broader than the text (e.g. minor works that are not an important part of a structure) and would overclassify contracts as sales.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Actor/action: 'A contract by which one party undertakes, against a price in money, both the construction, conversion or demolition of an immovable structure or an important part of it and the transfer of ownership or a real use right over the land on which or the volume in which it is built, converted or demolished, is a sale, in derogation from art. 7.2.2 para. 1, second subparagraph.' Keep para. 3 (art. 7.4.57 paras 1-3 still apply) as a stated consequence or limitation.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Verified art. 7.2.2 § 2: actor, action and conditions now state one party, price in money, immovable structure or an important part of it, and the cumulative transfer of ownership or real right of use of the land or volume; § 1 is quoted for the derogation; § 3 is stated in the action; the art. 49/50 transition is added under timing.",
+          "resolutionEvidence": [
+            "p-177829e6c9f65c831e94cea7",
+            "p-9b050d20d4c883a5b70e6267",
+            "p-a1b1b703e0b194d9db44abbe",
+            "p-da7fd04b0ab41bd3c847781a"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus b f2] The limitation says the archived Justel text lists subsequent amendments; the archived act and consolidated Book 7 show only art. 7.2.5 amended (Acts of 27 August 2026 and 19 October 2026), so art. 7.2.2 is unchanged.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "State that art. 7.2.2 is unchanged in the consolidated Book 7 as archived.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Verified: the archived consolidated Book 7 (civil-code-book-7-2026) lists only art. 7.2.5 as amended (Acts of 27 August and 19 October 2026); the limitation now says art. 7.2.2 is unchanged.",
+          "resolutionEvidence": ["p-177829e6c9f65c831e94cea7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f5f6d388fc964aef626430d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-177829e6c9f65c831e94cea7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7cbfe06e3e846334c00eb986",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "civil-code-book-7-act-2026 Belgian Official Gazette authentic publication (only the Justel text is archived)"
+      ],
+      "notes": "Actor, action and conditions now state the art. 7.2.2 § 2 elements; stale amendment note corrected; timing gives the art. 49/50 transition; review set to null."
+    },
+    {
+      "propositionId": "lk-ab3dc56e-61f3-4f34-959e-00bbac23554c",
+      "inputSha256": "48073b21ddd6461202bf2633113521938b17250f25c677e76975b90d17339098",
+      "outputSha256": "205183826e45f79404f9ce901660052b06a4e38eeb9c6512127db3e04d720284",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "[Opus a f1] Kind 'definition' does not fit: apart from para. 1 the record states a presumption and liability and direct-action rules. Non-split is justified because the branches (authorised vs unauthorised substitution) are one rule of one article.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Change kind to a liability/rule kind (e.g. obligation) or retitle; keep as one record.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Verified: only § 1 is definitional. The split successors use kind definition only for the § 2 presumption (noted as such) and obligation for §§ 3 and 4 (lk-970d372c-dde4-4170-9363-7ae932b0a250, lk-27ed6f89-cac2-4e49-8a00-bbc4f694d99c and lk-cfb5276d-519c-496b-b7cc-733034cb3875).",
+          "resolutionEvidence": ["p-bb843b9262b79bcff78307e1"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] Art. 7.4.35 contains independently amendable rules with different actors and consequences: para. 2 presumption that substitution is permitted (evidence rule); para. 3 liability of the mandatary (full performance if not permitted, only choice if permitted, none for a person designated by the mandator); para. 4 the mandator's direct claim against the substitute (not permitted) or direct contractual relationship (permitted). The record also labels this kind 'definition' although only para. 1 is a definition and it is not cited.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Split into: (a) presumption of permitted substitution (e1); (b) mandatary's liability for the substitute with the designated-person exception (e2-e4); (c) mandator's direct claim or direct contractual relationship with the substitute (e5-e6). Use kinds rule/entitlement, not definition.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified art. 7.4.35 §§ 2 to 4: presumption, mandatary's liability and the mandator's direct claim or relationship are independently amendable. Split into lk-970d372c-dde4-4170-9363-7ae932b0a250, lk-27ed6f89-cac2-4e49-8a00-bbc4f694d99c and lk-cfb5276d-519c-496b-b7cc-733034cb3875, each with the mandate scope (art. 7.4.2), the art. 7.4.30 general auxiliary rule as exclusion, supplementary status (art. 7.1.1) and the art. 49/50 transition.",
+          "resolutionEvidence": [
+            "p-bb843b9262b79bcff78307e1",
+            "p-d9a4fd07ad5bb25f733d1a68",
+            "p-85b726e57decb73e71512963",
+            "p-70414726f4a206692e8b0835",
+            "p-9b050d20d4c883a5b70e6267",
+            "p-a1b1b703e0b194d9db44abbe",
+            "p-da7fd04b0ab41bd3c847781a"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a26caba63ac8eab90ee72f47",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb843b9262b79bcff78307e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a41b11d217275d2866a204c9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "civil-code-book-7-act-2026 Belgian Official Gazette authentic publication (only the Justel text is archived)"
+      ],
+      "notes": "Split into presumption, liability and direct-relationship records; no other record points at the original.",
+      "successorIds": [
+        "lk-970d372c-dde4-4170-9363-7ae932b0a250",
+        "lk-27ed6f89-cac2-4e49-8a00-bbc4f694d99c",
+        "lk-cfb5276d-519c-496b-b7cc-733034cb3875"
+      ]
+    },
+    {
+      "propositionId": "lk-acb32f43-b7ac-4794-8e92-a2475ab1a0aa",
+      "inputSha256": "610ee178c00be861d3aa40a2404abd6905977a8ddd1127bcd5bfc6b6b9f88527",
+      "outputSha256": "b114e729469b069ebdc857b075144e4a723f6171c06f5f6b0c84e75c9fb11be2",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] Art. 7.4.23 para. 1 (prohibition of use with three alternative exceptions) and para. 2 (prohibition of examining the contents, with a different circumstances-based exception) are distinct, independently amendable prohibitions with different exception logic; the record combines them in one action.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Split into (a) prohibition of use of entrusted property unless consent, necessity for performance or necessity for preservation (e1-e4, alternatives); and (b) prohibition of examining the contents unless circumstances show it is permitted or necessary for performance (e5). Note both are supplementary law (art. 7.1.1) and linked to the custody duty in art. 7.4.22.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified art. 7.4.23: § 1 (use, three alternative exceptions) and § 2 (examining contents, circumstances-based exception) are separate prohibitions. Split into lk-96540224-ea6c-416e-81cc-7cbaf86984f9 and lk-a2faf7fc-fd56-4a30-acb2-c0ce522c06a8, each with the scope of Subtitle 2 (art. 7.4.1, 7.4.2), the custody duty of art. 7.4.22, supplementary status (art. 7.1.1) and the art. 49/50 transition.",
+          "resolutionEvidence": [
+            "p-9ab62a1860494ee6c56f1592",
+            "p-0ec8da12895d9d47f4cbf242",
+            "p-6c22875a1d9660681881618e",
+            "p-d9a4fd07ad5bb25f733d1a68",
+            "p-70414726f4a206692e8b0835",
+            "p-9b050d20d4c883a5b70e6267",
+            "p-a1b1b703e0b194d9db44abbe",
+            "p-da7fd04b0ab41bd3c847781a"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0ec8da12895d9d47f4cbf242",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ab62a1860494ee6c56f1592",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54efeba1c354007236433ed4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "civil-code-book-7-act-2026 Belgian Official Gazette authentic publication (only the Justel text is archived)"
+      ],
+      "notes": "Split into use and examination prohibitions; no other record points at the original.",
+      "successorIds": [
+        "lk-96540224-ea6c-416e-81cc-7cbaf86984f9",
+        "lk-a2faf7fc-fd56-4a30-acb2-c0ce522c06a8"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; only pre-existing ENDS_SOON/ENDED/NOT_YET_IN_FORCE warnings on unrelated records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w9/stage-imp/run-lr5-opus-w9-e48e-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 46
+  }
+}

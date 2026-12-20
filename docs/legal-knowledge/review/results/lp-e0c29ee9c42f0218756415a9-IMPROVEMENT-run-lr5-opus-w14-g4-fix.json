@@ -1,0 +1,108 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-e0c29ee9c42f0218756415a9",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w14-g4-fix",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "70b2c4cd17fee14582c9c2adb0199ff1388d555a",
+  "startedAt": "2026-12-16T11:44:03Z",
+  "completedAt": "2026-12-16T11:48:51Z",
+  "assigned": ["lk-93840ebb-18f3-471a-9239-648fb316e55e"],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; only pre-existing version warnings for unrelated records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w14/stage-fix/run-lr5-opus-w14-g4-fix",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 17
+  },
+  "items": [
+    {
+      "propositionId": "lk-93840ebb-18f3-471a-9239-648fb316e55e",
+      "inputSha256": "bf52997b158c0f4975a8b0a9a1687f17dd71ddaa13d5696ad7918c0d53b017fd",
+      "outputSha256": "55afcc46a9bac67f74627cb0ebd1c04f99f1df36fb86dec8772194feabdf5796",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus fa f1] In leaflet E21 (update 18 March 2025) the dummy-number remark sits in the section headed 'Maandelijks afleveren van een controlekaart C3.2A-bouw aan de arbeiders (alleen onder de twee bovengenoemde uitzonderingen)', i.e. only for employers using the paper-card transition of RD 9 July 2024 art. 7 (ended 30 June 2025, at the latest 31 December 2025) or PC 327. The title and actor present it as current guidance for any PC 124 employer hiring an eC3.2 user, and the limitation cites the post-2025 update as support for currency, although the leaflet predates the end of the transition and the later E29 (16 June 2026) and annual-holiday page (15 January 2026) no longer mention it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "State in title, actor and a condition that E21 gives the remark only within its paper-card section limited to the transition (to 30 June 2025, at the latest 31 December 2025) and PC 327; mark the practice for PC 124 employers after the transition as unknown (or historical), and drop the reading that the 2025 update shows currency.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived E21 (update 18 March 2025): the dummy-number remark (p-dbe8f50729c751c6e899bbb3) sits under the heading 'Maandelijks afleveren van een controlekaart C3.2A-bouw aan de arbeiders (alleen onder de twee bovengenoemde uitzonderingen)' (p-3019e6e016934a4af25ffb6e); the exceptions are the transition, paper cards 'uiterlijk tot 30.06.2025', and PC 327 (p-49882846ac00eaedca2f03d0). RD 9 July 2024 art. 7, §§ 2-4, keeps the old rules until 30 June 2025, extendable by the Minister to no later than 31 December 2025. Title, actor and conditions now state this scope; the practice after the transition is marked unknown (possibly historical) and the currency reading of the 2025 update is dropped. The later E29 and holiday page were not used as evidence.",
+          "resolutionEvidence": [
+            "p-dbe8f50729c751c6e899bbb3",
+            "p-3019e6e016934a4af25ffb6e",
+            "p-49882846ac00eaedca2f03d0",
+            "p-65314ef2051f38a3b72de3a2"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus fa f2] The DIMONA royal decree of 5 November 2002, art. 5, 1 deg (archived, dimona-royal-decree-2002) still refers to the card numbers of the repealed art. 137, para. 4, second paragraph; it could be cited directly rather than only through another record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Cite dimona-royal-decree-2002 art. 5, 1 deg, as context for the open question.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added evidence e10/e11 from dimona-royal-decree-2002, art. 5, 1° (p-9da2fa795c9dced0061bb348), cited directly in the third condition as context for the open question.",
+          "resolutionEvidence": ["p-9da2fa795c9dced0061bb348"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dbe8f50729c751c6e899bbb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3019e6e016934a4af25ffb6e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49882846ac00eaedca2f03d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad82bdd618fcca0120e2e2fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65314ef2051f38a3b72de3a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9da2fa795c9dced0061bb348",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Current RSZ/ONSS DIMONA instructions and glossary (not archived)",
+        "Any ministerial decree extending the RD 9 July 2024 art. 7 transition date (not archived)"
+      ],
+      "notes": "Reviewer fb gave PASS with no findings; fa's CORRECT disposition handled. Guidance-only record; binding texts cited for the transition and the DIMONA card-number item."
+    }
+  ]
+}

@@ -1,0 +1,208 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-c29b4ad85415e70630503916",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "gpt-p1019-sync2-20261213"
+  },
+  "baseCommit": "0a18e46e886925aaea29efdfad387af7dbdee122",
+  "startedAt": "2026-12-14T19:24:00Z",
+  "completedAt": "2026-12-14T20:23:12Z",
+  "assigned": [
+    "lk-12bff5a6-3d0f-468c-b815-4a56b8d51c03",
+    "lk-220ba3ed-d12c-4a32-bfa0-17a2b8d51c02",
+    "lk-6dceb359-6d94-45eb-be46-82adb8d51c00",
+    "lk-77af8bae-1566-44b4-b304-d689b8d51c01",
+    "lk-81b839c1-d1da-4099-aa50-0fe9a7c49b05"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-81b839c1-d1da-4099-aa50-0fe9a7c49b05",
+      "inputSha256": "58cef80c1fd7365c3a749d51f53a6147bda8db8b6f1cabfbf5555fbf0e2cb9e6",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The exceptions for aluminium first-layer etch primer and vehicles over 3.5 tonnes follow the 5 volume-% limit, not the first sentence requiring necessary adhesion. The record's unqualified exceptions risk excusing both.",
+          "proposedCorrection": "Attach both exceptions only to the 5 volume-% cap. Exactly 3.5 tonnes is not the vehicle mass exception. Keep necessary adhesion on the enumerated substrates separate.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISREAD_TEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "The operator is not restricted to covered vehicle refinishing installations.",
+          "proposedCorrection": "Identify the covered vehicle refinishing installation under art. 5.4.3.2.1, cite that scope, validate the existing scope record lk-e8e9ccdb-c348-4429-b339-e048b8d51c20 before linking it. Do not treat ordinary construction painting as within this provision.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-81b839c1d1da40997a500fe9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Full authentic Gazette amendment chain and all installation-specific classifications/permit conditions not verified; see findings for targeted outstanding cross-references."
+      ],
+      "notes": "Review findings recorded previously at PR #357 comment 7711238838, checked against current main records and prior archived context bundles. No blind or PASS attestation asserted. Official consolidated text https://codex.vlaanderen.be/PrintDocument.ashx?datum=&geannoteerd=false&id=1003794&print=false ; EU reporting amendment https://eur-lex.europa.eu/eli/dir/2018/850/oj/eng ."
+    },
+    {
+      "propositionId": "lk-6dceb359-6d94-45eb-be46-82adb8d51c00",
+      "inputSha256": "7d1e62aba25b007022b0f86cb0ebca6bb51a736f9f472c3bfb93354962268494",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The reference to art. 5.30.0.2 §1 2° is not resolved into the actual distance criterion. Art. 5.30.1.1 narrows the ceramic installation scope; applicability to existing installations and class 1 needs reconciliation.",
+          "proposedCorrection": "Cite art. 5.30.1.1 and 5.30.0.2 §1 2°: business buildings/storage less than 100 m from a residential zone; check §2 existing installation exception, class restriction, and specific permit derogation. Do not generalize to construction-site activities. Verify candidate dependency lk-7016b71a-2f4a-42a2-af92-000000000024.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6dceb3596d9425eb3e4682ad",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Full authentic Gazette amendment chain and all installation-specific classifications/permit conditions not verified; see findings for targeted outstanding cross-references."
+      ],
+      "notes": "Review findings recorded previously at PR #357 comment 7711238838, checked against current main records and prior archived context bundles. No blind or PASS attestation asserted. Official consolidated text https://codex.vlaanderen.be/PrintDocument.ashx?datum=&geannoteerd=false&id=1003794&print=false ; EU reporting amendment https://eur-lex.europa.eu/eli/dir/2018/850/oj/eng ."
+    },
+    {
+      "propositionId": "lk-77af8bae-1566-44b4-b304-d689b8d51c01",
+      "inputSha256": "5483048774cf22199d6c936a6e7864ab23d9fd47b77e8b0546945d2014b085b0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "A hall operator is not enough to distinguish classified entertainment facilities under section 5.32.3 from any building or hall.",
+          "proposedCorrection": "Cite art. 5.32.3.1 applicable classification categories, identify the covered operator, preserve chapter 4.5 overlay and distinguish contractor performance from operator duty.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-77af8bae1566e4b42304d689",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Full authentic Gazette amendment chain and all installation-specific classifications/permit conditions not verified; see findings for targeted outstanding cross-references."
+      ],
+      "notes": "Review findings recorded previously at PR #357 comment 7711238838, checked against current main records and prior archived context bundles. No blind or PASS attestation asserted. Official consolidated text https://codex.vlaanderen.be/PrintDocument.ashx?datum=&geannoteerd=false&id=1003794&print=false ; EU reporting amendment https://eur-lex.europa.eu/eli/dir/2018/850/oj/eng ."
+    },
+    {
+      "propositionId": "lk-220ba3ed-d12c-4a32-bfa0-17a2b8d51c02",
+      "inputSha256": "412d3eca7865d50dd50ce65e0413b72e22e9c80a86bbcb453d9775149ad175bb",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Art. 5.32.6.1 applies the section to installations within rubric 32.6. The current record reads as a blanket prohibition on all model aircraft, potentially including construction surveying drones.",
+          "proposedCorrection": "Add evidence and condition for the classified installation scope and verify nature/forest designation dependencies and other applicable aviation rules; avoid assuming the section applies to all survey drones.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-220ba3edd12c3a323fa017a2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Full authentic Gazette amendment chain and all installation-specific classifications/permit conditions not verified; see findings for targeted outstanding cross-references."
+      ],
+      "notes": "Review findings recorded previously at PR #357 comment 7711238838, checked against current main records and prior archived context bundles. No blind or PASS attestation asserted. Official consolidated text https://codex.vlaanderen.be/PrintDocument.ashx?datum=&geannoteerd=false&id=1003794&print=false ; EU reporting amendment https://eur-lex.europa.eu/eli/dir/2018/850/oj/eng ."
+    },
+    {
+      "propositionId": "lk-12bff5a6-3d0f-468c-b815-4a56b8d51c03",
+      "inputSha256": "3d36e3bb8a7c491431debdc02c6f5dcd1eb9a5955e8c3aeab788998a1f8ad8ac",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "Flemish art. 2.7.1.2 states annual permit-count reporting and triennial forwarding as part of art. 2.7.1.1; Directive (EU) 2018/850 replaced art. 15 of Directive 1999/31/EC with calendar-year data reporting. The two regimes must be reconciled, not automatically treated as repealed.",
+          "proposedCorrection": "Verify current consolidated Flemish arts. 2.7.1.1/2, Decision 2003/33/EC annex point 2 and amended EU art. 15 with implementing acts; distinguish the domestic OVAM obligation from EU Member State reporting. Preserve uncertainty regarding the domestic cadence until verified.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "STALE_VERSION",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The annual count of derogation permits and forwarding reports every three years are distinct reporting steps and cadences.",
+          "proposedCorrection": "Explicitly count permits issued pursuant to art. 5.2.4.1.6 §2 only, and separate forwarding obligation with its verified timing; neither is a direct contractor duty.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-12bff5a63d0fd68cf8154a56",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Full authentic Gazette amendment chain and all installation-specific classifications/permit conditions not verified; see findings for targeted outstanding cross-references."
+      ],
+      "notes": "Review findings recorded previously at PR #357 comment 7711238838, checked against current main records and prior archived context bundles. No blind or PASS attestation asserted. Official consolidated text https://codex.vlaanderen.be/PrintDocument.ashx?datum=&geannoteerd=false&id=1003794&print=false ; EU reporting amendment https://eur-lex.europa.eu/eli/dir/2018/850/oj/eng ."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 0a18e46e886925aaea29efdfad387af7dbdee122",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 7.7
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 0a18e46e886925aaea29efdfad387af7dbdee122",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 2.1
+    }
+  ]
+}

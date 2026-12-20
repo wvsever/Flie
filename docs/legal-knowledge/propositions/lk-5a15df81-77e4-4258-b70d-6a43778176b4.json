@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-5a15df81-77e4-4258-b70d-6a43778176b4",
   "kind": "financial",
-  "title": "Flemish single-desk premiums decree of 4 February 2022, art. 22 § 3 (Energy Decision art. 6.4.1/5/2 § 3 as inserted in 2022; the decision has since been amended): for non-residential buildings, a premium of 12 euro per m² roof for removing the complete asbestos roof covering or underlay together with a new PV installation on the own site (PV at least 10% of the remediated roof), capped at 50% of removal and disposal costs; in the 2022 wording, requests from 1 January 2022 to 31 March 2023 and payment request by 31 March 2025; the contractor's signed certificates and invoices must state among others the removed area per asbestos type, the date of the 30bis dangerous-works declaration or the asbestos-removal notification to FPS Employment, that the remover held a valid simple-procedures certificate and that OVAM's good-practice code was followed or the contractor is a member of the asbestos charter for roofers",
+  "title": "Historical 2022 wording (period of application unknown; superseded by later versions of the Energiebesluit, see lk-11769f61-fe07-4775-bbb1-9f240afa38a9): Flemish single-desk premiums decree of 4 February 2022, art. 22 § 3 (Energy Decision art. 6.4.1/5/2 § 3 as inserted in 2022; the decision has since been amended): for non-residential buildings, a premium of 12 euro per m² roof for removing the complete asbestos roof covering or underlay together with a new PV installation on the own site (PV at least 10% of the remediated roof), capped at 50% of removal and disposal costs; in the 2022 wording, requests from 1 January 2022 to 31 March 2023 and payment request by 31 March 2025; the contractor's signed certificates and invoices must state among others the removed area per asbestos type, the date of the 30bis dangerous-works declaration or the asbestos-removal notification to FPS Employment, that the remover held a valid simple-procedures certificate and that OVAM's good-practice code was followed or the contractor is a member of the asbestos charter for roofers",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": [
     "REG-4a1509f9-2516-49f2-b35a-2d54b5d1a01b",
@@ -121,8 +121,8 @@
     }
   ],
   "actor": {
-    "text": "The investor in a non-residential building; the asbestos contractor completes and signs the certificates.",
-    "evidenceIds": ["e1", "e5"]
+    "text": "The electricity distribution system operator, to which the investor in a non-residential building files the requests; the asbestos contractor completes and signs the certificates.",
+    "evidenceIds": ["e1", "e3", "e5"]
   },
   "action": {
     "text": "Requests the premium with the contractor's certificates and invoices containing the listed statements.",
@@ -151,7 +151,7 @@
   ],
   "quantities": [
     {
-      "text": "12 euro per m² roof, capped at 50% of removal and disposal costs excluding VAT.",
+      "text": "In the 2022 wording: 12 euro per m² roof, capped at 50% of removal and disposal costs excluding VAT (the current Energiebesluit caps at 100%).",
       "evidenceIds": ["e1", "e2"]
     }
   ],
@@ -159,6 +159,7 @@
     "Source: Flemish Government decree of 4 February 2022 establishing a single desk for certain housing and energy premiums and amending the Energy Decision of 19 November 2010 and the Decision Flemish Housing Code 2021 (Belgian Official Journal 6 May 2022, no. 2022020665), archived consolidated text updated to 20 June 2025 (SHA-256 45e5fcbe…). The extraction replaces symbols such as § and ° with U+FFFD.",
     "Most articles of this decree replace or insert articles of the Energy Decision of 19 November 2010 or the Decision Flemish Housing Code 2021 as they read in 2022; the current consolidated versions of those decisions were not read when this proposition was written (a later limitation records what they say now), so the amounts, dates and conditions may since have been changed, closed or replaced (for example by the later 'Mijn VerbouwPremie' rules). Treat this as the 2022 wording, not as the rule in force today.",
     "Checked by Fable on 10 December 2026 against the saved texts: the scheme has not ended. Energy Decision art. 6.4.1/5/2 § 3 as archived (flemish-energy-decree-2010, article version from 1 January to 31 December 2026; the version from 1 January 2027 keeps § 3) caps the premium at 100%, not 50%, of the removal and disposal costs; the premium is activated by a request filed from 1 January 2022 to 31 December 2029, with an offer and an advance or final invoice dated from 1 January 2022 and at most two years before that request; the PV installation is registered by 30 September 2031 and within two years of the activation request, and payment is requested by 31 December 2031 and within three months of that registration. The contractor's certificate now asks for the number of the 30bis declaration of works with the National Social Security Office in which the asbestos removal is correctly declared, in place of the 2022 choice between the 30bis date and the date of notification to FPS Employment; the removed area per asbestos type, the simple-procedures certificate and the OVAM code or asbestos charter are still asked. It is recorded because these are data a construction company may already hold.",
+    "LR5 improvement 2026-12-15: two blind Opus reviews (run-lr5-opus-w6-fefa-a and -b) found the record's operative claims are the superseded 2022 wording. Verified against Energiebesluit art. 6.4.1/5/2 § 3 versions 1536374 and 1545977: this record is kept as the historical 2022 wording with an unknown period of application, the title and quantity say so, the distribution system operator is named, and the current rule is stated in the successor lk-11769f61-fe07-4775-bbb1-9f240afa38a9.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "secondOpinions": [
@@ -169,5 +170,10 @@
       "report": "docs/legal-knowledge/research-results/p1-116-120-review.md"
     }
   ],
-  "review": null
+  "review": null,
+  "lifecycle": {
+    "state": "SUPERSEDED",
+    "reason": "The operative claims are the 2022 wording of Energiebesluit art. 6.4.1/5/2 § 3 (cap 50 %, periods to 2023/2025, 30bis date or FPS date); the archived versions from 1 January 2026 and 1 January 2027 differ (cap 100 %, periods to 2029/2031, 30bis number). Blind Opus review run-lr5-opus-w6-fefa-b. Original text and history kept.",
+    "successorIds": ["lk-11769f61-fe07-4775-bbb1-9f240afa38a9"]
+  }
 }

@@ -1,0 +1,498 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-cd18a7f757d81ef196a92cb1",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w17-g3-fb",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "656feb3eba48b5546f374bf5d069892d0924e634",
+  "startedAt": "2026-12-16T15:49:01Z",
+  "completedAt": "2026-12-16T15:52:15Z",
+  "assigned": [
+    "lk-061d1d3f-63a3-490b-ba5f-eeaf1045324a",
+    "lk-37c6075d-50ed-48a1-aa11-0bcc5251e9b7",
+    "lk-7e455415-2102-4648-a6b3-0dc6c10c05fb",
+    "lk-b967ae3e-b186-4b95-bbeb-a183b159b1e3",
+    "lk-d834a168-e8cb-4c59-ab7e-915d883c3dc0",
+    "lk-fe42950a-a033-4972-a2bf-87fee35d18c0",
+    "lk-06ce493b-c668-4eec-a8b5-e0ab9e5c2887",
+    "lk-68560b7a-ee04-474c-8c26-c877d10d2a05"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-061d1d3f-63a3-490b-ba5f-eeaf1045324a",
+      "inputSha256": "ff15f210daf7a951281df00abc5f4ea6cb0b7bebd81d059f0c613b4ab16944c4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says an appeal against OVAM's decision on the transferor's exemption 'was not established' because none was found in arts. 105 or 110. The Soil Decree provides it elsewhere: art. 108 (version 1124468, since 14 February 2009) opens an appeal by all interested parties to the Flemish Government against OVAM's decisions under arts. 104 and 105, and art. 112 (version 1124469) does the same for arts. 109 and 110, in accordance with arts. 153 to 155. Both carry the Codex end date 31 December 2999 with archived future versions (1429127, 1429128) starting on the 3000-01-01 placeholder, so their replacement has an unknown commencement and they remain in force.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace the limitation with: an appeal lies under Soil Decree art. 108 (decisions under art. 105) and art. 112 (decisions under art. 110) to the Flemish Government in accordance with arts. 153 to 155 (versions in force); the archived future versions have an unknown commencement. The appeal itself belongs in its own record.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ab2558b6b1938b7455993fdc",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-77998c50b6b7b940c7ccf92c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e6ba0f57b52d11631920c9c5",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-60b98cefc002b168be51130b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57b7c3e74700a3ce3dc6c76c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ac023e6425904203235d8f3",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-406a0ecbb067e42a2119058e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef0a1ff512405e9cbd4fc1c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50367b1c1969f5df9732e841",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-653956a194dfd0d17bd96fe9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d96ad39b76af3009d5e3c281",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f20b21dea9a08b99e90694a",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-3b651ae05f059a743c466d68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65e8bf9e35721e3e66d14632",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Decree of 17 May 2024 amending various provisions of the Soil Decree (not archived; its transitional provisions for the art. 105/110 § 3 deadline and art. 105/110 versions of 20 July 2024 could not be read)"
+      ],
+      "attestation": {
+        "propositionSha256": "ff15f210daf7a951281df00abc5f4ea6cb0b7bebd81d059f0c613b4ab16944c4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that owns or uses Flemish risk land can be the transferor seeking exemption before a transfer.",
+        "blind": true
+      },
+      "notes": "Quotes match VLAREBO art. 143 (1356523, no future version) and Soil Decree arts. 105/110 (in force since 20 July 2024, no future version archived); § 3 limits the pre-transfer inadmissibility deadline to grounds 2° and 3°. The 16 October 2026 decree does not touch arts. 143/144 (it also amends art. 140, not listed in the limitation, harmless). Only a MINOR on the appeal limitation."
+    },
+    {
+      "propositionId": "lk-37c6075d-50ed-48a1-aa11-0bcc5251e9b7",
+      "inputSha256": "184c275b4262c6b5799414125d3df8b57bf5e0baa71798627c212c7559dd9712",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-987cf6eaa684f45738283d65",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a37bd0d900424041353bf417",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f80ce151c8ea2359416d4352",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-aeb9447882a808f53b660a05",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13e51997d1c93dcd4f24d7c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fee08f0fb91634344777a0e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00f837685556155237967b0f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "184c275b4262c6b5799414125d3df8b57bf5e0baa71798627c212c7559dd9712",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company operating a risk installation (for example a fuel store or depot) in Flanders that closes it can receive the OVAM summons.",
+        "blind": true
+      },
+      "notes": "VLAREBO art. 152/1 (1356528, no future version; not amended by the 16 October 2026 decree) sets 90 days on pain of forfeiture; Soil Decree art. 122 (1319827) in force, future version 1429130 on the 3000-01-01 placeholder correctly kept unknown. Conditions, partial exemption and predecessor derogation match § 5."
+    },
+    {
+      "propositionId": "lk-7e455415-2102-4648-a6b3-0dc6c10c05fb",
+      "inputSha256": "c0d78a990edca7160de5ec8d7869b8085e8556b0fbed75ab30f5b38dfc583b25",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5b3997170ee9cfef5e708127",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e50149cf17823eb94175777e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0dfbed23beb1fdb6b44613b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffd2c1bd1894b612c1eaa928",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM / DABM classification list rubric 60 (not needed to verify the rule; scope of rubric 60 stays unresolved as the record says)"
+      ],
+      "attestation": {
+        "propositionSha256": "c0d78a990edca7160de5ec8d7869b8085e8556b0fbed75ab30f5b38dfc583b25",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction and earth-moving companies can operate or own a quarry or pit being filled under rubric 60 and apply for its permit.",
+        "blind": true
+      },
+      "notes": "VLAREBO art. 181 version 1526758 (since 2 June 2025) read in full; second paragraph of § 2 quoted exactly; no future version; 16 October 2026 decree does not amend it. Atomic and correctly separated from the general content rule."
+    },
+    {
+      "propositionId": "lk-b967ae3e-b186-4b95-bbeb-a183b159b1e3",
+      "inputSha256": "2aacd9f9ba828875acd3db8acb109c922389a4a9098526c9aed2c59e38c823d5",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins OVAM's 60-day decision period (VLAREBO art. 152/1, second paragraph; actor OVAM) with the right of all interested parties to appeal to the Flemish Government (Soil Decree art. 122, § 6, with arts. 153 to 155). The appeal has a different actor, a different instrument and is independently amendable: the archived future version 1429130 of art. 122 empties § 6 while leaving § 5 unchanged, and arts. 153 to 155 have their own current versions (arts. 154 and 155 replaced from 20 August 2026; art. 153 makes the appeal non-suspensive) and future versions. Title, timing and limitations carry both rules.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Keep this record to OVAM's examination and 60-day notification under VLAREBO art. 152/1, second paragraph (e1, e2). Move the art. 122, § 6, appeal (e3, with the non-suspensive character of art. 153 and the procedure of arts. 154-155 in their versions from 20 August 2026, and the unknown-commencement future version) into a separate record linked by a relationship, and drop the appeal from the title.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-987cf6eaa684f45738283d65",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-a37bd0d900424041353bf417",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f80ce151c8ea2359416d4352",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-13e51997d1c93dcd4f24d7c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fee08f0fb91634344777a0e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9be3b495b3658523159c337e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2aacd9f9ba828875acd3db8acb109c922389a4a9098526c9aed2c59e38c823d5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The decision period governs when a construction company that operated a closed risk installation learns whether it is exempted.",
+        "blind": true
+      },
+      "notes": "Evidence quotes and versions are correct (VLAREBO 152/1 version 1356528; Soil Decree art. 122 version 1319827 in force, future 1429130 unknown commencement). The only blocking point is atomicity of the appeal."
+    },
+    {
+      "propositionId": "lk-d834a168-e8cb-4c59-ab7e-915d883c3dc0",
+      "inputSha256": "8e5f2232ed8cbe083614ba1fae0c7df5ab256e306a48fc2e7e0d16dc2fd98763",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says an appeal against OVAM's decision on the transferor's exemption 'was not established' because none was found in arts. 105 or 110. The Soil Decree provides it elsewhere: art. 108 (version 1124468, since 14 February 2009) opens an appeal by all interested parties to the Flemish Government against OVAM's decisions under arts. 104 and 105, and art. 112 (version 1124469) does the same for arts. 109 and 110, in accordance with arts. 153 to 155. Both carry the Codex end date 31 December 2999 with archived future versions (1429127, 1429128) starting on the 3000-01-01 placeholder, so their replacement has an unknown commencement and they remain in force.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace the limitation with: an appeal lies under Soil Decree art. 108 (decisions under art. 105) and art. 112 (decisions under art. 110) to the Flemish Government in accordance with arts. 153 to 155 (versions in force); the archived future versions have an unknown commencement. The appeal itself belongs in its own record.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ab2558b6b1938b7455993fdc",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-77998c50b6b7b940c7ccf92c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e6ba0f57b52d11631920c9c5",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-3f20b21dea9a08b99e90694a",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-3b651ae05f059a743c466d68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65e8bf9e35721e3e66d14632",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8e5f2232ed8cbe083614ba1fae0c7df5ab256e306a48fc2e7e0d16dc2fd98763",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The decision period governs when a construction company transferring Flemish risk land learns whether the transfer can proceed under VLAREBO art. 144.",
+        "blind": true
+      },
+      "notes": "VLAREBO art. 143 (1356523) and art. 144 (1106201) read; no future versions; 60 days after receipt correct; consequence of a missed period rightly kept unknown. MINOR only on the appeal limitation (arts. 108 and 112)."
+    },
+    {
+      "propositionId": "lk-fe42950a-a033-4972-a2bf-87fee35d18c0",
+      "inputSha256": "d9103ddf98d00bca4291b1a98f2e73ca02cadbf5de8c5f9c97fd02312ad47243",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The record states the trigger as use of soil materials as soil under VLAREBO art. 161, § 2 (concentrations above Annex V or presumed non-listed contaminants) and leaves exceptions empty. VLAREBO art. 164 (version 1356535, since 1 April 2019) derogates from art. 161, § 2, for use as soil within a cadastral work zone (free use up to 80% of the Annex IV standards; above that under no-additional-groundwater-contamination and no-additional-risk conditions and the code of good practice), and art. 167 (version 1356538) derogates from arts. 161 and 162 for use within a zone for on-site use under a code of good practice. In those cases art. 161, § 4, second paragraph, and art. 177 do not require a receiving-land study. Both are common in construction earth-moving, so the record overstates when the study is required.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add exceptions citing VLAREBO art. 164 (use within the cadastral work zone, derogating from art. 161, § 2) and art. 167 (use within a zone for on-site use, derogating from arts. 161 and 162), stating that the receiving-land study requirement tied to art. 161, § 2, does not apply there; note that the codes of good practice they refer to are ministerial and not archived.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "Art. 181, § 3, says the study contains 'al de volgende gegevens' (all of the following data); the condition renders this as 'at least', which is not in the text.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Say 'contains all of the following data'.",
+          "rootCause": "TRANSLATION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5b3997170ee9cfef5e708127",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e50149cf17823eb94175777e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0dfbed23beb1fdb6b44613b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9781992a08b361cbe2e1c2c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0cd6e0f9ce2f1ef2ee74479a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-076afcae3964e32dd8156f0e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffd2c1bd1894b612c1eaa928",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-2cbe065bf1affb44895dc88f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-219013ce0d38d0a56b7e895d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-190e473b2c77fe39c29bc926",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83846491dcfa1a85922a79e5",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-0dc5d2da1117dc2417ab58b6",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial standard procedure for the receiving-land study and the codes of good practice for the cadastral work zone and the zone for on-site use (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "d9103ddf98d00bca4291b1a98f2e73ca02cadbf5de8c5f9c97fd02312ad47243",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that is owner, operator or user of the receiving land and orders soil materials to be used there bears the duty under art. 178.",
+        "blind": true
+      },
+      "notes": "Quotes from arts. 161 (1356532), 178, 179 (1356551/2) and 181 (1526758) are exact; the art. 177 dual-version caution is sound. Blocking point: the cadastral-work-zone and on-site-use derogations are missing."
+    },
+    {
+      "propositionId": "lk-06ce493b-c668-4eec-a8b5-e0ab9e5c2887",
+      "inputSha256": "ad56159fccb7524976bb1e4c6576ad4d4ed90eb2392fa308ac5326f7617139db",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-682a9e55e9049414fa092eea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c5868c4e981ff95882954dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4e08f15c54d44f912507579",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-a58eaf83f851334e519971a3",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ad56159fccb7524976bb1e4c6576ad4d4ed90eb2392fa308ac5326f7617139db",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Soil testing against Annex IV standards occurs in construction earth-moving (art. 161, § 2, 3°, and art. 164 refer to Annex IV).",
+        "blind": true
+      },
+      "notes": "Annex IV version 1356702 (since 1 April 2019, no future version) read; the cap sentence sits in footnote (1) after the clay, organic-material and pH-KCl bounds and before footnote (2), so scoping it to the footnote (1) conversions is correct."
+    },
+    {
+      "propositionId": "lk-68560b7a-ee04-474c-8c26-c877d10d2a05",
+      "inputSha256": "1a940b9b74f52fda0aa0eaa42ad71070b664eb13251f18f3ac6d691a04d0a642",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5ec9643f4e6c5838931d3e99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebd4450c8c76bf131a38bf47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb2dea57996875406ae9a152",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6f426300e5d99da503f20f1",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1a940b9b74f52fda0aa0eaa42ad71070b664eb13251f18f3ac6d691a04d0a642",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company operating an O-category risk installation started before 29 October 1995 on Flemish land would be the operator bound by the deadline.",
+        "blind": true
+      },
+      "notes": "Soil Decree art. 31 version 1329949 in force; future version 1429116 (3000-01-01 placeholder) keeps § 1, 1° and § 2, 1° and is correctly kept unknown; the Soil Decree changes from 6 December 2026 touch arts. 57 and 132 only. Actor split operator/expert and cumulative conditions match the text; owner exemption correctly excluded."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.5,
+      "detail": "run once by the orchestrator at 656feb3eba48b5546f374bf5d069892d0924e634 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.5,
+      "detail": "run once by the orchestrator at 656feb3eba48b5546f374bf5d069892d0924e634 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}

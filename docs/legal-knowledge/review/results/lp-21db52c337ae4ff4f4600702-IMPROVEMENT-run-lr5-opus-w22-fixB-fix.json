@@ -1,0 +1,225 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-21db52c337ae4ff4f4600702",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w22-fixB-fix",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "8df484f4cd6a8294068bbc6bfc7f2c7334e8a7a3",
+  "startedAt": "2026-12-17T00:02:28Z",
+  "completedAt": "2026-12-17T00:06:48Z",
+  "assigned": ["lk-492b7768-e98f-4664-9e95-bc29906b500c"],
+  "items": [
+    {
+      "propositionId": "lk-492b7768-e98f-4664-9e95-bc29906b500c",
+      "inputSha256": "d9cbeb2779573acadb27266353b388676ce17537ee489b44cafdcc7ed825e7e3",
+      "outputSha256": "cce976a17960f9afb7c6fe2b350928def593c2d9556869bb8ddeb1f0a1cfff93",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f1] The record omits the scope article of title IX, chapter I. Energiebesluit art. 9.1.1, first paragraph (version 1285873, from 23 February 2017, passage p-16488804c1df152158ee3dab, current) limits the whole chapter, including art. 9.1.12/4, to buildings where energy is used to reach a specific indoor temperature, for which a permit application or notification is filed. Under the fifth paragraph of art. 9.1.1, industrial buildings are expressly not always deemed climatised. Under the sixth, a building is deemed climatised if this is not yet known at the notification or permit application. As written, the record applies Annex XII to every new industrial building, including unheated and uncooled warehouses or production halls that fall outside the chapter. The chapter exemptions it lists do not cover this. Art. 9.1.1 also sets which requirements apply on a permit modification or regularisation (second to fourth paragraphs), and the record does not address this.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition with evidence from art. 9.1.1, first, fifth and sixth paragraphs (passage p-16488804c1df152158ee3dab, version 1285873). The chapter, and so the Annex XII duty, applies only to an industrial building where energy is used to reach a specific indoor temperature. An industrial building is not automatically deemed climatised, but it is deemed climatised if this is unknown at the notification or permit application. Add an excluded scenario (for example a new unheated storage hall). Note in limitations that the second to fourth paragraphs of art. 9.1.1 govern which requirements apply after permit modifications and regularisations. Adjust the title so it does not suggest that all new industrial buildings are covered.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: Energiebesluit art. 9.1.1 (version 1285873, from 23 February 2017, current) limits the chapter to buildings in which energy is used to reach a specific indoor temperature and for which a permit for urban planning acts is applied for or a notification made; industrial buildings are excluded from the fifth-paragraph rule that buildings where people work are always deemed climatised; the sixth paragraph deems a building climatised if this is unknown at the notification or application. Added as the first condition (e11-e14) with an unheated, uncooled storage hall as excluded example; the second to fourth paragraphs (permit modifications, regularisation) were added as timing (e15-e17); title narrowed.",
+          "resolutionEvidence": ["p-16488804c1df152158ee3dab", "e11", "e13", "e14", "e15", "e17"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus a f2] Individual exemptions (art. 9.1.27) and derogations (art. 9.1.28) must be requested from VEKA by the declarant before works start and no later than nine months after the permit or notification (art. 9.1.30, § 2). The record says only that the procedure is not extracted.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e5", "e6", "e7"],
+          "proposedCorrection": "Name art. 9.1.30, § 2 (application by the declarant to VEKA before the works start and within nine months after the permit or notification) in the exception text or in limitations.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. 9.1.30, § 2, first paragraph (version 1546001, from 20 July 2026) requires the declarant to apply to VEKA for individual exemptions under art. 9.1.27 and derogations under art. 9.1.28 before the works start and no later than nine months after the permit is granted or the notification filed. Added to exceptions 0 and 2 (e18); earlier wording not archived (limitation).",
+          "resolutionEvidence": ["p-4d2b8480199f8060be72c62f", "e18"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"],
+          "explanation": "[Opus b f1] Energiebesluit art. 9.1.1 (version 1285873, passage p-16488804c1df152158ee3dab) limits title IX chapter I, which contains art. 9.1.12/4, to buildings in which energy is used to reach a specific indoor temperature and for which an urban-planning environmental permit is applied for or a notification is made. Its fifth paragraph deems every building that is not an industrial building (or a non-residential farm building) conditioned, so an industrial building falls under the chapter only if it is actually conditioned. The record applies the Annex XII duty to every new industrial building, including unheated and uncooled ones, and omits the art. 9.1.1 rules on which date governs for permit modifications and for regularisation of building offences (requirements in force when the works started).",
+          "proposedCorrection": "Add art. 9.1.1 (passage p-16488804c1df152158ee3dab) as evidence and a condition: the chapter, and hence the Annex XII duty, applies only to an industrial building in which energy is used to reach a specific indoor temperature (industrial buildings are not deemed conditioned, art. 9.1.1, fifth paragraph; non-conditioned storage rooms are outside scope on the terms of art. 9.1.3). Add as timing/conditions the art. 9.1.1 rules for permit modifications and for regularisation applications (EPB requirements in force at the start of the works). Narrow the title accordingly.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Same finding as Opus a f1; resolved by the same art. 9.1.1 condition (e11-e14), timing entries for permit modifications and regularisation (e15-e17) and narrowed title.",
+          "resolutionEvidence": [
+            "p-16488804c1df152158ee3dab",
+            "e11",
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "e17"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/3",
+          "rootCause": "STALE_VERSION",
+          "evidenceIds": ["e8", "e9"],
+          "explanation": "[Opus b f2] Arts. 9.1.20 and 9.1.22 are quoted in their versions from 20 July 2026, which reflect arts. 36 and 37 of the Flemish government decree of 29 May 2026 (repeal of art. 9.1.20, second paragraph; deletion of the care-home (zorgwoning) proviso in art. 9.1.22). Art. 68 of that decree makes arts. 36 and 37 apply only to files notified or applied for from 1 January 2027, so for every file in this record's 2017 to 2026 window the earlier wording governs. The earlier wording is not archived; the care-home proviso is unlikely to matter for an industrial building, but the limitation only flags art. 9.1.22 and not art. 9.1.20.",
+          "proposedCorrection": "Add a limitation citing art. 68 of the decree of 29 May 2026: the quoted versions of arts. 9.1.20 and 9.1.22 apply to files notified or applied for from 1 January 2027; for earlier files the prior wording (including the repealed second paragraph of art. 9.1.20, not archived) applies and stays UNKNOWN.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified: art. 68 of the decree of 29 May 2026 makes arts. 36 (repeal of art. 9.1.20, second paragraph) and 37 (deletion of ', tenzij het gebouw een zorgwoning bevat' in art. 9.1.22, first paragraph) apply only to files notified or applied for from 1 January 2027. Exceptions 3 and 4 now state this; the repealed second paragraph of art. 9.1.20 is not archived and stays unknown.",
+          "resolutionEvidence": [
+            "p-219aadcb147b3ad7a79603f3",
+            "p-50f1d13f5c564a434a8186e8",
+            "p-2c69bcfac4e2ce5aec1af5dc",
+            "e19",
+            "e20",
+            "e21"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9177b466a33dfa6340995d62",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0866e6ca03d8162001af2680",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-250ccb99a9311fb47c8e0214",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fec35aa385277d88b870c83e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee9fc4812325e08dc7241f7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d8f30a5d798ef5271921ad0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b6cd7c0ea2d36f673e89d5a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff24193cf788fabd82865975",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08476a34aa176a35857a5ab4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577bf33b0b25028b2d020d23",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a74dbea2a485eff94d32ab1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12aec8aba4894187a72b6cd8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca7961a155f2406f4391bbf3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a1fd55609c7df725d968b04",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a1ee4ad800e1e551cfa4c48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6b6c7e2cea067d78e571d59",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad17608588f98200dec12b48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16488804c1df152158ee3dab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3c4d3cf7f8877ba29ba2831",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e771738d0b44dd7e21f5c1ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4d2b8480199f8060be72c62f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-219aadcb147b3ad7a79603f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50f1d13f5c564a434a8186e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c69bcfac4e2ce5aec1af5dc",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-f4973d45-4205-449f-89b7-24f68ba81717": "67cf5e2f5dead58b05efaef536a6541cb64934d2354b1a7e4267d8ef5ffd46ba"
+      },
+      "unreadSources": [
+        "Energiebesluit Annex XII (technical-installation requirements): not in the archived Codex JSON",
+        "Energiebesluit arts. 9.1.20, 9.1.22 and 9.1.30 wording before 20 July 2026 (including the repealed second paragraph of art. 9.1.20, still applicable to files before 1 January 2027): not archived"
+      ],
+      "notes": "Both blind final reviews agreed (CORRECT, MAJOR scope). No split: the record stays one rule with the art. 9.1.1 scope as a condition. No other record has a typed relationship to this record."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; no error; only pre-existing version warnings"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "8481 records, 2376 edges, 0 errors, 0 cycles"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w22/stage-fix/run-lr5-opus-w22-fixB-fix",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  }
+}

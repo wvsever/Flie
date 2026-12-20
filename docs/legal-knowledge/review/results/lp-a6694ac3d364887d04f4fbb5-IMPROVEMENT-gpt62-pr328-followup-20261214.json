@@ -1,0 +1,157 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-a6694ac3d364887d04f4fbb5",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "GPT-6.2",
+    "sessionId": "gpt62-pr328-followup-20261214"
+  },
+  "baseCommit": "2f8c42cbf5462438037a645ea218e9c6b8f63a04",
+  "startedAt": "2026-12-15T14:12:11Z",
+  "completedAt": "2026-12-15T14:14:37.165Z",
+  "assigned": ["lk-0039a617-357b-4042-8062-0cc9b51403fe"],
+  "items": [
+    {
+      "propositionId": "lk-0039a617-357b-4042-8062-0cc9b51403fe",
+      "inputSha256": "761dde1ab301093c11a23efdfce3628cc2bea1c1e19720c28de7fe13602cb8be",
+      "outputSha256": "a4335f55b7af48d0b24df78b887e27d8079c3c2218eb478dc05d1832cfc6ff14",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "Prior merged record combines employer scenario 2 guidance with independently amendable worker application and payment-institution dossier receipt duties.",
+          "evidenceIds": ["e9", "e18", "e24"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Removed operative payment-institution deadlines from employer claim; bounded the remaining application and timing material as non-operative context. Related existing worker, institution, forms and employer certificate records were read and identified without promoting any restricted record. Prior findings and conflict IDs are retained.",
+          "resolutionEvidence": ["p-4433ffbb6664d45953b28a42", "e18", "e24", "e9"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "The previous title and agency-worker scope could be read as applying to all temporary unemployment or all agency workers.",
+          "evidenceIds": ["e7", "e31", "e33", "e34"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "E21 economic construction scope is explicit, including the restricted eligible agency category and specified alternating-training apprentices. The statutory certificate duty is limited to art. 137's enumerated suspension grounds; other eligibility and pension-age triggers remain outside the record.",
+          "resolutionEvidence": ["e31", "e33", "e34"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The prior Q/S change wording did not clearly preserve the first benefit-seeking unemployment day and lacked the statutory definitions.",
+          "evidenceIds": ["e12", "e14", "e32", "e35", "e36", "e37"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Bind art. 133 b/c to first unemployment day for which benefits are requested, not contract-change date. Read and bind art. 99 definitions including compensated rest and apprentice-specific Q. Explicitly separate annual higher-benefit condition and b/d ex officio context.",
+          "resolutionEvidence": ["e14", "e22", "e32", "e35", "e36", "e37"]
+        },
+        {
+          "id": "f4",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Prior text omitted art. 138bis §1 agent/mandatary and understandable-language copy condition.",
+          "evidenceIds": ["e19", "e20", "e29", "e30"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Add employer/agent/mandatary and immediate copy in language understandable to insured person; retain guidance versus binding-law distinction and no universal ASR technical payload claim.",
+          "resolutionEvidence": ["e19", "e20", "e29", "e30"]
+        },
+        {
+          "id": "f5",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The annual-only employer statutory trigger, benefit-interruption versus absence-of-unemployment wording, and ASR-data versus dossier-receipt timing remain distinct unresolved authority/context questions.",
+          "evidenceIds": ["e3", "e5", "e10", "e18", "e22"],
+          "resolution": "BOUNDED",
+          "resolutionNote": "Keep d-only statutory trigger UNKNOWN; do not infer general exemption or unconditional legal duty. Explicitly distinguish the legal objects and retain the three conflict IDs; mixed-trigger precedence and technical message contract remain unvalidated. Prior legal analysis retained as history.",
+          "resolutionEvidence": ["e3", "e5", "e10", "e18", "e22", "p-4433ffbb6664d45953b28a42"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4119770423d9dea987d8737e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 133 a–d, benefits interruption and first benefit-seeking day, b/d ex officio."
+        },
+        {
+          "passageId": "p-03f9c371ff57b0670446cdde",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 137 express a/b/c certificate scope and enumerated statutory suspension grounds."
+        },
+        {
+          "passageId": "p-b5bba7cf68e41e6eaae4606b",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 138bis immediate understandable-language copy, employer, agent or mandatary."
+        },
+        {
+          "passageId": "p-09073563713e41f1113ce950",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 99 Q/S definitions including apprentice exception, archived and current consolidated Justel read."
+        },
+        {
+          "passageId": "p-cbed162168a88bd458e9c8fd",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "E21 specific worker, eligible agency-worker and specified apprentice scope."
+        },
+        {
+          "passageId": "p-4433ffbb6664d45953b28a42",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 92 separate institution dossier receipt periods, not employer ASR deadline; overlapping record read."
+        },
+        {
+          "passageId": "p-deff2d08edc2fe25eacb98e1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 87 application forms and electronic context; no additional employer trigger inferred."
+        }
+      ],
+      "registerLinks": [
+        "REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd",
+        "Q-7813be60-b184-4102-a7b6-1ee366c79831",
+        "Q-ab4dd00a-7b9c-4192-98c2-1c5323720b8a",
+        "Q-cb3e216f-f556-4e91-9120-307dd97427e9"
+      ],
+      "unreadSources": [
+        "Full statutory eligibility conditions for each apprentice category and full ASR technical message contract not independently validated; no general eligibility or technical rule asserted.",
+        "Authentic Gazette versions and full effective-date verification not independently repeated; current consolidated Justel and archived passages checked for the scoped changes."
+      ],
+      "notes": "Follow-up to merged PR #328, issue #232. Improvement only; no independent PASS or factory-ready attestation. Prior substantive findings and related record restrictions preserved."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "Remote Factory validate.proposition fr-8d97ff8c-fb42-4fb9-858d-0c1a8bdf5e29 (schema)",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    },
+    {
+      "command": "Remote Factory validate.proposition fr-8d97ff8c-fb42-4fb9-858d-0c1a8bdf5e29 (evidence)",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "29 evidence references; all valid on exact output digest."
+    },
+    {
+      "command": "Remote Factory validate.proposition fr-8d97ff8c-fb42-4fb9-858d-0c1a8bdf5e29 (graph)",
+      "result": "PASS",
+      "kind": "GRAPH"
+    },
+    {
+      "command": "Remote Factory validate.history fr-9d97ff8c-fb42-4fb9-858d-0c1a8bdf5e30",
+      "result": "PASS",
+      "kind": "OTHER",
+      "detail": "No errors; expected improvement-chain requirement satisfied by this input/output-bound submission."
+    }
+  ],
+  "notes": "Non-blind improvement by original QA session. Research integration only; independent final-digest review required under policy 2.1.0."
+}

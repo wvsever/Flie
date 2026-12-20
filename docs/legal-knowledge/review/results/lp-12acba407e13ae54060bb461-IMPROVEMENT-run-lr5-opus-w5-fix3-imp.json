@@ -1,0 +1,208 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-12acba407e13ae54060bb461",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w5-fix3-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "b2fd412e8742d6c06578622a758d95b5b6a91374",
+  "startedAt": "2026-12-15T22:28:19Z",
+  "completedAt": "2026-12-15T22:30:47Z",
+  "assigned": [
+    "lk-58723dbc-9bbd-469f-a54c-3a797d0b1307",
+    "lk-e6d526cd-80f7-4974-9f89-6aaf8ee10075"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-58723dbc-9bbd-469f-a54c-3a797d0b1307",
+      "inputSha256": "528f04789ad649c7f4b9d33540d6ddf444da6ad72b31dca57890c8bfb77b5bd4",
+      "outputSha256": "47eb29717b28bc771149f133e1a3e00c1a0707b4ab1682f2c516ef9908a006cc",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus run-lr5-opus-w5-rr2b-a] Title, actor and limitation state that the prohibition covers 'plant protection products and biocides (art. 3, 4°)'. The scope article of the same archived ordinance, art. 2, reads 'Deze ordonnantie is van toepassing op pesticiden die gewasbeschermingsmiddelen zijn in de zin van artikel 3, 4°, a)'; the ordinance therefore applies only to plant protection products, and biocide use in public spaces is outside art. 6, § 1. The record overstates the scope of a prohibition and would wrongly flag biocide use (for example disinfectants or wood preservatives) by a contractor.",
+          "proposedCorrection": "Add an evidence quote from art. 2 and restrict the title, actor and limitation to plant protection products within the meaning of art. 3, 5°; state that biocides fall outside the ordinance under art. 2 and that whether other instruments restrict biocide use in public spaces is unknown here.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed in the archive: art. 2 reads 'Deze ordonnantie is van toepassing op pesticiden die gewasbeschermingsmiddelen zijn in de zin van artikel 3, 4°, a).' and carries no amendment markers in the consolidation (no later wording widening it). Art. 2 is quoted as e66; the title and actor now limit the prohibition to plant protection products (art. 3, 4°, a) and 5°), state that biocides (4°, b)) are outside the ordinance and that other instruments on biocides are unknown here; the source limitation now cites art. 2.",
+          "resolutionEvidence": ["p-94f415f804cd415240b43158", "p-bf2dd94b6642619e7a4bf07d"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w5-rr2b-b] The title and actor state that the prohibition covers 'plant protection products and biocides (art. 3, 4°)'. Art. 2 of the archived ordinance (passage p-94f415f804cd415240b43158, included in the bundle) restricts the whole ordinance: 'Deze ordonnantie is van toepassing op pesticiden die gewasbeschermingsmiddelen zijn in de zin van artikel 3, 4°, a).' Biocides (art. 3, 4°, b) are therefore outside the art. 6, § 1 prohibition; the record overstates scope, e.g. a contractor using a biocidal wood preservative or rodenticide in a public space would wrongly be told it is prohibited by this ordinance.",
+          "proposedCorrection": "Replace 'pesticides (plant protection products and biocides)' in the title and actor by 'pesticides that are plant protection products (art. 2 with art. 3, 4°, a)); biocides are outside the ordinance's scope', cite art. 2 (p-94f415f804cd415240b43158) as evidence, add a negative scenario for biocides, and correct the limitation that relies on art. 3, 4° alone.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed in the archive: art. 2 reads 'Deze ordonnantie is van toepassing op pesticiden die gewasbeschermingsmiddelen zijn in de zin van artikel 3, 4°, a).' and carries no amendment markers in the consolidation (no later wording widening it). Art. 2 is quoted as e66; the title and actor now limit the prohibition to plant protection products (art. 3, 4°, a) and 5°), state that biocides (4°, b)) are outside the ordinance and that other instruments on biocides are unknown here; the source limitation now cites art. 2.",
+          "resolutionEvidence": ["p-94f415f804cd415240b43158", "p-bf2dd94b6642619e7a4bf07d"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fda1fd6b42cd36682f3d954f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6209e93d625d5422b09899d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38f9e4b2d42d8eac05223ce0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf2dd94b6642619e7a4bf07d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a1f19539edb0305a8de14f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25e3f72f67a680327647333f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a9724fa23b8b82b6541042a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-530588b0b53446604caf5345",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e02b8e1a163ac751fedb2a9c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-94f415f804cd415240b43158",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-85eaf370-389b-474a-8ec2-2b7c8c49e016": "66ae42dc3d55ede7013083b9c18195d8566aca8019491915aff5c6e051a828c6"
+      },
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-15: art. 2 quoted (e66); scope limited to plant protection products, biocides outside the ordinance.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-e6d526cd-80f7-4974-9f89-6aaf8ee10075",
+      "inputSha256": "17d0a9f29becfc398981a03f2a0d2faf3b47e17b927aa3be0b545479255b77eb",
+      "outputSha256": "130693f3bf1225d922cdc488db5108c439c6737e9d7ae0aa8fd780941546d162",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus run-lr5-opus-w5-rr2b-a] The limitation says art. 3, 4° defines pesticides as plant protection products and biocides but omits art. 2, which applies the ordinance only to plant protection products; for a manager maintaining plants the practical effect is small, but the note is misleading.",
+          "proposedCorrection": "Add that art. 2 limits the ordinance to plant protection products (art. 3, 4°, a)), so the manager's duty concerns those products only.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed: art. 2 limits the ordinance to plant protection products (art. 3, 4°, a)); no later version in the archive. Art. 2 quoted as e66, the action states that the pesticides concerned are plant protection products only, and the source limitation cites art. 2.",
+          "resolutionEvidence": ["p-94f415f804cd415240b43158"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus run-lr5-opus-w5-rr2b-b] The limitation says art. 3, 4° defines pesticides as plant protection products and biocides but omits art. 2, which limits the ordinance to plant protection products; title and actor make no biocide claim, so this is not material here.",
+          "proposedCorrection": "Add that art. 2 restricts the ordinance to pesticides that are plant protection products (art. 3, 4°, a)), so biocides are outside this duty.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed: art. 2 limits the ordinance to plant protection products (art. 3, 4°, a)); no later version in the archive. Art. 2 quoted as e66, the action states that the pesticides concerned are plant protection products only, and the source limitation cites art. 2.",
+          "resolutionEvidence": ["p-94f415f804cd415240b43158"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fda1fd6b42cd36682f3d954f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6209e93d625d5422b09899d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38f9e4b2d42d8eac05223ce0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf2dd94b6642619e7a4bf07d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a1f19539edb0305a8de14f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25e3f72f67a680327647333f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a9724fa23b8b82b6541042a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-530588b0b53446604caf5345",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e02b8e1a163ac751fedb2a9c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-94f415f804cd415240b43158",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-85eaf370-389b-474a-8ec2-2b7c8c49e016": "66ae42dc3d55ede7013083b9c18195d8566aca8019491915aff5c6e051a828c6"
+      },
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-15: art. 2 quoted (e66); scope limited to plant protection products, biocides outside the ordinance.",
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 10.3,
+      "detail": "run once by the orchestrator at 1c109f688fdb516b2a40f971056fdba9dc655051 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.7,
+      "detail": "run once by the orchestrator at 1c109f688fdb516b2a40f971056fdba9dc655051 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    }
+  ],
+  "effort": {
+    "toolCalls": 16
+  }
+}

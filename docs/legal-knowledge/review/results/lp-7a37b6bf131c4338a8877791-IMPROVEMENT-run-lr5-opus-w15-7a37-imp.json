@@ -1,0 +1,429 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-7a37b6bf131c4338a8877791",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w15-7a37-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "0d6664b6438934b362009fedb64820a128727c32",
+  "startedAt": "2026-12-16T12:51:57Z",
+  "completedAt": "2026-12-16T13:03:36Z",
+  "assigned": [
+    "lk-2f718af8-aa3b-4e1c-ac90-876c22c4c143",
+    "lk-9c77745d-2dba-4e20-9ed3-cbca95b3707e",
+    "lk-b1b3e561-23f9-4802-9a22-b682c5c1f75c",
+    "lk-c099f570-7b7a-4458-909f-cc1fa10df07f"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w15/stage-imp/run-lr5-opus-w15-7a37-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  },
+  "items": [
+    {
+      "propositionId": "lk-2f718af8-aa3b-4e1c-ac90-876c22c4c143",
+      "inputSha256": "7bd51a6b17e79805abebbcc3f39c66fc6960ea3e8e95350122c58a6269e7ab32",
+      "outputSha256": "6b293efdea3b465c850e25ba512087980021e689423f9161ea800048c05d6f2e",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus b f1] The binding text (art. 71ter, para. 3, first paragraph, applied to the temporarily unemployed by para. 4, in force since 1 January 2025) requires the worker to inform immediately both the unemployment office and his payment institution by e-mail, telephone or in person. The action is led by the guidance and names only the RVA office, with the payment institution only receiving a copy; the decree is relegated to a condition. Following the action alone would not meet the decree's notice, on which art. 154's last-paragraph exemption depends.",
+          "evidenceIds": ["e1", "e11", "e13", "e14"],
+          "proposedCorrection": "Lead the action with art. 71ter, paras. 3 and 4: the temporarily unemployed worker who cannot record work electronically before it starts (technical problems, or event after the monthly confirmation) immediately informs the unemployment office and his payment institution by e-mail, telephone or in person and receives an acknowledgement from the office; art. 154 exclusions then do not apply. State the C3E-Beletsel form name, the copy to the payment institution and the last-working-day recall example as RVA guidance.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in art. 71ter, § 3, first paragraph, and § 4 (p-23a1eafc9d2c02dcd0e8482a; § 4 and the § 3 wording from 1 January 2025, footnote 4 in p-1fafe2f78a23b33d5b92142d): the worker informs both the unemployment office and the payment institution. The action now follows the decree with both addressees; the RVA-office instruction, C3E-Beletsel form, payment-institution copy and recall example are a labelled guidance condition and the actor; art. 154 exemption kept as a condition.",
+          "resolutionEvidence": [
+            "p-23a1eafc9d2c02dcd0e8482a",
+            "p-1fafe2f78a23b33d5b92142d",
+            "p-e37d2cc2907ebd3f76f44b9a"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-23a1eafc9d2c02dcd0e8482a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1fafe2f78a23b33d5b92142d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e37d2cc2907ebd3f76f44b9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-901f6b70612c8d4e60d83a9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3600f2adbf32fb875a468d7d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe342e0329a748a4c6f16781",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Reviewer a PASS, reviewer b CORRECT; decided from art. 71ter, § 3, which names both addressees, so b's finding stands. Rebuilt in place."
+    },
+    {
+      "propositionId": "lk-9c77745d-2dba-4e20-9ed3-cbca95b3707e",
+      "inputSha256": "3f080ce508c0df396622a56c2173d98610d91cb0ef89df67e24299d6ad0493b1",
+      "outputSha256": "0a51a1a91960259f6899f19e975a0cfdd6c0011592c5ab910861049b45988562",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] The binding text is archived and not cited: art. 1bis of the royal decree of 14 November 2011 executing arts. 49, 50 and 51 of the Employment Contracts Act (rva-communications-royal-decree-2011, version from 23 March 2014), adopted under art. 50, third para., of the Act of 3 July 1978, lists the seven data items of the bad-weather communication. The record states the content as a \"Must\" duty led only by RVA leaflet E29 and says the statutory rules were not read; agency guidance may not lead a normative record when the binding text exists.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e6", "e7"],
+          "proposedCorrection": "Lead with art. 50, third para., of the Act of 3 July 1978 and art. 1bis of the royal decree of 14 November 2011 (communication on the first day of actual suspension in each calendar month or the next working day, or the preceding working day if certain; items 1° to 7°), keep E29 as guidance, and remove the limitation that the statutory rules were not read.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified: art. 1bis, second sentence, of the royal decree of 14 November 2011 (p-4dca780e033145e94c78620e, inserted from 1 October 2012) lists items 1° to 7°, matching the leaflet. The action now quotes the decree, art. 50, third paragraph, of the Act leads the actor, a DEPENDS_ON edge points to lk-56619d5f (duty and timing, not restated), and the 'not read' limitation is removed.",
+          "resolutionEvidence": ["p-4dca780e033145e94c78620e", "p-14098c14dd502a9c0e98ccc2"]
+        },
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f2] The fallback description when street or number is unknown and the grouping of several workers in one communication are not in art. 1bis or art. 2 of the RD of 14 Nov 2011 (form content is fixed by the RVA management committee under art. 2); they should be marked as guidance (RVA practice), not as legal conditions.",
+          "evidenceIds": ["e4", "e8", "e9", "e10", "e11"],
+          "proposedCorrection": "Label both conditions \"According to E29 (guidance)\".",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Both E29 practices (description of a site without street or number; grouping of workers) are now labelled 'RVA guidance E29, not law' and the art. 2 form rule (form content set by the RVA management committee) is cited.",
+          "resolutionEvidence": ["p-cbfe27826863c9761db862fc", "p-3f6f20f1d4d1cabc6038cdb5"]
+        },
+        {
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "[Opus b f1] The binding text is archived: art. 1bis of the royal decree of 14 November 2011 (rva-communications-royal-decree-2011, p-4dca780e033145e94c78620e; version in force since 23 March 2014) lists exactly the content items 1 to 7 of the bad-weather communication under art. 50, third paragraph of the Employment Contracts Act. The record cites only RVA leaflet E29, states 'Must include' without attributing it to guidance, and wrongly says the statutory rules were not read. Binding text must lead.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e6", "e7"],
+          "proposedCorrection": "Cite art. 50, third paragraph of the Employment Contracts Act and art. 1bis of the royal decree of 14 November 2011 as the basis of the content list (the 'full address of the place where the worker would normally have worked' is in the decree). Keep as guidance only: the description where street or number is unknown, the control purpose, and the conditions for listing several workers in one communication. Note that the art. 50 sentence on stating a training plan (art. 51ter) has an undetermined entry into force and is not in force.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Same fix as reviewer a f1: decree items 1° to 7° quoted from p-4dca780e033145e94c78620e; guidance-only points labelled; the art. 50 training-plan sentence (Act of 27 December 2012, entry into force 'onbepaald') recorded as a condition stating it is not in force.",
+          "resolutionEvidence": ["p-4dca780e033145e94c78620e", "p-14098c14dd502a9c0e98ccc2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4dca780e033145e94c78620e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14098c14dd502a9c0e98ccc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f6f20f1d4d1cabc6038cdb5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b3d3ff67afd7f8765687dd0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cbfe27826863c9761db862fc",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "RVA management committee decision fixing the electronic form content (not archived)"
+      ],
+      "notes": "Rebuilt in place on art. 1bis RD 14 Nov 2011; the duty and timing stay in lk-56619d5f (DEPENDS_ON), so the content rule is not duplicated."
+    },
+    {
+      "propositionId": "lk-b1b3e561-23f9-4802-9a22-b682c5c1f75c",
+      "inputSha256": "f51e76fc3d74f9804d29f4701b1511fac5bc908e3e174bee680fe20482ad0526",
+      "outputSha256": "0a1869b153aec1014ce9923285504bf2fe7e4e96b97bf528cba30f9e4eec0986",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] The wage rules are binding and archived but the record says the statutory rules were not read: RD of 16 December 1981 (bad-weather-wages-royal-decree-1981, as amended by RD 3 May 1999 from 1 October 1999) art. 1bis derogates from art. 27, first para., 2°, of the Act of 3 July 1978 so that only the construction worker who could start but cannot continue keeps the wage; art. 2 lets the employer pay half the normal wage for the unworked hours if the Fund for Security of Existence pays the complement. Its scope (art. 1) is PC 124 enterprises with the listed normal activities, not all construction. These must lead, with T79/E29 as guidance.",
+          "evidenceIds": ["e2", "e4", "e5", "e7"],
+          "proposedCorrection": "Base the wage part on art. 27, first para., 2°, of the Act of 3 July 1978 and arts. 1, 1bis and 2 of the royal decree of 16 December 1981; replace \"reduced wage allowed\" by \"half the normal wage for unworked hours, if the Fund for Security of Existence of construction workers pays the complement\"; state the art. 1 scope.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in the royal decree of 16 December 1981 arts. 1, 1bis and 2 (p-5753c1e1abfaa2c7cc0efbff, p-1c438d3f4110a625f0872ad3, p-5e7e9c625e2bc683e8b5e800) and art. 27 of the Act (p-cf30d417bb184a66a5246af7). Split: successor lk-70481de4 leads with art. 27 and art. 1bis (with the art. 1 PC 124 activity scope) and art. 46, § 2, of the unemployment decree; the half-wage rule of art. 2 for the contrast case is linked to the existing binding records lk-36428353 and lk-c22ab872 instead of being restated.",
+          "resolutionEvidence": [
+            "p-1c438d3f4110a625f0872ad3",
+            "p-5753c1e1abfaa2c7cc0efbff",
+            "p-5e7e9c625e2bc683e8b5e800",
+            "p-cf30d417bb184a66a5246af7",
+            "p-754a243ed6ab447205274a03"
+          ]
+        },
+        {
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f2] Art. 50, first para., of the Act of 3 July 1978 suspends the contract for bad weather only \"op voorwaarde dat de werkman werd verwittigd dat hij zich niet moet aanbieden\". The guidance statement that the employer may still put a worker who already reached the site on bad-weather temporary unemployment for that day is not reconciled with this statutory condition, and no binding derogation for this case was found in the archived texts (RD 1981, RD 14 Nov 2011, RD 25 Nov 1991 art. 71). The record presents the guidance position without flagging this.",
+          "evidenceIds": ["e2", "e4"],
+          "proposedCorrection": "State that the possibility to put the worker on bad-weather temporary unemployment after arrival rests on RVA guidance (T79, E29), record art. 50, first para. (warning condition) as a limitation and an open question under D-047877e9, and do not present it as law.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified art. 50, first paragraph (p-14098c14dd502a9c0e98ccc2): suspension 'op voorwaarde dat de werkman werd verwittigd dat hij zich niet moet aanbieden'. No derogation found in RD 1981, RD 14 Nov 2011 or RD 1991 arts. 44, 46, 71. Successor lk-70481de4 states the RVA's suspension statement as guidance and records the warning condition as unreconciled, left to the company (documentation-only conflict under D-047877e9; Flie decides nothing).",
+          "resolutionEvidence": [
+            "p-14098c14dd502a9c0e98ccc2",
+            "p-47f8b176d38b7634e7e44e4f",
+            "p-05c6a2eb389e35a2ba2bd8c2"
+          ]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus a f3] Cumulation of the mobility allowance with benefits is guidance only; \"exists only for construction\" restates E29 and should be tied to the RD 1981 scope article.",
+          "evidenceIds": ["e3", "e7"],
+          "proposedCorrection": "Label as guidance and cite RD 1981 art. 1 for the construction scope.",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The mobility-allowance exception in lk-70481de4 now rests on art. 46, § 2, of the unemployment royal decree (binding, PC 124) and RD 1981 art. 1 scope, with the T79/E29 cumulation and 'construction only' statements labelled guidance; links lk-a9bf747c.",
+          "resolutionEvidence": ["p-754a243ed6ab447205274a03", "p-5753c1e1abfaa2c7cc0efbff"]
+        },
+        {
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus b f1] The wage rule rests on archived binding text that the record does not cite: art. 27, para. 1, 2 of the Employment Contracts Act (guaranteed day wage when the worker cannot start or continue for a cause beyond his will) and the royal decree of 16 December 1981 (bad-weather-wages-royal-decree-1981), whose art. 1bis derogates from art. 27 for bad weather by granting the wage only to a worker who on arrival could start but could not continue, and whose art. 2 lets the employer pay half the normal wage for unworked hours only if the Fund for Security of Existence pays the complement. The record states these as guidance and says the statutory rules were not read.",
+          "evidenceIds": ["e2", "e4", "e5"],
+          "proposedCorrection": "Lead with art. 27, para. 1, 2 ECA and arts. 1bis and 2 of the royal decree of 16 December 1981: no wage under art. 27 when bad weather prevents starting; wage due when work started and had to stop; employer may pay half for unworked hours if the construction Fund pays the complement. Keep the eC3.2 and mobility-allowance points as guidance.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "id": "f4",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Same as reviewer a f1: art. 27, first paragraph, 2°, and RD 1981 art. 1bis lead successor lk-70481de4; the half-payment of art. 2 is held in lk-36428353/lk-c22ab872 and cited as contrast.",
+          "resolutionEvidence": [
+            "p-cf30d417bb184a66a5246af7",
+            "p-1c438d3f4110a625f0872ad3",
+            "p-5e7e9c625e2bc683e8b5e800"
+          ]
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f2] The 1981 decree applies only to PC 124 employers and workers with the normal activities listed in its art. 1, not to every construction worker, and the claim that the employer 'may still' put the worker on bad-weather unemployment that day is guidance only: art. 50, first paragraph ECA makes the bad-weather suspension conditional on the worker having been warned not to present himself. The record neither cites nor reconciles that condition.",
+          "evidenceIds": ["e2", "e6", "e7"],
+          "proposedCorrection": "State the art. 1 activity scope of the 1981 decree; state that suspension for bad weather on a day the worker presented himself rests on RVA guidance and record art. 50, first paragraph's warning condition next to it, leaving the reconciliation to the company (D-047877e9) rather than stating it as law.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f5",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Successor lk-70481de4 states the PC 124 activity scope of RD 1981 art. 1 in its actor and records the art. 50, first paragraph, warning condition next to the guidance, left to the company.",
+          "resolutionEvidence": ["p-5753c1e1abfaa2c7cc0efbff", "p-14098c14dd502a9c0e98ccc2"]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus b f3] Combines the eC3.2 marking practice, the wage rule and the unemployment rule in one exception record.",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Split the eC3.2 marking point from the wage/suspension rule.",
+          "rootCause": "COMPOUND",
+          "id": "f6",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Split into lk-dc12224a (eC3.2 marking practice, guidance, with art. 71, first paragraph, 4°, and fourth paragraph as binding context) and lk-70481de4 (wage and suspension).",
+          "resolutionEvidence": ["p-05c6a2eb389e35a2ba2bd8c2", "p-87c7db0c17cf41ba5492a5b3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1c438d3f4110a625f0872ad3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5753c1e1abfaa2c7cc0efbff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e7e9c625e2bc683e8b5e800",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-90bc8687ca550c35b7a6d66a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf30d417bb184a66a5246af7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14098c14dd502a9c0e98ccc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-754a243ed6ab447205274a03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-87c7db0c17cf41ba5492a5b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05c6a2eb389e35a2ba2bd8c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47f8b176d38b7634e7e44e4f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Any binding text allowing bad-weather suspension of a worker who presented himself on site (none found in the archive)"
+      ],
+      "notes": "Split. Successor digests: lk-dc12224a-efcf-4a36-88b7-96e794d1cdd5 b7feb1f4e3f7f45456d16193250cfe87073ddb5b49330a93cfd05d926a2f906c; lk-70481de4-c9bd-4a01-8b26-92d9ed8c9326 fa2dc48445531a54de7a00483fcb81a90364ac14f9064d2ae2371898be7bd0db. No other record has a typed relationship to the split original. Suggested register entry (not made): documentation-only conflict between art. 50, first paragraph, warning condition and the RVA's statement that a worker who cannot start on arrival may still be put on bad-weather unemployment.",
+      "successorIds": [
+        "lk-dc12224a-efcf-4a36-88b7-96e794d1cdd5",
+        "lk-70481de4-c9bd-4a01-8b26-92d9ed8c9326"
+      ]
+    },
+    {
+      "propositionId": "lk-c099f570-7b7a-4458-909f-cc1fa10df07f",
+      "inputSha256": "dedd53573c06ab352ba55b01497423465185be22a5dd9ec2607ee8da8bdaca5d",
+      "outputSha256": "452caf9ab21b9b673cc73023ccccefaa02b4e71d0d2b3a0ff7cd4c4781dbf5b4",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f1] The binding basis is archived and not read: art. 137, para. 1, first para., 2°, c), of the royal decree of 25 November 1991 obliges the employer, on its own initiative, to provide the data for the benefit application only in the cases of art. 133, para. 1, 4°, a), b) and c) (first day of temporary unemployment for which benefits are claimed, first day after an interruption of at least 36 calendar months, first day after each change of factor Q or S, first day after joining a new employer). The fourth trigger in the record (first temporary unemployment after 30 September) corresponds to art. 133, para. 1, 4°, d), which applies only if the worker wishes a higher benefit, is filed ex officio by the payment institution and is not among the employer duties of art. 137. The record states it as an employer \"Must\" on guidance alone.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Lead with arts. 133, para. 1, 4°, a) to c) and 137, para. 1, first para., 2°, c), of the royal decree of 25 November 1991 (and art. 137, para. 2, 3°, c), for strike or lock-out on the worker's request); add the new-employer case; record the after-30-September case as RVA guidance only, noting that the decree makes it the worker's option filed ex officio by the payment institution; label ASR scenario 2 as the electronic form named in guidance.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified art. 137, § 1, 2°, c) (p-03f9c371ff57b0670446cdde): own-initiative duty only in the cases of art. 133, § 1, 4°, a), b) and c); art. 133, § 1, 4°, d) (p-4119770423d9dea987d8737e) is the worker's optional application for a higher benefit, filed ex officio by the payment institution. The record now leads with arts. 133 and 137, adds the new-employer case, records the after-30-September case as diverging guidance, bases the strike case on art. 137, § 2, 3°, c) (p-fa5594792b199fce636e992f), and links lk-7185aca2 for the art. 138bis transmission instead of restating it.",
+          "resolutionEvidence": [
+            "p-03f9c371ff57b0670446cdde",
+            "p-4119770423d9dea987d8737e",
+            "p-5ab5e847249b6339b1561214",
+            "p-fa5594792b199fce636e992f"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus a f2] The E14 explanation of factors Q and S and the theoretical average gross wage is a separate definitional point drawn from a C4 leaflet; the binding definitions are in art. 99 of the RD of 25 Nov 1991 (cited by art. 133, para. 1, 4°, b)).",
+          "evidenceIds": ["e11", "e13", "e15", "e16"],
+          "proposedCorrection": "Move to a separate reference proposition based on art. 99 of the royal decree, with E14 as guidance.",
+          "rootCause": "COMPOUND",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The E14 condition and its quotations were removed; the binding Q and S definitions (art. 99) with the same E14 explanation are already held in lk-59d3fab5-c421-4b53-918b-526ed345cbde, named in a limitation.",
+          "resolutionEvidence": ["p-ec09eca6d69bc61f6eb297a4", "p-ad5fe6eb4244821b0ae9f4aa"]
+        },
+        {
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0/text",
+          "explanation": "[Opus b f1] The employer's duty rests on archived binding text that the record does not cite: art. 137, para. 1, 2 c) of the unemployment royal decree (employer hands over on its own initiative the second copy of the temporary-unemployment certificate with the data for the benefit application) read with art. 138bis, para. 1 (electronic transmission, i.e. ASR scenario 2) and art. 133, para. 1, 4. Art. 137 limits the own-initiative duty to the cases of art. 133, para. 1, 4 a), b) and c): first day of temporary unemployment, after 36 months without such benefits, after a change of factor Q or S, and after entry into service with a new employer. The 1 October to 30 September case (art. 133, para. 1, 4 d)) is not in art. 137, and an application that falls only under d) (or b)) is filed ex officio by the payment institution. The record states the 'first temporary unemployment after 30 September' trigger as an employer duty ('Must') on guidance alone.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Lead with arts. 133, para. 1, 4, 137, para. 1, 2 c) and 138bis, para. 1 of the royal decree of 25 November 1991: employer's own-initiative electronic declaration in cases a) to c), copy to the worker under art. 138bis. State the post-30 September trigger as RVA guidance practice not found in art. 137 and note that the payment institution files ex officio an application that falls only under b) or d).",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Same as reviewer a f1; the art. 138bis transmission and copy to the worker are held in lk-7185aca2 (DEPENDS_ON edge), and the b)/d) ex officio filing (wording from 26 June 2024, RD 20 June 2024) is stated.",
+          "resolutionEvidence": [
+            "p-03f9c371ff57b0670446cdde",
+            "p-4119770423d9dea987d8737e",
+            "p-5ab5e847249b6339b1561214"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus b f2] Q, S and theoretical-wage explanations from leaflet E14 (a C4 guide) are field-filling guidance, not conditions of the filing duty.",
+          "evidenceIds": ["e11", "e13", "e15", "e16"],
+          "proposedCorrection": "Move the E14 explanations to a separate reference record.",
+          "rootCause": "COMPOUND",
+          "id": "f4",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Same as reviewer a f2: E14 explanations removed and pointed to lk-59d3fab5.",
+          "resolutionEvidence": ["p-ec09eca6d69bc61f6eb297a4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-03f9c371ff57b0670446cdde",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa5594792b199fce636e992f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4119770423d9dea987d8737e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ab5e847249b6339b1561214",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-686cc12352552097fbeaa788",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-909749bd9f46a0653b92d858",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d35827c6b2e802af8e9836b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec09eca6d69bc61f6eb297a4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Rebuilt in place as the record of the leaflets' four cases against the binding cases a) to c); the twin E21 record lk-0039a617-357b-4042-8062-0cc9b51403fe (unassigned) likely shares the after-30-September defect."
+    }
+  ]
+}

@@ -1,0 +1,345 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-703619d6ae81565f71c5a356",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w21-fz-fix",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "905a6404af9cb28de9fd896262e46831f70ce82e",
+  "startedAt": "2026-12-16T22:33:28Z",
+  "completedAt": "2026-12-16T22:39:04Z",
+  "assigned": [
+    "lk-08a129cf-0cff-45e5-93d0-c71f101547c9",
+    "lk-b162e4bb-54e8-4ad8-b5bd-fd44804caffa",
+    "lk-f86f7b55-8b74-403b-a413-75b8c1f41f1f",
+    "lk-3952a88c-5694-4e8d-ad71-0283ff75b183"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; only pre-existing version warnings for unrelated records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w21/stage-fix/run-lr5-opus-w21-fz-fix",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "items": [
+    {
+      "propositionId": "lk-08a129cf-0cff-45e5-93d0-c71f101547c9",
+      "inputSha256": "b6b29c20ca2df48505e452f95f11ca770e45b21d797339f8b185a8edcfec4e32",
+      "outputSha256": "ddb8dc380ef893d7058244088ba03737b8667ca7d89a88e0748289133dd54dd2",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f1] The trigger of the art. 59 reporting duty is defined in art. 31 of the archived implementing decree of 4 April 2019: any site intervention that diverts the route of, or prevents passage for, any category of road user (lorries, public transport, cyclists, pedestrians ...), and any change whatsoever to that disruption. The record says the definition was not read although it is archived.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Quote decree art. 31, first and second paragraphs, state the trigger in the conditions and title, drop the 'not read' limitation.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: decree art. 31 (p-faaab1d497bc4b98d2de8b43, Book III, title 2, chapter 2, section 1 'Information active', mirroring ordinance art. 59 in Book III, title 2, chapter 2, section 1) defines the 'perturbation significative de la viabilité' 'au sens de l'ordonnance' and its 'modification'. Both sentences are quoted (e9, e10) and stated in the title, action and first condition; decree art. 31 is in force from 1 October 2019 under decree art. 49, § 2 (e11, p-3545b53a685f09a3a77e9b16). The 'not read' limitation is replaced; the unarchived French ordinance term is recorded as a limitation.",
+          "resolutionEvidence": [
+            "e9",
+            "e10",
+            "e11",
+            "p-faaab1d497bc4b98d2de8b43",
+            "p-3545b53a685f09a3a77e9b16"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus a f2] The first limitation says the entry into force of each provision was not verified, while decree art. 49, § 1 is quoted; art. 59 is not deferred, so it is in force since 1 October 2019.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Replace the 'not verified' note with: in force since 1 October 2019 (decree art. 49, § 1; art. 59 not deferred).",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Limitation rewritten; a timing item states entry into force on 1 October 2019 (ordinance via decree art. 49, § 1; decree art. 31 via art. 49, § 2).",
+          "resolutionEvidence": ["e7", "e11"]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f1] The Government's definitions of 'serious disruption' and 'change' are archived in decree art. 31 (in force 1 October 2019); the trigger is knowable. Optionally note the art. 81, § 3, 4° fine.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Quote decree art. 31 in the condition and drop the 'not read' limitation; optionally note the art. 81, § 3, 4° fine.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same correction as f1; the art. 81, § 3, 4° administrative fine is pointed to lk-96cad648 in a limitation.",
+          "resolutionEvidence": ["e9", "e10"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c207ab6320f1e3fb76981340",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-faaab1d497bc4b98d2de8b43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1526e6e76a12658c3029cfe5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f2a90b4dc1681f077459cdb6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d57f40981639244c92413bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-94b97f2d540930087f62017f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["French text of the ordinance of 3 May 2018 (not archived)"],
+      "notes": "LR5 improvement 2026-12-16: trigger of art. 59 defined from decree art. 31 (any diversion or blocking of a category of road users incl. pedestrians, and any change to it); entry into force stated; art. 81, § 3, 4° fine pointer; review reset."
+    },
+    {
+      "propositionId": "lk-b162e4bb-54e8-4ad8-b5bd-fd44804caffa",
+      "inputSha256": "cc4828453f7e1f81b450395343636ae40a0ebb7ae288e8a9492fbfe3be1f102a",
+      "outputSha256": "8acaeffff6953cc522d43aa01dcad98a3666693197472389f778396ceb515cef",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus a f1] Arts. 68 to 70 are in Book III. Art. 53 disapplies the Book, unless otherwise stated, to worksites exempt from both the execution permit and special execution conditions; neither art. 68 nor art. 69 states otherwise. The record states the regime for every verzoeker without this exclusion.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Quote art. 53 and add an exception; reflect this in title and actor.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. 53 (p-94b97f2d540930087f62017f) opens Book III; arts. 68 and 69 (p-89a4bc14346b7003d5f60f1e, p-462c06bc4713b48df00691f1) are in Book III, titles 3 and 4, and contain no contrary statement. Art. 53 is quoted (e8) and stated in the title, actor and a new exception.",
+          "resolutionEvidence": ["e8", "p-94b97f2d540930087f62017f", "p-462c06bc4713b48df00691f1"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] Art. 69 sits in Book III; art. 53 makes Book III, unless otherwise stated, inapplicable to sites exempt from both the execution permit and special execution conditions.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add the art. 53 scope as an exception or limitation.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same correction as f1.",
+          "resolutionEvidence": ["e8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-462c06bc4713b48df00691f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89a4bc14346b7003d5f60f1e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94b97f2d540930087f62017f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1526e6e76a12658c3029cfe5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f2a90b4dc1681f077459cdb6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d57f40981639244c92413bb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["French text of the ordinance of 3 May 2018 (not archived)"],
+      "notes": "LR5 improvement 2026-12-16: art. 53 Book III scope exclusion quoted and stated in title, actor and exceptions; review reset."
+    },
+    {
+      "propositionId": "lk-f86f7b55-8b74-403b-a413-75b8c1f41f1f",
+      "inputSha256": "1159a91ef5b1e01b88085f52b47c7db03090476a9a0803d866b5b25cda825554",
+      "outputSha256": "630fa971d047710c9e070a11b2a9bef5565f67a1318952aa5149e3020c22f204",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-8aea765c-fc7d-472a-a8ac-382f32afd595",
+        "lk-1d94110c-0f79-47c7-980f-bef50c984c5c",
+        "lk-ef39a076-254d-4aa7-875f-ca1915f10af8"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The record joins independently amendable rules with different actors and consequences: art. 32 (referral scope with the Government exemption), art. 33 (road manager's twenty-working-day proposal), art. 35, § 1 (the Commission's thirty-working-day advice period) and art. 35, § 2 (deemed favourable advice).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e4", "e7"],
+          "proposedCorrection": "Split into art. 32 referral scope; art. 33 road manager proposal period; art. 35 Commission advice period and deemed favourable advice (art. 34 as context). Update the DEPENDS_ON edges of lk-3952a88c and lk-d8636ea6.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-8aea765c-fc7d-472a-a8ac-382f32afd595 (art. 32 with decree arts. 20-21, the art. 20 conditions now in full after re-reading decree art. 38), lk-1d94110c-0f79-47c7-980f-bef50c984c5c (art. 33) and lk-ef39a076-254d-4aa7-875f-ca1915f10af8 (arts. 34-35, art. 34 kept because it sets the start of the art. 35 period). The original is SPLIT with successorIds and kept as history. lk-3952a88c (assigned) now depends on lk-8aea765c-fc7d-472a-a8ac-382f32afd595 and lk-ef39a076-254d-4aa7-875f-ca1915f10af8; lk-d8636ea6 is unassigned and still has DEPENDS_ON to the original (reported to the orchestrator).",
+          "resolutionEvidence": [
+            "p-2897ee24f58827f6787dc8d7",
+            "p-8fd5a53dde6b0c7988329b3a",
+            "p-f0670e5e52ce32196fa09e19",
+            "p-ca90905b49478bc865cbf3dd",
+            "p-1f93f5f984e8e53e403abd40"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus b f1] Non-split is acceptable but the split rationale is not applied consistently, and art. 34, 4° (hyperpilot advice required in a hypercoordination zone) is not stated.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4", "e13"],
+          "proposedCorrection": "State why arts. 32-35 stay together, and add the art. 34, 4° hyperpilot-advice requirement.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Resolved by the split (finding f1); the art. 34, 4°, second sentence hyperpilot-advice requirement is quoted and stated as a condition in lk-ef39a076-254d-4aa7-875f-ca1915f10af8.",
+          "resolutionEvidence": ["p-f0670e5e52ce32196fa09e19"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2897ee24f58827f6787dc8d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8fd5a53dde6b0c7988329b3a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0670e5e52ce32196fa09e19",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca90905b49478bc865cbf3dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f93f5f984e8e53e403abd40",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7f773d022229985e093024b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68c4fcdeffde31011fdca0bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1526e6e76a12658c3029cfe5",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-582adf48-2868-4479-8889-d0ddd9e9845c": "7b8f60d65d2abd4fc570f3d3f34bc2b5d3150796ca5b36a384e2f6d30868b3bd"
+      },
+      "unreadSources": [
+        "French text of the ordinance of 3 May 2018 (not archived)",
+        "Brussels special-powers decrees 2020/034 and 2020/048 on the temporary execution-permit regime (not archived)"
+      ],
+      "notes": "LR5 improvement 2026-12-16: split into lk-8aea765c-fc7d-472a-a8ac-382f32afd595 (art. 32), lk-1d94110c-0f79-47c7-980f-bef50c984c5c (art. 33) and lk-ef39a076-254d-4aa7-875f-ca1915f10af8 (arts. 34-35 with hyperpilot advice); original kept as history. Unassigned lk-d8636ea6-6919-4084-b3a7-5b48d42a0c93 still has DEPENDS_ON to this original."
+    },
+    {
+      "propositionId": "lk-3952a88c-5694-4e8d-ad71-0283ff75b183",
+      "inputSha256": "cc055c9655334fa0b455891c190b379c53d2ff4b79b110b62fbfbd301cf54d6f",
+      "outputSha256": "36e4da113147abe418d537472e32e1918b7b753859ad941eb6bebf515e973ca8",
+      "digestVersion": "2",
+      "changeKind": "NON_MATERIAL",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus a f1] The pointer to lk-5c340243 for arts. 74-75 is stale: that record is SPLIT into lk-1c37d8a1 (art. 74) and lk-d4dcefa8 (art. 75).",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Point to lk-1c37d8a1 and lk-d4dcefa8.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Pointer replaced; lk-5c340243 lifecycle lists both successors."
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus b f1] Same stale pointer to lk-5c340243.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace the reference with lk-1c37d8a1 and lk-d4dcefa8.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Same as f1. In addition, after the split of lk-f86f7b55 the referral condition, context limitation and DEPENDS_ON edges now point to lk-8aea765c-fc7d-472a-a8ac-382f32afd595 (art. 32) and lk-ef39a076-254d-4aa7-875f-ca1915f10af8 (art. 35, § 1)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cb399f8e40104e8f40a3f27e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca90905b49478bc865cbf3dd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2897ee24f58827f6787dc8d7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-582adf48-2868-4479-8889-d0ddd9e9845c": "7b8f60d65d2abd4fc570f3d3f34bc2b5d3150796ca5b36a384e2f6d30868b3bd",
+        "lk-8aea765c-fc7d-472a-a8ac-382f32afd595": "ad6bbe83aed5824587621b0d76670c0e556c44f82fbea7d14ba43f1e359d998a",
+        "lk-ef39a076-254d-4aa7-875f-ca1915f10af8": "db13eb8cf1eafaf17eface2d1b892fe5ee615b515aa3f1d9d9ae11b7a4e1325a"
+      },
+      "unreadSources": [
+        "French text of the ordinance of 3 May 2018 (not archived)",
+        "Brussels special-powers decrees 2020/034 and 2020/048 on the temporary execution-permit regime (not archived)"
+      ],
+      "notes": "LR5 improvement 2026-12-16: dependency on split lk-f86f7b55 retargeted to lk-8aea765c-fc7d-472a-a8ac-382f32afd595 and lk-ef39a076-254d-4aa7-875f-ca1915f10af8; conciliation pointer updated to lk-1c37d8a1 and lk-d4dcefa8; review reset."
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

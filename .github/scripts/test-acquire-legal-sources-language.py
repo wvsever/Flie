@@ -3,6 +3,8 @@ import importlib.util
 import pathlib
 import tempfile
 import unittest
+import io
+import urllib.error
 from unittest.mock import patch
 
 spec = importlib.util.spec_from_file_location("acquire", pathlib.Path(__file__).with_name("acquire-legal-sources.py"))
@@ -48,6 +50,43 @@ class LanguageTests(unittest.TestCase):
             header = request.args[0].get_header("Accept-language") if request else None
             return result, header, bool(list(output.iterdir()))
 
+    def test_belgian_original_route(self):
+        url = "https://www.ejustice.just.fgov.be/eli/wet/2023/11/23/2023047474/staatsblad"
+        self.assertEqual(acquire.publisher_url(url), url.replace("staatsblad", "moniteur"))
+        self.assertEqual(acquire.publisher_url(url.replace("staatsblad", "justel")), url.replace("staatsblad", "justel"))
+        other = url.replace("www.ejustice.just.fgov.be", "example.org")
+        self.assertEqual(acquire.publisher_url(other), other)
+
+    def test_pdf_fallback_on_unavailable_format(self):
+        class PdfResponse(FakeResponse):
+            class Headers:
+                def get_content_type(self):
+                    return "application/pdf"
+            headers = Headers()
+            def __init__(self):
+                self.data = b"%PDF-1.4\n" + b"test " * 100 + b"\n%%EOF"
+        url = "https://publications.europa.eu/resource/celex/31992L0057?language=nld"
+        source = {"id": "test-regulation", "mode": "fetch", "url": url}
+        with tempfile.TemporaryDirectory() as folder, patch.object(acquire.urllib.request, "build_opener") as build:
+            build.return_value.open.side_effect = [urllib.error.HTTPError(url, 406, "format unavailable", {}, io.BytesIO()), PdfResponse()]
+            result = acquire.acquire(source, pathlib.Path(folder), {"publications.europa.eu"})
+            self.assertEqual(result["outcome"], "DOWNLOADED_UNREVIEWED")
+            self.assertEqual(result["documentLanguage"], "UNVERIFIED")
+            self.assertEqual(result["formatFallback"]["httpStatus"], 406)
+            self.assertEqual(build.return_value.open.call_args.args[0].get_header("Accept"), "application/pdf")
+            self.assertTrue((pathlib.Path(folder) / "test-regulation.pdf").exists())
+
+    def test_no_fallback_after_access_denial_or_rate_limit(self):
+        url = "https://publications.europa.eu/resource/celex/31992L0057?language=nld"
+        source = {"id": "test-regulation", "mode": "fetch", "url": url}
+        for code in (401, 403, 429):
+            with tempfile.TemporaryDirectory() as folder, patch.object(acquire.urllib.request, "build_opener") as build:
+                build.return_value.open.side_effect = urllib.error.HTTPError(url, code, "blocked", {}, io.BytesIO())
+                result = acquire.acquire(source, pathlib.Path(folder), {"publications.europa.eu"})
+                self.assertEqual(result["httpStatus"], code)
+                self.assertEqual(build.return_value.open.call_count, 1)
+                self.assertFalse(list(pathlib.Path(folder).iterdir()))
+
     def test_requested_dutch(self):
         result, header, saved = self.acquire_language("?language=nld", "NL")
         self.assertEqual(header, "nld")
@@ -71,6 +110,26 @@ class LanguageTests(unittest.TestCase):
         self.assertIsNone(header)
         self.assertEqual(result["outcome"], "NOT_DOWNLOADED")
         self.assertFalse(saved)
+
+    def test_federal_circuit_stops_after_access_denial(self):
+        source = {"id":"test","mode":"fetch","url":"https://www.ejustice.just.fgov.be/eli/wet/2023/01/01/2023001234/moniteur"}
+        eu = dict(source, id="eu", url="https://publications.europa.eu/resource/celex/32024L0869")
+        with patch.object(acquire, "acquire", side_effect=[{"outcome":"NOT_DOWNLOADED","httpStatus":403},
+                                                          {"outcome":"DOWNLOADED_UNREVIEWED"}]) as call:
+            run = acquire.federal_batch_worker(pathlib.Path("."), set())
+            self.assertEqual(run(source)["httpStatus"], 403)
+            self.assertEqual(run(source)["outcome"], "PUBLISHER_DEFERRED")
+            self.assertEqual(run(eu)["outcome"], "DOWNLOADED_UNREVIEWED")
+            self.assertEqual(call.call_count, 2)
+
+    def test_federal_circuit_after_three_transport_failures(self):
+        source = {"id":"test","mode":"fetch","url":"https://www.ejustice.just.fgov.be/eli/wet/2023/01/01/2023001234/moniteur"}
+        with patch.object(acquire, "acquire", return_value={"outcome":"NOT_DOWNLOADED","reason":"RemoteDisconnected"}) as call:
+            run = acquire.federal_batch_worker(pathlib.Path("."), set())
+            for _ in range(3):
+                self.assertEqual(run(source)["outcome"], "NOT_DOWNLOADED")
+            self.assertEqual(run(source)["outcome"], "PUBLISHER_DEFERRED")
+            self.assertEqual(call.call_count, 3)
 
 
 if __name__ == "__main__":

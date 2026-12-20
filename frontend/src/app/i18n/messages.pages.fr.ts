@@ -299,6 +299,10 @@ export const pagesFr: PageMessages = {
   'plan.catchUpRest':
     'Jour de repos compensatoire (compte comme repos accordé pour le travail du dimanche ou d’un jour férié)',
   'plan.catchUpRestShort': 'Repos compensatoire',
+  'plan.economic': 'Pas de travail, raisons économiques (chômage économique CP 124)',
+  'plan.economicShort': 'Économique',
+  'plan.economicDaysLink': 'Chômage économique par ouvrier',
+  'timesheets.economicDaysLink': 'Chômage économique par ouvrier',
   'catchUp.back': 'Planning',
   'catchUp.title': 'Repos compensatoire',
   'catchUp.intro':
@@ -362,6 +366,10 @@ export const pagesFr: PageMessages = {
     'Compte plus strict à partir de 8 heures les jours de 9 heures enregistrés · Au-delà de 130 heures supplémentaires : {union} · Au-delà de 180 heures : {extra}',
   'yearly.source':
     'Arrêté royal n° 213 du 26 septembre 1983, art. 7, tel que le projet l’a lu ; non vérifié par un spécialiste.',
+  'yearly.leftOut':
+    'Non repris : {n} travailleurs indiqués comme autre personnel, ou dont l’entreprise indique une autre commission pour ses ouvriers. L’arrêté royal n° 213 vise les ouvriers de la CP 124.',
+  'pc124.ifUnder':
+    'Si ce travailleur relève de la CP 124 : l’entreprise n’a pas indiqué si ce travailleur est un ouvrier, ou sa commission paritaire pour ses ouvriers.',
   'workingTime.hint': 'Remarques sur le temps de travail selon les totaux du jour : {count}',
   'workingTime.title': 'Remarques sur le temps de travail',
   'workingTime.intro':
@@ -457,6 +465,72 @@ export const pagesFr: PageMessages = {
   'arrangements.periodRunning': 'Du {from} au {until}',
   'arrangements.source':
     'Loi sur le travail du 16 mars 1971, art. 19, 20 et 25bis, et arrêté royal n° 213, art. 7, tels que le projet les a lus ; non vérifié par un spécialiste.',
+  'workRules.back': 'Paramètres',
+  'workRules.title': 'Horaires du règlement de travail',
+  'workRules.linkHint':
+    'les jours et heures que votre règlement de travail mentionne, comparés au planning',
+  'workRules.intro':
+    'Saisissez une fois les horaires que mentionne votre règlement de travail. Depuis le 1er juin 2026, le règlement de travail peut mentionner un cadre au lieu d’horaires fixes : les jours de la semaine, une plage journalière, les durées journalières minimale et maximale, et les durées hebdomadaires normale et maximale (loi sur les règlements de travail, art. 6, § 1er, 1°). Le planning affiche alors une remarque discrète sur un service en dehors. Facultatif : sans données, aucune remarque n’apparaît.',
+  'workRules.fixedHint':
+    'Si votre règlement de travail mentionne des horaires fixes, cochez leurs jours et saisissez leur début et leur fin comme plage. Des horaires fixes qui changent d’un jour à l’autre ne peuvent pas encore être saisis.',
+  'workRules.todayTitle': 'En vigueur aujourd’hui',
+  'workRules.todayNone': 'Aucun horaire saisi. Le planning n’affiche aucune remarque.',
+  'workRules.todayCleared':
+    'Aucun horaire mentionné depuis le {from}. Le planning n’affiche aucune remarque.',
+  'workRules.since': 'à partir du {from}',
+  'workRules.notStated': 'Aucun horaire mentionné',
+  'workRules.minDaily': 'au moins {hours} h par jour',
+  'workRules.maxDaily': 'au plus {hours} h par jour',
+  'workRules.normalWeekly': 'normalement {hours} h par semaine',
+  'workRules.maxWeekly': 'au plus {hours} h par semaine',
+  'workRules.listTitle': 'Horaires à partir d’une date',
+  'workRules.none': 'Rien n’est encore saisi.',
+  'workRules.remove': 'Supprimer',
+  'workRules.removeOne': 'Supprimer les horaires à partir du {from}',
+  'workRules.addTitle': 'Saisir les horaires à partir d’une date',
+  'workRules.from': 'À partir du',
+  'workRules.days': 'Jours de la semaine',
+  'workRules.windowStart': 'Début au plus tôt',
+  'workRules.windowEnd': 'Fin au plus tard',
+  'workRules.minDailyLabel': 'Heures minimales par jour (facultatif)',
+  'workRules.maxDailyLabel': 'Heures maximales par jour (facultatif)',
+  'workRules.normalWeeklyLabel': 'Heures normales par semaine (facultatif)',
+  'workRules.normalWeeklyHint':
+    'En dessous de 40, les remarques sur le temps de travail dans Heures l’utilisent aussi comme semaine normale de l’entreprise.',
+  'workRules.maxWeeklyLabel': 'Heures maximales par semaine (facultatif)',
+  'workRules.reference': 'Où le règlement de travail est conservé (facultatif)',
+  'workRules.add': 'Enregistrer les horaires',
+  'workRules.clear': 'Aucun horaire mentionné à partir de cette date',
+  'workRules.clearHint':
+    'Arrête les remarques à partir de la date ci-dessus ; les horaires antérieurs restent tels quels.',
+  'workRules.added': 'Horaires à partir du {from} enregistrés.',
+  'workRules.cleared': 'Enregistré qu’aucun horaire n’est mentionné à partir du {from}.',
+  'workRules.removed': 'Horaires à partir du {from} supprimés.',
+  'workRules.dateTaken':
+    'Des horaires commencent déjà à cette date. Supprimez-les d’abord, puis saisissez les nouveaux.',
+  'workRules.invalid':
+    'Vérifiez les jours, la plage et les heures : la plage finit après son début, et un maximum n’est pas inférieur au minimum ou aux heures normales.',
+  'workRules.noDays': 'Cochez au moins un jour.',
+  'workRules.source':
+    'Flie compare les services planifiés à ce que vous avez saisi. Il ne lit ni ne juge votre règlement de travail, ne rédige ni ne dépose aucune modification et ne décide d’aucune dérogation ; non vérifié par un spécialiste.',
+  'planWorkRules.title': 'Horaires de votre règlement de travail',
+  'planWorkRules.allClear':
+    'Les services planifiés cette semaine sont dans les horaires de votre règlement de travail.',
+  'planWorkRules.day':
+    '{name}, {date} {time} : le {weekday} est en dehors de votre règlement de travail',
+  'planWorkRules.early': '{name}, {date} {time} : commence avant {limit}',
+  'planWorkRules.late': '{name}, {date} {time} : finit après {limit}',
+  'planWorkRules.dailyMax': '{name}, {date} : {hours} h planifiées, au-delà de {limit} h',
+  'planWorkRules.weeklyMax': '{name}, cette semaine : {hours} h planifiées, au-delà de {limit} h',
+  'planWorkRules.next':
+    'En dehors des horaires de votre règlement de travail : un horaire en dehors demande une modification du règlement de travail (loi sur les règlements de travail, art. 11 et 12) ou une dérogation.',
+  'planWorkRules.temporary':
+    'Une lecture pas encore vérifiée (loi sur les règlements de travail, art. 14) : une modification temporaire du début ou de la fin de la journée normale de travail ou des temps de repos, faite en vertu d’une dérogation au régime de la durée du travail, ne suit pas la procédure des art. 11 à 13, mais les travailleurs concernés doivent en être informés au moins 24 heures à l’avance par un avis daté et signé, affiché dans les locaux de l’entreprise, qui indique la date d’entrée en vigueur de la modification. Il n’est pas établi qu’un chantier compte comme ces locaux ni qu’un avis électronique suffise.',
+  'planWorkRules.reminder':
+    'Un employeur qui n’a pas de règlement de travail disponible sur le lieu des travaux ne peut pas invoquer les dérogations aux horaires de la loi du 6 avril 1960 (art. 5, alinéa 3). Une impression des horaires enregistrés par Flie ne remplace pas le règlement de travail.',
+  'planWorkRules.planned':
+    'Le temps planifié va du début à la fin, sans pauses. Simple conseil : le planning se publie quand même.',
+  'planWorkRules.settingsLink': 'Horaires du règlement de travail',
   'committees.back': 'Paramètres',
   'committees.title': 'Commission paritaire',
   'committees.linkHint':
@@ -471,6 +545,8 @@ export const pagesFr: PageMessages = {
   'committees.todayValue': '{group} : commission paritaire {committee}, depuis le {from}',
   'committees.notConstruction':
     'Les notes construction de Flie sont écrites pour la commission paritaire 124 (construction) et peuvent ne pas s’appliquer à ces travailleurs.',
+  'committees.otherUsually':
+    'Pour les employés d’une entreprise de construction, c’est normalement la commission paritaire 200 ; votre secrétariat social le confirme.',
   'committees.group.manual': 'Ouvriers',
   'committees.group.other': 'Autre personnel',
   'committees.listTitle': 'Valeurs enregistrées',
@@ -512,12 +588,12 @@ export const pagesFr: PageMessages = {
     'Nettoyage (arrêté royal du 9 février 1971, art. 1) : la commission du nettoyage n’est pas compétente pour les travaux de construction.',
   'committees.help.otherTitle': 'Autre personnel',
   'committees.help.other':
-    'Flie ne nomme aucune commission pour le reste du personnel. L’arrêté royal du 4 novembre 1974 décrit une commission auxiliaire pour les employés qui ne relèvent d’aucune commission propre, et ne nomme pas la construction. Votre secrétariat social confirme la commission applicable.',
+    'Pour les employés d’une entreprise de construction, c’est normalement la commission paritaire 200, la commission paritaire auxiliaire pour employés : les accords sectoriels des employés de la construction y sont conclus, depuis le 1er janvier 2026 la convention de pension 192922/CO/200 pour « les employés de la CP 200 occupés dans l’Activité d’entreprise Construction ». L’arrêté royal du 4 novembre 1974 (art. 1er, tel que remplacé à partir du 17 avril 2014) couvre les employés qui effectuent principalement un travail intellectuel et ne relèvent d’aucune commission propre, et ne nomme pas la construction. Le SPF ETCS (pas une loi) indique que l’activité principale de l’employeur détermine la commission. Votre secrétariat social confirme la commission applicable.',
   'committees.help.weatherTitle': 'Salaire en cas d’intempéries',
   'committees.help.weather':
     'L’arrêté royal du 16 décembre 1981, art. 1, vise les ouvriers des employeurs de la construction dont l’activité normale figure sur sa liste, entre autres terrassement, fondations, routes et pavage, maçonnerie, béton et égouts, démolition, asphalte, échafaudage, conduites souterraines, clôtures, rejointoiement et toiture. La peinture, le carrelage, la menuiserie et le sanitaire ou le chauffage n’y figurent pas. Flie ne compare pas cette liste à votre activité.',
   'committees.source':
-    'Arrêtés royaux du 4 mars 1975, 18 mai 1973, 5 juillet 1978, 13 mars 1985, 9 février 1971, 4 novembre 1974 et 16 décembre 1981, tels que le projet les a lus ; non vérifié par un spécialiste.',
+    'Arrêtés royaux du 4 mars 1975, 18 mai 1973, 5 juillet 1978, 13 mars 1985, 9 février 1971, 4 novembre 1974 et 16 décembre 1981, et convention 192922/CO/200, tels que le projet les a lus ; non vérifié par un spécialiste.',
   'corrections.open': 'Corriger',
   'corrections.entries': 'Enregistrements de la semaine',
   'corrections.added': 'ajouté par un vérificateur',
@@ -820,6 +896,108 @@ export const pagesFr: PageMessages = {
   'materials.unit.roll': 'rouleaux',
   'materials.unit.box': 'boîtes',
   'materials.unit.pack': 'paquets',
+  'quotes.nav': 'Devis',
+  'quotes.title': 'Devis',
+  'quotes.intro':
+    'Des devis détaillés par projet : main-d’œuvre, matériaux, heures de machine et autres lignes, avec votre propre estimation des coûts. Envoyez une version pour examen, notez la réponse du client, et la version acceptée devient le budget du projet.',
+  'quotes.noBudget': 'Aucun devis accepté pour l’instant, donc pas de budget.',
+  'quotes.projectBudget': 'Budget du projet selon les devis acceptés : {amount} hors taxes.',
+  'quotes.none': 'Aucun devis pour l’instant.',
+  'quotes.newTitle': 'Nouveau devis',
+  'quotes.needTaxCode': 'Ajoutez au moins un code de taxe ci-dessous avant d’ajouter des lignes.',
+  'quotes.project': 'Projet',
+  'quotes.chooseProject': 'Choisissez un projet',
+  'quotes.titleField': 'Titre',
+  'quotes.start': 'Commencer le devis',
+  'quotes.startMissing': 'Choisissez un projet et saisissez un titre.',
+  'quotes.taxTitle': 'Codes de taxe',
+  'quotes.taxIntro':
+    'Les libellés et taux propres à votre entreprise. Flie ne propose aucun taux : saisissez celui que votre comptable vous donne. Un taux ne change jamais une fois enregistré ; pour un autre taux, ajoutez un nouveau code et archivez l’ancien.',
+  'quotes.taxArchived': 'archivé',
+  'quotes.taxArchive': 'Archiver',
+  'quotes.taxRestore': 'Rétablir',
+  'quotes.taxArchiveOne': 'Archiver {name}',
+  'quotes.taxRestoreOne': 'Rétablir {name}',
+  'quotes.taxNone': 'Aucun code de taxe pour l’instant.',
+  'quotes.taxLabel': 'Libellé',
+  'quotes.taxRate': 'Taux (%)',
+  'quotes.taxRateHint': 'Par exemple 6 ou 12,5.',
+  'quotes.taxAdd': 'Ajouter un code de taxe',
+  'quotes.taxInvalid': 'Saisissez un libellé et un taux de 0 à 100 avec au plus deux décimales.',
+  'quotes.taxAdded': 'Code de taxe {name} ajouté.',
+  'quotes.taxArchivedDone': 'Code de taxe {name} archivé.',
+  'quotes.taxRestored': 'Code de taxe {name} rétabli.',
+  'quotes.versionState': 'Version {number} : {state}',
+  'quotes.state.draft': 'brouillon',
+  'quotes.state.in-review': 'envoyée pour examen',
+  'quotes.state.accepted': 'acceptée',
+  'quotes.state.rejected': 'refusée',
+  'quotes.budgetVersion': 'Budget : version {number}, {amount} hors taxes',
+  'quotes.back': 'Devis',
+  'quotes.versions': 'Versions',
+  'quotes.isBudget': 'Acceptée et figée : cette version est le budget du projet.',
+  'quotes.wasBudget':
+    'Acceptée auparavant ; une version acceptée plus récente est maintenant le budget.',
+  'quotes.inReviewHint':
+    'Envoyée pour examen. Imprimez l’exemplaire du client, puis notez si le client l’a acceptée.',
+  'quotes.rejectedHint': 'Refusée par le client. Modifiez-la pour préparer une nouvelle version.',
+  'quotes.draftHint': 'Brouillon : seul un brouillon peut être modifié.',
+  'quotes.editTitle': 'Lignes',
+  'quotes.line': 'Ligne {number}',
+  'quotes.kind': 'Type',
+  'quotes.kind.labour': 'Main-d’œuvre',
+  'quotes.kind.material': 'Matériau',
+  'quotes.kind.machine': 'Machine',
+  'quotes.kind.other': 'Autre',
+  'quotes.description': 'Description',
+  'quotes.quantity': 'Quantité',
+  'quotes.unit': 'Unité',
+  'quotes.unit.hour': 'heures',
+  'quotes.unit.day': 'jours',
+  'quotes.unit.lump-sum': 'forfait',
+  'quotes.unitPrice': 'Prix unitaire (€)',
+  'quotes.unitCost': 'Votre coût unitaire (€)',
+  'quotes.taxCode': 'Code de taxe',
+  'quotes.amount': 'Montant',
+  'quotes.lineAmount': 'Montant de la ligne : {amount} hors taxes',
+  'quotes.lineIncomplete': 'Complétez la description, la quantité, le prix et le code de taxe.',
+  'quotes.lineInvalid':
+    'La ligne {number} est incomplète : vérifiez sa description, sa quantité, ses prix et son code de taxe.',
+  'quotes.removeLine': 'Supprimer la ligne',
+  'quotes.removeLineOne': 'Supprimer la ligne {number}',
+  'quotes.addLine': 'Ajouter une ligne',
+  'quotes.send': 'Envoyer pour examen',
+  'quotes.unsaved': 'Modifications non enregistrées : enregistrez avant d’envoyer.',
+  'quotes.linesTitle': 'Lignes',
+  'quotes.accept': 'Le client a accepté',
+  'quotes.reject': 'Le client a refusé',
+  'quotes.amend': 'Modifier en une nouvelle version',
+  'quotes.confirmAccept':
+    'Noter que le client a accepté cette version ? Elle est alors figée et devient le budget du projet.',
+  'quotes.totalsTitle': 'Totaux',
+  'quotes.net': 'Total hors taxes',
+  'quotes.taxOn': '{label} ({rate}) sur {base}',
+  'quotes.taxTotal': 'Taxe',
+  'quotes.gross': 'Total taxes comprises',
+  'quotes.cost': 'Votre coût estimé',
+  'quotes.margin': 'Marge attendue hors taxes',
+  'quotes.costUnknown': 'inconnu : une ligne n’a pas de coût',
+  'quotes.roundingRule':
+    'Chaque ligne est arrondie au centime ; la taxe est calculée une fois par code de taxe sur la somme de ses lignes. Le serveur vérifie à nouveau chaque montant.',
+  'quotes.costsPrivate':
+    'Les coûts et marges ne sont visibles que par les administrateurs, jamais sur l’exemplaire du client.',
+  'quotes.copyTitle': 'Devis',
+  'quotes.print': 'Imprimer l’exemplaire du client',
+  'quotes.saved': 'Brouillon enregistré.',
+  'quotes.moved.in-review': 'Envoyée pour examen.',
+  'quotes.moved.accepted': 'Acceptée : cette version est maintenant le budget du projet.',
+  'quotes.moved.rejected': 'Notée comme refusée.',
+  'quotes.amended':
+    'Nouveau brouillon créé à partir de cette version. La version précédente reste inchangée.',
+  'quotes.error.stale': 'Quelqu’un a modifié ce devis entre-temps. Il a été relu.',
+  'quotes.error.open': 'Une autre version est encore ouverte. Terminez-la d’abord.',
+  'quotes.error.noLines': 'Enregistrez au moins une ligne avant d’envoyer.',
+  'quotes.error.invalid': 'Un champ n’est pas valide. Vérifiez les lignes et réessayez.',
   'signature.title': 'Signature du client',
   'signature.ask': 'Faire signer le client',
   'signature.signedBy': 'Signé par {name}',
@@ -1269,6 +1447,14 @@ export const pagesFr: PageMessages = {
   'workers.eraseConfirm': 'Effacer définitivement',
   'workers.erased': 'Effacé',
   'workers.eraseDone': 'Effacé. La fiche s’appelle maintenant {label}.',
+  'workers.category': 'Ouvrier',
+  'workers.categoryFor': 'Ouvrier : {name}',
+  'workers.category.unknown': 'Non indiqué',
+  'workers.category.manual': 'Ouvrier (surtout travail manuel)',
+  'workers.category.other': 'Autre personnel',
+  'workers.categoryHint':
+    'Ouvrier ou non, par engagement : les remarques CP 124 (compteurs de l’arrêté 213, le recyclage sécurité, le chômage économique) s’affichent pour un ouvrier lorsque l’entreprise a indiqué la commission paritaire 124, disent « si ce travailleur relève de la CP 124 » tant que l’un des deux n’est pas indiqué, et ne s’affichent pas pour l’autre personnel. Donnée de votre entreprise ; Flie ne la vérifie pas, ne bloque rien et le travailleur ne la voit pas.',
+  'workers.categorySaved': 'Enregistré pour {name}.',
   'workers.eraseBlocked': 'Cette personne ne peut pas encore être effacée :',
   'workers.eraseMismatch': 'Le nom saisi ne correspond pas.',
   'erase.blocker.active-member':
@@ -2105,6 +2291,80 @@ export const pagesFr: PageMessages = {
   'crewMessages.send': 'Envoyer à l’équipe',
   'crewMessages.sentNotice': 'Envoyé à {count} personnes.',
   'crewMessages.error.no-crew': 'Personne d’autre n’est affecté à ce chantier ce jour-là.',
+  // Ground works and utility plans (BC27, ADR 0066).
+  'groundWorks.title': 'Terrassements et plans des impétrants',
+  'groundWorks.back': 'Retour',
+  'groundWorks.offline':
+    'Pas de connexion : vous voyez ce que ce téléphone a vu en dernier. Ce que vous enregistrez maintenant est envoyé dès le retour de la connexion.',
+  'groundWorks.recordTitle': 'Terrassements mécaniques',
+  'groundWorks.recordHint':
+    'Saisi par le bureau à partir de la demande de plans (KLIP en Flandre). Flie ne consulte aucun service de plans, ne garde aucun plan et ne décide pas si le travail peut commencer.',
+  'groundWorks.flagged': 'Ce bon comprend des terrassements mécaniques',
+  'groundWorks.reference': 'Référence de la demande de plans',
+  'groundWorks.requestedOn': 'Plans demandés le',
+  'groundWorks.plansReceivedOn': 'Plans reçus le',
+  'groundWorks.notRecorded': 'Non indiqué',
+  'groundWorks.save': 'Enregistrer',
+  'groundWorks.saved': 'Enregistré.',
+  'groundWorks.updated': 'Dernière modification par {name} le {date}.',
+  'groundWorks.findingsTitle': 'Câbles et conduites imprévus',
+  'groundWorks.findingsHint':
+    "Enregistrez un câble ou une conduite absent des plans, ou pas à l'endroit indiqué. Il reste sur ce téléphone et est envoyé dès qu'il y a une connexion.",
+  'groundWorks.noFindings': "Rien n'est enregistré pour ce bon.",
+  'groundWorks.newFinding': 'Enregistrer un câble ou une conduite',
+  'groundWorks.installation': 'Ce qui a été trouvé',
+  'groundWorks.installation.electricity': 'Câble électrique',
+  'groundWorks.installation.gas': 'Conduite de gaz',
+  'groundWorks.installation.water': "Conduite d'eau",
+  'groundWorks.installation.sewer': 'Égout',
+  'groundWorks.installation.telecom': 'Câble de télécommunication',
+  'groundWorks.installation.other': 'Autre câble ou conduite',
+  'groundWorks.installation.unknown': 'Inconnu',
+  'groundWorks.situation': 'Par rapport aux plans',
+  'groundWorks.situation.not-on-plan': 'Absent des plans',
+  'groundWorks.situation.elsewhere': "Pas à l'endroit indiqué sur les plans",
+  'groundWorks.elsewhereBy': "À {cm} cm de l'endroit indiqué sur les plans",
+  'groundWorks.offset': 'Écart par rapport aux plans (cm, si mesuré)',
+  'groundWorks.damagedField': 'Il a été endommagé',
+  'groundWorks.damaged': 'Endommagé',
+  'groundWorks.note': 'Remarque (facultatif)',
+  'groundWorks.withPhoto': 'Ajouter une photo',
+  'groundWorks.photoChosen': 'Photo ajoutée',
+  'groundWorks.recordFinding': 'Enregistrer',
+  'groundWorks.recordedNotice': "Enregistré. Il est envoyé dès qu'il y a une connexion.",
+  'groundWorks.recorded': 'Enregistré par {name}, {date}',
+  'groundWorks.waiting': "En attente d'envoi",
+  'groundWorks.photoAlt': 'Photo {n} du constat {finding}',
+  'groundWorks.notTold': "Personne n'est encore indiqué comme prévenu",
+  'groundWorks.told': '{whom} prévenu le {date} (enregistré par {name})',
+  'groundWorks.recordTold': 'Indiquer qui nous avons prévenu',
+  'groundWorks.correctTold': 'Corriger qui nous avons prévenu',
+  'groundWorks.toldWhom': 'Organisation prévenue',
+  'groundWorks.toldWhomHint':
+    "Le gestionnaire de réseau ou le service, par exemple sa ligne de dépannage. Pas le nom d'une personne.",
+  'groundWorks.toldAt': 'Prévenu le',
+  'groundWorks.toldSaved': 'Enregistré qui le bureau a prévenu.',
+  'groundWorks.notSent': "Un constat n'a pas été envoyé : {reason}",
+  'groundWorks.workerLink': 'Câble ou conduite imprévu ?',
+  'groundWorks.siteLink': 'Terrassements et plans des impétrants',
+  'groundWorks.siteLinkMarked': 'Terrassements mécaniques',
+  'groundWorks.openFindings': '{count} non signalé(s)',
+  'groundWorks.error.stale-version':
+    "Quelqu'un a modifié ceci entre-temps. La page montre maintenant la dernière version.",
+  'groundWorks.error.mutation-reused':
+    'Ceci a déjà été envoyé avec un autre contenu. Supprimez-le et enregistrez-le à nouveau.',
+  'groundWorks.error.too-many-findings': 'Ce bon a déjà 50 constats.',
+  'groundWorks.error.too-many-photos': 'Un constat peut avoir au plus 6 photos.',
+  'groundWorks.error.future':
+    "Ce jour ou cette heure est encore à venir. Enregistrez ce qui s'est passé.",
+  'groundWorks.error.before-request':
+    "Les plans ne peuvent pas être reçus avant d'avoir été demandés.",
+  'groundWorks.walloon':
+    'Wallonie : la personne qui exécute les travaux en avise, au plus tard dans les 24 heures, le maître de l’ouvrage, le coordinateur-pilote et le bénéficiaire de l’autorisation d’exécution de chantier lorsqu’elle découvre une installation non renseignée sur les documents ou absente de l’endroit indiqué (décret du 30 avril 2009, art. 34, § 1er, en vigueur depuis le 1er avril 2018). S’applique aux chantiers sous, sur ou au-dessus des voiries ou des cours d’eau. Non validé par un spécialiste.',
+  'groundWorks.receivedAt':
+    'Flie a reçu ce constat le {date}. Les 24 heures courent à partir de la découverte, que Flie ne connaît pas.',
+  'groundWorks.early':
+    'Demande faite plus de 40 jours ouvrables avant le jour prévu ; le décret KLIP demande d’introduire la demande au plus tôt 40 jours ouvrables à l’avance (art. 8). Non validé par un spécialiste.',
   'snags.title': 'Réserves',
   'snags.titleFor': 'Réserves sur {site}',
   'snags.cardTitle': 'Réserves',
@@ -2543,6 +2803,11 @@ export const pagesFr: PageMessages = {
   'ready.noClaim':
     'Flie vérifie uniquement ce qui est renseigné ici. Il ne vérifie rien auprès d’un service public et ne dit jamais qu’une déclaration, une déclaration Limosa ou une Dimona existe. La nécessité d’une déclaration de travaux figure sur la page Obligations ; ce contrôle ne la liste pas encore.',
   'ready.openSite': 'Ouvrir le chantier',
+  'ready.openGroundWorks': 'Ouvrir les terrassements',
+  'ready.code.ground-plans-missing':
+    'Terrassements prévus sur {site}, aucun plan enregistré comme reçu. En Flandre, les terrassements ne peuvent commencer qu’après la réception des plans KLIP (décret KLIP, art. 11, § 2, en vigueur au moins depuis le 1er janvier 2016). Les travaux manuels et la force majeure ne demandent pas de demande de plans (art. 8) ; Flie n’en décide pas. Non validé par un spécialiste.',
+  'ready.code.ground-region-unknown':
+    'Terrassements prévus sur {site} ; la région du chantier n’est pas enregistrée. En Flandre, les terrassements ne commencent qu’après la réception des plans KLIP (décret KLIP, art. 11, § 2). Non validé par un spécialiste.',
   'ready.openWorkers': 'Ouvrir Ouvriers',
   'ready.openDossier': 'Ouvrir le dossier',
   // A supervisor's check and the Overview's count (BC11, ADR 0032 amendment).
@@ -2762,6 +3027,56 @@ export const pagesFr: PageMessages = {
   // Sites outside Belgium (BC28, ADR 0048).
   'ready.code.a1-abroad':
     'planifié sur un chantier hors de Belgique ({country}), sans certificat A1 délivré par la Belgique renseigné comme valable ce jour-là. Demandez à votre secrétariat social ou à votre conseiller s’il en faut un, et renseignez-le dans le dossier avec la Belgique comme pays de délivrance.',
+  'ready.code.welcome-missing':
+    'nouveau travailleur : accueil non enregistré. Indiquez ci-dessous qui l’accompagne et que les informations et instructions ont été données. Le planning et l’enregistrement du temps continuent sans cela.',
+  'ready.code.sheet-unknown':
+    'intérimaire : aucune fiche de poste de travail renseignée, et l’application de la surveillance de santé au poste n’est pas renseignée. L’utilisateur établit une fiche pour l’intérimaire occupé à un poste ou une fonction soumis à une surveillance de santé obligatoire (code, art. X.2-3, § 2) ; les postes concernés découlent de votre analyse des risques. Demandez à l’agence ou à votre conseiller en prévention, puis renseignez la fiche ci-dessous ; Flie ne le décide pas.',
+  'ready.code.sheet-due':
+    'intérimaire : la surveillance de santé s’applique au poste et aucun numéro de fiche de poste de travail n’est enregistré. L’utilisateur établit la fiche avant le début du travail (Code, art. X.2-3, § 2) ; enregistrez son numéro ci-dessous. La planification et l’enregistrement du temps continuent sans elle.',
+  'ready.code.health-surveillance-unknown':
+    'intérimaire : l’application de la surveillance de santé est renseignée comme inconnue. Demandez à l’agence ou à votre conseiller en prévention ; Flie ne le décide pas.',
+  'welcome.title': 'Accueil des nouveaux travailleurs',
+  'welcome.hint':
+    'Pour un engagement commencé dans les 30 derniers jours. Le code du bien-être au travail demande à l’employeur d’accueillir un nouveau travailleur, de désigner un collègue expérimenté pour l’accompagner et de donner les informations et instructions. Simple conseil : rien n’est bloqué.',
+  'welcome.for': 'Accueil de {name}',
+  'welcome.recorded': 'Accueilli le {date}, organisé par {organiser}, accompagné par {colleague}.',
+  'welcome.colleagueGone': 'un ancien travailleur',
+  'welcome.print': 'Imprimer la déclaration',
+  'welcome.withdraw': 'Retirer',
+  'welcome.confirmWithdraw':
+    'Retirer l’accueil enregistré pour {name} ? Faites-le uniquement pour un accueil enregistré par erreur.',
+  'welcome.statementTitle': 'Accueil d’un nouveau travailleur',
+  'welcome.statementBody':
+    '{organiser} a organisé l’accueil de {name} le {date}. {colleague}, travailleur expérimenté, a été désigné pour l’accompagner. Les informations et instructions ont été données.',
+  'welcome.statementStart': 'Premier jour de l’engagement : {date}.',
+  'welcome.statementSheet':
+    'Fiche de poste de travail n° {number} du {date}. Surveillance de santé applicable : {health}.',
+  'welcome.statementRecorded': 'Enregistré dans Flie le {date}.',
+  'welcome.statementSign': 'Signature de {organiser} :',
+  'welcome.statementModel':
+    'Établi à partir de ce qui est enregistré dans Flie ; ce n’est pas le modèle du SPF ETCS. Une entreprise qui n’utilise pas le modèle est responsable de la conformité à son contenu (code du bien-être au travail, art. I.1-5, § 2). Qu’une déclaration électronique sous le nom de l’organisateur suffise n’a pas été confirmé.',
+  'welcome.missing': 'Accueil non enregistré.',
+  'welcome.colleague': 'Collègue expérimenté qui l’accompagne',
+  'welcome.pick': 'Choisissez un collègue',
+  'welcome.day': 'Jour de l’accueil',
+  'welcome.given': 'Les informations et instructions ont été données',
+  'welcome.organiserHint':
+    'Vous êtes enregistré comme organisateur, et la déclaration porte votre nom.',
+  'welcome.save': 'Enregistrer l’accueil',
+  'welcome.sheetHint':
+    'Intérimaire : renseignez le numéro et la date de la fiche de poste de travail, jamais son contenu. Une fiche est due pour un poste ou une fonction soumis à une surveillance de santé obligatoire (code, art. X.2-3, § 2) ; sa forme est libre (art. X.2-5, § 1). La fiche, ou un registre avec son numéro, peut servir de document d’accueil.',
+  'welcome.sheetNumber': 'Numéro de la fiche de poste de travail (si une fiche est due)',
+  'welcome.sheetDate': 'Date de la fiche',
+  'welcome.health': 'Surveillance de santé applicable',
+  'welcome.health.unknown': 'Inconnu',
+  'welcome.health.yes': 'Oui',
+  'welcome.health.no': 'Non',
+  'welcome.saveSheet': 'Enregistrer la fiche',
+  'welcome.exists': 'Un accueil est déjà enregistré pour cet engagement. Rouvrez le contrôle.',
+  'welcome.colleagueInactive': 'Ce collègue n’est plus actif. Choisissez-en un autre.',
+  'welcome.erased': 'Les données de ce travailleur ont été effacées.',
+  'welcome.stale': 'Quelqu’un a modifié ceci entre-temps. Rouvrez le contrôle et réessayez.',
+  'welcome.notAgency': 'Cet engagement n’est pas auprès d’une agence d’intérim.',
   'ready.abroad':
     'Hors de Belgique : {names}. Les obligations de Flie sont écrites pour des chantiers en Belgique ; aucune n’est donc affichée pour ces chantiers, et Flie ne contrôle aucune règle du pays où le travail est effectué.',
   // Expense receipts by photo (BC14, ADR 0037).
@@ -3053,7 +3368,7 @@ export const pagesFr: PageMessages = {
   'choices.archive.on':
     'Oui : conserver les fichiers de factures dans Flie pendant la durée TVA de sept ans',
   'choices.archive.onNote':
-    'Les tickets de frais approuvés sont alors conservés jusqu’au 31 décembre de la septième année qui suit la plus tardive de l’année de leur paiement et de l’année de leur envoi, car le Code TVA compte à partir de la date de la facture, que Flie n’enregistre pas. Ils gardent l’empreinte SHA-256 prise à l’envoi ; ni la conservation automatique ni l’effacement d’une personne ne les supprime plus tôt. Gardez aussi les originaux papier : la photo d’une facture papier dans Flie n’est pas présumée être une copie fidèle ; gardez le papier. C’est la durée TVA. Si votre exercice comptable ne correspond pas à l’année civile, ou si un ticket concerne un bâtiment sur lequel l’entreprise a déduit la TVA, la durée légale est plus longue : gardez-les dans votre propre comptabilité. Une facture reçue en PDF ou en XML peut être conservée sous forme électronique (Code TVA art. 60 § 6).',
+    'Les factures et notes de crédit émises dans Flie sont alors marquées comme conservées jusqu’au 31 décembre de la septième année qui suit l’année de leur émission ; Flie ne supprime de toute façon aucune facture émise. Les tickets de frais approuvés sont alors conservés jusqu’au 31 décembre de la septième année qui suit la plus tardive de l’année de leur paiement et de l’année de leur envoi, car le Code TVA compte à partir de la date de la facture, que Flie n’enregistre pas. Ils gardent l’empreinte SHA-256 prise à l’envoi ; ni la conservation automatique ni l’effacement d’une personne ne les supprime plus tôt. Gardez aussi les originaux papier : la photo d’une facture papier dans Flie n’est pas présumée être une copie fidèle ; gardez le papier. C’est la durée TVA. Si votre exercice comptable ne correspond pas à l’année civile, ou si un ticket concerne un bâtiment sur lequel l’entreprise a déduit la TVA, la durée légale est plus longue : gardez-les dans votre propre comptabilité. Une facture reçue en PDF ou en XML peut être conservée sous forme électronique (Code TVA art. 60 § 6).',
   'choices.archive.offNote':
     'Désactiver ce choix plus tard ne supprime rien de ce qui est déjà conservé ; cela cesse seulement de prolonger la conservation des nouveaux fichiers.',
   'choices.archive.who': 'Votre comptable.',
@@ -3237,4 +3552,402 @@ export const pagesFr: PageMessages = {
     'Quelqu’un a modifié la note de ce jour entre-temps. Rouvrez le jour pour la voir.',
   'diary.error.window':
     'Une note ne peut être écrite que pour aujourd’hui et les six jours précédents.',
+  // Invoices to customers (B3, ADR 0068).
+  'invoices.title': 'Factures',
+  'invoices.hint':
+    'Préparez des factures et des notes de crédit pour vos clients à partir des heures approuvées, du matériel enregistré, des bons de travail acceptés et de l’avancement sur la valeur du contrat. Flie les imprime et exporte un CSV pour votre comptabilité ; il n’envoie rien.',
+  'invoices.list': 'Factures et notes de crédit',
+  'invoices.none': 'Pas encore de factures.',
+  'invoices.new': 'Nouvelle facture',
+  'invoices.setupFirst':
+    'Ajoutez ci-dessous vos coordonnées de vendeur et au moins un code TVA avant d’émettre une facture.',
+  'invoices.project': 'Projet',
+  'invoices.customer': 'Client',
+  'invoices.address': 'Adresse',
+  'invoices.customerVat': 'Numéro de TVA du client (le cas échéant)',
+  'invoices.term': 'Délai de paiement en jours',
+  'invoices.create': 'Commencer le brouillon',
+  'invoices.seller': 'Vos coordonnées sur les factures',
+  'invoices.sellerHint':
+    'Copiées sur chaque facture lors de son émission ; une modification ultérieure ne change pas les factures émises.',
+  'invoices.sellerName': 'Nom de l’entreprise',
+  'invoices.sellerVat': 'Votre numéro de TVA',
+  'invoices.sellerBank': 'Compte bancaire pour le paiement',
+  'invoices.saveSeller': 'Enregistrer vos coordonnées',
+  'invoices.taxCodes': 'Codes TVA',
+  'invoices.taxHint':
+    'Vos propres codes et taux, tels que votre comptable les indique. Flie ne fournit aucun taux ni aucune mention légale. Une ligne garde le taux avec lequel elle a été ajoutée.',
+  'invoices.noTaxCodes': 'Pas encore de codes TVA.',
+  'invoices.taxLabel': 'Libellé',
+  'invoices.taxRate': 'Taux en %',
+  'invoices.taxNote': 'Mention à imprimer (facultatif)',
+  'invoices.addTax': 'Ajouter le code TVA',
+  'invoices.taxOff': 'Désactiver',
+  'invoices.taxOn': '{label} ({rate}) sur {net}',
+  'invoices.taxOffFor': 'Désactiver {label}',
+  'invoices.taxOnFor': 'Activer {label}',
+  'invoices.rateWrong': 'Saisissez le taux comme un nombre de 0 à 100, par exemple 21 ou 6.',
+  'invoices.notSent':
+    'Flie n’envoie pas de factures et ne dit pas si une facture respecte les règles applicables à votre client. Demandez à votre comptable comment elle doit lui parvenir.',
+  'invoices.invoice': 'Facture',
+  'invoices.creditNote': 'Note de crédit',
+  'invoices.state.draft': 'brouillon',
+  'invoices.draftHeading': '{kind} (brouillon, pas encore de numéro)',
+  'invoices.back': 'Toutes les factures',
+  'invoices.issue': 'Émettre avec le numéro suivant',
+  'invoices.discard': 'Supprimer le brouillon',
+  'invoices.correct': 'Corriger par une note de crédit',
+  'invoices.print': 'Imprimer',
+  'invoices.csv': 'Télécharger le CSV pour la comptabilité',
+  'invoices.adviceTitle': 'À vérifier avec votre comptable',
+  'invoices.advice.seller-vat-number': 'Votre numéro de TVA n’est pas renseigné.',
+  'invoices.advice.seller-address': 'Votre adresse n’est pas renseignée.',
+  'invoices.advice.customer-address': 'L’adresse du client est vide.',
+  'invoices.advice.no-due-date':
+    'Il n’y a pas de délai de paiement, donc aucune échéance n’est imprimée.',
+  'invoices.advice.zero-rate-without-statement':
+    'Une ligne a un code TVA à 0 % sans mention à imprimer, comme la raison pour laquelle aucune TVA n’est facturée.',
+  'invoices.creditNotes': 'Notes de crédit pour cette facture :',
+  'invoices.lines': 'Lignes',
+  'invoices.noLines': 'Pas encore de lignes.',
+  'invoices.remove': 'Retirer',
+  'invoices.removeLine': 'Retirer {line}',
+  'invoices.creditWhich': 'Lignes de la facture à créditer',
+  'invoices.creditedOn': 'créditée sur {number}',
+  'invoices.creditLine': 'Créditer cette ligne',
+  'invoices.creditLineFor': 'Créditer {line}',
+  'invoices.addLine': 'Ajouter une ligne',
+  'invoices.lineKind': 'Que facturer',
+  'invoices.kind.labour': 'Heures approuvées',
+  'invoices.kind.material': 'Matériel enregistré',
+  'invoices.kind.fixed': 'Prix forfaitaire',
+  'invoices.kind.progress': 'Avancement sur le contrat',
+  'invoices.kind.other': 'Autre ligne',
+  'invoices.week': 'Ouvrier et semaine',
+  'invoices.unbilled': '{hours} non facturées',
+  'invoices.noWeeks': 'Aucune semaine approuvée avec des heures restant à facturer sur ce projet.',
+  'invoices.hours': 'Heures à facturer',
+  'invoices.hoursHint':
+    'Par exemple 7,5 ou 7:30. Vide facture toutes les heures non encore facturées.',
+  'invoices.booking': 'Matériel',
+  'invoices.noMaterials': 'Plus de matériel enregistré à facturer sur ce projet.',
+  'invoices.share': 'Part de la valeur du contrat',
+  'invoices.shareHint': 'Un pourcentage comme 30 % ou un montant en euros.',
+  'invoices.contractLeft':
+    'Valeur du contrat {total} ; réclamé jusqu’ici {claimed} ; reste {left}.',
+  'invoices.noContractValue':
+    'Ce projet n’a pas encore de valeur de contrat. Indiquez-la d’abord sur la page du projet.',
+  'invoices.order': 'Bon de travail accepté (facultatif)',
+  'invoices.noOrder': 'Aucun',
+  'invoices.signed': 'signé par le client',
+  'invoices.quantity': 'Quantité',
+  'invoices.unit': 'Unité',
+  'invoices.description': 'Description',
+  'invoices.hourlyRate': 'Taux horaire en euros',
+  'invoices.unitPrice': 'Prix unitaire en euros',
+  'invoices.tax': 'TVA',
+  'invoices.add': 'Ajouter la ligne',
+  'invoices.customerDetails': 'Client et conditions',
+  'invoices.reference': 'Référence du client (facultatif)',
+  'invoices.note': 'Remarque sur la facture (facultatif)',
+  'invoices.saveDetails': 'Enregistrer',
+  'invoices.taxNeeded': 'Choisissez un code TVA. Ajoutez-en d’abord un sur la page des factures.',
+  'invoices.priceWrong': 'Saisissez le prix en euros, par exemple 45 ou 45,50.',
+  'invoices.weekNeeded': 'Choisissez un ouvrier et une semaine.',
+  'invoices.hoursWrong': 'Saisissez les heures comme 7,5 ou 7:30.',
+  'invoices.bookingNeeded': 'Choisissez le matériel à facturer.',
+  'invoices.descriptionNeeded': 'Saisissez une description.',
+  'invoices.shareWrong': 'Saisissez un pourcentage comme 30 % ou un montant en euros.',
+  'invoices.quantityWrong':
+    'Saisissez une quantité supérieure à zéro, avec trois décimales au plus.',
+  'invoices.labourOf': 'Main-d’œuvre, semaine du {date}',
+  'invoices.progressOf': 'État d’avancement : {share}',
+  'invoices.confirmIssue':
+    'Émettre cette facture ? Elle reçoit le numéro suivant et ne peut plus être modifiée ; seule une note de crédit la corrige.',
+  'invoices.confirmDiscard': 'Supprimer ce brouillon ? Ses lignes redeviennent facturables.',
+  'invoices.issued': 'Émise. Flie ne l’a envoyée à personne.',
+  'invoices.correctsInvoice': 'Corrige la facture {number}.',
+  'invoices.earlierDocuments': 'Factures antérieures pour ce contrat : {numbers}.',
+  'invoices.archiveUntil': 'Conservée dans Flie comme archive de vos factures jusqu’au {date}.',
+  'invoices.archiveOff':
+    'Flie n’est pas votre archive de factures (Paramètres → Choix de l’entreprise). Conservez aussi cette facture dans votre propre archive.',
+  'invoices.from': 'De',
+  'invoices.to': 'À',
+  'invoices.vatNumber': 'TVA {number}',
+  'invoices.issuedOn': 'Émise le {date}',
+  'invoices.notIssued': 'Non émise',
+  'invoices.dueOn': 'À payer pour le {date}',
+  'invoices.termDays': 'Délai de paiement : {days} jours',
+  'invoices.projectIs': 'Projet : {project}',
+  'invoices.yourReference': 'Votre référence : {reference}',
+  'invoices.net': 'Net',
+  'invoices.totals': 'Totaux',
+  'invoices.totalNet': 'Total hors TVA',
+  'invoices.totalTax': 'TVA',
+  'invoices.totalGross': 'Total TVA comprise',
+  'invoices.progressSummary': 'Avancement sur le contrat',
+  'invoices.contractValue': 'Valeur du contrat',
+  'invoices.claimedBefore': 'Réclamé sur des factures antérieures',
+  'invoices.claimedNow': 'Réclamé sur cette facture',
+  'invoices.claimedLeft': 'Reste à réclamer',
+  'invoices.payTo': 'Veuillez payer sur le compte {account}.',
+  'invoices.unit.hour': 'h',
+  'invoices.unit.lump-sum': 'forfait',
+  'invoices.refused.already-billed':
+    'Cela figure déjà sur une autre facture qu’aucune note de crédit n’a corrigée.',
+  'invoices.refused.already-credited': 'Cette ligne figure déjà sur une note de crédit.',
+  'invoices.refused.over-cap':
+    'C’est plus que ce qui reste à facturer : des heures approuvées ou la valeur du contrat seraient facturées deux fois.',
+  'invoices.refused.week-not-approved':
+    'Cette semaine n’est plus approuvée. Approuvez-la d’abord à nouveau dans Heures.',
+  'invoices.refused.reversed': 'Cet enregistrement a été annulé, il n’y a donc rien à facturer.',
+  'invoices.refused.order-not-accepted': 'Seul un bon de travail accepté peut être facturé.',
+  'invoices.refused.no-contract-value': 'Ce projet n’a pas encore de valeur de contrat.',
+  'invoices.refused.tax-code-inactive': 'Ce code TVA est désactivé.',
+  'invoices.refused.stale-version':
+    'Quelqu’un a modifié ceci entre-temps. La page affiche maintenant la dernière version.',
+  'invoices.refused.issued':
+    'Cette facture est émise et ne peut plus être modifiée. Corrigez-la par une note de crédit.',
+  'invoices.refused.no-lines': 'Ajoutez d’abord au moins une ligne.',
+  'invoices.refused.seller-missing': 'Renseignez d’abord vos coordonnées sur la page des factures.',
+  'invoices.refused.too-many-lines': 'Une facture contient au plus 200 lignes.',
+  'invoices.refused.mutation-reused':
+    'Ceci a déjà été envoyé avec d’autres données. Rechargez la page et réessayez.',
+  'invoices.refused.no-change': 'Rien n’a changé.',
+  'plan.economicUnemploymentLink':
+    'Chômage économique : jours de préavis, limites et l’avis à imprimer',
+  'economic.back': 'Planning',
+  'economic.title': 'Chômage économique (CP 124)',
+  'economic.intro':
+    'Pour suspendre le travail pour raisons économiques : le dernier jour pour avertir, les limites, la communication mensuelle à l’ONEM et un avis à imprimer. Calculé sur cet appareil à partir de ce que vous saisissez ; Flie n’envoie rien à l’ONEM et n’en garde rien quand vous quittez la page. Simple conseil, pas un avis juridique : vérifiez-le avec votre secrétariat social.',
+  'economic.planTitle': 'La suspension prévue',
+  'economic.regime': 'Type de suspension',
+  'economic.full': 'Suspension complète (aucun travail)',
+  'economic.partial': 'Travail à temps réduit (certains jours sans travail)',
+  'economic.start': 'Premier jour sans travail',
+  'economic.end': 'Dernier jour de la période',
+  'economic.endBeforeStart': 'Le dernier jour précède le premier jour.',
+  'economic.patternTitle': 'Jours sans travail',
+  'economic.patternWeekdays': 'Les mêmes jours chaque semaine',
+  'economic.patternDates': 'Jours choisis un par un',
+  'economic.weekdaysOut': 'Jours de la semaine sans travail',
+  'economic.pickDay': 'Jour sans travail',
+  'economic.addDay': 'Ajouter le jour',
+  'economic.removeDay': 'Retirer {date}',
+  'economic.remove': 'Retirer',
+  'economic.form': 'Comment les ouvriers sont avertis',
+  'economic.formPosting': 'Un avis affiché : tous les ouvriers de l’entreprise ou d’un chantier',
+  'economic.formLetter': 'Un écrit à chaque ouvrier (par la poste à celui qui est absent)',
+  'economic.place': 'Adresse de l’entreprise ou du chantier sur l’avis affiché (facultatif)',
+  'economic.noticeTitle': 'Avertissement aux ouvriers',
+  'economic.count.rva-e21': 'Dernier jour pour avertir, calcul de l’ONEM',
+  'economic.count.weekdays': 'Dernier jour pour avertir, calcul du lundi au vendredi',
+  'economic.count.rva-e21Source':
+    'Quatre jours ouvrables, le jour de l’avertissement compris, le samedi ouvrable et le dimanche non : feuille info E21 de l’ONEM, une indication, pas la loi.',
+  'economic.count.weekdaysSource':
+    'Quatre jours ouvrables du lundi au vendredi, le jour de l’avertissement compris : la lecture la plus stricte.',
+  'economic.passed':
+    'Le jour pour avertir est passé pour ce premier jour. Un avertissement donné aujourd’hui permet de commencer la suspension au plus tôt le {date}. Rien n’est refusé.',
+  'economic.countUnknown':
+    'L’arrêté royal du 30 juillet 2010 demande un avertissement « ten laatste vier werkdagen op voorhand » et aucun texte de loi ne dit quels jours sont ouvrables. Flie ne sait donc pas quel calcul s’applique, et votre entreprise n’a pas enregistré le sien. Un avertissement au plus tard le {date} respecte les deux calculs.',
+  'economic.skipped': 'Jours de congé non comptés comme jours ouvrables : {days}.',
+  'economic.daysOffNote':
+    'Les jours fériés et les jours de congé de l’entreprise ne comptent comme jours ouvrables dans aucun des deux calculs : la feuille info ne dit pas comment ils comptent, et les écarter ne donne jamais un jour plus tardif.',
+  'economic.chooseCount':
+    'Enregistrer le calcul de votre entreprise dans les choix de l’entreprise',
+  'economic.partialNotice': 'Dernier jour pour avertir : {date}',
+  'economic.practical': 'En pratique, le jour ouvrable précédent : {date}.',
+  'economic.partialSource':
+    'Au moins sept jours calendrier avant, le jour de l’avertissement et le premier jour de chômage non compris (arrêté royal du 30 juillet 2010, art. 2 ; feuille info E21).',
+  'economic.rvaTitle': 'La communication préalable à l’ONEM',
+  'economic.rvaPrior':
+    'Envoyez-la le jour même de l’avertissement (loi sur les contrats de travail, art. 51, § 1 ; feuille info E21 : dans le même délai que l’avertissement), donc au plus tard le {date}. Flie n’envoie rien.',
+  'economic.council':
+    'Le même jour, communiquez les raisons économiques au conseil d’entreprise ou, à défaut, à la délégation syndicale (feuille info E21).',
+  'economic.limitsTitle': 'Limites',
+  'economic.fullDays': 'La période dure {days} jours calendrier.',
+  'economic.fullOver':
+    'Au-delà de la limite de quatre semaines à partir du {date} (le 29e jour). La rémunération normale est due pour les jours après la limite.',
+  'economic.workingWeek':
+    'Une semaine complète de travail est nécessaire avant une nouvelle période : sept jours calendrier consécutifs (feuille info E21). Une nouvelle période peut commencer au plus tôt le {date}.',
+  'economic.fullSource':
+    'Quatre semaines au plus (arrêté royal du 30 juillet 2010, art. 3), comptées comme 28 jours calendrier (feuille info E21).',
+  'economic.class.light':
+    'Au moins trois jours de travail par semaine ou une semaine de travail sur deux : l’arrêté ne fixe aucun maximum. L’ONEM demande une date de fin, au plus douze mois plus tard (feuille info E21).',
+  'economic.class.heavy':
+    'Moins de trois jours de travail par semaine ou moins d’une semaine de travail sur deux : trois mois au plus.',
+  'economic.class.heavy-short':
+    'Moins d’une semaine de travail sur deux, avec une semaine travaillée de moins de deux jours : quatre semaines au plus.',
+  'economic.class.no-work':
+    'Chaque jour habituel de travail est sans travail : c’est une suspension complète, avec ses quatre jours d’avertissement et sa limite de quatre semaines.',
+  'economic.class.no-days': 'Aucun jour sans travail ne tombe dans la période.',
+  'economic.lastAllowed': 'Le régime peut durer jusqu’au {date}.',
+  'economic.partialOver':
+    'Au-delà de la limite à partir du {date}. La rémunération normale est due pour les jours après la limite.',
+  'economic.rvaTwelve':
+    'Au-delà des douze mois de l’ONEM à partir du {date} (feuille info E21, pratique de l’ONEM).',
+  'economic.partialLimitSource':
+    'Arrêté royal du 30 juillet 2010, art. 4. Flie suppose que les jours habituels de travail vont du lundi au vendredi.',
+  'economic.unknownReturn':
+    'Quelles absences valent reprise du travail pour la semaine de travail (arrêté royal du 3 mai 1999, cité par la feuille info E21) : non calculé ici.',
+  'economic.unknownHolidays':
+    'Jours fériés et fermetures dans la période : la feuille info E21 dit que d’autres suspensions ne prolongent pas la période et qu’une fermeture collective peut être exclue expressément de la communication ; tout le reste est inconnu.',
+  'economic.monthlyTitle': 'La communication mensuelle à l’ONEM',
+  'economic.monthlyIntro':
+    'Chaque mois civil, communiquez à l’ONEM le premier jour effectif sans travail ce jour-là ou le jour ouvrable suivant, ou au plus tôt le cinquième jour ouvrable avant (arrêté royal du 14 novembre 2011, art. 1ter, modifié en 2014). L’envoyer le premier jour même est à temps, quels que soient les jours qui comptent.',
+  'economic.monthlyLine': 'Premier jour {first} ; au plus tard {next} ; au plus tôt {earliest}.',
+  'economic.noDays': 'Aucun jour sans travail dans la période.',
+  'economic.monthlySource':
+    'Jours ouvrables comme la feuille info E21 les compte pour cette communication : tous les jours sauf les dimanches, jours fériés, jours de remplacement et jours de pont, donc le samedi compte ; Flie utilise les jours fériés et les jours de repos de l’entreprise du calendrier. L’application de l’ONEM accepte la communication dès le septième jour calendrier avant (feuille info E21).',
+  'economic.itemsTitle': 'Ce que contient la communication (art. 1ter)',
+  'economic.item1': 'L’employeur : nom, adresse et numéro d’entreprise.',
+  'economic.item2': 'L’ouvrier : nom, prénom et NISS.',
+  'economic.item3': 'Le premier jour sans travail de ce mois.',
+  'economic.item4':
+    'L’adresse complète du lieu où l’ouvrier aurait normalement travaillé ce jour-là.',
+  'economic.itemsNote':
+    'Flie ne remplit aucune de ces données et n’en garde aucune ; vous envoyez la communication vous-même ou par votre secrétariat social.',
+  'economic.moreTitle': 'À savoir aussi',
+  'economic.controlCard':
+    'Un ouvrier de la CP 124 tient la carte de contrôle électronique eC3.2, obligatoire depuis le 1er janvier 2025 (arrêté royal du 25 novembre 1991, art. 71 ; arrêtés du 9 juillet 2024). Le pointage dans Flie n’est pas la carte de contrôle.',
+  'economic.normalWage':
+    'Un avertissement ou une communication manquant ou tardif peut coûter la rémunération normale pendant sept jours, puis une rémunération plafonnée à la limite salariale des allocations de chômage (loi sur les contrats de travail, art. 51, § 7 ; arrêté royal du 3 mai 1999, art. 1). Flie n’affiche aucun montant.',
+  'economic.peopleTitle': 'L’avis à imprimer',
+  'economic.peopleIntro':
+    'L’avis nomme chaque ouvrier et ses jours sans travail (arrêté royal du 30 juillet 2010, art. 5 ; feuille info E21). Les noms restent sur cette page : imprimer n’envoie rien et Flie ne garde rien. Aucun NISS n’y figure.',
+  'economic.pickWorker': 'Ajouter un ouvrier',
+  'economic.pickWorkerNone': 'Choisissez un ouvrier',
+  'economic.typeName': 'Ou saisissez un nom et un prénom',
+  'economic.addPerson': 'Ajouter le nom',
+  'economic.otherDays': 'Jours pour {name}, s’ils diffèrent',
+  'economic.removePerson': 'Retirer {name}',
+  'economic.print': 'Imprimer l’avis',
+  'economic.printNote':
+    'Votre navigateur imprime la page ; enregistrez-la en PDF pour la garder. Le papier appartient à l’entreprise.',
+  'economic.printTitle':
+    'Avis de chômage économique, CP 124 (arrêté royal du 30 juillet 2010, art. 2)',
+  'economic.printPeriod': 'Du {from} au {to}.',
+  'economic.printPlace': 'Affiché à : {place}',
+  'economic.printName': 'Nom et prénom',
+  'economic.printDays': 'Jours sans travail',
+  'economic.printDayCount': '{count} jours : {days}',
+  'economic.printFooter': 'Préparé avec Flie ; vérifiez-le avec votre secrétariat social.',
+  'economic.enterDates':
+    'Saisissez le premier et le dernier jour pour voir les jours pour avertir et les limites.',
+  'economic.companyCount':
+    'Le calcul appliqué par votre entreprise : sa propre valeur, enregistrée le {when} par {name}, non validée par Flie.',
+  'economic.companyCountAdvice':
+    'Le calcul appliqué par votre entreprise : sa propre valeur, enregistrée le {when} par {name} sur l’avis de son {advice}, non validée par Flie.',
+  'econDays.title': 'Chômage économique par ouvrier (CP 124)',
+  'econDays.intro':
+    'Planifiez des jours « pas de travail, raisons économiques » pour un ouvrier et voyez, par ouvrier, les périodes face à leurs limites, les jours planifiés dans Flie par exercice de service et la liste de contrôle de la communication mensuelle à l’ONEM. Conseil seulement : rien n’est refusé. Les ouvriers ne voient que « pas de travail » sur leur planning. Flie n’envoie rien à l’ONEM.',
+  'econDays.noticeHelper': 'Jours de notification et notification imprimable',
+  'econDays.yearNav': 'Exercice de service',
+  'econDays.previousYear': 'Exercice précédent',
+  'econDays.nextYear': 'Exercice suivant',
+  'econDays.serviceYear': 'Exercice de service {from} – {to}',
+  'econDays.markTitle': 'Planifier des jours sans travail',
+  'econDays.worker': 'Ouvrier',
+  'econDays.chooseWorker': 'Choisissez un ouvrier',
+  'econDays.from': 'Premier jour',
+  'econDays.to': 'Dernier jour',
+  'econDays.weekdays': 'Jours de la semaine sans travail',
+  'econDays.daysOffSkipped':
+    'Les jours fériés et les jours déjà planifiés sont ignorés. Un jour avec un horaire planifié est refusé tant que l’horaire n’est pas déplacé.',
+  'econDays.toPlan': 'Jours à planifier : {count}',
+  'econDays.mark': 'Planifier comme pas de travail, raisons économiques',
+  'econDays.tooMany': 'Au maximum {count} jours à la fois.',
+  'econDays.marked': '{count} jours planifiés.',
+  'econDays.markedSome': '{count} jours planifiés, {failed} non : {reason}',
+  'econDays.removed': 'Jour supprimé.',
+  'econDays.removeDay': 'Supprimer le {date} pour {name}',
+  'econDays.countsTitle': 'Décomptes par ouvrier',
+  'econDays.countLabel':
+    'Jours planifiés dans Flie ; Constructiv compte tous les employeurs et les périodes de gel acceptées.',
+  'econDays.statutoryOnly':
+    'Seuls les jours fériés légaux comptent ici comme jours de repos ; le calendrier de l’entreprise est réservé aux administrateurs.',
+  'econDays.leftOut':
+    '{count} travailleurs que l’entreprise n’enregistre pas comme ouvriers de la CP 124 sont omis.',
+  'econDays.ifManual':
+    'Si ce travailleur est un ouvrier de la CP 124 : l’entreprise n’a pas enregistré s’il l’est, ou sa commission paritaire des ouvriers.',
+  'econDays.yearCount':
+    '{days} jours économiques planifiés dans Flie pendant l’exercice {from} – {to}.',
+  'econDays.band.within': 'Dans les 24 jours (convention 199120/CO/124).',
+  'econDays.band.above-24':
+    'Au-delà de 24 jours : Constructiv récupère les indemnités auprès de l’employeur (convention 199120/CO/124, art. 12 et 15).',
+  'econDays.band.from-36': 'À partir du jour 36 : plus 15 € par jour (convention 199120/CO/124).',
+  'econDays.band.from-45':
+    'À partir du jour 45 : plus 30 € par jour, jusqu’au jour 60 (convention 199120/CO/124).',
+  'econDays.band.above-60':
+    'Au-delà de 60 jours : ce qui s’applique après le jour 60 n’est pas calculé ici.',
+  'econDays.periodLine':
+    '{first} – {last} : {count} jours sur {weeks} semaines consécutives, {days} jours calendrier',
+  'econDays.period.full':
+    'Suspension complète : quatre semaines au plus, comptées comme 28 jours calendrier (arrêté royal du 30 juillet 2010, art. 3 ; feuille info E21).',
+  'econDays.dayList': 'Jours planifiés ({count})',
+  'econDays.none': 'Aucun jour économique planifié pendant cet exercice.',
+  'econDays.rvaTitle': 'Communication mensuelle à l’ONEM : liste de contrôle',
+  'econDays.rvaIntro':
+    'Pour chaque ouvrier et chaque mois, ce que Flie détient pour les quatre éléments de l’art. 1ter (arrêté royal du 14 novembre 2011). Vous envoyez la communication vous-même ou par votre secrétariat social ; Flie n’envoie rien et ne sait pas si elle a été reçue.',
+  'econDays.rvaMonth': '{name}, {month}',
+  'econDays.notInFlie': 'pas dans Flie',
+  'econDays.rvaWorker': 'L’ouvrier : {name}.',
+  'econDays.inszAdminsOnly':
+    'Numéro national (NISS) : seuls les administrateurs voient s’il est enregistré.',
+  'econDays.inszMissing': 'Numéro national (NISS) : non enregistré dans Flie.',
+  'econDays.inszRecorded':
+    'Numéro national (NISS) : enregistré, se terminant par …{last4} ; Flie ne l’affiche jamais en entier.',
+  'econDays.rvaFirstDay':
+    'Premier jour sans travail ce mois-là : {first} ; envoyez-la ce jour-là ou au plus tard le {next} (décompte de la feuille info E21).',
+  'econDays.noSite':
+    'aucun chantier attribué ce jour-là dans Flie ; tapez l’adresse dans l’application.',
+  'econDays.rvaNumber': 'Numéro unique de communication de l’ONEM tapé par le bureau : {number}.',
+  'econDays.rvaNumberMissing': 'Numéro unique de communication de l’ONEM : non tapé.',
+  'econDays.rvaFieldsUnknown':
+    'Les champs propres de l’application de l’ONEM : inconnus. Flie ne les connaît pas et n’en remplit aucun.',
+  'econDays.noticesTitle': 'Notifications telles que le bureau les déclare',
+  'econDays.noticesIntro':
+    'Ce que le bureau déclare : le type, la période, la forme, les ouvriers, le jour où il dit avoir notifié et le numéro de l’ONEM. Flie n’affirme jamais qu’une notification a été faite ou une communication reçue. Les administrateurs les enregistrent.',
+  'econDays.noNotices': 'Aucune notification enregistrée pendant cet exercice.',
+  'econDays.form.posting-site': 'Affichage sur un chantier',
+  'econDays.form.posting-company': 'Affichage pour l’entreprise',
+  'econDays.form.letter': 'Lettre par ouvrier',
+  'econDays.noticeDateStated': 'Notification faite le {date}, selon le bureau.',
+  'econDays.noticeDateMissing': 'Jour de notification non déclaré.',
+  'econDays.rvaStated': 'Numéro ONEM {number} du {date}, tel que tapé.',
+  'econDays.correct': 'Corriger',
+  'econDays.removeNotice': 'Supprimer',
+  'econDays.recordTitle': 'Enregistrer une notification',
+  'econDays.correctTitle': 'Corriger la notification',
+  'econDays.form': 'Forme',
+  'econDays.site': 'Chantier',
+  'econDays.chooseSite': 'Choisissez un chantier',
+  'econDays.noticeWorkers': 'Ouvriers concernés',
+  'econDays.noticeDate': 'Jour de la notification (selon le bureau)',
+  'econDays.rvaNumberField': 'Numéro unique de communication de l’ONEM',
+  'econDays.rvaDateField': 'Date du numéro ONEM',
+  'econDays.statedOnly': 'Tapez ce que le bureau déclare. Flie ne le vérifie pas auprès de l’ONEM.',
+  'econDays.saveNotice': 'Enregistrer la notification',
+  'econDays.saveCorrection': 'Enregistrer la correction',
+  'econDays.cancel': 'Annuler',
+  'econDays.noticeSaved': 'Notification enregistrée.',
+  'econDays.noticeRemoved': 'Notification supprimée.',
+  'choices.economic.title': 'Chômage économique : quels jours comptent pour l’avertissement',
+  'choices.economic.question':
+    'Quel calcul des quatre jours ouvrables votre entreprise applique-t-elle à l’avertissement d’une suspension complète ?',
+  'choices.economic.unknown': 'Non enregistré : afficher les deux calculs',
+  'choices.economic.rva-e21': 'Du lundi au samedi, comme la feuille info E21 de l’ONEM',
+  'choices.economic.weekdays': 'Du lundi au vendredi',
+  'choices.economic.advice': 'Sur l’avis de (facultatif)',
+  'choices.economic.advice.none': 'Non indiqué',
+  'choices.economic.advice.social-secretariat': 'secrétariat social',
+  'choices.economic.advice.accountant': 'comptable',
+  'choices.economic.advice.lawyer': 'avocat',
+  'choices.economic.advice.other': 'autre conseiller',
+  'choices.economic.own':
+    'Flie l’affiche comme la valeur propre de votre entreprise, non validée, à côté de l’autre calcul. Elle ne change que le conseil de la page chômage économique, ne refuse rien et n’est envoyée nulle part.',
+  'choices.economic.law':
+    'L’arrêté royal du 30 juillet 2010, art. 2, demande un avertissement « ten laatste vier werkdagen op voorhand » et ne dit pas quels jours sont ouvrables. La feuille info E21 de l’ONEM compte le samedi et pas le dimanche ; c’est une indication, pas la loi. Une suspension à partir du lundi 11 janvier 2027 donne le mercredi 6 janvier selon E21 et le mardi 5 janvier du lundi au vendredi.',
+  'choices.economic.who': 'Votre secrétariat social, comptable ou avocat.',
+  'choices.economic.link': 'Ouvrir la page chômage économique',
 };

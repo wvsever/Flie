@@ -1,0 +1,523 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-9de90fb9f22b37816cf4abcd",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w22-9de9-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "5d84d38d441471dbc064fabdbb5ee28de4b513ef",
+  "startedAt": "2026-12-16T23:16:11Z",
+  "completedAt": "2026-12-16T23:19:07Z",
+  "assigned": [
+    "lk-465c017f-1980-4e1d-a92b-e997d4e5f6a7",
+    "lk-492b7768-e98f-4664-9e95-bc29906b500c",
+    "lk-4939c8cb-ef7e-4a1a-ab9c-9e4bd3493afc",
+    "lk-4de5c193-5ae7-4b93-8d21-1b4c7f6a0e29",
+    "lk-56c43397-b365-491b-a799-eb0ed4e5f6a7",
+    "lk-570153cb-6230-44ab-94e7-357d9dad9bc7",
+    "lk-577e1d42-8386-4f6b-a1f4-876bc3d4e5f6",
+    "lk-57e31edb-805d-4240-a555-3524c3d4e5f6",
+    "lk-58c5a28a-9e04-4462-aa7a-cd8fd4e5f6a7",
+    "lk-5b0ecf22-0fce-4f2e-a239-0380d4e5f6a7"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-465c017f-1980-4e1d-a92b-e997d4e5f6a7",
+      "inputSha256": "a67c5408e73bc3b6e0c701ad2cc69aa534431c245a8a109575872bfa01df0e45",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Energiebesluit art. 3.1.53, first paragraph (only version 1403952, in force since 2020-08-29, no later or future version) contains two independently amendable duties of the distribution network operator: the expired 80% installation milestone of 31 December 2024 and the continuing duty to publish a five-year general rollout plan and a one-year detailed project plan on its website. The rollout itself continues until 1 July 2029 under art. 3.1.52, section 1 (version 1545948), so the publication duty is not historical. The record merges both and labels the whole a 'historical milestone, not a future deadline', which misstates the ongoing publication duty as expired.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Split into (a) a historical record for the 80% milestone by 31 December 2024 and (b) a separate current obligation for the network operator to publish the five-year general rollout plan and one-year detailed project plan on its website (with the second-paragraph minimum website content as its own record or condition). Keep the 'historical' limitation only on (a).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The five-year and one-year horizons are plan coverage periods, not deadlines; listing them with 31 December 2024 under one timing entry suggests they share that deadline.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Describe the plan horizons as content of the publication duty, not as timing tied to 31 December 2024.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-465c017f19807e1d792be997",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d77421497db415458a5338e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb5b5103d5bcc98126da7a10",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a67c5408e73bc3b6e0c701ad2cc69aa534431c245a8a109575872bfa01df0e45",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The duty bearer is the electricity/gas distribution network operator, not a construction company.",
+        "blind": true
+      },
+      "notes": "Art. 3.1.53 verified in the archived consolidated Energiebesluit; no amendment by the decree of 29 May 2026 (which changes art. 3.1.52 only)."
+    },
+    {
+      "propositionId": "lk-492b7768-e98f-4664-9e95-bc29906b500c",
+      "inputSha256": "aec5531053036ecb7a7a6ed16afc4396d6a3d0f6443cd3f4e2785a2d814ebec9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Exceptions is empty, but Energiebesluit art. 9.1.27, section 2 (version 1308746) lets industrial buildings with heat-producing industrial processes that need cooling or forced ventilation be exempted from one or more EPB requirements of the chapter, art. 9.1.27, section 1 allows exemption from non-E-level EPB requirements for technical, functional or economic reasons, and art. 9.1.28 allows derogations for building parts. These directly qualify the Annex XII installation requirement for new industrial buildings.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the exemption/derogation routes of arts. 9.1.27 and 9.1.28 (granted on request; not automatic) as exceptions or EXCEPTION_TO relationships, citing those articles.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "The actor is given as 'new industrial building installations', which is an object, not a duty bearer. Under the Energy Decree of 8 May 2009 art. 11.1.9, section 1, the holder of the planning/environmental permit or the notifier is the aangifteplichtige responsible for meeting EPB requirements (with a verslaggever appointed under art. 11.1.6/1). For a construction company it matters that the contractor is not the addressee.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State the actor as the EPB declarant (aangifteplichtige: permit holder or notifier under Energiedecreet art. 11.1.9), citing that article; describe installations as the object.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The content of Annex XII is not stated or verified; the record is a pointer rule only.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation that Annex XII requirements are not extracted in this record."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0866e6ca03d8162001af2680",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9177b466a33dfa6340995d62",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-250ccb99a9311fb47c8e0214",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "aec5531053036ecb7a7a6ed16afc4396d6a3d0f6443cd3f4e2785a2d814ebec9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "EPB installation requirements for new industrial buildings in Flanders bear directly on construction projects the company carries out.",
+        "blind": true
+      },
+      "notes": "Art. 9.1.12/4 first paragraph verified (version 1508359, sole current version). Decree of 29 May 2026 arts. 33-34/68 amend 9.1.12 and 9.1.12/5 only, not 9.1.12/4."
+    },
+    {
+      "propositionId": "lk-4939c8cb-ef7e-4a1a-ab9c-9e4bd3493afc",
+      "inputSha256": "c4a88d1e9c99033bf07e6f347c565094806d27a54b866628531efefd53f4e141",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f4835b92e9bf7c8e84d87aed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e61d3c1963b14edf00343dd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-344d35f5eda7649752b7b69d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c4a88d1e9c99033bf07e6f347c565094806d27a54b866628531efefd53f4e141",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies only if the company holds guarantees of origin, for example as owner of a renewable production installation; low construction relevance.",
+        "blind": true
+      },
+      "notes": "Art. 6.2/3.24, section 1 (version 1512772, from 2025-01-01) matches exactly; no later version or 2026 amendment."
+    },
+    {
+      "propositionId": "lk-4de5c193-5ae7-4b93-8d21-1b4c7f6a0e29",
+      "inputSha256": "6722c0a5e86c5877eb447713f0552d7250fe250e56432f416642976f76790a9a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "The record is an exception to the charging-infrastructure duties of arts. 9/1.1.1 and 9/1.1.3 but has no EXCEPTION_TO relationship; it correctly does not cover art. 9/1.1.2 (existing non-residential buildings with more than twenty spaces by 1 January 2025).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add EXCEPTION_TO edges to the records for arts. 9/1.1.1 and 9/1.1.3 when they exist, and note that art. 9/1.1.2 is not covered."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e1ad48bc3d9da1195f452151",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03f4a9f8c00bf95de2f8629b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-734132ecfb3351ceb0757896",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6722c0a5e86c5877eb447713f0552d7250fe250e56432f416642976f76790a9a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Determines whether EV-charging pre-cabling duties apply to new-build or major-renovation projects a construction company carries out.",
+        "blind": true
+      },
+      "notes": "Art. 9/1.1.4 (version 1417390) verified with arts. 9/1.1.1-9/1.1.5; no later or future version and no 2026 amendment."
+    },
+    {
+      "propositionId": "lk-56c43397-b365-491b-a799-eb0ed4e5f6a7",
+      "inputSha256": "550341d175c1c18146fae61100a16f87a8e1478bb9948e0ad8d0efd64dad125d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The single-counter reporting module duty (art. 6.4.15, section 3, second paragraph) binds only electricity distribution network operators and only for the categories of arts. 6.4.1/1, 6.4.1/1/1, 6.4.1/5, 6.4.1/5/1 and the Housing Code interventions; the condition text does not state this limit.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Restrict the reporting-module condition to electricity distribution network operators and the listed categories."
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The decree of 29 May 2026 (arts. 17 and 69) repeals art. 6.4.1/5/2, sections 1, 2 and 4 from 1 January 2027, with a transitional rule in art. 66 for applications before that date, which changes the premium categories covered by the cross-reference.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation noting the 1 January 2027 change to the referenced premium categories."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-56c43397b365091b2799eb0e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcd4f28435de16d6758d8d10",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e1195e3ec1fcc2961188364a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "550341d175c1c18146fae61100a16f87a8e1478bb9948e0ad8d0efd64dad125d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The duty bearer is the electricity distribution or local transport network operator.",
+        "blind": true
+      },
+      "notes": "Art. 6.4.15, section 3 (version 1448009) verified; monthly dossier and complaint reports kept together as one reporting duty of one actor (justified non-split)."
+    },
+    {
+      "propositionId": "lk-570153cb-6230-44ab-94e7-357d9dad9bc7",
+      "inputSha256": "7a14897bd9f5fdf855e91905742f9bdf8d29dce96a0ee32584578c4ff215bdc6",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Energiebesluit art. 9.2.10 (version 1483087, cited in context passage p-e172165596d972044ecf078b) derogates expressly from art. 9.2.9, first paragraph: an owner or holder of a real right who already has a valid EPC for construction (energieprestatiecertificaat bij de bouw) covering the whole building or unit may use it to meet the art. 9.2.9 duties. The record states an unqualified duty to hold a non-residential EPC with no exceptions.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the art. 9.2.10 alternative (valid EPC for construction covering the whole building or unit) as an exception, citing art. 9.2.10.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "Timing is empty although art. 9.2.9, second paragraph sets when the EPC must be available (at first advertisement, or before the new lease is concluded).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the availability moments, or reference a separate record that holds them."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-89b731b7f5ceb674cb2e6088",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25e85e26cbe9427d4e410880",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e172165596d972044ecf078b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7a14897bd9f5fdf855e91905742f9bdf8d29dce96a0ee32584578c4ff215bdc6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that lets out an office, depot or workshop in Flanders is an owner renting a non-residential unit.",
+        "blind": true
+      },
+      "notes": "Art. 9.2.9 (version 1483085, from 2023-10-01) verified; no later or future version; not amended by the decree of 29 May 2026."
+    },
+    {
+      "propositionId": "lk-577e1d42-8386-4f6b-a1f4-876bc3d4e5f6",
+      "inputSha256": "07c3c0fd6e58156b1ae12d9edbdceb47a764bbc95d4610bf7d557854bd009820",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Art. 3/1.5.1, section 1 limits the whole cost-allocation article to apartment buildings and multifunctional buildings with a central heating, cooling or hot-water source serving several consumers in one building, or supplied from a heating/cooling network or central source serving several buildings. The record's only condition ('shared installation serves heating, cooling and/or hot water') drops this building-type and multi-consumer scope and so extends the duty to any shared installation, for example a single-user office.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the section 1 scope as a condition, citing art. 3/1.5.1, section 1: apartment or multifunctional building with a central source serving several consumers, or supply from a heating/cooling network or central source serving several buildings.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Art. 3/1.5.1 names no duty bearer; the 'party responsible for allocating' is inferred. Art. 3/1.4.1 treats the manager of a central source that redistributes heat within an apartment or multifunctional building as a relevant actor.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that the article names no actor and that the actor is an inference, or reference art. 3/1.4.1."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-577e1d4283865f6b31f4876b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-609e4169c01eeba81c9fb795",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a102b19557759d714702e491",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "07c3c0fd6e58156b1ae12d9edbdceb47a764bbc95d4610bf7d557854bd009820",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Cost allocation in apartment or multifunctional buildings concerns building managers or syndics, not construction-company workforce operations.",
+        "blind": true
+      },
+      "notes": "Art. 3/1.5.1 (version 1407443) verified in full, including sections 1-7; no later or future version."
+    },
+    {
+      "propositionId": "lk-57e31edb-805d-4240-a555-3524c3d4e5f6",
+      "inputSha256": "330de4f6a2c3e8070f80d518e73450d7dbf985cef2a965f2e40bff1b6fde79a0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-57e31edb805d024085553524",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94a8f039c69a392a7051b3ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f5bfc8d8c735b36d9771ed7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "330de4f6a2c3e8070f80d518e73450d7dbf985cef2a965f2e40bff1b6fde79a0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The duty bearer is an OCMW (public social welfare centre) under the emergency-purchase home renovation scheme.",
+        "blind": true
+      },
+      "notes": "Art. 7.2.29, section 2 (version 1432064) verified; no later version; scheme provisions in arts. 7.2.21-7.2.28 still in force."
+    },
+    {
+      "propositionId": "lk-58c5a28a-9e04-4462-aa7a-cd8fd4e5f6a7",
+      "inputSha256": "423bb62ceacfdaf9c07ebf9d74fe32648fdb852555deff2e36226dc74ebaab93",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Only the minister acts under art. 7.2.19, section 3; the promoters are counterparties. The communication to the Flemish Government is a procedural step for the minister, not a condition on the promoter.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State the actor as the Flemish minister and the promoters as beneficiaries."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-58c5a28a9e04c462da7acd8f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ddf0b9d17197e42a15662d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e4b11f079c961864f058007",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "423bb62ceacfdaf9c07ebf9d74fe32648fdb852555deff2e36226dc74ebaab93",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "This concerns call-based subsidies for energy-consultant projects concluded by the minister, not construction companies.",
+        "blind": true
+      },
+      "notes": "Art. 7.2.19, section 3 (version 1414485) verified; no later version or 2026 amendment."
+    },
+    {
+      "propositionId": "lk-5b0ecf22-0fce-4f2e-a239-0380d4e5f6a7",
+      "inputSha256": "445cb815eaa7a502486576c7b4d33c5e20854a872b0394b79fed212d7c688eea",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5b0ecf220fce6f2e52390380",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be567ca35acf21291ef98744",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f9939da64e95115f261b736",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "445cb815eaa7a502486576c7b4d33c5e20854a872b0394b79fed212d7c688eea",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies only if the company owns a renewable or CHP electricity installation that applies for green-power or CHP certificates; low construction relevance.",
+        "blind": true
+      },
+      "notes": "Art. 6.2/3.9 (version 1381627) verified against art. 6.2/3.1, section 1 and arts. 6.1.2/6.2.2; limited to electricity guarantees of origin, as stated."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.1,
+      "detail": "run once by the orchestrator at 5d84d38d441471dbc064fabdbb5ee28de4b513ef for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.4,
+      "detail": "run once by the orchestrator at 5d84d38d441471dbc064fabdbb5ee28de4b513ef for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 28
+  }
+}

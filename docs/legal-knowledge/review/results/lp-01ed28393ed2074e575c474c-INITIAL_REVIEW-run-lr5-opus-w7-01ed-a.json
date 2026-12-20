@@ -1,0 +1,627 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-01ed28393ed2074e575c474c",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w7-01ed-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "6a06c1119add1f91db77a0e15ac57f52729457b6",
+  "startedAt": "2026-12-16T00:15:05Z",
+  "completedAt": "2026-12-16T00:18:28Z",
+  "assigned": [
+    "lk-2ca8c131-3ff0-4e49-a2a0-ffcbd489e3fa",
+    "lk-34ddb63c-4703-4e0b-983a-14a533d74292",
+    "lk-8247b33f-3c3e-4661-b495-cd5a0385b81f",
+    "lk-c1f62b96-9e66-4f21-a493-e8c95417569e",
+    "lk-d89e89c3-6805-4aed-9243-c8c5e8f2d7d3",
+    "lk-e21cfd72-188c-456c-ab96-95b1081397e3",
+    "lk-e6a09da7-a76e-4528-8dad-bca538588773",
+    "lk-ee2fdccf-2707-4742-9e85-d90d6bc56818",
+    "lk-f3627c82-e3b5-4131-a008-7463bb6a3346",
+    "lk-fb432fc6-c99b-4f85-aaeb-7d0461593354"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-2ca8c131-3ff0-4e49-a2a0-ffcbd489e3fa",
+      "inputSha256": "4c93591d7ee6c71d0329266148f091af39dd23ed997b2f3664a719bb986ded4a",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/",
+          "explanation": "The record bundles independently amendable rules of art. XII.13 (§1 consent prohibition, §2 per-message objection information and electronic means, §3 three separate sending prohibitions, §4 burden of proof) and also restates the two royal-decree exceptions of 4 April 2003 art. 1, which already have their own proposition (lk-f3627c82-e3b5-4131-a008-7463bb6a3346). Distinct consequences and a second instrument in one record break the one-rule requirement and duplicate the exception record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e5", "e7", "e9"],
+          "proposedCorrection": "Split into: (a) §1 prior-consent prohibition with an EXCEPTION_TO edge from the royal-decree exception record(s) instead of restating them; (b) §2 objection information and electronic means in each advertising e-mail; (c) §3 sending prohibitions (third-party address/identity, hidden origin, encouraging visits to sites breaching XII.12); (d) §4 provider's burden of proof. Keep this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitation says the boundary between service messages and advertising is not settled by the text, but Code art. I.18, 6° defines 'reclame' for Book XII (with listed exclusions) and art. I.18, 2° defines 'elektronische post' broadly (including messages stored in terminal equipment, e.g. SMS); 'dienstverlener' is an information-society service provider (I.18, 3°), not simply 'any undertaking'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Cite or link the I.18 definitions of reclame, elektronische post and dienstverlener in the successor records and narrow the actor wording accordingly.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-de8b9c97e706f460659482d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0328e412d586d75d3085e1a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bad31b9a2d3d16c2d9c6bc5b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b6a8293c03a3e6aae6091354",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-945a93915a0e24d5fe9c346b",
+          "outcome": "DUPLICATE"
+        },
+        {
+          "passageId": "p-861aea5805f23d9f547c7603",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 15 December 2013 inserting Book XII (transitional provisions on the continued effect of the royal decree of 4 April 2003 adopted under the Act of 11 March 2003)"
+      ],
+      "attestation": {
+        "propositionSha256": "4c93591d7ee6c71d0329266148f091af39dd23ed997b2f3664a719bb986ded4a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian-established construction company that sends advertising by e-mail to customers or prospects is bound by art. XII.13 (XII.3, first paragraph).",
+        "blind": true
+      },
+      "notes": "Wording of XII.13 correctly rendered; archive shows no amendment after the 2013 insertion. Blocking issue is compound structure and duplication of the royal-decree exception."
+    },
+    {
+      "propositionId": "lk-34ddb63c-4703-4e0b-983a-14a533d74292",
+      "inputSha256": "ef611d78b65f5fd07612269c783ccc17f6c3ae0daea18a94edf3de3124c611c2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Art. XII.24 §2 limits Title 2 of Book XII to services of a trust service provider established in Belgium (or an archiving service run for own account by a Belgium-established person); the actor does not say so, so a company using a foreign qualified provider could wrongly assume this protection.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add to actor or conditions: provider established in Belgium (art. XII.24 §2).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "On return or transfer the provider must also hand over the information referred to in art. 24(2)(h) of Regulation 910/2014 where applicable; the action omits this. The four consequences (no retention right, registered-mail question, permitted destruction, return/transfer) share one actor and one trigger (end of the contract) and form one procedure, so keeping them together is a justified non-split.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add 'together with, where applicable, the information referred to in art. 24(2)(h) of Regulation 910/2014'.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8b43f218d3d168cc49142f7b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-056ba9c16d13df368665ca9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd63fd415bee3db57bd56079",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ef611d78b65f5fd07612269c783ccc17f6c3ae0daea18a94edf3de3124c611c2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company can be the user of a Belgian qualified electronic archiving service and is then the protected party and addressee of the registered-mail question.",
+        "blind": true
+      },
+      "notes": "Text, 3-month window, exceptions and 28 September 2016 insertion verified; no later amendment in the archive."
+    },
+    {
+      "propositionId": "lk-8247b33f-3c3e-4661-b495-cd5a0385b81f",
+      "inputSha256": "46a4f1dd802411f2afee40f553bccdceee387799ccb6cb6eb22edf596129cecc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. I.1 opens with 'Behoudens andersluidende bepaling' (save where otherwise provided); a specific law may define the term differently. The record's exceptions array is empty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add exception: applies save where a provision provides otherwise.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-098d024696723d298aad7a76",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27ceb1588b732a9e8f9eae5e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1efe7094e9cea2b38e9d4ca1",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "46a4f1dd802411f2afee40f553bccdceee387799ccb6cb6eb22edf596129cecc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The definition governs every Belgian legal provision using 'durable medium', including information a construction company must give customers or workers.",
+        "blind": true
+      },
+      "notes": "Definition and 20 October 2018 insertion verified; footnotes show no later change to 15°."
+    },
+    {
+      "propositionId": "lk-c1f62b96-9e66-4f21-a493-e8c95417569e",
+      "inputSha256": "0f8f225d77c8fbad9e897fcb2d2c0efd003689de6c031ce268747900f29b8fa3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The DPA list is adopted under GDPR art. 35(4) and its obligation operates through art. 35(1) and (3); the record names GDPR art. 35 only in a limitation and does not link the existing GDPR art. 35 proposition lk-3d784c1c-d67e-4900-8498-07d1a0c8b8f4. Belgian privacy act 2018 art. 23 (archived) requires a specific DPIA even where a general one was made under art. 35(10), so no extra exception is missing.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a DEPENDS_ON edge to lk-3d784c1c-d67e-4900-8498-07d1a0c8b8f4 and state that the list applies from 1 April 2019 (decision point 11).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e44a31f99e795318033d2914",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85e7f21af37880d130053f61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9dec58f51e4ce26b19c9112d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c89fd233f131afe18971aa5e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2bbc310631ed9488a643713d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2bd2595cbfb4a8d325c24e23",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Later revisions of the Data Protection Authority DPIA list after Decision 01/2019 (not archived; currency unknown)"
+      ],
+      "attestation": {
+        "propositionSha256": "0f8f225d77c8fbad9e897fcb2d2c0efd003689de6c031ce268747900f29b8fa3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Any construction company acting as GDPR controller that plans the listed processing falls under the decision; whether its actual processing matches the listed type is a fact question.",
+        "blind": true
+      },
+      "notes": "List item 2 rendered accurately."
+    },
+    {
+      "propositionId": "lk-d89e89c3-6805-4aed-9243-c8c5e8f2d7d3",
+      "inputSha256": "d36fe195724a427d284cd34a8326ffa5fccaaa98421f5044c8733ce8c918c30a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The DPA list is adopted under GDPR art. 35(4) and its obligation operates through art. 35(1) and (3); the record names GDPR art. 35 only in a limitation and does not link the existing GDPR art. 35 proposition lk-3d784c1c-d67e-4900-8498-07d1a0c8b8f4. Belgian privacy act 2018 art. 23 (archived) requires a specific DPIA even where a general one was made under art. 35(10), so no extra exception is missing.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a DEPENDS_ON edge to lk-3d784c1c-d67e-4900-8498-07d1a0c8b8f4 and state that the list applies from 1 April 2019 (decision point 11).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e44a31f99e795318033d2914",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85e7f21af37880d130053f61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9dec58f51e4ce26b19c9112d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2bbc310631ed9488a643713d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2bd2595cbfb4a8d325c24e23",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Later revisions of the Data Protection Authority DPIA list after Decision 01/2019 (not archived; currency unknown)"
+      ],
+      "attestation": {
+        "propositionSha256": "d36fe195724a427d284cd34a8326ffa5fccaaa98421f5044c8733ce8c918c30a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Any construction company acting as GDPR controller that plans the listed processing falls under the decision; whether its actual processing matches the listed type is a fact question.",
+        "blind": true
+      },
+      "notes": "List item 5 rendered accurately."
+    },
+    {
+      "propositionId": "lk-e21cfd72-188c-456c-ab96-95b1081397e3",
+      "inputSha256": "f56ee10f069570bad396ca3bfadf6b140de8712d82dd1d44f87dc579d11b44d2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The DPA list is adopted under GDPR art. 35(4) and its obligation operates through art. 35(1) and (3); the record names GDPR art. 35 only in a limitation and does not link the existing GDPR art. 35 proposition lk-3d784c1c-d67e-4900-8498-07d1a0c8b8f4. Belgian privacy act 2018 art. 23 (archived) requires a specific DPIA even where a general one was made under art. 35(10), so no extra exception is missing.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a DEPENDS_ON edge to lk-3d784c1c-d67e-4900-8498-07d1a0c8b8f4 and state that the list applies from 1 April 2019 (decision point 11).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e44a31f99e795318033d2914",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85e7f21af37880d130053f61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9dec58f51e4ce26b19c9112d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Later revisions of the Data Protection Authority DPIA list after Decision 01/2019 (not archived; currency unknown)"
+      ],
+      "attestation": {
+        "propositionSha256": "f56ee10f069570bad396ca3bfadf6b140de8712d82dd1d44f87dc579d11b44d2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Any construction company acting as GDPR controller that plans the listed processing falls under the decision; whether its actual processing matches the listed type is a fact question.",
+        "blind": true
+      },
+      "notes": "List item 8 rendered accurately; footnote 4 examples of behaviour could be added."
+    },
+    {
+      "propositionId": "lk-e6a09da7-a76e-4528-8dad-bca538588773",
+      "inputSha256": "6feb46e4a8a7a1932a5ba3cde6ce8f9de1fa5d83b15f86d2ca9a47a6db44b53d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4c90abde9bdb105c5479d843",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-d7d9d5b98ed5854b2e0029a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59e1e5186b8a744d314ae16d",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6feb46e4a8a7a1932a5ba3cde6ce8f9de1fa5d83b15f86d2ca9a47a6db44b53d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A bankrupt construction company's directors or managers are the addressees when the curators ask them to keep the accounts and archives.",
+        "blind": true
+      },
+      "notes": "Art. XX.138 second paragraph verified; 7-year and 3-year periods, trigger on curators' request, and 2023 amendment limited to 'Oud' all correct."
+    },
+    {
+      "propositionId": "lk-ee2fdccf-2707-4742-9e85-d90d6bc56818",
+      "inputSha256": "de505507be21385159ad9303120687716cd5ac8c0948c365f569ac802afb87d1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The DPA list is adopted under GDPR art. 35(4) and its obligation operates through art. 35(1) and (3); the record names GDPR art. 35 only in a limitation and does not link the existing GDPR art. 35 proposition lk-3d784c1c-d67e-4900-8498-07d1a0c8b8f4. Belgian privacy act 2018 art. 23 (archived) requires a specific DPIA even where a general one was made under art. 35(10), so no extra exception is missing.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a DEPENDS_ON edge to lk-3d784c1c-d67e-4900-8498-07d1a0c8b8f4 and state that the list applies from 1 April 2019 (decision point 11).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e44a31f99e795318033d2914",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85e7f21af37880d130053f61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9dec58f51e4ce26b19c9112d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c89fd233f131afe18971aa5e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2bbc310631ed9488a643713d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2bd2595cbfb4a8d325c24e23",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Later revisions of the Data Protection Authority DPIA list after Decision 01/2019 (not archived; currency unknown)"
+      ],
+      "attestation": {
+        "propositionSha256": "de505507be21385159ad9303120687716cd5ac8c0948c365f569ac802afb87d1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Any construction company acting as GDPR controller that plans the listed processing falls under the decision; whether its actual processing matches the listed type is a fact question.",
+        "blind": true
+      },
+      "notes": "List item 1 rendered accurately; a closed worksite is usually not a publicly accessible space (negative scenario)."
+    },
+    {
+      "propositionId": "lk-f3627c82-e3b5-4131-a008-7463bb6a3346",
+      "inputSha256": "d6fa34c7af9fa7bf3e6ac293ac00f25ff15bbcc76b6cd9404da12326f7b5a7be",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/",
+          "explanation": "Art. 1 of the royal decree contains two alternative exceptions with distinct triggers: 1° own customers (three cumulative conditions) and 2° impersonal addresses of legal persons. They are independently amendable and the report-to-the-King readings attach only to 2°; one record merging them obscures which conditions belong to which exception.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e6"],
+          "proposedCorrection": "Split into (a) customer exception, art. 1, 1° a)-c), cumulative; (b) legal-person impersonal-address exception, art. 1, 2°; each with an EXCEPTION_TO edge to the art. XII.13 §1 consent prohibition.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Readings taken from the report to the King (staff addresses, products meant for legal persons, proof of exemption, SMS) sit in the conditions array. They are attributed and a limitation says they are explanatory, but conditions should hold operative requirements; the Council of State opinion even asked that the staff-address distinction be written into the operative text, which was not done.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8", "e9", "e10", "e11"],
+          "proposedCorrection": "Move the report-to-the-King readings from conditions to limitations.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b6a8293c03a3e6aae6091354",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-945a93915a0e24d5fe9c346b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-861aea5805f23d9f547c7603",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6575720004f968e71ded33ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2838eedf27730e3cd0555d29",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f22688c3f959cf6210d9d170",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9f15dadf9f549047380c467b",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-b152d3bf230e14506917cb99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0332489df9b9a94ba03a563a",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 15 December 2013 inserting Book XII (transitional provisions on the continued effect of the royal decree of 4 April 2003)"
+      ],
+      "attestation": {
+        "propositionSha256": "d6fa34c7af9fa7bf3e6ac293ac00f25ff15bbcc76b6cd9404da12326f7b5a7be",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company mailing its own customers or business addresses may rely on these exceptions if their conditions are met.",
+        "blind": true
+      },
+      "notes": "Operative text, cumulative logic and 28 May 2003 entry into force verified; continued effect under XII.13 is honestly marked unverified. SMS coverage also follows from the statutory definition in Code art. I.18, 2°."
+    },
+    {
+      "propositionId": "lk-fb432fc6-c99b-4f85-aaeb-7d0461593354",
+      "inputSha256": "8ed2c6a3303ed4d57e1d2f537fb1b1d3d3838d74d7279ffadc1e50078aff5344",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Readings taken from the report to the King (non-promotional acknowledgement, no further transfer to third parties) sit in the conditions array. They are attributed and a limitation says they are explanatory, but conditions should hold operative requirements; the Council of State opinion even asked that the staff-address distinction be written into the operative text, which was not done.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e8"],
+          "proposedCorrection": "Move the report-to-the-King readings from conditions to limitations.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-945a93915a0e24d5fe9c346b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-861aea5805f23d9f547c7603",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-159c1be156b3b7551430bdcf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2838eedf27730e3cd0555d29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f22688c3f959cf6210d9d170",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e6aa6f375ec6e2e0401accf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9f15dadf9f549047380c467b",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-b152d3bf230e14506917cb99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0332489df9b9a94ba03a563a",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 15 December 2013 inserting Book XII (transitional provisions on the continued effect of the royal decree of 4 April 2003)"
+      ],
+      "attestation": {
+        "propositionSha256": "8ed2c6a3303ed4d57e1d2f537fb1b1d3d3838d74d7279ffadc1e50078aff5344",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that sends advertising e-mails and receives an objection must acknowledge and honour it.",
+        "blind": true
+      },
+      "notes": "One actor and trigger (objection received) with three duties; justified non-split. Continued effect of the decree under XII.13 is marked unverified in limitations (XII.13 §2 provides an equivalent legal basis)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.8,
+      "detail": "run once by the orchestrator at 6a06c1119add1f91db77a0e15ac57f52729457b6 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.7,
+      "detail": "run once by the orchestrator at 6a06c1119add1f91db77a0e15ac57f52729457b6 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 27
+  }
+}

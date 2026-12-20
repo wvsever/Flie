@@ -74,6 +74,59 @@
     "provenance": {
       "const": "INDEPENDENT_SEMANTIC"
     },
+    "lifecycleStage": {
+      "description": "Explicit independent review purpose; absent on legacy records and never inferred from session identifiers.",
+      "enum": ["CLASSIFICATION", "REASSESSMENT", "INDEPENDENT_ACCEPTANCE"]
+    },
+    "findingResolutions": {
+      "description": "Explicit independent final-review mappings for same-proposition substantive corrections. The containing assessment binds the final review and evidence.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "originResultReference",
+          "originResultSha256",
+          "originFindingId",
+          "improvementResultReference",
+          "improvementResultSha256",
+          "improvementFindingId",
+          "finalFindingId"
+        ],
+        "properties": {
+          "originResultReference": {
+            "type": "string",
+            "minLength": 1
+          },
+          "originResultSha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "originFindingId": {
+            "type": "string",
+            "pattern": "^f[1-9][0-9]*$"
+          },
+          "improvementResultReference": {
+            "type": "string",
+            "minLength": 1
+          },
+          "improvementResultSha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "improvementFindingId": {
+            "type": "string",
+            "pattern": "^f[1-9][0-9]*$"
+          },
+          "finalFindingId": {
+            "type": "string",
+            "pattern": "^f[1-9][0-9]*$"
+          }
+        }
+      }
+    },
     "dimensions": {
       "type": "object",
       "additionalProperties": false,
@@ -479,6 +532,61 @@
         }
       }
     },
+    "sourceRechecks": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "resultReference",
+          "resultSha256",
+          "sourceIds",
+          "reviewedBlockers",
+          "findingMap",
+          "rationale"
+        ],
+        "properties": {
+          "resultReference": {
+            "type": "string",
+            "minLength": 1
+          },
+          "resultSha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "sourceIds": {
+            "type": "array",
+            "uniqueItems": true,
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "reviewedBlockers": {
+            "type": "array",
+            "uniqueItems": true,
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "findingMap": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "pattern": "^f[1-9][0-9]*$"
+            }
+          },
+          "rationale": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
     "findingSubcodes": {
       "type": "array",
       "uniqueItems": true,
@@ -513,8 +621,419 @@
               "DUPLICATE",
               "MISSING_DEPENDENCY",
               "OUTSIDE_PRODUCT_SCOPE",
-              "CONTRADICTORY_SOURCES"
+              "CONTRADICTORY_SOURCES",
+              "AMENDMENT_CHAIN_INCOMPLETE",
+              "IMPLEMENTING_INSTRUMENT_MISSING",
+              "SOURCE_IDENTITY_UNVERIFIED"
             ]
+          }
+        }
+      }
+    },
+    "adversarialReview": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "statutoryContext",
+        "definitionsActorsResponsibilities",
+        "conditionsExceptionsExclusions",
+        "thresholdsQuantitiesUnitsDeadlines",
+        "crossReferencesDependencies",
+        "jurisdictionSectorApplicability",
+        "hierarchyForceAmendmentsTransitions",
+        "logicalCompletenessAtomicityContradictions"
+      ],
+      "properties": {
+        "statutoryContext": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "challenge",
+            "outcome",
+            "reasoning",
+            "evidenceRefs",
+            "missingSources",
+            "findingIds"
+          ],
+          "properties": {
+            "challenge": {
+              "type": "string",
+              "minLength": 1
+            },
+            "outcome": {
+              "enum": ["SURVIVED", "DISPROVED", "UNRESOLVED", "NOT_APPLICABLE"]
+            },
+            "reasoning": {
+              "type": "string",
+              "minLength": 1
+            },
+            "evidenceRefs": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "pattern": "^(e[1-9][0-9]*|p-[a-f0-9]{24})$"
+              }
+            },
+            "missingSources": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "findingIds": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "pattern": "^f[1-9][0-9]*$"
+              }
+            }
+          }
+        },
+        "definitionsActorsResponsibilities": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "challenge",
+            "outcome",
+            "reasoning",
+            "evidenceRefs",
+            "missingSources",
+            "findingIds"
+          ],
+          "properties": {
+            "challenge": {
+              "type": "string",
+              "minLength": 1
+            },
+            "outcome": {
+              "enum": ["SURVIVED", "DISPROVED", "UNRESOLVED", "NOT_APPLICABLE"]
+            },
+            "reasoning": {
+              "type": "string",
+              "minLength": 1
+            },
+            "evidenceRefs": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "pattern": "^(e[1-9][0-9]*|p-[a-f0-9]{24})$"
+              }
+            },
+            "missingSources": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "findingIds": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "pattern": "^f[1-9][0-9]*$"
+              }
+            }
+          }
+        },
+        "conditionsExceptionsExclusions": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "challenge",
+            "outcome",
+            "reasoning",
+            "evidenceRefs",
+            "missingSources",
+            "findingIds"
+          ],
+          "properties": {
+            "challenge": {
+              "type": "string",
+              "minLength": 1
+            },
+            "outcome": {
+              "enum": ["SURVIVED", "DISPROVED", "UNRESOLVED", "NOT_APPLICABLE"]
+            },
+            "reasoning": {
+              "type": "string",
+              "minLength": 1
+            },
+            "evidenceRefs": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "pattern": "^(e[1-9][0-9]*|p-[a-f0-9]{24})$"
+              }
+            },
+            "missingSources": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "findingIds": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "pattern": "^f[1-9][0-9]*$"
+              }
+            }
+          }
+        },
+        "thresholdsQuantitiesUnitsDeadlines": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "challenge",
+            "outcome",
+            "reasoning",
+            "evidenceRefs",
+            "missingSources",
+            "findingIds"
+          ],
+          "properties": {
+            "challenge": {
+              "type": "string",
+              "minLength": 1
+            },
+            "outcome": {
+              "enum": ["SURVIVED", "DISPROVED", "UNRESOLVED", "NOT_APPLICABLE"]
+            },
+            "reasoning": {
+              "type": "string",
+              "minLength": 1
+            },
+            "evidenceRefs": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "pattern": "^(e[1-9][0-9]*|p-[a-f0-9]{24})$"
+              }
+            },
+            "missingSources": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "findingIds": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "pattern": "^f[1-9][0-9]*$"
+              }
+            }
+          }
+        },
+        "crossReferencesDependencies": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "challenge",
+            "outcome",
+            "reasoning",
+            "evidenceRefs",
+            "missingSources",
+            "findingIds"
+          ],
+          "properties": {
+            "challenge": {
+              "type": "string",
+              "minLength": 1
+            },
+            "outcome": {
+              "enum": ["SURVIVED", "DISPROVED", "UNRESOLVED", "NOT_APPLICABLE"]
+            },
+            "reasoning": {
+              "type": "string",
+              "minLength": 1
+            },
+            "evidenceRefs": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "pattern": "^(e[1-9][0-9]*|p-[a-f0-9]{24})$"
+              }
+            },
+            "missingSources": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "findingIds": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "pattern": "^f[1-9][0-9]*$"
+              }
+            }
+          }
+        },
+        "jurisdictionSectorApplicability": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "challenge",
+            "outcome",
+            "reasoning",
+            "evidenceRefs",
+            "missingSources",
+            "findingIds"
+          ],
+          "properties": {
+            "challenge": {
+              "type": "string",
+              "minLength": 1
+            },
+            "outcome": {
+              "enum": ["SURVIVED", "DISPROVED", "UNRESOLVED", "NOT_APPLICABLE"]
+            },
+            "reasoning": {
+              "type": "string",
+              "minLength": 1
+            },
+            "evidenceRefs": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "pattern": "^(e[1-9][0-9]*|p-[a-f0-9]{24})$"
+              }
+            },
+            "missingSources": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "findingIds": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "pattern": "^f[1-9][0-9]*$"
+              }
+            }
+          }
+        },
+        "hierarchyForceAmendmentsTransitions": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "challenge",
+            "outcome",
+            "reasoning",
+            "evidenceRefs",
+            "missingSources",
+            "findingIds"
+          ],
+          "properties": {
+            "challenge": {
+              "type": "string",
+              "minLength": 1
+            },
+            "outcome": {
+              "enum": ["SURVIVED", "DISPROVED", "UNRESOLVED", "NOT_APPLICABLE"]
+            },
+            "reasoning": {
+              "type": "string",
+              "minLength": 1
+            },
+            "evidenceRefs": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "pattern": "^(e[1-9][0-9]*|p-[a-f0-9]{24})$"
+              }
+            },
+            "missingSources": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "findingIds": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "pattern": "^f[1-9][0-9]*$"
+              }
+            }
+          }
+        },
+        "logicalCompletenessAtomicityContradictions": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "challenge",
+            "outcome",
+            "reasoning",
+            "evidenceRefs",
+            "missingSources",
+            "findingIds"
+          ],
+          "properties": {
+            "challenge": {
+              "type": "string",
+              "minLength": 1
+            },
+            "outcome": {
+              "enum": ["SURVIVED", "DISPROVED", "UNRESOLVED", "NOT_APPLICABLE"]
+            },
+            "reasoning": {
+              "type": "string",
+              "minLength": 1
+            },
+            "evidenceRefs": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "pattern": "^(e[1-9][0-9]*|p-[a-f0-9]{24})$"
+              }
+            },
+            "missingSources": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "findingIds": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "pattern": "^f[1-9][0-9]*$"
+              }
+            }
           }
         }
       }

@@ -1,0 +1,480 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-e48ef5f7be6fc3268bebefcd",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w9-e48e-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "ffdcbfba28d0c9475ae6a0fd7e2fd7c300b0dc82",
+  "startedAt": "2026-12-16T02:13:49Z",
+  "completedAt": "2026-12-16T02:16:27Z",
+  "assigned": [
+    "lk-96596f77-cab3-4f66-918a-24cd6e878d7d",
+    "lk-9c5651c0-bf66-477b-8b48-c118ba14b9be",
+    "lk-9d4086ee-0c64-492a-bce1-93bc9b313072",
+    "lk-9d771bca-737b-4488-a038-4612b1d13d34",
+    "lk-a28b4d5a-006d-434e-ab09-86e4a0f27966",
+    "lk-a4977b38-06b9-4aa3-8db7-9c2c9548a0d4",
+    "lk-a665119a-eb45-4fd8-86c7-b68edb0c9549",
+    "lk-a8b6402d-7fb7-43ce-b0fc-dd814429fb2f",
+    "lk-ab3dc56e-61f3-4f34-959e-00bbac23554c",
+    "lk-acb32f43-b7ac-4794-8e92-a2475ab1a0aa"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-96596f77-cab3-4f66-918a-24cd6e878d7d",
+      "inputSha256": "22c6d31a5ad2802880796630b0f49663542bafb80ab67dfc3bf43b8e87cb5420",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record combines two independently amendable conformity rules with different triggers: art. 7.2.44 para. 1(1) (supply of the latest version available at contract formation, unless otherwise agreed) and para. 2 (duty to notify and supply necessary updates during the agreed continuous-supply period, at least two years from delivery for goods with digital elements, or otherwise the reasonably expected period, with the non-installation liability exemption). The title itself names both rules.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Split into (a) latest-version requirement at contract formation unless agreed otherwise (e1), noting that deviation for consumers is read with art. 7.2.42 para. 3 last sentence (express notice and separate express acceptance); and (b) update duty under para. 2 with its period rule (e2-e4) and the non-installation exemption as exception (e5-e7). Retain this composite as SPLIT with successor edges.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The exception says the exemption requires 'timely' notice; the text requires notice of the availability of the update and the consequences of non-installation, without a timeliness qualifier, and the trigger is the consumer not installing within a reasonable time, which the exception text omits.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6", "e7"],
+          "proposedCorrection": "State: if the consumer does not install supplied updates within a reasonable time, the undertaking is not liable for a defect resulting solely from that non-installation, provided it informed the consumer of availability and consequences and the non-installation or faulty installation was not due to shortcomings in the installation instructions.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cb9be3cbb3472dff2c998ac4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-183a071167ff456aafeff449",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4081275645d80e1c3931ac91",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "22c6d31a5ad2802880796630b0f49663542bafb80ab67dfc3bf43b8e87cb5420",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only where it sells consumer goods with digital elements (for example connected installations) or supplies digital products to consumers under art. 7.2.39, from 1 September 2027 subject to art. 49.",
+        "blind": true
+      },
+      "notes": "Archived Act of 22 July 2026 (BS 23 September 2026) and consolidated Book 7 read; cited article identical in both; art. 50 gives entry into force 1 September 2027 and art. 49 keeps prior rules for earlier legal acts and facts unless agreed otherwise; only art. 7.2.5 was later amended. Wording matches archived Act and consolidated Book 7. Scope arts. 7.2.38-7.2.41 (consumer, mandatory law in consumer's favour, digital exclusions in 7.2.40) checked. Negative scenario: B2B supply of software to a contractor is outside this section. Split needed for atomicity."
+    },
+    {
+      "propositionId": "lk-9c5651c0-bf66-477b-8b48-c118ba14b9be",
+      "inputSha256": "a03b6301e60167be9d3c9a25d69aa85e7416f0eccf553e1865191e0cf68b5cdd",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "Self-contained probe: the actor and action omit operative elements of art. 7.2.2 para. 2: one party undertakes both obligations, against a price in money, and the work concerns an immovable structure ('onroerend bouwwerk') or an important part of it, with transfer of ownership or a real use right on the land on which or the volume in which that structure is built, converted or demolished. 'Building, conversion or demolition work' alone is broader than the text (e.g. minor works that are not an important part of a structure) and would overclassify contracts as sales.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Actor/action: 'A contract by which one party undertakes, against a price in money, both the construction, conversion or demolition of an immovable structure or an important part of it and the transfer of ownership or a real use right over the land on which or the volume in which it is built, converted or demolished, is a sale, in derogation from art. 7.2.2 para. 1, second subparagraph.' Keep para. 3 (art. 7.4.57 paras 1-3 still apply) as a stated consequence or limitation.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says the archived Justel text lists subsequent amendments; the archived act and consolidated Book 7 show only art. 7.2.5 amended (Acts of 27 August 2026 and 19 October 2026), so art. 7.2.2 is unchanged.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "State that art. 7.2.2 is unchanged in the consolidated Book 7 as archived.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f5f6d388fc964aef626430d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-177829e6c9f65c831e94cea7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7cbfe06e3e846334c00eb986",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a03b6301e60167be9d3c9a25d69aa85e7416f0eccf553e1865191e0cf68b5cdd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Directly relevant to construction companies and developers that undertake building work combined with transfer of land or volume rights, from 1 September 2027 subject to art. 49.",
+        "blind": true
+      },
+      "notes": "Archived Act of 22 July 2026 (BS 23 September 2026) and consolidated Book 7 read; cited article identical in both; art. 50 gives entry into force 1 September 2027 and art. 49 keeps prior rules for earlier legal acts and facts unless agreed otherwise; only art. 7.2.5 was later amended. Para. 2 and para. 3 wording verified against Act and consolidated Book 7. Negative scenario: a contract for construction without any transfer of land or volume rights stays a service contract under para. 1 where the work is made to the client's specific needs."
+    },
+    {
+      "propositionId": "lk-9d4086ee-0c64-492a-bce1-93bc9b313072",
+      "inputSha256": "58fc2c8cfde574f1935218b4cf3d9829fd224f4b1855644e5fafa8e397577b8c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The record does not name the scope article 7.4.55 (contracts concerning construction, conversion or demolition of an immovable structure or an important part, and related intellectual services) or the extension in art. 7.2.2 para. 3, nor the 1 September 2027 entry into force and art. 49 transition that other records state.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add: scope art. 7.4.55 and art. 7.2.2 para. 3; Book 7 in force 1 September 2027 (Act art. 50), earlier contracts remain under prior rules (art. 49) unless agreed otherwise.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dc726d5a521de62433b65c05",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-089691fc0aea0c77499c8133",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d1d01b94987a46500031575",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-445062ffc3c241e10f29c820",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "58fc2c8cfde574f1935218b4cf3d9829fd224f4b1855644e5fafa8e397577b8c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 7.4.57 applies to contracts on construction, conversion or demolition of an immovable structure (art. 7.4.55) and, via art. 7.2.2 para. 3, to such contracts qualified as sales, from 1 September 2027 subject to art. 49.",
+        "blind": true
+      },
+      "notes": "Archived Act of 22 July 2026 (BS 23 September 2026) and consolidated Book 7 read; cited article identical in both; art. 50 gives entry into force 1 September 2027 and art. 49 keeps prior rules for earlier legal acts and facts unless agreed otherwise; only art. 7.2.5 was later amended. Para. 3 nullity and para. 1 conditions verified; wording identical in consolidated Book 7. Negative scenario: a clause limiting liability for non-structural defects falls under para. 4 and arts. 7.4.15-7.4.19, not this nullity."
+    },
+    {
+      "propositionId": "lk-9d771bca-737b-4488-a038-4612b1d13d34",
+      "inputSha256": "cef199bd8285ff9e98b7a72ebf57db99fbaf362cf258e77c1bf8ca2f055578d0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8e7767971ca860eaa75f01be",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d650147ca612649f87474b0a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a3533433baab0ee5b8417ee",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "cef199bd8285ff9e98b7a72ebf57db99fbaf362cf258e77c1bf8ca2f055578d0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies where a construction company sells consumer goods (movable tangible goods, art. 7.2.38) to consumers, including goods to be manufactured (art. 7.2.39 para. 2), from 1 September 2027 subject to art. 49.",
+        "blind": true
+      },
+      "notes": "Archived Act of 22 July 2026 (BS 23 September 2026) and consolidated Book 7 read; cited article identical in both; art. 50 gives entry into force 1 September 2027 and art. 49 keeps prior rules for earlier legal acts and facts unless agreed otherwise; only art. 7.2.5 was later amended. Art. 7.2.47 paras 1-2 verified, unchanged in consolidated text; scope arts. 7.2.38-7.2.41 checked (mandatory in consumer's favour). Second-hand reduction and digital extension are modifiers of the same presumption period: justified non-split. Negative scenario: immovable construction work is not a consumer good, so the presumption does not apply."
+    },
+    {
+      "propositionId": "lk-a28b4d5a-006d-434e-ab09-86e4a0f27966",
+      "inputSha256": "e00666f38b452f970c300e7309297033cf2ab87c6400ae804cce7723a9b9d4ec",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6dfbe139200a36c7843d142f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4def72af1db264ee2cc5aad7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-038a1aa9b588d05efe7bf7c8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e00666f38b452f970c300e7309297033cf2ab87c6400ae804cce7723a9b9d4ec",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General services-contract rule applying to construction contracts (art. 7.4.2 'aanneming'), from 1 September 2027 subject to art. 49.",
+        "blind": true
+      },
+      "notes": "Archived Act of 22 July 2026 (BS 23 September 2026) and consolidated Book 7 read; cited article identical in both; art. 50 gives entry into force 1 September 2027 and art. 49 keeps prior rules for earlier legal acts and facts unless agreed otherwise; only art. 7.2.5 was later amended. Art. 7.4.16 verified; art. 5.225 (Book 5, archived) defines attributability as fault or a duty to answer for non-performance. Context arts. 7.4.15, 7.4.17-7.4.19 read. Book 7 rules are supplementary (art. 7.1.1). Negative scenario: under the consumer-goods regime art. 7.2.47 instead presumes defects existed at delivery."
+    },
+    {
+      "propositionId": "lk-a4977b38-06b9-4aa3-8db7-9c2c9548a0d4",
+      "inputSha256": "7e1a99d8b22132063b808c61e13761d1668241e3608cf2961e5c095273c10b0b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 7.3.25 is supplementary law (art. 7.1.1); contracts may deviate. Art. 7.3.26 on the proof of condition (inventory, presumption) is the closely linked rule and is mandatory for both parties for immovable leases.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add that art. 7.3.25 is default law and cross-reference art. 7.3.26 (condition report and presumption).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-04f6c4d7bdb08f208e1dfbb7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14ef7b23fa1b691013a5aa79",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-884f2560176e243203f16322",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7e1a99d8b22132063b808c61e13761d1668241e3608cf2961e5c095273c10b0b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies when a construction company rents equipment, vehicles or premises as tenant under general Book 7 lease rules, from 1 September 2027 subject to art. 49 and special lease law.",
+        "blind": true
+      },
+      "notes": "Archived Act of 22 July 2026 (BS 23 September 2026) and consolidated Book 7 read; cited article identical in both; art. 50 gives entry into force 1 September 2027 and art. 49 keeps prior rules for earlier legal acts and facts unless agreed otherwise; only art. 7.2.5 was later amended. Wording verified; return obligation, damage liability and third-party damage form one regime for the tenant at lease end: justified non-split. Negative scenario: damage from normal wear is excluded."
+    },
+    {
+      "propositionId": "lk-a665119a-eb45-4fd8-86c7-b68edb0c9549",
+      "inputSha256": "3d8540a07b9eccc1dce2c30bddc0b05cc1f321c2e71a5bef4350e43d32cbee44",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 7.3.10 governs compensation at lease end (unjust enrichment for removable works the lessor keeps and permitted non-removable works; none for non-permitted non-removable works) and is the direct consequence of this rule; art. 7.3.21 is also supplementary law (art. 7.1.1).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add a reference to art. 7.3.10 and the supplementary-law status.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8e0f0bbcb1297717cc1afad2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29a3256a833df122e4f0245d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f61b321a3611268274d15da7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3d8540a07b9eccc1dce2c30bddc0b05cc1f321c2e71a5bef4350e43d32cbee44",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant where a construction company performs fit-out works for a tenant or rents premises itself, under general Book 7 lease rules from 1 September 2027 subject to art. 49 and special lease law.",
+        "blind": true
+      },
+      "notes": "Archived Act of 22 July 2026 (BS 23 September 2026) and consolidated Book 7 read; cited article identical in both; art. 50 gives entry into force 1 September 2027 and art. 49 keeps prior rules for earlier legal acts and facts unless agreed otherwise; only art. 7.2.5 was later amended. Art. 7.3.21 para. 2 verified, unchanged. Negative scenario: non-removable alterations without prior consent are not covered by the exemption."
+    },
+    {
+      "propositionId": "lk-a8b6402d-7fb7-43ce-b0fc-dd814429fb2f",
+      "inputSha256": "b20fa47a616d63fad64562058bd9e0b0b4493c896a7e7f71605f576c6156e298",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-de21ae5a6127e9c4adda3908",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38eb8c07c6340eeb959c845b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ef221d7fa5d0584697d7bb8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b20fa47a616d63fad64562058bd9e0b0b4493c896a7e7f71605f576c6156e298",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General sales rule that applies to any sale with a repurchase clause concluded by a construction company from 1 September 2027 subject to art. 49; low product relevance.",
+        "blind": true
+      },
+      "notes": "Archived Act of 22 July 2026 (BS 23 September 2026) and consolidated Book 7 read; cited article identical in both; art. 50 gives entry into force 1 September 2027 and art. 49 keeps prior rules for earlier legal acts and facts unless agreed otherwise; only art. 7.2.5 was later amended. Art. 7.2.12 verified, public-order limit and reduction to ten years correct; definition and limit form one rule (justified non-split). The resolutive-condition effect is not covered and need not be. Negative scenario: a sale without a reserved repurchase right is unaffected."
+    },
+    {
+      "propositionId": "lk-ab3dc56e-61f3-4f34-959e-00bbac23554c",
+      "inputSha256": "48073b21ddd6461202bf2633113521938b17250f25c677e76975b90d17339098",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Art. 7.4.35 contains independently amendable rules with different actors and consequences: para. 2 presumption that substitution is permitted (evidence rule); para. 3 liability of the mandatary (full performance if not permitted, only choice if permitted, none for a person designated by the mandator); para. 4 the mandator's direct claim against the substitute (not permitted) or direct contractual relationship (permitted). The record also labels this kind 'definition' although only para. 1 is a definition and it is not cited.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Split into: (a) presumption of permitted substitution (e1); (b) mandatary's liability for the substitute with the designated-person exception (e2-e4); (c) mandator's direct claim or direct contractual relationship with the substitute (e5-e6). Use kinds rule/entitlement, not definition.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a26caba63ac8eab90ee72f47",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb843b9262b79bcff78307e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a41b11d217275d2866a204c9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "48073b21ddd6461202bf2633113521938b17250f25c677e76975b90d17339098",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Mandate rules apply where a construction company acts as mandatary (for example purchasing or applying on a client's behalf), from 1 September 2027 subject to art. 49; they do not govern ordinary subcontracting under aanneming.",
+        "blind": true
+      },
+      "notes": "Archived Act of 22 July 2026 (BS 23 September 2026) and consolidated Book 7 read; cited article identical in both; art. 50 gives entry into force 1 September 2027 and art. 49 keeps prior rules for earlier legal acts and facts unless agreed otherwise; only art. 7.2.5 was later amended. Wording verified, unchanged in consolidated Book 7. Mandate is a service contract mainly for legal acts (art. 7.4.2); general auxiliaries are art. 7.4.30-7.4.31. Negative scenario: a contractor engaging a subcontractor for material works is governed by art. 7.4.30, not this article."
+    },
+    {
+      "propositionId": "lk-acb32f43-b7ac-4794-8e92-a2475ab1a0aa",
+      "inputSha256": "610ee178c00be861d3aa40a2404abd6905977a8ddd1127bcd5bfc6b6b9f88527",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Art. 7.4.23 para. 1 (prohibition of use with three alternative exceptions) and para. 2 (prohibition of examining the contents, with a different circumstances-based exception) are distinct, independently amendable prohibitions with different exception logic; the record combines them in one action.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Split into (a) prohibition of use of entrusted property unless consent, necessity for performance or necessity for preservation (e1-e4, alternatives); and (b) prohibition of examining the contents unless circumstances show it is permitted or necessary for performance (e5). Note both are supplementary law (art. 7.1.1) and linked to the custody duty in art. 7.4.22.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0ec8da12895d9d47f4cbf242",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ab62a1860494ee6c56f1592",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54efeba1c354007236433ed4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "610ee178c00be861d3aa40a2404abd6905977a8ddd1127bcd5bfc6b6b9f88527",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to construction companies entrusted with client property during works (for example equipment or materials held in custody), from 1 September 2027 subject to art. 49.",
+        "blind": true
+      },
+      "notes": "Archived Act of 22 July 2026 (BS 23 September 2026) and consolidated Book 7 read; cited article identical in both; art. 50 gives entry into force 1 September 2027 and art. 49 keeps prior rules for earlier legal acts and facts unless agreed otherwise; only art. 7.2.5 was later amended. Wording verified; consolidated text identical. Exception logic (OR) correctly captured. Negative scenario: using a client's machine on site because the works require it is permitted."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.1,
+      "detail": "run once by the orchestrator at ffdcbfba28d0c9475ae6a0fd7e2fd7c300b0dc82 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.5,
+      "detail": "run once by the orchestrator at ffdcbfba28d0c9475ae6a0fd7e2fd7c300b0dc82 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}

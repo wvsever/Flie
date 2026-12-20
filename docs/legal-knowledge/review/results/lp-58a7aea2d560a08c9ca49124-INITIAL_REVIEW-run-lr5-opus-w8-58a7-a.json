@@ -1,0 +1,564 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-58a7aea2d560a08c9ca49124",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w8-58a7-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "86905295058f173b5e03006be6e2356b38405997",
+  "startedAt": "2026-12-16T01:09:10Z",
+  "completedAt": "2026-12-16T01:11:12Z",
+  "assigned": [
+    "lk-08a66e31-37d4-4c63-b12f-cf0fc2a1fbca",
+    "lk-1df9fe0e-fbe2-4ac6-a187-d0961180ffb0",
+    "lk-64dceb38-dd6c-4a42-8b50-61b78a2ce557",
+    "lk-6d292207-ef99-486d-8fdc-0b5d02c312dc",
+    "lk-a4f22ad5-c7f6-420f-8b39-d91a5b6e0297",
+    "lk-a7163e7d-c744-4b58-a599-e08dcae2f116",
+    "lk-c82961ca-ba58-4409-bff8-a6cc7439d1ed",
+    "lk-d381f601-52f4-4f51-a519-d5ce1a64a1a3",
+    "lk-f20d15c1-325d-4ce2-960e-08ce52ca636f",
+    "lk-fe57db13-9747-4483-a23e-db2dc311976f"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-08a66e31-37d4-4c63-b12f-cf0fc2a1fbca",
+      "inputSha256": "c7323b685246114c7ad0cbd732da9111c5d147129e5eeb79e5bab6572bd74f26",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. 3 (Civil Code rules on sale and contracts for works apply subject to the Act's derogations) is a distinct consequence from the scope test of arts. 1-2 and is the provision whose reference changes meaning when the Act of 22 July 2026 repeals the old Civil Code articles on 1 September 2027; it could be its own record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e12"],
+          "proposedCorrection": "Optionally move art. 3 into a separate record linked to the scope definition, keeping the 2027 transitional note there.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1b2e237548a782734c434498",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a3d7c7fdb10138a76c7fa19",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6773ce067ac301f9c31860bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3743f1c103f2d0f3757c0c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35878eea666dbbce4cb2c91c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "civil-code-book-7-act-2026 (arts. 45 and 49 not re-read by this reviewer)"
+      ],
+      "attestation": {
+        "propositionSha256": "c7323b685246114c7ad0cbd732da9111c5d147129e5eeb79e5bab6572bd74f26",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Breyne Act and the architect legislation govern Belgian residential construction contracts and the client-architect-contractor relationship of construction companies.",
+        "blind": true
+      },
+      "notes": "Arts. 1-2 of the Act and RD art. 1 § 5 match the archived consolidation (Act change list: only arts. 5-6 changed by the Act of 22 July 2026; RD last changed 2012). Exclusions, the 80%/EUR 18,600 threshold and the study-assignment conditions are correctly stated."
+    },
+    {
+      "propositionId": "lk-1df9fe0e-fbe2-4ac6-a187-d0961180ffb0",
+      "inputSha256": "57225df3cbeae4b1772bd183cee665b75c45bbb2792fe3476c4eec27262720a1",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Art. 13 holds three independently amendable rules with different consequences and actors: (1) clauses contrary to arts. 3-6 and 8-11 and the price-revision decrees are deemed unwritten, with no time limit and invocable by anyone; (2) breach of art. 7 or 12 gives relative nullity of the contract or clause, invocable only by the buyer/principal before the authentic deed or provisional acceptance; (3) the authentic deed (drawn up by the notary) must state that arts. 7 and 12 were complied with (paragraph added in 1993).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e6"],
+          "proposedCorrection": "Split into: deemed-unwritten sanction (para 1); relative nullity for arts. 7/12 with its time limit and exclusive invoker (paras 2-3); deed mention obligation (para 4, notary/deed).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The deed statement that arts. 7 and 12 were complied with is recorded as a condition of the rule. In the text it is a separate formal requirement for the authentic deed, not a prerequisite for the deemed-unwritten sanction or for invoking nullity; read as a condition it suggests nullity depends on the deed's statement.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Move the deed mention out of conditions into its own obligation (separate record), and state that the timing limit applies only to the nullity of para 2, not to clauses deemed unwritten.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-73e1f26d0f74ff0a6fa278f1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "57225df3cbeae4b1772bd183cee665b75c45bbb2792fe3476c4eec27262720a1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Breyne Act and the architect legislation govern Belgian residential construction contracts and the client-architect-contractor relationship of construction companies.",
+        "blind": true
+      },
+      "notes": "Text of art. 13 is current per the archived change list (last amended 1993). Substance is correctly quoted; the defect is structure."
+    },
+    {
+      "propositionId": "lk-64dceb38-dd6c-4a42-8b50-61b78a2ce557",
+      "inputSha256": "e74ae2de27a98cdb88e647796e980d543e75db2cc3ad7ff1e37f54c52e4794b0",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record combines three articles with different actors and consequences: art. 14/2 (settlement proposed by FPS Economy officials, capped at the maximum criminal fine plus surcharges), art. 14/4 (public prosecutor's notification and the three-month default allowing the administrative fine procedure) and art. 14/6 (fine ranges for breaches of arts. 7, 8, 9, 11 and of arts. 10, 12). The fine amounts are independently amendable from the procedure.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Split into (a) settlement power and cap (art. 14/2), (b) prosecutor notification and three-month default (art. 14/4, with 14/5 as context), (c) the two fine bands (art. 14/6, possibly one record per band), each linked as sanction to the relevant substantive Breyne records.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4e7d7f6e4f4468ef82965368",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b68b5de0818e36f1bec9e0c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a55c4862af794d7cd3465a5f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "economic-law-code-2013 Book XV (arts. XV.31, XV.60/4, XV.61; not read)",
+        "Act of 5 March 1952 on surcharges (current multiplier not verified)"
+      ],
+      "attestation": {
+        "propositionSha256": "e74ae2de27a98cdb88e647796e980d543e75db2cc3ad7ff1e37f54c52e4794b0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Breyne Act and the architect legislation govern Belgian residential construction contracts and the client-architect-contractor relationship of construction companies.",
+        "blind": true
+      },
+      "notes": "Quotes and figures match arts. 14/2, 14/4 and 14/6 (inserted by the Act of 9 February 2024, in force 31 March 2024; no later change in the archived change list)."
+    },
+    {
+      "propositionId": "lk-6d292207-ef99-486d-8fdc-0b5d02c312dc",
+      "inputSha256": "c1f8e3dbba4955b698ffdf8125724446030737a16eca820bbd22e5015f997f29",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "The art. 10 third-paragraph fine for breach of art. 4 is also stated in lk-d381f601; keeping it in both records duplicates a sanction claim. Acceptable as the sanction of this obligation, but one owning record would be cleaner.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Keep the art. 4 fine here and drop it from lk-d381f601 (or link instead of restating).",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-248c97b0030d6ae283d48ba1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be6b9043b17948e01a76cc64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-703159d59cb01216ba73bebc",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "architect-exemption-royal-decree-1971-12-16 (article text not archived)",
+        "regional exemption decrees (Flemish 2003, Brussels 2008, Walloon CoDT) not re-read by this reviewer"
+      ],
+      "attestation": {
+        "propositionSha256": "c1f8e3dbba4955b698ffdf8125724446030737a16eca820bbd22e5015f997f29",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Breyne Act and the architect legislation govern Belgian residential construction contracts and the client-architect-contractor relationship of construction companies.",
+        "blind": true
+      },
+      "notes": "Art. 4 matches the archived consolidation (art. 4 not in the change list). Actor, permit-trigger, governor derogation and royal-decree exemption are correctly stated; regional replacement of the 1971 decree and francs fine are honestly limited."
+    },
+    {
+      "propositionId": "lk-a4f22ad5-c7f6-420f-8b39-d91a5b6e0297",
+      "inputSha256": "bed31e8f86c43c4ad3e6f819c6e08fba1e12748fea05cd20dfc2e30288a269a3",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "The worker's right to see all medical and exposure data in his health file (art. I.4-95 § 2, by reference to art. 9 of the Patient Rights Act) is an entitlement of a different actor (the worker) and an independently amendable rule; it is placed as a 'condition' of the physician's custody duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Split the worker's access right into its own entitlement record; keep custody/exclusive access (arts. I.4-84, I.4-88) and the general confidentiality measure (art. I.4-95 § 3) in this one.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. I.4-88, third paragraph, is an express derogation ('In afwijking van het eerste lid'): for group A and B employers with a permanently present occupational physician the file may be kept in the company. The record lists it as a condition while exceptions is empty, and the title states without qualification that the file is kept in the medical surveillance department or external service. The confidentiality of art. I.4-95 § 3 is also expressly subject to § 1 (transfer to the treating physician with the worker's consent), § 2 and arts. I.4-88 and I.4-92 (transfer), which are not shown as exceptions.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e7"],
+          "proposedCorrection": "Move the group A/B in-company derogation to exceptions and reflect it in the title; add the reservations of art. I.4-95 § 3 (§ 1 transmission to the worker's physician on request or with consent, art. I.4-92 transfer) as exceptions.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-32b2a5beb7699e1c909c1d7f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb617b144e325f8bd9b87a46",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-319475e52cbc181e01660161",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9de742ca248825904ee16771",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": ["Patient Rights Act of 22 August 2002, art. 9 (referenced; not read)"],
+      "attestation": {
+        "propositionSha256": "bed31e8f86c43c4ad3e6f819c6e08fba1e12748fea05cd20dfc2e30288a269a3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Codex on well-being at work applies to every Belgian employer, including construction companies.",
+        "blind": true
+      },
+      "notes": "Wellbeing code text updated to 3 June 2026; the cited articles carry 2019 and 2024 amendments, quoted correctly."
+    },
+    {
+      "propositionId": "lk-a7163e7d-c744-4b58-a599-e08dcae2f116",
+      "inputSha256": "af69e8edde5b89f555e778d3fc521d07097f607bb91ac4c412120f5821aeecac",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "Art. 6 (incompatibility of practising as an architect with being a contractor; applies to the person practising) and art. 2 § 2, 1° and 3° (conditions for a legal person to practise: no contractor or architect-official on its management body; contractors and architect-officials excluded from shareholding) are different provisions with different actors and independently amendable (art. 2 § 2 was replaced in 2024). The record also mixes in the unrelated majority and registration conditions of art. 2 § 2.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Split into (a) art. 6 incompatibility; (b) art. 2 § 2 conditions for an architect legal person (all five conditions, including the six-month regularisation period after death of a qualifying person and withdrawal by the Order), or limit (b) to the contractor exclusions with an explicit pointer to the remaining conditions.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Art. 2 § 2 1° and 3° exclude both contractors and architect-officials; the title mentions only contractors, and the shareholding exclusion refers to persons 'die gemeld zijn bij de raad van de Orde', which is not rendered.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Mention the architect-official exclusion and the notification of shareholders to the Order's council.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-654988714ded6618ceecc162",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7778f8fe16f386697a37e368",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "af69e8edde5b89f555e778d3fc521d07097f607bb91ac4c412120f5821aeecac",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Breyne Act and the architect legislation govern Belgian residential construction contracts and the client-architect-contractor relationship of construction companies.",
+        "blind": true
+      },
+      "notes": "Art. 6 unchanged; art. 2 § 2 in the version of the Act of 3 May 2024 (in force 22 June 2024), the current archived consolidation."
+    },
+    {
+      "propositionId": "lk-c82961ca-ba58-4409-bff8-a6cc7439d1ed",
+      "inputSha256": "717638010368ec2e929560cf3f9911547e28387e6bf9758263d5c8b06257f2b0",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins the employer's prohibition to employ workers subject to compulsory vaccination without a valid card (art. VII.1-55), the temporary contra-indication rule and the vaccinating physician's duty to recall the worker (art. VII.1-61), the occupational physician's duty to give a signed card on the FPS model (art. VII.1-63, paras 1-2) and the employer's duties to keep the last three cards with the health-assessment forms, keep them available to the TWW medical inspector and hand them to the leaving worker (art. VII.1-63, paras 3-6). These have different actors (employer, arts-inenter, occupational physician) and are independently amendable.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e9", "e10"],
+          "proposedCorrection": "Split into: employer prohibition with the temporary contra-indication as its exception (VII.1-55, VII.1-61 first para); physician recall duty; occupational physician card duty; employer card-keeping and hand-over duty.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "'Cards available at all times to the TWW medical inspector' and 'card drawn up and signed by the occupational physician on the FPS model' are obligations, not conditions of the prohibition.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e9", "e10"],
+          "proposedCorrection": "Record them as obligations in the split records.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6f8433e7545c1b70020c1128",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-078125df03800fbb177ac49e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aea4887fe9eb822efa3d7e31",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": ["wellbeing-at-work-code-2017 annex VII.1-6 (not extracted)"],
+      "attestation": {
+        "propositionSha256": "717638010368ec2e929560cf3f9911547e28387e6bf9758263d5c8b06257f2b0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Codex on well-being at work applies to every Belgian employer, including construction companies with workers exposed to vaccination-relevant risks.",
+        "blind": true
+      },
+      "notes": "Quoted text matches arts. VII.1-55, VII.1-61 and VII.1-63 in the version of the royal decree of 12 May 2024 (in force 20 June 2024). Overlap with lk-7debb6c2 (art. I.4-12) noted."
+    },
+    {
+      "propositionId": "lk-d381f601-52f4-4f51-a519-d5ce1a64a1a3",
+      "inputSha256": "4fff06a79c3cde29263dd46dfe275d80449d4910011b29bbc84d80e8b1e85a7c",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record bundles at least five distinct rules from three provisions and two Acts: the reservation of the title to diploma holders (art. 1 § 1), the fines for unlawful use and for altering the title (art. 10 paras 1-2), the fine for breaching art. 4 (art. 10 para 3, a different offender, already in lk-6d292207), the civil liability of architect legal persons for fines of their organs and appointees (art. 12) and the Order's duty to report infringements (Act of 26 June 1963, art. 2). Actors and triggers differ.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Split into: title reservation with its fines (art. 1 § 1 and art. 10 paras 1-2); civil liability of legal persons (art. 12); Order's reporting duty (1963 Act art. 2). Drop the art. 4 fine here and link to lk-6d292207.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The Order's reporting duty and the legal persons' civil liability are recorded as 'conditions' of the title prohibition. They are not prerequisites of the offence; read as conditions they would wrongly make the prohibition depend on a report by the Order or on the offender being a legal person.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e6"],
+          "proposedCorrection": "Record them as separate obligations/consequences (see f1).",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-703159d59cb01216ba73bebc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a8bdce85da30b120ad360ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7bd549fb4afb15abe674fff2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd872e07c798716436ee401d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4fff06a79c3cde29263dd46dfe275d80449d4910011b29bbc84d80e8b1e85a7c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Breyne Act and the architect legislation govern Belgian residential construction contracts and the client-architect-contractor relationship of construction companies.",
+        "blind": true
+      },
+      "notes": "Quotes match the archived consolidations (1939 Act to 12 June 2024; 1963 Act to 31 July 2026)."
+    },
+    {
+      "propositionId": "lk-f20d15c1-325d-4ce2-960e-08ce52ca636f",
+      "inputSha256": "c258f8e1b2cca6a10d441b5f2de63c58cc614a2ac29a90e83f55b26ce06af8de",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "Art. 7 is one content-of-contract obligation and is reasonably kept as one record, but point bbis also sets a substantive limit (a financing suspensive condition can never last longer than three months from conclusion) and point f a minimum delay compensation (at least a normal rent); these are substantive limits rather than mentions and could be separate claims if used for product rules.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e9"],
+          "proposedCorrection": "Optionally tag the three-month cap and the normal-rent minimum as quantities, or split them out if a product rule ever depends on them.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f94fe6b290f994a59390da77",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c258f8e1b2cca6a10d441b5f2de63c58cc614a2ac29a90e83f55b26ce06af8de",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Breyne Act and the architect legislation govern Belgian residential construction contracts and the client-architect-contractor relationship of construction companies.",
+        "blind": true
+      },
+      "notes": "Verified against the full art. 7 text in the archived HTML (last amended 1993; not changed by the 2026 Act). All points a-h, bbis, ebis and the bold nullity paragraph are correctly rendered; the King's power to set minimum conditions is in limitations."
+    },
+    {
+      "propositionId": "lk-fe57db13-9747-4483-a23e-db2dc311976f",
+      "inputSha256": "707d3b04d8f0657fb4e0780200ab78ebc2346874bbb66c9a6c4c09731442686c",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins two mutually exclusive regimes with different actors and implementing articles: the 5% security of recognised sellers/contractors (Act art. 12 para 1, RD art. 3: lodging with the Deposit and Consignment Office, 30-day proof, drawing by the buyer, release in halves, 15-day release duty and interest) and the completion-or-refund guarantee of non-recognised sellers/contractors (Act art. 12 para 2, RD art. 4: joint surety by a credit institution, mortgage company or insurer, notary mention in the sale deed, 30-day certificate, end at provisional acceptance). Each is independently amendable and sanctioned separately.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e11", "e14"],
+          "proposedCorrection": "Split into (a) security of recognised sellers/contractors (Act art. 12 para 1 + RD art. 3), with the buyer's release duty possibly separate, and (b) completion/refund guarantee of non-recognised sellers/contractors (Act art. 12 paras 2-3 + RD art. 4); keep the Deposit Office currency notes on (a).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The buyer's right to draw on the security for losses from delay or non-performance is an entitlement, not an exception to the security obligation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Record it as an entitlement of the buyer/principal in the split record (a).",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2a6a66654b2fb17346c311c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78828b49887d5a6ae1fe3779",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89b0b75e0ddd2891abf04dc4",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "deposit-consignment-office-act-2018-07-11 (not re-read by this reviewer)",
+        "contractor-recognition-act-1991 (not read)",
+        "ministerial decree of 23 January 1937 on global security (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "707d3b04d8f0657fb4e0780200ab78ebc2346874bbb66c9a6c4c09731442686c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Breyne Act and the architect legislation govern Belgian residential construction contracts and the client-architect-contractor relationship of construction companies.",
+        "blind": true
+      },
+      "notes": "Quotes match Act art. 12 and RD arts. 3-4 (RD text to 28 September 2012). Which forms the Deposit Office accepts today remains unknown, as the limitations say."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.8,
+      "detail": "run once by the orchestrator at 86905295058f173b5e03006be6e2356b38405997 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.2,
+      "detail": "run once by the orchestrator at 86905295058f173b5e03006be6e2356b38405997 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 17
+  }
+}

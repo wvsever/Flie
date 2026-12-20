@@ -1,0 +1,678 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-65ef1edd8fa7c600a0cb3ef8",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w19-65ef-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "56737b2c03c0b5fcdd5035aaef0c069936a91cdf",
+  "startedAt": "2026-12-16T17:49:29Z",
+  "completedAt": "2026-12-16T18:12:00Z",
+  "assigned": [
+    "lk-0eb3ad8f-ba22-4b86-89d6-a226dabcc395",
+    "lk-4981a3d9-e878-4c39-8b32-bf995af7eaf4",
+    "lk-37dc62ca-0e4e-40b6-bc7e-723232ca50c8",
+    "lk-220d70e6-d147-496a-839b-95f0be4b5c32",
+    "lk-9d658653-7714-4404-a82f-a51e5bae20ba",
+    "lk-8c77a728-0fdd-4533-92af-0dba058a63ab",
+    "lk-6201fcd0-8ab6-4b1d-bd7a-369040713221",
+    "lk-783027f4-8a6a-4c86-9020-33f16ea58c08",
+    "lk-3a27eaed-b00a-4b35-a184-f82bb83803db",
+    "lk-d344474a-3f44-4fb3-bee6-12a623bd4d94",
+    "lk-e190dba2-f7b8-4b78-8cf2-1c9301b0a385",
+    "lk-05951928-8912-4e03-9abd-a200d192ebe4"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0eb3ad8f-ba22-4b86-89d6-a226dabcc395",
+      "inputSha256": "184d3eb9d07fdc744940daea3ae4a0e2e8f4bd9e9dc3f8b06bf35faf604df7f3",
+      "outputSha256": "0ff23183e35fff9d1b8ab05f8fa351d1b664d640bac5ebd3d84bef5162c17c7c",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] The record joins all four paragraphs of art. 5.60.3: § 1 supervision and written notice of the delegate's name to the supervising authority, § 2 acceptance conditions and conformity check, § 3 delivery hours and § 4 delivery register. These are separately amendable duties with different triggers, and only §§ 3 and 4 give way to the permit. § 3 is also stated in lk-4981a3d9-e878-4c39-8b32-bf995af7eaf4, so the same rule is held twice.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e7", "e8", "e9"],
+          "proposedCorrection": "Split into separate records for § 1 (supervision and delegate notice), § 2 (acceptance conditions and conformity check) and § 4 (register, unless the permit provides otherwise). Hold § 3 in one record only: either a per-article successor of lk-4981a3d9 or here, not both.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in the archived VLAREM II (art. 5.60.3, version from 1 April 2019, identical in the Codex copies of 10 and 13 December 2026): four paragraphs with different triggers, of which only §§ 3 and 4 open with the permit reservation. Split into lk-9d658653-7714-4404-a82f-a51e5bae20ba (§ 1), lk-8c77a728-0fdd-4533-92af-0dba058a63ab (§ 2), lk-6201fcd0-8ab6-4b1d-bd7a-369040713221 (§ 3) and lk-783027f4-8a6a-4c86-9020-33f16ea58c08 (§ 4), each with the art. 5.60.1 scope and the rubric 60 criteria and exclusions; § 3 is held only in lk-6201fcd0-8ab6-4b1d-bd7a-369040713221, which is also the successor of lk-4981a3d9 for that paragraph. The § 2 and § 4 successors also absorb the twin record lk-501532f6-85d9-4289-85fd-06bbff45140b of package lp-532444defb52af1c39d4d0dc (MERGED).",
+          "resolutionEvidence": [
+            "p-3a6d192b84dcdb5e83ea6b86",
+            "p-59ce9ca44525dc3de2016390",
+            "p-d06f68e6f91a5127c2d98cd6",
+            "p-3c3aced08615a1cc32c86673"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus a f2] The force note relies on the Codex check of 9 December 2026 only. the archive holds Codex Vlaanderen copies of VLAREM II dated 10 and 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-10 and -2026-12-13) that show the same wording as current with no later version.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Cite the 10 and 13 December 2026 Codex copies as confirming the 1 April 2019 wording.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Each successor cites the Codex copies of 10 and 13 December 2026 (art. 5.60.3 passages p-e40e07145333a5c3d05bfea8, p-ac6e17dea0cdbb1a9dcd058c), which show the 1 April 2019 wording as current with no later version; the split original gets a dated line saying so.",
+          "resolutionEvidence": ["p-e40e07145333a5c3d05bfea8", "p-ac6e17dea0cdbb1a9dcd058c"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] The record joins the four paragraphs of VLAREM II art. 5.60.3 into one obligation: § 1 supervision of delivery, acceptance and filling plus written notice of the delegate; § 2 acceptance conditions for soil materials; § 3 the 7:00-19:00 delivery window; § 4 the delivery register. They are independently amendable consequences with different derogation scope: only §§ 3 and 4 yield to the environmental permit, §§ 1 and 2 do not, yet the single exceptions entry and action merge them. § 3 is also duplicated in lk-4981a3d9.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e8", "e9"],
+          "proposedCorrection": "Split into four successor records, one per paragraph of art. 5.60.3 (supervision and delegate notice; acceptance conditions; delivery hours, coordinated with the split of lk-4981a3d9 so § 3 is held once; register), each keeping the rubric 60 scope condition and attaching the permit derogation only to §§ 3 and 4.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in the archived VLAREM II (art. 5.60.3, version from 1 April 2019, identical in the Codex copies of 10 and 13 December 2026): four paragraphs with different triggers, of which only §§ 3 and 4 open with the permit reservation. Split into lk-9d658653-7714-4404-a82f-a51e5bae20ba (§ 1), lk-8c77a728-0fdd-4533-92af-0dba058a63ab (§ 2), lk-6201fcd0-8ab6-4b1d-bd7a-369040713221 (§ 3) and lk-783027f4-8a6a-4c86-9020-33f16ea58c08 (§ 4), each with the art. 5.60.1 scope and the rubric 60 criteria and exclusions; § 3 is held only in lk-6201fcd0-8ab6-4b1d-bd7a-369040713221, which is also the successor of lk-4981a3d9 for that paragraph. The § 2 and § 4 successors also absorb the twin record lk-501532f6-85d9-4289-85fd-06bbff45140b of package lp-532444defb52af1c39d4d0dc (MERGED).",
+          "resolutionEvidence": [
+            "p-3a6d192b84dcdb5e83ea6b86",
+            "p-59ce9ca44525dc3de2016390",
+            "p-d06f68e6f91a5127c2d98cd6",
+            "p-3c3aced08615a1cc32c86673"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3a6d192b84dcdb5e83ea6b86",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59ce9ca44525dc3de2016390",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d06f68e6f91a5127c2d98cd6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c3aced08615a1cc32c86673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28136c51a8ff752e516df673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed608898a619ca194c9ecd1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e40e07145333a5c3d05bfea8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac6e17dea0cdbb1a9dcd058c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "successorIds": [
+        "lk-9d658653-7714-4404-a82f-a51e5bae20ba",
+        "lk-8c77a728-0fdd-4533-92af-0dba058a63ab",
+        "lk-6201fcd0-8ab6-4b1d-bd7a-369040713221",
+        "lk-783027f4-8a6a-4c86-9020-33f16ea58c08"
+      ],
+      "notes": "Split into four per-paragraph successors (A1-A4 in the order §§ 1-4); lifecycle SPLIT, original text kept with a dated limitation; review set to null. The two reviewers agreed."
+    },
+    {
+      "propositionId": "lk-4981a3d9-e878-4c39-8b32-bf995af7eaf4",
+      "inputSha256": "ac2a7c8a16e064565567186b09309a11834f516bd489d8b9515952ac183c0c07",
+      "outputSha256": "31faa360366b9b4ac067708fe21c8d6601e632292cfa722e073c5cf88eb381f2",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus a f1] The record joins three provisions from three chapters: art. 5.2.1.2 § 3 (waste installations, rubric 2, supply and removal), art. 5.60.3 § 3 (pit filling, rubric 60, supply only) and art. 5.63.2.3 (dredging spoil, rubric 63, supply and removal). Each has a different actor and installation type, a different scope article and a separately amendable text. The rubric 60 part duplicates § 3 in lk-0eb3ad8f-ba22-4b86-89d6-a226dabcc395.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into one record per article, each with its own scope condition (arts. 5.2.1.1 § 1, 5.60.1 and 5.63.1.1). Keep the rubric 60 hours rule in only one record.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified: arts. 5.2.1.2, § 3 (from 1 June 2020, scope art. 5.2.1.1, § 1, rubric 2), 5.60.3, § 3 (from 1 April 2019, scope art. 5.60.1, rubric 60) and 5.63.2.3 (from 1 April 2019, scope art. 5.63.1.1, rubric 63) are separate articles of three chapters, all unchanged in the Codex copies of 10 and 13 December 2026. Split into lk-3a27eaed-b00a-4b35-a184-f82bb83803db (art. 5.2.1.2, § 3, with the art. 5.2.1.1, § 6 exclusion and the art. 5.2.2.13.1 own-waste exception found in the text), lk-6201fcd0-8ab6-4b1d-bd7a-369040713221 (art. 5.60.3, § 3, shared with the split of lk-0eb3ad8f so the rule is held once) and lk-d344474a-3f44-4fb3-bee6-12a623bd4d94 (art. 5.63.2.3, with the rubric 63 bank-deposit exception).",
+          "resolutionEvidence": [
+            "p-d66803386b2aecd9b324c1c1",
+            "p-d06f68e6f91a5127c2d98cd6",
+            "p-992ee1b4cda37b5432635bd0",
+            "p-577faf214a349a9bf2fde6ea",
+            "p-5df3a91da09e0d979d427f31",
+            "p-2888080a0056a5fe06800d1a"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus a f2] The force note says the later changes from 11 December 2026 were not verified. The Codex copies of 10 and 13 December 2026 show arts. 5.2.1.2 (from 1 June 2020), 5.60.3 and 5.63.2.3 (from 1 April 2019) unchanged.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Update the limitation to cite the 10 and 13 December 2026 Codex copies.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "The successors cite the Codex copies of 10 and 13 December 2026 for arts. 5.2.1.2, 5.60.3 and 5.63.2.3 (no later version).",
+          "resolutionEvidence": [
+            "p-8f806ffd7fd38bfc7ab8b130",
+            "p-41eda0afc192b9124934542e",
+            "p-483f62caab263f6a43c5dcc9",
+            "p-5a3856d1fe64e1fc4994f2a6"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] The record joins three separate articles in three chapters with different actors and installations: art. 5.2.1.2 § 3 (rubric 2 waste installations, waste supply and removal), art. 5.60.3 § 3 (rubric 60 pit fillings, supply of soil only) and art. 5.63.2.3 (rubric 63 dredging-spoil installations). Each is independently amendable (5.2.1.2 from 1 June 2020, the others from 1 April 2019), and art. 5.60.3 § 3 is also contained in lk-0eb3ad8f.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e6", "e7"],
+          "proposedCorrection": "Split into one record per article, each with its own chapter scope and permit derogation, and hold art. 5.60.3 § 3 in only one record (coordinated with the split of lk-0eb3ad8f).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified: arts. 5.2.1.2, § 3 (from 1 June 2020, scope art. 5.2.1.1, § 1, rubric 2), 5.60.3, § 3 (from 1 April 2019, scope art. 5.60.1, rubric 60) and 5.63.2.3 (from 1 April 2019, scope art. 5.63.1.1, rubric 63) are separate articles of three chapters, all unchanged in the Codex copies of 10 and 13 December 2026. Split into lk-3a27eaed-b00a-4b35-a184-f82bb83803db (art. 5.2.1.2, § 3, with the art. 5.2.1.1, § 6 exclusion and the art. 5.2.2.13.1 own-waste exception found in the text), lk-6201fcd0-8ab6-4b1d-bd7a-369040713221 (art. 5.60.3, § 3, shared with the split of lk-0eb3ad8f so the rule is held once) and lk-d344474a-3f44-4fb3-bee6-12a623bd4d94 (art. 5.63.2.3, with the rubric 63 bank-deposit exception).",
+          "resolutionEvidence": [
+            "p-d66803386b2aecd9b324c1c1",
+            "p-d06f68e6f91a5127c2d98cd6",
+            "p-992ee1b4cda37b5432635bd0"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d66803386b2aecd9b324c1c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d06f68e6f91a5127c2d98cd6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-992ee1b4cda37b5432635bd0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577faf214a349a9bf2fde6ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b493723d3a4f33914d905eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f2955f6e9808199007d67f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28136c51a8ff752e516df673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-516a3862efc1c268a557b9e6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "successorIds": [
+        "lk-3a27eaed-b00a-4b35-a184-f82bb83803db",
+        "lk-6201fcd0-8ab6-4b1d-bd7a-369040713221",
+        "lk-d344474a-3f44-4fb3-bee6-12a623bd4d94"
+      ],
+      "notes": "Split into three per-article successors; the rubric 60 successor is shared with lk-0eb3ad8f. Lifecycle SPLIT, original kept; review set to null. Reviewers agreed."
+    },
+    {
+      "propositionId": "lk-37dc62ca-0e4e-40b6-bc7e-723232ca50c8",
+      "inputSha256": "8c18ea4853c08fd60b465961dc582331139f490374c7288e96d73ad30a7b2ac2",
+      "outputSha256": "f893fa4ead5b64aed4e87583aef3c429c63137a43f97609ab0b1bf8dcb0edecf",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus a f1] The record combines (a) the operator's material restriction on what may be used as fill (paras 1-3, with permit derogations, stricter values and the top-layer extension) and (b) the builder's ('bouwheer') duty to provide, for each filling, a study by a soil remediation expert. These have different actors and are separately amendable; the actor field itself names two parties.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e4"],
+          "proposedCorrection": "Split into: (1) the operator's fill-material requirements, with the permit derogation (80% of the remediation standards for destination types I-III, type III values for types IV-V, except the top 150 cm, which can be extended to 2 m) and the power to set stricter values; and (2) the builder's expert-study duty with its two proof elements and the evaluation against the receiving soil.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in art. 5.60.2 (version from 26 November 2022, identical in the Codex copies of 10 and 13 December 2026): the operator's filling-material rule and the builder's (bouwheer) study are duties of different actors. Split into lk-e190dba2-f7b8-4b78-8cf2-1c9301b0a385 (operator: paragraphs 1, 2, 3, 5 and 6, with the permit deviation, stricter values and the 150 cm/2 m top layer) and lk-05951928-8912-4e03-9abd-a200d192ebe4 (builder's study, paragraph 4). Both successors also absorb the twin record lk-a1d625f3-79d0-4e34-b239-901e1475357e of package lp-532444defb52af1c39d4d0dc (MERGED).",
+          "resolutionEvidence": ["p-81b6bad31d0cf4cf49f9650f"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f2] The title and action state a general rule for 'filling quarries, pits and excavations'. Chapter 5.60 applies only to installations classified under rubric 60 (art. 5.60.1, e7), but the conditions omit the rubric 60 criteria: a pit whose deepest point is at least 1.5 m below ground level before the first filling, capacity of 1,000 m³ or more, and the rubric's exclusions (functional raising above ground level to make land ready for building; filling, with soil fit for use, of below-ground structures such as cellars exposed during building or demolition works; filling with waste falls under rubric 2). Limitation 2 leaves open whether backfilling a building excavation is covered, although the archived rubric 60 text (p-ed608898a619ca194c9ecd1c, from 3 November 2026) answers it in part. For a construction company, the title suggests the rule applies to ordinary excavation backfill.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Add the rubric 60 scope condition and exclusions, citing the per-rubric source as the companion records lk-0d86dee8 and lk-0eb3ad8f do. Narrow the title to rubric 60 installations, add a negative scenario (backfilling exposed cellars during building works with soil fit for use), and remove or narrow limitation 2.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. 5.60.1 limits chapter 5.60 to rubric 60, and rubric 60 (per-rubric source, version from 3 November 2026) requires a pit at least 1.5 m deep before the first filling, capacity from 1,000 m³ (class 2; above 10,000 m³ class 1), and excludes filling with waste (rubric 2), functional raising above ground level to make land ready for building, and filling of exposed below-ground structures such as cellars with soil fit for use. Both successors (lk-e190dba2-f7b8-4b78-8cf2-1c9301b0a385, lk-05951928-8912-4e03-9abd-a200d192ebe4) carry these as conditions and exceptions with quotations; the unverified-backfilling limitation is replaced by the cellar exclusion.",
+          "resolutionEvidence": ["p-28136c51a8ff752e516df673", "p-ed608898a619ca194c9ecd1c"]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus a f3] The title presents 'stab-proof material in dry conditions' as the content of VLAREBO art. 162. In the current version (from 1 April 2019), art. 162 sets the physical limits instead: stones not naturally present at most 5 mass% and at most 50 mm, other foreign materials at most 1%, and, for a rubric 60 filling below the top 150 cm, stones up to 200 mm if they are at most 1%. The stab-proof requirement is VLAREM II's own sentence. The limitation that the VLAREBO references 'may have been renumbered' is stale, because the archived VLAREBO (flemish-vlarebo-2007) shows art. 162 and annexes IV and V in force.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Separate the VLAREM II stab-proof requirement from the art. 162 limits, mention the rubric 60 stone-size relaxation, and update the VLAREBO limitation.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Verified VLAREBO art. 162 (version 1356533 from 1 April 2019, no later or future version in the archive): physical limits and, for rubric 60 fillings outside the top 150 cm, stones up to 200 mm if at most 1 mass %. lk-e190dba2-f7b8-4b78-8cf2-1c9301b0a385 quotes it separately from VLAREM II's stab-proof sentence and drops the renumbering caveat.",
+          "resolutionEvidence": ["p-190e473b2c77fe39c29bc926"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus b f1] The record joins three rules of art. 5.60.2 with different actors and consequences: the material quality rule for fillings (operator: non-contaminated soil meeting VLAREBO art. 162 and annex V free-use values, stab-proof soil in the dry); the permit derogation regime (permit may relax up to 80 % of remediation standards or type III values below the top 150 cm, extendable to 2 m, or set stricter values); and the duty of the builder ('bouwheer') to supply, for each filling, a study by a soil remediation expert. A distinct actor requires a separate record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Split into (a) the operator's material quality rule with the permit derogation and stricter-value options as exceptions, and (b) the builder's study obligation for each filling (including the last sentence: the study evaluates the soil against the receiving ground), both with the rubric 60 scope condition.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in art. 5.60.2 (version from 26 November 2022, identical in the Codex copies of 10 and 13 December 2026): the operator's filling-material rule and the builder's (bouwheer) study are duties of different actors. Split into lk-e190dba2-f7b8-4b78-8cf2-1c9301b0a385 (operator: paragraphs 1, 2, 3, 5 and 6, with the permit deviation, stricter values and the 150 cm/2 m top layer) and lk-05951928-8912-4e03-9abd-a200d192ebe4 (builder's study, paragraph 4). Both successors also absorb the twin record lk-a1d625f3-79d0-4e34-b239-901e1475357e of package lp-532444defb52af1c39d4d0dc (MERGED).",
+          "resolutionEvidence": ["p-81b6bad31d0cf4cf49f9650f"]
+        },
+        {
+          "id": "f5",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f2] Title and action state generally that quarries, pits and excavations may be filled only with non-contaminated soil and that the builder must supply an expert study for each filling, and a limitation says it was not verified whether backfilling a building excavation is covered. Art. 5.60.1 limits the chapter to rubric 60 installations, and archived rubric 60 (flemish-vlarem-ii-annex-1-rubrics-57-63-2026-11-03, p-ed608898a619ca194c9ecd1c, from 3 November 2026) requires a pit whose deepest point lies at least 1.5 m below ground level, a capacity of at least 1,000 m³, and excludes functional raising above ground level to make land ready for building and the filling with conforming soil of below-ground constructions (such as cellars) exposed during building or demolition works; filling with waste falls under rubric 2. Without these, a construction company would read the rule as applying to ordinary building-pit backfilling.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Add the rubric 60 scope condition (depth, capacity bands, class) and the rubric 60 exclusions with their cited text, as the sibling records lk-0d86dee8 and lk-0eb3ad8f do, and replace the unverified-backfilling limitation with the excluded scenario.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Verified: art. 5.60.1 limits chapter 5.60 to rubric 60, and rubric 60 (per-rubric source, version from 3 November 2026) requires a pit at least 1.5 m deep before the first filling, capacity from 1,000 m³ (class 2; above 10,000 m³ class 1), and excludes filling with waste (rubric 2), functional raising above ground level to make land ready for building, and filling of exposed below-ground structures such as cellars with soil fit for use. Both successors (lk-e190dba2-f7b8-4b78-8cf2-1c9301b0a385, lk-05951928-8912-4e03-9abd-a200d192ebe4) carry these as conditions and exceptions with quotations; the unverified-backfilling limitation is replaced by the cellar exclusion.",
+          "resolutionEvidence": ["p-28136c51a8ff752e516df673", "p-ed608898a619ca194c9ecd1c"]
+        },
+        {
+          "id": "f6",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus b f3] VLAREBO is archived (flemish-vlarebo-2007): art. 162 (version from 1 April 2019, no future version) is the physical-composition rule and its 2° allows, for a rubric 60 filling and outside the top 150 cm, foreign stones up to 200 mm if they are at most 1 mass %. The limitation that the references may have been renumbered and were not checked is stale.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Cite VLAREBO art. 162 and its rubric 60 stone derogation; drop the renumbering caveat.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "As a f3: art. 162 and its rubric 60 stone derogation are quoted in lk-e190dba2-f7b8-4b78-8cf2-1c9301b0a385; the renumbering caveat is dropped.",
+          "resolutionEvidence": ["p-190e473b2c77fe39c29bc926"]
+        },
+        {
+          "id": "f7",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus b f4] The condition 'the permit may set stricter values' cites e5 (extension of the top layer to 2 m) besides e6; e5 belongs to the quantities entry.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e6"],
+          "proposedCorrection": "Cite e6 only for the stricter-values condition.",
+          "rootCause": "OTHER",
+          "resolutionNote": "In lk-e190dba2-f7b8-4b78-8cf2-1c9301b0a385 the stricter-values condition cites only the stricter-values sentence; the 2 m extension is a separate quantity.",
+          "resolutionEvidence": ["p-81b6bad31d0cf4cf49f9650f"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-81b6bad31d0cf4cf49f9650f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28136c51a8ff752e516df673",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "successorIds": [
+        "lk-e190dba2-f7b8-4b78-8cf2-1c9301b0a385",
+        "lk-05951928-8912-4e03-9abd-a200d192ebe4"
+      ],
+      "unreadSources": [
+        "VLAREBO art. 161 and annexes IV and V (values not restated)",
+        "Standard procedure for the soil remediation expert's study (not archived; unknown)"
+      ],
+      "notes": "Split by actor into the operator's rule and the builder's study, both scoped to rubric 60 with its exclusions; lifecycle SPLIT, original kept; review set to null. Reviewers agreed."
+    },
+    {
+      "propositionId": "lk-220d70e6-d147-496a-839b-95f0be4b5c32",
+      "inputSha256": "7fb4dfc561a239005baa68b4cf95b338129acafa6a22e35a2ef814a40f75564c",
+      "outputSha256": "6e00f446a669160c9e91421d020b594b84795e724e0cac6cb0b55446f2d3108c",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] The heading of rubric 17.3 excludes stores classified under 17.1, 17.4 and 48 (p-0bf3607738fe4984153fafef). Rubric 17.4 (from 3 November 2026, unchanged in the 13 December 2026 Codex copy) classifies, as class 3, stores of dangerous liquids and solids in packaging of at most 30 litres or 30 kg when total storage is between 50 kg/l and 5,000 kg/l. A contractor keeping diesel in jerrycans therefore falls under 17.4, not under 17.3.2.1.1, and from 50 kg rather than 100 kg. The record's actor is exactly that contractor, yet it lists only the residential band as an exception, so it overstates when 17.3.2.1.1 applies.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add the 17.3 exclusions (stores under 17.1, 17.4 and 48) as exceptions, and state the 17.4 band for packaging of at most 30 l/30 kg (50 to 5,000 kg/l, class 3), citing the rubric 17.4 row. Add a negative scenario for packaged diesel.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the per-rubric source flemish-vlarem-ii-annex-1-rubrics-16-18-2026-11-03 (version 1553166 from 3 November 2026): the rubric 17.3 heading excludes stores under rubrics 17.1, 17.4 and 48, and rubric 17.4 classifies as class 3 stores in packagings of at most 30 l or 30 kg with maximum storage between 50 kg/l and 5,000 kg/l (except rubric 48 stores and GHS01 products). Added both as quoted exceptions (e10, e11) with the jerrycan negative scenario and a pointer to lk-b0457a31. Reviewer b rated this MINOR; the archived text supports a material omission for the record's own actor, so it is resolved as MAJOR.",
+          "resolutionEvidence": ["p-eebc543041c06a7aaa448dce", "p-5a57bc352109346f6caef774"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus a f2] The record does not check whether the version from 3 November 2026 is still in force. The 13 December 2026 Codex copy (and the per-rubric source flemish-vlarem-ii-annex-1-rubrics-16-18-2026-11-03) shows the same rubric 17.3.2.1.1 rows with no later version.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Record that the 13 December 2026 Codex copy confirms the rows.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Force limitation now cites the per-rubric source and the Codex copy of 13 December 2026 (no later version).",
+          "resolutionEvidence": ["p-163d5435da6cc55abca26505", "p-ae3c02e9130b2a642686173d"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] The rubric 17.3 heading in the cited text excludes stores listed under rubrics 17.1, 17.4 and 48, and the rubric 17 preamble (p-0bf3607738fe4984153fafef) states that only pictogram GHS02 counts for the sub-classification of liquid fuels and that liquid fuels without GHS02 fall under rubric 6.4; the record carries the 6.4 point only as an uncited limitation and omits the 17.1/17.4/48 exclusion.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Add the rubric 17.3 exclusions (17.1, 17.4, 48) and the GHS02-only rule for liquid fuels from the rubric 17 preamble as cited exceptions/conditions.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added the 17.1/17.4/48 exclusion as an exception (e10) and the GHS02-only rule for liquid fuels from the rubric 17 heading as a quoted condition (e12).",
+          "resolutionEvidence": ["p-eebc543041c06a7aaa448dce", "p-628a88590184136c92f453f6"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus b f2] The per-rubric source flemish-vlarem-ii-annex-1-rubrics-16-18-2026-11-03 (Codex article version 1553166, start 3 November 2026, no end date) is archived and its cell layout confirms the class and VLAREBO columns read here (A* for class 2, coordinator B, M2 and B* for class 1). The limitations still say force after 9 December 2026 and the column alignment were not verified.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7", "e8"],
+          "proposedCorrection": "Cite the per-rubric source for the rubric 17.3.2.1.1 rows and update the force and column-alignment limitations.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Added the per-rubric rows (e13) confirming the class, coordinator, MBS and VLAREBO columns; force and column limitations updated.",
+          "resolutionEvidence": ["p-979e99f35465cf5f126c90a1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-afccabccf53dbfaff318e710",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bf3607738fe4984153fafef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22135b35a1b520c65918ddbf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32a956e5f9a96d92793b5555",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eebc543041c06a7aaa448dce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a57bc352109346f6caef774",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-628a88590184136c92f453f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-979e99f35465cf5f126c90a1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-163d5435da6cc55abca26505",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Corrected in place (no split): exclusions, 17.4 band and GHS02 rule added from the per-rubric source; the rubric 6.4 pointer now names the successor of lk-6305034e. Review set to null."
+    },
+    {
+      "propositionId": "lk-9d658653-7714-4404-a82f-a51e5bae20ba",
+      "inputSha256": "67d0e4eede52157b48ec705607ddb463773957ed8761c75256c517882a2b7e27",
+      "outputSha256": "67d0e4eede52157b48ec705607ddb463773957ed8761c75256c517882a2b7e27",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3a6d192b84dcdb5e83ea6b86",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28136c51a8ff752e516df673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed608898a619ca194c9ecd1c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "New record, LR5 improvement 2026-12-16: SPLIT_FROM lk-0eb3ad8f-ba22-4b86-89d6-a226dabcc395; art. 5.60.3, § 1 (supervision and delegate notice) with the rubric 60 scope and exclusions. Not yet reviewed (review null)."
+    },
+    {
+      "propositionId": "lk-8c77a728-0fdd-4533-92af-0dba058a63ab",
+      "inputSha256": "f2ca17b3655442cd8d2d85b9fce6336f3bee68d9d9af3017dd5a3e9fbb998919",
+      "outputSha256": "f2ca17b3655442cd8d2d85b9fce6336f3bee68d9d9af3017dd5a3e9fbb998919",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-59ce9ca44525dc3de2016390",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28136c51a8ff752e516df673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed608898a619ca194c9ecd1c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-e190dba2-f7b8-4b78-8cf2-1c9301b0a385": "13a591d10ef4aeb3da682869ea92eea138873eb5f68a760ec258e5399bdfd89c"
+      },
+      "notes": "New record, LR5 improvement 2026-12-16: SPLIT_FROM lk-0eb3ad8f-ba22-4b86-89d6-a226dabcc395 and MERGED_FROM lk-501532f6-85d9-4289-85fd-06bbff45140b; art. 5.60.3, § 2 (acceptance and conformity check, no permit reservation), DEPENDS_ON lk-e190dba2-f7b8-4b78-8cf2-1c9301b0a385 for non-polluted soil (art. 5.60.2). This record is the surviving successor; the merged twin is lk-501532f6-85d9-4289-85fd-06bbff45140b of package lp-532444defb52af1c39d4d0dc (its own item is in that package's result)."
+    },
+    {
+      "propositionId": "lk-6201fcd0-8ab6-4b1d-bd7a-369040713221",
+      "inputSha256": "36466a3d99a2f8f40577fdcdef9f7b6ab20b9e62825cade43a424fe5f83688be",
+      "outputSha256": "36466a3d99a2f8f40577fdcdef9f7b6ab20b9e62825cade43a424fe5f83688be",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d06f68e6f91a5127c2d98cd6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28136c51a8ff752e516df673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed608898a619ca194c9ecd1c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "New record, LR5 improvement 2026-12-16: SPLIT_FROM lk-0eb3ad8f-ba22-4b86-89d6-a226dabcc395 and lk-4981a3d9-e878-4c39-8b32-bf995af7eaf4; art. 5.60.3, § 3 (delivery hours) held once. Not yet reviewed."
+    },
+    {
+      "propositionId": "lk-783027f4-8a6a-4c86-9020-33f16ea58c08",
+      "inputSha256": "14acf16d3e582dbe03e4e0e30118dfe4d00d37ddd9075d26375b5061172f6330",
+      "outputSha256": "14acf16d3e582dbe03e4e0e30118dfe4d00d37ddd9075d26375b5061172f6330",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3c3aced08615a1cc32c86673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28136c51a8ff752e516df673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed608898a619ca194c9ecd1c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "New record, LR5 improvement 2026-12-16: SPLIT_FROM lk-0eb3ad8f-ba22-4b86-89d6-a226dabcc395 and MERGED_FROM lk-501532f6-85d9-4289-85fd-06bbff45140b; art. 5.60.3, § 4 (delivery register, permit reservation). This record is the surviving successor; the merged twin is lk-501532f6-85d9-4289-85fd-06bbff45140b of package lp-532444defb52af1c39d4d0dc (its own item is in that package's result)."
+    },
+    {
+      "propositionId": "lk-3a27eaed-b00a-4b35-a184-f82bb83803db",
+      "inputSha256": "5be60153d3839c370b75ebc47f0662e5ff0e6efc5559c888b35d589124fe080c",
+      "outputSha256": "5be60153d3839c370b75ebc47f0662e5ff0e6efc5559c888b35d589124fe080c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d66803386b2aecd9b324c1c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577faf214a349a9bf2fde6ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5df3a91da09e0d979d427f31",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2888080a0056a5fe06800d1a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "New record, LR5 improvement 2026-12-16: SPLIT_FROM lk-4981a3d9-e878-4c39-8b32-bf995af7eaf4; art. 5.2.1.2, § 3 (waste installations) with the art. 5.2.1.1, § 6 exclusion and the art. 5.2.2.13.1 own-waste exception. Not yet reviewed."
+    },
+    {
+      "propositionId": "lk-d344474a-3f44-4fb3-bee6-12a623bd4d94",
+      "inputSha256": "b94bc692c9ba302a55d2df980571a29a2591a1783544c4164cbc5bd4a727602e",
+      "outputSha256": "b94bc692c9ba302a55d2df980571a29a2591a1783544c4164cbc5bd4a727602e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-992ee1b4cda37b5432635bd0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f2955f6e9808199007d67f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed608898a619ca194c9ecd1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee0280d08b9e5c6b36bd2608",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "New record, LR5 improvement 2026-12-16: SPLIT_FROM lk-4981a3d9-e878-4c39-8b32-bf995af7eaf4; art. 5.63.2.3 (dredging spoil installations) with the chapter 5.63 scope and the rubric 63 exception. Not yet reviewed."
+    },
+    {
+      "propositionId": "lk-e190dba2-f7b8-4b78-8cf2-1c9301b0a385",
+      "inputSha256": "13a591d10ef4aeb3da682869ea92eea138873eb5f68a760ec258e5399bdfd89c",
+      "outputSha256": "13a591d10ef4aeb3da682869ea92eea138873eb5f68a760ec258e5399bdfd89c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-81b6bad31d0cf4cf49f9650f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-190e473b2c77fe39c29bc926",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28136c51a8ff752e516df673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed608898a619ca194c9ecd1c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "New record, LR5 improvement 2026-12-16: SPLIT_FROM lk-37dc62ca-0e4e-40b6-bc7e-723232ca50c8 and MERGED_FROM lk-a1d625f3-79d0-4e34-b239-901e1475357e; operator's filling-material rule of art. 5.60.2 with VLAREBO art. 162 and the rubric 60 scope and exclusions. This record is the surviving successor; the merged twin is lk-a1d625f3-79d0-4e34-b239-901e1475357e of package lp-532444defb52af1c39d4d0dc (its own item is in that package's result)."
+    },
+    {
+      "propositionId": "lk-05951928-8912-4e03-9abd-a200d192ebe4",
+      "inputSha256": "48df682d880bffe4b80ba813529f657e7c70786de25f20dee274f4b2527df378",
+      "outputSha256": "48df682d880bffe4b80ba813529f657e7c70786de25f20dee274f4b2527df378",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-81b6bad31d0cf4cf49f9650f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28136c51a8ff752e516df673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed608898a619ca194c9ecd1c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "New record, LR5 improvement 2026-12-16: SPLIT_FROM lk-37dc62ca-0e4e-40b6-bc7e-723232ca50c8 and MERGED_FROM lk-a1d625f3-79d0-4e34-b239-901e1475357e; builder's study duty of art. 5.60.2, fourth paragraph, with the open question on its link to deviating values. This record is the surviving successor; the merged twin is lk-a1d625f3-79d0-4e34-b239-901e1475357e of package lp-532444defb52af1c39d4d0dc (its own item is in that package's result)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; no warning for any assigned, successor or merged record"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "0 errors; one expected DEPENDENCY_ON_INACTIVE warning: unassigned lk-7e571632-d8db-4f25-a4cd-6d2e6a3ce1e9 DEPENDS_ON the MERGED lk-501532f6-85d9-4289-85fd-06bbff45140b (successors lk-8c77a728-0fdd-4533-92af-0dba058a63ab, lk-783027f4-8a6a-4c86-9020-33f16ea58c08)"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w19/stage-imp/run-lr5-opus-w19-65ef-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 150
+  },
+  "notes": "Coordinated with package lp-532444defb52af1c39d4d0dc in the same worktree: art. 5.60.3 §§ 2 and 4 and art. 5.60.2 are held by the successors of this package, into which the twin records lk-501532f6 and lk-a1d625f3 of that package are merged. No GPT-6.2 result mentions any assigned ID. Unassigned lk-7e571632-d8db-4f25-a4cd-6d2e6a3ce1e9 DEPENDS_ON lk-501532f6 (now MERGED) and mentions lk-0eb3ad8f in text; lk-c20c00dd-1d7d-450d-aab3-d25daee8a0df mentions lk-37dc62ca in text; not edited."
+}

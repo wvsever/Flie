@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-ae5099d6-55a1-4f04-b284-3d240b38b19d",
   "kind": "obligation",
-  "title": "Flemish Energiebesluit: Renovation loan initial evidence",
+  "title": "Flemish Energiebesluit art. 7.9.2/0/15 (version from 1 January 2026): the renovation loan (verbouwlening) is granted on the basis of quotations or bills of quantities the borrower presents to the energy house when applying; where an association of co-owners exists, loans to individual co-owners for common-part works rest on the quotations in the general-meeting minutes; quotations at most six months old (twelve for an association of co-owners) and usable only once",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
   "evidence": [
@@ -15,28 +15,78 @@
       "versionStart": "2026-01-01",
       "versionEnd": "",
       "quote": "De verbouwlening wordt toegekend op basis van offertes of meetstaten die de lener aan het energiehuis voorlegt op moment van de aanvraag van de lening."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-9618b334e0927385f9876041",
+      "versionId": "1535846",
+      "versionStart": "2026-01-01",
+      "versionEnd": "",
+      "quote": "In afwijking van het tweede lid, wordt, als er voor het gebouw waar de werken worden uitgevoerd, een vereniging van mede-eigenaars is opgericht, de verbouwlening aan de individuele leners, vermeld in artikel 7.9.2/0/8, eerste lid, 2° en 5°, toegekend op basis van offertes of meetstaten, zoals opgenomen in het verslag van de algemene vergadering van de vereniging van mede-eigenaars, die de financiering van de werken aan de gemene delen staven. Als er geen vereniging van mede-eigenaars is, wordt de verbouwlening toegekend op basis van offertes of meetstaten die door de lener aan het energiehuis voorlegt op moment van de aanvraag van de lening."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-9618b334e0927385f9876041",
+      "versionId": "1535846",
+      "versionStart": "2026-01-01",
+      "versionEnd": "",
+      "quote": "De offertes en meetstaten, vermeld in het eerste en het tweede lid, dateren, voor de particulieren, niet-commerciële instellingen en coöperatieve vennootschappen, vermeld in artikel 7.9.2/0/8, eerste lid, 1°, 2°, 3°, 4°, 5°, 6° en 7°, van maximaal zes maanden voor de indiening van de aanvraag van de verbouwlening en voor de vereniging van mede-eigenaars, vermeld in artikel 7.9.2/0/8, eerste lid, 8°, van maximaal twaalf maanden voor de indiening van de aanvraag van de verbouwlening. De verbouwlening kan maximaal één keer op basis van dezelfde offerte of meetstaat worden toegekend."
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-d7afa8c9e794645a045f69bf",
+      "versionId": "1535845",
+      "versionStart": "2026-01-01",
+      "versionEnd": "",
+      "quote": "De verbouwlening kan uiterlijk tot en met 31 juli 2032 worden aangevraagd."
     }
   ],
   "actor": {
-    "text": "Renovation loan borrower",
+    "text": "Energy house (energiehuis) that grants the renovation loan; the borrower presents the quotations or bills of quantities.",
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Present quotations or bills of quantities to the energy house at application as the baseline documentary basis",
+    "text": "Grant the renovation loan on the basis of quotations or bills of quantities that the borrower presents to the energy house at the time of the loan application.",
     "evidenceIds": ["e1"]
   },
-  "conditions": [],
-  "exceptions": [],
+  "conditions": [
+    {
+      "text": "The quotations and bills of quantities date from at most six months before the loan application for private persons, non-commercial institutions and cooperative companies (art. 7.9.2/0/8, first paragraph, 1° to 7°), and at most twelve months before it for an association of co-owners (8°).",
+      "evidenceIds": ["e3"]
+    },
+    {
+      "text": "A renovation loan can be granted at most once on the basis of the same quotation or bill of quantities.",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "Where an association of co-owners (vereniging van mede-eigenaars) has been set up for the building where the works are done, the loan to individual borrowers under art. 7.9.2/0/8, first paragraph, 2° and 5° (works on the common parts) is granted on the basis of the quotations or bills of quantities included in the minutes of the general meeting of the association that support the financing of the common-part works. Without an association, the borrower's own quotations apply. The text introduces this derogation as 'In afwijking van het tweede lid', although it is itself the second paragraph and departs from the first.",
+      "evidenceIds": ["e2"]
+    }
+  ],
   "timing": [
     {
-      "text": "At application",
+      "text": "At the time of the loan application.",
       "evidenceIds": ["e1"]
+    },
+    {
+      "text": "Renovation loans can be applied for up to and including 31 July 2032 (art. 7.9.2/0/14, first paragraph); the later restricted window from 1 August 2032 for listed categories is a separate rule of that article.",
+      "evidenceIds": ["e4"]
     }
   ],
   "quantities": [],
   "limitations": [
     "Archived article 7.9.2/0/15., publisher version 1535846, recorded start 2026-01-01T00:00:00, recorded end unknown; these are metadata, not verified legal applicability.",
-    "Only the narrow cited claim is proposed; surrounding exceptions, related enactments, later amendments and current applicability must be independently checked. No executable rule or entitlement."
+    "Only the narrow cited claim is proposed; surrounding exceptions, related enactments, later amendments and current applicability must be independently checked. No executable rule or entitlement.",
+    "No archived future version of art. 7.9.2/0/15 was found; the 2027 amendments in the archive concern other articles of chapter 7.9.",
+    "LR5 improvement 2026-12-17: added the association-of-co-owners derogation of the second paragraph as an exception, the six/twelve-month age limit and the single-use rule of the third paragraph as conditions, the application period of art. 7.9.2/0/14, and named the energy house as the granting actor."
   ],
   "review": null
 }
