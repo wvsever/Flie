@@ -1,0 +1,2371 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-4052c41b-7d3e-4f69-81d1-e4283f65b902",
+  "sessionId": "chatgpt-20261220-1731-a7e4",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 625,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-de71df5622db6b1efe8a225b",
+      "phase": "INITIAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "GPT-6.2",
+        "sessionId": "chatgpt-20261220-1731-a7e4"
+      },
+      "baseCommit": "6e7eb119c4a9a06009b28eb0cc5fe7e505185c35",
+      "startedAt": "2026-12-20T20:53:15Z",
+      "completedAt": "2026-12-20T21:15:37Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "pipelines-works-royal-decree-1988",
+          "sourceSha256": "5f0c06c7cdb5febdfa87aa74d4dce3f69956bb093c4486d131075e1da3f1f8a3"
+        }
+      ],
+      "assigned": [
+        "lk-09c76cb5-897d-4e43-b1ba-32f89facfa42",
+        "lk-105b6784-495d-47a5-9b2e-bb6f7ef4badd",
+        "lk-304408ba-4dc4-4bfa-9e2c-4cf564d9b780",
+        "lk-414514ef-d478-4eef-a966-7e743739c36b",
+        "lk-608832f4-cb9a-47e7-88b2-d4505472b646",
+        "lk-80ae8983-85a3-49e9-ba57-fddd2b38ada5",
+        "lk-dfe85876-249f-403e-974d-230971cfc041",
+        "lk-e2500539-d84e-43a5-a6c4-f592766650ca",
+        "lk-eeaa3b14-b5fd-4678-958d-f94d028210d4",
+        "lk-f3397c4e-74f6-4c53-91c5-d8efa76caf22"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-09c76cb5-897d-4e43-b1ba-32f89facfa42",
+          "inputSha256": "2163a6109307672767454ea90965d58fb56eea28b27699371b90f07d48aacf0b",
+          "digestVersion": "2",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/action",
+              "explanation": "Article 4 couples contractor consultation, electronic notification, safety measures and telephone confirmation with the transporter's separate 15-working-day response duty. These are independently testable actor-trigger obligations.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Split contractor actions from transporter response; link the protected-zone start restriction in Article 5.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6",
+                "e7",
+                "e8",
+                "e9"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-e306bcb22b1291ec6570a257",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read actual archived passage from the immutable Factory bundle for this bounded review."
+            },
+            {
+              "passageId": "p-d706e4d2bb6c0e5462a4b30c",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read actual archived passage from the immutable Factory bundle for this bounded review."
+            },
+            {
+              "passageId": "p-37dda205312d282f0a8f92b1",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read actual archived passage from the immutable Factory bundle for this bounded review."
+            },
+            {
+              "passageId": "p-c218bbbc97c7ee129e09cb22",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read actual archived passage from the immutable Factory bundle for this bounded review."
+            }
+          ],
+          "unreadSources": [
+            "Authentic Gazette text of the 22 April 2019 amending decree, any later amendments/corrections, applicable 1965 transport-permit framework and technical code of 7 June 2017, recognised operator status and regional interfaces not exhaustively independently verified; omitted context passages and corpus uniqueness remain unreviewed."
+          ],
+          "attestation": {
+            "propositionSha256": "2163a6109307672767454ea90965d58fb56eea28b27699371b90f07d48aacf0b",
+            "policyVersion": "2.1.0",
+            "evidenceRead": false,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "dependencyDigests": {},
+          "notes": "Bounded independent semantic reassessment of the exact archived proposition; no legal acceptance or verified current force."
+        },
+        {
+          "propositionId": "lk-304408ba-4dc4-4bfa-9e2c-4cf564d9b780",
+          "inputSha256": "1881029edab0c02cef478e757707ab513f8f56767fa1195af78912d24276261f",
+          "digestVersion": "2",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MAJOR",
+              "path": "/action",
+              "explanation": "Article 6/2 §1 requires design-stage transfer of information and measures to the contractor. Section 3 expressly requires all protective and preservation measures before execution and maintaining the route marking as specified in the findings document. These obligations are omitted or insufficiently represented.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Bind the design-to-contractor handover and the separate protective-measure and marking-maintenance duties; retain the distinct consultation deadlines and conditional waivers.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6",
+                "e7",
+                "e8",
+                "e9",
+                "e10",
+                "e11",
+                "e12",
+                "e13"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/action",
+              "explanation": "The design, contractor notification, transporter consultation, protected-zone start conditions, document and marking obligations have separate actors and trigger events.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Split by actor and trigger while preserving the dependencies.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6",
+                "e7",
+                "e8",
+                "e9",
+                "e10",
+                "e11",
+                "e12",
+                "e13"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-e306bcb22b1291ec6570a257",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read actual archived passage from the immutable Factory bundle for this bounded review."
+            },
+            {
+              "passageId": "p-d005a8d707b3a97f83022a68",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read actual archived passage from the immutable Factory bundle for this bounded review."
+            },
+            {
+              "passageId": "p-c5b3530fa4aa01619f09f5fb",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read actual archived passage from the immutable Factory bundle for this bounded review."
+            },
+            {
+              "passageId": "p-42fe6b048470d71868897e48",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read actual archived passage from the immutable Factory bundle for this bounded review."
+            }
+          ],
+          "unreadSources": [
+            "Authentic Gazette text of the 22 April 2019 amending decree, any later amendments/corrections, applicable 1965 transport-permit framework and technical code of 7 June 2017, recognised operator status and regional interfaces not exhaustively independently verified; omitted context passages and corpus uniqueness remain unreviewed."
+          ],
+          "attestation": {
+            "propositionSha256": "1881029edab0c02cef478e757707ab513f8f56767fa1195af78912d24276261f",
+            "policyVersion": "2.1.0",
+            "evidenceRead": false,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "dependencyDigests": {},
+          "notes": "Bounded independent semantic reassessment of the exact archived proposition; no legal acceptance or verified current force."
+        },
+        {
+          "propositionId": "lk-414514ef-d478-4eef-a966-7e743739c36b",
+          "inputSha256": "258a2c98cc57273635259a4cf80fa7a1df9711fcb895304149f3676d4cec0a89",
+          "digestVersion": "2",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MAJOR",
+              "path": "/action",
+              "explanation": "Article 6/3 §1 also requires all protective and preservation measures before execution and maintenance of the pipeline route marking on site. Neither is explicitly in the operative action.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Capture these distinct safety and marking obligations, and preserve the waiver decision recording duty.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6",
+                "e7",
+                "e8",
+                "e9",
+                "e10",
+                "e11"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "LOGIC",
+              "severity": "MAJOR",
+              "path": "/conditions",
+              "explanation": "Archived §1 opens by saying both §1 and §2 apply to small planned works other than manual works, yet §2 expressly concerns manual works. The apparent drafting inconsistency cannot be resolved from this archive alone.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Check the authentic 2019 amending act and any correction or other authoritative language version before encoding exclusive procedure selection.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6",
+                "e7",
+                "e8",
+                "e9",
+                "e10",
+                "e11"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-e306bcb22b1291ec6570a257",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read actual archived passage from the immutable Factory bundle for this bounded review."
+            },
+            {
+              "passageId": "p-d005a8d707b3a97f83022a68",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read actual archived passage from the immutable Factory bundle for this bounded review."
+            },
+            {
+              "passageId": "p-37fd8d60cfa27614b9b7c4be",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read actual archived passage from the immutable Factory bundle for this bounded review."
+            }
+          ],
+          "unreadSources": [
+            "Authentic Gazette text of the 22 April 2019 amending decree, any later amendments/corrections, applicable 1965 transport-permit framework and technical code of 7 June 2017, recognised operator status and regional interfaces not exhaustively independently verified; omitted context passages and corpus uniqueness remain unreviewed."
+          ],
+          "attestation": {
+            "propositionSha256": "258a2c98cc57273635259a4cf80fa7a1df9711fcb895304149f3676d4cec0a89",
+            "policyVersion": "2.1.0",
+            "evidenceRead": false,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "dependencyDigests": {},
+          "notes": "Bounded independent semantic reassessment of the exact archived proposition; no legal acceptance or verified current force."
+        },
+        {
+          "propositionId": "lk-608832f4-cb9a-47e7-88b2-d4505472b646",
+          "inputSha256": "8333051f3365f63fb8b4d9bcb60d11e27051f644db7a19ac12f789efff6c32a6",
+          "digestVersion": "2",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions",
+              "explanation": "Article 5 allows the transporter to waive trial trenches or its presence, not the general protective and preservation measures. The operative wording groups the excavation, protection and waiver clauses; clarify that the waiver choice is recorded in the findings document.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Constrain the waiver to trial trenches/presence; state that protective measures remain applicable and record the choice.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6",
+                "e7",
+                "e8"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/action",
+              "explanation": "Receiving all information, implementing measures, documenting findings and maintaining route markings are separate requirements with different responsibility.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Split start gate, safety conditions, document responsibility and marking maintenance.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6",
+                "e7",
+                "e8"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-e306bcb22b1291ec6570a257",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read actual archived passage from the immutable Factory bundle for this bounded review."
+            },
+            {
+              "passageId": "p-d706e4d2bb6c0e5462a4b30c",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read actual archived passage from the immutable Factory bundle for this bounded review."
+            },
+            {
+              "passageId": "p-37dda205312d282f0a8f92b1",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read actual archived passage from the immutable Factory bundle for this bounded review."
+            },
+            {
+              "passageId": "p-c218bbbc97c7ee129e09cb22",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read actual archived passage from the immutable Factory bundle for this bounded review."
+            }
+          ],
+          "unreadSources": [
+            "Authentic Gazette text of the 22 April 2019 amending decree, any later amendments/corrections, applicable 1965 transport-permit framework and technical code of 7 June 2017, recognised operator status and regional interfaces not exhaustively independently verified; omitted context passages and corpus uniqueness remain unreviewed."
+          ],
+          "attestation": {
+            "propositionSha256": "8333051f3365f63fb8b4d9bcb60d11e27051f644db7a19ac12f789efff6c32a6",
+            "policyVersion": "2.1.0",
+            "evidenceRead": false,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "dependencyDigests": {},
+          "notes": "Bounded independent semantic reassessment of the exact archived proposition; no legal acceptance or verified current force."
+        },
+        {
+          "propositionId": "lk-80ae8983-85a3-49e9-ba57-fddd2b38ada5",
+          "inputSha256": "8cd5acffe4ee47dee1c8e88fbf0db534b1af0b67a548cc1e14545db06577cbc9",
+          "digestVersion": "2",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EVIDENCE",
+              "severity": "MAJOR",
+              "path": "/action",
+              "explanation": "The proposition says the contractor signs the joint record. Article 6/3 §2 says it is jointly recorded on site between transporter and contractor and remains consultable, without the explicit signature formula that §1 contains. A mandatory signature is not established by the quoted provision.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Replace the signature requirement with the actual joint-record requirement unless a separate binding instrument establishes signature.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6",
+                "e7",
+                "e8",
+                "e9",
+                "e10"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "LOGIC",
+              "severity": "MAJOR",
+              "path": "/conditions",
+              "explanation": "The opening scope of §1 refers to both paragraphs as non-manual works while §2 expressly covers manual works; authenticity and any correction remain unresolved.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Verify the authentic amending text and preserve the unresolved scope issue.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6",
+                "e7",
+                "e8",
+                "e9",
+                "e10"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/action",
+              "explanation": "Client notice, contractor confirmation, conditional work restrictions and transporter follow-up are separate actor-trigger rules.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Separate the legal duties and their conditions.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6",
+                "e7",
+                "e8",
+                "e9",
+                "e10"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-e306bcb22b1291ec6570a257",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read actual archived passage from the immutable Factory bundle for this bounded review."
+            },
+            {
+              "passageId": "p-d005a8d707b3a97f83022a68",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read actual archived passage from the immutable Factory bundle for this bounded review."
+            },
+            {
+              "passageId": "p-37fd8d60cfa27614b9b7c4be",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read actual archived passage from the immutable Factory bundle for this bounded review."
+            }
+          ],
+          "unreadSources": [
+            "Authentic Gazette text of the 22 April 2019 amending decree, any later amendments/corrections, applicable 1965 transport-permit framework and technical code of 7 June 2017, recognised operator status and regional interfaces not exhaustively independently verified; omitted context passages and corpus uniqueness remain unreviewed."
+          ],
+          "attestation": {
+            "propositionSha256": "8cd5acffe4ee47dee1c8e88fbf0db534b1af0b67a548cc1e14545db06577cbc9",
+            "policyVersion": "2.1.0",
+            "evidenceRead": false,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "dependencyDigests": {},
+          "notes": "Bounded independent semantic reassessment of the exact archived proposition; no legal acceptance or verified current force."
+        },
+        {
+          "propositionId": "lk-dfe85876-249f-403e-974d-230971cfc041",
+          "inputSha256": "ac710721e5fa531b7a6cb6a17665d42bf273e549a8768b141b58288d3ef3e976",
+          "digestVersion": "2",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MAJOR",
+              "path": "/action",
+              "explanation": "Article 6/4 requires immediate transporter action to jointly locate the pipeline specifically when mechanical continuation is not authorised and a provisional solution is inappropriate. The proposition states joint recording but does not encode these two conditions and the immediate-action obligation.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Represent the conditional immediate transporter response and resulting joint record separately.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6",
+                "e7",
+                "e8",
+                "e9"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/action",
+              "explanation": "Immediate permission to commence, notification and consultation, conditional stop/continuation, transporter response and eight-day written confirmation are distinct duties with different actors.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Separate actor-specific obligations and retain the distinction from Chapter II Article 5/1.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6",
+                "e7",
+                "e8",
+                "e9"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-e306bcb22b1291ec6570a257",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read actual archived passage from the immutable Factory bundle for this bounded review."
+            },
+            {
+              "passageId": "p-d005a8d707b3a97f83022a68",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read actual archived passage from the immutable Factory bundle for this bounded review."
+            },
+            {
+              "passageId": "p-7cd03c10ae62bc1d5673e42f",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read actual archived passage from the immutable Factory bundle for this bounded review."
+            }
+          ],
+          "unreadSources": [
+            "Authentic Gazette text of the 22 April 2019 amending decree, any later amendments/corrections, applicable 1965 transport-permit framework and technical code of 7 June 2017, recognised operator status and regional interfaces not exhaustively independently verified; omitted context passages and corpus uniqueness remain unreviewed."
+          ],
+          "attestation": {
+            "propositionSha256": "ac710721e5fa531b7a6cb6a17665d42bf273e549a8768b141b58288d3ef3e976",
+            "policyVersion": "2.1.0",
+            "evidenceRead": false,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "dependencyDigests": {},
+          "notes": "Bounded independent semantic reassessment of the exact archived proposition; no legal acceptance or verified current force."
+        },
+        {
+          "propositionId": "lk-e2500539-d84e-43a5-a6c4-f592766650ca",
+          "inputSha256": "be7548c82c8c12d8c10f38802b249a802e0e957e2f00fa6838d3e3f464497594",
+          "digestVersion": "2",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/action",
+              "explanation": "Design-stage consultation, immediate electronic notification, transporter response, consultation on safety measures and information handover are separate actor-trigger obligations.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Separate client/designer duties from the transporter response deadline; explicitly retain the independent contractor duties under Articles 4 and 5.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6",
+                "e7",
+                "e8",
+                "e9",
+                "e10"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-e306bcb22b1291ec6570a257",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read actual archived passage from the immutable Factory bundle for this bounded review."
+            },
+            {
+              "passageId": "p-d706e4d2bb6c0e5462a4b30c",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read actual archived passage from the immutable Factory bundle for this bounded review."
+            },
+            {
+              "passageId": "p-47a0b23ea1202b2d0795436a",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read actual archived passage from the immutable Factory bundle for this bounded review."
+            },
+            {
+              "passageId": "p-37dda205312d282f0a8f92b1",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read actual archived passage from the immutable Factory bundle for this bounded review."
+            },
+            {
+              "passageId": "p-c218bbbc97c7ee129e09cb22",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read actual archived passage from the immutable Factory bundle for this bounded review."
+            }
+          ],
+          "unreadSources": [
+            "Authentic Gazette text of the 22 April 2019 amending decree, any later amendments/corrections, applicable 1965 transport-permit framework and technical code of 7 June 2017, recognised operator status and regional interfaces not exhaustively independently verified; omitted context passages and corpus uniqueness remain unreviewed."
+          ],
+          "attestation": {
+            "propositionSha256": "be7548c82c8c12d8c10f38802b249a802e0e957e2f00fa6838d3e3f464497594",
+            "policyVersion": "2.1.0",
+            "evidenceRead": false,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "dependencyDigests": {},
+          "notes": "Bounded independent semantic reassessment of the exact archived proposition; no legal acceptance or verified current force."
+        }
+      ],
+      "blocked": [
+        {
+          "propositionId": "lk-105b6784-495d-47a5-9b2e-bb6f7ef4badd",
+          "inputSha256": "899511d7fc284ad3e14dfc3456677079ca5dec8a8d197b40184e16ec1961c576",
+          "reason": "Factory claim receipt reports PASSAGE_UNVERIFIED on cited future federal 2024 Road Code and/or Flemish traffic-regulation evidence. Cannot attest complete source binding, current force or applicability. Resolve exact flagged source passages and commencement/transition chain before semantic reassessment; preserve exclusive allocation."
+        },
+        {
+          "propositionId": "lk-eeaa3b14-b5fd-4678-958d-f94d028210d4",
+          "inputSha256": "4c7655ade86dd1aac58aa22974c7646df5a206dbb5e648da6c79783bb75c4d1e",
+          "reason": "Factory claim receipt reports PASSAGE_UNVERIFIED on cited future federal 2024 Road Code and/or Flemish traffic-regulation evidence. Cannot attest complete source binding, current force or applicability. Resolve exact flagged source passages and commencement/transition chain before semantic reassessment; preserve exclusive allocation."
+        },
+        {
+          "propositionId": "lk-f3397c4e-74f6-4c53-91c5-d8efa76caf22",
+          "inputSha256": "31e634ff1c27c9e88f1e98009c264e52e648e15e4adc43a7a1ae95b86fa330c6",
+          "reason": "Factory claim receipt reports PASSAGE_UNVERIFIED on cited future federal 2024 Road Code and/or Flemish traffic-regulation evidence. Cannot attest complete source binding, current force or applicability. Resolve exact flagged source passages and commencement/transition chain before semantic reassessment; preserve exclusive allocation."
+        }
+      ],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at 6e7eb119c4a9a06009b28eb0cc5fe7e505185c35",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 11.3
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at 6e7eb119c4a9a06009b28eb0cc5fe7e505185c35",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 3.6
+        }
+      ],
+      "notes": "Seven pipeline propositions reviewed against actual archived passages; three future-road-code members explicitly blocked on unverified bindings. No unqualified PASS. No proposition mutations."
+    },
+    "assessments": [
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-09c76cb5-897d-4e43-b1ba-32f89facfa42",
+        "propositionDigest": "2163a6109307672767454ea90965d58fb56eea28b27699371b90f07d48aacf0b",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "pipelines-works-royal-decree-1988": "5f0c06c7cdb5febdfa87aa74d4dce3f69956bb093c4486d131075e1da3f1f8a3"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-20",
+        "reviewerSession": "chatgpt-20261220-1731-a7e4",
+        "resultReference": "docs/legal-knowledge/review/results/lp-de71df5622db6b1efe8a225b-INITIAL_REVIEW-chatgpt-20261220-1731-a7e4.json",
+        "resultSha256": "821b33a2cf4da4cd02894bbded9217bed86c262a413d48eacf7513c87c62e656",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "Archived Article 4 supports the stated steps and deadlines; actor-specific testability needs separation.",
+            "reviewedScope": "Exact claimed record and explicitly read articles of the archived pipeline decree; bounded current applicability only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "p-e306bcb22b1291ec6570a257",
+              "p-d706e4d2bb6c0e5462a4b30c",
+              "p-37dda205312d282f0a8f92b1",
+              "p-c218bbbc97c7ee129e09cb22"
+            ],
+            "missingSources": [
+              "Authentic Gazette text of the 22 April 2019 amending decree, any later amendments/corrections, applicable 1965 transport-permit framework and technical code of 7 June 2017, recognised operator status and regional interfaces not exhaustively independently verified; omitted context passages and corpus uniqueness remain unreviewed."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Article 5 prevents treating the response deadline as automatic permission to commence protected-zone works.",
+            "reviewedScope": "Exact claimed record and explicitly read articles of the archived pipeline decree; bounded current applicability only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "p-e306bcb22b1291ec6570a257",
+              "p-d706e4d2bb6c0e5462a4b30c",
+              "p-37dda205312d282f0a8f92b1",
+              "p-c218bbbc97c7ee129e09cb22"
+            ],
+            "missingSources": [
+              "Authentic Gazette text of the 22 April 2019 amending decree, any later amendments/corrections, applicable 1965 transport-permit framework and technical code of 7 June 2017, recognised operator status and regional interfaces not exhaustively independently verified; omitted context passages and corpus uniqueness remain unreviewed."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Actual cited article text and targeted cross-references were read; authentic amending act and full relevant framework remain unresolved.",
+            "reviewedScope": "Exact claimed record and explicitly read articles of the archived pipeline decree; bounded current applicability only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "p-e306bcb22b1291ec6570a257",
+              "p-d706e4d2bb6c0e5462a4b30c",
+              "p-37dda205312d282f0a8f92b1",
+              "p-c218bbbc97c7ee129e09cb22"
+            ],
+            "missingSources": [
+              "Authentic Gazette text of the 22 April 2019 amending decree, any later amendments/corrections, applicable 1965 transport-permit framework and technical code of 7 June 2017, recognised operator status and regional interfaces not exhaustively independently verified; omitted context passages and corpus uniqueness remain unreviewed."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "The archived consolidation indicates commencement on 1 July 2019; current full amendment chain was not independently established.",
+            "reviewedScope": "Exact claimed record and explicitly read articles of the archived pipeline decree; bounded current applicability only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "p-e306bcb22b1291ec6570a257",
+              "p-d706e4d2bb6c0e5462a4b30c",
+              "p-37dda205312d282f0a8f92b1",
+              "p-c218bbbc97c7ee129e09cb22"
+            ],
+            "missingSources": [
+              "Authentic Gazette text of the 22 April 2019 amending decree, any later amendments/corrections, applicable 1965 transport-permit framework and technical code of 7 June 2017, recognised operator status and regional interfaces not exhaustively independently verified; omitted context passages and corpus uniqueness remain unreviewed."
+            ]
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "The actor and covered works are bounded; actual permit, client recognition and site circumstances must be checked.",
+            "reviewedScope": "Exact claimed record and explicitly read articles of the archived pipeline decree; bounded current applicability only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "p-e306bcb22b1291ec6570a257",
+              "p-d706e4d2bb6c0e5462a4b30c",
+              "p-37dda205312d282f0a8f92b1",
+              "p-c218bbbc97c7ee129e09cb22"
+            ],
+            "missingSources": [
+              "Authentic Gazette text of the 22 April 2019 amending decree, any later amendments/corrections, applicable 1965 transport-permit framework and technical code of 7 June 2017, recognised operator status and regional interfaces not exhaustively independently verified; omitted context passages and corpus uniqueness remain unreviewed."
+            ],
+            "scenario": {
+              "actor": "Contractor and pipeline permit holder",
+              "jurisdiction": "BE",
+              "facts": [
+                "Chapter II works capable of damaging covered transport installations",
+                "Not urgent repairs"
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Distinct actor-trigger duties are combined in the operative proposition.",
+            "reviewedScope": "Exact claimed record and explicitly read articles of the archived pipeline decree; bounded current applicability only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "p-e306bcb22b1291ec6570a257",
+              "p-d706e4d2bb6c0e5462a4b30c",
+              "p-37dda205312d282f0a8f92b1",
+              "p-c218bbbc97c7ee129e09cb22"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No complete semantic comparison of the corpus or related provisions was performed.",
+            "reviewedScope": "Exact claimed record and explicitly read articles of the archived pipeline decree; bounded current applicability only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "p-e306bcb22b1291ec6570a257",
+              "p-d706e4d2bb6c0e5462a4b30c",
+              "p-37dda205312d282f0a8f92b1",
+              "p-c218bbbc97c7ee129e09cb22"
+            ],
+            "missingSources": []
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Article 5 prevents treating the response deadline as automatic permission to commence protected-zone works.",
+            "reviewedScope": "Exact claimed record and explicitly read articles of the archived pipeline decree; bounded current applicability only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "p-e306bcb22b1291ec6570a257",
+              "p-d706e4d2bb6c0e5462a4b30c",
+              "p-37dda205312d282f0a8f92b1",
+              "p-c218bbbc97c7ee129e09cb22"
+            ],
+            "missingSources": [
+              "Authentic Gazette text of the 22 April 2019 amending decree, any later amendments/corrections, applicable 1965 transport-permit framework and technical code of 7 June 2017, recognised operator status and regional interfaces not exhaustively independently verified; omitted context passages and corpus uniqueness remain unreviewed."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "DIRECT",
+            "rationale": "Directly relevant to contractor/client administration of covered works near regulated transport pipelines; not a universal rule for all underground utilities.",
+            "reviewedScope": "Exact claimed record and explicitly read articles of the archived pipeline decree; bounded current applicability only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "p-e306bcb22b1291ec6570a257",
+              "p-d706e4d2bb6c0e5462a4b30c",
+              "p-37dda205312d282f0a8f92b1",
+              "p-c218bbbc97c7ee129e09cb22"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "NON_ATOMIC"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-304408ba-4dc4-4bfa-9e2c-4cf564d9b780",
+        "propositionDigest": "1881029edab0c02cef478e757707ab513f8f56767fa1195af78912d24276261f",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "pipelines-works-royal-decree-1988": "5f0c06c7cdb5febdfa87aa74d4dce3f69956bb093c4486d131075e1da3f1f8a3"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-20",
+        "reviewerSession": "chatgpt-20261220-1731-a7e4",
+        "resultReference": "docs/legal-knowledge/review/results/lp-de71df5622db6b1efe8a225b-INITIAL_REVIEW-chatgpt-20261220-1731-a7e4.json",
+        "resultSha256": "821b33a2cf4da4cd02894bbded9217bed86c262a413d48eacf7513c87c62e656",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "Most of the workflow is supported by Article 6/2, but the stated actions omit material duties.",
+            "reviewedScope": "Exact claimed record and explicitly read articles of the archived pipeline decree; bounded current applicability only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11",
+              "e12",
+              "e13",
+              "p-e306bcb22b1291ec6570a257",
+              "p-d005a8d707b3a97f83022a68",
+              "p-c5b3530fa4aa01619f09f5fb",
+              "p-42fe6b048470d71868897e48"
+            ],
+            "missingSources": [
+              "Authentic Gazette text of the 22 April 2019 amending decree, any later amendments/corrections, applicable 1965 transport-permit framework and technical code of 7 June 2017, recognised operator status and regional interfaces not exhaustively independently verified; omitted context passages and corpus uniqueness remain unreviewed."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Missing handover, protective measures and marking maintenance prevent a complete operational rule.",
+            "reviewedScope": "Exact claimed record and explicitly read articles of the archived pipeline decree; bounded current applicability only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11",
+              "e12",
+              "e13",
+              "p-e306bcb22b1291ec6570a257",
+              "p-d005a8d707b3a97f83022a68",
+              "p-c5b3530fa4aa01619f09f5fb",
+              "p-42fe6b048470d71868897e48"
+            ],
+            "missingSources": [
+              "Authentic Gazette text of the 22 April 2019 amending decree, any later amendments/corrections, applicable 1965 transport-permit framework and technical code of 7 June 2017, recognised operator status and regional interfaces not exhaustively independently verified; omitted context passages and corpus uniqueness remain unreviewed."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Actual cited article text and targeted cross-references were read; authentic amending act and full relevant framework remain unresolved.",
+            "reviewedScope": "Exact claimed record and explicitly read articles of the archived pipeline decree; bounded current applicability only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11",
+              "e12",
+              "e13",
+              "p-e306bcb22b1291ec6570a257",
+              "p-d005a8d707b3a97f83022a68",
+              "p-c5b3530fa4aa01619f09f5fb",
+              "p-42fe6b048470d71868897e48"
+            ],
+            "missingSources": [
+              "Authentic Gazette text of the 22 April 2019 amending decree, any later amendments/corrections, applicable 1965 transport-permit framework and technical code of 7 June 2017, recognised operator status and regional interfaces not exhaustively independently verified; omitted context passages and corpus uniqueness remain unreviewed."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "The archived consolidation indicates commencement on 1 July 2019; current full amendment chain was not independently established.",
+            "reviewedScope": "Exact claimed record and explicitly read articles of the archived pipeline decree; bounded current applicability only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11",
+              "e12",
+              "e13",
+              "p-e306bcb22b1291ec6570a257",
+              "p-d005a8d707b3a97f83022a68",
+              "p-c5b3530fa4aa01619f09f5fb",
+              "p-42fe6b048470d71868897e48"
+            ],
+            "missingSources": [
+              "Authentic Gazette text of the 22 April 2019 amending decree, any later amendments/corrections, applicable 1965 transport-permit framework and technical code of 7 June 2017, recognised operator status and regional interfaces not exhaustively independently verified; omitted context passages and corpus uniqueness remain unreviewed."
+            ]
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "The actor and covered works are bounded; actual permit, client recognition and site circumstances must be checked.",
+            "reviewedScope": "Exact claimed record and explicitly read articles of the archived pipeline decree; bounded current applicability only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11",
+              "e12",
+              "e13",
+              "p-e306bcb22b1291ec6570a257",
+              "p-d005a8d707b3a97f83022a68",
+              "p-c5b3530fa4aa01619f09f5fb",
+              "p-42fe6b048470d71868897e48"
+            ],
+            "missingSources": [
+              "Authentic Gazette text of the 22 April 2019 amending decree, any later amendments/corrections, applicable 1965 transport-permit framework and technical code of 7 June 2017, recognised operator status and regional interfaces not exhaustively independently verified; omitted context passages and corpus uniqueness remain unreviewed."
+            ],
+            "scenario": {
+              "actor": "Recognised utility operator or transporter, designer, contractor and transporter",
+              "jurisdiction": "BE",
+              "facts": [
+                "Chapter III client",
+                "Neither small planned works nor urgent repairs"
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Distinct actor-trigger duties are combined in the operative proposition.",
+            "reviewedScope": "Exact claimed record and explicitly read articles of the archived pipeline decree; bounded current applicability only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11",
+              "e12",
+              "e13",
+              "p-e306bcb22b1291ec6570a257",
+              "p-d005a8d707b3a97f83022a68",
+              "p-c5b3530fa4aa01619f09f5fb",
+              "p-42fe6b048470d71868897e48"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No complete semantic comparison of the corpus or related provisions was performed.",
+            "reviewedScope": "Exact claimed record and explicitly read articles of the archived pipeline decree; bounded current applicability only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11",
+              "e12",
+              "e13",
+              "p-e306bcb22b1291ec6570a257",
+              "p-d005a8d707b3a97f83022a68",
+              "p-c5b3530fa4aa01619f09f5fb",
+              "p-42fe6b048470d71868897e48"
+            ],
+            "missingSources": []
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Missing handover, protective measures and marking maintenance prevent a complete operational rule.",
+            "reviewedScope": "Exact claimed record and explicitly read articles of the archived pipeline decree; bounded current applicability only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11",
+              "e12",
+              "e13",
+              "p-e306bcb22b1291ec6570a257",
+              "p-d005a8d707b3a97f83022a68",
+              "p-c5b3530fa4aa01619f09f5fb",
+              "p-42fe6b048470d71868897e48"
+            ],
+            "missingSources": [
+              "Authentic Gazette text of the 22 April 2019 amending decree, any later amendments/corrections, applicable 1965 transport-permit framework and technical code of 7 June 2017, recognised operator status and regional interfaces not exhaustively independently verified; omitted context passages and corpus uniqueness remain unreviewed."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "DIRECT",
+            "rationale": "Directly relevant to contractor/client administration of covered works near regulated transport pipelines; not a universal rule for all underground utilities.",
+            "reviewedScope": "Exact claimed record and explicitly read articles of the archived pipeline decree; bounded current applicability only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11",
+              "e12",
+              "e13",
+              "p-e306bcb22b1291ec6570a257",
+              "p-d005a8d707b3a97f83022a68",
+              "p-c5b3530fa4aa01619f09f5fb",
+              "p-42fe6b048470d71868897e48"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_CONTEXT"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "NON_ATOMIC"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-414514ef-d478-4eef-a966-7e743739c36b",
+        "propositionDigest": "258a2c98cc57273635259a4cf80fa7a1df9711fcb895304149f3676d4cec0a89",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "pipelines-works-royal-decree-1988": "5f0c06c7cdb5febdfa87aa74d4dce3f69956bb093c4486d131075e1da3f1f8a3"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-20",
+        "reviewerSession": "chatgpt-20261220-1731-a7e4",
+        "resultReference": "docs/legal-knowledge/review/results/lp-de71df5622db6b1efe8a225b-INITIAL_REVIEW-chatgpt-20261220-1731-a7e4.json",
+        "resultSha256": "821b33a2cf4da4cd02894bbded9217bed86c262a413d48eacf7513c87c62e656",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "Core notification and start conditions match the archive, but omitted duties and contradictory scope wording require correction.",
+            "reviewedScope": "Exact claimed record and explicitly read articles of the archived pipeline decree; bounded current applicability only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11",
+              "p-e306bcb22b1291ec6570a257",
+              "p-d005a8d707b3a97f83022a68",
+              "p-37fd8d60cfa27614b9b7c4be"
+            ],
+            "missingSources": [
+              "Authentic Gazette text of the 22 April 2019 amending decree, any later amendments/corrections, applicable 1965 transport-permit framework and technical code of 7 June 2017, recognised operator status and regional interfaces not exhaustively independently verified; omitted context passages and corpus uniqueness remain unreviewed."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The manual/non-manual branch cannot be treated as exhaustively validated.",
+            "reviewedScope": "Exact claimed record and explicitly read articles of the archived pipeline decree; bounded current applicability only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11",
+              "p-e306bcb22b1291ec6570a257",
+              "p-d005a8d707b3a97f83022a68",
+              "p-37fd8d60cfa27614b9b7c4be"
+            ],
+            "missingSources": [
+              "Authentic Gazette text of the 22 April 2019 amending decree, any later amendments/corrections, applicable 1965 transport-permit framework and technical code of 7 June 2017, recognised operator status and regional interfaces not exhaustively independently verified; omitted context passages and corpus uniqueness remain unreviewed."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Actual cited article text and targeted cross-references were read; authentic amending act and full relevant framework remain unresolved.",
+            "reviewedScope": "Exact claimed record and explicitly read articles of the archived pipeline decree; bounded current applicability only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11",
+              "p-e306bcb22b1291ec6570a257",
+              "p-d005a8d707b3a97f83022a68",
+              "p-37fd8d60cfa27614b9b7c4be"
+            ],
+            "missingSources": [
+              "Authentic Gazette text of the 22 April 2019 amending decree, any later amendments/corrections, applicable 1965 transport-permit framework and technical code of 7 June 2017, recognised operator status and regional interfaces not exhaustively independently verified; omitted context passages and corpus uniqueness remain unreviewed."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "The archived consolidation indicates commencement on 1 July 2019; current full amendment chain was not independently established.",
+            "reviewedScope": "Exact claimed record and explicitly read articles of the archived pipeline decree; bounded current applicability only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11",
+              "p-e306bcb22b1291ec6570a257",
+              "p-d005a8d707b3a97f83022a68",
+              "p-37fd8d60cfa27614b9b7c4be"
+            ],
+            "missingSources": [
+              "Authentic Gazette text of the 22 April 2019 amending decree, any later amendments/corrections, applicable 1965 transport-permit framework and technical code of 7 June 2017, recognised operator status and regional interfaces not exhaustively independently verified; omitted context passages and corpus uniqueness remain unreviewed."
+            ]
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "The actor and covered works are bounded; actual permit, client recognition and site circumstances must be checked.",
+            "reviewedScope": "Exact claimed record and explicitly read articles of the archived pipeline decree; bounded current applicability only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11",
+              "p-e306bcb22b1291ec6570a257",
+              "p-d005a8d707b3a97f83022a68",
+              "p-37fd8d60cfa27614b9b7c4be"
+            ],
+            "missingSources": [
+              "Authentic Gazette text of the 22 April 2019 amending decree, any later amendments/corrections, applicable 1965 transport-permit framework and technical code of 7 June 2017, recognised operator status and regional interfaces not exhaustively independently verified; omitted context passages and corpus uniqueness remain unreviewed."
+            ],
+            "scenario": {
+              "actor": "Contractor and transporter for Chapter III small planned non-manual works",
+              "jurisdiction": "BE",
+              "facts": [
+                "Recognised utility operator or transporter as client",
+                "Small planned non-manual works"
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Distinct actor-trigger duties are combined in the operative proposition.",
+            "reviewedScope": "Exact claimed record and explicitly read articles of the archived pipeline decree; bounded current applicability only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11",
+              "p-e306bcb22b1291ec6570a257",
+              "p-d005a8d707b3a97f83022a68",
+              "p-37fd8d60cfa27614b9b7c4be"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No complete semantic comparison of the corpus or related provisions was performed.",
+            "reviewedScope": "Exact claimed record and explicitly read articles of the archived pipeline decree; bounded current applicability only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11",
+              "p-e306bcb22b1291ec6570a257",
+              "p-d005a8d707b3a97f83022a68",
+              "p-37fd8d60cfa27614b9b7c4be"
+            ],
+            "missingSources": []
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The manual/non-manual branch cannot be treated as exhaustively validated.",
+            "reviewedScope": "Exact claimed record and explicitly read articles of the archived pipeline decree; bounded current applicability only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11",
+              "p-e306bcb22b1291ec6570a257",
+              "p-d005a8d707b3a97f83022a68",
+              "p-37fd8d60cfa27614b9b7c4be"
+            ],
+            "missingSources": [
+              "Authentic Gazette text of the 22 April 2019 amending decree, any later amendments/corrections, applicable 1965 transport-permit framework and technical code of 7 June 2017, recognised operator status and regional interfaces not exhaustively independently verified; omitted context passages and corpus uniqueness remain unreviewed."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "DIRECT",
+            "rationale": "Directly relevant to contractor/client administration of covered works near regulated transport pipelines; not a universal rule for all underground utilities.",
+            "reviewedScope": "Exact claimed record and explicitly read articles of the archived pipeline decree; bounded current applicability only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11",
+              "p-e306bcb22b1291ec6570a257",
+              "p-d005a8d707b3a97f83022a68",
+              "p-37fd8d60cfa27614b9b7c4be"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_CONTEXT"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "AMBIGUOUS_LOGIC"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-608832f4-cb9a-47e7-88b2-d4505472b646",
+        "propositionDigest": "8333051f3365f63fb8b4d9bcb60d11e27051f644db7a19ac12f789efff6c32a6",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "pipelines-works-royal-decree-1988": "5f0c06c7cdb5febdfa87aa74d4dce3f69956bb093c4486d131075e1da3f1f8a3"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-20",
+        "reviewerSession": "chatgpt-20261220-1731-a7e4",
+        "resultReference": "docs/legal-knowledge/review/results/lp-de71df5622db6b1efe8a225b-INITIAL_REVIEW-chatgpt-20261220-1731-a7e4.json",
+        "resultSha256": "821b33a2cf4da4cd02894bbded9217bed86c262a413d48eacf7513c87c62e656",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "The archive supports the core start gate, but waiver scope must be precisely bounded.",
+            "reviewedScope": "Exact claimed record and explicitly read articles of the archived pipeline decree; bounded current applicability only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "p-e306bcb22b1291ec6570a257",
+              "p-d706e4d2bb6c0e5462a4b30c",
+              "p-37dda205312d282f0a8f92b1",
+              "p-c218bbbc97c7ee129e09cb22"
+            ],
+            "missingSources": [
+              "Authentic Gazette text of the 22 April 2019 amending decree, any later amendments/corrections, applicable 1965 transport-permit framework and technical code of 7 June 2017, recognised operator status and regional interfaces not exhaustively independently verified; omitted context passages and corpus uniqueness remain unreviewed."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "An undifferentiated waiver risks removing a safety condition not waived by the law.",
+            "reviewedScope": "Exact claimed record and explicitly read articles of the archived pipeline decree; bounded current applicability only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "p-e306bcb22b1291ec6570a257",
+              "p-d706e4d2bb6c0e5462a4b30c",
+              "p-37dda205312d282f0a8f92b1",
+              "p-c218bbbc97c7ee129e09cb22"
+            ],
+            "missingSources": [
+              "Authentic Gazette text of the 22 April 2019 amending decree, any later amendments/corrections, applicable 1965 transport-permit framework and technical code of 7 June 2017, recognised operator status and regional interfaces not exhaustively independently verified; omitted context passages and corpus uniqueness remain unreviewed."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Actual cited article text and targeted cross-references were read; authentic amending act and full relevant framework remain unresolved.",
+            "reviewedScope": "Exact claimed record and explicitly read articles of the archived pipeline decree; bounded current applicability only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "p-e306bcb22b1291ec6570a257",
+              "p-d706e4d2bb6c0e5462a4b30c",
+              "p-37dda205312d282f0a8f92b1",
+              "p-c218bbbc97c7ee129e09cb22"
+            ],
+            "missingSources": [
+              "Authentic Gazette text of the 22 April 2019 amending decree, any later amendments/corrections, applicable 1965 transport-permit framework and technical code of 7 June 2017, recognised operator status and regional interfaces not exhaustively independently verified; omitted context passages and corpus uniqueness remain unreviewed."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "The archived consolidation indicates commencement on 1 July 2019; current full amendment chain was not independently established.",
+            "reviewedScope": "Exact claimed record and explicitly read articles of the archived pipeline decree; bounded current applicability only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "p-e306bcb22b1291ec6570a257",
+              "p-d706e4d2bb6c0e5462a4b30c",
+              "p-37dda205312d282f0a8f92b1",
+              "p-c218bbbc97c7ee129e09cb22"
+            ],
+            "missingSources": [
+              "Authentic Gazette text of the 22 April 2019 amending decree, any later amendments/corrections, applicable 1965 transport-permit framework and technical code of 7 June 2017, recognised operator status and regional interfaces not exhaustively independently verified; omitted context passages and corpus uniqueness remain unreviewed."
+            ]
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "The actor and covered works are bounded; actual permit, client recognition and site circumstances must be checked.",
+            "reviewedScope": "Exact claimed record and explicitly read articles of the archived pipeline decree; bounded current applicability only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "p-e306bcb22b1291ec6570a257",
+              "p-d706e4d2bb6c0e5462a4b30c",
+              "p-37dda205312d282f0a8f92b1",
+              "p-c218bbbc97c7ee129e09cb22"
+            ],
+            "missingSources": [
+              "Authentic Gazette text of the 22 April 2019 amending decree, any later amendments/corrections, applicable 1965 transport-permit framework and technical code of 7 June 2017, recognised operator status and regional interfaces not exhaustively independently verified; omitted context passages and corpus uniqueness remain unreviewed."
+            ],
+            "scenario": {
+              "actor": "Contractor and pipeline transporter",
+              "jurisdiction": "BE",
+              "facts": [
+                "Chapter II protected-zone works",
+                "Urgent repairs separately governed by Article 5/1"
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Distinct actor-trigger duties are combined in the operative proposition.",
+            "reviewedScope": "Exact claimed record and explicitly read articles of the archived pipeline decree; bounded current applicability only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "p-e306bcb22b1291ec6570a257",
+              "p-d706e4d2bb6c0e5462a4b30c",
+              "p-37dda205312d282f0a8f92b1",
+              "p-c218bbbc97c7ee129e09cb22"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No complete semantic comparison of the corpus or related provisions was performed.",
+            "reviewedScope": "Exact claimed record and explicitly read articles of the archived pipeline decree; bounded current applicability only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "p-e306bcb22b1291ec6570a257",
+              "p-d706e4d2bb6c0e5462a4b30c",
+              "p-37dda205312d282f0a8f92b1",
+              "p-c218bbbc97c7ee129e09cb22"
+            ],
+            "missingSources": []
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "An undifferentiated waiver risks removing a safety condition not waived by the law.",
+            "reviewedScope": "Exact claimed record and explicitly read articles of the archived pipeline decree; bounded current applicability only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "p-e306bcb22b1291ec6570a257",
+              "p-d706e4d2bb6c0e5462a4b30c",
+              "p-37dda205312d282f0a8f92b1",
+              "p-c218bbbc97c7ee129e09cb22"
+            ],
+            "missingSources": [
+              "Authentic Gazette text of the 22 April 2019 amending decree, any later amendments/corrections, applicable 1965 transport-permit framework and technical code of 7 June 2017, recognised operator status and regional interfaces not exhaustively independently verified; omitted context passages and corpus uniqueness remain unreviewed."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "DIRECT",
+            "rationale": "Directly relevant to contractor/client administration of covered works near regulated transport pipelines; not a universal rule for all underground utilities.",
+            "reviewedScope": "Exact claimed record and explicitly read articles of the archived pipeline decree; bounded current applicability only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "p-e306bcb22b1291ec6570a257",
+              "p-d706e4d2bb6c0e5462a4b30c",
+              "p-37dda205312d282f0a8f92b1",
+              "p-c218bbbc97c7ee129e09cb22"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_EXCEPTION"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "NON_ATOMIC"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-80ae8983-85a3-49e9-ba57-fddd2b38ada5",
+        "propositionDigest": "8cd5acffe4ee47dee1c8e88fbf0db534b1af0b67a548cc1e14545db06577cbc9",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "pipelines-works-royal-decree-1988": "5f0c06c7cdb5febdfa87aa74d4dce3f69956bb093c4486d131075e1da3f1f8a3"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-20",
+        "reviewerSession": "chatgpt-20261220-1731-a7e4",
+        "resultReference": "docs/legal-knowledge/review/results/lp-de71df5622db6b1efe8a225b-INITIAL_REVIEW-chatgpt-20261220-1731-a7e4.json",
+        "resultSha256": "821b33a2cf4da4cd02894bbded9217bed86c262a413d48eacf7513c87c62e656",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "Core process matches the archive; an explicit mandatory signature is not supported by §2.",
+            "reviewedScope": "Exact claimed record and explicitly read articles of the archived pipeline decree; bounded current applicability only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "p-e306bcb22b1291ec6570a257",
+              "p-d005a8d707b3a97f83022a68",
+              "p-37fd8d60cfa27614b9b7c4be"
+            ],
+            "missingSources": [
+              "Authentic Gazette text of the 22 April 2019 amending decree, any later amendments/corrections, applicable 1965 transport-permit framework and technical code of 7 June 2017, recognised operator status and regional interfaces not exhaustively independently verified; omitted context passages and corpus uniqueness remain unreviewed."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The document requirement and manual/non-manual scope must not be inferred beyond the source.",
+            "reviewedScope": "Exact claimed record and explicitly read articles of the archived pipeline decree; bounded current applicability only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "p-e306bcb22b1291ec6570a257",
+              "p-d005a8d707b3a97f83022a68",
+              "p-37fd8d60cfa27614b9b7c4be"
+            ],
+            "missingSources": [
+              "Authentic Gazette text of the 22 April 2019 amending decree, any later amendments/corrections, applicable 1965 transport-permit framework and technical code of 7 June 2017, recognised operator status and regional interfaces not exhaustively independently verified; omitted context passages and corpus uniqueness remain unreviewed."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Actual cited article text and targeted cross-references were read; authentic amending act and full relevant framework remain unresolved.",
+            "reviewedScope": "Exact claimed record and explicitly read articles of the archived pipeline decree; bounded current applicability only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "p-e306bcb22b1291ec6570a257",
+              "p-d005a8d707b3a97f83022a68",
+              "p-37fd8d60cfa27614b9b7c4be"
+            ],
+            "missingSources": [
+              "Authentic Gazette text of the 22 April 2019 amending decree, any later amendments/corrections, applicable 1965 transport-permit framework and technical code of 7 June 2017, recognised operator status and regional interfaces not exhaustively independently verified; omitted context passages and corpus uniqueness remain unreviewed."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "The archived consolidation indicates commencement on 1 July 2019; current full amendment chain was not independently established.",
+            "reviewedScope": "Exact claimed record and explicitly read articles of the archived pipeline decree; bounded current applicability only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "p-e306bcb22b1291ec6570a257",
+              "p-d005a8d707b3a97f83022a68",
+              "p-37fd8d60cfa27614b9b7c4be"
+            ],
+            "missingSources": [
+              "Authentic Gazette text of the 22 April 2019 amending decree, any later amendments/corrections, applicable 1965 transport-permit framework and technical code of 7 June 2017, recognised operator status and regional interfaces not exhaustively independently verified; omitted context passages and corpus uniqueness remain unreviewed."
+            ]
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "The actor and covered works are bounded; actual permit, client recognition and site circumstances must be checked.",
+            "reviewedScope": "Exact claimed record and explicitly read articles of the archived pipeline decree; bounded current applicability only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "p-e306bcb22b1291ec6570a257",
+              "p-d005a8d707b3a97f83022a68",
+              "p-37fd8d60cfa27614b9b7c4be"
+            ],
+            "missingSources": [
+              "Authentic Gazette text of the 22 April 2019 amending decree, any later amendments/corrections, applicable 1965 transport-permit framework and technical code of 7 June 2017, recognised operator status and regional interfaces not exhaustively independently verified; omitted context passages and corpus uniqueness remain unreviewed."
+            ],
+            "scenario": {
+              "actor": "Chapter III client, contractor and transporter",
+              "jurisdiction": "BE",
+              "facts": [
+                "Small planned manual works",
+                "Protected zone"
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Distinct actor-trigger duties are combined in the operative proposition.",
+            "reviewedScope": "Exact claimed record and explicitly read articles of the archived pipeline decree; bounded current applicability only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "p-e306bcb22b1291ec6570a257",
+              "p-d005a8d707b3a97f83022a68",
+              "p-37fd8d60cfa27614b9b7c4be"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No complete semantic comparison of the corpus or related provisions was performed.",
+            "reviewedScope": "Exact claimed record and explicitly read articles of the archived pipeline decree; bounded current applicability only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "p-e306bcb22b1291ec6570a257",
+              "p-d005a8d707b3a97f83022a68",
+              "p-37fd8d60cfa27614b9b7c4be"
+            ],
+            "missingSources": []
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The document requirement and manual/non-manual scope must not be inferred beyond the source.",
+            "reviewedScope": "Exact claimed record and explicitly read articles of the archived pipeline decree; bounded current applicability only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "p-e306bcb22b1291ec6570a257",
+              "p-d005a8d707b3a97f83022a68",
+              "p-37fd8d60cfa27614b9b7c4be"
+            ],
+            "missingSources": [
+              "Authentic Gazette text of the 22 April 2019 amending decree, any later amendments/corrections, applicable 1965 transport-permit framework and technical code of 7 June 2017, recognised operator status and regional interfaces not exhaustively independently verified; omitted context passages and corpus uniqueness remain unreviewed."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "DIRECT",
+            "rationale": "Directly relevant to contractor/client administration of covered works near regulated transport pipelines; not a universal rule for all underground utilities.",
+            "reviewedScope": "Exact claimed record and explicitly read articles of the archived pipeline decree; bounded current applicability only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "p-e306bcb22b1291ec6570a257",
+              "p-d005a8d707b3a97f83022a68",
+              "p-37fd8d60cfa27614b9b7c4be"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "INSUFFICIENT_EVIDENCE"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "AMBIGUOUS_LOGIC"
+          },
+          {
+            "findingId": "f3",
+            "subcode": "NON_ATOMIC"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-dfe85876-249f-403e-974d-230971cfc041",
+        "propositionDigest": "ac710721e5fa531b7a6cb6a17665d42bf273e549a8768b141b58288d3ef3e976",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "pipelines-works-royal-decree-1988": "5f0c06c7cdb5febdfa87aa74d4dce3f69956bb093c4486d131075e1da3f1f8a3"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-20",
+        "reviewerSession": "chatgpt-20261220-1731-a7e4",
+        "resultReference": "docs/legal-knowledge/review/results/lp-de71df5622db6b1efe8a225b-INITIAL_REVIEW-chatgpt-20261220-1731-a7e4.json",
+        "resultSha256": "821b33a2cf4da4cd02894bbded9217bed86c262a413d48eacf7513c87c62e656",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "The archived urgent-repair rule supports most of the workflow; the conditional transporter follow-up is incomplete.",
+            "reviewedScope": "Exact claimed record and explicitly read articles of the archived pipeline decree; bounded current applicability only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "p-e306bcb22b1291ec6570a257",
+              "p-d005a8d707b3a97f83022a68",
+              "p-7cd03c10ae62bc1d5673e42f"
+            ],
+            "missingSources": [
+              "Authentic Gazette text of the 22 April 2019 amending decree, any later amendments/corrections, applicable 1965 transport-permit framework and technical code of 7 June 2017, recognised operator status and regional interfaces not exhaustively independently verified; omitted context passages and corpus uniqueness remain unreviewed."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Do not apply the urgent exception without its actor and trigger restrictions.",
+            "reviewedScope": "Exact claimed record and explicitly read articles of the archived pipeline decree; bounded current applicability only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "p-e306bcb22b1291ec6570a257",
+              "p-d005a8d707b3a97f83022a68",
+              "p-7cd03c10ae62bc1d5673e42f"
+            ],
+            "missingSources": [
+              "Authentic Gazette text of the 22 April 2019 amending decree, any later amendments/corrections, applicable 1965 transport-permit framework and technical code of 7 June 2017, recognised operator status and regional interfaces not exhaustively independently verified; omitted context passages and corpus uniqueness remain unreviewed."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Actual cited article text and targeted cross-references were read; authentic amending act and full relevant framework remain unresolved.",
+            "reviewedScope": "Exact claimed record and explicitly read articles of the archived pipeline decree; bounded current applicability only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "p-e306bcb22b1291ec6570a257",
+              "p-d005a8d707b3a97f83022a68",
+              "p-7cd03c10ae62bc1d5673e42f"
+            ],
+            "missingSources": [
+              "Authentic Gazette text of the 22 April 2019 amending decree, any later amendments/corrections, applicable 1965 transport-permit framework and technical code of 7 June 2017, recognised operator status and regional interfaces not exhaustively independently verified; omitted context passages and corpus uniqueness remain unreviewed."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "The archived consolidation indicates commencement on 1 July 2019; current full amendment chain was not independently established.",
+            "reviewedScope": "Exact claimed record and explicitly read articles of the archived pipeline decree; bounded current applicability only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "p-e306bcb22b1291ec6570a257",
+              "p-d005a8d707b3a97f83022a68",
+              "p-7cd03c10ae62bc1d5673e42f"
+            ],
+            "missingSources": [
+              "Authentic Gazette text of the 22 April 2019 amending decree, any later amendments/corrections, applicable 1965 transport-permit framework and technical code of 7 June 2017, recognised operator status and regional interfaces not exhaustively independently verified; omitted context passages and corpus uniqueness remain unreviewed."
+            ]
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "The actor and covered works are bounded; actual permit, client recognition and site circumstances must be checked.",
+            "reviewedScope": "Exact claimed record and explicitly read articles of the archived pipeline decree; bounded current applicability only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "p-e306bcb22b1291ec6570a257",
+              "p-d005a8d707b3a97f83022a68",
+              "p-7cd03c10ae62bc1d5673e42f"
+            ],
+            "missingSources": [
+              "Authentic Gazette text of the 22 April 2019 amending decree, any later amendments/corrections, applicable 1965 transport-permit framework and technical code of 7 June 2017, recognised operator status and regional interfaces not exhaustively independently verified; omitted context passages and corpus uniqueness remain unreviewed."
+            ],
+            "scenario": {
+              "actor": "Transporter or recognised utility operator as client, contractor and other transporters",
+              "jurisdiction": "BE",
+              "facts": [
+                "Chapter III urgent repair in protected zone",
+                "Urgency definition under Article 1"
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Distinct actor-trigger duties are combined in the operative proposition.",
+            "reviewedScope": "Exact claimed record and explicitly read articles of the archived pipeline decree; bounded current applicability only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "p-e306bcb22b1291ec6570a257",
+              "p-d005a8d707b3a97f83022a68",
+              "p-7cd03c10ae62bc1d5673e42f"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No complete semantic comparison of the corpus or related provisions was performed.",
+            "reviewedScope": "Exact claimed record and explicitly read articles of the archived pipeline decree; bounded current applicability only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "p-e306bcb22b1291ec6570a257",
+              "p-d005a8d707b3a97f83022a68",
+              "p-7cd03c10ae62bc1d5673e42f"
+            ],
+            "missingSources": []
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Do not apply the urgent exception without its actor and trigger restrictions.",
+            "reviewedScope": "Exact claimed record and explicitly read articles of the archived pipeline decree; bounded current applicability only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "p-e306bcb22b1291ec6570a257",
+              "p-d005a8d707b3a97f83022a68",
+              "p-7cd03c10ae62bc1d5673e42f"
+            ],
+            "missingSources": [
+              "Authentic Gazette text of the 22 April 2019 amending decree, any later amendments/corrections, applicable 1965 transport-permit framework and technical code of 7 June 2017, recognised operator status and regional interfaces not exhaustively independently verified; omitted context passages and corpus uniqueness remain unreviewed."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "DIRECT",
+            "rationale": "Directly relevant to contractor/client administration of covered works near regulated transport pipelines; not a universal rule for all underground utilities.",
+            "reviewedScope": "Exact claimed record and explicitly read articles of the archived pipeline decree; bounded current applicability only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "p-e306bcb22b1291ec6570a257",
+              "p-d005a8d707b3a97f83022a68",
+              "p-7cd03c10ae62bc1d5673e42f"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_CONDITION"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "NON_ATOMIC"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-e2500539-d84e-43a5-a6c4-f592766650ca",
+        "propositionDigest": "be7548c82c8c12d8c10f38802b249a802e0e957e2f00fa6838d3e3f464497594",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "pipelines-works-royal-decree-1988": "5f0c06c7cdb5febdfa87aa74d4dce3f69956bb093c4486d131075e1da3f1f8a3"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-20",
+        "reviewerSession": "chatgpt-20261220-1731-a7e4",
+        "resultReference": "docs/legal-knowledge/review/results/lp-de71df5622db6b1efe8a225b-INITIAL_REVIEW-chatgpt-20261220-1731-a7e4.json",
+        "resultSha256": "821b33a2cf4da4cd02894bbded9217bed86c262a413d48eacf7513c87c62e656",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "Article 3 supports the archived workflow and response deadline; the combined proposition is not atomic.",
+            "reviewedScope": "Exact claimed record and explicitly read articles of the archived pipeline decree; bounded current applicability only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "p-e306bcb22b1291ec6570a257",
+              "p-d706e4d2bb6c0e5462a4b30c",
+              "p-47a0b23ea1202b2d0795436a",
+              "p-37dda205312d282f0a8f92b1",
+              "p-c218bbbc97c7ee129e09cb22"
+            ],
+            "missingSources": [
+              "Authentic Gazette text of the 22 April 2019 amending decree, any later amendments/corrections, applicable 1965 transport-permit framework and technical code of 7 June 2017, recognised operator status and regional interfaces not exhaustively independently verified; omitted context passages and corpus uniqueness remain unreviewed."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The client/designer notice does not substitute for contractor notification or the protected-zone start gate.",
+            "reviewedScope": "Exact claimed record and explicitly read articles of the archived pipeline decree; bounded current applicability only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "p-e306bcb22b1291ec6570a257",
+              "p-d706e4d2bb6c0e5462a4b30c",
+              "p-47a0b23ea1202b2d0795436a",
+              "p-37dda205312d282f0a8f92b1",
+              "p-c218bbbc97c7ee129e09cb22"
+            ],
+            "missingSources": [
+              "Authentic Gazette text of the 22 April 2019 amending decree, any later amendments/corrections, applicable 1965 transport-permit framework and technical code of 7 June 2017, recognised operator status and regional interfaces not exhaustively independently verified; omitted context passages and corpus uniqueness remain unreviewed."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Actual cited article text and targeted cross-references were read; authentic amending act and full relevant framework remain unresolved.",
+            "reviewedScope": "Exact claimed record and explicitly read articles of the archived pipeline decree; bounded current applicability only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "p-e306bcb22b1291ec6570a257",
+              "p-d706e4d2bb6c0e5462a4b30c",
+              "p-47a0b23ea1202b2d0795436a",
+              "p-37dda205312d282f0a8f92b1",
+              "p-c218bbbc97c7ee129e09cb22"
+            ],
+            "missingSources": [
+              "Authentic Gazette text of the 22 April 2019 amending decree, any later amendments/corrections, applicable 1965 transport-permit framework and technical code of 7 June 2017, recognised operator status and regional interfaces not exhaustively independently verified; omitted context passages and corpus uniqueness remain unreviewed."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "The archived consolidation indicates commencement on 1 July 2019; current full amendment chain was not independently established.",
+            "reviewedScope": "Exact claimed record and explicitly read articles of the archived pipeline decree; bounded current applicability only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "p-e306bcb22b1291ec6570a257",
+              "p-d706e4d2bb6c0e5462a4b30c",
+              "p-47a0b23ea1202b2d0795436a",
+              "p-37dda205312d282f0a8f92b1",
+              "p-c218bbbc97c7ee129e09cb22"
+            ],
+            "missingSources": [
+              "Authentic Gazette text of the 22 April 2019 amending decree, any later amendments/corrections, applicable 1965 transport-permit framework and technical code of 7 June 2017, recognised operator status and regional interfaces not exhaustively independently verified; omitted context passages and corpus uniqueness remain unreviewed."
+            ]
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "The actor and covered works are bounded; actual permit, client recognition and site circumstances must be checked.",
+            "reviewedScope": "Exact claimed record and explicitly read articles of the archived pipeline decree; bounded current applicability only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "p-e306bcb22b1291ec6570a257",
+              "p-d706e4d2bb6c0e5462a4b30c",
+              "p-47a0b23ea1202b2d0795436a",
+              "p-37dda205312d282f0a8f92b1",
+              "p-c218bbbc97c7ee129e09cb22"
+            ],
+            "missingSources": [
+              "Authentic Gazette text of the 22 April 2019 amending decree, any later amendments/corrections, applicable 1965 transport-permit framework and technical code of 7 June 2017, recognised operator status and regional interfaces not exhaustively independently verified; omitted context passages and corpus uniqueness remain unreviewed."
+            ],
+            "scenario": {
+              "actor": "Client or designer acting for client, and transporter",
+              "jurisdiction": "BE",
+              "facts": [
+                "Chapter II works",
+                "Neither small planned nor urgent repair"
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Distinct actor-trigger duties are combined in the operative proposition.",
+            "reviewedScope": "Exact claimed record and explicitly read articles of the archived pipeline decree; bounded current applicability only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "p-e306bcb22b1291ec6570a257",
+              "p-d706e4d2bb6c0e5462a4b30c",
+              "p-47a0b23ea1202b2d0795436a",
+              "p-37dda205312d282f0a8f92b1",
+              "p-c218bbbc97c7ee129e09cb22"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No complete semantic comparison of the corpus or related provisions was performed.",
+            "reviewedScope": "Exact claimed record and explicitly read articles of the archived pipeline decree; bounded current applicability only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "p-e306bcb22b1291ec6570a257",
+              "p-d706e4d2bb6c0e5462a4b30c",
+              "p-47a0b23ea1202b2d0795436a",
+              "p-37dda205312d282f0a8f92b1",
+              "p-c218bbbc97c7ee129e09cb22"
+            ],
+            "missingSources": []
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The client/designer notice does not substitute for contractor notification or the protected-zone start gate.",
+            "reviewedScope": "Exact claimed record and explicitly read articles of the archived pipeline decree; bounded current applicability only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "p-e306bcb22b1291ec6570a257",
+              "p-d706e4d2bb6c0e5462a4b30c",
+              "p-47a0b23ea1202b2d0795436a",
+              "p-37dda205312d282f0a8f92b1",
+              "p-c218bbbc97c7ee129e09cb22"
+            ],
+            "missingSources": [
+              "Authentic Gazette text of the 22 April 2019 amending decree, any later amendments/corrections, applicable 1965 transport-permit framework and technical code of 7 June 2017, recognised operator status and regional interfaces not exhaustively independently verified; omitted context passages and corpus uniqueness remain unreviewed."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "DIRECT",
+            "rationale": "Directly relevant to contractor/client administration of covered works near regulated transport pipelines; not a universal rule for all underground utilities.",
+            "reviewedScope": "Exact claimed record and explicitly read articles of the archived pipeline decree; bounded current applicability only.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "p-e306bcb22b1291ec6570a257",
+              "p-d706e4d2bb6c0e5462a4b30c",
+              "p-47a0b23ea1202b2d0795436a",
+              "p-37dda205312d282f0a8f92b1",
+              "p-c218bbbc97c7ee129e09cb22"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "NON_ATOMIC"
+          }
+        ]
+      }
+    ]
+  },
+  "baseCommit": "3526d2b00a6b17e81e0b5ac2b198c3df0c1aa064",
+  "createdAt": "2026-12-20T21:15:37Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
