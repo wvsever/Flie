@@ -573,6 +573,36 @@ class WorkflowTest(unittest.TestCase):
                                                        jobs["publish"]["concurrency"]["group"]})
         self.assertIn("--lane read-only pool-refill", job["steps"][-1]["run"])
 
+    def test_event_driven_prepared_pool_is_main_only_and_coalesces_with_recovery(self):
+        requests = self.load("legal-factory-requests.yml")["jobs"]
+        wf = self.load("legal-factory-prepared-pool.yml")
+        events = wf.get("on", wf.get(True))
+        self.assertEqual(events["push"]["branches"], ["main"])
+        self.assertEqual(events["workflow_run"]["workflows"], ["CI", "Flie merge queue"])
+        self.assertEqual(events["workflow_run"]["types"], ["completed"])
+        self.assertEqual(events["workflow_run"]["branches"], ["main"])
+        self.assertIn("workflow_dispatch", events)
+        self.assertEqual(wf["permissions"], {})
+        pool = wf["jobs"]["prepare-review-pool"]
+        self.assertIn("github.ref == 'refs/heads/main'", pool["if"])
+        self.assertIn("github.event.workflow_run.head_branch == github.event.repository.default_branch", pool["if"])
+        self.assertIn("github.event.workflow_run.conclusion == 'success'", pool["if"])
+        self.assertIn("FLIE_FACTORY_PREPARED_POOL_ENABLED != 'false'", pool["if"])
+        self.assertEqual(pool["concurrency"], requests["prepare-review-pool"]["concurrency"])
+        self.assertEqual(pool["permissions"], {"contents": "write"})
+        self.assertEqual(pool["steps"][0]["with"]["ref"], "${{ github.event.repository.default_branch }}")
+        self.assertIn("--lane read-only pool-refill --if-low", pool["steps"][-1]["run"])
+        refresh = wf["jobs"]["refresh-request-workflows"]
+        self.assertEqual(refresh["concurrency"], requests["refresh-request-workflows"]["concurrency"])
+        self.assertNotIn("workflow_dispatch", refresh["if"])
+        wake = requests["wake-prepared-pool"]
+        self.assertEqual(wake["needs"], "execute")
+        self.assertIn("needs.execute.outputs.pool_refill == '1'", wake["if"])
+        self.assertIn("FLIE_FACTORY_PREPARED_POOL_ENABLED != 'false'", wake["if"])
+        self.assertEqual(wake["permissions"], {"contents": "read", "actions": "write"})
+        self.assertIn("legal-factory-prepared-pool.yml/dispatches", wake["steps"][0]["run"])
+        self.assertEqual(requests["execute"]["outputs"]["pool_refill"], "${{ steps.answer.outputs.pool_refill }}")
+
     def test_request_workflow_lanes_and_concurrency(self):
         wf = self.load("legal-factory-requests.yml")
         jobs = wf["jobs"]
