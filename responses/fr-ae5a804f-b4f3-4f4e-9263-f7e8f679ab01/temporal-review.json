@@ -1,0 +1,1617 @@
+{
+ "assessments": [
+  {
+   "assessmentId": "qa-2f6fca398b01b5bfb53159040d6bdcc9bf8a95d57de9c0f32d5a99d835e532b6",
+   "assessmentSha256": "2f6fca398b01b5bfb53159040d6bdcc9bf8a95d57de9c0f32d5a99d835e532b6",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "343d8b2fd5f46c3e7e7d494f073836987cfa7370b6dbec3904ec83134cb34d57",
+    "atomicity": "70dc836970d1d3082e078a930c5f8174f1d313e4bd335da44e420157843119b4",
+    "contextCompleteness": "e2219817d8d4df90615f615bec71fa99f030f6fb7c92977feb12d52b8d7cef3d",
+    "correctness": "4f5c5a97d7170e4791e5e74dc0dba3873edc63651f48953355b42b1c79a3f953",
+    "evidenceCompleteness": "655a2e74f44a8248a19188c8fb59fbfccfc0984a7942a49c68ee6704cb4982fc",
+    "legalForce": "7d7477b5b066fc79dc2a011367ad024fd46b148b2a549d9965b16c06bbece8a6",
+    "logicalCompleteness": "ea81c8e76d774a246894960c256d36f23b6cc107225f3dff9e84ecc32731f01b",
+    "productRelevance/construction": "54f634d065b699f020d29984a63ae40f54022e982a37310a3ef20ef1bf2f90f0",
+    "uniqueness": "ea163be331cc7d56f89885717cb88af09236368064ff636149a2d400f5ef1484"
+   },
+   "originalAsOf": "2026-12-15",
+   "originalFindings": [
+    {
+     "code": "COVERAGE",
+     "evidenceIds": [
+      "e1",
+      "e2"
+     ],
+     "explanation": "The ten-year derogation is specifically from Article 12.5.1 §4 first paragraph and applies only to §5/1 personal data, not all the monitoring data entering the database. The §5/1 categories concern ownership/use deeds, relevant permits and appeals, and insolvency/reorganization of specified right holders.",
+     "id": "f1",
+     "path": "/conditions",
+     "proposedCorrection": "Separate database inclusion from retention; name the four statutory data categories and the monitoring/enforcement purpose. Verify the base retention rule, retention trigger and authentic amendment history; no contractor retention mandate.",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-85520ed255e140270db1ea0a-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json",
+   "originalResultSha256": "c8f7d5fac997f3768ec28b00b4551fbd3e1de68a5f096d942276f7bab127a589",
+   "originalResultSourceSnapshot": [],
+   "originalReviewedPassages": [
+    {
+     "note": "Archived target wording and relevant surrounding provisions compared to the official Flemish Codex consolidation; no exhaustive source closure.",
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-65df673ccc6e6f9118963d39"
+    }
+   ],
+   "originalReviewerSession": "chatgpt-lr7c-p2-energy-20261214",
+   "originalUnreadSources": [
+    "Authentic amendment and commencement history, complete implementing rules and applicable case-specific conditions have not been independently closed. Scope: 7.7.3 §§5/1–6 and 12.5.1 §4"
+   ],
+   "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [
+    {
+     "code": "REVIEW_PASSAGE_BINDING_UNVERIFIED",
+     "passageId": "p-65df673ccc6e6f9118963d39"
+    }
+   ],
+   "propositionDigest": "495d99ecd14ac5cc29e9ba834c340bbad7d49769856d8ec6581d83d0c240d3da",
+   "propositionId": "lk-07a7556d-223a-4b79-9d17-0d9b8cb39286",
+   "records": {
+    "lk-07a7556d-223a-4b79-9d17-0d9b8cb39286": {
+     "declaredLegalValidity": null,
+     "digest": "495d99ecd14ac5cc29e9ba834c340bbad7d49769856d8ec6581d83d0c240d3da",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-65df673ccc6e6f9118963d39",
+       "quote": "De gegevens, vermeld in paragraaf 2 tot en met 5/1, worden opgenomen in de databank, vermeld in artikel 12.5.1.",
+       "sourceId": "flemish-energy-decree-2009",
+       "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+       "versionEnd": "",
+       "versionId": "1540854",
+       "versionStart": "2026-03-21"
+      },
+      {
+       "id": "e2",
+       "passageId": "p-65df673ccc6e6f9118963d39",
+       "quote": "worden de persoonsgegevens, vermeld in paragraaf 5/1, gedurende een periode van tien jaar bewaard.",
+       "sourceId": "flemish-energy-decree-2009",
+       "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+       "versionEnd": "",
+       "versionId": "1540854",
+       "versionStart": "2026-03-21"
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "flemish-energy-decree-2009": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+   }
+  },
+  {
+   "assessmentId": "qa-3aff0e109a5d50da7ef88a6df506da31b713748d0008b18e734dfcc68c7ca651",
+   "assessmentSha256": "3aff0e109a5d50da7ef88a6df506da31b713748d0008b18e734dfcc68c7ca651",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "97b5f56653da7db2ba8c0b11a39771e165bf7d396cf148c664bc640af5be5b2b",
+    "atomicity": "a0de01620490f4f7385066c74f02e7ae6352b68d7a2d0f1a3ecc8f59b4184915",
+    "contextCompleteness": "8bd9204161fd7bcee90c322fb8def7152a651df967ebb3a469c874f1939fad82",
+    "correctness": "5cf9c3f715f82f0d145ddc0f9f3870be5a273258775167396f78acced9e73307",
+    "evidenceCompleteness": "9257a04a3034e31e42389e31f82da2d0958fa6ffbaee76cf0792b2fe9f40046c",
+    "legalForce": "9d698c7db703ba3d8beab05efbec5c5464d7ec00a3d173bf14c721730190e106",
+    "logicalCompleteness": "aafe98a7315ab9a25d275342b747b7de20b9f4b478e89ab5bf044265a5a3cf5c",
+    "productRelevance/cleaning": "47918d2ef0a9d51addac57a6159e82708eac410d229aea68b8a56d0707df47dc",
+    "productRelevance/construction": "7d59953e0e372ac5b21c1b23b037426ff7b3f922cac6248d40f4b8f7dad95752",
+    "productRelevance/employment-agencies": "47918d2ef0a9d51addac57a6159e82708eac410d229aea68b8a56d0707df47dc",
+    "productRelevance/logistics": "9b2f6967b32f6c3c94783bf1c135f79cbe8273a91442332654f43abd1b28e81f",
+    "productRelevance/maintenance": "110e63949c6db2cfcaea0d5d4f339a5146e258d312a2402fdcc4e717c50779b5",
+    "productRelevance/manufacturing": "2d76d8547a4932d2ee69574cc77ba4f35c85361f8ae0efba23ecf69476c589cc",
+    "uniqueness": "bd0970ce0c3caa93b0414db95a9e6e68226f6dad70cecad52ce38d22cbaec64b"
+   },
+   "originalAsOf": "2026-12-17",
+   "originalFindings": [
+    {
+     "code": "CURRENCY",
+     "evidenceIds": [
+      "e1"
+     ],
+     "explanation": "Present legal force not independently verified; archived wording is not evidence of present application.",
+     "id": "f1",
+     "missingSource": "Authentic operative versions and amendment/commencement chain of Energiedecreet 13.1.1 §1 as of 2026-12-17",
+     "path": "/limitations",
+     "resolution": "OPEN",
+     "severity": "INFO"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-dc15c4edf529a3d460cfafd5-INITIAL_REVIEW-gpt62-energy-20261217-a4.json",
+   "originalResultSha256": "ff062d4da3d21c8365eb4d2f7284062524fc00c26b3423b1f336b75b71b21634",
+   "originalResultSourceSnapshot": [
+    {
+     "sourceId": "flemish-energy-decree-2009",
+     "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    }
+   ],
+   "originalReviewedPassages": [
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-2810816b518b890a08cd77e2"
+    },
+    {
+     "outcome": "YIELDED_CLAIMS",
+     "passageId": "p-504bc532561cc058cf0dbe8c"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-9723766962829dff467316c9"
+    }
+   ],
+   "originalReviewerSession": "gpt62-energy-20261217-a4",
+   "originalUnreadSources": [
+    "Authentic operative versions and amendment/commencement chain of Energiedecreet 13.1.1 §1 as of 2026-12-17",
+    "Current designation instrument, assigned provisions under §2 and statutory inspection safeguards"
+   ],
+   "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [],
+   "propositionDigest": "6593ebf6c07618c4d0c21c61958e34f2540bccd5cc238f4e1c7ea78219601bef",
+   "propositionId": "lk-028cb308-2d55-49ea-855d-4c5ea73d391a",
+   "records": {
+    "lk-028cb308-2d55-49ea-855d-4c5ea73d391a": {
+     "declaredLegalValidity": null,
+     "digest": "6593ebf6c07618c4d0c21c61958e34f2540bccd5cc238f4e1c7ea78219601bef",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-504bc532561cc058cf0dbe8c",
+       "quote": "§ 1. Tenzij dit decreet in een specifieke toezichthouder voorziet, worden de personeelsleden die bevoegd zijn om toezicht uit te oefenen op de naleving van de bepalingen van dit decreet en de uitvoeringsbesluiten ervan en om de niet-naleving hiervan vast te stellen in een verslag van vaststelling, aangeduid door de Vlaamse Regering.",
+       "sourceId": "flemish-energy-decree-2009",
+       "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+       "versionEnd": "",
+       "versionId": "1311450",
+       "versionStart": "2017-04-01"
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "flemish-energy-decree-2009": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+   }
+  },
+  {
+   "assessmentId": "qa-42b1953874638f22043394d3bc3082fc476372456336a9211ba73ca5583e7302",
+   "assessmentSha256": "42b1953874638f22043394d3bc3082fc476372456336a9211ba73ca5583e7302",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "0e68a7815a4a13b56df41a4f4a29e9923b30c1902f54cde5e0da370bb21c653e",
+    "atomicity": "0b4199594d124ae82713b0b21f5afdf54eb1c5ad7a65c1dd15af8ef6473338d6",
+    "contextCompleteness": "c3192e7a4eb1cb3b8efb42f46d03ec68d7dc645dce2d7f60a81b46fd06ddc46a",
+    "correctness": "4fd133971e13d60da6020982bce9c2b55aecc88fe0bbddb849474b86b160562b",
+    "evidenceCompleteness": "bcb0e365b78652865070146fe6b4ef933074cf8c8dd4ea74bfe42a5443288433",
+    "legalForce": "0a8ab89836895f4c9f9866985b2dacf67891951a98bbf181dbecb42e396e42b3",
+    "logicalCompleteness": "8e03766b70ad1ccea0a2fc6bbc273caa56c975c05efe604a8c7e794ea6c71719",
+    "productRelevance/cleaning": "888892623ed12cec7be65224631f97ed878621e66a29b558b0de1bf844bb713d",
+    "productRelevance/construction": "735f9ea4d4ab1971fe6d365032253598481a9d1edfd3acb92ffe490f4bf0e9b3",
+    "productRelevance/employment-agencies": "888892623ed12cec7be65224631f97ed878621e66a29b558b0de1bf844bb713d",
+    "productRelevance/logistics": "de5f379302a25449d6c06f894fa95391efa49891f79b07a69a3e8607fe693479",
+    "productRelevance/maintenance": "de7629871abb70571e79ccff1b0e004a2b12b7004539fc94ce45e619a4a55dfe",
+    "productRelevance/manufacturing": "09e604db529eaf2766ab4cb9c9c54b822da2320f7bfa6fd87aaf243d198d971c",
+    "uniqueness": "08c1d9bc00b3fada5787e0187f49c52b76218efef7a569b9345e31e375349763"
+   },
+   "originalAsOf": "2026-12-17",
+   "originalFindings": [
+    {
+     "code": "CURRENCY",
+     "evidenceIds": [
+      "e1"
+     ],
+     "explanation": "Present legal force not independently verified; archived wording is not evidence of present application.",
+     "id": "f1",
+     "missingSource": "Authentic operative versions and amendment/commencement chain of Energiedecreet 4.3.2/1 as of 2026-12-17",
+     "path": "/limitations",
+     "resolution": "OPEN",
+     "severity": "INFO"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-0359b2c58df66db8a3f4f842-INITIAL_REVIEW-gpt62-energy-20261217-a4.json",
+   "originalResultSha256": "bed02f4350189a5c7477bc548662ff5782f0ab35863978f8a456323adbbe630e",
+   "originalResultSourceSnapshot": [
+    {
+     "sourceId": "flemish-energy-decree-2009",
+     "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    }
+   ],
+   "originalReviewedPassages": [
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-95fcd55aa066ad48c1b4f0ac"
+    },
+    {
+     "outcome": "YIELDED_CLAIMS",
+     "passageId": "p-cefa83e9874726dd1fde6a12"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-9563a6571d695c349b440695"
+    }
+   ],
+   "originalReviewerSession": "gpt62-energy-20261217-a4",
+   "originalUnreadSources": [
+    "Authentic operative versions and amendment/commencement chain of Energiedecreet 4.3.2/1 as of 2026-12-17",
+    "Actual commencement decision, delegated refusal exceptions and current version"
+   ],
+   "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [],
+   "propositionDigest": "8b8244955534e9222c77698cfc5d41e0b71d70e2515300b5eb4bb9c2966ef5b0",
+   "propositionId": "lk-01d3be0c-6e39-4b2d-b9a2-c4a9fb5a0339",
+   "records": {
+    "lk-01d3be0c-6e39-4b2d-b9a2-c4a9fb5a0339": {
+     "declaredLegalValidity": null,
+     "digest": "8b8244955534e9222c77698cfc5d41e0b71d70e2515300b5eb4bb9c2966ef5b0",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-cefa83e9874726dd1fde6a12",
+       "quote": "Behoudens in de gevallen bepaald door de Vlaamse Regering kan een leverancier niet weigeren een huishoudelijke afnemer te beleveren.",
+       "sourceId": "flemish-energy-decree-2009",
+       "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+       "versionEnd": "",
+       "versionId": "1187889",
+       "versionStart": "2012-10-26"
+      },
+      {
+       "id": "e2",
+       "passageId": "p-cefa83e9874726dd1fde6a12",
+       "quote": "Dit artikel treedt in werking op een door de Vlaamse Regering vast te stellen datum.",
+       "sourceId": "flemish-energy-decree-2009",
+       "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+       "versionEnd": "",
+       "versionId": "1187889",
+       "versionStart": "2012-10-26"
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "flemish-energy-decree-2009": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+   }
+  },
+  {
+   "assessmentId": "qa-566cae7ddae473d774c28ee60c102ac35f3f806019888a5e7394eb9b1662d0f5",
+   "assessmentSha256": "566cae7ddae473d774c28ee60c102ac35f3f806019888a5e7394eb9b1662d0f5",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "20dd468073eae9f62d6521e3f6078d7d1dd43ebfdb6741320940d1be8a6c0d83",
+    "atomicity": "2a4ed1c15e7c32d4bfd69cb0c18e218235a50f6e80df6e9ca093e6cfa94b90bb",
+    "contextCompleteness": "9da2a1739b7b0f2d4f4534504a3c0dc43a3fe7c559d210071cd0a47967feba4a",
+    "correctness": "8d9b73479e0f08bdc9c87a262183bd89557633a1550860c525dfe8b96e0ec481",
+    "evidenceCompleteness": "23a97d1d0d94aa4189c95eb81cb2ea0638805ad22f807230382d7797daa5facb",
+    "legalForce": "7018bd05687ff901d1abad72a670cc56105a314813348d4a4380a3c55e989127",
+    "logicalCompleteness": "2801db731d5c528526f1be9951164efc9b6e38ad0472500c2490a219ff5688eb",
+    "productRelevance/cleaning": "645bedcd642c8ed3efd42982b4e1a5fdfae5154135bd702ca986aeb9e57c02f4",
+    "productRelevance/construction": "4d73b8a95bb579912ca6ad83bf39eed2e71404e9b586905a3abe5d985f059b25",
+    "productRelevance/employment-agencies": "645bedcd642c8ed3efd42982b4e1a5fdfae5154135bd702ca986aeb9e57c02f4",
+    "productRelevance/logistics": "9bae3664fae19eda49bba00ed79ff12467ecf2a498d92f498adfdb262db7661e",
+    "productRelevance/maintenance": "5a20df7fe4cb21c866af99b4893933866350e9592d4bcd1c7d64ec76c79110cc",
+    "productRelevance/manufacturing": "cc5b0a6b5ff297948a1043e4cdd611428e4d4aedad88a42ea61cfd8efe246a8f",
+    "uniqueness": "99bc25223432b178cac0528ede1491cba9d66f08d022fd3d11689d72c8c6c706"
+   },
+   "originalAsOf": "2026-12-17",
+   "originalFindings": [
+    {
+     "code": "CURRENCY",
+     "evidenceIds": [
+      "e1"
+     ],
+     "explanation": "Present legal force not independently verified; archived wording is not evidence of present application.",
+     "id": "f1",
+     "missingSource": "Authentic operative versions and amendment/commencement chain of Energiedecreet 4/1.1.7 §2 as of 2026-12-17",
+     "path": "/limitations",
+     "resolution": "OPEN",
+     "severity": "INFO"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-195f0d00ef1a69726a870185-INITIAL_REVIEW-gpt62-energy-20261217-a4.json",
+   "originalResultSha256": "4b41f63ab429e7c78e38e50eb5a340f939e2f9edca8cde54e7fc15d12712976e",
+   "originalResultSourceSnapshot": [
+    {
+     "sourceId": "flemish-energy-decree-2009",
+     "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    }
+   ],
+   "originalReviewedPassages": [
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-75778e0bf2c877abb9265121"
+    },
+    {
+     "outcome": "YIELDED_CLAIMS",
+     "passageId": "p-bd86058378308cf0c4102b84"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-1289b8e65dae0917824cd969"
+    }
+   ],
+   "originalReviewerSession": "gpt62-energy-20261217-a4",
+   "originalUnreadSources": [
+    "Authentic operative versions and amendment/commencement chain of Energiedecreet 4/1.1.7 §2 as of 2026-12-17",
+    "Current §1 easement, environmental/tree-removal law, safety facts and other permits"
+   ],
+   "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [],
+   "propositionDigest": "3b6b437470e2ca61f440017f498de5af4d731340d881153439637f0b3b9cdeb8",
+   "propositionId": "lk-03e4ab0c-32a8-4746-8ca6-306e2e8de7a3",
+   "records": {
+    "lk-03e4ab0c-32a8-4746-8ca6-306e2e8de7a3": {
+     "declaredLegalValidity": null,
+     "digest": "3b6b437470e2ca61f440017f498de5af4d731340d881153439637f0b3b9cdeb8",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-bd86058378308cf0c4102b84",
+       "quote": "§ 2. In afwijking van paragraaf 1, 1° en 2°, kan de warmte- of koudenetbeheerder ook overgaan tot het rooien van de aanwezige bomen en beplantingen als om veiligheidsredenen het recht, vermeld in paragraaf 1, 1° en 2°, niet volstaat.",
+       "sourceId": "flemish-energy-decree-2009",
+       "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+       "versionEnd": "",
+       "versionId": "1313772",
+       "versionStart": "2019-04-01"
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "flemish-energy-decree-2009": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+   }
+  },
+  {
+   "assessmentId": "qa-c1fb578d639723e806ac26652c27b4702ee628f58c63f3e3065aa73ff500e8c5",
+   "assessmentSha256": "c1fb578d639723e806ac26652c27b4702ee628f58c63f3e3065aa73ff500e8c5",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "b39f1427db4cbe4afe742341c45245f2168ba1dbeafb51b9d46c1975965a2281",
+    "atomicity": "598c565595487a2d1cd9a4f831717a5c4058dd6871f3c4de1d10a070f81a76af",
+    "contextCompleteness": "346d450f04b84c82eb7fe79facd4f7d267c3eb849259bcd655dbb5678c12edb1",
+    "correctness": "aa3c9620d62fe408fead26b6f13934b229d56784eb51064e31998ee24745245c",
+    "evidenceCompleteness": "83197bf89ac33e2428d5f60cb7cb5295a1683cf518bd605492219d8980b8fe98",
+    "legalForce": "47247331c02f0a37395f31bcd979f4e2192f921c92cfd16b346a9fac0af90f4d",
+    "logicalCompleteness": "0d72cb03fd4390def02fb611459218cd6080778c22970d7fba4859b1d2cc3ce7",
+    "productRelevance/cleaning": "1a95ebd8511eed411ce62eae1015371b63bed3888dae7307fd868a80347674d8",
+    "productRelevance/construction": "91847c21ce194c88ebb60141d4cf12ca17373e5f5a8a3e6d0a013e4125cbefb4",
+    "productRelevance/employment-agencies": "1a95ebd8511eed411ce62eae1015371b63bed3888dae7307fd868a80347674d8",
+    "productRelevance/logistics": "93f91a436b6184dd76d358147200d2a7a7d08f2148b507fc510c90f33d09cd85",
+    "productRelevance/maintenance": "ad3953bb32ff4ed99b647a661db4601b5269e2413b92055bdbe31b9bb0a66afd",
+    "productRelevance/manufacturing": "03cd964581016bab7170b160e4a2d482b7cd62ea17838cc51f73877382b07e74",
+    "uniqueness": "29e394bcf2b79aaa431d0f0666a5ca0a4e9ec958b6d093f471dc58febd3c365f"
+   },
+   "originalAsOf": "2026-12-17",
+   "originalFindings": [
+    {
+     "code": "CURRENCY",
+     "evidenceIds": [
+      "e1"
+     ],
+     "explanation": "Present legal force not independently verified; archived wording is not evidence of present application.",
+     "id": "f1",
+     "missingSource": "Authentic operative versions and amendment/commencement chain of Energiedecreet 6.2.2 §1 as of 2026-12-17",
+     "path": "/limitations",
+     "resolution": "OPEN",
+     "severity": "INFO"
+    },
+    {
+     "code": "COVERAGE",
+     "evidenceIds": [
+      "e1",
+      "e2",
+      "e3",
+      "e4",
+      "e5",
+      "e6",
+      "e7",
+      "e8",
+      "e9",
+      "e10",
+      "e11"
+     ],
+     "explanation": "The seven grounds and materially different case-specific safeguards are replaced by a generic reference, preventing determination of lawful disconnection from the structured record.",
+     "id": "f2",
+     "path": "/conditions",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-195f0d00ef1a69726a870185-INITIAL_REVIEW-gpt62-energy-20261217-a4.json",
+   "originalResultSha256": "4b41f63ab429e7c78e38e50eb5a340f939e2f9edca8cde54e7fc15d12712976e",
+   "originalResultSourceSnapshot": [
+    {
+     "sourceId": "flemish-energy-decree-2009",
+     "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    }
+   ],
+   "originalReviewedPassages": [
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-02f7ec3708b7fbe1f0bb4249"
+    },
+    {
+     "outcome": "YIELDED_CLAIMS",
+     "passageId": "p-112ce9ac60ff934670d8df34"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-5263c5004102ce21ba80aa26"
+    }
+   ],
+   "originalReviewerSession": "gpt62-energy-20261217-a4",
+   "originalUnreadSources": [
+    "Authentic operative versions and amendment/commencement chain of Energiedecreet 6.2.2 §1 as of 2026-12-17",
+    "Current implementing procedures, local advisory committee rules, seasonal limits and all case facts"
+   ],
+   "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [],
+   "propositionDigest": "b872cffe868e5bc4e67732a62134af6c2b55d447331f23bdf12782b9e336979c",
+   "propositionId": "lk-0759b90a-b7b1-42ae-8efd-7cb0bcd49b10",
+   "records": {
+    "lk-0759b90a-b7b1-42ae-8efd-7cb0bcd49b10": {
+     "declaredLegalValidity": null,
+     "digest": "b872cffe868e5bc4e67732a62134af6c2b55d447331f23bdf12782b9e336979c",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-112ce9ac60ff934670d8df34",
+       "quote": "§ 1. De warmte- of koudenetbeheerder kan de toevoer van thermische energie alleen in de volgende gevallen afsluiten:",
+       "sourceId": "flemish-energy-decree-2009",
+       "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+       "versionEnd": "",
+       "versionId": "1313788",
+       "versionStart": "2019-04-01"
+      },
+      {
+       "id": "e2",
+       "passageId": "p-112ce9ac60ff934670d8df34",
+       "quote": "1° bij een onmiddellijke bedreiging van de veiligheid, zolang die toestand duurt;",
+       "sourceId": "flemish-energy-decree-2009",
+       "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+       "versionEnd": "",
+       "versionId": "1313788",
+       "versionStart": "2019-04-01"
+      },
+      {
+       "id": "e3",
+       "passageId": "p-112ce9ac60ff934670d8df34",
+       "quote": "2° bij een leegstaande woning, na het volgen van een procedure die door de Vlaamse Regering wordt bepaald;",
+       "sourceId": "flemish-energy-decree-2009",
+       "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+       "versionEnd": "",
+       "versionId": "1313788",
+       "versionStart": "2019-04-01"
+      },
+      {
+       "id": "e4",
+       "passageId": "p-112ce9ac60ff934670d8df34",
+       "quote": "3° bij fraude van de huishoudelijke afnemer van thermische energie, na het volgen van een procedure die door de Vlaamse Regering wordt bepaald;",
+       "sourceId": "flemish-energy-decree-2009",
+       "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+       "versionEnd": "",
+       "versionId": "1313788",
+       "versionStart": "2019-04-01"
+      },
+      {
+       "id": "e5",
+       "passageId": "p-112ce9ac60ff934670d8df34",
+       "quote": "4° als de huishoudelijke afnemer van thermische energie geen wanbetaler is en weigert om een leveringscontract te sluiten, na het volgen van een procedure die door de Vlaamse Regering wordt bepaald;",
+       "sourceId": "flemish-energy-decree-2009",
+       "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+       "versionEnd": "",
+       "versionId": "1313788",
+       "versionStart": "2019-04-01"
+      },
+      {
+       "id": "e6",
+       "passageId": "p-112ce9ac60ff934670d8df34",
+       "quote": "5° als de huishoudelijke afnemer van thermische energie weigert om aan de warmte- of koudenetbeheerder toegang te verlenen tot de ruimte waarin de warmtewisselaar en de installatie voor de registratie van geleverde thermische energie zijn opgesteld, waarover hij het eigendoms- of gebruiksrecht heeft, voor de plaatsing, de inschakeling, de controle of de meteropname van de warmtewisselaar en de installatie voor de registratie van geleverde thermische energie;",
+       "sourceId": "flemish-energy-decree-2009",
+       "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+       "versionEnd": "",
+       "versionId": "1313788",
+       "versionStart": "2019-04-01"
+      },
+      {
+       "id": "e7",
+       "passageId": "p-112ce9ac60ff934670d8df34",
+       "quote": "6° als de huishoudelijke afnemer van thermische energie weigert om een afbetalingsplan te sluiten of als hij het gesloten afbetalingsplan niet naleeft, onder de voorwaarden die door de Vlaamse Regering worden bepaald, en na het volgen van een procedure die door de Vlaamse Regering wordt bepaald;",
+       "sourceId": "flemish-energy-decree-2009",
+       "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+       "versionEnd": "",
+       "versionId": "1313788",
+       "versionStart": "2019-04-01"
+      },
+      {
+       "id": "e8",
+       "passageId": "p-112ce9ac60ff934670d8df34",
+       "quote": "7° als het leveringscontract van de huishoudelijke afnemer van thermische energie is opgezegd om een andere reden dan wanbetaling en als de huishoudelijke afnemer van thermische energie binnen een periode die door de Vlaamse Regering wordt vastgelegd, geen leveringscontract heeft gesloten, tenzij de betreffende afnemer van thermische energie kan aantonen dat hij geen leveringscontract heeft kunnen sluiten.",
+       "sourceId": "flemish-energy-decree-2009",
+       "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+       "versionEnd": "",
+       "versionId": "1313788",
+       "versionStart": "2019-04-01"
+      },
+      {
+       "id": "e9",
+       "passageId": "p-112ce9ac60ff934670d8df34",
+       "quote": "In de gevallen, vermeld in het eerste lid, 5°, 6° en 7°, is de afsluiting pas mogelijk na een advies van de lokale adviescommissie.",
+       "sourceId": "flemish-energy-decree-2009",
+       "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+       "versionEnd": "",
+       "versionId": "1313788",
+       "versionStart": "2019-04-01"
+      },
+      {
+       "id": "e10",
+       "passageId": "p-112ce9ac60ff934670d8df34",
+       "quote": "In de gevallen, vermeld in het eerste lid, 5°, 6° en 7°, kan de Vlaamse Regering de afsluiting van de toevoer van thermische energie in bepaalde periodes beperken of verbieden.",
+       "sourceId": "flemish-energy-decree-2009",
+       "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+       "versionEnd": "",
+       "versionId": "1313788",
+       "versionStart": "2019-04-01"
+      },
+      {
+       "id": "e11",
+       "passageId": "p-112ce9ac60ff934670d8df34",
+       "quote": "De warmte- of koudenetbeheerder kan alleen in het voordeel van de huishoudelijke afnemer van thermische energie afwijken van het advies van de lokale adviescommissie.",
+       "sourceId": "flemish-energy-decree-2009",
+       "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+       "versionEnd": "",
+       "versionId": "1313788",
+       "versionStart": "2019-04-01"
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "flemish-energy-decree-2009": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+   }
+  },
+  {
+   "assessmentId": "qa-d7dad078be7968f4efa165ac9540eddbec3f5bc28b89aa8e71e6ce7773904f38",
+   "assessmentSha256": "d7dad078be7968f4efa165ac9540eddbec3f5bc28b89aa8e71e6ce7773904f38",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "fb78869b10ad606e48837aea2c95588debc6bb5c690298b12c4aa2c178a3102e",
+    "atomicity": "71d2c54cc343e1f80a2c20a726be0ecc5cea3076c8e4cf8260e75e7452da24eb",
+    "contextCompleteness": "581902decc9b1125a50bba6b9bc065b399db5b6409a0283476c3633d2c7b1b33",
+    "correctness": "7bbd979a59a924aa160bb319274cea1e534cb049898b239549d1d1d099fd2794",
+    "evidenceCompleteness": "64e02ec4b257e52ad415ff15e04c70226366eabf9dbc4b19e5eff9dfc877134f",
+    "legalForce": "56cbee85670a24847541b39752cad48f36c8ef39922269b049bcb42da5beebe4",
+    "logicalCompleteness": "e4cc0e5fa562faa90b3975e2ed7b2f064a66d8b5644984f65a97114c336e5151",
+    "productRelevance/cleaning": "1d7d4b7602344afcedb226f6581a5df712c1e984fc98b67b439f4c23b21dc531",
+    "productRelevance/construction": "58da1cfdb6c5894f69e48b424f03b611e22bd6a702381dd06a8cf0dd6fec1c12",
+    "productRelevance/employment-agencies": "4e8e2b987cb33136b741cf1cf6c705b34b9bfa37e62c78e3221b826c5878238a",
+    "productRelevance/logistics": "e1da46d5ea2b320a662dc281975053604ab23c1d8da14f9adcf631f0cd4ceb88",
+    "productRelevance/maintenance": "7dc6115a11c5d36acfa57ddd05659bcd379f1fd95e739e369fb803a615f3e8e9",
+    "productRelevance/manufacturing": "20d8e83c007d04cb70b3faf0497a51ac5a0bd7eeee294a72422b813358e83a35",
+    "uniqueness": "14b10da6f4380a655cdbd758343139fd7f292d2242e9a95245654008df5e3b39"
+   },
+   "originalAsOf": "2026-12-17",
+   "originalFindings": [
+    {
+     "code": "CURRENCY",
+     "evidenceIds": [
+      "e1"
+     ],
+     "explanation": "Archived wording has been compared with the proposition, but the current article-specific temporal chain has not been fully established. This is not a finding that the archived legal text was wrong or repealed.",
+     "id": "f1",
+     "missingSource": "Authenticated application dates and complete amendment/transition chain for Energiedecreet 11.1.1 §2",
+     "path": "/limitations",
+     "resolution": "OPEN",
+     "severity": "INFO"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-b6d69e8b3671dab5c8608fbc-INITIAL_REVIEW-gpt62-energy-20261217-a4.json",
+   "originalResultSha256": "b9ebfc5e13d3256c1b36109d9449521d7d3d72dc69c42d8e32b6c82bca0b7ca5",
+   "originalResultSourceSnapshot": [
+    {
+     "sourceId": "flemish-energy-decree-2009",
+     "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    }
+   ],
+   "originalReviewedPassages": [
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-b711e41ae1517a940d4c4f17"
+    },
+    {
+     "outcome": "YIELDED_CLAIMS",
+     "passageId": "p-ae682ffec70ff4ff862bf4ff"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-e4ac82810b81b45132459c17"
+    }
+   ],
+   "originalReviewerSession": "gpt62-energy-20261217-a4",
+   "originalUnreadSources": [
+    "Authenticated application dates and complete amendment/transition chain for Energiedecreet 11.1.1 §2",
+    "VCRO articles 4.2.1 and 4.2.2, Energiebesluit implementing EPB requirements and applicable amendments"
+   ],
+   "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [],
+   "propositionDigest": "bb83ed1273d478307f3a7ffe47f7691e3c47438ed182660c86109a4cf78012ea",
+   "propositionId": "lk-019a77dd-79b3-484e-91dd-b17b8a074d06",
+   "records": {
+    "lk-019a77dd-79b3-484e-91dd-b17b8a074d06": {
+     "declaredLegalValidity": null,
+     "digest": "bb83ed1273d478307f3a7ffe47f7691e3c47438ed182660c86109a4cf78012ea",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-ae682ffec70ff4ff862bf4ff",
+       "quote": "§ 2. De Vlaamse Regering bepaalt de EPB-eisen waaraan bestaande gebouwen moeten voldoen als werken, wijzigingen of handelingen uitgevoerd worden die de energieprestatie van het gebouw bepalen en daarvoor geen aanvraag van een omgevingsvergunning voor stedenbouwkundige handelingen, als vermeld in artikel 4.2.1, 1°, 6° en 7°, van de Vlaamse Codex Ruimtelijke Ordening, moet worden ingediend, of geen melding, als vermeld in artikel 4.2.2, § 1, van de Vlaamse Codex Ruimtelijke Ordening van 15 mei 2009, moet worden gedaan.",
+       "sourceId": "flemish-energy-decree-2009",
+       "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+       "versionEnd": "",
+       "versionId": "1312295",
+       "versionStart": "2017-03-30"
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "flemish-energy-decree-2009": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+   }
+  },
+  {
+   "assessmentId": "qa-e7b80577bd29268c2773952fe4f16de496e668cc409f02d86b5748978c8e27c9",
+   "assessmentSha256": "e7b80577bd29268c2773952fe4f16de496e668cc409f02d86b5748978c8e27c9",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "dec5d3eb20d4dc96a738ba69ac86f0a7b6acbe400639dbabf028e2f4f3307989",
+    "atomicity": "bea5b795fa59ddbc3176a705b125ec4cf9b963d0e51ba0fec774c32b3ff214b1",
+    "contextCompleteness": "2a07772f9b7cc46a8156c16e61404764332ea6492cca851c54c133261003e52a",
+    "correctness": "c1b00c8f632428509b6527fd70d22040e9f9d0c687ad661ce309840779fce77b",
+    "evidenceCompleteness": "cda3cd732a27ce6ab380bdf9183b23021490d06c619fae726d5f442cd3bb9044",
+    "legalForce": "ed6770711fb96b06059780d397843fa3cdfd56ef21fed923f70ed92fe06f6fe7",
+    "logicalCompleteness": "ce76cbc90fe31a5067e0d5501fbe0c51c23987b1583052e7b43af9fb933a908b",
+    "productRelevance/cleaning": "abf64642f44e75123e34f96376e288929a0913c9eeaf231e80b9b62fb2c13bea",
+    "productRelevance/construction": "8f731c480d428ff0aea06d2053453b4ea0bee3a80b73201c50f3ed90656e7732",
+    "productRelevance/employment-agencies": "abf64642f44e75123e34f96376e288929a0913c9eeaf231e80b9b62fb2c13bea",
+    "productRelevance/logistics": "f9c3151708adc5f3fc23448e0f106186b1bcb21d2fe7a1d9155bac9ec7cb6893",
+    "productRelevance/maintenance": "0f52e652cc0eabe1e90ab64d4b6bbe57deb3c6005d57b7c6bd6efa81edff773b",
+    "productRelevance/manufacturing": "a8c4c0638898b8a55475de535854f6aefc18539501d8a11fa2b29bf514b55166",
+    "uniqueness": "c24cd59c0514c5941fa5b9d4a9796c59967e354dad5215197e867ac66297e698"
+   },
+   "originalAsOf": "2026-12-17",
+   "originalFindings": [
+    {
+     "code": "CURRENCY",
+     "evidenceIds": [
+      "e1"
+     ],
+     "explanation": "Present legal force not independently verified; archived wording is not evidence of present application.",
+     "id": "f1",
+     "missingSource": "Authentic operative versions and amendment/commencement chain of Energiedecreet 7.1.6 §1 as of 2026-12-17",
+     "path": "/limitations",
+     "resolution": "OPEN",
+     "severity": "INFO"
+    },
+    {
+     "code": "CONDITIONS",
+     "evidenceIds": [
+      "e1",
+      "e2",
+      "e3",
+      "e4",
+      "e5",
+      "e6",
+      "e7"
+     ],
+     "explanation": "The conditions field records the permit-date case but omits the underlying minimum-support eligibility requirements in §1 (producer request, covered connection, acceptable certificate transfer and remaining validity). GFT post-composting is also a material qualification.",
+     "id": "f2",
+     "path": "/conditions",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-0fa6adc06c5a766e1946e2aa-INITIAL_REVIEW-gpt62-energy-20261217-a4.json",
+   "originalResultSha256": "43026ff846a5509e899e933f773fd5d6106dfaf66d1426396cf18b179b6ab227",
+   "originalResultSourceSnapshot": [
+    {
+     "sourceId": "flemish-energy-decree-2009",
+     "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    }
+   ],
+   "originalReviewedPassages": [
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-e959b84101b275ac6d00454a"
+    },
+    {
+     "outcome": "YIELDED_CLAIMS",
+     "passageId": "p-4b0a5c7d507d2bd49d672551"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-2d5b4aea00ddc653fe87a847"
+    }
+   ],
+   "originalReviewerSession": "gpt62-energy-20261217-a4",
+   "originalUnreadSources": [
+    "Authentic operative versions and amendment/commencement chain of Energiedecreet 7.1.6 §1 as of 2026-12-17",
+    "Current article 7.1.6, article 7.1.1 §1 third paragraph, technology definitions and operative commissioning extension measures"
+   ],
+   "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [],
+   "propositionDigest": "9dd6d9e25a5f6a1d7fa28c8043bef28de4c486c07305a08c5c0e33486755a84e",
+   "propositionId": "lk-0529ab1e-4776-44d5-aa0a-c0ad173df103",
+   "records": {
+    "lk-0529ab1e-4776-44d5-aa0a-c0ad173df103": {
+     "declaredLegalValidity": null,
+     "digest": "9dd6d9e25a5f6a1d7fa28c8043bef28de4c486c07305a08c5c0e33486755a84e",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-4b0a5c7d507d2bd49d672551",
+       "quote": "De verplichting, vermeld in het eerste lid, begint bij de inwerkingstelling van een nieuwe productie-installatie en loopt over een periode van tien jaar. Voor nieuwe en bestaande installaties voor gft-vergisting met nacompostering loopt deze verplichting over een periode van twintig jaar vanaf de inwerkingstelling. In het geval van zonne-energie loopt de verplichting voor installaties die in dienst zijn genomen vanaf 1 januari 2006 tot en met 31 juli 2012 over een periode van twintig jaar. Voor zonne-energie-installaties die in dienst worden genomen vanaf 1 augustus 2012 tot en met 31 december 2012 loopt de verplichting over een periode van tien jaar. Voor installaties die een startdatum vanaf 1 januari 2013 hebben, loopt de verplichting tot het einde van de periode waarin groenestroomcertificaten worden toegekend.",
+       "sourceId": "flemish-energy-decree-2009",
+       "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+       "versionEnd": "",
+       "versionId": "1507393",
+       "versionStart": "2025-01-01"
+      },
+      {
+       "id": "e2",
+       "passageId": "p-4b0a5c7d507d2bd49d672551",
+       "quote": "In afwijking van het achtste lid loopt de verplichting, vermeld in het eerste lid, in de gevallen, vermeld in artikel 7.1.1, § 1, derde lid, tot het einde van de verlenging van de steunperiode.",
+       "sourceId": "flemish-energy-decree-2009",
+       "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+       "versionEnd": "",
+       "versionId": "1507393",
+       "versionStart": "2025-01-01"
+      },
+      {
+       "id": "e3",
+       "passageId": "p-4b0a5c7d507d2bd49d672551",
+       "quote": "In afwijking van het achtste lid, kunnen nieuwe productie-installaties die over een omgevingsvergunning moeten beschikken, in aanmerking komen voor de minimumsteun die geldt op het moment dat de omgevingsvergunning of als er voor de exploitatie van de ingedeelde inrichting of activiteit van het project enerzijds en het uitvoeren van de stedenbouwkundige handelingen anderzijds een afzonderlijke omgevingsvergunning werd verleend, de laatste van die vergunningen werd verkregen, op voorwaarde dat na het verlenen van die laatste vergunning de installatie in gebruik wordt genomen binnen de volgende termijn :",
+       "sourceId": "flemish-energy-decree-2009",
+       "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+       "versionEnd": "",
+       "versionId": "1507393",
+       "versionStart": "2025-01-01"
+      },
+      {
+       "id": "e4",
+       "passageId": "p-4b0a5c7d507d2bd49d672551",
+       "quote": "1° voor zonne-energie binnen 12 maanden;",
+       "sourceId": "flemish-energy-decree-2009",
+       "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+       "versionEnd": "",
+       "versionId": "1507393",
+       "versionStart": "2025-01-01"
+      },
+      {
+       "id": "e5",
+       "passageId": "p-4b0a5c7d507d2bd49d672551",
+       "quote": "2° voor alle andere technologieën binnen 36 maanden.",
+       "sourceId": "flemish-energy-decree-2009",
+       "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+       "versionEnd": "",
+       "versionId": "1507393",
+       "versionStart": "2025-01-01"
+      },
+      {
+       "id": "e6",
+       "passageId": "p-4b0a5c7d507d2bd49d672551",
+       "quote": "De Vlaamse Regering kan voor projectcategorieën waarvoor een specifieke onrendabele top wordt bepaald, beslissen om de termijnen, vermeld in het tiende lid, te verlengen.",
+       "sourceId": "flemish-energy-decree-2009",
+       "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+       "versionEnd": "",
+       "versionId": "1507393",
+       "versionStart": "2025-01-01"
+      },
+      {
+       "id": "e7",
+       "passageId": "p-4b0a5c7d507d2bd49d672551",
+       "quote": "De Vlaamse Regering kan verdere definities voor toepassing van deze paragraaf vastleggen.",
+       "sourceId": "flemish-energy-decree-2009",
+       "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+       "versionEnd": "",
+       "versionId": "1507393",
+       "versionStart": "2025-01-01"
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "flemish-energy-decree-2009": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+   }
+  },
+  {
+   "assessmentId": "qa-e7e0a2a1c438a5c79b0a7208fdf8117414ce80e92db404620f26964fdac8d2b8",
+   "assessmentSha256": "e7e0a2a1c438a5c79b0a7208fdf8117414ce80e92db404620f26964fdac8d2b8",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "da682761172fc0b77a3920fe5ad83befd21a0fd6e712a584c90a53e0a1b9cb27",
+    "atomicity": "639abf35471c6945bbf8cbf9a5699ec4d3cf755468739de4341f2b82cfe91c3b",
+    "contextCompleteness": "39b7891981cf6cf2ac5af3fd1c72a169b0b8b65c695c9dcb7c03895d6fbb9394",
+    "correctness": "105345d020b47b04760ef34defd29ac43f145d7958a55bdafdcfb4ba84313b67",
+    "evidenceCompleteness": "b9ac293275b1b772babddae77bdb24e03178df224db62480ecdb20278d6f44aa",
+    "legalForce": "0ab5c572b5a2564f22a2948d20cf804e5f57181c45d627bfd1b729d9a9897045",
+    "logicalCompleteness": "af5a11f3e17cd0402d61b2b64ccfe5e6745a054e0c19675771c248962297af9f",
+    "productRelevance/cleaning": "b7bec2e2408ac83d8ba7c7f29a1d745d5a3071568277f4077652e5a36ff33539",
+    "productRelevance/construction": "f773f8774acad2f72dff8317f1869a01a988f1b8c6bfbcbb6c7c0555ba7344ec",
+    "productRelevance/employment-agencies": "b7bec2e2408ac83d8ba7c7f29a1d745d5a3071568277f4077652e5a36ff33539",
+    "productRelevance/logistics": "b6ccb78804e4cc837ba96fae46af33bb5ab520525a7d5065491201b221d2349b",
+    "productRelevance/maintenance": "71fd2f826a3416a58e4c907f5242e1fb726b1ef1024d800adb6d95966cfb2fe6",
+    "productRelevance/manufacturing": "1ed3730f02305eb5246abd733589a873aa48b71b26508a4543b1999efdea0c1b",
+    "uniqueness": "f6de7a158fb1b19e4b9c348e42f929dfd374cb22a2fc35b5f05a9523f8eecd29"
+   },
+   "originalAsOf": "2026-12-17",
+   "originalFindings": [
+    {
+     "code": "CURRENCY",
+     "evidenceIds": [
+      "e1"
+     ],
+     "explanation": "Present legal force not independently verified; archived wording is not evidence of present application.",
+     "id": "f1",
+     "missingSource": "Authentic operative version and amendment/commencement chain of Energiedecreet 7.1.4 as of 2026-12-17",
+     "path": "/limitations",
+     "resolution": "OPEN",
+     "severity": "INFO"
+    },
+    {
+     "code": "COVERAGE",
+     "evidenceIds": [
+      "e1",
+      "e2",
+      "e3"
+     ],
+     "explanation": "Publication is summarized without the required per-entity disclosure fields; retention and publication are distinct obligations.",
+     "id": "f2",
+     "path": "/action/text",
+     "resolution": "OPEN",
+     "severity": "MINOR"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-84ca5de45a61b4df5e7ba02e-INITIAL_REVIEW-gpt62-energy-20261217-a4.json",
+   "originalResultSha256": "7b22d9b550f77892f38c4abec62b241cac43e862c9205e8cb5cd81eff0863101",
+   "originalResultSourceSnapshot": [
+    {
+     "sourceId": "flemish-energy-decree-2009",
+     "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    }
+   ],
+   "originalReviewedPassages": [
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-73c4159b553688da0b29791b"
+    },
+    {
+     "outcome": "YIELDED_CLAIMS",
+     "passageId": "p-e3eaad15925407f74be605a1"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-b43722a93b1a28ac88a30bc2"
+    }
+   ],
+   "originalReviewerSession": "gpt62-energy-20261217-a4",
+   "originalUnreadSources": [
+    "Authentic operative version and amendment/commencement chain of Energiedecreet 7.1.4 as of 2026-12-17",
+    "Article 7.1.5 validity periods and current database/publication specifications"
+   ],
+   "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [],
+   "propositionDigest": "ebf231ba3e4e6b67525c5ddecfb760058beabfa2bc1476ec81c23485937dcaa1",
+   "propositionId": "lk-05d995b0-6c8c-4c1a-85bf-cb99f9e58964",
+   "records": {
+    "lk-05d995b0-6c8c-4c1a-85bf-cb99f9e58964": {
+     "declaredLegalValidity": null,
+     "digest": "ebf231ba3e4e6b67525c5ddecfb760058beabfa2bc1476ec81c23485937dcaa1",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-e3eaad15925407f74be605a1",
+       "quote": "Jaarlijks wordt door de Vlaamse Nutsregulator uiterlijk op 31 januari het aantal groenestroomcertificaten en warmte-krachtcertificaten dat gedurende het vorige kalenderjaar aan rechtspersonen is toegekend, actief openbaar gemaakt.",
+       "sourceId": "flemish-energy-decree-2009",
+       "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+       "versionEnd": "",
+       "versionId": "1540847",
+       "versionStart": "2026-03-21"
+      },
+      {
+       "id": "e2",
+       "passageId": "p-e3eaad15925407f74be605a1",
+       "quote": "De Vlaamse Nutsregulator is de verwerkingsverantwoordelijke, vermeld in artikel 4, 7), van de algemene verordening gegevensbescherming.",
+       "sourceId": "flemish-energy-decree-2009",
+       "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+       "versionEnd": "",
+       "versionId": "1540847",
+       "versionStart": "2026-03-21"
+      },
+      {
+       "id": "e3",
+       "passageId": "p-e3eaad15925407f74be605a1",
+       "quote": "De persoonsgegevens die in het kader van het toekennen van groenestroomcertificaten of warmte-krachtcertificaten worden verwerkt, worden bewaard tot één jaar na het verstrijken van de periode waarin de groenestroomcertificaten of warmte-krachtcertificaten geldig zijn als bedoeld in artikel 7.1.5.",
+       "sourceId": "flemish-energy-decree-2009",
+       "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+       "versionEnd": "",
+       "versionId": "1540847",
+       "versionStart": "2026-03-21"
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "flemish-energy-decree-2009": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+   }
+  },
+  {
+   "assessmentId": "qa-e87fa8a0a6738e646417fdac34dcde2eba5cae5543bcb0f27662bbf6aa6da537",
+   "assessmentSha256": "e87fa8a0a6738e646417fdac34dcde2eba5cae5543bcb0f27662bbf6aa6da537",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "fd199b3a917eae69d08fe11fc00298f6faab8770fa1b7f70926d02f6a63d3ab4",
+    "atomicity": "5046b2647d290dc60004cd976c83f8ceadb85d53d228a764cead76815e3256aa",
+    "contextCompleteness": "43aae20e6de54260292d292814fb30094db542516ba13db3850d2eafc677deca",
+    "correctness": "24d900a1cb19bf956f31f081d35f3c2eccbca45c266d3181cf03946e69d9f922",
+    "evidenceCompleteness": "229542e63c9f3f8959a27d08aef81296b18291893910b0155e83114d78c172fe",
+    "legalForce": "ece418f658623a5ec899bb71389df5cedc24b1213e7dcb8165653019e6c1a655",
+    "logicalCompleteness": "252f46d019eb88f2e52498305dad309b97572e5e5cc98cb05116e0ffe8c6ffc8",
+    "productRelevance/construction": "6f7a892c74c6a87e4ba037314e1395bd6dc674f241a36f89dda6115e8d8dc599",
+    "uniqueness": "a10d03de8fad0d6bf5dfa1467dad7b1b52c1a9c3bf16d8fb977ca3be4d8695f2"
+   },
+   "originalAsOf": "2026-12-14",
+   "originalFindings": [
+    {
+     "code": "COVERAGE",
+     "evidenceIds": [
+      "e1",
+      "e8",
+      "e9"
+     ],
+     "explanation": "Archived and public Codex §1 expressly limits additional data to those necessary for award and Government determines categories per loan type. Disability status is processed only to determine dependants; energy house is controller and Government sets necessary retention, never exceeding 30 years. Existing excerpt and limitations do not supply these safeguards.",
+     "id": "f1",
+     "path": "/conditions",
+     "proposedCorrection": "Keep invoice evidence permission narrowly confined to energy-house statutory task; add/link complete purpose, legal basis, loan-specific conditions, status-only handling and retention maximum; no authority for a contractor to collect household data.",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-dd3779fb2d86d5143c4d2593-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json",
+   "originalResultSha256": "1e05948b66f7256e7654b843e969cacd07a480eeed2798769274951cc1a65db1",
+   "originalResultSourceSnapshot": [],
+   "originalReviewedPassages": [
+    {
+     "note": "Inspected the cited archived excerpt and target-article context; selected current Codex provisions cross-checked. Not an exhaustive reading of every cross-reference.",
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-63acf5654125526d28906da7"
+    }
+   ],
+   "originalReviewerSession": "chatgpt-lr7c-p2-energy-20261214",
+   "originalUnreadSources": [
+    "Authentic current amendment history, applicable loan-type data limitations and implementing retention rules; GDPR and linked statutory bases not exhaustively checked."
+   ],
+   "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [
+    {
+     "code": "REVIEW_PASSAGE_BINDING_UNVERIFIED",
+     "passageId": "p-63acf5654125526d28906da7"
+    }
+   ],
+   "propositionDigest": "d3aed9dddb62a671c4a58436436afd9137858c73baf63e35abc3244918f3718e",
+   "propositionId": "lk-02b5a13e-f524-4f4e-a43a-522b45d09969",
+   "records": {
+    "lk-02b5a13e-f524-4f4e-a43a-522b45d09969": {
+     "declaredLegalValidity": null,
+     "digest": "d3aed9dddb62a671c4a58436436afd9137858c73baf63e35abc3244918f3718e",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-63acf5654125526d28906da7",
+       "quote": "§1. In het kader van de uitvoering van hun taak, vermeld in artikel 9.1.1, 1°, van dit decreet, kunnen de energiehuizen de volgende persoonsgegevens of categorieën van persoonsgegevens opvragen en verwerken:",
+       "sourceId": "flemish-energy-decree-2009",
+       "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+       "versionEnd": "",
+       "versionId": "1540857",
+       "versionStart": "2026-03-21"
+      },
+      {
+       "id": "e2",
+       "passageId": "p-63acf5654125526d28906da7",
+       "quote": "3° de zakelijke rechten waarvan de kredietnemer houder is;",
+       "sourceId": "flemish-energy-decree-2009",
+       "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+       "versionEnd": "",
+       "versionId": "1540857",
+       "versionStart": "2026-03-21"
+      },
+      {
+       "id": "e3",
+       "passageId": "p-63acf5654125526d28906da7",
+       "quote": "4° de volgende gegevens over het gebouw waarvoor de kredietnemer een lening aanvraagt:",
+       "sourceId": "flemish-energy-decree-2009",
+       "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+       "versionEnd": "",
+       "versionId": "1540857",
+       "versionStart": "2026-03-21"
+      },
+      {
+       "id": "e4",
+       "passageId": "p-63acf5654125526d28906da7",
+       "quote": "a) de aard;",
+       "sourceId": "flemish-energy-decree-2009",
+       "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+       "versionEnd": "",
+       "versionId": "1540857",
+       "versionStart": "2026-03-21"
+      },
+      {
+       "id": "e5",
+       "passageId": "p-63acf5654125526d28906da7",
+       "quote": "b) de ligging;",
+       "sourceId": "flemish-energy-decree-2009",
+       "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+       "versionEnd": "",
+       "versionId": "1540857",
+       "versionStart": "2026-03-21"
+      },
+      {
+       "id": "e6",
+       "passageId": "p-63acf5654125526d28906da7",
+       "quote": "c) de ouderdom;",
+       "sourceId": "flemish-energy-decree-2009",
+       "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+       "versionEnd": "",
+       "versionId": "1540857",
+       "versionStart": "2026-03-21"
+      },
+      {
+       "id": "e7",
+       "passageId": "p-63acf5654125526d28906da7",
+       "quote": "d) de eigendom of zakelijke rechten die erop zijn gevestigd;",
+       "sourceId": "flemish-energy-decree-2009",
+       "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+       "versionEnd": "",
+       "versionId": "1540857",
+       "versionStart": "2026-03-21"
+      },
+      {
+       "id": "e8",
+       "passageId": "p-63acf5654125526d28906da7",
+       "quote": "5° de gegevens over de uitgevoerde werken waarvoor de kredietnemer een lening aanvraagt, met inbegrip van de facturen;",
+       "sourceId": "flemish-energy-decree-2009",
+       "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+       "versionEnd": "",
+       "versionId": "1540857",
+       "versionStart": "2026-03-21"
+      },
+      {
+       "id": "e9",
+       "passageId": "p-63acf5654125526d28906da7",
+       "quote": "6° de gegevens over de toekenning van een rentesubsidie, vermeld in artikel 8.2.3, §1, van dit decreet;",
+       "sourceId": "flemish-energy-decree-2009",
+       "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+       "versionEnd": "",
+       "versionId": "1540857",
+       "versionStart": "2026-03-21"
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "flemish-energy-decree-2009": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+   }
+  },
+  {
+   "assessmentId": "qa-ff9fb8076f549042aa2af6ffd0d3ae982e7e11a68f98b17e12fb9383044e4f29",
+   "assessmentSha256": "ff9fb8076f549042aa2af6ffd0d3ae982e7e11a68f98b17e12fb9383044e4f29",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "7bdec2e95dfd0073097d82cb4875721091197cbc6d35c6f135e81a52736e5fa8",
+    "atomicity": "3d60895746363446d0d71307d25b3761a5264bc587118bc2a18141f03cf8c1eb",
+    "contextCompleteness": "59c56be2a62edb0ba6f2bc211f4104a9a4566f1256145a96bcc2f734b1a1c0b0",
+    "correctness": "ea4c26c5df405b48aa966e7cef8faad7abaaca03d13da7d4f09f9063f52d94aa",
+    "evidenceCompleteness": "a67c13d33392ed871dc762fb0c7e68751dc488ea1775ed390feecb0282b0e528",
+    "legalForce": "3b9ee5aff10d4bb3f69166c9a53538e19607527c925170098bea09d63bd0f4eb",
+    "logicalCompleteness": "59c56be2a62edb0ba6f2bc211f4104a9a4566f1256145a96bcc2f734b1a1c0b0",
+    "productRelevance/cleaning": "408dc52813b53dc16b76d96e711014b49f7908e4d0518b2a42e712607e55e0aa",
+    "productRelevance/construction": "a5cb3bac85a5f9f22daf2818987240cca3f955c21d4e36ffc05f641479c49730",
+    "productRelevance/employment-agencies": "aaa66bde9361216e8d0d670a8f3d63463aebfc6c613ea95bfacb29ec6797b17c",
+    "productRelevance/logistics": "a277f000a20f59b3b0e05dddaf05d1bbb96b36d3cfa2674248bfc2784c8bdc10",
+    "productRelevance/maintenance": "064fa5e3ae029a8827f5a3260bd95e43f6da586898fe0677193ccdd089a1d316",
+    "productRelevance/manufacturing": "3d8830099e9b7e00485e82222586827bd178189d660076b0d6bebc403be80693",
+    "uniqueness": "10d67ff43736dc5cbed123e5156c2cd4baa957ba480c714820091c37fff5c299"
+   },
+   "originalAsOf": "2026-12-17",
+   "originalFindings": [
+    {
+     "code": "CONDITIONS",
+     "evidenceIds": [
+      "e1",
+      "e2",
+      "e3",
+      "e4",
+      "e5",
+      "e6"
+     ],
+     "explanation": "Prior approval, single shared company, renewable term and possible withdrawal are supported; the summary omits substantive approval criteria and the distinction between applicant and approving regulator.",
+     "id": "f1",
+     "path": "/action/text",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    },
+    {
+     "code": "RELEVANCE",
+     "evidenceIds": [
+      "e1",
+      "e2",
+      "e3",
+      "e4",
+      "e5",
+      "e6"
+     ],
+     "explanation": "Utility infrastructure contractors may encounter an authorised operating company; no approval obligation for ordinary contractors.",
+     "id": "f2",
+     "path": "/actor/text",
+     "resolution": "OPEN",
+     "severity": "INFO"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-1a9dd3b628124310ea6c06a0-INITIAL_REVIEW-chatgpt-20261217-energy-b.json",
+   "originalResultSha256": "c7f755b62d93584a3a4041108bdf2140a2048a331b6d3cae3caf8d0914e29757",
+   "originalResultSourceSnapshot": [
+    {
+     "sourceId": "flemish-energy-decree-2009",
+     "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    }
+   ],
+   "originalReviewedPassages": [
+    {
+     "outcome": "YIELDED_CLAIMS",
+     "passageId": "p-fa215434f7a22546548cb14f"
+    }
+   ],
+   "originalReviewerSession": "chatgpt-20261217-energy-b",
+   "originalUnreadSources": [
+    "Government procedure and approval criteria under Articles 4.1.4(2), 4.1.7–4.1.8/1",
+    "Authentic publication and amendment/commencement history as of 2026-12-17"
+   ],
+   "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [],
+   "propositionDigest": "b61ae093890e20c2f394dc38aa6c3cc34202b65149d114b18f61b70a861cf123",
+   "propositionId": "lk-03c73054-b254-4a14-9f52-0586554de9b8",
+   "records": {
+    "lk-03c73054-b254-4a14-9f52-0586554de9b8": {
+     "declaredLegalValidity": null,
+     "digest": "b61ae093890e20c2f394dc38aa6c3cc34202b65149d114b18f61b70a861cf123",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-fa215434f7a22546548cb14f",
+       "quote": "Als een distributienetbeheerder voor de exploitatie van het distributienet, activiteiten inzake databeheer en de uitvoering van openbaredienstverplichtingen een beroep wil doen op een werkmaatschappij, moet voorafgaandelijk toestemming verkregen worden van de Vlaamse Nutsregulator.",
+       "sourceId": "flemish-energy-decree-2009",
+       "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+       "versionEnd": "",
+       "versionId": "1507312",
+       "versionStart": "2025-01-01"
+      },
+      {
+       "id": "e2",
+       "passageId": "p-fa215434f7a22546548cb14f",
+       "quote": "De distributienetbeheerders kunnen op elk moment maar op één gezamenlijke werkmaatschappij een beroep doen gedurende een door de Vlaamse Nutsregulator aanvaarde periode. Die periode is voor iedere afzonderlijke distributienetbeheerder niet langer dan de duur van de aanwijzing van die distributienetbeheerder, maar is hernieuwbaar na afloop van die termijn.",
+       "sourceId": "flemish-energy-decree-2009",
+       "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+       "versionEnd": "",
+       "versionId": "1507312",
+       "versionStart": "2025-01-01"
+      },
+      {
+       "id": "e3",
+       "passageId": "p-fa215434f7a22546548cb14f",
+       "quote": "De Vlaamse Regering bepaalt, na advies van de Vlaamse Nutsregulator, de nadere voorwaarden waaraan de distributienetbeheerder en de werkmaatschappij waarop ze een beroep wil doen, moeten voldoen. Die voorwaarden hebben in ieder geval betrekking op de voorwaarden, vermeld in artikel 4.1.4, § 2, en de (mede)zeggenschap van de distributienetbeheerder over de werkmaatschappij.",
+       "sourceId": "flemish-energy-decree-2009",
+       "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+       "versionEnd": "",
+       "versionId": "1507312",
+       "versionStart": "2025-01-01"
+      },
+      {
+       "id": "e4",
+       "passageId": "p-fa215434f7a22546548cb14f",
+       "quote": "De Vlaamse Nutsregulator geeft haar toestemming, zoals vermeld in het eerste lid, als zij van mening is dat de werkmaatschappij voldoet aan de voorwaarden die opgelegd zijn ter uitvoering van het vorige lid en aan de voorwaarden, vermeld in de artikelen 4.1.7 tot en met artikel 4.1.8/1.",
+       "sourceId": "flemish-energy-decree-2009",
+       "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+       "versionEnd": "",
+       "versionId": "1507312",
+       "versionStart": "2025-01-01"
+      },
+      {
+       "id": "e5",
+       "passageId": "p-fa215434f7a22546548cb14f",
+       "quote": "De Vlaamse Regering bepaalt de termijn waarbinnen de toestemming van de Vlaamse Nutsregulator moet worden gevraagd en de procedure voor het onderzoek en het verlenen van de toestemming.",
+       "sourceId": "flemish-energy-decree-2009",
+       "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+       "versionEnd": "",
+       "versionId": "1507312",
+       "versionStart": "2025-01-01"
+      },
+      {
+       "id": "e6",
+       "passageId": "p-fa215434f7a22546548cb14f",
+       "quote": "De Vlaamse Nutsregulator kan haar toestemming, vermeld in het eerste lid, intrekken wanneer zij van oordeel is dat niet langer voldaan is aan de voorwaarden ter uitvoering van het derde lid of aan de voorwaarden, vermeld in artikel 4.1.7 tot en met 4.1.8/1.",
+       "sourceId": "flemish-energy-decree-2009",
+       "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+       "versionEnd": "",
+       "versionId": "1507312",
+       "versionStart": "2025-01-01"
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "flemish-energy-decree-2009": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+   }
+  }
+ ],
+ "baseCommit": "23a60dbf518cc87a3a634e1ce883f68ecc05f390",
+ "manifestSha256": "bc5f3f01e7d8cca00557c29bc76ac242115268f3a347be6ec4361c555b49f41e",
+ "packageId": "lp-5d058de6f54312a789ec1188",
+ "passages": {
+  "p-02f7ec3708b7fbe1f0bb4249": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/flemish-energy-decree-2009.jsonl",
+   "indexedRowSha256": "e7db8b9d521a695c1a90a250d264cc333cad3cfea1dc8bb46528e917b1fae3b0",
+   "metadataConsistent": true,
+   "passageId": "p-02f7ec3708b7fbe1f0bb4249",
+   "sourceId": "flemish-energy-decree-2009",
+   "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+   "status": "VERIFIED",
+   "versionId": "1313787"
+  },
+  "p-112ce9ac60ff934670d8df34": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/flemish-energy-decree-2009.jsonl",
+   "indexedRowSha256": "90335400bdeb0cb54c18ff3e07a4e3e8f60463a49544f3471113ae0be55629aa",
+   "metadataConsistent": true,
+   "passageId": "p-112ce9ac60ff934670d8df34",
+   "sourceId": "flemish-energy-decree-2009",
+   "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+   "status": "VERIFIED",
+   "versionId": "1313788"
+  },
+  "p-1289b8e65dae0917824cd969": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/flemish-energy-decree-2009.jsonl",
+   "indexedRowSha256": "ef53560b1400115c2d48bed29d1febc78ec159c76be36bf5a46a029939dee1e2",
+   "metadataConsistent": true,
+   "passageId": "p-1289b8e65dae0917824cd969",
+   "sourceId": "flemish-energy-decree-2009",
+   "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+   "status": "VERIFIED",
+   "versionId": "1313772"
+  },
+  "p-2810816b518b890a08cd77e2": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/flemish-energy-decree-2009.jsonl",
+   "indexedRowSha256": "bd3a039c64464fb9fa8a07912c4c3ee96a8f7232938366abf8a3cb0efc60baad",
+   "metadataConsistent": true,
+   "passageId": "p-2810816b518b890a08cd77e2",
+   "sourceId": "flemish-energy-decree-2009",
+   "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+   "status": "VERIFIED",
+   "versionId": "1296225"
+  },
+  "p-2d5b4aea00ddc653fe87a847": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/flemish-energy-decree-2009.jsonl",
+   "indexedRowSha256": "7df475b30a7bf10e6dfecca4212b2f53ce80c6aef67d71d0070b7ed5abaceaf4",
+   "metadataConsistent": true,
+   "passageId": "p-2d5b4aea00ddc653fe87a847",
+   "sourceId": "flemish-energy-decree-2009",
+   "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+   "status": "VERIFIED",
+   "versionId": "1507393"
+  },
+  "p-4b0a5c7d507d2bd49d672551": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/flemish-energy-decree-2009.jsonl",
+   "indexedRowSha256": "0adc1edef9755418f74222c9e7bba07b758c3725d1fc52b033543f153aa69e2e",
+   "metadataConsistent": true,
+   "passageId": "p-4b0a5c7d507d2bd49d672551",
+   "sourceId": "flemish-energy-decree-2009",
+   "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+   "status": "VERIFIED",
+   "versionId": "1507393"
+  },
+  "p-504bc532561cc058cf0dbe8c": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/flemish-energy-decree-2009.jsonl",
+   "indexedRowSha256": "9bf389991b00713be16cb1ae8ea4fdc06bfd300a5333e625c8ae0123d5800e6b",
+   "metadataConsistent": true,
+   "passageId": "p-504bc532561cc058cf0dbe8c",
+   "sourceId": "flemish-energy-decree-2009",
+   "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+   "status": "VERIFIED",
+   "versionId": "1311450"
+  },
+  "p-5263c5004102ce21ba80aa26": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/flemish-energy-decree-2009.jsonl",
+   "indexedRowSha256": "44f2cd34f4141bce371bdeb5b9132760a023d1f1ab722c6357f00aec2ee86350",
+   "metadataConsistent": true,
+   "passageId": "p-5263c5004102ce21ba80aa26",
+   "sourceId": "flemish-energy-decree-2009",
+   "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+   "status": "VERIFIED",
+   "versionId": "1313788"
+  },
+  "p-63acf5654125526d28906da7": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/flemish-energy-decree-2009.jsonl",
+   "indexedRowSha256": "f0dd984134c2d1ee51723aaec1e08a84467740259f7e045194379f98ba4ef840",
+   "metadataConsistent": true,
+   "passageId": "p-63acf5654125526d28906da7",
+   "sourceId": "flemish-energy-decree-2009",
+   "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+   "status": "VERIFIED",
+   "versionId": "1540857"
+  },
+  "p-65df673ccc6e6f9118963d39": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/flemish-energy-decree-2009.jsonl",
+   "indexedRowSha256": "9ce94f45613f2de119de7dfee16ea4520d27a74bb170e75d72f3146d8bf234b8",
+   "metadataConsistent": true,
+   "passageId": "p-65df673ccc6e6f9118963d39",
+   "sourceId": "flemish-energy-decree-2009",
+   "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+   "status": "VERIFIED",
+   "versionId": "1540854"
+  },
+  "p-73c4159b553688da0b29791b": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/flemish-energy-decree-2009.jsonl",
+   "indexedRowSha256": "9d3f641ba74cdbe9cd0eff67dff9c42e921a150542ccb46ebbc1942a1bb2a996",
+   "metadataConsistent": true,
+   "passageId": "p-73c4159b553688da0b29791b",
+   "sourceId": "flemish-energy-decree-2009",
+   "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+   "status": "VERIFIED",
+   "versionId": "1540846"
+  },
+  "p-75778e0bf2c877abb9265121": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/flemish-energy-decree-2009.jsonl",
+   "indexedRowSha256": "e4e45e35545469f68afbb79c72875bc806b9f47d4fc1568c6ae08982c8c0c90a",
+   "metadataConsistent": true,
+   "passageId": "p-75778e0bf2c877abb9265121",
+   "sourceId": "flemish-energy-decree-2009",
+   "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+   "status": "VERIFIED",
+   "versionId": "1313772"
+  },
+  "p-9563a6571d695c349b440695": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/flemish-energy-decree-2009.jsonl",
+   "indexedRowSha256": "15cfedc32e9a6b82907a86729783a190075c3c5fb082513870954f2987760c6a",
+   "metadataConsistent": true,
+   "passageId": "p-9563a6571d695c349b440695",
+   "sourceId": "flemish-energy-decree-2009",
+   "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+   "status": "VERIFIED",
+   "versionId": "1187892"
+  },
+  "p-95fcd55aa066ad48c1b4f0ac": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/flemish-energy-decree-2009.jsonl",
+   "indexedRowSha256": "1f03804e098274093e9450ea94cfe98f3b8d4a27d4b409a12fc8dd5983c90b1d",
+   "metadataConsistent": true,
+   "passageId": "p-95fcd55aa066ad48c1b4f0ac",
+   "sourceId": "flemish-energy-decree-2009",
+   "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+   "status": "VERIFIED",
+   "versionId": "1182024"
+  },
+  "p-9723766962829dff467316c9": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/flemish-energy-decree-2009.jsonl",
+   "indexedRowSha256": "d2e52e986ef180456af476a68a496822f47849493ddbd4b0003c4d562b60dd7a",
+   "metadataConsistent": true,
+   "passageId": "p-9723766962829dff467316c9",
+   "sourceId": "flemish-energy-decree-2009",
+   "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+   "status": "VERIFIED",
+   "versionId": "1311450"
+  },
+  "p-ae682ffec70ff4ff862bf4ff": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/flemish-energy-decree-2009.jsonl",
+   "indexedRowSha256": "b519941ad0c6d1e079325aa007ee6b93e368992a332f8406b80169bd5420939f",
+   "metadataConsistent": true,
+   "passageId": "p-ae682ffec70ff4ff862bf4ff",
+   "sourceId": "flemish-energy-decree-2009",
+   "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+   "status": "VERIFIED",
+   "versionId": "1312295"
+  },
+  "p-b43722a93b1a28ac88a30bc2": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/flemish-energy-decree-2009.jsonl",
+   "indexedRowSha256": "09fdca4196977b4dd12f521676d5906fb557afc695dea7d5388775a5a387e985",
+   "metadataConsistent": true,
+   "passageId": "p-b43722a93b1a28ac88a30bc2",
+   "sourceId": "flemish-energy-decree-2009",
+   "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+   "status": "VERIFIED",
+   "versionId": "1540849"
+  },
+  "p-b711e41ae1517a940d4c4f17": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/flemish-energy-decree-2009.jsonl",
+   "indexedRowSha256": "37001256f5ee778a9a478129d232c170c1a444ead41b411540b30e38219f5ba1",
+   "metadataConsistent": true,
+   "passageId": "p-b711e41ae1517a940d4c4f17",
+   "sourceId": "flemish-energy-decree-2009",
+   "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+   "status": "VERIFIED",
+   "versionId": "1312295"
+  },
+  "p-bd86058378308cf0c4102b84": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/flemish-energy-decree-2009.jsonl",
+   "indexedRowSha256": "4c310069096a11b5a95e3584c555f8233e0bf01685e8f676eecae718fedcaacc",
+   "metadataConsistent": true,
+   "passageId": "p-bd86058378308cf0c4102b84",
+   "sourceId": "flemish-energy-decree-2009",
+   "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+   "status": "VERIFIED",
+   "versionId": "1313772"
+  },
+  "p-cefa83e9874726dd1fde6a12": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/flemish-energy-decree-2009.jsonl",
+   "indexedRowSha256": "45bf765fd9c361ffb91f4095f4a99e0b70c9fa8da56ef79a39294ef465ae30cf",
+   "metadataConsistent": true,
+   "passageId": "p-cefa83e9874726dd1fde6a12",
+   "sourceId": "flemish-energy-decree-2009",
+   "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+   "status": "VERIFIED",
+   "versionId": "1187889"
+  },
+  "p-e3eaad15925407f74be605a1": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/flemish-energy-decree-2009.jsonl",
+   "indexedRowSha256": "25abc838633cd19d35f01b0860b23e56928d740d79752fbe289d1620ff9e41df",
+   "metadataConsistent": true,
+   "passageId": "p-e3eaad15925407f74be605a1",
+   "sourceId": "flemish-energy-decree-2009",
+   "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+   "status": "VERIFIED",
+   "versionId": "1540847"
+  },
+  "p-e4ac82810b81b45132459c17": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/flemish-energy-decree-2009.jsonl",
+   "indexedRowSha256": "9ab6bd675d49f52be4c528ebd67c9a21b09cfa1c1b7410e068912ccbd2317a5d",
+   "metadataConsistent": true,
+   "passageId": "p-e4ac82810b81b45132459c17",
+   "sourceId": "flemish-energy-decree-2009",
+   "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+   "status": "VERIFIED",
+   "versionId": "1312297"
+  },
+  "p-e959b84101b275ac6d00454a": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/flemish-energy-decree-2009.jsonl",
+   "indexedRowSha256": "0bfe5a2620d9e9215b50ef59c22d1c55b5ab65e0dcdcc09e5de6aeee87fc6270",
+   "metadataConsistent": true,
+   "passageId": "p-e959b84101b275ac6d00454a",
+   "sourceId": "flemish-energy-decree-2009",
+   "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+   "status": "VERIFIED",
+   "versionId": "1507393"
+  },
+  "p-fa215434f7a22546548cb14f": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/flemish-energy-decree-2009.jsonl",
+   "indexedRowSha256": "ecaa7c537ee09aabb529f13e104f9006f08e4178e80cdc3e1c0efd4f576d1029",
+   "metadataConsistent": true,
+   "passageId": "p-fa215434f7a22546548cb14f",
+   "sourceId": "flemish-energy-decree-2009",
+   "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+   "status": "VERIFIED",
+   "versionId": "1507312"
+  }
+ },
+ "purpose": "EVIDENCE_LEADS_ONLY",
+ "questions": [
+  "publication and authentic text/version",
+  "entry into force, including partial or conditional commencement",
+  "application dates and applicability conditions",
+  "amendments, replacements, suspension, expiry and repeal",
+  "transitional provisions, exceptions and implementing instruments",
+  "continuity of each bound dimension across the requested interval"
+ ],
+ "requestedAsOf": "2026-12-20",
+ "schemaVersion": "1.0.0",
+ "semanticApproval": false,
+ "sources": {
+  "flemish-energy-decree-2009": {
+   "authority": "LEGISLATION",
+   "sha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+   "status": "VERIFIED"
+  }
+ },
+ "sourcesDigest": "3a7473489a832932bc3b5584b5fb38eff37bdf374ece0a170dd7d4aab1f16d80"
+}
