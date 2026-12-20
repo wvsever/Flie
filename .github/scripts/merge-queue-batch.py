@@ -1374,25 +1374,22 @@ def group_ci(q, pr, workflow, nonblocking=False):
         raise _recovery.InfrastructureFailure("DISPATCH_WORKFLOW", "DISPATCH_NOT_VISIBLE")
     if state == "pending":
         run = q.latest_run(runs, head, ref)
-        # Match the ordinary queue's reservation policy: waiting for a runner
-        # is not active validation. Abandon only the integration reservation
-        # (or optional preparation), never mark an untested source as green.
-        waiting_for_runner = run["status"] in {"queued", "requested", "waiting", "pending"}
-        limit = min(q.CI_QUEUE_WAIT_MINUTES, q.CI_STUCK_MINUTES) if waiting_for_runner else q.CI_STUCK_MINUTES
-        age = q.now() - q.parse_time(run["created_at"])
+        # Same exact-attempt waiting policy as the ordinary queue. A queued
+        # aggregate check can follow several completed validation jobs.
+        reservation = _recovery.ci_wait_decision(run, q.now(), q.CI_QUEUE_WAIT_MINUTES,
+                                                 q.CI_STUCK_MINUTES, q.api)
         batch_diagnostic(q, "validation_run", pr=pr["number"], head=head,
                          base=pr["base"]["sha"], workflow=workflow, state=state,
-                         runId=run.get("id"), runAttempt=run.get("run_attempt"),
-                         status=run.get("status"), ageSeconds=int(max(0, age.total_seconds())))
-        if age > q.datetime.timedelta(minutes=limit):
-            reason = "CI_RUNNER_WAIT_EXHAUSTED" if waiting_for_runner else "CI_STUCK"
+                         runId=run.get("id"), runAttempt=run.get("run_attempt") or 1,
+                         status=run.get("status"), **reservation)
+        if reservation["expired"]:
             batch_diagnostic(q, "validation_reservation_expired", pr=pr["number"], head=head,
-                             workflow=workflow, status=run["status"], limitMinutes=limit,
-                             ageSeconds=int(age.total_seconds()), reason=reason)
-            raise _recovery.InfrastructureFailure("COMBINED_CI", reason)
+                             base=pr["base"]["sha"], workflow=workflow, status=run["status"],
+                             runId=run.get("id"), runAttempt=run.get("run_attempt") or 1, **reservation)
+            raise _recovery.InfrastructureFailure("COMBINED_CI", reservation["reason"])
         capture = getattr(q, "_batch_pending_ci_capture", None)
         if capture is not None and workflow == "ci.yml" and nonblocking:
-            capture[pr["number"]] = (head, ref, run["id"], run["status"])
+            capture[pr["number"]] = (head, ref, run["id"], run.get("run_attempt") or 1, run["status"])
         return "busy"
     if state == "failed":
         run = q.latest_run(runs, head, ref)
@@ -1720,7 +1717,7 @@ def pending_ci_poll(q, listed, base):
                 or not 0 <= age < SYNC_POLL_MAX_SECONDS
                 or preparation_queue_signature(q, listed) != signature):
             return False
-        for head, ref, run_id, status in pending:
+        for head, ref, run_id, attempt, status in pending:
             response = q.api("GET", f"/actions/workflows/ci.yml/runs?head_sha={head}&per_page=100")
             runs = response["workflow_runs"]
             if response.get("total_count", len(runs)) > len(runs):
@@ -1728,11 +1725,15 @@ def pending_ci_poll(q, listed, base):
             if q.ci_state(runs, head, ref) != "pending":
                 return False
             run = q.latest_run(runs, head, ref)
-            if run is None or run["id"] != run_id or run["status"] != status:
+            if (run is None or run["id"] != run_id or (run.get("run_attempt") or 1) != attempt
+                    or run["status"] != status):
                 return False
-            waiting = status in {"queued", "requested", "waiting", "pending"}
+            waiting = status in _recovery.PENDING
             limit = min(q.CI_QUEUE_WAIT_MINUTES, q.CI_STUCK_MINUTES) if waiting else q.CI_STUCK_MINUTES
-            if q.now() - q.parse_time(run["created_at"]) > q.datetime.timedelta(minutes=limit):
+            observed = q.now()
+            if observed - _recovery.attempt_anchor(run, observed) > q.datetime.timedelta(minutes=limit):
+                # Full admission will inspect job progress; this negative-only
+                # hint does not spend another API request or decide expiry.
                 return False
         q._batch_ci_poll_hint = (base, signature, pending, started, skips + 1)
         batch_diagnostic(q, "pending_ci_poll", base=base, outstanding=len(pending),
