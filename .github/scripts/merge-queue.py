@@ -1272,6 +1272,17 @@ def dispatch_ci(ref):
     api("POST", "/actions/workflows/ci.yml/dispatches", {"ref": ref})
 
 
+def wake_prepared_pool():
+    """Best-effort wake only after a confirmed protected merge; never a merge gate."""
+    if os.environ.get("FACTORY_PREPARED_POOL_WAKE") != "true":
+        return
+    try:
+        api("POST", "/actions/workflows/legal-factory-prepared-pool.yml/dispatches", {"ref": "main"})
+        notice("Prepared review pool refill dispatched after main advanced")
+    except Exception as error:  # noqa: BLE001 - push, demand and recovery remain independent
+        notice(f"Prepared review pool wake deferred: {type(error).__name__}")
+
+
 def ranking_cache_key(*parts):
     return (os.environ.get("GITHUB_API_URL", "https://api.github.com"), ROOT, *parts)
 
@@ -1660,7 +1671,10 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None, sync_blocked=
     # trees; if it declines, ordinary admission continues with fresh checks.
     if (try_batch is not None and enabled and not busy and owner_token
             and state == "success" and queue_label_authorized(pr, owner)):
-        if try_batch(number, head, base) != "fallback":
+        batch_outcome = try_batch(number, head, base)
+        if batch_outcome == "merged":
+            wake_prepared_pool()
+        if batch_outcome != "fallback":
             return "batch"  # outer loop reconciles the active integration, not this PR
     threads = unresolved_threads(number)
     if threads:
@@ -1738,6 +1752,7 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None, sync_blocked=
         mark(pr, "queue:blocked", "GitHub did not merge", enabled)
         return "skip"
     trace("source_merged", pr=number, head=head, base=base, mergeSha=result.get("sha"))
+    wake_prepared_pool()
     clear_state(fresh, enabled, QUEUE_LABELS)
     # The review-only App merge triggers main push workflows; reconcile next sweep.
     return "merged"
@@ -2355,6 +2370,7 @@ def reconcile(owner, owner_token, budget_seconds=RECONCILE_SECONDS):
                 request_followup(True)
                 return 1
             if result == "merged":
+                wake_prepared_pool()
                 cleanup_state.clear()  # integration members may have closed with labels
                 preparation_deadline = preparation_started = None
                 continue
