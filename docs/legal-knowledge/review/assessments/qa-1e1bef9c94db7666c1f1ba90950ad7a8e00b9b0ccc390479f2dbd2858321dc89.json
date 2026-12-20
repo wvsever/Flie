@@ -1,0 +1,225 @@
+{
+  "schemaVersion": "1.0.0",
+  "propositionId": "lk-8b5a471d-6cf2-4e09-a2db-714e9fc3000d",
+  "propositionDigest": "07e380edf12f23bd035d7829838a4c0963123e4089ad032fb0b5daf549d5c602",
+  "digestVersion": "2",
+  "dependencyDigests": {},
+  "sourceDigests": {
+    "eu-regulation-2017-1151": "449acb234d66de5e6954e56eba87bed5d24d14118685513c7bbf3a790fca6586"
+  },
+  "policyVersion": "2.1.0",
+  "asOf": "2026-12-19",
+  "reviewerSession": "gpt62-lr7c-1151-20261217",
+  "resultReference": "docs/legal-knowledge/review/results/lp-488a33b32ab585bce0c59062-INITIAL_REVIEW-gpt62-lr7c-1151-20261217.json",
+  "resultSha256": "53a8451bd6f9a1fd2ecd2793af4e87c08c0858ed2ce4f521eab3de3be5549bf6",
+  "provenance": "INDEPENDENT_SEMANTIC",
+  "dimensions": {
+    "correctness": {
+      "value": "PARTIALLY_CORRECT",
+      "rationale": "The inclusive 1 km/h start condition and inclusion of zero-CO2 driving periods at that speed are supported. The immediately preceding rule excludes periodic instrument checks and periods below 1 km/h from window CO2 mass, distance and average speed calculations. Omitting these exclusions risks counting ineligible data. The reference mass also varies by type approval versus ISC/market surveillance and OVC-HEV.",
+      "reviewedScope": "Annex IIIA Appendix 8 point 3.1; archived Dutch consolidation and RDE test context",
+      "evidenceRefs": [
+        "e1",
+        "p-a65c75f281309557bb3dd4d3",
+        "p-3f496516555d31698927bc3f",
+        "p-07d5cbb764c6d236a2ad40c3"
+      ],
+      "missingSources": [
+        "Provision-specific applicability interval, full authoritative amendment and transitional chain, and applicable UN Regulation 168 Annexes 4 and 7 after Regulation (EU) 2026/1791",
+        "Applicable WLTC/CO2 reference mass and category-specific Appendix 8 conditions"
+      ]
+    },
+    "contextCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "The inclusive 1 km/h start condition and inclusion of zero-CO2 driving periods at that speed are supported. The immediately preceding rule excludes periodic instrument checks and periods below 1 km/h from window CO2 mass, distance and average speed calculations. Omitting these exclusions risks counting ineligible data. The reference mass also varies by type approval versus ISC/market surveillance and OVC-HEV.",
+      "reviewedScope": "Annex IIIA Appendix 8 point 3.1; archived Dutch consolidation and RDE test context",
+      "evidenceRefs": [
+        "e1",
+        "p-a65c75f281309557bb3dd4d3",
+        "p-3f496516555d31698927bc3f",
+        "p-07d5cbb764c6d236a2ad40c3"
+      ],
+      "missingSources": [
+        "Provision-specific applicability interval, full authoritative amendment and transitional chain, and applicable UN Regulation 168 Annexes 4 and 7 after Regulation (EU) 2026/1791",
+        "Applicable WLTC/CO2 reference mass and category-specific Appendix 8 conditions"
+      ]
+    },
+    "evidenceCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "Cited and adjacent archived passages support bounded statements, but full referenced procedures and temporal context are not established.",
+      "reviewedScope": "Annex IIIA Appendix 8 point 3.1; archived Dutch consolidation and RDE test context",
+      "evidenceRefs": [
+        "e1",
+        "p-a65c75f281309557bb3dd4d3",
+        "p-3f496516555d31698927bc3f",
+        "p-07d5cbb764c6d236a2ad40c3"
+      ],
+      "missingSources": [
+        "Provision-specific applicability interval, full authoritative amendment and transitional chain, and applicable UN Regulation 168 Annexes 4 and 7 after Regulation (EU) 2026/1791",
+        "Applicable WLTC/CO2 reference mass and category-specific Appendix 8 conditions"
+      ]
+    },
+    "legalForce": {
+      "value": "UNKNOWN",
+      "rationale": "The provision-specific applicability interval and external instrument binding are incomplete despite verification of 2026/1791.",
+      "reviewedScope": "Annex IIIA Appendix 8 point 3.1; archived Dutch consolidation and RDE test context",
+      "evidenceRefs": [
+        "e1",
+        "p-a65c75f281309557bb3dd4d3",
+        "p-3f496516555d31698927bc3f",
+        "p-07d5cbb764c6d236a2ad40c3"
+      ],
+      "missingSources": [
+        "Provision-specific applicability interval, full authoritative amendment and transitional chain, and applicable UN Regulation 168 Annexes 4 and 7 after Regulation (EU) 2026/1791",
+        "Applicable WLTC/CO2 reference mass and category-specific Appendix 8 conditions"
+      ]
+    },
+    "applicability": {
+      "value": "PARTIAL",
+      "rationale": "RDE moving-average-window data evaluation operator; technical RDE/type-approval measurement procedure rather than ordinary fleet use.",
+      "reviewedScope": "Annex IIIA Appendix 8 point 3.1; archived Dutch consolidation and RDE test context",
+      "evidenceRefs": [
+        "e1",
+        "p-a65c75f281309557bb3dd4d3",
+        "p-3f496516555d31698927bc3f",
+        "p-07d5cbb764c6d236a2ad40c3"
+      ],
+      "missingSources": [
+        "Provision-specific applicability interval, full authoritative amendment and transitional chain, and applicable UN Regulation 168 Annexes 4 and 7 after Regulation (EU) 2026/1791",
+        "Applicable WLTC/CO2 reference mass and category-specific Appendix 8 conditions"
+      ],
+      "scenario": {
+        "actor": "RDE moving-average-window data evaluation operator",
+        "jurisdiction": "EU",
+        "facts": [
+          "Applicable light-duty emissions type-approval or RDE verification procedure",
+          "Procedure under Appendix 8 point 3.1",
+          "Vehicle category, approval stage and version require confirmation"
+        ]
+      }
+    },
+    "atomicity": {
+      "value": "COMPOUND",
+      "rationale": "The speed threshold is inclusive; eligible driving with zero CO2 remains included but instrument-check data are excluded.",
+      "reviewedScope": "Annex IIIA Appendix 8 point 3.1; archived Dutch consolidation and RDE test context",
+      "evidenceRefs": [
+        "e1",
+        "p-a65c75f281309557bb3dd4d3",
+        "p-3f496516555d31698927bc3f",
+        "p-07d5cbb764c6d236a2ad40c3"
+      ],
+      "missingSources": []
+    },
+    "uniqueness": {
+      "value": "UNKNOWN",
+      "rationale": "Batch clauses are distinguishable; corpus-wide duplicate or overlap verification remains incomplete.",
+      "reviewedScope": "Annex IIIA Appendix 8 point 3.1; archived Dutch consolidation and RDE test context",
+      "evidenceRefs": [
+        "e1",
+        "p-a65c75f281309557bb3dd4d3",
+        "p-3f496516555d31698927bc3f",
+        "p-07d5cbb764c6d236a2ad40c3"
+      ],
+      "missingSources": ["Full semantic duplicate comparison across related propositions"]
+    },
+    "logicalCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "The speed threshold is inclusive; eligible driving with zero CO2 remains included but instrument-check data are excluded.",
+      "reviewedScope": "Annex IIIA Appendix 8 point 3.1; archived Dutch consolidation and RDE test context",
+      "evidenceRefs": [
+        "e1",
+        "p-a65c75f281309557bb3dd4d3",
+        "p-3f496516555d31698927bc3f",
+        "p-07d5cbb764c6d236a2ad40c3"
+      ],
+      "missingSources": [
+        "Provision-specific applicability interval, full authoritative amendment and transitional chain, and applicable UN Regulation 168 Annexes 4 and 7 after Regulation (EU) 2026/1791",
+        "Applicable WLTC/CO2 reference mass and category-specific Appendix 8 conditions"
+      ]
+    }
+  },
+  "productRelevance": {
+    "construction": {
+      "value": "CONTEXTUAL",
+      "rationale": "Context for construction fleet procurement and vehicle approval, not a routine operating duty.",
+      "reviewedScope": "Annex IIIA Appendix 8 point 3.1; archived Dutch consolidation and RDE test context",
+      "evidenceRefs": [
+        "e1",
+        "p-a65c75f281309557bb3dd4d3",
+        "p-3f496516555d31698927bc3f",
+        "p-07d5cbb764c6d236a2ad40c3"
+      ],
+      "missingSources": []
+    },
+    "logistics": {
+      "value": "CONTEXTUAL",
+      "rationale": "Context for logistics fleet procurement and vehicle approval, not a routine operating duty.",
+      "reviewedScope": "Annex IIIA Appendix 8 point 3.1; archived Dutch consolidation and RDE test context",
+      "evidenceRefs": [
+        "e1",
+        "p-a65c75f281309557bb3dd4d3",
+        "p-3f496516555d31698927bc3f",
+        "p-07d5cbb764c6d236a2ad40c3"
+      ],
+      "missingSources": []
+    },
+    "cleaning": {
+      "value": "CONTEXTUAL",
+      "rationale": "Context for cleaning fleet procurement and vehicle approval, not a routine operating duty.",
+      "reviewedScope": "Annex IIIA Appendix 8 point 3.1; archived Dutch consolidation and RDE test context",
+      "evidenceRefs": [
+        "e1",
+        "p-a65c75f281309557bb3dd4d3",
+        "p-3f496516555d31698927bc3f",
+        "p-07d5cbb764c6d236a2ad40c3"
+      ],
+      "missingSources": []
+    },
+    "employment-agencies": {
+      "value": "CONTEXTUAL",
+      "rationale": "Context for employment-agencies fleet procurement and vehicle approval, not a routine operating duty.",
+      "reviewedScope": "Annex IIIA Appendix 8 point 3.1; archived Dutch consolidation and RDE test context",
+      "evidenceRefs": [
+        "e1",
+        "p-a65c75f281309557bb3dd4d3",
+        "p-3f496516555d31698927bc3f",
+        "p-07d5cbb764c6d236a2ad40c3"
+      ],
+      "missingSources": []
+    },
+    "maintenance": {
+      "value": "CONDITIONAL",
+      "rationale": "Conditional relevance to specialist emissions equipment and testing; not ordinary maintenance.",
+      "reviewedScope": "Annex IIIA Appendix 8 point 3.1; archived Dutch consolidation and RDE test context",
+      "evidenceRefs": [
+        "e1",
+        "p-a65c75f281309557bb3dd4d3",
+        "p-3f496516555d31698927bc3f",
+        "p-07d5cbb764c6d236a2ad40c3"
+      ],
+      "missingSources": []
+    },
+    "manufacturing": {
+      "value": "CONDITIONAL",
+      "rationale": "Relevant only to regulated vehicle or test-equipment manufacturers and emissions conformity/testing parties.",
+      "reviewedScope": "Annex IIIA Appendix 8 point 3.1; archived Dutch consolidation and RDE test context",
+      "evidenceRefs": [
+        "e1",
+        "p-a65c75f281309557bb3dd4d3",
+        "p-3f496516555d31698927bc3f",
+        "p-07d5cbb764c6d236a2ad40c3"
+      ],
+      "missingSources": []
+    }
+  },
+  "findingSubcodes": [
+    {
+      "findingId": "f1",
+      "subcode": "MISSING_CONDITION"
+    },
+    {
+      "findingId": "f3",
+      "subcode": "OUTSIDE_PRODUCT_SCOPE"
+    }
+  ]
+}

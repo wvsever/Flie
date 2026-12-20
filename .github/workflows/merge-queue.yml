@@ -52,6 +52,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           OWNER_MERGE_TOKEN: ${{ steps.owner-token.outputs.token }}
           QUEUE_ENABLED: ${{ vars.FLIE_MERGE_QUEUE_ENABLED }}
+          FACTORY_PREPARED_POOL_WAKE: ${{ vars.FLIE_FACTORY_PREPARED_POOL_ENABLED != 'false' }}
           # The already enabled reviewed-import publication policy also authorizes exact verified import admission.
           REVIEWED_IMPORT_PUBLISH_ENABLED: ${{ vars.FLIE_REVIEWED_IMPORT_PUBLISH_ENABLED }}
           QUEUE_RELOAD: 'true'
