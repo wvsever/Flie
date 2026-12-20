@@ -202,6 +202,7 @@ jobs:
     needs: route
     outputs:
       bulk_candidate: ${{ steps.answer.outputs.bulk_candidate }}
+      pool_refill: ${{ steps.answer.outputs.pool_refill }}
     # Recovery and legacy dispatches keep their original semantics. A publication-only
     # wake-up must not reserve a runner or wait for the global claim/submission group.
     if: >-
@@ -333,6 +334,29 @@ jobs:
             .cache/legal-index
           key: legal-factory-${{ hashFiles('scripts/legal-review.py', 'scripts/legal-index.py', 'scripts/legal-context.py', 'docs/legal-knowledge/generated/sources.jsonl') }}-${{ steps.fingerprint.outputs.hash }}
 
+  wake-prepared-pool:
+    name: Wake prepared review pool at low inventory
+    needs: execute
+    if: >-
+      always() && !cancelled() && github.event_name == 'push' &&
+      vars.FLIE_FACTORY_PREPARED_POOL_ENABLED != 'false' &&
+      needs.execute.outputs.pool_refill == '1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    continue-on-error: true
+    concurrency:
+      group: legal-factory-prepared-pool-wake
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - name: Dispatch independent main-only refill
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MAIN_BRANCH: ${{ github.event.repository.default_branch }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/actions/workflows/legal-factory-prepared-pool.yml/dispatches" -f ref="$MAIN_BRANCH"
+
   wake-bulk:
     name: Wake bulk publication at review target
     needs: execute
@@ -400,6 +424,43 @@ jobs:
         env:
           MAIN_BRANCH: ${{ github.event.repository.default_branch }}
         run: python3 scripts/legal-factory-refresh-requests.py --main "$MAIN_BRANCH" --apply
+
+  prepare-review-pool:
+    name: Refill shared prepared review packages
+    if: >-
+      github.ref == 'refs/heads/main' && vars.FLIE_FACTORY_PREPARED_POOL_ENABLED != 'false' &&
+      (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'recovery'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    continue-on-error: true
+    concurrency:
+      group: legal-factory-prepared-review-pool
+      cancel-in-progress: false
+    permissions:
+      contents: write
+    steps:
+      - name: Check out trusted main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
+      - name: Ensure PDF text extractor is available
+        run: bash .github/scripts/apt-install.sh pdftotext poppler-utils
+      - name: Restore evidence, extraction and context caches
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            docs/legal-knowledge/review/.cache
+            .cache/legal-context
+            .cache/legal-index
+          key: legal-factory-${{ hashFiles('scripts/legal-review.py', 'scripts/legal-index.py', 'scripts/legal-context.py', 'docs/legal-knowledge/generated/sources.jsonl') }}-restore
+          restore-keys: |
+            legal-factory-${{ hashFiles('scripts/legal-review.py', 'scripts/legal-index.py', 'scripts/legal-context.py', 'docs/legal-knowledge/generated/sources.jsonl') }}-
+            legal-factory-
+      - name: Prepare and retain bounded unclaimed packages
+        env:
+          MAIN_BRANCH: ${{ github.event.repository.default_branch }}
+        run: python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane read-only pool-refill
 
   recover-read-only:
     name: Recover unanswered read-only legal factory requests

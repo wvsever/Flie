@@ -1,0 +1,746 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-55b8dcedc75a76209b2e2c57",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-20261220-1725-6d3e"
+  },
+  "baseCommit": "a8c6291750d5e72197ebf51aed4d1faa63d8e26e",
+  "startedAt": "2026-12-20T17:10:34Z",
+  "completedAt": "2026-12-20T17:33:22.240Z",
+  "assigned": [
+    "lk-12a93317-035f-45da-97e2-b21706992adc",
+    "lk-3286fe95-48b3-4249-875d-1d57c923554d",
+    "lk-5b9b6b27-4d96-4ce9-b91d-a28bca6e3583",
+    "lk-631d9121-aeec-4d2e-9507-653e896cea07",
+    "lk-7d67a560-96d0-4bf9-847d-2d2765587650",
+    "lk-95436492-a47d-419d-b285-34ff51bfdea3",
+    "lk-a3b1430c-2c21-443d-b9a3-b04f7846c1ed",
+    "lk-a625e791-c6c6-407b-9579-a9d77fd49399",
+    "lk-ad6c7175-a808-43e7-b654-1a6c4ad37849",
+    "lk-f4e279fe-342b-4816-aafc-c77bb1d1d32a"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-12a93317-035f-45da-97e2-b21706992adc",
+      "inputSha256": "2bc9410c8c121db9ce7ffcd001b566a6447979a05cde068ee0e67e295f288a04",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Arts. 3(2) and 4 impose three distinct triggers: annual examination, application receipt and successful examination. The recorded 10 and 20 working-day limits and 70% threshold match the bilingual archive, but the claims are independently amendable.",
+          "proposedCorrection": "Split the three deadlines or link distinct atomic successor records; preserve the admission context of art. 3(1).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b8cdc3ef80e723c1b20dc955",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac447c49f46d5cd9ecf1655d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f6c5c56b5ad0e87c27fb7992",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0460f71c1d11f072990569d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8be8a7016bceef5f11026e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3728ec2b5358a99326993861",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db9afd23bcf9039e29eff470",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f8ef8b8f8f1efb1529573a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9bd8e2752f934a4d4d173f0c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-40450270baa224038ede532b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Current consolidated decree and amendments; admission and federal licence context."
+      ],
+      "registerLinks": ["REG-1f24a830-60a9-4314-9290-4bfaa728e3d2"],
+      "notes": "Independent reassessment of the exact archived text. No unqualified approval; temporal applicability and semantic uniqueness remain unresolved."
+    },
+    {
+      "propositionId": "lk-3286fe95-48b3-4249-875d-1d57c923554d",
+      "inputSha256": "1ffafca19bdb8633fb5af3c64e19a4f4e042774d32105570df28429e8eefc883",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Article 15(2), (3) and (4) combine documentation, paper-book corrections, invoice entries and daily receipt requirements. The EUR 500 threshold is strict and includes VAT; separate-entry exception is correctly recorded. The amendment annotation gives 10 January 2026, not the date of the amending decree.",
+          "proposedCorrection": "Split by bookkeeping duty; specify the 10 January 2026 application boundary and the precise art. 14 books.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8", "e9", "e10", "e11"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-14927676543e80804e3e7051",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6737430bf320608acbe5bc5b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcf29c92ca91b2f2e2b0fe6c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d8f8e40e8e126ddab7493e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df74c2e043eb546b29bc2102",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f631e7e630a8f337d9768e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd84332dfad42fd30e11b317",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35f808d90113ec6067d56a1d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-224d83d3a509d91fbc955463",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Current art. 14 and art. 15 versions and subsequent amendments."],
+      "registerLinks": ["REG-019a5498-2f02-43db-8529-6529811af2ee"],
+      "notes": "Independent reassessment of the exact archived text. No unqualified approval; temporal applicability and semantic uniqueness remain unresolved."
+    },
+    {
+      "propositionId": "lk-5b9b6b27-4d96-4ce9-b91d-a28bca6e3583",
+      "inputSha256": "7742dc857ff92dbdf3bbad209d6e577d73174f59582f64e86aee3525b3110789",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Article 27(4) requires auditable records and sufficient guarantees for the exemption; art. 27(1)(b) additionally requires continued ownership for goods made available free. Both are absent from operative conditions. Four cited bindings are unverified and source is a secondary coordination.",
+          "proposedCorrection": "Obtain official 29 June 2015 amendment and current art. 27; include conditions, distinguish rescue units, and preserve the reconstruction exclusion.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4"]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "Factory claim reported PASSAGE_UNVERIFIED for e1–e4; secondary coordination cannot establish authoritative current law.",
+          "missingSource": "Primary Gazette version of RD 7 art. 27 and current amendments; relevant Commission decision.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Acquire and independently verify the primary legislative text."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8cce1d4eb68be70179bd92b9",
+          "outcome": "BLOCKED",
+          "note": "Secondary archive inspected for diagnostic findings only; source/passage not authenticated as legislation."
+        },
+        {
+          "passageId": "p-d4d2c8992ed4877d3f4f1a9e",
+          "outcome": "BLOCKED",
+          "note": "Secondary archive inspected for diagnostic findings only; source/passage not authenticated as legislation."
+        },
+        {
+          "passageId": "p-2cee66137e5ca52693218e00",
+          "outcome": "BLOCKED",
+          "note": "Secondary archive inspected for diagnostic findings only; source/passage not authenticated as legislation."
+        },
+        {
+          "passageId": "p-05ba3d8551e74c232a8fca81",
+          "outcome": "BLOCKED",
+          "note": "Secondary archive inspected for diagnostic findings only; source/passage not authenticated as legislation."
+        },
+        {
+          "passageId": "p-97e3a0868546138bf82bb59a",
+          "outcome": "BLOCKED",
+          "note": "Secondary archive inspected for diagnostic findings only; source/passage not authenticated as legislation."
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Primary Gazette version of RD 7 art. 27 and current amendments; relevant Commission decision."
+      ],
+      "registerLinks": ["REG-019a5498-2f02-43db-8529-6529811af2ee"],
+      "notes": "Independent reassessment of the exact archived text. No unqualified approval; temporal applicability and semantic uniqueness remain unresolved."
+    },
+    {
+      "propositionId": "lk-631d9121-aeec-4d2e-9507-653e896cea07",
+      "inputSha256": "ab5a72b8faf4ec62c93e01ef60e6c23fe889c92d54a5e623be8654b583557391",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Archived art. 58 and the original annex XXII support the stated historical enforcement framework, but current applicability of the original annex list is not established by the amending provision that inserted it. Later enforcement framework must be checked.",
+          "proposedCorrection": "Verify current enforcement decree annex, current DABM title XVI and successor enforcement provisions; qualify historical scope.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1f4fd8383f69e5caead85efd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e03ca8c1abbf1919ae5aab1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1020ee5bc78e63a4e05c73a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-21bd34ffd848242345771a15",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ae2b8e0962989afd5062595",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80346f13bf1ce086400c9e79",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13888ca241ecc63a13fc4b9b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0fc42a4dd171f2650d31fd86",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9822e81cd3467c3e96dd8c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e9b632f7c44936b7caf39f8e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e00d196c29741582874d3a6e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83cc2f4d52fb3f634ae36861",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d952434149ff1c8eae488079",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Current DABM enforcement title and implementing annex XXII including transition to successor framework."
+      ],
+      "registerLinks": [
+        "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+        "REG-1f24a830-60a9-4314-9290-4bfaa728e3d2"
+      ],
+      "notes": "Independent reassessment of the exact archived text. No unqualified approval; temporal applicability and semantic uniqueness remain unresolved."
+    },
+    {
+      "propositionId": "lk-7d67a560-96d0-4bf9-847d-2d2765587650",
+      "inputSha256": "dd58f1ece48fb50bcbab3433714349d5e286683b77a2385e9269745cdf38d231",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Article 55 combines laboratory subdomain lapse, training-based lapse and soil expert signing-authority lapse, with different actors and triggers. Soil expert rule is §3/1, omitted from title's paragraph enumeration. The cited art. 6 category passage ends 10 December 2026; the art. 55 version ends 31 December 2026.",
+          "proposedCorrection": "Separate three lapse pathways, correct paragraph citation and verify art. 6 current and successor art. 55 versions.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Category definitions bound to a version ending 10 December 2026 cannot establish the category on the assessment date; article 55 has a near-term boundary.",
+          "missingSource": "Current art. 6 category definitions, art. 53/4, and successor article 55 from 1 January 2027.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-838bfd55a70c736453870119",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-703c7f8145ff1a2b35f861e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a2f55c5bc4aae5cbaf3e09c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c0e5a6f5f41863bec3dea4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74af18caec36e0f8648a9ff1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90bb5697c77a526a3d608f02",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f6c6164ef053fcbf5348a2cc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Current art. 6 category definitions, art. 53/4, and successor article 55 from 1 January 2027."
+      ],
+      "registerLinks": [
+        "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+        "REG-1f24a830-60a9-4314-9290-4bfaa728e3d2",
+        "REG-1cc2f949-a294-424f-92f2-1da01744e317"
+      ],
+      "notes": "Independent reassessment of the exact archived text. No unqualified approval; temporal applicability and semantic uniqueness remain unresolved."
+    },
+    {
+      "propositionId": "lk-95436492-a47d-419d-b285-34ff51bfdea3",
+      "inputSha256": "00d2b203dd8ed3ffe684480436bf0f68af27075a4029b3a6be24b4dec041a0c4",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "The ordinary 20-working-day deadline and full attendance exception match art. 9; art. 19 historical derogations start deadlines on recognition notification for qualifying earlier activities. The French three-hour duration is clear, but Dutch wording is defective. Current text and errata not fully verified.",
+          "proposedCorrection": "Bound ordinary rule to current ordinary recognised activities; document historical art. 19 exception and verify bilingual errata.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8", "e9", "e10", "e11"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-50006472d4a0b7825e6fbcf0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c09771de859b43a1d18bf4c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-905cd498eaf74c25dfce5462",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43211bad58fa1485541da46b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3774d72b41d857155048db51",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-722f4645b7e18f86b191fe31",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37651a82e6e8ad0bc2c77f99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8be8a7016bceef5f11026e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3728ec2b5358a99326993861",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db9afd23bcf9039e29eff470",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f8ef8b8f8f1efb1529573a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9bd8e2752f934a4d4d173f0c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-40450270baa224038ede532b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Current decree, corrigenda and historical recognition derogations; federal licence context."
+      ],
+      "registerLinks": ["REG-1f24a830-60a9-4314-9290-4bfaa728e3d2"],
+      "notes": "Independent reassessment of the exact archived text. No unqualified approval; temporal applicability and semantic uniqueness remain unresolved."
+    },
+    {
+      "propositionId": "lk-a3b1430c-2c21-443d-b9a3-b04f7846c1ed",
+      "inputSha256": "66928376722181da17426c55d7fc39ec59158e00a7c48ba135ee9c7f46c037c0",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Arts. 13–16 and 22 contain independent knowledge, admission, training-duration, renewal and sanctions claims. Article 3(9) expressly deems public-space managers professional users; this additional actor scope is omitted. Art. 15 hours are minimums, not exact durations.",
+          "proposedCorrection": "Split claims by legal trigger and actor; explicitly include public-space managers, minimum durations, P2s boundary and federal cross-references.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fcf60ad5f67b7a31a5c4e123",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b81bd6728fdef4afde4ea0b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9406d15d23043023038ec0c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-29747dbceda005b4fced097f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74b40278815c609a3ff994c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-acaa02186817accef6ca22f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-94f415f804cd415240b43158",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf2dd94b6642619e7a4bf07d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a1f19539edb0305a8de14f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9df7df5c1615dade78606365",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f8ef8b8f8f1efb1529573a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9bd8e2752f934a4d4d173f0c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-40450270baa224038ede532b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8be8a7016bceef5f11026e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3728ec2b5358a99326993861",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db9afd23bcf9039e29eff470",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3774fafcbc0b9839e628f5ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e55146f8688f0cda92cdeec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-424575264146dd2b902e9266",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Current regional ordinance and implementing decrees, RD 19 March 2013 art. 31, environmental offences code."
+      ],
+      "registerLinks": ["REG-1f24a830-60a9-4314-9290-4bfaa728e3d2"],
+      "notes": "Independent reassessment of the exact archived text. No unqualified approval; temporal applicability and semantic uniqueness remain unresolved."
+    },
+    {
+      "propositionId": "lk-a625e791-c6c6-407b-9579-a9d77fd49399",
+      "inputSha256": "f54bd15e3c7537d7e6af105f3f264aedd7d1043e5f8827f74d227d958386d20b",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Article 21ter(1) requires unexpired art. 48(2) adjustment period for capital goods and subsequent qualifying use for unused goods/services. Paragraph 2 requires inventory submission in two copies; these are material prerequisites. Historical text is not a present rule.",
+          "proposedCorrection": "Bind all conditions, art. 9 calculation interval and art. 48(2), document inventory and historical 2019 returns only.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-392b49c77b42e956c50feb21",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-de2d5b6548d8408aeefc9434",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfc8a05ec8e3e1c104e6bf5f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-efd438a3e1d9b1405cd8b5fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45f75a697a916dd686ccc6e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c47642cb974816a28d4d756e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb248562aa689b69141f5ab2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3580d28231d604597bce8926",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Official 12 May 2019 amending decree, historical VAT Code art. 48 and art. 44 versions."
+      ],
+      "registerLinks": ["REG-019a5498-2f02-43db-8529-6529811af2ee"],
+      "notes": "Independent reassessment of the exact archived text. No unqualified approval; temporal applicability and semantic uniqueness remain unresolved."
+    },
+    {
+      "propositionId": "lk-ad6c7175-a808-43e7-b654-1a6c4ad37849",
+      "inputSha256": "746756303dfc46bcfad67a5424941acb6ea55e48346021abb55f0f5ae6378261",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Historical art. 53(1), (2) and (3) concern three different liable parties and triggers. The source supports the 1990–1992 interval and replacement heading, but original amending legislation and cross-referenced historical articles are not fully verified.",
+          "proposedCorrection": "Split historical provisions; preserve partial-payment release and art. 52 exception; retain historical-only status.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4b6bc511c2674667e1628ab6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2fb2125737c8db6ba3b6075f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f472cdf9aad9d7dcca40b304",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2ca8ad68f1afd1350e766b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b37a8ae52a92b6d48ac3a7f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb38ce2692132d9bb30299fa",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Official historical amending laws and versions of arts. 21, 50, 52 and 59."
+      ],
+      "registerLinks": ["REG-019a5498-2f02-43db-8529-6529811af2ee"],
+      "notes": "Independent reassessment of the exact archived text. No unqualified approval; temporal applicability and semantic uniqueness remain unresolved."
+    },
+    {
+      "propositionId": "lk-f4e279fe-342b-4816-aafc-c77bb1d1d32a",
+      "inputSha256": "c6bf5650f3de852282acb5e84c755f4702ef11742eccfd7c5809e274afb95a86",
+      "digestVersion": "2",
+      "disposition": "CONFLICT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "Authentic Dutch art. 7 says 20 days and French says 20 working days; proposition correctly documents both but no authoritative reconciliation was established. Attendance thresholds, three-year validity and two attempts match the archived bilingual text.",
+          "proposedCorrection": "Retain both readings and prohibit deadline calculation until authoritative resolution; verify current text and any errata.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8", "e9", "e10", "e11", "e12"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-31293cb56a0fcef6f956d237",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6ab8d4e1896a9e6a5f322a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50006472d4a0b7825e6fbcf0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8be8a7016bceef5f11026e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3728ec2b5358a99326993861",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db9afd23bcf9039e29eff470",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f8ef8b8f8f1efb1529573a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9bd8e2752f934a4d4d173f0c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-40450270baa224038ede532b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authoritative bilingual correction or interpretation and current decree amendments."
+      ],
+      "registerLinks": ["REG-1f24a830-60a9-4314-9290-4bfaa728e3d2"],
+      "notes": "Independent reassessment of the exact archived text. No unqualified approval; temporal applicability and semantic uniqueness remain unresolved."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at a8c6291750d5e72197ebf51aed4d1faa63d8e26e",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11.3
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at a8c6291750d5e72197ebf51aed4d1faa63d8e26e",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.6
+    }
+  ],
+  "notes": "LR7-C reassessment; all ten records inspected against retained excerpts; incomplete current and historical legislative verification remains explicit. No PASS or acceptance attestation."
+}
