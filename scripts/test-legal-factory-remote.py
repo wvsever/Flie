@@ -2022,6 +2022,51 @@ class PendingLaneRoutingTest(Fixture):
             self.assertEqual(cli.main(["--lane", "read-only", "process", "--branch", branch]), 0)
             self.assertTrue(ex.store.exists(remote.response_path(heavy["requestId"])))
 
+    def test_source_only_route_pins_tip_and_preserves_full_evidence_requirements(self):
+        spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
+        cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
+        branch = remote.REQUEST_PREFIX + SESSION_A
+        git(self.seed, "checkout", "-b", branch, "main")
+        search = self.request("source.search", {"query": "workplace"})
+        passage = self.request("source.passages", {"passageIds": ["p-" + f"{1:024x}"]})
+        heavy = self.request("packages.define", {"propositionIds": [pid(1)]})
+        def push(body):
+            write_json(self.seed / remote.REQUEST_DIR / (body["requestId"] + ".json"), body)
+            git(self.seed, "add", "-A")
+            git(self.seed, "commit", "-m", "request")
+            git(self.seed, "push", "origin", branch)
+        push(search)
+        push(passage)
+        ex = self.runner()
+        output = self.base / "source-only-output"
+        shard = ex.root / remote.PASSAGES / "src-a.jsonl"
+        shard.parent.mkdir(parents=True, exist_ok=True)
+        shard.write_text(json.dumps({"id": "p-" + f"{1:024x}"}) + "\n")
+        with mock.patch.object(cli, "ROOT", ex.root), mock.patch.object(cli, "executor", return_value=ex), \
+                mock.patch.dict(os.environ, {"GITHUB_OUTPUT": str(output)}):
+            argv = ["pending", "--branch", branch, "--capabilities"]
+            self.assertEqual(cli.main(argv), 0)
+            fields = dict(line.split("=", 1) for line in output.read_text().splitlines())
+            self.assertEqual(fields["read_only_needs_evidence"], "1")
+            self.assertEqual(fields["read_only_source_only"], "1")
+            self.assertEqual(fields["read_only"], "2")
+            push(heavy)
+            output.write_text("")
+            self.assertEqual(cli.main(argv), 0)
+            mixed = dict(line.split("=", 1) for line in output.read_text().splitlines())
+            self.assertEqual(mixed["read_only_source_only"], "0")
+            with mock.patch.object(ex, "snapshot", side_effect=AssertionError("source-only operation loaded corpus")):
+                self.assertEqual(cli.main(["--lane", "read-only", "process", "--branch", branch,
+                                           "--commit", fields["request_commit"]]), 0)
+            for request in (search, passage):
+                self.assertEqual(json.loads(ex.store.read(remote.response_path(request["requestId"])))["status"], "OK")
+            self.assertFalse(ex.store.exists(remote.response_path(heavy["requestId"])))
+        self.assertFalse(cli.source_only_read(b"null"))
+        self.assertFalse(cli.source_only_read(b"not-json"))
+        self.assertFalse(cli.source_only_read(json.dumps(heavy).encode()))
+        self.assertFalse(cli.source_only_read(json.dumps(self.request("source.context", {})).encode()))
+
     def test_package_definition_requires_evidence_setup(self):
         ex = self.runner()
         body = self.request("packages.define", {"propositionIds": [pid(1)]})
