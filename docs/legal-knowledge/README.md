@@ -4,6 +4,8 @@ Start here when investigating a Belgian compliance question; construction is the
 
 A legacy REJECTED decision can mean incorrect, incomplete, historical or outside the current product scope. Do not equate it with legal falsity, or use it as affirmative legal evidence. LR7-A inventory and LR7-B assessments are diagnostic; use existing readiness checks, inspect the decision notes and original evidence, and do not relabel or promote records automatically. See [LR7-B tooling and execution](review/lr7-b-quality-assessments.md).
 
+For the non-deployed operational transport and bounded, digest-addressed research bundles, see [ADR 0070](../adr/0070-versioned-legal-distribution.md). It does not evaluate scenario applicability or change the Factory's review gates.
+
 ## Agent workflow
 
 1. Open the topic page or search the source index by title and authority. Each source has its own compact Markdown page.
