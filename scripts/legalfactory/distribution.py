@@ -9,7 +9,7 @@ import re
 import subprocess
 import time
 
-from . import retrieval
+from . import applicability, quality, retrieval, trusted_retrieval
 
 SCHEMA = "flie-legal-distribution-v1"
 PAGE_SIZE = 20
@@ -37,7 +37,7 @@ def _put(objects, value):
     return digest
 
 
-def _bundle(meta, rows):
+def _bundle(meta, rows, trusted, approved=None):
     """Internal projection adapter. Only called with fresh evidence-validated retrieval output."""
     as_of = meta["asOf"]
     if datetime.date.fromisoformat(as_of).isoformat() != as_of:
@@ -48,6 +48,8 @@ def _bundle(meta, rows):
             or not all(DIGEST.fullmatch(meta[k]) for k in ("corpusDigest", "sourceRegistryDigest"))):
         raise ValueError("unverified projection provenance")
     objects, groups, seen = {}, collections.defaultdict(list), set()
+    approved = approved or {}
+    withheld = 0
     counts = dict.fromkeys(retrieval.MODES, 0)
     for row in sorted(rows, key=lambda r: r["id"]):
         pid, digest, kind = row["id"], row["digest"], row["kind"]
@@ -60,14 +62,29 @@ def _bundle(meta, rows):
         # historical or excluded propositions. Their research remains in the Factory.
         if mode != "ACTIONABLE":
             continue
-        if not KIND.fullmatch(kind) or not row["evidence"]:
+        verified = trusted.get(pid)
+        if not verified or verified.get("authoritative") is not True:
+            withheld += 1
+            continue
+        if verified["digest"] != digest or verified["asOf"] != as_of:
+            raise ValueError("trusted eligibility binding mismatch")
+        if not KIND.fullmatch(kind) or not verified["evidence"]:
             raise ValueError("actionable record lacks kind or evidence")
         summary = {k: row[k] for k in ("id", "digest", "kind", "title", "actor", "jurisdiction")}
-        detail = dict(summary, action=row["action"], sourceReferences=sorted(set(row["evidence"])),
+        detail = dict(summary, action=row["action"], sourceReferences=sorted(set(verified["evidence"])),
                       applicabilityScope=row["applicabilityScope"], eligibilityReasons=reasons,
                       legalForce=force, legalForceBasis=basis, applicability="UNKNOWN",
                       unresolvedInformation=["SCENARIO_APPLICABILITY_NOT_EVALUATED",
                                              "DIGEST_BOUND_EXECUTABLE_RULE_NOT_AVAILABLE"])
+        # A compact provenance object is loaded only with the detail, never the index.
+        detail["verifiedScope"] = verified["applicabilityScope"]
+        detail["assessmentProvenance"] = verified["assessments"]
+        mapping = approved.get(pid)
+        if mapping is not None:
+            if mapping["provenance"]["propositionDigest"] != digest:
+                raise ValueError("approved mapping binding mismatch")
+            detail["approvedEvaluation"] = mapping
+            detail["unresolvedInformation"] = ["SCENARIO_FACTS_REQUIRED"]
         groups[kind].append(dict(summary, detailDigest=_put(objects, detail)))
     partitions = []
     for kind, entries in sorted(groups.items()):
@@ -78,7 +95,8 @@ def _bundle(meta, rows):
     manifest = dict(schema=SCHEMA, domain="construction", asOf=as_of, baseCommit=meta["baseCommit"],
                     corpusDigest=meta["corpusDigest"], sourceRegistryDigest=meta["sourceRegistryDigest"],
                     policyVersion=meta["policyVersion"], retrievalVersion=meta["retrievalVersion"],
-                    counts=counts, partitions=partitions,
+                    counts=counts, withheldActionable=withheld, partitions=partitions,
+                    trustedRetrievalVersion=trusted_retrieval.VERSION, applicabilityVersion=applicability.VERSION,
                     notice="Research candidates only; not a scenario decision or compliance certification.")
     version = _put(objects, manifest)
     return version, objects
@@ -94,11 +112,29 @@ def build(root, as_of):
     head = _git(root, "rev-parse", "HEAD")
     if _git(root, "status", "--porcelain", "--untracked-files=all"):
         raise ValueError("distribution requires a clean checkout")
-    meta, rows = retrieval.build(root, as_of, validate_evidence=True)
+    cache = root / retrieval.EVIDENCE_CACHE
+    cache.parent.mkdir(parents=True, exist_ok=True)
+    report = quality.build(root, as_of, evidence_cache=cache)
+    if (report["invalidAssessments"] or report["invalidResults"] or report["temporalAttestations"]["invalid"]
+            or report["historyReconciliations"]["invalid"]):
+        raise ValueError("distribution requires a verified projection")
+    meta, rows = retrieval._from_fresh_report(root, report)
+    trusted = trusted_retrieval.distribution_eligibility(root, report, rows)
+    approved = {}
+    for rule_id in sorted(applicability.APPROVED_RULES):
+        prepared = applicability.prepare(root, rule_id, as_of, (report, meta, rows))
+        if "mapping" not in prepared:
+            continue
+        pid = prepared["provenance"]["propositionId"]
+        if pid not in trusted:
+            continue
+        if pid in approved:
+            raise ValueError("ambiguous approved mapping for proposition")
+        approved[pid] = prepared
     if meta["baseCommit"] != head or _git(root, "rev-parse", "HEAD") != head or _git(
             root, "status", "--porcelain", "--untracked-files=all"):
         raise ValueError("checkout changed during projection")
-    return _bundle(meta, rows)
+    return _bundle(meta, rows, trusted, approved)
 
 
 def write_objects(directory, objects):

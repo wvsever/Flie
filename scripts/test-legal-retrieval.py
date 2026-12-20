@@ -466,12 +466,17 @@ class Distribution(unittest.TestCase):
                 "baseCommit": "a" * 40, "corpusDigest": "b" * 64, "sourceRegistryDigest": "c" * 64,
                 "policyVersion": "test", "retrievalVersion": retrieval.VERSION}
 
+    def trusted(self, r):
+        return {r["id"]: {"authoritative": True, "digest": r["digest"], "asOf": AS_OF,
+                          "evidence": r["evidence"], "applicabilityScope": r["applicabilityScope"],
+                          "assessments": []}}
+
     def test_digest_bound_deterministic_incremental_bundle(self):
         from legalfactory import distribution as d
         rows = [row(kind="obligation"), row(B, formalStatus="REJECTED"),
                 row(C, productRelevance={"construction": "INDIRECT"})]
-        version, objects = d._bundle(self.metadata(), rows)
-        self.assertEqual((version, objects), d._bundle(self.metadata(), list(reversed(rows))))
+        version, objects = d._bundle(self.metadata(), rows, self.trusted(rows[0]))
+        self.assertEqual((version, objects), d._bundle(self.metadata(), list(reversed(rows)), self.trusted(rows[0])))
         manifest = json.loads(objects[version])
         self.assertEqual(manifest["counts"]["ACTIONABLE"], 1)
         self.assertEqual(manifest["counts"]["RESTRICTED"], 1)
@@ -484,7 +489,7 @@ class Distribution(unittest.TestCase):
         self.assertEqual(detail["sourceReferences"], rows[0]["evidence"])
         self.assertTrue(all(d.sha(data) == digest for digest, data in objects.items()))
         changed = dict(self.metadata(), baseCommit="d" * 40)
-        successor, next_objects = d._bundle(changed, rows)
+        successor, next_objects = d._bundle(changed, rows, self.trusted(rows[0]))
         self.assertNotEqual(version, successor)
         self.assertEqual(set(objects) & set(next_objects), set(objects) - {version})
         with tempfile.TemporaryDirectory() as temp:
@@ -501,14 +506,20 @@ class Distribution(unittest.TestCase):
     def test_fails_closed(self):
         from legalfactory import distribution as d
         with self.assertRaises(ValueError):
-            d._bundle(dict(self.metadata(), evidenceValidationPerformed=False), [row()])
+            d._bundle(dict(self.metadata(), evidenceValidationPerformed=False), [row()], {})
         with self.assertRaises(ValueError):
-            d._bundle(self.metadata(), [row(), row()])
+            d._bundle(self.metadata(), [row(), row()], {})
         with self.assertRaises(ValueError):
-            d._bundle(self.metadata(), [row(evidence=[])])
-        version, objects = d._bundle(self.metadata(), [row(reviewStatus="STALE"), row(B, conflicts=["correctness"])])
+            d._bundle(self.metadata(), [row(kind="obligation", evidence=[])], self.trusted(row(evidence=[])))
+        version, objects = d._bundle(self.metadata(), [row(reviewStatus="STALE"), row(B, conflicts=["correctness"])], {})
         self.assertEqual(json.loads(objects[version])["partitions"], [])
         self.assertEqual(len(objects), 1)
+        version, objects = d._bundle(self.metadata(), [row(kind="obligation")], {})
+        self.assertEqual(json.loads(objects[version])["withheldActionable"], 1)
+        self.assertEqual(len(objects), 1)
+        with self.assertRaises(ValueError):
+            d._bundle(self.metadata(), [row(kind="obligation")],
+                      {A: dict(self.trusted(row())[A], digest="b" * 64)})
 
 if __name__ == "__main__":
     unittest.main()
