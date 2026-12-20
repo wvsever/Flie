@@ -126,6 +126,22 @@ gh() {
         self.assertTrue(dispatched(CI_BRANCH="merge-queue/group/test",
                                    TEST_MEMBERS="merge-queue/group/test\t" + "a" * 40))
 
+        # Successful publication may create a held PR event, so the trusted
+        # completion router must wake even before any source CI can complete.
+        import_event = {"COMPLETED_WORKFLOW": "Reviewed legal source import publication",
+                        "CI_BRANCH": "main", "CI_CONCLUSION": "success"}
+        import_member = "legal/reviewed-import/" + "a" * 40 + "-" + "b" * 24 + "\t" + "c" * 40
+        self.assertTrue(dispatched(**import_event, TEST_MEMBERS=import_member))
+        self.assertFalse(dispatched(**import_event, TEST_MEMBERS=""))
+        self.assertFalse(dispatched(**import_event, TEST_MEMBERS="research/a\t" + "a" * 40))
+        self.assertFalse(dispatched(**import_event, TEST_MEMBERS="legal/reviewed-import/invalid\t" + "a" * 40))
+        self.assertFalse(dispatched(**import_event, TEST_MEMBERS=import_member + "invalid"))
+        self.assertFalse(dispatched(**dict(import_event, CI_CONCLUSION="failure"), TEST_MEMBERS=import_member))
+        self.assertFalse(dispatched(**dict(import_event, CI_BRANCH="feature"), TEST_MEMBERS=import_member))
+        self.assertFalse(dispatched(**import_event, TEST_MEMBERS=import_member,
+                                    TEST_RUNS='{"workflow_runs":[{"status":"queued"}]}'))
+        self.assertTrue(dispatched(**import_event, TEST_FAIL_MEMBERS="true"))
+
 
 class PolicyReload(unittest.TestCase):
     def test_reloads_only_when_trusted_policy_changes(self):
