@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "1.0.0",
+  "target": {
+    "assessments": [],
+    "dependencyDigests": {},
+    "digestVersion": "2",
+    "phase": "INITIAL_REVIEW",
+    "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+    "policyVersion": "2.1.0",
+    "propositionDigest": "0139204fcf1a50948a38f8e4e08ee41660ae1ed74586b8826c09ac311e176377",
+    "propositionId": "lk-239ef910-a276-42d1-b3d0-3e7ecca437af",
+    "results": [
+      {
+        "completedAt": "2026-12-16T11:03:27Z",
+        "disposition": "CORRECT",
+        "itemSha256": "f6dd3f701fe2c39283507325718e02c70f0e8008d7994ca91b0afc945c4065ca",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-883a22178c7de68e96c5cc05-INITIAL_REVIEW-run-lr5-opus-w14-883a-a.json",
+        "resultSha256": "78c5d7c38b6a8f9bf6d110b2585ddff203155d724a5bb817c00efcc9691b2906",
+        "reviewerSession": "run-lr5-opus-w14-883a-a"
+      },
+      {
+        "completedAt": "2026-12-16T11:03:20Z",
+        "disposition": "SPLIT",
+        "itemSha256": "e77d741af57820fe702f6376746f28f2a791a16d5a459f4feb18fc073a768d5a",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-883a22178c7de68e96c5cc05-INITIAL_REVIEW-run-lr5-opus-w14-883a-b.json",
+        "resultSha256": "1db3107147c70e64c1dd4f510078241f73b825fbb4811fa5ee0dd95e7e95baf7",
+        "reviewerSession": "run-lr5-opus-w14-883a-b"
+      }
+    ],
+    "sourceDigests": {
+      "rva-infoblad-e29-construction-bad-weather": "69736276a9df80a5be686cc240df96921a44b21351af9cf2d311723853927ed2"
+    }
+  },
+  "packageId": "lp-671351254eac4a5d03f7233f",
+  "fence": 555,
+  "reviewerSession": "gpt62-reconcile-20261219-d1",
+  "reviewerFamily": "GPT-6.2",
+  "reviewedOn": "2026-12-19",
+  "outcome": "UNRESOLVED",
+  "differenceDimensions": [
+    "LEGAL_INTERPRETATION",
+    "MATERIALITY",
+    "REMEDIATION_STRATEGY",
+    "EVIDENCE_AVAILABILITY"
+  ],
+  "scope": "Belgian construction bad-weather suspension, RVA E29 administrative guidance, underlying Employment Contracts Act and communication and wage decrees. No certified current legal force.",
+  "conclusion": "Both reviews identify the missing binding lead and compound content. The E29 passage describes interruption and wage, prior-day communication when next-day suspension is certain, and monthly renewal. The statutory trigger is the first actual suspension day of the month, not invariably the first working day; the second-working-day description applies when the qualifying suspension continues from the first working day. The CORRECT review treats compound content as MINOR, SPLIT treats it as MAJOR and flags the month-start overgeneralisation and sectoral wage qualification. These are not opposing claims about the source's wording but a material qualification and remediation disagreement. No definitive employer payment or timing rule is restored from guidance.",
+  "comparisons": {
+    "docs/legal-knowledge/review/results/lp-883a22178c7de68e96c5cc05-INITIAL_REVIEW-run-lr5-opus-w14-883a-a.json": "CORRECT identifies statutory lead and monthly first actual suspension rule, but considers wage/communication combination minor and describes the leaflet as consistent without expressly addressing delayed first suspension.",
+    "docs/legal-knowledge/review/results/lp-883a22178c7de68e96c5cc05-INITIAL_REVIEW-run-lr5-opus-w14-883a-b.json": "SPLIT identifies distinct wage and communication rules, explains the conditional nature of the second-working-day deadline, and identifies the sectoral wage qualification. These remain material issues requiring independently bound primary provisions."
+  },
+  "evidence": [],
+  "blockers": [
+    "Bind Employment Contracts Act arts.27/50, RD 14 Nov 2011 art.1bis and RD 16 Dec 1981 wage qualification with applicable amendments.",
+    "Resolve compound structure and timing overgeneralisation without choosing a disposition by precedence."
+  ]
+}
