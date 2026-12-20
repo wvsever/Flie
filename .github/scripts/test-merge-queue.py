@@ -512,6 +512,7 @@ class FakeGitHub:
         self.required_checks = {}
         self.check_suites, self.comments, self.suite_runs = {}, {}, {}
         self.other_suite_runs = {}
+        self.repository_suite_runs = {}
         self.up_to_date, self.closed = set(), []
 
     def add(self, number, author=OWNER, branch=None, labels=(q.READY,), ci="success", behind=0,
@@ -562,6 +563,10 @@ class FakeGitHub:
             if self.refuse_approve:
                 raise q.urllib.error.HTTPError(path, 403, "forbidden", {}, None)
             return None
+        if path.startswith("/actions/runs") and "check_suite_id=" in path_query:
+            suite = int(path_query.split("check_suite_id=")[1].split("&")[0])
+            rows = self.repository_suite_runs.get(suite, [])
+            return {"total_count": len(rows), "workflow_runs": rows}
         if path.startswith("/actions/workflows/legal-quality.yml/runs") and "check_suite_id=" in path_query:
             suite = int(path_query.split("check_suite_id=")[1].split("&")[0])
             return {"workflow_runs": self.other_suite_runs.get(suite, [])}
@@ -907,6 +912,34 @@ class QueueSimulation(unittest.TestCase):
         self.assertEqual(q.ci_approval_state(pr, "m0", [green])[0], "success")
         self.assertEqual(q.ci_approval_state(pr, "m0", [], "legal-quality.yml")[0], "held")
         self.gh.other_suite_runs[123] = [dict(held, head_sha="different")]
+        self.assertEqual(q.ci_approval_state(pr, "m0", [green])[0], "hidden")
+        self.assertFalse(any(c[0] == "POST" for c in self.gh.calls))
+
+    def test_repository_suite_lookup_requires_exact_identity_and_workflow(self):
+        pr = self.gh.add(1, ci=None)
+        green = self.gh.add_run("h1", "feature/1", "workflow_dispatch", "completed", "success",
+                                "2026-12-14T11:59:00Z")
+        binding = {"number": 1, "head": {"sha": "h1"}, "base": {"sha": "m0"}}
+        self.gh.check_suites["h1"] = [{"id": 123, "app": {"id": q.CHECK_APP}, "head_sha": "h1",
+                                      "head_branch": "feature/1", "conclusion": "action_required",
+                                      "pull_requests": [binding]}]
+        held = {"id": 456, "check_suite_id": 123, "head_sha": "h1", "head_branch": "feature/1",
+                "event": "pull_request", "status": "completed", "conclusion": "action_required",
+                "created_at": "2026-12-14T11:58:00Z", "pull_requests": [binding],
+                "path": ".github/workflows/ci.yml@refs/heads/main"}
+        for row in (dict(held, head_sha="different"), dict(held, check_suite_id=124),
+                    dict(held, head_branch="different"), dict(held, event="workflow_dispatch"),
+                    dict(held, pull_requests=[]), dict(held, path="CI"), dict(held, id=True)):
+            self.gh.repository_suite_runs[123] = [row]
+            self.assertEqual(q.ci_approval_state(pr, "m0", [green])[0], "hidden")
+        self.gh.repository_suite_runs[123] = [held, dict(held, id=457)]
+        self.assertEqual(q.ci_approval_state(pr, "m0", [green])[0], "hidden")
+        self.gh.repository_suite_runs[123] = [dict(held, path=".github/workflows/codeql.yml@main")]
+        self.assertEqual(q.ci_approval_state(pr, "m0", [green])[0], "success")
+        self.assertEqual(q.ci_approval_state(pr, "m0", [])[0], "missing")
+        self.gh.repository_suite_runs[123] = [held]
+        self.assertEqual(q.ci_approval_state(pr, "m0", [green])[0], "held")
+        self.gh.suite_runs[123] = [dict(held, head_sha="different")]
         self.assertEqual(q.ci_approval_state(pr, "m0", [green])[0], "hidden")
         self.assertFalse(any(c[0] == "POST" for c in self.gh.calls))
 
