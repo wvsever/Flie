@@ -1,0 +1,64 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-20T10:41:15Z",
+  "executorCommit": "be257aa6b20c5c5c5315f0b0de215c2bc2a305ab",
+  "requestCommit": "6c3ba9b881892278718091530cfbfbd6f768ed44",
+  "runAttempt": "1",
+  "runId": "50614495754",
+  "startedAt": "2026-12-20T10:41:02Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 5926,
+   "path": "responses/fr-80eec7c8-b1f5-4c72-92cc-6b0bd121b929/review-bundle-index.json",
+   "sha256": "c5bf0c93bdde1f180471d24696510814ed3f34722e651b691d7c5adb7905040d"
+  },
+  {
+   "bytes": 44655,
+   "path": "responses/fr-80eec7c8-b1f5-4c72-92cc-6b0bd121b929/review-bundle.md",
+   "sha256": "b9b3c9d3781b6024e82f41285db921a206951fad83163fce9df6063842c9b463"
+  }
+ ],
+ "operation": "bundle.review",
+ "requestId": "fr-80eec7c8-b1f5-4c72-92cc-6b0bd121b929",
+ "requestSha256": "13f117711aba6bc7369a424fbf67f57e9fafe4a93e68b020eb6958da0785cba3",
+ "result": {
+  "blind": true,
+  "checks": [
+   {
+    "command": "python3 scripts/legal-review.py check --blind",
+    "detail": "run by the remote factory executor at be257aa6b20c5c5c5315f0b0de215c2bc2a305ab",
+    "kind": "EVIDENCE",
+    "result": "PASS",
+    "seconds": 8.7
+   },
+   {
+    "command": "python3 scripts/legal-factory.py graph",
+    "detail": "run by the remote factory executor at be257aa6b20c5c5c5315f0b0de215c2bc2a305ab",
+    "kind": "GRAPH",
+    "result": "PASS",
+    "seconds": 3.4
+   }
+  ],
+  "members": [
+   {
+    "digest": "a19aec49ea2b8c36c92d66ecb504286e656fbce07e1b42b0ab4af0ed27f4ba31",
+    "id": "lk-0ef33276-41d0-40ab-91b7-fd31debe5504"
+   },
+   {
+    "digest": "de231ec776f3e74df4a283fd1711929a830ab9ec675a8d39a8f7b6d5d50337b0",
+    "id": "lk-40607c35-6cd6-4774-9450-860dff434c8e"
+   },
+   {
+    "digest": "bbca5dcb00d2f3d2dc7b95db8df696a3f6712214993f72150b094adf9b5e173d",
+    "id": "lk-ac5fdc0b-8ca4-4187-83f3-e5e1487a326e"
+   }
+  ],
+  "note": "the bundle hides review and secondOpinions; read it before any other session's conclusions"
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "gpt-temporal-p2-20261219-b",
+ "status": "OK"
+}
