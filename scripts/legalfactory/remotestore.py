@@ -237,11 +237,18 @@ class Store:
         total_bytes = sum(map(len, files.values()))
         largest_blob = max(map(len, files.values()), default=0)
 
+        push_attempts = 0
+        cas_rejections = 0
+        recorded = False
+
         def diagnostic(outcome, classification):
+            nonlocal recorded
+            recorded = True
             if os.environ.get("GITHUB_ACTIONS") != "true":
                 return
             row = {"outcome": outcome, "classification": classification,
-                   "attempts": self.last_attempts, "fileCount": len(files),
+                   "attempts": self.last_attempts, "pushAttempts": push_attempts,
+                   "casRejections": cas_rejections, "fileCount": len(files),
                    "totalBytes": total_bytes, "largestBlobBytes": largest_blob,
                    "atomicPublication": bool(publication),
                    "wallSeconds": round(max(0, time.monotonic() - started), 3)}
@@ -251,76 +258,90 @@ class Store:
             except OSError:
                 pass
 
-        if largest_blob > MAX_BLOB_BYTES:
-            diagnostic("interrupted", "PAYLOAD_LIMIT")
-            raise LedgerError("response payload exceeds GitHub's maximum blob size; original request retained")
-        # Blob content never changes on CAS retry. Prepare index entries once.
-        index_entries = self.index_entries(files)
-        for attempt in range(attempts):
-            self.last_attempts = attempt + 1
-            self.refresh()
-            collisions = self.existing_paths(files)
-            if collisions:
-                raise AlreadyExists(min(collisions))
-            with tempfile.TemporaryDirectory() as temp:
-                env = {"GIT_INDEX_FILE": str(pathlib.Path(temp) / "index")}
-                if self.tip:
-                    self.git("read-tree", self.tip, env=env)
-                else:
-                    self.git("read-tree", "--empty", env=env)
-                self.git("update-index", "-z", "--index-info", input=index_entries, env=env)
-                tree = self.git("write-tree", env=env).stdout.decode().strip()
-            commit = self.git("commit-tree", tree, *(["-p", self.tip] if self.tip else []), "-m",
-                              message).stdout.decode().strip()
-            if before_push:
-                before_push()
-            push_args = ["push", "--quiet", "--porcelain"]
-            refs = [f"{commit}:refs/heads/{self.branch}"]
-            if publication:
-                branch, published_commit = publication
-                ref = f"refs/heads/{branch}"
-                push_args += ["--atomic", f"--force-with-lease={ref}:{publication_expected_head}"]
-                refs.append(f"{published_commit}:{ref}")
-            done = self.git(*push_args, self.remote, *refs, check=False)
-            if done.returncode == 0:
-                self.tip = commit
-                if attempt:
-                    diagnostic("recovered", "CAS_REJECTED")
-                return commit
-            classification = push_failure_kind(done)
-            if classification != "CAS_REJECTED":
-                # A non-CAS error may still hide an acknowledged-but-lost
-                # write. Reconcile write-once membership once, never blindly
-                # retry a policy/payload/permission failure or ambiguous push.
+        try:
+            if largest_blob > MAX_BLOB_BYTES:
+                diagnostic("interrupted", "PAYLOAD_LIMIT")
+                raise LedgerError("response payload exceeds GitHub's maximum blob size; original request retained")
+            # Blob content never changes on CAS retry. Prepare index entries once.
+            index_entries = self.index_entries(files)
+            for attempt in range(attempts):
+                self.last_attempts = attempt + 1
                 self.refresh()
                 collisions = self.existing_paths(files)
                 if collisions:
-                    diagnostic("concurrent_winner", classification)
+                    diagnostic("concurrent_winner" if push_attempts else "already_exists",
+                               "CAS_REJECTED" if cas_rejections else "EXISTING_PATH")
                     raise AlreadyExists(min(collisions))
-                diagnostic("interrupted", classification)
-                raise LedgerError(f"response push interrupted ({classification}); original request retained")
-            if publication:
-                # A concurrent same-request winner has the response and branch, so the
-                # next refresh must inspect write-once markers before any retry.
-                self.refresh()
-                if not self.existing_paths(files):
-                    existing = self.git("ls-remote", "--heads", self.remote,
-                                        f"refs/heads/{publication[0]}").stdout
-                    actual_head = existing.decode().split()[0] if existing else ""
-                    if actual_head != publication_expected_head:
-                        raise LedgerError("publication head changed without matching response; retry original request")
-            if attempt == attempts - 1:
-                # A concurrent same-request winner may have committed on the
-                # final rejected push. Reconcile against a fresh immutable
-                # tree before reporting an interruption, never overwrite it.
-                self.refresh()
-                collisions = self.existing_paths(files)
-                if collisions:
-                    diagnostic("concurrent_winner", "CAS_REJECTED")
-                    raise AlreadyExists(min(collisions))
-                diagnostic("interrupted", "CAS_REJECTED")
-                raise PushRejected("the response branch kept changing while this write ran")
-            delay = 0.2 * (2 ** attempt)
-            if not publication:
-                delay = min(delay, 3.0)
-            self.sleep(delay * (0.5 + random.random() / 2))
+                with tempfile.TemporaryDirectory() as temp:
+                    env = {"GIT_INDEX_FILE": str(pathlib.Path(temp) / "index")}
+                    if self.tip:
+                        self.git("read-tree", self.tip, env=env)
+                    else:
+                        self.git("read-tree", "--empty", env=env)
+                    self.git("update-index", "-z", "--index-info", input=index_entries, env=env)
+                    tree = self.git("write-tree", env=env).stdout.decode().strip()
+                commit = self.git("commit-tree", tree, *(["-p", self.tip] if self.tip else []), "-m",
+                                  message).stdout.decode().strip()
+                if before_push:
+                    try:
+                        before_push()
+                    except Exception:
+                        diagnostic("interrupted", "PRE_PUSH_GUARD")
+                        raise
+                push_args = ["push", "--quiet", "--porcelain"]
+                refs = [f"{commit}:refs/heads/{self.branch}"]
+                if publication:
+                    branch, published_commit = publication
+                    ref = f"refs/heads/{branch}"
+                    push_args += ["--atomic", f"--force-with-lease={ref}:{publication_expected_head}"]
+                    refs.append(f"{published_commit}:{ref}")
+                push_attempts += 1
+                done = self.git(*push_args, self.remote, *refs, check=False)
+                if done.returncode == 0:
+                    self.tip = commit
+                    diagnostic("recovered" if cas_rejections else "stored",
+                               "CAS_REJECTED" if cas_rejections else "NONE")
+                    return commit
+                classification = push_failure_kind(done)
+                if classification == "CAS_REJECTED":
+                    cas_rejections += 1
+                if classification != "CAS_REJECTED":
+                    # A non-CAS error may still hide an acknowledged-but-lost
+                    # write. Reconcile write-once membership once, never blindly
+                    # retry a policy/payload/permission failure or ambiguous push.
+                    self.refresh()
+                    collisions = self.existing_paths(files)
+                    if collisions:
+                        diagnostic("concurrent_winner", classification)
+                        raise AlreadyExists(min(collisions))
+                    diagnostic("interrupted", classification)
+                    raise LedgerError(f"response push interrupted ({classification}); original request retained")
+                if publication:
+                    # A concurrent same-request winner has the response and branch, so the
+                    # next refresh must inspect write-once markers before any retry.
+                    self.refresh()
+                    if not self.existing_paths(files):
+                        existing = self.git("ls-remote", "--heads", self.remote,
+                                            f"refs/heads/{publication[0]}").stdout
+                        actual_head = existing.decode().split()[0] if existing else ""
+                        if actual_head != publication_expected_head:
+                            diagnostic("interrupted", "PUBLICATION_HEAD_CHANGED")
+                            raise LedgerError("publication head changed without matching response; retry original request")
+                if attempt == attempts - 1:
+                    # A concurrent same-request winner may have committed on the
+                    # final rejected push. Reconcile against a fresh immutable
+                    # tree before reporting an interruption, never overwrite it.
+                    self.refresh()
+                    collisions = self.existing_paths(files)
+                    if collisions:
+                        diagnostic("concurrent_winner", "CAS_REJECTED")
+                        raise AlreadyExists(min(collisions))
+                    diagnostic("interrupted", "CAS_REJECTED")
+                    raise PushRejected("the response branch kept changing while this write ran")
+                delay = 0.2 * (2 ** attempt)
+                if not publication:
+                    delay = min(delay, 3.0)
+                self.sleep(delay * (0.5 + random.random() / 2))
+        finally:
+            if not recorded:
+                diagnostic("interrupted", "STORE_INTERRUPTION")
