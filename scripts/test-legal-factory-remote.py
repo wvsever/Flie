@@ -544,6 +544,46 @@ class ReadFailureIsolationTest(Fixture):
 
 
 class PublicationCheckpointTest(unittest.TestCase):
+    def test_expanded_publication_inventory_and_advisory_batch(self):
+        spec = importlib.util.spec_from_file_location(
+            "publication_health", HERE / "legal-factory-publication-health.py")
+        health = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(health)
+        ids = [f"fr-{uuid.uuid4()}" for _ in range(51)]
+        self.assertEqual(health.inventory_ids(ids[:50]), sorted(ids[:50]))
+        self.assertIsNone(health.inventory_ids(ids))
+        self.assertIsNone(health.inventory_ids([ids[0], ids[0]]))
+        check = remote.id_list(remote.REQUEST_ID, "request IDs", high=remote.MAX_PUBLICATION_SUBMISSIONS)
+        self.assertEqual(check(ids[:50], "submissionRequestIds"), ids[:50])
+        with self.assertRaises(remote.Refusal):
+            check(ids, "submissionRequestIds")
+        now = datetime.datetime(2026, 12, 20, 12, tzinfo=datetime.timezone.utc)
+        rows = [{"state": "NO_PREPARE_REQUEST_OBSERVED", "submissionRequestId": ids[i],
+                 "acceptedAt": remote.stamp(now - datetime.timedelta(seconds=100-i)),
+                 "reviewPropositionIds": [pid(n) for n in range(i*10, (i+1)*10)]}
+                for i in range(12)]
+        staged = {"sampleComplete": True, "preparationInventoryCompleteForRetainedTips": True,
+                  "rows": rows}
+        plan = health.review_publication_plan(staged, now)
+        self.assertEqual(plan["trigger"], "TARGET_REACHED")
+        self.assertEqual(plan["propositionCount"], 120)
+        self.assertEqual(plan["submissionRequestIds"], ids[:12])
+        self.assertTrue(plan["advisoryOnly"])
+        rows[1]["reviewPropositionIds"] = rows[0]["reviewPropositionIds"]
+        rows[2]["state"] = "PREPARE_REQUEST_UNANSWERED"
+        plan = health.review_publication_plan(staged, now)
+        self.assertEqual(plan["propositionCount"], 100)
+        self.assertEqual(plan["overlappingSubmissions"], [ids[1]])
+        self.assertNotIn(ids[2], plan["submissionRequestIds"])
+        staged["rows"] = rows[:1]
+        self.assertEqual(health.review_publication_plan(staged, now)["trigger"], "WAIT")
+        self.assertEqual(health.review_publication_plan(
+            staged, now + datetime.timedelta(seconds=900))["trigger"], "AGE_LIMIT")
+        staged["sampleComplete"] = False
+        plan = health.review_publication_plan(staged, now)
+        self.assertEqual(plan["trigger"], "INVENTORY_INCOMPLETE")
+        self.assertEqual(plan["submissionRequestIds"], [])
+
     def test_merged_tree_reconciliation_distinguishes_exact_paths_divergence_and_unknown(self):
         spec = importlib.util.spec_from_file_location(
             "publication_health", HERE / "legal-factory-publication-health.py")
