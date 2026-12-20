@@ -153,6 +153,22 @@ def remediation_candidates(plan, records):
     return sorted(candidates, key=lambda c: (c["priority"], c["propositionId"]))
 
 
+def discovery_planning_packages(candidates, as_of):
+    """Priority-ordered, bounded input pins; never claimable remediation packages."""
+    ordered = sorted(candidates, key=lambda c: (c["priority"], c["propositionId"]))
+    packages = []
+    version = protocol.CURRENT_PROTOCOL_VERSION
+    for start in range(0, len(ordered), 10):
+        batch = ordered[start:start + 10]
+        members = [{"id": c["propositionId"], "digest": c["propositionDigest"]} for c in batch]
+        targets = {c["propositionId"]: c["findingTargetsSha256"] for c in batch}
+        scope = "remediation-discovery-input:" + as_of + ":" + queue.sha(targets)
+        packages.append({"packageId": pilot.package_id(scope, [(m["id"], m["digest"]) for m in members], version),
+                         "scope": scope, "protocolVersion": version, "members": members,
+                         "assessmentAsOf": as_of, "findingTargetHashes": targets})
+    return packages
+
+
 def validate_claim_mapping(result, claim):
     """Account for every authorized observation; a proposed disposition is not closure."""
     if "findingTargets" not in claim:
@@ -212,6 +228,39 @@ def review_blocker_reasons(index, pid, digest, rechecked):
             if ref not in rechecked and row.get("inputSha256", digest) == digest}
 
 
+class ReviewResultIndex:
+    """One immutable review-result view per remediation plan, never across checkouts."""
+
+    def __init__(self, read_record):
+        self.read_record = read_record
+        self.results = {}
+        self.digests = {}
+        self.items = {}
+
+    def result(self, ref):
+        if ref not in self.results:
+            self.results[ref] = self.read_record(ref)
+        return self.results[ref]
+
+    def digest(self, ref):
+        if ref not in self.digests:
+            self.digests[ref] = queue.sha(self.result(ref))
+        return self.digests[ref]
+
+    def item(self, ref, proposition_id, digest):
+        if ref not in self.items:
+            index = {}
+            for item in self.result(ref)["items"]:
+                # Preserve the old first-match semantics; validation of duplicate
+                # or malformed records remains the responsibility of the existing gate.
+                index.setdefault((item["propositionId"], item["inputSha256"]), item)
+            self.items[ref] = index
+        try:
+            return self.items[ref][(proposition_id, digest)]
+        except KeyError:
+            raise StopIteration from None
+
+
 def remediation_plan(snap, package, selected, projection, inventory, read_record, ledger, now, indexed_sources=None):
     """Explicit LR7-D handoff; read-only, never changes a rejection or grants a lease.
 
@@ -248,6 +297,8 @@ def remediation_plan(snap, package, selected, projection, inventory, read_record
     blocked_claims = {m["id"] for c in ledger["claims"] if c["state"] == "BLOCKED"
                       for m in c["members"] if snap["records"].get(m["id"], {}).get("digest") == m["digest"]}
     indexed_sources = indexed_sources or {}
+    candidate_index = source_recheck.CandidateIndex(snap.get("sources", {}), indexed_sources)
+    result_index = ReviewResultIndex(read_record)
     review_blockers = index_review_blockers(snap["results"], selected)
     items = []
     for pid in sorted(selected):
@@ -286,12 +337,12 @@ def remediation_plan(snap, package, selected, projection, inventory, read_record
                     rechecked.add(link["resultReference"])
             for a in current:
                 sidecar = sidecars[a["id"]]
-                result = read_record(a["resultReference"])
+                result_ref = a["resultReference"]
                 if (quality.assessment_id(sidecar) != a["id"] or sidecar["propositionId"] != pid
                         or sidecar["propositionDigest"] != digest or sidecar["resultReference"] != a["resultReference"]
-                        or queue.sha(result) != sidecar["resultSha256"]):
+                        or result_index.digest(result_ref) != sidecar["resultSha256"]):
                     raise ValueError("assessment/result binding mismatch: " + pid)
-                item = next(i for i in result["items"] if i["propositionId"] == pid and i["inputSha256"] == digest)
+                item = result_index.item(result_ref, pid, digest)
                 if a["resultReference"] in rechecked:
                     continue  # explicit independent recheck accounts for all old material findings
                 gaps = source_blockers(sidecar, item)
@@ -322,14 +373,11 @@ def remediation_plan(snap, package, selected, projection, inventory, read_record
                 sidecar = read_record(quality.ASSESSMENTS + "/" + a["id"] + ".json")
                 if sidecar["propositionDigest"] != digest:
                     continue
-                previous = read_record(a["resultReference"])
-                item = next(i for i in previous["items"] if i["propositionId"] == pid
-                            and i["inputSha256"] == digest)
+                item = result_index.item(a["resultReference"], pid, digest)
                 labels = source_recheck.missing_labels(item, sidecar)
                 if not labels:
                     continue
-                candidates = source_recheck.candidate_sources(labels, sidecar.get("sourceDigests", {}),
-                                                              snap.get("sources", {}), indexed_sources)
+                candidates = candidate_index.candidates(labels, sidecar.get("sourceDigests", {}))
                 if candidates:
                     targets.append({"assessmentId": a["id"], "resultReference": a["resultReference"],
                                     "resultSha256": sidecar["resultSha256"],

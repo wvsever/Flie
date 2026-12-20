@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 1350. Passage ranges: 165339.
+Sources: 1353. Passage ranges: 165587.
 
 ## Extraction status
 
-- EXTRACTED: 1320
+- EXTRACTED: 1323
 - EXTRACTED_WITH_GAPS: 16
 - MANUAL_REVIEW: 8
 - NO_COPY: 6
@@ -700,7 +700,10 @@ Sources: 1350. Passage ranges: 165339.
 | [Flemish government decree of 9 December 2016 implementing the GIPOD decree of 4 April 2014 (Codex Vlaanderen open data)](sources/flemish-gipod-government-decree-2016.md) | VERIFIED | EXTRACTED | 29 |
 | [Flemish government decree of 30 January 2026 amending the GIPOD and KLIP implementing decrees](sources/flemish-gipod-klip-amendment-decree-2026-01-30.md) | VERIFIED | EXTRACTED | 13 |
 | [Flemish decree of 12 July 2013 on immovable heritage, Codex Vlaanderen open data](sources/flemish-heritage-decree-2013.md) | VERIFIED | EXTRACTED | 285 |
+| [Flemish Government decree of 12 December 2025 on heritage enforcement, Justel Dutch text including annex, NUMAC 2026000561](sources/flemish-heritage-enforcement-amendment-2025-12-12.md) | VERIFIED | EXTRACTED | 48 |
 | [Flemish government decree of 16 May 2014 executing the Immovable Heritage Decree, Codex Vlaanderen open data](sources/flemish-heritage-government-decree-2014.md) | VERIFIED | EXTRACTED | 659 |
+| [Flemish Government decree of 2 September 2022 on local heritage policy, Codex Dutch consolidation applicable 16 December 2026, NUMAC 2022033522](sources/flemish-heritage-local-policy-amendment-2022-09-02.md) | VERIFIED | EXTRACTED | 152 |
+| [Flemish Government decree of 3 April 2026 on heritage subsidies and premiums, Justel Dutch text, NUMAC 2026003125](sources/flemish-heritage-subsidy-amendment-2026-04-03.md) | VERIFIED | EXTRACTED | 48 |
 | [Besluit Vlaamse Codex Wonen van 2021, government decree of 11 September 2020 (Codex Vlaanderen open data), incl. Mijn VerbouwPremie in art. 5.186 onwards](sources/flemish-housing-code-government-decree-2021.md) | VERIFIED | EXTRACTED | 1952 |
 | [Vlaamse Codex Wonen van 2021, decree on Flemish housing policy codified on 17 July 2020 (Codex Vlaanderen open data)](sources/flemish-housing-codex-decree-2020-07-17.md) | VERIFIED | EXTRACTED | 719 |
 | [Flemish ministerial decree of 12 February 2026 establishing the Bouwtechnisch Bestek Woningbouw for building operations under art. 4.2, sixth paragraph, of the Besluit Vlaamse Codex Wonen van 2021 (the Flemish government housing decree), Justel text (the annex itself is only in the Gazette of 25 February 2026, which is not archived)](sources/flemish-housing-technical-specification-ministerial-decree-2026-02-12.md) | VERIFIED | EXTRACTED | 10 |

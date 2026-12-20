@@ -2902,3 +2902,21 @@ Original Dutch Official Journal documents from the Publications Office, hash-pin
 |---|---|---|---|---|---|---|
 | `eu-fgas-implementing-regulation-2024-2174` | [Commission Implementing Regulation (EU) 2024/2174, Dutch Official Journal original](https://publications.europa.eu/resource/cellar/8abd3b9d-698c-11ef-a8ba-01aa75ed71a1.0018.03/DOC_1) | fetch | LEGISLATION | VERIFIED | 44,377 | `082395c40e19c8d013f114793aeb8f3ad8697208d3c7436be928cc33200f425e` |
 | `eu-fgas-label-format-polish-correction-2025-1870` | [Commission Implementing Regulation (EU) 2025/1870, Dutch Official Journal original, Polish-language correction](https://publications.europa.eu/resource/cellar/437bad95-91cc-11f0-97c8-01aa75ed71a1.0018.03/DOC_1) | fetch | LEGISLATION | VERIFIED | 9,199 | `83fd19fd34125cfa5064e183f298b517beefbce692b55480a9a3307f7a89cc02` |
+
+## Reviewed heritage source copies of 16 December 2026
+
+Dutch official Justel texts and a dated Codex consolidation, not original Gazette manifestations. Reviewed against [acquisition artifact 16967931063](https://github.com/wvsever/Flie/actions/runs/49730031034/artifacts/16967931063). Only publisher script elements were removed from the HTML; independent screening confirmed all visible text and table counts unchanged. The enforcement annex is present as text and tables. Registry hashes bind the derived archive bytes; raw provenance is recorded separately below. Browser/manual acquisition mode prevents automatic comparison of transformed bytes with raw publisher HTML. Belgian official acts may be reused under article XI.172 § 2 of the Code of Economic Law. Source identity is not proof of legal force or closure of a finding; original publication remains a separate manifestation.
+
+| File id | Source | How | Authority | Status | Bytes | SHA-256 |
+|---|---|---|---|---|---|---|
+| `flemish-heritage-subsidy-amendment-2026-04-03` | [Flemish Government decree of 3 April 2026 on heritage subsidies and premiums, Justel Dutch text, NUMAC 2026003125](https://www.ejustice.just.fgov.be/eli/besluit/2026/04/03/2026003125/justel) | browser | LEGISLATION | VERIFIED | 42,125 | `610224c21fbb513ebe7662e59455203ff552c0bf469aa441818e845182514e5c` |
+| `flemish-heritage-enforcement-amendment-2025-12-12` | [Flemish Government decree of 12 December 2025 on heritage enforcement, Justel Dutch text including annex, NUMAC 2026000561](https://www.ejustice.just.fgov.be/eli/besluit/2025/12/12/2026000561/justel) | browser | LEGISLATION | VERIFIED | 67,863 | `5537621c31010708299b4f5cfd9116f2908b53b5da8838c0f1da9c711aba0947` |
+| `flemish-heritage-local-policy-amendment-2022-09-02` | [Flemish Government decree of 2 September 2022 on local heritage policy, Codex Dutch consolidation applicable 16 December 2026, NUMAC 2022033522](https://codex.vlaanderen.be/PrintDocument.ashx?geannoteerd=false&id=1037457) | browser | LEGISLATION | VERIFIED | 133,795 | `dc9e234297d66e1b4ed4968db401b4810c035be92675faeba6c836ef03b39629` |
+
+Raw acquisition provenance:
+
+| Source | Raw bytes | Raw SHA-256 |
+|---|---|---|
+| `flemish-heritage-subsidy-amendment-2026-04-03` | 42,338 | `a0d67dc4c966480e011578d1424f35576f3207bdf8c430044507e5888333b194` |
+| `flemish-heritage-enforcement-amendment-2025-12-12` | 68,076 | `7331fa4ce25271a16281a0d7b50ed7c0e80d9260d8c866a6d521aeed001a4f22` |
+| `flemish-heritage-local-policy-amendment-2022-09-02` | 136,011 | `56269e5fc7cb5917733dd51d71c17bb4b9b8b5c6b5f486fd800e9031bcd150b7` |

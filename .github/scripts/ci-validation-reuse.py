@@ -22,6 +22,8 @@ SUITES = ("frontend", "archive", "legal-fixtures", *BROWSER_SUITES)
 # Match the browser job's explicit sparse checkout. Unknown paths remain included.
 BROWSER_EXACT_EXCLUDES = {
     ".github/scripts/merge-queue.py", ".github/scripts/merge-queue-batch.py",
+    ".github/scripts/merge-queue-git.py", ".github/scripts/merge-queue-recovery.py",
+    ".github/scripts/test-merge-queue-recovery.py", ".github/scripts/queue_performance.py",
     ".github/scripts/test-merge-queue.py", ".github/scripts/test-merge-queue-batch.py",
     ".github/scripts/queue-cancellation-report.py", ".github/scripts/test-queue-cancellation-report.py",
     "scripts/legal-sources.ts", "scripts/download-vlarem-original.py",

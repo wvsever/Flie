@@ -75,6 +75,18 @@ through the existing claim-time revalidation. Changed or blocked candidates
 must be re-planned. The report never authorizes retrieval promotion or
 independent finding closure.
 
+Unfiltered discovery additionally emits `planningPackages`: priority-ordered
+input pins of up to ten members, bound to the assessment date, exact member
+digests and per-member finding target hashes. Use a fresh live discovery
+response ID as `queueRequestId` and an input pin's `packageId` with
+`remediation.plan`, explicitly selecting members and the pinned `asOf`.
+This replaces the separate `packages.define` request, not the planning or
+claim gate. Changed eligibility or finding targets refuse the handoff; discover
+again. Input pins are never visible to ordinary package lookup or claim
+acquisition. Only the resulting explicit remediation plan can supply an
+IMPROVER package, subject to the existing claim-time revalidation. CI pins
+remain advisory, not live response IDs.
+
 ### Scoped source blockers in remediation.plan
 
 The planner now exposes `sourceBlockers` and per-linked-finding `remediationEligible` / `blockingReasons`. Only explicitly future-domain relevance gaps, not also referenced by core dimensions, construction relevance, unread sources or open findings, can be nonblocking for an otherwise independently authorized construction correction. Unclassified gaps remain blocking. No inference of finding-level independence from free text is allowed. All unresolved references, structural/graph checks, review conflicts, digest checks and exclusive claims remain mandatory. A correction does not change readiness or rejected retrieval restrictions; the unresolved future-domain source still requires independent review. Claim acquisition re-evaluates the authoritative projection for the actual claim date, not the date originally pinned by the package.
@@ -205,3 +217,85 @@ explicit mapping is not silently replaced by a heuristic. OPEN and BOUNDED
 mapped corrections remain visible as unresolved or unverified. Only the
 existing independently validated resolution sidecar can establish closure.
 This is reporting only, not a new claim, approval or retrieval gate.
+
+## Correction-chain follow-up diagnostics
+
+Each finding observation now includes `correctionFollowups`: per-candidate
+references to subsequent independent exact-output final reviews, clean and
+adverse reviews, explicit resolution attestation IDs and an advisory next
+action. A clean PASS without a finding-specific link is distinguished from
+a verified resolution. Stale linked evidence requires reverification;
+changed output digests require reassessment. Self-reviews are excluded,
+and later adverse reviews remain visible. The Markdown and JSON summaries
+count correction chains, not distinct defects or claimable packages.
+These diagnostics do not dispatch work, create new review packages, grant
+claims or change existing closure, acceptance or retrieval requirements.
+
+### Material observation identity and baseline reconciliation
+
+The finding ledger retains each immutable observation. Exact work-discovery groups require the same proposition, input digest and full finding payload except the result-local ID. Different digests or payloads are not deduplicated. Groups expose member IDs, first/last observation times, member state counts and unresolved/verified members. A group is wholly verified only when every individual member has its own current verified closure; this is not a semantic distinct-defect count or a new acceptance gate. The projection independently rechecks result hashes and the exact correction/output chain; review sessions that authored an improvement of that output digest cannot verify closure.
+
+The reported 1,389-observation material baseline is not the original LR7-D rejected-proposition cohort. To reconcile its exact identities, supply the original archived finding ledger via `--material-baseline-ledger` and its independently identified checkout via `--material-baseline-commit` to `scripts/legal-lr7-d.py`. The report checks the count, checkout, immutable observation identity and finding/result digest, then lists matched, missing, conflicting, additional, newly verified and reopened observations with snapshot state transitions. Without the original ledger the status is `BASELINE_IDENTITY_UNAVAILABLE`, not zero missing or resolved. Snapshot transitions are not dated closure events. The existing independent attestation throughput remains the measured review-completion activity; distinct legal-defect throughput remains unknown. No proposition, assessment, claim or retrieval state is modified by reconciliation.
+
+### Digest-bound advisory review targets
+
+The ledger's `resolutionReviewTargets` groups independent closure-review work by exact current proposition digest, retaining a distinct target for each origin observation and correction link. It prioritizes P0/P1 and, within a priority, finding-specific verification of an existing clean final review before reverification and new final review. Every target binds the original and correction result/finding hashes; existing clean final review references carry result hashes. Missing or ambiguous bindings, superseded output digests, disputed reviews and remediation-only follow-ups are counted separately, not silently dispatched. Group hashes pin the target set; no claim or assessment is generated. Agents must still revalidate current evidence, policy, dependencies, temporal validity and exclusive claim fences through the existing Factory protocol. A clean final PASS or legacy text match cannot close an observation. Multiple observations sharing a correction never inherit each other's closure.
+
+## Effective legal Factory throughput
+
+The unified LR7-D artifact includes `effective-throughput.json`, with a compact
+summary in reconciliation JSON and Markdown. It reuses the evidence-validated
+quality projection, independently verified finding-resolution throughput and
+the existing acceptance checklist from the same commit/date. Whole-corpus,
+original baseline and currently rejected scopes are separate. Counts are by
+unique proposition identity at its current digest; multiple current sidecars
+are activity rather than additional propositions. Positive correctness requires
+complete positive core dimensions, known legal force, verified evidence and
+graph checks, and no assessment conflict. Cross-date assessed coverage uses the
+existing validated temporal predicate. Cross-date verified correctness requires
+older, still-current support in every projected core dimension; an unrelated
+older sidecar cannot establish persistence for a newer dimension.
+
+Adjacent 1h, 6h, 24h, 7d and 30d UTC windows use the pinned commit timestamp
+and the earliest currently qualifying review completion per proposition. These
+are snapshot-conditioned completion observations, not reconstructed historical
+state transitions, publication dates or net progress. A repeated same-digest
+review can change the earliest currently qualifying timestamp when an earlier
+assessment becomes stale; the report does not imply a new legal discovery.
+Latency uses the earliest explicit same-digest REJECT result and first
+qualifying current assessment completion strictly after it, with measured/unknown counts
+and nearest-rank P50/P95/max. Claim-to-publication latency is not established.
+
+Verified finding closures are origin observations, not distinct semantic legal
+defects. Current substantive corrections with no recorded checklist blockers
+are candidates within the reconciled population, not accepted remediation.
+Formal acceptance remains unknown until an explicit verified lifecycle
+attestation exists. The report neither changes legal records nor authorizes
+retrieval, approval, dispatch or remediation.
+
+### Temporal coverage bottleneck diagnostics
+
+The effective throughput report partitions unique propositions by current coverage state, with a priority breakdown. Stale reason frequencies are reported separately for assessment files and distinct propositions; overlapping reasons must not be summed as unique records. A temporal-evidence-only candidate has no current assessment, passing evidence and graph checks, no projection conflict, and at least one validated historical sidecar whose entire recorded invalidation reason set is limited to TEMPORAL_COVERAGE_UNKNOWN and TEMPORAL_VERIFICATION_UNKNOWN and agrees with the temporal projection for the report date. Other invalidation reasons are retained. The candidate count is a diagnostic upper-bound opportunity for restoring some assessment coverage, not verified legal restoration, independent approval or permission to write an attestation.
+
+Verified-correct completion windows now use the latest of the earliest known completion timestamps of the current projected support for each core dimension. An early partial assessment is not attributed as completion of all dimensions; missing, invalid or future support timestamps prevent window attribution. This remains a snapshot-conditioned observation, not historical reconstruction.
+
+### Comparing pinned effective-throughput artifacts
+
+Version 1.1.0 adds current result-binding counts, complete core assessment
+coverage and compact proposition states keyed by proposition ID and current
+digest. Compare two chronological artifacts produced under the same review
+policy (download the LR7-D reconciliation artifacts from their respective runs):
+
+```sh
+PYTHONPATH=scripts python3 -m legalfactory.effective_throughput previous/effective-throughput.json current/effective-throughput.json
+```
+
+The comparison distinguishes same-digest gains, losses and retained coverage
+from changed revisions, added and removed propositions. Additional assessment
+files on unchanged digests with no outcome transition are reported separately.
+A changed source registry is disclosed; policy changes and mismatched or
+duplicate populations are refused. This is a comparison of observed snapshots,
+not proof of ancestry, legal causation, intermediate events or historical
+closure transitions. The previous version cannot support an identity-level
+comparison; use two version 1.1.0 artifacts. No additional corpus scan or
+Factory write is required.

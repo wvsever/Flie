@@ -181,10 +181,10 @@ class Ledger:
         self.request_id = None  # remote request ID stored in history entries, so a replayed request is recognised
         self.request_digest = None  # canonical request content binding for new remote history entries
 
-    def find_request(self, request_id):
+    def find_request(self, request_id, data=None):
         """(claim, last history entry) of the transitions a remote request made, or (None, None)."""
         found = None, None
-        for claim in self.load()["claims"]:
+        for claim in (self.load() if data is None else data)["claims"]:
             for entry in claim["history"]:
                 if entry.get("requestId") == request_id:
                     found = claim, entry
@@ -199,8 +199,9 @@ class Ledger:
         def apply(data):
             # The executor's preflight replay lookup is not atomic with the
             # mutation. Recheck under the file lock / Git CAS on every attempt.
-            if self.request_id and any(entry.get("requestId") == self.request_id
-                                       for claim in data["claims"] for entry in claim["history"]):
+            if self.request_id and (self.request_id in data.get("expireReceipts", {}) or
+                                    any(entry.get("requestId") == self.request_id
+                                        for claim in data["claims"] for entry in claim["history"])):
                 raise ReplayedRequest(self.request_id)
             if base_revision is not None and data["revision"] != base_revision:
                 raise ConflictError(f"ledger revision is {data['revision']}, not {base_revision}")
@@ -274,10 +275,32 @@ class Ledger:
             live = [c for c in data["claims"] if c["state"] in ACTIVE]
             if any(c["packageId"] == package["packageId"] and c["session"] == session for c in live):
                 raise ConflictError(f"{session} already holds a claim on {package['packageId']}")
-            exclusive_recheck = package.get("scope", "").startswith("source-recheck:")
+            scope = package.get("scope", "")
+            exclusive_lr7c = scope == "remote:lr7c-exclusive" or scope.startswith("remote:lr7c-exclusive.")
+            exclusive_recheck = scope.startswith("source-recheck:")
+            exclusive_reconciliation = scope.startswith("reconciliation:")
             exclusive_temporal = package.get("scope", "").startswith("temporal:")
             adversarial = package.get("scope", "").startswith("adversarial:")
             overlap = lambda c: bool(ids & {m["id"] for m in c["members"]})
+            # Targeted reassessment leases are opt-in. Ordinary independent reviews
+            # may overlap (including the independent second review required by policy).
+            if any(c.get("reconciliationTargetDigests") and overlap(c) for c in live):
+                raise ConflictError("overlapping history reconciliation claim is active")
+            if exclusive_reconciliation:
+                bindings = package.get("reconciliationTargetDigests", {})
+                if (role != "REVIEWER" or not 1 <= len(ids) <= 10 or len(ids) != len(package["members"])
+                        or set(bindings) != ids or not all(isinstance(h, str) and protocol.SHA.fullmatch(h)
+                                                           for h in bindings.values())):
+                    raise ConflictError("reconciliation requires an exact bound REVIEWER package")
+                if any(overlap(c) for c in live):
+                    raise ConflictError("history reconciliation overlaps an active claim")
+            if any(c.get("exclusiveLR7C") and overlap(c) for c in live):
+                raise ConflictError("overlapping exclusive LR7-C reassessment claim is active")
+            if exclusive_lr7c:
+                if role != "REVIEWER" or not 1 <= len(ids) <= 10 or len(ids) != len(package["members"]):
+                    raise ConflictError("exclusive LR7-C requires a REVIEWER package of one to ten distinct propositions")
+                if any(overlap(c) for c in live):
+                    raise ConflictError("exclusive LR7-C reassessment overlaps an active claim")
             if any(c.get("adversarialBinding") and overlap(c) for c in live):
                 raise ConflictError("overlapping adversarial review claim is active")
             if adversarial:
@@ -327,6 +350,10 @@ class Ledger:
                      "baseCommit": base_commit, "history": [], "completion": None, "fence": fence}
             if adversarial:
                 claim["adversarialBinding"] = package["adversarialBinding"]
+            if exclusive_lr7c:
+                claim["exclusiveLR7C"] = True
+            if exclusive_reconciliation:
+                claim["reconciliationTargetDigests"] = package["reconciliationTargetDigests"]
             if exclusive_recheck:
                 claim["exclusiveSourceRecheck"] = True
             if exclusive_temporal:
@@ -426,9 +453,25 @@ class Ledger:
         return self._mutate(base_revision, change, f"complete {package_id} {session}")
 
     def expire_stale(self, base_revision=None):
-        """Requeue every expired lease (listed in last_expired). The revision only advances when something expired."""
+        """Requeue expired leases; explicit remote requests also persist an exact replay receipt.
+
+        Unbound maintenance sweeps still advance the revision only when a lease expires.
+        A bound no-op must be recorded too, so a lost response cannot expire later claims.
+        """
         self.last_expired = []
-        return self._mutate(base_revision, self._reap, "expire")
+
+        def change(data, now):
+            changed = self._reap(data, now)
+            if self.request_id:
+                data.setdefault("expireReceipts", {})[self.request_id] = {
+                    "requestDigest": self.request_digest,
+                    "revision": data["revision"] + 1,
+                    "requeued": self.last_expired,
+                }
+                return True
+            return changed
+
+        return self._mutate(base_revision, change, "expire")
 
     def retrying(self, operation, attempts=6, pause=0.2, sleep=time.sleep):
         """Run operation() again after a lost shared-ledger race (PushRejected), with growing pauses. Only for
@@ -447,11 +490,11 @@ class Ledger:
         now = now or self.now()
         return [c for c in self.load()["claims"] if c["state"] in ACTIVE and _parse(c["expiresAt"]) > now]
 
-    def status(self, now=None):
-        """Live, expired (lease over but not yet requeued) and stale claims."""
+    def status(self, now=None, *, data=None):
+        """Live, expired and stale claims from a single read-only ledger snapshot."""
         now = now or self.now()
         out = {"live": [], "expired": [], "stale": []}
-        for c in self.load()["claims"]:
+        for c in (self.load() if data is None else data)["claims"]:
             row = {"packageId": c["packageId"], "session": c["session"], "role": c["role"], "state": c["state"],
                    "fence": c.get("fence"), "expiresAt": c["expiresAt"]}
             if c["state"] in ACTIVE:
@@ -460,13 +503,13 @@ class Ledger:
                 out["stale"].append(row)
         return out
 
-    def summary(self):
+    def summary(self, *, data=None):
         """Raw attempt totals plus a read-only latest-attempt projection.
 
         A QUEUED entry is a released/expired attempt, not an independently
         eligible package. Never use this projection to acquire or release a claim.
         """
-        data = self.load()
+        data = self.load() if data is None else data
         states = {s: 0 for s in STATES}
         completed = blocked = 0
         for c in data["claims"]:

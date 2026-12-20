@@ -10,7 +10,7 @@ import json
 import pathlib
 import subprocess
 
-from legalfactory import finding_ledger, protocol, quality, queue, rejection_inventory
+from legalfactory import effective_throughput, finding_ledger, protocol, quality, queue, rejection_inventory
 
 spec = importlib.util.spec_from_file_location("lr7c", pathlib.Path(__file__).with_name("legal-lr7-c.py"))
 lr7c = importlib.util.module_from_spec(spec)
@@ -168,6 +168,15 @@ def reconcile(inventory, projection, cohort, history, read_record):
         for disposition in row["currentRevisionImprovementDispositions"]:
             dispositions[disposition] += 1
         row["currentDigestFinalReviewResults"] = final
+        explicit = [h for h in finding_ledger.visible(row["publishedHistory"], projection["asOf"])
+                    if h["phase"] == "IMPROVEMENT" and h.get("remediationClaim")
+                    and h.get("item", {}).get("findingMappings")]
+        row["remediationLifecycle"] = {
+            "historicalResultReferences": sorted({h["reference"] for h in explicit}),
+            "currentChangedResultReferences": sorted({h["reference"] for h in explicit
+                if h["item"].get("outputSha256") == q["propositionDigest"]
+                and h["item"].get("inputSha256") != q["propositionDigest"]}),
+        }
         for kind in row["currentRevisionChangeKinds"]:
             changes[kind] += 1
         # A final-review result is not necessarily a qualifying pass.
@@ -205,6 +214,12 @@ def reconcile(inventory, projection, cohort, history, read_record):
     # Remove LR7-C's broad suggestion list; only this report's restricted routing is offered.
     report.pop("candidateRemediationPackages")
     s["auditMetrics"] = audit_metrics(report["records"])
+    s["remediationLifecycle"] = {p: {
+        "historicalPropositions": sum(bool(r["remediationLifecycle"]["historicalResultReferences"])
+                                      for r in report["records"] if r["priority"] == p),
+        "currentChangedPropositions": sum(bool(r["remediationLifecycle"]["currentChangedResultReferences"])
+                                          for r in report["records"] if r["priority"] == p),
+    } for p in PRIORITIES}
     report["completion"] = "NOT_ATTESTED"
     return report
 
@@ -239,7 +254,7 @@ def acceptance_diagnostics(report, ledger):
                    and h["actor"]["sessionId"] not in writers]
         passing = [h for h in reviews if h["item"]["disposition"] == "PASS"
                    and not h["item"].get("unreadSources")
-                   and not any(f["severity"] in protocol.BLOCKING and f["resolution"] == "OPEN"
+                   and not any(f["severity"] in protocol.BLOCKING and f["resolution"] in ("OPEN", "BOUNDED")
                                for f in h["item"].get("findings", []))]
         current_refs = {a["resultReference"] for a in row["currentAssessments"]}
         assessed_passes = [h["reference"] for h in passing if h["reference"] in current_refs]
@@ -286,7 +301,32 @@ def acceptance_diagnostics(report, ledger):
             reasons.append("FORMAL_REJECTION_RETAINED")
         if row["lifecycle"] != "ACTIVE":
             reasons.append("NON_ACTIVE_LIFECYCLE")
+        explicit_changes = [h for h in changes if h.get("remediationClaim") and h["item"].get("findingMappings")]
+        acceptance_stage = row.get("reviewLifecycle", {}).get("stages", {}).get("INDEPENDENT_ACCEPTANCE", {})
+        tagged = set(acceptance_stage.get("currentResultReferences", []))
+        required_dimensions = {*quality.DIMENSIONS, "productRelevance/construction"}
+        coverage = acceptance_stage.get("currentResultDimensionCoverage", {})
+        tagged_passes = [h for h in passing if h["reference"] in tagged and h["reference"] in current_refs]
+        missing_by_result = {h["reference"]: sorted(required_dimensions -
+            set(coverage.get(h["reference"], {}).get("qualifiedDimensions", [])))
+            for h in tagged_passes}
+        explicit_passes = [h for h in tagged_passes if not missing_by_result[h["reference"]]]
+        explicit_latest = max((protocol._instant(h["completedAt"]) for h in explicit_passes), default=None)
+        explicit_blockers = list(reasons)
+        if not explicit_changes:
+            explicit_blockers.append("NO_EXPLICIT_REMEDIATION_RESULT")
+        if not tagged_passes:
+            explicit_blockers.append("NO_CURRENT_EXPLICIT_ACCEPTANCE_REVIEW")
+        elif not explicit_passes:
+            explicit_blockers.append("INCOMPLETE_EXPLICIT_ACCEPTANCE_REVIEW_DIMENSIONS")
+        elif any(h not in passing and protocol._instant(h["completedAt"]) >= explicit_latest for h in reviews):
+            explicit_blockers.append("ADVERSE_REVIEW_AFTER_EXPLICIT_ACCEPTANCE")
         diagnostics.append({"propositionId": pid, "propositionDigest": digest, "priority": row["priority"],
+                            "explicitRemediationResults": sorted(h["reference"] for h in explicit_changes),
+                            "explicitIndependentAcceptanceResults": sorted(h["reference"] for h in explicit_passes),
+                            "explicitAcceptanceMissingDimensionsByResult": missing_by_result,
+                            "independentAcceptanceBlockers": sorted(set(explicit_blockers)),
+                            "independentAcceptanceStatus": "CHECKLIST_VERIFIED" if not explicit_blockers else "NOT_VERIFIED",
                             "improvementResults": sorted(h["reference"] for h in changes),
                             "independentFinalReviewResults": sorted(h["reference"] for h in reviews),
                             "cleanFinalPassResults": sorted(h["reference"] for h in passing),
@@ -303,6 +343,7 @@ def acceptance_diagnostics(report, ledger):
             "summary": {"population": len(diagnostics),
                         "withRecordedBlockers": sum(bool(r["blockers"]) for r in diagnostics),
                         "withoutRecordedChecklistBlockers": sum(not r["blockers"] for r in diagnostics),
+                        "explicitIndependentAcceptanceVerified": sum(r["independentAcceptanceStatus"] == "CHECKLIST_VERIFIED" for r in diagnostics),
                         "blockerCounts": dict(sorted(collections.Counter(
                             b for r in diagnostics for b in r["blockers"]).items()))},
             "records": diagnostics}
@@ -416,6 +457,12 @@ def markdown(report):
              f"- Stale assessments: {s['staleAssessments']}", "", "## Routing (not claims)", "",
              "| Route | Count |", "|---|---:|"]
     lines += [f"| {k} | {v} |" for k,v in s["routes"].items()]
+    lines += quality.lifecycle_markdown(s)
+    if "remediationLifecycle" in s:
+        lines += ["", "## Finding-bound remediation lifecycle", "",
+                  "| Priority | Historical propositions | Current changed propositions |", "|---|---:|---:|"]
+        for p, counts in s["remediationLifecycle"].items():
+            lines.append(f"| {p} | {counts['historicalPropositions']} | {counts['currentChangedPropositions']} |")
     if "auditMetrics" in s:
         lines += ["", "## Audit metrics (observations, not formal acceptance)", "",
                   "| Priority | Rejected | Historical coverage (rejected) | Current coverage | Complete current dimensions | Improved | Awaiting final review | Existing gate ready (improved) |",
@@ -429,6 +476,7 @@ def markdown(report):
                   f"- Current changed revisions checked: {a['population']}",
                   f"- With recorded blockers: {a['withRecordedBlockers']}",
                   f"- Without recorded checklist blockers: {a['withoutRecordedChecklistBlockers']}",
+                  f"- Explicit independent acceptance checklist verified: {a['explicitIndependentAcceptanceVerified']}",
                   "", "| Recorded blocker | Revisions |", "|---|---:|"]
         lines += [f"| {k} | {v} |" for k,v in a["blockerCounts"].items()]
         lines += ["", "See acceptance-checklist.json for exact review and finding observation references. "
@@ -460,6 +508,8 @@ def main():
     for name in ("inventory", "projection", "baseline-dir", "output"):
         parser.add_argument("--" + name, required=True, type=pathlib.Path)
     parser.add_argument("--baseline-commit", required=True)
+    parser.add_argument("--material-baseline-ledger", type=pathlib.Path)
+    parser.add_argument("--material-baseline-commit")
     args = parser.parse_args()
     root = pathlib.Path(__file__).resolve().parents[1]
     output = args.output.resolve()
@@ -479,6 +529,13 @@ def main():
                        baseline(args.baseline_dir, args.baseline_commit), history, read_record)
     ledger = finding_ledger.build(projection, report["records"], history, queue.read_sources(root),
                                   (root / "docs/texts-to-download.md").read_text(encoding="utf-8"))
+    material_baseline = (json.loads(args.material_baseline_ledger.read_bytes())
+                         if args.material_baseline_ledger else None)
+    ledger["materialBaselineReconciliation"] = finding_ledger.compare_material_baseline(
+        ledger, material_baseline, args.material_baseline_commit)
+    report["summary"]["materialBaselineReconciliation"] = {
+        k: v for k, v in ledger["materialBaselineReconciliation"].items()
+        if not k.endswith("Ids") and k != "stateTransitions"}
     report["summary"]["materialFindingLedger"] = ledger["summary"]
     report["materialFindingLedgerFile"] = "finding-ledger.json"
     anchor = subprocess.check_output(["git", "show", "-s", "--format=%cI", report["baseCommit"]],
@@ -492,6 +549,10 @@ def main():
     acceptance = acceptance_diagnostics(report, ledger)
     report["summary"]["acceptanceChecklist"] = acceptance["summary"]
     report["acceptanceChecklistFile"] = "acceptance-checklist.json"
+    effective = effective_throughput.build(projection, report, acceptance, throughput, history, anchor)
+    report["effectiveThroughputFile"] = "effective-throughput.json"
+    report["summary"]["effectiveThroughput"] = {name: {k: v for k, v in scope.items() if k != "windows"}
+                                                 for name, scope in effective["scopes"].items()}
     pinned = json.loads((root / "docs/legal-knowledge/review/lr7-c-cohort.json").read_bytes())
     pinned_ids = {r["propositionId"] for r in pinned["records"]}
     if len(pinned_ids) != 96:
@@ -512,11 +573,12 @@ def main():
     report["summary"]["sameSnapshotDateFilterComparison"] = comparison
     output.mkdir(parents=True, exist_ok=True)
     (output / "reconciliation.json").write_text(rejection_inventory.stable(report), encoding="utf-8")
-    (output / "reconciliation.md").write_text(markdown(report) + "\n" + finding_ledger.markdown(ledger), encoding="utf-8")
+    (output / "reconciliation.md").write_text(markdown(report) + "\n" + finding_ledger.markdown(ledger) + "\n" + effective_throughput.markdown(effective), encoding="utf-8")
     (output / "finding-ledger.json").write_text(rejection_inventory.stable(ledger), encoding="utf-8")
     (output / "finding-ledger.md").write_text(finding_ledger.markdown(ledger), encoding="utf-8")
     (output / "acceptance-checklist.json").write_text(rejection_inventory.stable(acceptance), encoding="utf-8")
     (output / "resolution-throughput.json").write_text(rejection_inventory.stable(throughput), encoding="utf-8")
+    (output / "effective-throughput.json").write_text(rejection_inventory.stable(effective), encoding="utf-8")
 
 
 if __name__ == "__main__":

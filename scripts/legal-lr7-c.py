@@ -127,6 +127,7 @@ def reconcile(inventory, projection, cohort, read_record=None, priorities=PRIORI
             "state": state, "blockers": blockers, "missingDimensions": missing, "unknownDimensions": unknown,
             "dimensions": q["dimensions"], "productRelevance": q["productRelevance"],
             "assessmentReferences": refs, "currentAssessments": current_assessments,
+            "reviewLifecycle": quality.lifecycle_coverage(q["assessments"], projection["asOf"], required, q["conflicts"]),
             "conflicts": q["conflicts"], "structuredFindingLinks": sorted(findings, key=rejection_inventory.stable),
             "independentAssessmentDetails": details, "reviewDispositions": dispositions,
             "unreadOrMissingSources": sorted(unread), "assessmentHistory": q["assessments"],
@@ -154,6 +155,11 @@ def reconcile(inventory, projection, cohort, read_record=None, priorities=PRIORI
         "reviewDispositions": counts(d["disposition"] for r in rows for d in r["reviewDispositions"]),
         "findingSeverity": counts(f["finding"]["severity"] for r in rows for f in r["structuredFindingLinks"] if f["finding"]),
         "states": counts(r["state"] for r in rows),
+        "reviewLifecycle": quality.lifecycle_summary(rows),
+        "reviewLifecycleByPriority": {p: quality.lifecycle_summary([r for r in rows if r["priority"] == p])
+                                      for p in priorities},
+        "legacyAssessmentPropositions": sum(bool(r["reviewLifecycle"]["legacyAssessmentIds"]) for r in rows),
+        "ambiguousLifecyclePropositions": sum(bool(r["reviewLifecycle"]["ambiguousResultReferences"]) for r in rows),
         "currentIndependentAssessmentCoverage": sum(bool(r["currentAssessments"]) for r in rows),
         "dimensions": {k: counts(r["dimensions"][k] for r in rows) for k in DIMENSIONS},
         "productRelevance": {d: counts(r["productRelevance"][d] for r in rows) for d in domains},
@@ -190,6 +196,7 @@ def markdown(report):
                         "reviewStatus": s["reviewStatus"]}.items()):
         for value, n in v.items():
             lines.append(f"| {k} | {value} | {n} |")
+    lines += quality.lifecycle_markdown(s)
     lines += ["", "## All cohort and currently rejected IDs", "",
               "| Proposition | Priority | Assessment state | Blockers |", "|---|---|---|---|"]
     for row in report["records"]:
