@@ -44713,6 +44713,46 @@
    "session": "gpt62-environment-reconcile-20261220",
    "state": "CLAIMED",
    "ttl": 3600
+  },
+  {
+   "attempt": 1,
+   "baseCommit": "c6bf6606b89c7f83cd38dcc5b5be144da33ceb73",
+   "claimedAt": "2026-12-20T10:04:59Z",
+   "completion": null,
+   "expiresAt": "2026-12-20T11:04:59Z",
+   "fence": 571,
+   "heartbeatAt": "2026-12-20T10:04:59Z",
+   "history": [
+    {
+     "actor": "gpt62-safety-reconcile-20261220-a",
+     "at": "2026-12-20T10:04:59Z",
+     "baseCommit": "c6bf6606b89c7f83cd38dcc5b5be144da33ceb73",
+     "from": "QUEUED",
+     "reason": "claimed as REVIEWER",
+     "requestDigest": "49d531f082971594a4cb7951197b2830fde2e4ecb3c997f22052ea049984ee71",
+     "requestId": "fr-fb429af8-4ed1-4f91-bf83-87a2e3b8c5a1",
+     "to": "CLAIMED"
+    }
+   ],
+   "members": [
+    {
+     "digest": "8e667e5671021cbb5b4c3bc6acd1ffdb70ec6f427a75b2afc73b3db048e1ff3b",
+     "id": "lk-3d4f208d-5311-4db1-9b92-c062b30c9ee4"
+    },
+    {
+     "digest": "06928024535c2d7c61ed2b1909d346d9709d3ebcecaf4bd19c66a735c4f9444c",
+     "id": "lk-46a4a315-9051-42af-8b87-25060bddebdc"
+    }
+   ],
+   "packageId": "lp-46d4d3300598c12fc6fa7fc6",
+   "reconciliationTargetDigests": {
+    "lk-3d4f208d-5311-4db1-9b92-c062b30c9ee4": "54dcfcd3d7ecc03f9d5aced9c88d26cc779fae242e2b8ac15d97b468b4e6b934",
+    "lk-46a4a315-9051-42af-8b87-25060bddebdc": "bc461e09796146a29bfdaffd6f2b14cef42558864482130c74e85381f005c57d"
+   },
+   "role": "REVIEWER",
+   "session": "gpt62-safety-reconcile-20261220-a",
+   "state": "CLAIMED",
+   "ttl": 3600
   }
  ],
  "expireReceipts": {
@@ -44722,7 +44762,7 @@
    "revision": 441
   }
  },
- "fence": 570,
+ "fence": 571,
  "ledgerVersion": "1.0.0",
- "revision": 817
+ "revision": 818
 }
