@@ -4,10 +4,17 @@ import { readLegalKnowledge, type LegalKnowledgeStore } from '../../src/worker/l
 const asOf = '2026-12-19';
 const id = 'lk-00000001-0000-4000-8000-000000000000';
 
+function encode(value: string): ArrayBuffer {
+  const bytes = new TextEncoder().encode(value);
+  const buffer = new ArrayBuffer(bytes.byteLength);
+  new Uint8Array(buffer).set(bytes);
+  return buffer;
+}
+
 async function fixture() {
   const objects = new Map<string, ArrayBuffer>();
   async function put(value: unknown) {
-    const bytes = new TextEncoder().encode(JSON.stringify(value)).buffer;
+    const bytes = encode(JSON.stringify(value));
     const digest = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)), (b) =>
       b.toString(16).padStart(2, '0'),
     ).join('');
@@ -75,7 +82,7 @@ describe('versioned legal knowledge transport', () => {
 
   it('fails closed on corrupt or missing bytes', async () => {
     const f = await fixture();
-    f.objects.set(f.page, new TextEncoder().encode('[]').buffer);
+    f.objects.set(f.page, encode('[]'));
     expect((await readLegalKnowledge(f.request('&kind=obligation'), f.store)).status).toBe(503);
     f.objects.delete(f.version);
     expect((await readLegalKnowledge(f.request(), f.store)).status).toBe(503);
