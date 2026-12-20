@@ -79,6 +79,7 @@ jobs:
           python3 .github/scripts/test-merge-queue.py
           python3 .github/scripts/test-merge-queue-batch.py
           python3 .github/scripts/test-merge-queue-recovery.py
+          python3 .github/scripts/test-merge-queue-reviewed-import.py
           python3 .github/scripts/test-queue-cancellation-report.py
       - name: Classify changes
         id: scope
@@ -760,7 +761,6 @@ jobs:
 
       - name: Test LR7 retrieval modes and read-only quality operations
         run: python3 scripts/test-legal-retrieval.py
-
       - name: Test legal intelligence acceptance and public admission
         run: |
           python3 scripts/test-legal-acceptance-diagnostics.py
