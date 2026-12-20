@@ -1,0 +1,852 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-3061a5a18e95f28de8060677",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-20261220-1724-c9e8"
+  },
+  "baseCommit": "a8c6291750d5e72197ebf51aed4d1faa63d8e26e",
+  "startedAt": "2026-12-20T17:10:58Z",
+  "completedAt": "2026-12-20T17:29:00Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890"
+    },
+    {
+      "sourceId": "royal-decree-2007-12-27",
+      "sourceSha256": "f508aeb8c8683db04a46db78325f9caf20b9f72bf819d1c1b0432ece3521933b"
+    },
+    {
+      "sourceId": "social-security-act-1969",
+      "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882"
+    },
+    {
+      "sourceId": "recovery-code-art-54",
+      "sourceSha256": "17d7d6061461ab2afab51e06ca62679911ec45761eac405ee6385ee7b5981d5b"
+    },
+    {
+      "sourceId": "rsz-royal-decree-1969",
+      "sourceSha256": "8c26e22b7b88f9443f40c645b5b47e638a49540a93436046e885f71f3b1f1593"
+    }
+  ],
+  "assigned": [
+    "lk-808a60a3-1118-45db-b903-5757fb793623",
+    "lk-a5852833-3e19-4d0c-a0b1-ef41055c94cb",
+    "lk-b62565af-c28c-4a48-b851-2e046f0a3d83",
+    "lk-b8f4f1dd-1473-4992-8a03-fc57f4b2ae97",
+    "lk-c25a0abb-bd45-4468-bd17-3a4f936ce93d",
+    "lk-c75d68a8-10fe-4a24-a585-b6a33eb1a7db",
+    "lk-cead0189-3e18-4ae5-ab52-d993d91b6655",
+    "lk-d2c9c337-58e2-459b-ae8b-0a12ba663a68",
+    "lk-dcdb6316-fba6-4206-8b72-2d640c025dd1",
+    "lk-e2a08d06-704a-489c-a69a-eaa2c50a73ce"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-808a60a3-1118-45db-b903-5757fb793623",
+      "inputSha256": "d5ba0bd72314c820d79d4de2a3e731b850187d47c2b73a0d4c7f2969719ace76",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Report to the King is not binding operative text; current article 30bis section 4 also specifies the VAT-exclusive base, certificate procedure and exception for qualifying foreign employers. Bind operative provisions before any current use.",
+          "evidenceIds": [
+            "e2"
+          ],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/exceptions/0/text",
+          "explanation": "The statement that chain liability is abandoned is historical. Article 30bis section 3/2 and Recovery Code article 54 section 8 expressly provide stepped liability in the archived successor texts.",
+          "evidenceIds": [
+            "e6"
+          ],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-49959e7566ca8f49d9bbd226",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-95b9dd2baf6dec2ae331e522",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8587f78c7a21df03d57c618d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-01fb4e9221323c1c0ea5c5c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-189afc8ccc76624d88bdc10b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e81f493b150b2b7a3791242",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db38d9a6a5ee242177fc6071",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Historical operative 2007 versions of article 30bis and CIR 1992 articles 400-408; current Recovery Code article 55 and complete amendment/application chain; original Gazette page layout.",
+        "Advisory duplicate search skipped one bucket; exhaustive semantic comparison with the consolidated-version records was not completed."
+      ],
+      "notes": "The report accurately states its contemporary proposed mechanism, but its chain-liability statement cannot be used for current law. The archived article 30bis sections 3 and 3/2 and Recovery Code article 54 section 8 expressly include later chain liability. Article 30bis section 4 confirms 35 percent excluding VAT with additional conditions.",
+      "attestation": {
+        "propositionSha256": "d5ba0bd72314c820d79d4de2a3e731b850187d47c2b73a0d4c7f2969719ace76",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-a5852833-3e19-4d0c-a0b1-ef41055c94cb",
+      "inputSha256": "bbb89cef20525728f4439ab17c324321690ec406914124fc84c4201af50c39e0",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The original action and timing are present-tense; the consolidated repeal is confined to narrative limitations rather than evidence-bound historical validity. Do not expose this as a current registration duty.",
+          "evidenceIds": [
+            "e2"
+          ],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b6c670d025bef6268a6f6ee6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dcae1563bd84283be0609ac2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f551df350a6a89b7f3ed3d9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9936ac6c2a6ecebe4cc5d1d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Exact historical commencement and intervening amendments of the registration provisions; original Gazette page layout not independently inspected.",
+        "Advisory duplicate search skipped one bucket; exhaustive semantic comparison with the consolidated-version records was not completed."
+      ],
+      "notes": "Both language columns support the notification, fifteen-day deadline and interim registration continuity. The application is specifically under article 3; the provision is no longer operative.",
+      "attestation": {
+        "propositionSha256": "bbb89cef20525728f4439ab17c324321690ec406914124fc84c4201af50c39e0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-b62565af-c28c-4a48-b851-2e046f0a3d83",
+      "inputSha256": "da2878df2e3e295a6c4765cadb857c25f63bfb04267623c8a93d7a77c3a24b29",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0/text",
+          "explanation": "Article 26 section 2 requires data transmitted through DmfA to be validated by RSZ before the alternative data-availability condition is met; add the validation requirement and statutory-purpose scope.",
+          "evidenceIds": [
+            "e4"
+          ],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The operative subsection has a deletion marker in the consolidated decree. Bind the repeal and successor evidence rather than treating the old subsection as current.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8ab81a58ecbbef32588927c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c4f02a717c577e3790389c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1389f33d91131c4ceb912d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f651bd6c8bdf5b4baa2fc55",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Complete amendment and application chain for article 26, including the operative 2018 repeal footnote and successor provisions; original Gazette page layout not independently inspected.",
+        "Advisory duplicate search skipped one bucket; exhaustive semantic comparison with the consolidated-version records was not completed."
+      ],
+      "notes": "The PC 124 and EUR 70 inclusive ceiling are supported. The DmfA alternative additionally requires RSZ validation, not merely transmission. The rule is for the statutory purpose of the referenced articles.",
+      "attestation": {
+        "propositionSha256": "da2878df2e3e295a6c4765cadb857c25f63bfb04267623c8a93d7a77c3a24b29",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-b8f4f1dd-1473-4992-8a03-fc57f4b2ae97",
+      "inputSha256": "4e72aed8981122bbe1b374d00b022e05ed633dc54c21fd58a6d18042411d945d",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The summary omits mandatory applicant-specific document categories and the inadmissibility consequence. Preserve each category and its trigger separately if maintaining historical detail.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Article 5 section 2 permits a sworn or solemn declaration in place of specified criminal-record documents when the issuing state does not supply them; the exception is only noted in limitations.",
+          "evidenceIds": [
+            "e7"
+          ],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Article 5 was repealed effective 2012-09-01. Bind historical applicability and repeal evidence explicitly.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ba125c8a346a8813a4c243da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af73a8d18ab29068a106cf27",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-33c13974912b7010baa8df60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6dbd796f4e58768db2d5db8b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b04df1aafecf56af98f92134",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8eac12a61656e65e57edb4c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-81f50f6e86ef4be7f3769694",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a2c384e0d588b4b090f12f96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d90a79dc6ea6073883c4dc6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c9f2d89aa0822ffe7376690",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d40a6b4d10d3ddebc9cc56f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e042a3fb934e2d5665145cc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Exact historical commencement and intervening amendments of the registration provisions; original Gazette page layout not independently inspected.",
+        "Advisory duplicate search skipped one bucket; exhaustive semantic comparison with the consolidated-version records was not completed."
+      ],
+      "notes": "The listed examples are supported, but article 5 requires a distinct set per category, including professional-register proof for every applicant, recognition evidence and conditional VAT attestation. Section 2 allows replacement declarations when specified documents are not issued.",
+      "attestation": {
+        "propositionSha256": "4e72aed8981122bbe1b374d00b022e05ed633dc54c21fd58a6d18042411d945d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-c25a0abb-bd45-4468-bd17-3a4f936ce93d",
+      "inputSha256": "fd0c0ab2cf27c2ee29db9dcfd14d68cdc5991d7bbc76425802b963e06731f47b",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The original registration duty has been repealed since 2012-09-01. Preserve the historical text but bind the repeal to the exact provision and distinguish from current company registration.",
+          "evidenceIds": [
+            "e2"
+          ],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dcae1563bd84283be0609ac2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f551df350a6a89b7f3ed3d9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43d28745763067fdeb617e2b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9936ac6c2a6ecebe4cc5d1d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Exact historical commencement and intervening amendments of the registration provisions; original Gazette page layout not independently inspected.",
+        "Advisory duplicate search skipped one bucket; exhaustive semantic comparison with the consolidated-version records was not completed."
+      ],
+      "notes": "Both columns support the one-partner conversion, fifteen-day notice after incorporation and interim registration; the notice is specifically a new application under article 3. Current force cannot be inferred.",
+      "attestation": {
+        "propositionSha256": "fd0c0ab2cf27c2ee29db9dcfd14d68cdc5991d7bbc76425802b963e06731f47b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-c75d68a8-10fe-4a24-a585-b6a33eb1a7db",
+      "inputSha256": "14296e84e44dc99739aeb16f0d3ae6edb81bad2b67010c18494f8f41d97dfcc1",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0/text",
+          "explanation": "EUR 2500 is the general threshold, not an unconditional maximum for the PC 124 derogation that replaces the preceding indent.",
+          "evidenceIds": [
+            "e4"
+          ],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The consolidated decree deletes article 26 section 1; successor article 30bis section 3/1 and article 34bis must be assessed for current conditions separately.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-92e4333acd28048dc16af88c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ab81a58ecbbef32588927c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c4f02a717c577e3790389c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08b87a9e9be09a817c70876d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e81f493b150b2b7a3791242",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f327d75a41e1d939a376f21",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Complete amendment and application chain for article 26, including the operative 2018 repeal footnote and successor provisions; original Gazette page layout not independently inspected. Historical version of article 34bis applicable to the 2007 decree.",
+        "Advisory duplicate search skipped one bucket; exhaustive semantic comparison with the consolidated-version records was not completed."
+      ],
+      "notes": "The 2007 text supports the declaration and EUR 2500 conditions and the PC 124 exception. The unconditional quantity label is misleading for the derogation. The successor article 30bis section 3/1 no longer states the same corresponding-quarter condition in that subsection and refers to article 34bis, whose current archived wording has changed.",
+      "attestation": {
+        "propositionSha256": "14296e84e44dc99739aeb16f0d3ae6edb81bad2b67010c18494f8f41d97dfcc1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-cead0189-3e18-4ae5-ab52-d993d91b6655",
+      "inputSha256": "53281e95383984d85ee7ccf84b55ffda54e6904f8de4425fff4ddebec01d1628",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The report is explanatory. Article 12 section 1 and article 33 define operative deadline triggers differently from the summary of a complete application.",
+          "evidenceIds": [
+            "e3"
+          ],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing/0/text",
+          "explanation": "The report's planned 2009 date is not evidence that the central platform became operational then. Article 32 depends on actual activation and quarter end.",
+          "evidenceIds": [
+            "e2"
+          ],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Separate application-decision timing from removal-decision/hearing timing and planned IT transition.",
+          "evidenceIds": [
+            "e7"
+          ],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f0966ae5a35d1dd467b49575",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85bfd24048374c8d682b2f56",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e43ff4a625d220bc8c8acab7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54d052ca5422b4329d96b204",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49959e7566ca8f49d9bbd226",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-95b9dd2baf6dec2ae331e522",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8587f78c7a21df03d57c618d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7fc5fdb7213aefb75d6d304",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-630755c4783a8d3868fec2d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c945e4f62eed0315ba621c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dba03f0b9261f6bf6a91d0f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9fd380ed861c0d32a677eb89",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a36e495a0a96c690df0e6ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-209820b78b043e864cdc7609",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ec1b005ec0dc766170b4a1c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Exact historical commencement and intervening amendments of the registration provisions; original Gazette page layout not independently inspected. Full original article 12 section 2 and operative platform activation evidence.",
+        "Advisory duplicate search skipped one bucket; exhaustive semantic comparison with the consolidated-version records was not completed."
+      ],
+      "notes": "The report describes a complete application and a planned 2009 IT start, while article 12 starts the period from platform submission and article 33 starts it from receipt during a conditional transition. The report alone does not establish a binding fixed start date or the operative hearing/debt regularisation rule.",
+      "attestation": {
+        "propositionSha256": "53281e95383984d85ee7ccf84b55ffda54e6904f8de4425fff4ddebec01d1628",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-d2c9c337-58e2-459b-ae8b-0a12ba663a68",
+      "inputSha256": "8490802e81dcba553c7d3fbae7c3361875f68c8f37d23b3b4a908a870a065df1",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Articles 32 and 33 remain printed but article 12 was repealed in 2012. Verify actual platform activation and applicable historical interval; do not infer a live direct-filing duty from retained text.",
+          "evidenceIds": [
+            "e2"
+          ],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Direct-filing obligation and decision-clock derogation are two separately triggered propositions in articles 32 and 33.",
+          "evidenceIds": [
+            "e4"
+          ],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-36eec66f7039f2e84b3645d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-630755c4783a8d3868fec2d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c945e4f62eed0315ba621c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1dfac0b7c655a82663d07e8d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-51f7cd8e1176127c7ea6cd78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-67125bb44052a12942a457f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a36e495a0a96c690df0e6ff",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Exact historical commencement and intervening amendments of the registration provisions; original Gazette page layout not independently inspected. Authoritative record of actual central platform activation and the historical article 3 version.",
+        "Advisory duplicate search skipped one bucket; exhaustive semantic comparison with the consolidated-version records was not completed."
+      ],
+      "notes": "The direct filing and receipt-based clock through the last day of the activation quarter are supported. The text remains reproduced in consolidation but derogates from a repealed registration regime. Actual activation and the exact expiry boundary have not been independently established.",
+      "attestation": {
+        "propositionSha256": "8490802e81dcba553c7d3fbae7c3361875f68c8f37d23b3b4a908a870a065df1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-dcdb6316-fba6-4206-8b72-2d640c025dd1",
+      "inputSha256": "7fafcb9efd4ad381f379f45efe7c5ca0684746bd0cdce6f42c0489c7e5899e79",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing/0/text",
+          "explanation": "Article 33 substitutes receipt of the direct application for platform filing during the activation-quarter transition. The operative timing field omits this qualification.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Article 12 is repealed effective 2012-09-01; its legal temporal validity needs explicit binding.",
+          "evidenceIds": [
+            "e5"
+          ],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3bd31164ffdf18a737e43981",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7fc5fdb7213aefb75d6d304",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3eba52dbdd6acbe6f65bf92f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a36e495a0a96c690df0e6ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c945e4f62eed0315ba621c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e4a5fb7d52c9ec2f51a35984",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Exact historical commencement and intervening amendments of the registration provisions; original Gazette page layout not independently inspected. Actual central platform activation date for the article 33 transition.",
+        "Advisory duplicate search skipped one bucket; exhaustive semantic comparison with the consolidated-version records was not completed."
+      ],
+      "notes": "The two-month platform-submission clock and reasoned one-month extension are supported, as is rejection for non-response under article 10 section 2. Article 33 switches the trigger to receipt during the transition; the old article was repealed.",
+      "attestation": {
+        "propositionSha256": "7fafcb9efd4ad381f379f45efe7c5ca0684746bd0cdce6f42c0489c7e5899e79",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-e2a08d06-704a-489c-a69a-eaa2c50a73ce",
+      "inputSha256": "a5b205964fd20a54851cceb21140e76450c4261831dd4e2d7c9037ff6e5d79a3",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0/text",
+          "explanation": "The report says debts count from EUR 70; original operative article 26 section 2 instead says no more than EUR 70 is not debt, and article 30bis section 3/1 retains that inclusive ceiling. Do not treat equality as debt solely from the report.",
+          "evidenceIds": [
+            "e9"
+          ],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/conditions/0/text",
+          "explanation": "The report's previous-month third-worker test cannot be carried forward: archived article 34bis uses end of the penultimate month and additional conditions. Bind the correct historical version.",
+          "evidenceIds": [
+            "e7"
+          ],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Report to the King is explanatory; use original article 26 and current successor article 30bis as operative sources.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-95b9dd2baf6dec2ae331e522",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8587f78c7a21df03d57c618d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-01fb4e9221323c1c0ea5c5c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-189afc8ccc76624d88bdc10b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ab81a58ecbbef32588927c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c4f02a717c577e3790389c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08b87a9e9be09a817c70876d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f651bd6c8bdf5b4baa2fc55",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e81f493b150b2b7a3791242",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f327d75a41e1d939a376f21",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Complete amendment and application chain for article 26, including the operative 2018 repeal footnote and successor provisions; original Gazette page layout not independently inspected. Applicable historical article 34bis version and complete current provision timeline.",
+        "Advisory duplicate search skipped one bucket; exhaustive semantic comparison with the consolidated-version records was not completed."
+      ],
+      "notes": "The report accurately mentions the EUR 2500 criterion and third-worker explanation, but the operative article 26 section 2 permits no more than EUR 70, so equality does not by itself establish debt. The archived amended article 34bis uses end of the penultimate month, not previous month, and contains different quarter conditions.",
+      "attestation": {
+        "propositionSha256": "a5b205964fd20a54851cceb21140e76450c4261831dd4e2d7c9037ff6e5d79a3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at a8c6291750d5e72197ebf51aed4d1faa63d8e26e",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at a8c6291750d5e72197ebf51aed4d1faa63d8e26e",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.3
+    }
+  ],
+  "notes": "Independent reassessment of the exact claimed digests. The blind bundle included prior rejection statements within proposition limitations; no blind PASS or formal approval is asserted. Historical text is distinguished from current legal force. Context omissions and skipped duplicate bucket are retained explicitly."
+}
