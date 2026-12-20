@@ -544,6 +544,70 @@ class ReadFailureIsolationTest(Fixture):
 
 
 class PublicationCheckpointTest(unittest.TestCase):
+    def test_merged_tree_reconciliation_distinguishes_exact_paths_divergence_and_unknown(self):
+        spec = importlib.util.spec_from_file_location(
+            "publication_health", HERE / "legal-factory-publication-health.py")
+        health = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(health)
+        store = mock.Mock()
+        main, merge, other = "a" * 40, "b" * 40, "c" * 40
+        path = "docs/legal-knowledge/review/results/example.json"
+        ids = [f"fr-{uuid.uuid4()}" for _ in range(5)]
+        publications = [{"publicationRequestId": rid, "state": "MERGED_PR_RECORDED",
+                         "mergedPullRequests": [i]} for i, rid in enumerate(ids)]
+        pulls = [{"number": i, "merge_commit_sha": commit}
+                 for i, commit in enumerate([merge, merge, merge, other, None])]
+        old, new = "100644 blob " + "d" * 40, "100644 blob " + "e" * 40
+        with mock.patch.object(health, "exact_git_read", return_value=f"{main}\n{merge}\n".encode()), \
+                mock.patch.object(health, "prepared_path_inventory",
+                                  side_effect=[(({path}, {path: old}), None),
+                                               (({path}, {path: new}), None),
+                                               (None, "PREPARED_OBJECT_UNAVAILABLE")]), \
+                mock.patch.object(health, "exact_tree_entries",
+                                  side_effect=[{path: old}, {path: old}, {path: old}]):
+            result = health.merged_tree_reconciliation(store, publications, pulls, main)
+        self.assertEqual([row["state"] for row in result["rows"]],
+                         ["PREPARED_PATHS_PRESENT_AT_MERGE_AND_MAIN",
+                          "PREPARED_PATHS_DIFFER_AT_MERGE", "PREPARED_OBJECT_UNAVAILABLE",
+                          "MERGE_NOT_IN_PINNED_MAIN", "MERGE_PROVENANCE_UNKNOWN"])
+        self.assertEqual(result["rows"][1]["mergeDifferencePaths"], [path])
+        with mock.patch.object(health, "exact_git_read", return_value=f"{main}\n{merge}\n".encode()), \
+                mock.patch.object(health, "prepared_path_inventory", return_value=(({path}, {path: old}), None)), \
+                mock.patch.object(health, "exact_tree_entries", side_effect=[{path: new}, {path: old}]):
+            result = health.merged_tree_reconciliation(store, publications[:1], pulls, main)
+        self.assertEqual(result["rows"][0]["state"], "PREPARED_PATHS_PRESENT_AT_MERGE_MAIN_DIVERGED")
+        self.assertEqual(result["rows"][0]["mainDifferencePaths"], [path])
+        with mock.patch.object(health, "exact_git_read", return_value=None):
+            result = health.merged_tree_reconciliation(store, publications[:1], pulls, main)
+        self.assertEqual(result["rows"][0]["state"], "MERGE_PROVENANCE_UNKNOWN")
+
+    def test_prepared_path_inventory_rejects_receipt_path_omission(self):
+        spec = importlib.util.spec_from_file_location(
+            "publication_health", HERE / "legal-factory-publication-health.py")
+        health = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(health)
+        rid, sid = f"fr-{uuid.uuid4()}", f"fr-{uuid.uuid4()}"
+        commit, base = "a" * 40, "b" * 40
+        path = "docs/legal-knowledge/review/results/example.json"
+        store = mock.Mock()
+        store.read.return_value = json.dumps({
+            "requestId": rid, "operation": "publish.prepare", "status": "OK",
+            "result": {"branch": remote.PUBLISH_PREFIX + rid, "commit": commit,
+                       "baseCommit": base, "changedFiles": [path]}}).encode()
+        row = {"publicationRequestId": rid, "preparedCommit": commit, "submissionRequestIds": [sid]}
+        metadata = (f"{commit}\n{base}\nPublished by the remote factory executor for request {rid}.\n"
+                    f"Submissions: {sid}\n").encode()
+        with mock.patch.object(health, "exact_git_read",
+                               side_effect=[metadata, (path + "\0unexpected.json\0").encode()]):
+            self.assertEqual(health.prepared_path_inventory(store, row),
+                             (None, "PREPARED_PATH_INVENTORY_MISMATCH"))
+        with mock.patch.object(health, "exact_git_read",
+                               side_effect=[metadata, (path + "\0").encode()]), \
+                mock.patch.object(health, "exact_tree_entries", return_value={path: "100644 blob " + "d" * 40}):
+            inventory, issue = health.prepared_path_inventory(store, row)
+        self.assertIsNone(issue)
+        self.assertEqual(inventory[0], {path})
+
     def test_reconciles_checkpoints_without_mutating_the_store(self):
         spec = importlib.util.spec_from_file_location(
             "publication_health", HERE / "legal-factory-publication-health.py")
@@ -2151,6 +2215,40 @@ class RequestValidationTest(Fixture):
         self.assertEqual(view["errorCodePreview"], ["FAILED_CHECK"])
         self.assertIn("required canonical fields", view["notice"])
 
+    def test_discarded_response_distinguishes_handler_race_from_admission_skip(self):
+        import contextlib
+        import io
+        for changed in (False, True):
+            with self.subTest(changed=changed):
+                loser, winner = self.runner(), self.runner()
+                body = self.request("packages.define", {"propositionIds": [pid(1)]})
+                competing = {**body, "parameters": {"propositionIds": [pid(2)]}} if changed else body
+                raw = json.dumps(body).encode()
+                name = body["requestId"] + ".json"
+                real_process = loser.process
+
+                def race(*args, **kwargs):
+                    result = real_process(*args, **kwargs)
+                    self.send(winner, competing)
+                    return result
+
+                out = io.StringIO()
+                with mock.patch.dict(os.environ, {"GITHUB_ACTIONS": "true"}), \
+                        contextlib.redirect_stderr(out), mock.patch.object(loser, "process", side_effect=race) as run:
+                    self.assertIsNone(loser.answer(raw, name, SESSION_A))
+                    self.assertIsNone(loser.answer(raw, name, SESSION_A))
+                    self.assertEqual(run.call_count, 1)
+                rows = [json.loads(line.split(": ", 1)[1]) for line in out.getvalue().splitlines()
+                        if line.startswith("Factory discarded response v1: ")]
+                self.assertEqual(len(rows), 1)
+                self.assertEqual(rows[0]["operation"], "packages.define")
+                self.assertTrue(rows[0]["handlerDispatched"])
+                self.assertEqual(rows[0]["sameRequestDigest"], not changed)
+                self.assertGreaterEqual(rows[0]["processSeconds"], 0)
+                self.assertNotIn(body["requestId"], out.getvalue())
+                self.assertEqual(loser.store.read(remote.response_path(body["requestId"])),
+                                 winner.store.read(remote.response_path(body["requestId"])))
+
     def test_request_is_answered_once(self):
         ex = self.runner()
         body = self.request("queue.build", {})
@@ -3077,11 +3175,28 @@ class AssessmentTest(Fixture):
                 remote.check_reconciliation_publication(ex, omitted, [], published["requestId"])
         with remote.Worktree(ex, published["result"]["commit"]) as exact:
             remote.check_reconciliation_publication(ex, exact, [], published["requestId"])
-            self.assertEqual(hr.report(exact, queue.snapshot(exact), "2026-12-12")["counts"]
-                             ["unresolvedHistoryReconciliations"], 0)
-            report = hr.report(exact, queue.snapshot(exact), "2026-12-12", lambda p, r: True)
+            snap = queue.snapshot(exact)
+            offline = hr.report(exact, snap, "2026-12-12")
+            self.assertFalse(offline["publicationAuthenticationPerformed"])
+            self.assertEqual(offline["counts"]["unresolvedHistoryReconciliations"], 0)
+            self.assertEqual(offline["counts"]["reconciliationAuthenticationNotPerformedRecords"], 1)
+            self.assertEqual(offline["counts"]["reconciliationAuthenticationFailedRecords"], 0)
+            refused = hr.report(exact, snap, "2026-12-12", lambda p, r: False)
+            self.assertTrue(refused["publicationAuthenticationPerformed"])
+            self.assertEqual(refused["counts"]["reconciliationAuthenticationNotPerformedRecords"], 0)
+            self.assertEqual(refused["counts"]["reconciliationAuthenticationFailedRecords"], 1)
+            self.assertEqual(refused["counts"]["authenticatedReconciliationRecords"], 0)
+            report = hr.report(exact, snap, "2026-12-12", lambda p, r: True)
+            self.assertEqual(report["counts"]["authenticatedReconciliationRecords"], 1)
+            self.assertEqual(report["counts"]["authenticatedCurrentReconciliationRecords"], 1)
+            self.assertEqual(report["counts"]["authenticatedNoncurrentReconciliationRecords"], 0)
             self.assertEqual(report["counts"]["unresolvedHistoryReconciliations"], 1)
             self.assertEqual(report["counts"]["verifiedHistoryReconciliations"], 0)
+            noncurrent = hr.report(exact, snap, "2026-12-11", lambda p, r: True)
+            self.assertEqual(noncurrent["counts"]["authenticatedReconciliationRecords"], 1)
+            self.assertEqual(noncurrent["counts"]["authenticatedNoncurrentReconciliationRecords"], 1)
+            self.assertEqual(noncurrent["counts"]["authenticatedCurrentReconciliationRecords"], 0)
+            self.assertEqual(noncurrent["counts"]["unresolvedHistoryReconciliations"], 0)
             (exact / path).unlink()
             with self.assertRaises(remote.Refusal):
                 remote.check_reconciliation_publication(ex, exact, [], published["requestId"])
@@ -4072,6 +4187,55 @@ class BatchedPersistenceTest(Fixture):
         self.assertEqual(len(sleeps), 11)
         self.assertLessEqual(sum(sleeps), 24.000001)
         self.assertFalse(self.runner().store.exists("responses/absent.json"))
+
+    def test_persistence_measurement_counts_clean_push_and_existing_path(self):
+        import contextlib
+        import io
+        from legalfactory.remotestore import AlreadyExists
+        store = self.runner().store
+        out = io.StringIO()
+        path = "responses/private-measurement.json"
+        with mock.patch.dict(os.environ, {"GITHUB_ACTIONS": "true"}), contextlib.redirect_stderr(out):
+            store.write({path: b"original"}, "private message")
+            with self.assertRaises(AlreadyExists):
+                store.write({path: b"replacement"}, "private retry")
+        rows = [json.loads(line.split(": ", 1)[1]) for line in out.getvalue().splitlines()
+                if line.startswith("Factory response persistence v1: ")]
+        self.assertEqual([(r["outcome"], r["pushAttempts"], r["casRejections"]) for r in rows],
+                         [("stored", 1, 0), ("already_exists", 0, 0)])
+        self.assertNotIn("private", out.getvalue())
+        self.assertEqual(self.runner().store.read(path), b"original")
+
+    def test_persistence_measurement_counts_cas_and_pre_push_interruptions(self):
+        import contextlib
+        import io
+        store = self.runner().store
+        real_git = store.git
+        pushes = []
+
+        def contend(*args, **kwargs):
+            if args[0] == "push":
+                pushes.append(args)
+                if len(pushes) == 1:
+                    return subprocess.CompletedProcess(args, 1, b"", b"fetch first")
+            return real_git(*args, **kwargs)
+
+        def guard():
+            raise claims.LedgerError("private fence interruption")
+
+        out = io.StringIO()
+        with mock.patch.dict(os.environ, {"GITHUB_ACTIONS": "true"}), contextlib.redirect_stderr(out), \
+                mock.patch.object(store, "git", side_effect=contend):
+            store.write({"responses/recovered-measurement.json": b"{}"}, "recover")
+            with self.assertRaisesRegex(claims.LedgerError, "private fence"):
+                store.write({"responses/guard-measurement.json": b"{}"}, "guard", before_push=guard)
+        rows = [json.loads(line.split(": ", 1)[1]) for line in out.getvalue().splitlines()
+                if line.startswith("Factory response persistence v1: ")]
+        self.assertEqual([(r["outcome"], r["classification"], r["pushAttempts"], r["casRejections"])
+                          for r in rows],
+                         [("recovered", "CAS_REJECTED", 2, 1), ("interrupted", "PRE_PUSH_GUARD", 0, 0)])
+        self.assertNotIn("private", out.getvalue())
+        self.assertFalse(self.runner().store.exists("responses/guard-measurement.json"))
 
     def test_persistent_remote_rejection_does_not_consume_cas_budget(self):
         import contextlib
