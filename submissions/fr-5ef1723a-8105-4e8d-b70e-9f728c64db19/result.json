@@ -1,0 +1,709 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ab6382d4a3ca8860a33b056d",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "gpt62-lr7c-20261220-1723"
+  },
+  "baseCommit": "a8c6291750d5e72197ebf51aed4d1faa63d8e26e",
+  "startedAt": "2026-12-20T17:10:18Z",
+  "completedAt": "2026-12-20T17:29:00Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "rsz-withholding-faq-invoice",
+      "sourceSha256": "57a933b6954ad21f90af04d3c4764f614362582b4efd25f5b1df9b8191696849"
+    },
+    {
+      "sourceId": "recovery-code-art-55",
+      "sourceSha256": "0f2f2fbf2e98db7d903436ef4e5849989d47999920f7100bf188fab76444cd2c"
+    },
+    {
+      "sourceId": "social-security-act-1969",
+      "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882"
+    },
+    {
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890"
+    },
+    {
+      "sourceId": "chamber-55-3697-010",
+      "sourceSha256": "04dcc11dc5f87dde79f71656534951ca71231b200440b4f3130ea18f84bd4e0e"
+    },
+    {
+      "sourceId": "subcontracting-act-2024-05-15",
+      "sourceSha256": "3d7bc49c2139337b797768f0f484a16b8b9e8c343a394701951322d364d4968e"
+    },
+    {
+      "sourceId": "royal-decree-2007-12-27",
+      "sourceSha256": "f508aeb8c8683db04a46db78325f9caf20b9f72bf819d1c1b0432ece3521933b"
+    },
+    {
+      "sourceId": "royal-decree-2019-12-20",
+      "sourceSha256": "82cbac863b2837f7bb48e86c6155195705540cf0d48e66036bd0fc724d3807e7"
+    },
+    {
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801"
+    },
+    {
+      "sourceId": "vat-royal-decree-1-art-20",
+      "sourceSha256": "e1668521e59c8259501dfd5af640276c7b558e23dfe0140efc26befce5f1659a"
+    },
+    {
+      "sourceId": "recovery-code-art-53",
+      "sourceSha256": "205413ccbf5ffa3f430e625ecd49428213dab3e2d1d78cb10e0e9ebad1ec1e20"
+    }
+  ],
+  "assigned": [
+    "lk-3a795633-5e0a-42de-84ba-1a78e882d91f",
+    "lk-5ecbc2c1-e122-4669-ac15-610ec208a24b",
+    "lk-738f76c4-b502-4347-bb4b-97fb92416140",
+    "lk-7abe16ad-12d3-4320-8957-8c57b8fde550",
+    "lk-7b342a47-cede-4eee-9ed6-192d9a8ea936",
+    "lk-9baf03d0-2562-420c-ad8c-7975094cdec9",
+    "lk-d7ba004e-0551-4aee-8c3c-6115901cfb4c",
+    "lk-df8ac719-5e87-4d95-aaa0-a832c2c29d7a",
+    "lk-e77c778a-4a46-495b-9a25-6b4567d86d1e",
+    "lk-f7956d6b-7d00-445e-8ab8-c5feb7f447eb"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-3a795633-5e0a-42de-84ba-1a78e882d91f",
+      "inputSha256": "09c1a4a0457bb9a98b6a57572b35a369678a1637b66588bddb390fad02b0dc5b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "The statement that twenty days is only guidance is contradicted by Article 5 of the Royal Decree of 20 December 2019, which explicitly sets twenty days following issue by the competent receiver. Article 55 sections 1-3 and 5 govern the payment base, debt cap and invitation.",
+          "proposedCorrection": "Bind the operative Article 5 passage, correct the authority and separate the statutory threshold and payment base from conflicting FAQ wording.",
+          "evidenceIds": [
+            "e2",
+            "e5",
+            "e6",
+            "e7",
+            "e11"
+          ],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-15bee4ef2a912785b70b9baa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-950a1d0cbbf0d17303d83c3b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07125259ff11e2a43ec71a65",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb3b7b39b51fa15c5cb201df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2bba2ae34f1f7d38f95a79c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09cd636441a49a7fcd17daae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0092b24d6492a5a0f04cfbbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0efd8e5d3aecc5d521db4e14",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca666b97bb201a4a20e8cb9b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3facccfc250e8073957717a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dbdfa269947dca0a504f4077",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e32324d6420a081a27645cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-832fa2b5680f41fcc33433a2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Complete current amendment and implementing-instrument chain for Recovery Code articles 53-59 and VAT threshold interpretation."
+      ],
+      "dependencyDigests": {},
+      "notes": "The invitation, debt cap and 15 percent statutory base are supported; the 20-day authority classification is wrong. The rule combines invitation, fallback, certificate validity and amount calculation. No corpus-wide semantic comparison performed; cross-referenced fiscal certificate propositions need reconciliation. Earlier conclusions are mentioned in retained proposition limitations; no claim of blindness or unqualified PASS."
+    },
+    {
+      "propositionId": "lk-5ecbc2c1-e122-4669-ac15-610ec208a24b",
+      "inputSha256": "f5d91e9ecfb8f9530d58100f73ad59ef9937666b32f25f887222a716c4bb9828",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations/2",
+          "explanation": "Article 203 of the Act of 15 May 2024 confirms the three retention triggers, but Article 204 allows commencement before the 1 January 2027 backstop. The consolidation alone does not establish whether the provision is already applicable on 20 December 2026.",
+          "proposedCorrection": "Bind Article 203 and Article 204, verify any commencement decree, and reconcile the same rule recorded in lk-e77c778a-4a46-495b-9a25-6b4567d86d1e.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-607c26f11d8a3271ab153e8c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-932230bae82cddc3a1f7442d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af1069c8c6ad47cdba6ebd46",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c5f937d295b9ef02b8dfd34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d116f1cb6561a70e0193a9f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic commencement instrument under Article 204, if issued; current amendment history."
+      ],
+      "dependencyDigests": {},
+      "notes": "Three-year cap and alternative triggers match the enacted wording. Future-law designation is not verified for the assessment date; processing purpose and retention should be separated. Substantial overlap with lk-e77c778a-4a46-495b-9a25-6b4567d86d1e; no canonical record selected without a dependency-bound comparison. Earlier conclusions are mentioned in retained proposition limitations; no claim of blindness or unqualified PASS."
+    },
+    {
+      "propositionId": "lk-738f76c4-b502-4347-bb4b-97fb92416140",
+      "inputSha256": "cf6170a469142662defcf13a96975b142b4781c96e25a3194af4edc44350e74e",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Report and preamble substantiate an intended temporary suspension, not the actual operative suspension or its duration; the French report uses abrogation and Dutch uses opschorting. The broader report supports the intended temporary character.",
+          "proposedCorrection": "Retain as historical explanatory context only; bind the adopted programme law and actual effective/lifting provisions before asserting legal dates.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6"
+          ],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8587f78c7a21df03d57c618d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01fb4e9221323c1c0ea5c5c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-189afc8ccc76624d88bdc10b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-599b4848b7d9479eb122ba17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-519e4e20a2e6315a9192637c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c7f16d32d3806bef7ad35ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bfdb6a02625dc0f8e2a21399",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf73224791fa23401e836c4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aae736c5d95667989f3d3104",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d988675a2a09a95dca765643",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72074cc781ccf3d378c7f784",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Adopted legislation implementing and ending the planned fiscal suspension; original bilingual page layout not independently inspected."
+      ],
+      "dependencyDigests": {},
+      "notes": "A planned suspension and reasons are documented, but explanatory language cannot establish operative legal effect. Historical narrative and operative implementing provisions need distinct records. No corpus-wide duplicate or overlap verification. Earlier conclusions are mentioned in retained proposition limitations; no claim of blindness or unqualified PASS."
+    },
+    {
+      "propositionId": "lk-7abe16ad-12d3-4320-8957-8c57b8fde550",
+      "inputSha256": "941cff8787c4f53fd856d01328fb4e5c63639d406b7cbc522bbb8ee0a642766d",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The original Article 3 section 2 identifies registration commissions; the consolidated Article 3 is a different meat-sector rule restored from 22 December 2015. The old application route must not be surfaced as a current obligation.",
+          "proposedCorrection": "Make the historical validity interval and abolition explicit and bind the actual repealing instrument; verify Article 2 section 5 and the application through the enterprise counter in Article 3 section 1.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1970196a4b92568123f0d381",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4b412cdf72881d38420fedd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba125c8a346a8813a4c243da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e7b6fdc69fb80c7804dd495",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Full Article 2 section 5 and authentic 2012 repeal chain; original Gazette page layout."
+      ],
+      "dependencyDigests": {},
+      "notes": "Original domicile/seat/establishment allocation is supported, including central commission reference, but not every predicate of Article 2 section 5 or the exact historical end date. No canonical comparison with consolidated historical registration records. Earlier conclusions are mentioned in retained proposition limitations; no claim of blindness or unqualified PASS."
+    },
+    {
+      "propositionId": "lk-7b342a47-cede-4eee-9ed6-192d9a8ea936",
+      "inputSha256": "80845479be9d32b3a2c5ae633facfda713235d65fd66fbad2f1c39550dfb106a",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "A 2023 committee member's end-2025 operational expectation is not a commencement rule. Article 15/1 section 8 notes entry into force on 1 July 2024; sections 4 and 6 tie withholding to listing at payment after notice and fifteen days without settlement or plan.",
+          "proposedCorrection": "Keep the statement as historical parliamentary context; distinguish statutory commencement, database listing and operational communications. Do not assign a binding end-2025 or October 2026 date without the applicable instrument.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a62ff239e6c55974866a86b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75436baed82338201ac0123a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13c703deb02a8b788fd7a325",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-639eca220ece6a8bcc570024",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-448779aab39c9265d543089e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2038e2e8972b70182d315992",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d1fd1bc5f33efbce48d7361d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b318df032fa7a5a808cf9e5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-128cadafd96d426933a3f9ca",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Any distinct operational commencement instrument, if one exists; complete current implementing chain."
+      ],
+      "dependencyDigests": {},
+      "notes": "Both speakers' attributed statements are confirmed, but a date expectation and revenue forecast are distinct nonbinding statements. Neither establishes a current obligation. No corpus-wide semantic comparison. Earlier conclusions are mentioned in retained proposition limitations; no claim of blindness or unqualified PASS."
+    },
+    {
+      "propositionId": "lk-9baf03d0-2562-420c-ad8c-7975094cdec9",
+      "inputSha256": "03a4c5a976f4e5e25c8705cef0506b45ae854061ca2ac9f568bdac875f11a7da",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Original Article 1 indeed cross-referred to VAT Royal Decree No. 1 Article 20 section 2. Consolidated Article 1 instead covers security services from the 2013 amendment; current Article 53 and Article 30bis include additional ready-mix concrete and exclusions. Article 38 also derogated from the historical scope for declarations.",
+          "proposedCorrection": "Record the historical version and exact effective interval, separate current statutory scope, and do not infer that the old Article 1 definition remains applicable.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bfdb6a02625dc0f8e2a21399",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf73224791fa23401e836c4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d90a79dc6ea6073883c4dc6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e66fe06fdaeab2b70c6c0a6d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-589fa99b71948c71da8ea551",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e32324d6420a081a27645cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e912ae67d2080c9e4ec2ce1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-832fa2b5680f41fcc33433a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5389eafb9fed0852c2824c93",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Full historical amendment chain and original Gazette layout; complete current statutory exclusions."
+      ],
+      "dependencyDigests": {},
+      "notes": "Historical definition is textually supported, but not sufficient to determine the current scope or every historical exception. Possible parallel consolidated record; no canonical selection. Earlier conclusions are mentioned in retained proposition limitations; no claim of blindness or unqualified PASS."
+    },
+    {
+      "propositionId": "lk-d7ba004e-0551-4aee-8c3c-6115901cfb4c",
+      "inputSha256": "8e9f88380c69cf8c52ff0ae934caa76ac0aac8bca2c652662a41299d8c4acb10",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "Article 38 expressly limited the PC 124 activities derogation to 1 January 2008 through 31 May 2009, confirmed by consolidated Article 38. It is spent, not a current scope rule.",
+          "proposedCorrection": "Bind the original and consolidated text as a historical validity interval, retain historical-only retrieval and verify the current separate declaration rule before any successor mapping.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "resolution": "BOUNDED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3c85a0304bc33e64fc0911be",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5389eafb9fed0852c2824c93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78f66be892dbd91170cfacaf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7c80fe78423304a83701d7e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b10b1b65eda8deb8a7c67144",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Original Gazette visual page and full current successor chain not independently verified."
+      ],
+      "dependencyDigests": {},
+      "notes": "Both versions support the explicit period and PC 124 scope. This is historical context; no current application or successor approval follows. Potential historical consolidated overlap; no canonical selection. Earlier conclusions are mentioned in retained proposition limitations; no claim of blindness or unqualified PASS."
+    },
+    {
+      "propositionId": "lk-df8ac719-5e87-4d95-aaa0-a832c2c29d7a",
+      "inputSha256": "f7d5fc999f5b0ad52c966290dd2b804bb1c1862e47be5494eed4b07b63ccb11d",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "Original and consolidated Article 39 confirm the catch-up obligation for written contracts dated before 1 June 2009, not declarable under Article 38, where works were not finished before 1 October 2009, with information due before 1 August 2009. The deadline is spent.",
+          "proposedCorrection": "Keep the historical deadline and the three conditions, bind consolidated Article 39, and distinguish Article 30/31 information and exemption rules.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "resolution": "BOUNDED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5389eafb9fed0852c2824c93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78f66be892dbd91170cfacaf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9674497521a564b369e80853",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b10b1b65eda8deb8a7c67144",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d00096320c87b5e785840f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2700ad5265b9272c50cc0d99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36eec66f7039f2e84b3645d6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Original Gazette visual page and complete current successor chain not independently verified."
+      ],
+      "dependencyDigests": {},
+      "notes": "The deadline and boundary conditions match both texts. Article 30/31 content and scope must not be inferred to apply currently from the transitional text. No canonical selection after comparison of historical record variants. Earlier conclusions are mentioned in retained proposition limitations; no claim of blindness or unqualified PASS."
+    },
+    {
+      "propositionId": "lk-e77c778a-4a46-495b-9a25-6b4567d86d1e",
+      "inputSha256": "a36c50693864f40859b961391c9194bc3299f651663400baa4442c4629be2394",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing/1",
+          "explanation": "Article 203 and 204 establish the three-year retention rule and a latest commencement of 1 January 2027; an earlier date is possible. No commencement decree has been verified for 20 December 2026.",
+          "proposedCorrection": "Preserve the commencement condition, verify the implementing decree and reconcile the substantially overlapping Article 30bis section 7/1 proposition lk-5ecbc2c1-e122-4669-ac15-610ec208a24b.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e3ddb0a734da9870ca4be8e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c5f937d295b9ef02b8dfd34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d116f1cb6561a70e0193a9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-10b21b47cc5244507bb995d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-932230bae82cddc3a1f7442d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Article 204 commencement instrument, if issued, and current amendment history."
+      ],
+      "dependencyDigests": {},
+      "notes": "The enacted wording supports the cap and three alternative triggers, but its current force is not established. The duty concerns RSZ, not Flie's own retention. Substantial overlap with lk-5ecbc2c1-e122-4669-ac15-610ec208a24b; canonical selection deferred. Earlier conclusions are mentioned in retained proposition limitations; no claim of blindness or unqualified PASS."
+    },
+    {
+      "propositionId": "lk-f7956d6b-7d00-445e-8ab8-c5feb7f447eb",
+      "inputSha256": "bd73be210bcb0330c4714c56263673308c32e4da45528d3dd47f4ebcc012151e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The report's general EUR 25000 threshold is materially misleading as an obligation: original operative Article 31 exempts only contractors not using a subcontractor when entrusted works total less than EUR 25000 excluding VAT. Consolidated Article 31 changed thresholds on 1 January 2014.",
+          "proposedCorrection": "Replace the unqualified threshold with the original operative exemption including no subcontractor and VAT exclusion; distinguish later EUR 30000 and EUR 5000 thresholds and scope exclusions. Separate explanatory material from operative requirements.",
+          "evidenceIds": [
+            "e2",
+            "e6",
+            "e13",
+            "e14"
+          ],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-01fb4e9221323c1c0ea5c5c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-189afc8ccc76624d88bdc10b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-599b4848b7d9479eb122ba17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aae736c5d95667989f3d3104",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c85a0304bc33e64fc0911be",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5389eafb9fed0852c2824c93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78f66be892dbd91170cfacaf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36eec66f7039f2e84b3645d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2846003fe10ab52a8ea7e457",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d00096320c87b5e785840f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2700ad5265b9272c50cc0d99",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full current Article 30bis scope/derogations, actual commencement history and original Gazette page layout."
+      ],
+      "dependencyDigests": {},
+      "notes": "The report confirms its own wording, but original operative Article 31 contradicts the unconditional threshold; later consolidated Article 31 changes it. Historical and current rules must not be conflated. Possible overlap with operative declaration propositions; no canonical selection. Earlier conclusions are mentioned in retained proposition limitations; no claim of blindness or unqualified PASS."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at a8c6291750d5e72197ebf51aed4d1faa63d8e26e",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 8.6
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at a8c6291750d5e72197ebf51aed4d1faa63d8e26e",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 3.5
+    }
+  ],
+  "notes": "Independent LR7-C reassessment of exact claimed digests. Source and graph checks are deterministic, not semantic approval. No PASS or automatic restoration is asserted; evidence and temporal limitations remain open."
+}
