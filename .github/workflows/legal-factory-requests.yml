@@ -2,8 +2,8 @@
 #
 # An AI session commits JSON request files to its own branch legal-factory/requests/<sessionId>; this workflow answers
 # them with the factory's deterministic Python tooling and stores responses on legal-factory/responses. It never calls
-# a model and uses no secret: the workflow token pushes only legal-factory/claims, legal-factory/responses and
-# legal-factory/publish/* branches (main is protected by its ruleset). The executed code and the corpus are main's;
+# a model and uses no secret: the workflow token writes claims, responses, publications and trusted main refreshes
+# of active request branches when repository policy permits (main stays protected). Executed code and corpus are main's;
 # a request branch contributes request files only, read as data, and is refused if it changes anything else. GitHub
 # takes a push-triggered workflow's definition from the pushed commit, so this file's guarantees hold only while a
 # ruleset stops request branches from changing .github/ (owner action in ADR 0060).
@@ -362,6 +362,33 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python3 scripts/legal-factory-bulk-wake.py dispatch
+
+  refresh-request-workflows:
+    name: Refresh active Factory request workflows
+    # Main-only maintenance, never holds either writer slot. Request content
+    # and history are preserved exactly; repository rules remain authoritative.
+    if: >-
+      github.ref == 'refs/heads/main' && vars.FLIE_FACTORY_REQUEST_REFRESH_ENABLED != 'false' &&
+      (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'recovery'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    continue-on-error: true
+    concurrency:
+      group: legal-factory-request-workflow-refresh
+      cancel-in-progress: false
+    permissions:
+      contents: write
+    steps:
+      - name: Check out trusted main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
+          sparse-checkout: scripts
+      - name: Refresh active clean request branches
+        env:
+          MAIN_BRANCH: ${{ github.event.repository.default_branch }}
+        run: python3 scripts/legal-factory-refresh-requests.py --main "$MAIN_BRANCH" --apply
 
   recover-read-only:
     name: Recover unanswered read-only legal factory requests
