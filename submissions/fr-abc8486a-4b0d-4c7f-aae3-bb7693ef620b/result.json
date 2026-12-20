@@ -1,0 +1,915 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-643434eeb459ca9516a93c19",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-20261220-1724-c9e8"
+  },
+  "baseCommit": "6e7eb119c4a9a06009b28eb0cc5fe7e505185c35",
+  "startedAt": "2026-12-20T20:27:10Z",
+  "completedAt": "2026-12-20T20:47:17Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarebo-2007",
+      "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad"
+    },
+    {
+      "sourceId": "flemish-soil-decree-2006",
+      "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc"
+    },
+    {
+      "sourceId": "flemish-environment-technical-amending-decree-2026-10-16",
+      "sourceSha256": "8116c7de8d0bc6f71ce7c1b3c91f00b5ccc51cca805234c4d0710c9b6b66f5fd"
+    }
+  ],
+  "assigned": [
+    "lk-45aa47c3-86de-4877-b4cf-4cc3ce57ad33",
+    "lk-48235cfe-0cfa-4ec2-9f3a-1ff48d43ab1a",
+    "lk-4879bc58-d4e9-4435-8dd7-cfd2b61a326c",
+    "lk-53d95109-e1f9-47c7-9287-96e750bf046d",
+    "lk-554d663e-8b4d-455a-8365-baf03cd53cee",
+    "lk-67e8b248-af6d-44b7-a66d-d4cd3a1a3926",
+    "lk-7016b71a-2f4a-42a2-af92-000000000110",
+    "lk-7016b71a-2f4a-42a2-af92-000000000111",
+    "lk-7016b71a-2f4a-42a2-af92-000000000112",
+    "lk-706711d3-e828-4e53-9730-a88642876483"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-45aa47c3-86de-4877-b4cf-4cc3ce57ad33",
+      "inputSha256": "e0d2ad74330dc3bb3affa78ec8243cc1d8944b25665b732eab7be5db12beedb6",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Article 159 limits chapter scope to use as soil, structural soil use and form-stable products. Preserve that boundary and distinguish the intentional mixing prohibition from general quality thresholds.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The 2019 archived article version does not alone establish current temporal applicability.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "missingSource": "Authoritative amendment chain, operative Bodemdecreet provisions and Annex V version; complete applicability to intended use and material type."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f80ce151c8ea2359416d4352",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66cf8286c6f6643e76f6267d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e3a53afd7249bb400305329b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38c41a327578e6313432f5fb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authoritative amendment chain, operative Bodemdecreet provisions and Annex V version; complete applicability to intended use and material type.",
+        "Advisory duplicate search skipped one bucket; exhaustive semantic uniqueness not established."
+      ],
+      "notes": "The quoted prohibition expressly requires mixing batches of excavated soil of different environmental quality during or after excavation with the specific intent to lower concentrations to qualify for an otherwise forbidden use. It does not prohibit all mixing. Article 159 limits the chapter to three soil-material applications; article 161 addresses Annex V thresholds.",
+      "attestation": {
+        "propositionSha256": "e0d2ad74330dc3bb3affa78ec8243cc1d8944b25665b732eab7be5db12beedb6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-48235cfe-0cfa-4ec2-9f3a-1ff48d43ab1a",
+      "inputSha256": "4101ed5e10fb64068efc7e53e19ee010726e66b1abf0da284be7569890e3c5b2",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Expressly confine the exception to the transport-notification requirement of art. 173/1 section 1; the independent technical-report, declaration and quantity-report duties are not established as waived.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current operative version and related transport provisions require authoritative temporal verification.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "missingSource": "Current authoritative versions of arts. 173/1, 190 and 200; interaction with separate post-works quantity report and other reporting obligations."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8aa9def2dcd80669b66cd5f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-295fd8943f03fcd11670796f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dcf381ee159f8c2e0a5c57d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c291e6e0fa839e4a512a9b43",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fcd344d321691957008896b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5e98eef7c06a9d9ab5010b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38c41a327578e6313432f5fb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48c01337e07fd6fc22e13b6d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25f01f101b82cc522e5f68f3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Current authoritative versions of arts. 173/1, 190 and 200; interaction with separate post-works quantity report and other reporting obligations.",
+        "Advisory duplicate search skipped one bucket; exhaustive semantic uniqueness not established."
+      ],
+      "notes": "Article 173/1 section 2 expressly uses less than 3.5 tonnes maximum authorised mass, including vehicle combinations. Section 1 identifies two notification procedures (art. 190(2) and art. 200); section 3 gives alternative mutual-agreement forms. The derogation is from the notification under section 1, not a blanket exemption from technical reports, permits or all traceability duties.",
+      "attestation": {
+        "propositionSha256": "4101ed5e10fb64068efc7e53e19ee010726e66b1abf0da284be7569890e3c5b2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-4879bc58-d4e9-4435-8dd7-cfd2b61a326c",
+      "inputSha256": "1e697d6705ec98f17873f688b1f3af85146aa7135fdbd0c2ce893f2ca02b92a1",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing/0/text",
+          "explanation": "The cited version ended 5 December 2026. The successor from 6 December retains the ordinary date but adds a discretionary deferral. Keep historical and current versions separate.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/timing/0/text",
+          "explanation": "Current art. 140 permits the Flemish Government to defer payment until 31 December of the year accumulated reserves are proven below the maximum fixed under art. 137 third paragraph. Proof is governed by paragraph 3.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6f5f2f80d05cd0e2005b106f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f20b21dea9a08b99e90694a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b651ae05f059a743c466d68",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-529dfc6fc5716972f44ea88e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-77372ba574e2e1a8ece0ed56",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-045fe57661a60ca50b4c3485",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3cd5f72d03d7763127461e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-81d62e577ed243d5f0959153",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1dcc6a7498e57c4cd9aaf0db",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic publication and commencement chain, art. 137 third paragraph reserve maximum and art. 129(6) evidence requirements; successor record semantic comparison.",
+        "Advisory duplicate search skipped one bucket; exhaustive semantic uniqueness not established."
+      ],
+      "notes": "Archived version 1106197 ends 5 December 2026. Version 1553781 starts 6 December and preserves the 31 December default, adding a discretionary reserve-based deferral. Article 25 of the amending decree expressly adds the second and third paragraphs: payment by 31 December of the year when reserves are demonstrated below the maximum fixed for that subsidy year; proof is art. 129(6) documents or equivalent auditor-attested documents. No unconditional present deadline can be inferred.",
+      "attestation": {
+        "propositionSha256": "1e697d6705ec98f17873f688b1f3af85146aa7135fdbd0c2ce893f2ca02b92a1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-53d95109-e1f9-47c7-9287-96e750bf046d",
+      "inputSha256": "6a614ee61ba3c6e19619699f53aaa259bd82932312b7413c0d7e7d0ebfbf3dcc",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Section 2 explicitly imposes the deadline determined by OVAM for documents and information under section 1. Capture it rather than implying an unlimited or fixed response period.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The record combines the directors/staff information duty and the authority's separate investigation/document powers; distinguish these legal predicates and regulated actors.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Historical wording has not been fully verified against current statute and amendments.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "missingSource": "Full Bodemdecreet arts. 96 and 97, operative versions, and recognition scope; independent current amendment verification."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d90202769edaa939dbd1c1a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab35b416214ad9db68ca4d0c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44f6ff320a4bdfcfda93b296",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79a70d33c33fd32dcb954ac4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-19bbe353cad48f89cf244c05",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f1a67f4fc60d69e5aa39048f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full Bodemdecreet arts. 96 and 97, operative versions, and recognition scope; independent current amendment verification.",
+        "Advisory duplicate search skipped one bucket; exhaustive semantic uniqueness not established."
+      ],
+      "notes": "Section 1 supplies OVAM investigation and information powers and the directors/staff duty; section 2 requires documents and information within the period OVAM specifies. Section 3 concerns separate audit at the organisation's expense; section 4 concerns annual programme review; section 5 verification. The obligation concerns a recognised remediation organisation, not a general construction business.",
+      "attestation": {
+        "propositionSha256": "6a614ee61ba3c6e19619699f53aaa259bd82932312b7413c0d7e7d0ebfbf3dcc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-554d663e-8b4d-455a-8365-baf03cd53cee",
+      "inputSha256": "91795cad2cf4ad332e5d3757f34cda709841cf8647e439623db5d4871801c64a",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0/text",
+          "explanation": "The condition referring to already-reported transport could be read as automatically excluding exempt small-vehicle transport. The text of article 200 paragraph 2 does not expressly make that conclusion; resolve or explicitly bound the trigger.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The 2025 archived article and prior versions are not a complete current-law verification.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "missingSource": "Authoritative amendment chain and any interpretive or implementing basis resolving the interaction of sections 2-3 with the after-works report; dependency record and full statutory context."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1dcc6a7498e57c4cd9aaf0db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25f01f101b82cc522e5f68f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-063c3a200428a00c97dc32d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48c01337e07fd6fc22e13b6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8aa9def2dcd80669b66cd5f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-295fd8943f03fcd11670796f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d72bfa64d923795dc21819e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e3e00eb355a6fcd537cf0338",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a37bd0d900424041353bf417",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f80ce151c8ea2359416d4352",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66cf8286c6f6643e76f6267d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6fb322968c4e242d4c43e1da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c291e6e0fa839e4a512a9b43",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fcd344d321691957008896b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5e98eef7c06a9d9ab5010b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38c41a327578e6313432f5fb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authoritative amendment chain and any interpretive or implementing basis resolving the interaction of sections 2-3 with the after-works report; dependency record and full statutory context.",
+        "Advisory duplicate search skipped one bucket; exhaustive semantic uniqueness not established."
+      ],
+      "notes": "The second paragraph requires the works contractor to notify delivered quantity after the works. The first paragraph is a distinct pre-transport notice. Article 173/1 section 2 waives transport notification under section 1; it does not explicitly mention the after-works report. Section 3 permits agreement for specified regular removal. Article 173 defines the no-technical-report regime including aggregate-volume override. The record correctly preserves the unresolved exception interaction.",
+      "attestation": {
+        "propositionSha256": "91795cad2cf4ad332e5d3757f34cda709841cf8647e439623db5d4871801c64a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {
+        "lk-706711d3-e828-4e53-9730-a88642876483": "faadd40d3606390895a5b8486f92368a07bbb505475f0a8a69e38734502a0499"
+      }
+    },
+    {
+      "propositionId": "lk-67e8b248-af6d-44b7-a66d-d4cd3a1a3926",
+      "inputSha256": "72a362b67c6fc85116b415ff57f03dfa97937c607790583a7a1e76e56dccad1a",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Add the pre-notification request trigger and mandatory consultation of the remediator and designated authorities from parent art. 47ter(2); identify the VECM and art. 83/84 consultees rather than assigning a generic consultation duty.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The archived version begins 1 December 2025, but authentic wording and the current cross-reference chain remain unverified.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "missingSource": "Authentic punctuation of article 78/1, current environmental-permit art. 37 authorities, DABM impact-assessment cross-references and amendment history."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e729a6f21542d3d075ada050",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff3a727b860c52aa3e5e2868",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9df2e3d32325086257a04cd3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38c41a327578e6313432f5fb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4d76ff88a70c20acd83373a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fc2bfc4af2f7289ea659fb3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ac023e6425904203235d8f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69ce5045289f876e7699f356",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic punctuation of article 78/1, current environmental-permit art. 37 authorities, DABM impact-assessment cross-references and amendment history.",
+        "Advisory duplicate search skipped one bucket; exhaustive semantic uniqueness not established."
+      ],
+      "notes": "Parent art. 47ter(2) expressly allows the remediator to request OVAM advice before notifying the project, requires consultation of the remediator and designated authorities before advice, and permits later requests for more information. Art. 78/1 identifies VECM and arts. 83(1)-(2), 84 consultees, but its archived punctuation is irregular. Art. 83 names municipal executive and other designated bodies except OVAM; art. 84 names regional environment official. Distinguish later 14-day referral of complete projects from this pre-notification advice.",
+      "attestation": {
+        "propositionSha256": "72a362b67c6fc85116b415ff57f03dfa97937c607790583a7a1e76e56dccad1a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000110",
+      "inputSha256": "90e7ef72b5cd37e3109767d7c7fe60c3b094288bf7614f644d1992cc3b58503a",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The category codes require the table legend and annex scope: B is a soil-investigation category, not a permit class, and I remains undefined in the extracted legend.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Historical classification and frozen 2015 cross-references need authentic historical and current applicability verification.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "missingSource": "Exact annex heading and meaning of I, authentic historical VLAREM I rubric and exceptions as at 31 May 2015, current Bodemdecreet and soil-investigation schedule; transition and amendment chain."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-366465094661da4f7f0ee603",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e9f1b78f2384d2661ac935a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-375d342eac61bc2b67b183df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Exact annex heading and meaning of I, authentic historical VLAREM I rubric and exceptions as at 31 May 2015, current Bodemdecreet and soil-investigation schedule; transition and amendment chain.",
+        "Advisory duplicate search skipped one bucket; exhaustive semantic uniqueness not established."
+      ],
+      "notes": "The archived table lists production or conversion of gases excluding coke gas and refineries, capacity greater than 100 Nm3/h, B,I. Legend defines B as soil investigation at transfer, closure, bankruptcy and every ten years. Footnotes fix references to VLAREM I on 31 May 2015 and preserve analogous exceptions; numbering is indicative. The meaning of I and applicability of the precise annex version are unresolved.",
+      "attestation": {
+        "propositionSha256": "90e7ef72b5cd37e3109767d7c7fe60c3b094288bf7614f644d1992cc3b58503a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000111",
+      "inputSha256": "4dfa343304272900d9886b050d4e6df763bd75971d00ea440218889827c34362",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Specify that A and B refer to soil-investigation categories (20 and 10-year intervals plus specified events), not operating authorisation or safety limits. The rubric is industrial production/conversion.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Verify the historical annex's applicability and current prohibitions; the archived classification alone does not establish a current permissible activity.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "missingSource": "Authentic table header and historical rubric 30.6 cross-reference, current Bodemdecreet/annex, current asbestos restrictions and transition rules."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a693cadb98dce66e578bebec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b980c61055345a82d1d2f1a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53228315dbd0623d232b9063",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e9f1b78f2384d2661ac935a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-366465094661da4f7f0ee603",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic table header and historical rubric 30.6 cross-reference, current Bodemdecreet/annex, current asbestos restrictions and transition rules.",
+        "Advisory duplicate search skipped one bucket; exhaustive semantic uniqueness not established."
+      ],
+      "notes": "Table confirms industrial activities using asbestos under 20.3.2(a), total installed driving power up to and including 200 kW category A, above 200 kW B. A and B describe soil investigation periodicity and transfer/closure/bankruptcy, not permission to use asbestos. The 2015 frozen rubric/footnotes and modern asbestos restrictions must remain distinct.",
+      "attestation": {
+        "propositionSha256": "4dfa343304272900d9886b050d4e6df763bd75971d00ea440218889827c34362",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000112",
+      "inputSha256": "0acff7d9390d3123ec3f5246c2530f3d5a7c4fcdad47134748d182f15a046d31",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Separate b, c and d legal classifications and exclusions; they are distinct activities even though all map to B.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "B is a soil-investigation category, not a generic permit class; processing installations under sub e have separate categories. Preserve original table boundaries.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current and historical applicability of this archived table and asbestos restrictions remain unverified.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "missingSource": "Authentic table heading, frozen historical VLAREM I rubric 30.6 and notes, current asbestos restrictions and soil decree transitional regime."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a693cadb98dce66e578bebec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b980c61055345a82d1d2f1a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53228315dbd0623d232b9063",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e9f1b78f2384d2661ac935a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-366465094661da4f7f0ee603",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic table heading, frozen historical VLAREM I rubric 30.6 and notes, current asbestos restrictions and soil decree transitional regime.",
+        "Advisory duplicate search skipped one bucket; exhaustive semantic uniqueness not established."
+      ],
+      "notes": "The archived text assigns B to asbestos cement and asbestos paper/cardboard manufacture not covered by sub d, and asbestos extraction or product manufacture under d. Category B concerns soil investigations. Sub e treats processing installations separately with distinct thresholds. The record correctly disclaims permission but combines separate subrubrics.",
+      "attestation": {
+        "propositionSha256": "0acff7d9390d3123ec3f5246c2530f3d5a7c4fcdad47134748d182f15a046d31",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-706711d3-e828-4e53-9730-a88642876483",
+      "inputSha256": "faadd40d3606390895a5b8486f92368a07bbb505475f0a8a69e38734502a0499",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions/0/text",
+          "explanation": "The linked art. 173 conditions require the four exceptions and combined-batch override, and the contractor must hold the client's declaration under art. 173/1. This is separate from notification, not established as waived by section 2.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The archived 2025 version and linked 2019 provisions do not independently establish the full current amendment and commencement chain.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "missingSource": "Authoritative current amendment chain, verified application of art. 173 exemption and aggregate override to project facts, referenced dependency and any implementing measures."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-48c01337e07fd6fc22e13b6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8aa9def2dcd80669b66cd5f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-295fd8943f03fcd11670796f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1dcc6a7498e57c4cd9aaf0db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25f01f101b82cc522e5f68f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-063c3a200428a00c97dc32d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcf381ee159f8c2e0a5c57d3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b7b5d8f93331c28ffc46611f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d72bfa64d923795dc21819e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e3e00eb355a6fcd537cf0338",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a37bd0d900424041353bf417",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f80ce151c8ea2359416d4352",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66cf8286c6f6643e76f6267d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6fb322968c4e242d4c43e1da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c291e6e0fa839e4a512a9b43",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fcd344d321691957008896b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5e98eef7c06a9d9ab5010b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38c41a327578e6313432f5fb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authoritative current amendment chain, verified application of art. 173 exemption and aggregate override to project facts, referenced dependency and any implementing measures.",
+        "Advisory duplicate search skipped one bucket; exhaustive semantic uniqueness not established."
+      ],
+      "notes": "All six art. 200 data items match the passage: works contractor, carrier, date, origin, destination, total quantity. Trigger is no required technical report, with separate declaration from client under art. 173/1 section 1 second sentence. Section 2 strict vehicle-mass exemption and section 3 alternative form are accurately included. Article 173 provides four exemptions and combined-batch override; the declaration is a distinct obligation, not waived. Art. 190(2) is the different delayed-technical-report route.",
+      "attestation": {
+        "propositionSha256": "faadd40d3606390895a5b8486f92368a07bbb505475f0a8a69e38734502a0499",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {
+        "lk-3b97731e-7026-40a6-a1c5-6492fec690fe": "6d0a655178e2a8690a6b57a26f2bf366e45353c93632fab4fff6de02d06a477f"
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 6e7eb119c4a9a06009b28eb0cc5fe7e505185c35",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 10.1
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 6e7eb119c4a9a06009b28eb0cc5fe7e505185c35",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 3.4
+    }
+  ],
+  "notes": "Independent bounded review of ten exact-digest P2 VLAREBO records; digest-bearing prior-review commentary visible in the subsidy and two LR5 records, so no blind attestation. Indexed and targeted material source passages read; outstanding authoritative temporal, dependency and semantic comparison gaps remain. No automatic legal acceptance asserted."
+}
