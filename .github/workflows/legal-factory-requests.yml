@@ -29,6 +29,7 @@ on:
     branches: ['legal-factory/requests/**']
   schedule:
     - cron: '7,22,37,52 * * * *' # durable recovery for interrupted/coalesced work and expired leases
+  # Manual recovery is a main-only control path; request pushes remain independent.
   workflow_dispatch:
     inputs:
       mode:
@@ -191,7 +192,7 @@ jobs:
     # wake-up must not reserve a runner or wait for the global claim/submission group.
     if: >-
       always() && !cancelled() &&
-      (github.event_name != 'workflow_dispatch' || inputs.mode != 'publication') &&
+      (github.event_name != 'workflow_dispatch' || (github.ref == 'refs/heads/main' && inputs.mode != 'publication')) &&
       (github.event_name != 'push' || (github.event.deleted != true &&
       (needs.route.result != 'success' || needs.route.outputs.serialized != '0')))
     runs-on: ubuntu-24.04
@@ -321,7 +322,7 @@ jobs:
     name: Recover unanswered read-only legal factory requests
     # Recovery never reserves the claim writer for independent read-only work.
     # Push-triggered readers may overlap this sweep: response storage is write-once.
-    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'recovery')
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'recovery'))
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     concurrency:
@@ -407,7 +408,7 @@ jobs:
     name: Report durable request health
     needs: [execute, recover-read-only]
     # Advisory reporting does not hold the exclusive claim writer or delay publication.
-    if: always() && !cancelled() && github.event_name != 'push' && (github.event_name != 'workflow_dispatch' || inputs.mode == 'recovery')
+    if: always() && !cancelled() && github.ref == 'refs/heads/main' && github.event_name != 'push' && (github.event_name != 'workflow_dispatch' || inputs.mode == 'recovery')
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     continue-on-error: true
@@ -455,6 +456,7 @@ jobs:
     # publication writer sweeps durable requests and coalesces pending workers.
     if: >-
       always() && !cancelled() &&
+      (github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/main') &&
       (github.event_name != 'push' || (github.event.deleted != true &&
       (needs.route.result != 'success' || needs.route.outputs.publication != '0')))
     runs-on: ubuntu-24.04
@@ -565,7 +567,7 @@ jobs:
     # Factory mutation writer. A recovered PR still requires normal review.
     if: >-
       vars.FLIE_FACTORY_RECOVER_STRANDED_PRS == 'true' &&
-      github.ref_name == github.event.repository.default_branch &&
+      github.ref == 'refs/heads/main' &&
       (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'recovery'))
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -593,7 +595,7 @@ jobs:
     name: Start CI on publication branches
     needs: publish
     # Recover partial publication failures, including a branch pushed before its response was stored.
-    if: always() && !cancelled() && (needs.publish.result == 'success' || needs.publish.result == 'failure')
+    if: always() && !cancelled() && (github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/main') && (needs.publish.result == 'success' || needs.publish.result == 'failure')
     concurrency:
       group: legal-factory-publication-ci
       cancel-in-progress: false

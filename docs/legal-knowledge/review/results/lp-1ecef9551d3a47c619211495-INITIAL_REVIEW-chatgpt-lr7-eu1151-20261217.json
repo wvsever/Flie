@@ -1,0 +1,735 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-1ecef9551d3a47c619211495",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-lr7-eu1151-20261217"
+  },
+  "baseCommit": "44a5830c384a38e63331717cba7123fcd7f07254",
+  "startedAt": "2026-12-17T20:45:28Z",
+  "completedAt": "2026-12-17T20:51:05Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-regulation-2017-1151",
+      "sourceSha256": "449acb234d66de5e6954e56eba87bed5d24d14118685513c7bbf3a790fca6586"
+    }
+  ],
+  "assigned": [
+    "lk-3d1a6e9c-9b41-48df-a07b-62ce5f9a1834",
+    "lk-6a1eae84-117c-4aeb-a773-3d507bf50007",
+    "lk-6ac863fc-875e-4e72-a1c9-30ca9e480001",
+    "lk-6ac863fc-875e-4e72-a1c9-30ca9e480002",
+    "lk-6ac863fc-875e-4e72-a1c9-30ca9e480003",
+    "lk-6ac863fc-875e-4e72-a1c9-30ca9e480004",
+    "lk-6ac863fc-875e-4e72-a1c9-30ca9e480008",
+    "lk-6ac863fc-875e-4e72-a1c9-30ca9e48000d",
+    "lk-6ac863fc-875e-4e72-a1c9-30ca9e48000e",
+    "lk-6ac863fc-875e-4e72-a1c9-30ca9e48000f",
+    "lk-8f3cdb02-46ac-4cb7-b19e-5d06f7219ab8",
+    "lk-c3a9c1b2-6d3e-4a81-91bb-6029c3cfba01"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-3d1a6e9c-9b41-48df-a07b-62ce5f9a1834",
+      "inputSha256": "4ac5d2a835aa04e66c8947bb5d281f31323a6ed3381c52070657215152c077f3",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current force is not established by the archived excerpt. Appendix 5 point 8 and complete Table A5/4; applicable installation requirements under Appendix 4 point 3.4. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Appendix 5 point 8 and complete Table A5/4; applicable installation requirements under Appendix 4 point 3.4. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "This is a test equipment performance constraint, not a duty of equipment as a legal person. Table A5/4 separately imposes accuracy and verification requirements; the tester or installer must ensure the specific setup conforms.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-183fbd5d4551f51a4347a54c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-fecc66f6415b6a0d6da11f8e",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-bb3b46568a43e02c23a96f80",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        }
+      ],
+      "unreadSources": [
+        "Appendix 5 point 8 and complete Table A5/4; applicable installation requirements under Appendix 4 point 3.4. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+      ],
+      "notes": "Annex IIIA Appendix 5 point 8 prohibits sensors and auxiliary equipment from changing or unnecessarily influencing engine and exhaust after-treatment performance. This is a test equipment performance constraint, not a duty of equipment as a legal person. Table A5/4 separately imposes accuracy and verification requirements; the tester or installer must ensure the specific setup conforms."
+    },
+    {
+      "propositionId": "lk-6a1eae84-117c-4aeb-a773-3d507bf50007",
+      "inputSha256": "596b0bddbb8f052c782f118d6e93537ea86543cb6d3e0b603907bcb52e4e9879",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current force is not established by the archived excerpt. Annex IIIA point 5.4; Appendix 4 installation and preparation; Appendix 6 points 3.1-3.2. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Annex IIIA point 5.4; Appendix 4 installation and preparation; Appendix 6 points 3.1-3.2. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Preparation and preservation of the validated setup are separately testable. Point 3.1 distinguishes mandatory type-approval validation from recommended validation elsewhere; Annex IIIA point 5.4 specifies pre-test laboratory validation during type approval.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Separately testable duties or criteria are combined in one proposition.",
+          "resolution": "OPEN",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ff291e2501dae38ec6048bca",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-dfdace1507fa445cc1e9d761",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-fe7a0a3fc7a2ed79ee3c27db",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        }
+      ],
+      "unreadSources": [
+        "Annex IIIA point 5.4; Appendix 4 installation and preparation; Appendix 6 points 3.1-3.2. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+      ],
+      "notes": "Appendix 6 point 3.2.1 requires installation and preparation under Appendix 4 and prohibits installation changes between validation and RDE testing. Preparation and preservation of the validated setup are separately testable. Point 3.1 distinguishes mandatory type-approval validation from recommended validation elsewhere; Annex IIIA point 5.4 specifies pre-test laboratory validation during type approval."
+    },
+    {
+      "propositionId": "lk-6ac863fc-875e-4e72-a1c9-30ca9e480001",
+      "inputSha256": "3aca44156db735513d8e92efb11e99985041c74bf01a27c858f9af152dfe99cb",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current force is not established by the archived excerpt. Article 9(3), Annex II vehicle selection; Annex IIIA points 5.3.1 and 6.4. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Article 9(3), Annex II vehicle selection; Annex IIIA points 5.3.1 and 6.4. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Vehicle selection conditions and recordkeeping are distinct requirements. This is not a general minimum mileage for road use. ISC selection is further governed by Article 9 and Annex II, which prescribe different age and mileage windows.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Separately testable duties or criteria are combined in one proposition.",
+          "resolution": "OPEN",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-08a12801b0401fb0fc0d79a5",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-0aa58b5cec77e8d379f4544c",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-478c6cded2971035ffef104b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        }
+      ],
+      "unreadSources": [
+        "Article 9(3), Annex II vehicle selection; Annex IIIA points 5.3.1 and 6.4. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+      ],
+      "notes": "Annex IIIA point 5.3.1 supports good mechanical condition, run-in status, at least 3000 km and mileage/age records for RDE test vehicles. Vehicle selection conditions and recordkeeping are distinct requirements. This is not a general minimum mileage for road use. ISC selection is further governed by Article 9 and Annex II, which prescribe different age and mileage windows."
+    },
+    {
+      "propositionId": "lk-6ac863fc-875e-4e72-a1c9-30ca9e480002",
+      "inputSha256": "6844310f0af89b91a19fd45358558e6273ebde718721350428ccccd9ac3a4725",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current force is not established by the archived excerpt. Annex IIIA point 5.3.1 and applicable vehicle manufacturer recommendations. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Annex IIIA point 5.3.1 and applicable vehicle manufacturer recommendations. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The prohibition and conditional replacement requirement are distinct. These are test preparation rules, not a general mandatory battery replacement policy for fleet operators or a rule about traction-battery state of charge.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Separately testable duties or criteria are combined in one proposition.",
+          "resolution": "OPEN",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-08a12801b0401fb0fc0d79a5",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-0aa58b5cec77e8d379f4544c",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-478c6cded2971035ffef104b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        }
+      ],
+      "unreadSources": [
+        "Annex IIIA point 5.3.1 and applicable vehicle manufacturer recommendations. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+      ],
+      "notes": "Annex IIIA point 5.3.1 prohibits testing with a discharged starting battery and requires replacement according to manufacturer recommendations if starting problems occur. The prohibition and conditional replacement requirement are distinct. These are test preparation rules, not a general mandatory battery replacement policy for fleet operators or a rule about traction-battery state of charge."
+    },
+    {
+      "propositionId": "lk-6ac863fc-875e-4e72-a1c9-30ca9e480003",
+      "inputSha256": "ff08d5f5368b661f43ac40842a13e2cf5ef9bfbbd7572466ebdcdaa5a0b3c4aa",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current force is not established by the archived excerpt. Annex IIIA points 2.6.1-2.6.2 and 5.3.2; Appendix 4 points 4.2 and 4.8. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Annex IIIA points 2.6.1-2.6.2 and 5.3.2; Appendix 4 points 4.2 and 4.8. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The inspection and fault disposition are separate duties. The provision appears within cold-start preconditioning; point 2.6.2 excludes that conditioning for hot-start trips, and separate equipment checks in Appendix 4 remain relevant. Do not extrapolate the entire cold-start procedure to hot starts without scope verification.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Separately testable duties or criteria are combined in one proposition.",
+          "resolution": "OPEN",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0aa58b5cec77e8d379f4544c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-478c6cded2971035ffef104b",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-b0d67ac378babe032b69c7f1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        }
+      ],
+      "unreadSources": [
+        "Annex IIIA points 2.6.1-2.6.2 and 5.3.2; Appendix 4 points 4.2 and 4.8. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+      ],
+      "notes": "Annex IIIA point 5.3.2 requires vehicle and equipment checks for damage and defect warnings, with fault source identified and corrected or vehicle rejected. The inspection and fault disposition are separate duties. The provision appears within cold-start preconditioning; point 2.6.2 excludes that conditioning for hot-start trips, and separate equipment checks in Appendix 4 remain relevant. Do not extrapolate the entire cold-start procedure to hot starts without scope verification."
+    },
+    {
+      "propositionId": "lk-6ac863fc-875e-4e72-a1c9-30ca9e480004",
+      "inputSha256": "d5eb6171b7ea623f4f6d3cf869d8fb193927f2a9c6a1ed3a4645239535bc400f",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current force is not established by the archived excerpt. Annex IIIA points 5.3.1-5.3.3 and applicable RDE report requirements. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Annex IIIA points 5.3.1-5.3.3 and applicable RDE report requirements. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Three distinct operating and reporting requirements are combined. They govern representative emissions test conditions, not ordinary construction fleet driving or workplace temperature management.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Separately testable duties or criteria are combined in one proposition.",
+          "resolution": "OPEN",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0aa58b5cec77e8d379f4544c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-478c6cded2971035ffef104b",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-b0d67ac378babe032b69c7f1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        }
+      ],
+      "unreadSources": [
+        "Annex IIIA points 5.3.1-5.3.3 and applicable RDE report requirements. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+      ],
+      "notes": "Annex IIIA point 5.3.3 requires typical intended consumer use of auxiliaries, documentation of each use and closed windows during air conditioning or heating. Three distinct operating and reporting requirements are combined. They govern representative emissions test conditions, not ordinary construction fleet driving or workplace temperature management."
+    },
+    {
+      "propositionId": "lk-6ac863fc-875e-4e72-a1c9-30ca9e480008",
+      "inputSha256": "0588ac3966481c6b92971ab946844da8c3a224da292cea9d40fea38e97cb295d",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current force is not established by the archived excerpt. Annex IIIA point 6.4; Appendix 4 point 5.2 and applicable data completeness criteria. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Annex IIIA point 6.4; Appendix 4 point 5.2 and applicable data completeness criteria. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Appendix 4 point 5.2 separately permits limited interruption solely for unintended signal loss or PEMS maintenance, less than 1 percent of trip duration and no more than 30 consecutive seconds. Repeated stalls are to be avoided. Distinguish the specific stall rule from the limited data-loss exceptions.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b0d67ac378babe032b69c7f1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-a2498edb6bd3f27f5bbcad55",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-087b5777ebbd67a9ef9eb17a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        }
+      ],
+      "unreadSources": [
+        "Annex IIIA point 6.4; Appendix 4 point 5.2 and applicable data completeness criteria. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+      ],
+      "notes": "Annex IIIA point 6.4 permits restarting a stalled engine but forbids interruption of sampling and recording because of the stall. Appendix 4 point 5.2 separately permits limited interruption solely for unintended signal loss or PEMS maintenance, less than 1 percent of trip duration and no more than 30 consecutive seconds. Repeated stalls are to be avoided. Distinguish the specific stall rule from the limited data-loss exceptions."
+    },
+    {
+      "propositionId": "lk-6ac863fc-875e-4e72-a1c9-30ca9e48000d",
+      "inputSha256": "b9fab3985adb81048f22d55ed81b0cc628ce3c7604cce380edaa9ed5b8db8dde",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current force is not established by the archived excerpt. Appendix 4 point 3.4.1; applicable Belgian occupational safety rules and PEMS manufacturer instructions; complete p-8f72f4028c1742644319880f if material. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Appendix 4 point 3.4.1; applicable Belgian occupational safety rules and PEMS manufacturer instructions; complete p-8f72f4028c1742644319880f if material. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "General installation conformity and conditional gas protection are independent requirements. The surrounding provision also addresses leak prevention, heat loss and interference. Applicable Belgian safety rules and specific device instructions have not been independently established.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Separately testable duties or criteria are combined in one proposition.",
+          "resolution": "OPEN",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6c122993cd06223786dcb588",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-1bc7dbe3f64cb4a530763bc6",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-8f72f4028c1742644319880f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read supplied excerpt only; omitted portions not attested."
+        }
+      ],
+      "unreadSources": [
+        "Appendix 4 point 3.4.1; applicable Belgian occupational safety rules and PEMS manufacturer instructions; complete p-8f72f4028c1742644319880f if material. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+      ],
+      "notes": "Appendix 4 point 3.4.1 requires installation per manufacturer instructions and local safety and health rules, and gas detection or hazardous gas warnings when PEMS is inside the vehicle. General installation conformity and conditional gas protection are independent requirements. The surrounding provision also addresses leak prevention, heat loss and interference. Applicable Belgian safety rules and specific device instructions have not been independently established."
+    },
+    {
+      "propositionId": "lk-6ac863fc-875e-4e72-a1c9-30ca9e48000e",
+      "inputSha256": "9015b1c15c8a3305b224158319b8e4ba0278d0663602baa71bda38ed5fd787b7",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current force is not established by the archived excerpt. Annex IIIA point 5.4; Appendix 4 point 3.4.6; complete p-8f72f4028c1742644319880f (excerpt omits subsequent text). Verify authentic amendment chain, operative dates and applicable Euro 7 transitions.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Annex IIIA point 5.4; Appendix 4 point 3.4.6; complete p-8f72f4028c1742644319880f (excerpt omits subsequent text). Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The exception is limited to safety lighting of fixtures and accessories outside the vehicle cabin; it is not permission to power the PEMS itself from the vehicle. Annex IIIA point 5.4 requires an external source not drawing power directly or indirectly from the tested engine.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1bc7dbe3f64cb4a530763bc6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-8f72f4028c1742644319880f",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read supplied excerpt only; omitted portions not attested."
+        },
+        {
+          "passageId": "p-f6519a17cfdea3fd33793d29",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        }
+      ],
+      "unreadSources": [
+        "Annex IIIA point 5.4; Appendix 4 point 3.4.6; complete p-8f72f4028c1742644319880f (excerpt omits subsequent text). Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+      ],
+      "notes": "Appendix 4 point 3.4.6 requires independently powered sensors and auxiliary equipment, with a specific exception for external safety-related PEMS lighting. The exception is limited to safety lighting of fixtures and accessories outside the vehicle cabin; it is not permission to power the PEMS itself from the vehicle. Annex IIIA point 5.4 requires an external source not drawing power directly or indirectly from the tested engine."
+    },
+    {
+      "propositionId": "lk-6ac863fc-875e-4e72-a1c9-30ca9e48000f",
+      "inputSha256": "d7c7b510760552a2f6020cbffe8df2e8a50d9cf31721e34e141a3e1a1f4c87c4",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current force is not established by the archived excerpt. Appendix 4 points 3.5 and 4.1-4.3; complete p-8f72f4028c1742644319880f; manufacturer instructions. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Appendix 4 points 3.5 and 4.1-4.3; complete p-8f72f4028c1742644319880f; manufacturer instructions. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Preparation and condition checks are separable. The associated representative sampling, leak-check, line heating and transfer-time requirements are not all available in the truncated point 3.5 excerpt. No general vehicle maintenance rule follows.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Separately testable duties or criteria are combined in one proposition.",
+          "resolution": "OPEN",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8f72f4028c1742644319880f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read supplied excerpt only; omitted portions not attested."
+        },
+        {
+          "passageId": "p-f6519a17cfdea3fd33793d29",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-b32f06a56dc2f1015e39adb6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        }
+      ],
+      "unreadSources": [
+        "Appendix 4 points 3.5 and 4.1-4.3; complete p-8f72f4028c1742644319880f; manufacturer instructions. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+      ],
+      "notes": "Appendix 4 point 4.3 requires preparation of the probe and sampling lines per manufacturer instructions, ensuring cleanliness and no moisture condensation. Preparation and condition checks are separable. The associated representative sampling, leak-check, line heating and transfer-time requirements are not all available in the truncated point 3.5 excerpt. No general vehicle maintenance rule follows."
+    },
+    {
+      "propositionId": "lk-8f3cdb02-46ac-4cb7-b19e-5d06f7219ab8",
+      "inputSha256": "bb00acbbd6c0fc7a1a565bd48a3cc77a8e0b65279a44a848bbd0e8d36ba6161d",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current force is not established by the archived excerpt. Appendix 4 points 4.2, 4.8 and 5.2; applicable Annex IIIA point 6.4 authority powers. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Appendix 4 points 4.2, 4.8 and 5.2; applicable Annex IIIA point 6.4 authority powers. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Warning handling and mandatory invalidation are distinct decisions. Do not equate every warning with an error; points 4.2 and 4.8 separately prohibit critical warnings and errors before testing. The procedure itself is not a legal actor; responsibility should be attributed to the tester/evaluator.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1", "e2"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Separately testable duties or criteria are combined in one proposition.",
+          "resolution": "OPEN",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e1", "e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f6519a17cfdea3fd33793d29",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-b32f06a56dc2f1015e39adb6",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-a282be547202b6cc496da32d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        }
+      ],
+      "unreadSources": [
+        "Appendix 4 points 4.2, 4.8 and 5.2; applicable Annex IIIA point 6.4 authority powers. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+      ],
+      "notes": "Appendix 4 point 5.2 requires documentation and verification of malfunction warnings, and invalidation on one or more error signals. Warning handling and mandatory invalidation are distinct decisions. Do not equate every warning with an error; points 4.2 and 4.8 separately prohibit critical warnings and errors before testing. The procedure itself is not a legal actor; responsibility should be attributed to the tester/evaluator."
+    },
+    {
+      "propositionId": "lk-c3a9c1b2-6d3e-4a81-91bb-6029c3cfba01",
+      "inputSha256": "b2b471b637676b9f3f029564d11639cec44d3a18df7db2174010531372b49537",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current force is not established by the archived excerpt. Annex IIIA points 2.5.1, 2.6.1-2.6.2, 3.4.3.6-3.4.3.7 and 5.3.2. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Annex IIIA points 2.5.1, 2.6.1-2.6.2, 3.4.3.6-3.4.3.7 and 5.3.2. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The oil-temperature alternative requires both inability to measure coolant temperature and manufacturer request plus approval authority agreement. The action omits the manufacturer request and recasts a definition as a standalone obligation. Distinguish hot-start trip from the cold-start period termination threshold at point 2.5.1.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-72f7d3a37f53e90162d34a75",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-277c3a2a972ad1e8480da581",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        },
+        {
+          "passageId": "p-9f970190d49df625b4eed39b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full version and cross-instrument context not attested."
+        }
+      ],
+      "unreadSources": [
+        "Annex IIIA points 2.5.1, 2.6.1-2.6.2, 3.4.3.6-3.4.3.7 and 5.3.2. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+      ],
+      "notes": "Annex IIIA point 2.6.2 defines a hot-start PEMS trip without point 5.3.2 conditioning and with coolant temperature above 70 C. The oil-temperature alternative requires both inability to measure coolant temperature and manufacturer request plus approval authority agreement. The action omits the manufacturer request and recasts a definition as a standalone obligation. Distinguish hot-start trip from the cold-start period termination threshold at point 2.5.1."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 44a5830c384a38e63331717cba7123fcd7f07254",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 12
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 44a5830c384a38e63331717cba7123fcd7f07254",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.8
+    }
+  ],
+  "notes": "Independent LR7 classification of PEMS preparation and operating conditions, including test safety and data continuity. No remediation or retrieval promotion."
+}
