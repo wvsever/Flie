@@ -1,0 +1,337 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-605ea3cb96a70d93d6fb5168",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "gpt62-lr7c-20261220-1723"
+  },
+  "baseCommit": "3cea9c7005869b12f5ac3ab230ad4199c40640b5",
+  "startedAt": "2026-12-20T19:17:03Z",
+  "completedAt": "2026-12-20T19:22:09Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122"
+    },
+    {
+      "sourceId": "programme-act-2006-12-27",
+      "sourceSha256": "bddc08c53a1f308757f03ed1eb8d97c9c6be29313feb50d8a6bc7f99fb3f62e5"
+    }
+  ],
+  "assigned": [
+    "lk-830a6449-8678-4c52-84fc-25b64953de63",
+    "lk-9bddee59-bf0e-4ef2-aa51-220eb03b18f0",
+    "lk-b31ac0fa-6683-4d5d-b3d8-0b4bb365d6e6",
+    "lk-c76a76de-f1ba-43c6-a357-aa779370d306"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-830a6449-8678-4c52-84fc-25b64953de63",
+      "inputSha256": "ebe9fe4b1837cd546c2b69ad46b03a7432cbda70d7146834bde3576f858ae472",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Article 95 contains distinct listed cases and a third-paragraph derogation. The unqualified 'otherwise' in the action incorrectly collapses incomplete-file scenarios. Article 92 §4 deems a dossier complete when permanent impossibility is recognised; §5 allows a one-month extension on timely notification. Article 93 §3 provides an additional two months for recognised temporary impossibility and deems some late resubmissions timely. The exact Boolean relationship between Article 95's second-paragraph numbered cases remains unresolved; do not convert it to executable logic.",
+          "proposedCorrection": "Separate each paragraph and its conditions, expressly include Articles 92 §§2,4,5 and 93 §§2,3, avoid unqualified otherwise and preserve ambiguity pending authoritative interpretation.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-114333a0e050918ec60f96d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ac04d47e12198612b14d4dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1673668ef490b1c9506693d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4433ffbb6664d45953b28a42",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ef66dabc9e8818e18945b72",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authoritative interpretation of Article 95 numbered conditions; complete amendment and transition chain, including Law of 18 July 2025 and applicable Royal Decree provisions."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "ebe9fe4b1837cd546c2b69ad46b03a7432cbda70d7146834bde3576f858ae472",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Article 95 contains distinct listed cases and a third-paragraph derogation. The unqualified 'otherwise' in the action incorrectly collapses incomplete-file scenarios. Article 92 §4 deems a dossier complete when permanent impossibility is recognised; §5 allows a one-month extension on timely notification. Article 93 §3 provides an additional two months for recognised temporary impossibility and deems some late resubmissions timely. The exact Boolean relationship between Article 95's second-paragraph numbered cases remains unresolved; do not convert it to executable logic. Possible overlap with Article 92 and 93 procedural records; distinct Article 95 legal consequence, corpus canonical comparison incomplete."
+    },
+    {
+      "propositionId": "lk-9bddee59-bf0e-4ef2-aa51-220eb03b18f0",
+      "inputSha256": "8478ec386220f7ac5ed6ef54b609b625b37e70d1d919de47d2e44f8230efb932",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Article 41 requires submission at the earliest at month end, not necessarily at month end as the title implies. Identity and month entry is due by first effective unemployment day unless prefilled; the worker's signature and submission obligation is distinct. The consolidated Article 41 amendment marker is effective 15 December 2005, but Article 71 of the implementing Royal Decree and current electronic control card regimes were not independently verified.",
+          "proposedCorrection": "Change title to at earliest at month end; retain prefilled exception; distinguish worker obligation from employer actions and verify electronic card and temporary/full unemployment applicability before current use.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a71f82bd3849de776a360dda",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b98241ff51f7bb12884055a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad94885eadd790de933548ef",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal Decree of 25 November 1991 Article 71 and current electronic control card rules and exceptions; post-2005 amendment and 2026 transition chain."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "8478ec386220f7ac5ed6ef54b609b625b37e70d1d919de47d2e44f8230efb932",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Article 41 requires submission at the earliest at month end, not necessarily at month end as the title implies. Identity and month entry is due by first effective unemployment day unless prefilled; the worker's signature and submission obligation is distinct. The consolidated Article 41 amendment marker is effective 15 December 2005, but Article 71 of the implementing Royal Decree and current electronic control card regimes were not independently verified. No corpus-wide comparison with paper and electronic control card propositions completed."
+    },
+    {
+      "propositionId": "lk-b31ac0fa-6683-4d5d-b3d8-0b4bb365d6e6",
+      "inputSha256": "9a478a4024d23a1e9a70cff0d9f1ad101dae0d5984cb331b0c8d192d184750d6",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The consolidated Articles 118–120 and 124 support the benefit structure but Article 119 §2 exempts mesothelioma from additional exposure or diagnostic criteria, not from proving exposure in Belgium. Article 118 adds the occupational-disease-style exposure criterion for larynx/lung cancer. Article 120 §2 has specific survivors' eligibility categories and conditions, §3 funeral reimbursement excludes compensation already awarded under specified schemes, §4 indexes benefits. The €10,000 capital and funeral benefit were inserted in 2019, not effective in 2007 merely because the chapter commenced then. Medical expenses and third-party assistance are separate benefits, and the 3-month appeal is distinct.",
+          "proposedCorrection": "Split eligibility, proof, each benefit, survivor conditions, funeral non-duplication, indexation, appeal and effective dates. Do not represent indexed base amounts as current payable figures. Bind implementing decrees and post-2024 amendments.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "e17"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3f73265bba38a975990ac238",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39379c05d5e325b280478863",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62418202d38e9469b65bb537",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e64b9a7ea280b2fc2c05d056",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6fdc9ccd29811a01a3e27779",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5b33c7758c2bc53eba3362a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03792bb698542c5cca248282",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-483b8286f2733f901325bea1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dbbbe3624ac733f12718dfd1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd8e00660d3be5c3fae0beae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2447abbd8214799f21cc9463",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2580b30d47aef9daa76dee34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffd948d6158d0332701825ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-94bf4ad3df8fccfbc363b83f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-67449a80ee99bd5ed5fc619f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Implementing royal decrees for benefit amounts, eligibility criteria, survivors and indexation; legislative updates after archived consolidation of 4 June 2024; exact transitional applicability."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "9a478a4024d23a1e9a70cff0d9f1ad101dae0d5984cb331b0c8d192d184750d6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "The consolidated Articles 118–120 and 124 support the benefit structure but Article 119 §2 exempts mesothelioma from additional exposure or diagnostic criteria, not from proving exposure in Belgium. Article 118 adds the occupational-disease-style exposure criterion for larynx/lung cancer. Article 120 §2 has specific survivors' eligibility categories and conditions, §3 funeral reimbursement excludes compensation already awarded under specified schemes, §4 indexes benefits. The €10,000 capital and funeral benefit were inserted in 2019, not effective in 2007 merely because the chapter commenced then. Medical expenses and third-party assistance are separate benefits, and the 3-month appeal is distinct. Potential overlap with other Asbestos Fund articles and benefit-specific propositions; no full canonical comparison."
+    },
+    {
+      "propositionId": "lk-c76a76de-f1ba-43c6-a357-aa779370d306",
+      "inputSha256": "cfe9045c3e1511e1a077a71b41e35441f439fc847e60f95f7b4d51011b3e28d6",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "Article 121 expressly excludes reimbursement of healthcare costs from the same-condition compensation that triggers the flat-rate reduction. This exception is missing. The first paragraph allows mesothelioma cumulation with benefits under Belgian or foreign legislation, not necessarily every private damages payment. Article 122 income disregard is a separate rule and actor. The reduction method is delegated to the King, not independently verified; post-2024 changes not checked.",
+          "proposedCorrection": "Add healthcare reimbursement exception explicitly, limit mesothelioma cumulation to statutory benefits, distinguish Article 121 reduction from Article 122 income disregard, verify implementing calculation and current versions.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-483b8286f2733f901325bea1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-67449a80ee99bd5ed5fc619f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f75d55c62e8e2b079e2777b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dbbbe3624ac733f12718dfd1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6fdc9ccd29811a01a3e27779",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03792bb698542c5cca248282",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2447abbd8214799f21cc9463",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree governing calculation of Article 121 reduction; amendments after 4 June 2024 and applicable transition; full Article 125 cross-reference verification for civil claims."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "cfe9045c3e1511e1a077a71b41e35441f439fc847e60f95f7b4d51011b3e28d6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Article 121 expressly excludes reimbursement of healthcare costs from the same-condition compensation that triggers the flat-rate reduction. This exception is missing. The first paragraph allows mesothelioma cumulation with benefits under Belgian or foreign legislation, not necessarily every private damages payment. Article 122 income disregard is a separate rule and actor. The reduction method is delegated to the King, not independently verified; post-2024 changes not checked. Different from eligibility and benefits under Article 120; corpus-wide canonical comparison remains open."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 3cea9c7005869b12f5ac3ab230ad4199c40640b5",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 10.4
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 3cea9c7005869b12f5ac3ab230ad4199c40640b5",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.3
+    }
+  ],
+  "notes": "Independent reassessment from prepared review evidence and targeted context. No unsupported PASS, blindness or temporal restoration claimed. Full amendment chains and implementing instruments remain unresolved."
+}
