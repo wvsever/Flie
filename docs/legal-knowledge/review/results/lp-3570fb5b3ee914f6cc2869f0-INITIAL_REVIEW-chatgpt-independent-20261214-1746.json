@@ -1,0 +1,184 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-3570fb5b3ee914f6cc2869f0",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-independent-20261214-1746"
+  },
+  "baseCommit": "92f6a0a54d18627ed884295cdf017bb5c30d7047",
+  "startedAt": "2026-12-14T19:20:00Z",
+  "completedAt": "2026-12-14T20:21:00Z",
+  "assigned": [
+    "lk-f4c7a61d-e31c-46a9-8db7-d31a6f2c0006",
+    "lk-f71d2c8a-c7b1-48d3-9a2e-b7c1d9a30005",
+    "lk-f8b2e61c-e31c-46a9-8db7-d31a6f2c000b",
+    "lk-fa91d5c3-a72c-4bd9-8e61-dc39a7b20005",
+    "lk-fd347b10-a8d1-42b7-9c3e-ace8f13b0008"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-f4c7a61d-e31c-46a9-8db7-d31a6f2c0006",
+      "inputSha256": "18680a78871f505fdcb86bdcea974b6257e60aa0f2b7994038be66895e836c6c",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Annex IV row and date are correct, but the proposition does not bind the actual market prohibition and applicable derogations in Article 11(1), (2), (5). Cite the stationary chiller category heading and point 7 opening words; do not conflate the 2027 GWP threshold with the 2032 all-F-gas restriction.",
+          "proposedCorrection": "Cite Article 11(1), explicitly distinguish placing on market from subsequent sale and commissioning; record military, ecodesign, qualifying repair-parts and Commission-authorised exemptions with their conditions. Cite the stationary chiller category heading and point 7 opening words; do not conflate the 2027 GWP threshold with the 2032 all-F-gas restriction.",
+          "evidenceIds": ["e1", "e2"],
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-010a59e2abf22e1aefe376c8",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "registerLinks": ["REG-156e4988-c82a-4661-955d-4c6d0841d0a4"],
+      "dependencyDigests": {},
+      "notes": "Independent source reading; correction by separate improver required."
+    },
+    {
+      "propositionId": "lk-f71d2c8a-c7b1-48d3-9a2e-b7c1d9a30005",
+      "inputSha256": "747ba17c3366c46e0debb6c31b375a675b631d508144fad72c575ab52c4fe818",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-746bc4119f4312cbc71dfbb0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "registerLinks": ["REG-156e4988-c82a-4661-955d-4c6d0841d0a4"],
+      "dependencyDigests": {},
+      "notes": "Article 3(1)-(3) establishes the definition: mass in metric tonnes times the appropriate GWP; Annex VI governs mixture GWP.",
+      "attestation": {
+        "propositionSha256": "747ba17c3366c46e0debb6c31b375a675b631d508144fad72c575ab52c4fe818",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-f8b2e61c-e31c-46a9-8db7-d31a6f2c000b",
+      "inputSha256": "18d8dec33cb358202adb0f0fa9c1c9b572e26771b1bfc013c4aefa9ac9f67836",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/exceptions/2",
+          "explanation": "The three repair-part eligibility conditions are accurately paraphrased but e5 ends before points (a)-(c). The provision also excludes chillers under the Annex IV point 8 heading and uses a residual 'other' category. Article 11(5) exemptions remain unresolved.",
+          "proposedCorrection": "Quote points (a)-(c), preserve the residual category and chiller exclusion, and cover Article 11(5) with exact evidence. Distinguish GWP threshold 750 in the safety exception from the ordinary threshold 150.",
+          "evidenceIds": ["e1", "e2", "e5", "e6"],
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-010a59e2abf22e1aefe376c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72af2cdf20072e9576b288ef",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "registerLinks": ["REG-156e4988-c82a-4661-955d-4c6d0841d0a4"],
+      "dependencyDigests": {},
+      "notes": "Independent source reading; correction by separate improver required."
+    },
+    {
+      "propositionId": "lk-fa91d5c3-a72c-4bd9-8e61-dc39a7b20005",
+      "inputSha256": "9bc621938ec9d5a50d53429eb3e0601c1d793f4606b81b3323e647d1ac5c4a33",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Article 22(1) refers to Article 20(4)-(5); valid Commission-validated F-gas Portal registration at import/export is the licence, not a separate licence document. Temporary storage has the UCC meaning. The archived corrected Dutch text omits 'whose functioning relies upon' present in the original English; verify the authentic corrigenda before expanding scope.",
+          "proposedCorrection": "Cite Article 20(4)(a), validity paragraph and (5); reconcile corrected language versions and monitor COM(2025)501 without treating proposal as binding.",
+          "evidenceIds": ["e1", "e2"],
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d69e94f822684243af53b00b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "registerLinks": ["REG-156e4988-c82a-4661-955d-4c6d0841d0a4"],
+      "dependencyDigests": {},
+      "notes": "Independent source reading; correction by separate improver required."
+    },
+    {
+      "propositionId": "lk-fd347b10-a8d1-42b7-9c3e-ace8f13b0008",
+      "inputSha256": "9ca23c6dba0571613d4fb25cf5fd5eff1645bb6a5837561ae8238a8a91464fcb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0544b893f398c4d415cb59fa",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "registerLinks": ["REG-156e4988-c82a-4661-955d-4c6d0841d0a4"],
+      "dependencyDigests": {},
+      "notes": "Article 13(10) only excludes relocation of the same equipment already operating within the Union to another EU site from putting into operation for Article 13; no general exemption from other obligations.",
+      "attestation": {
+        "propositionSha256": "9ca23c6dba0571613d4fb25cf5fd5eff1645bb6a5837561ae8238a8a91464fcb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 0a18e46e886925aaea29efdfad387af7dbdee122",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 7.6
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 0a18e46e886925aaea29efdfad387af7dbdee122",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 2.3
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964"
+    }
+  ],
+  "notes": "Original archived text and surrounding statutory provisions independently examined; current proposition payloads match blind-bundle payloads. Official Journal text cross-checked. No general product applicability attested. New 2026/2486 derogation identified for follow-up."
+}

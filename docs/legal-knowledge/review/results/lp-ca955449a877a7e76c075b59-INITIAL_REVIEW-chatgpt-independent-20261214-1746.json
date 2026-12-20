@@ -1,0 +1,184 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ca955449a877a7e76c075b59",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-independent-20261214-1746"
+  },
+  "baseCommit": "92f6a0a54d18627ed884295cdf017bb5c30d7047",
+  "startedAt": "2026-12-14T19:20:00Z",
+  "completedAt": "2026-12-14T20:21:00Z",
+  "assigned": [
+    "lk-a96d3721-a39d-4c72-9b56-8e21d4f9a00d",
+    "lk-a9e85b13-a16b-46c8-8d3f-7c9e24b10006",
+    "lk-ab9128cd-a8d1-42b7-9c3e-ace8f13b0007",
+    "lk-ad71b2e3-a37b-4ce2-9d81-b6c21f3a0005",
+    "lk-b3f6e8d1-a37b-4ce2-9d81-b6c21f3a0007"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-a96d3721-a39d-4c72-9b56-8e21d4f9a00d",
+      "inputSha256": "118bcfd9a5b1f3504cea278061a8f7c97d672502fefa840a077c3d3a87b5c912",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Article 4(5) is conditional on Article 5(1); Article 5(5) suspends that obligation for operators of Article 5(3)(b),(c) equipment until 12 March 2027. The record leaves the actual temporal scope unspecified. Article 5(3)-(4) and Article 10 also distinguish ordinary checks and training attestations; do not silently substitute the latter for Article 4(5)'s certified-person wording.",
+          "proposedCorrection": "Cite Article 5(1)-(5); state relevant thresholds/exemptions or link a verified scope proposition, specify mobile categories and transitional date; distinguish Article 4(5) post-repair qualification from Article 5(4).",
+          "evidenceIds": ["e1", "e2"],
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-eb099de30b055b5ccf975f9e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "registerLinks": ["REG-156e4988-c82a-4661-955d-4c6d0841d0a4"],
+      "dependencyDigests": {},
+      "notes": "Independent source reading; correction by separate improver required."
+    },
+    {
+      "propositionId": "lk-a9e85b13-a16b-46c8-8d3f-7c9e24b10006",
+      "inputSha256": "76565d7b0293e4b709509204b00e756d10ce677f403b98229791dfcda3b085f6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0510d2333c24008666f55ff0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "registerLinks": ["REG-156e4988-c82a-4661-955d-4c6d0841d0a4"],
+      "dependencyDigests": {},
+      "notes": "Article 8(6) applies to recovered Annex I and Annex II section 1 gas, permitting refilling only if recycled or reclaimed; Article 8(5) postpones paragraph 1, not paragraph 6.",
+      "attestation": {
+        "propositionSha256": "76565d7b0293e4b709509204b00e756d10ce677f403b98229791dfcda3b085f6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-ab9128cd-a8d1-42b7-9c3e-ace8f13b0007",
+      "inputSha256": "bc21646bb1ab519c6ffd7e8b97f25e1986a04a829257f738183625b3201c60e6",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Article 13(7) restricts all SF6 not reclaimed or recycled, not merely gas described as virgin. The exception must be proved; user must supply evidence on request. The record mentions evidence but does not quote the intervening proof obligation.",
+          "proposedCorrection": "Replace virgin-only scope with exact reclaimed/recycled test and add evidence for the proof condition and user obligation on request.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-aa659c85502089811022d3b2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "registerLinks": ["REG-156e4988-c82a-4661-955d-4c6d0841d0a4"],
+      "dependencyDigests": {},
+      "notes": "Independent source reading; correction by separate improver required."
+    },
+    {
+      "propositionId": "lk-ad71b2e3-a37b-4ce2-9d81-b6c21f3a0005",
+      "inputSha256": "6383021af782890bc7e084f3dbc6b9dc37f1b8c9f20b45848d99dd585bb45e5e",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Annex IV row and date are correct, but the proposition does not bind the actual market prohibition and applicable derogations in Article 11(1), (2), (5). Commission Implementing Regulation (EU) 2026/2486 authorises a specific point 9(b) exemption for qualifying labelled indoor double-ducted air-to-water monoblock heat-pump systems; acquire its authentic text and verify its duration and conditions before treating the rule as complete.",
+          "proposedCorrection": "Cite Article 11(1), explicitly distinguish placing on market from subsequent sale and commissioning; record military, ecodesign, qualifying repair-parts and Commission-authorised exemptions with their conditions. Commission Implementing Regulation (EU) 2026/2486 authorises a specific point 9(b) exemption for qualifying labelled indoor double-ducted air-to-water monoblock heat-pump systems; acquire its authentic text and verify its duration and conditions before treating the rule as complete.",
+          "evidenceIds": ["e1", "e2"],
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-751c2ba6c5c0a785af812f11",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "registerLinks": ["REG-156e4988-c82a-4661-955d-4c6d0841d0a4"],
+      "dependencyDigests": {},
+      "notes": "Independent source reading; correction by separate improver required."
+    },
+    {
+      "propositionId": "lk-b3f6e8d1-a37b-4ce2-9d81-b6c21f3a0007",
+      "inputSha256": "f5142a449ba41110b34b1b261d7b2f064376d084f6159793f119e3a80349e663",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Annex IV row and date are correct, but the proposition does not bind the actual market prohibition and applicable derogations in Article 11(1), (2), (5). Annex IV footnote 1 treats fixed double-duct heat pumps and air-conditioning equipment as split equipment; cite it and the category heading.",
+          "proposedCorrection": "Cite Article 11(1), explicitly distinguish placing on market from subsequent sale and commissioning; record military, ecodesign, qualifying repair-parts and Commission-authorised exemptions with their conditions. Annex IV footnote 1 treats fixed double-duct heat pumps and air-conditioning equipment as split equipment; cite it and the category heading.",
+          "evidenceIds": ["e1", "e2"],
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-751c2ba6c5c0a785af812f11",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "registerLinks": ["REG-156e4988-c82a-4661-955d-4c6d0841d0a4"],
+      "dependencyDigests": {},
+      "notes": "Independent source reading; correction by separate improver required."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 0a18e46e886925aaea29efdfad387af7dbdee122",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 12.1
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 0a18e46e886925aaea29efdfad387af7dbdee122",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 2.3
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964"
+    }
+  ],
+  "notes": "Original archived text and surrounding statutory provisions independently examined; current proposition payloads match blind-bundle payloads. Official Journal text cross-checked. No general product applicability attested. New 2026/2486 derogation identified for follow-up."
+}
