@@ -1,0 +1,143 @@
+"""Immutable operational legal-research bundles. No rule generation or runtime approval."""
+import argparse
+import collections
+import datetime
+import hashlib
+import json
+import pathlib
+import re
+import subprocess
+import time
+
+from . import retrieval
+
+SCHEMA = "flie-legal-distribution-v1"
+PAGE_SIZE = 20
+MAX_OBJECT_BYTES = 131072
+MAX_PAGES = 512
+DIGEST = re.compile(r"[0-9a-f]{64}")
+ID = re.compile(r"lk-[0-9a-f-]{36}")
+KIND = re.compile(r"[a-z_]{1,40}")
+
+
+def encode(value):
+    return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False).encode("utf-8")
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def _put(objects, value):
+    data = encode(value)
+    if len(data) > MAX_OBJECT_BYTES:
+        raise ValueError("distribution object exceeds byte budget")
+    digest = sha(data)
+    objects[digest] = data
+    return digest
+
+
+def _bundle(meta, rows):
+    """Internal projection adapter. Only called with fresh evidence-validated retrieval output."""
+    as_of = meta["asOf"]
+    if datetime.date.fromisoformat(as_of).isoformat() != as_of:
+        raise ValueError("noncanonical date")
+    if (meta["evidenceValidationPerformed"] is not True
+            or "construction" not in meta["committedDomains"]
+            or not re.fullmatch(r"[0-9a-f]{40}", meta["baseCommit"] or "")
+            or not all(DIGEST.fullmatch(meta[k]) for k in ("corpusDigest", "sourceRegistryDigest"))):
+        raise ValueError("unverified projection provenance")
+    objects, groups, seen = {}, collections.defaultdict(list), set()
+    counts = dict.fromkeys(retrieval.MODES, 0)
+    for row in sorted(rows, key=lambda r: r["id"]):
+        pid, digest, kind = row["id"], row["digest"], row["kind"]
+        if pid in seen or not ID.fullmatch(pid) or not DIGEST.fullmatch(digest):
+            raise ValueError("invalid or duplicate proposition identity")
+        seen.add(pid)
+        mode, reasons, force, basis = retrieval.mode(row, as_of, "construction", tuple(meta["committedDomains"]))
+        counts[mode] += 1
+        # The operational surface deliberately does not distribute restricted, contextual,
+        # historical or excluded propositions. Their research remains in the Factory.
+        if mode != "ACTIONABLE":
+            continue
+        if not KIND.fullmatch(kind) or not row["evidence"]:
+            raise ValueError("actionable record lacks kind or evidence")
+        summary = {k: row[k] for k in ("id", "digest", "kind", "title", "actor", "jurisdiction")}
+        detail = dict(summary, action=row["action"], sourceReferences=sorted(set(row["evidence"])),
+                      applicabilityScope=row["applicabilityScope"], eligibilityReasons=reasons,
+                      legalForce=force, legalForceBasis=basis, applicability="UNKNOWN",
+                      unresolvedInformation=["SCENARIO_APPLICABILITY_NOT_EVALUATED",
+                                             "DIGEST_BOUND_EXECUTABLE_RULE_NOT_AVAILABLE"])
+        groups[kind].append(dict(summary, detailDigest=_put(objects, detail)))
+    partitions = []
+    for kind, entries in sorted(groups.items()):
+        pages = [_put(objects, entries[i:i + PAGE_SIZE]) for i in range(0, len(entries), PAGE_SIZE)]
+        partitions.append({"kind": kind, "pages": pages})
+    if sum(len(p["pages"]) for p in partitions) > MAX_PAGES:
+        raise ValueError("manifest page budget exceeded")
+    manifest = dict(schema=SCHEMA, domain="construction", asOf=as_of, baseCommit=meta["baseCommit"],
+                    corpusDigest=meta["corpusDigest"], sourceRegistryDigest=meta["sourceRegistryDigest"],
+                    policyVersion=meta["policyVersion"], retrievalVersion=meta["retrievalVersion"],
+                    counts=counts, partitions=partitions,
+                    notice="Research candidates only; not a scenario decision or compliance certification.")
+    version = _put(objects, manifest)
+    return version, objects
+
+
+def _git(root, *args):
+    return subprocess.check_output(["git", "-C", str(root), *args], text=True).strip()
+
+
+def build(root, as_of):
+    """Read only a clean pinned checkout, never accept a caller-supplied eligibility report."""
+    root = pathlib.Path(root).resolve()
+    head = _git(root, "rev-parse", "HEAD")
+    if _git(root, "status", "--porcelain", "--untracked-files=all"):
+        raise ValueError("distribution requires a clean checkout")
+    meta, rows = retrieval.build(root, as_of, validate_evidence=True)
+    if meta["baseCommit"] != head or _git(root, "rev-parse", "HEAD") != head or _git(
+            root, "status", "--porcelain", "--untracked-files=all"):
+        raise ValueError("checkout changed during projection")
+    return _bundle(meta, rows)
+
+
+def write_objects(directory, objects):
+    """Content-addressed files; reuse identical bytes, refuse existing corrupt objects."""
+    directory = pathlib.Path(directory)
+    directory.mkdir(parents=True, exist_ok=True)
+    created = reused = new_bytes = 0
+    for digest, data in sorted(objects.items()):
+        if sha(data) != digest:
+            raise ValueError("object digest mismatch")
+        path = directory / digest
+        try:
+            with path.open("xb") as stream:
+                stream.write(data)
+            created += 1
+            new_bytes += len(data)
+        except FileExistsError:
+            if path.read_bytes() != data:
+                raise ValueError("existing object digest mismatch")
+            reused += 1
+    return {"createdObjects": created, "reusedObjects": reused, "bundleBytes": sum(map(len, objects.values())),
+            "newObjectBytes": new_bytes}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", required=True)
+    parser.add_argument("--as-of", required=True)
+    parser.add_argument("--output", required=True, help="Object directory outside the checkout")
+    args = parser.parse_args()
+    root, output = pathlib.Path(args.root).resolve(), pathlib.Path(args.output).resolve()
+    if output.is_relative_to(root):
+        parser.error("output must be outside the checkout")
+    start = time.perf_counter()
+    version, objects = build(root, args.as_of)
+    metrics = write_objects(output, objects)
+    print(json.dumps(dict(metrics, version=version, buildMilliseconds=round((time.perf_counter() - start) * 1000),
+                          manifestBytes=len(objects[version])), sort_keys=True))
+
+
+if __name__ == "__main__":
+    main()
