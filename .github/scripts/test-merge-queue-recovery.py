@@ -17,6 +17,77 @@ def http(code, body=b"", headers=None):
     return urllib.error.HTTPError("https://api.github.com/example", code, "", headers or {}, io.BytesIO(body))
 
 
+class ReservationTests(unittest.TestCase):
+    def setUp(self):
+        self.now = datetime.datetime(2026, 12, 20, 10, 4, 45, tzinfo=datetime.timezone.utc)
+        self.run = {"id": 973, "run_attempt": 2, "head_sha": "a" * 40,
+                    "created_at": "2026-12-20T10:02:00Z", "run_started_at": "2026-12-20T10:02:41Z",
+                    "status": "queued"}
+
+    def decide(self, jobs, clock=None):
+        api = Mock(return_value={"jobs": jobs, "total_count": len(jobs)})
+        decision = rec.ci_wait_decision(self.run, clock or self.now, 2, 120, api)
+        return decision, api
+
+    def test_initial_wait_and_active_workflow_need_no_job_lookup(self):
+        for status, clock in (("queued", self.now - datetime.timedelta(seconds=10)),
+                              ("in_progress", self.now)):
+            self.run["status"] = status
+            result, api = self.decide([], clock)
+            self.assertFalse(result["expired"])
+            api.assert_not_called()
+
+    def test_idle_aggregate_uses_real_last_completion_across_workers(self):
+        jobs = [{"status": "completed", "conclusion": "success", "started_at": "2026-12-20T10:03:42Z",
+                 "completed_at": "2026-12-20T10:04:44Z"},
+                {"status": "queued", "created_at": "2026-12-20T10:04:44Z"}]
+        decision, api = self.decide(jobs)
+        self.assertEqual(decision["idleSeconds"], 1)
+        self.assertFalse(decision["expired"])
+        api.assert_called_once_with("GET", "/actions/runs/973/attempts/2/jobs?per_page=100")
+        decision, _ = self.decide(jobs, self.now + datetime.timedelta(seconds=120))
+        self.assertTrue(decision["expired"])
+        self.assertEqual(decision["reason"], "CI_RUNNER_WAIT_EXHAUSTED")
+
+    def test_real_active_job_is_not_an_initial_runner_wait(self):
+        result, _ = self.decide([{"status": "in_progress", "started_at": "2026-12-20T10:03:42Z"}])
+        self.assertEqual(result["reason"], "CI_JOB_RUNNING")
+        self.assertFalse(result["expired"])
+
+    def test_no_jobs_and_skipped_jobs_do_not_extend_initial_wait(self):
+        for jobs in ([], [{"status": "completed", "conclusion": "skipped",
+                           "started_at": "2026-12-20T10:04:44Z", "completed_at": "2026-12-20T10:04:44Z"}]):
+            result, _ = self.decide(jobs)
+            self.assertTrue(result["expired"])
+            self.assertEqual(result["reason"], "CI_RUNNER_WAIT_EXHAUSTED")
+
+    def test_new_attempt_uses_its_start_not_original_creation(self):
+        self.run["created_at"] = "2026-12-19T10:02:00Z"
+        self.run["run_started_at"] = "2026-12-20T10:04:30Z"
+        result, api = self.decide([])
+        self.assertFalse(result["expired"])
+        self.assertEqual(result["attemptAgeSeconds"], 15)
+        api.assert_not_called()
+
+    def test_incomplete_or_wrong_attempt_never_proves_runner_wait(self):
+        for answer in ({"jobs": [], "total_count": 1},
+                       {"jobs": [{"status": "in_progress", "run_attempt": 1}]},
+                       {"jobs": [{"status": "completed", "conclusion": "success"}]}):
+            result = rec.ci_wait_decision(self.run, self.now, 2, 120, Mock(return_value=answer))
+            self.assertFalse(result["expired"])
+            self.assertEqual(result["reason"], "CI_RUNNER_EVIDENCE_UNKNOWN")
+        result = rec.ci_wait_decision(self.run, self.now, 2, 120, Mock(side_effect=http(503)))
+        self.assertEqual(result["reason"], "CI_RUNNER_EVIDENCE_UNKNOWN")
+        self.assertFalse(result["expired"])
+
+    def test_hard_timeout_remains_even_if_jobs_progress_or_evidence_is_unknown(self):
+        result, api = self.decide([{"status": "in_progress", "started_at": "2026-12-20T10:03:42Z"}],
+                                  self.now + datetime.timedelta(hours=2))
+        self.assertTrue(result["expired"])
+        self.assertEqual(result["reason"], "CI_STUCK")
+        api.assert_not_called()
+
+
 class RecoveryTests(unittest.TestCase):
     def test_permission_not_retried_and_body_preserved_for_504(self):
         error = http(403, b"GitHub Actions is not permitted to create or approve pull requests; SECRET")
