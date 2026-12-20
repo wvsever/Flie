@@ -149,7 +149,12 @@ def check_mapping(mapping):
             and ref.split("#", 1)[1] for ref in evidence):
         raise ValueError("missing source passage binding")
     timing = mapping["timing"]
-    if timing is not None and not typed(timing, "text"):
+    if isinstance(timing, dict):
+        if (mapping["kind"] != "DEADLINE" or set(timing) != {"eventField", "calendarDays"}
+                or not isinstance(timing["eventField"], str) or FIELDS.get(timing["eventField"]) != "date"
+                or type(timing["calendarDays"]) is not int or not -36600 <= timing["calendarDays"] <= 36600):
+            raise ValueError("invalid reviewed calendar deadline")
+    elif timing is not None and not typed(timing, "text"):
         raise ValueError("invalid reviewed timing")
     if mapping["kind"] == "DEADLINE" and timing is None:
         raise ValueError("deadline requires reviewed timing")
@@ -160,7 +165,7 @@ def evaluate_mapping(mapping, facts, as_of):
     check_mapping(mapping)
     day(as_of)
     if not mapping["validFrom"] <= as_of < mapping["validUntil"]:
-        return {"state": UNKNOWN, "reason": "OUTSIDE_REVIEWED_INTERVAL"}
+        return {"state": UNKNOWN, "reason": "OUTSIDE_REVIEWED_INTERVAL", "compliance": UNKNOWN}
     condition = expression(mapping["condition"], facts)
     exception = expression(mapping["exceptions"], facts) if mapping["exceptions"] is not None else None
     transition = expression(mapping["transition"], facts) if mapping["transition"] is not None else None
@@ -171,10 +176,18 @@ def evaluate_mapping(mapping, facts, as_of):
     if exception is not None:
         values.append({TRUE: FALSE, FALSE: TRUE, UNKNOWN: UNKNOWN}[exception["value"]])
     state = "NOT_APPLICABLE" if FALSE in values else UNKNOWN if UNKNOWN in values else "APPLIES"
-    result = {"state": state, "kind": mapping["kind"],
+    result = {"state": state, "kind": mapping["kind"], "compliance": UNKNOWN,
               "trace": {"condition": condition, "exception": exception, "transition": transition}}
     if state == "APPLIES":
-        result.update(action=mapping["action"], timing=mapping["timing"])
+        timing = mapping["timing"]
+        if isinstance(timing, dict):
+            try:
+                due = (day(facts.get(timing["eventField"])) +
+                       datetime.timedelta(days=timing["calendarDays"])).isoformat()
+            except (ValueError, OverflowError, TypeError):
+                return dict(result, state=UNKNOWN, reason="DEADLINE_FACT_UNKNOWN")
+            result["deadline"] = due
+        result.update(action=mapping["action"], timing=timing)
     return result
 
 
@@ -200,7 +213,7 @@ def eligible(mapping, row, assessment, as_of):
 def evaluate(root, rule_id, facts, as_of):
     """Public research-only entry point: trusted checkout, explicit date, no caller approvals."""
     result = {"engineVersion": VERSION, "ruleId": rule_id, "asOf": as_of,
-              "state": UNKNOWN, "reason": "NO_INDEPENDENTLY_APPROVED_MAPPING"}
+              "state": UNKNOWN, "reason": "NO_INDEPENDENTLY_APPROVED_MAPPING", "compliance": UNKNOWN}
     try:
         day(as_of)
         entry = APPROVED_RULES.get(rule_id)
