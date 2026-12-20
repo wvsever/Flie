@@ -541,6 +541,75 @@ class RequestHealthTest(Fixture):
             git(self.seed, "push", "origin", "--delete", remote.REQUEST_PREFIX + SESSION_B)
             self.assertEqual(len(cli.request_heads(args)), 1)
 
+    def test_request_workflow_refresh_preserves_exact_requests_and_concurrent_appends(self):
+        spec = importlib.util.spec_from_file_location("request_refresh", HERE / "legal-factory-refresh-requests.py")
+        refresh = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(refresh)
+        workflow = self.seed / refresh.WORKFLOW
+        workflow.parent.mkdir(parents=True, exist_ok=True)
+        workflow.write_text("old workflow\n")
+        git(self.seed, "add", "-A")
+        git(self.seed, "commit", "-m", "old trusted workflow")
+        git(self.seed, "push", "origin", "main")
+        branch = remote.REQUEST_PREFIX + SESSION_A
+        git(self.seed, "checkout", "-b", branch, "main")
+        body = self.request("claims.renew", {})
+        path = remote.REQUEST_DIR + "/" + body["requestId"] + ".json"
+        write_json(self.seed / path, body)
+        git(self.seed, "add", "-A")
+        git(self.seed, "commit", "-m", "agent request")
+        tip = git(self.seed, "rev-parse", "HEAD")
+        git(self.seed, "push", "origin", branch)
+        git(self.seed, "checkout", "main")
+        workflow.write_text("new trusted workflow\n")
+        git(self.seed, "add", "-A")
+        git(self.seed, "commit", "-m", "new trusted workflow")
+        main = git(self.seed, "rev-parse", "HEAD")
+        git(self.seed, "push", "origin", "main")
+        ex = self.runner()
+        git(ex.root, "fetch", "origin", branch)
+        outcome, prepared = refresh.prepare_refresh(ex.root, main, tip)
+        self.assertEqual(outcome, "PREPARED")
+        self.assertEqual(git(ex.root, "rev-list", "--parents", "-n", "1", prepared).split(),
+                         [prepared, tip, main])
+        self.assertEqual(git(ex.root, "rev-parse", prepared + ":" + remote.REQUEST_DIR),
+                         git(ex.root, "rev-parse", tip + ":" + remote.REQUEST_DIR))
+        self.assertEqual(git(ex.root, "diff", "--name-only", main, prepared), path)
+        self.assertEqual(refresh.remote_tip(ex.root, "origin", branch), tip)
+        # Another agent append wins; the stale refresh never overwrites it.
+        git(self.seed, "checkout", branch)
+        second = self.request("claims.release", {})
+        write_json(self.seed / remote.REQUEST_DIR / (second["requestId"] + ".json"), second)
+        git(self.seed, "add", "-A")
+        git(self.seed, "commit", "-m", "concurrent request")
+        newer = git(self.seed, "rev-parse", "HEAD")
+        git(self.seed, "push", "origin", branch)
+        self.assertEqual(refresh.push_refresh(ex.root, "origin", "main", main, branch, tip, prepared),
+                         "REQUEST_ADVANCED")
+        self.assertEqual(refresh.remote_tip(ex.root, "origin", branch), newer)
+        git(ex.root, "fetch", "origin", branch)
+        outcome, prepared = refresh.prepare_refresh(ex.root, main, newer)
+        self.assertEqual(outcome, "PREPARED")
+        self.assertEqual(refresh.push_refresh(ex.root, "origin", "main", main, branch, newer, prepared),
+                         "REFRESHED")
+        self.assertEqual(refresh.prepare_refresh(ex.root, main, prepared), ("CURRENT", None))
+        self.assertEqual(git(ex.root, "rev-parse", prepared + ":" + remote.REQUEST_DIR),
+                         git(ex.root, "rev-parse", newer + ":" + remote.REQUEST_DIR))
+        # Never normalize an agent branch with an unrelated workflow edit.
+        git(self.seed, "checkout", "-b", remote.REQUEST_PREFIX + SESSION_B, tip)
+        workflow.write_text("untrusted workflow\n")
+        git(self.seed, "add", "-A")
+        git(self.seed, "commit", "-m", "untrusted change")
+        dirty = git(self.seed, "rev-parse", "HEAD")
+        git(self.seed, "push", "origin", remote.REQUEST_PREFIX + SESSION_B)
+        git(ex.root, "fetch", "origin", remote.REQUEST_PREFIX + SESSION_B)
+        self.assertEqual(refresh.prepare_refresh(ex.root, main, dirty), ("UNSAFE_REQUEST_DELTA", None))
+        now = datetime.datetime.now(datetime.timezone.utc)
+        self.assertEqual(refresh.live_sessions({"claims": [
+            {"session": SESSION_A, "state": "CLAIMED", "expiresAt": (now + datetime.timedelta(hours=1)).isoformat()},
+            {"session": SESSION_B, "state": "CLAIMED", "expiresAt": (now - datetime.timedelta(hours=1)).isoformat()}
+        ]}, now), {SESSION_A})
+
 
 class ReadFailureIsolationTest(Fixture):
     def execute_rows(self, ex, bodies, lane="read-only"):
@@ -1244,6 +1313,35 @@ class LeaseOnlySchedulingTest(Fixture):
             self.assertEqual(output.read_text(), "full_setup_required=1\n")
         self.assertFalse(ex.store.exists(remote.response_path(request["requestId"])))
 
+    def test_mixed_lease_preflight_bypasses_redundant_sparse_sweep(self):
+        ex = self.runner()
+        package, fence = self.claim(ex, [1])
+        qid, candidate = self.define(ex, [2], SESSION_B)
+        first = remote.REQUEST_PREFIX + SESSION_A
+        self.push(self.request("claims.renew", {"packageId": package["packageId"], "fence": fence}),
+                  first, create=True)
+        heavy = self.request("claims.claim", {"packageId": candidate["packageId"],
+                             "role": "REVIEWER", "queueRequestId": qid}, SESSION_B)
+        self.push(heavy, remote.REQUEST_PREFIX + SESSION_B, create=True)
+        cli = self.cli()
+        output = self.base / "output"
+        with mock.patch.object(cli, "ROOT", ex.root), mock.patch.dict(os.environ, {"GITHUB_OUTPUT": str(output)}):
+            argv = ["--lane", "serialized", "pending", "--any", "--lease-candidate", "--first", first]
+            with mock.patch.object(cli, "legacy_setup_gate", return_value=False):
+                self.assertEqual(cli.main(argv), 0)
+                self.assertEqual(output.read_text(), "pending=1\nlease_candidate=0\n")
+            output.write_text("")
+            with mock.patch.object(cli, "legacy_setup_gate", return_value=True):
+                self.assertEqual(cli.main(argv), 0)
+                self.assertEqual(output.read_text(), "pending=1\nlease_candidate=1\n")
+        # A bounded lease prefix is not proof of sparse eligibility.
+        renew = json.dumps({"operation": "claims.renew", "parameters": {}}).encode()
+        full = json.dumps({"operation": "claims.claim", "parameters": {}}).encode()
+        self.assertEqual(cli.lease_preflight_hint(iter([])), (False, False, 0))
+        self.assertEqual(cli.lease_preflight_hint(iter([renew, full])), (True, False, 2))
+        self.assertEqual(cli.lease_preflight_hint(iter([renew] * 8 + [full])), (True, True, 8))
+        self.assertFalse(ex.store.exists(remote.response_path(heavy["requestId"])))
+
     def test_idle_core_recovery_reaps_without_corpus(self):
         ex = self.runner()
         _, expired_fence = self.claim(ex, [1], ttl=60)
@@ -1924,6 +2022,51 @@ class PendingLaneRoutingTest(Fixture):
             self.assertEqual(cli.main(["--lane", "read-only", "process", "--branch", branch]), 0)
             self.assertTrue(ex.store.exists(remote.response_path(heavy["requestId"])))
 
+    def test_source_only_route_pins_tip_and_preserves_full_evidence_requirements(self):
+        spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
+        cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
+        branch = remote.REQUEST_PREFIX + SESSION_A
+        git(self.seed, "checkout", "-b", branch, "main")
+        search = self.request("source.search", {"query": "workplace"})
+        passage = self.request("source.passages", {"passageIds": ["p-" + f"{1:024x}"]})
+        heavy = self.request("packages.define", {"propositionIds": [pid(1)]})
+        def push(body):
+            write_json(self.seed / remote.REQUEST_DIR / (body["requestId"] + ".json"), body)
+            git(self.seed, "add", "-A")
+            git(self.seed, "commit", "-m", "request")
+            git(self.seed, "push", "origin", branch)
+        push(search)
+        push(passage)
+        ex = self.runner()
+        output = self.base / "source-only-output"
+        shard = ex.root / remote.PASSAGES / "src-a.jsonl"
+        shard.parent.mkdir(parents=True, exist_ok=True)
+        shard.write_text(json.dumps({"id": "p-" + f"{1:024x}"}) + "\n")
+        with mock.patch.object(cli, "ROOT", ex.root), mock.patch.object(cli, "executor", return_value=ex), \
+                mock.patch.dict(os.environ, {"GITHUB_OUTPUT": str(output)}):
+            argv = ["pending", "--branch", branch, "--capabilities"]
+            self.assertEqual(cli.main(argv), 0)
+            fields = dict(line.split("=", 1) for line in output.read_text().splitlines())
+            self.assertEqual(fields["read_only_needs_evidence"], "1")
+            self.assertEqual(fields["read_only_source_only"], "1")
+            self.assertEqual(fields["read_only"], "2")
+            push(heavy)
+            output.write_text("")
+            self.assertEqual(cli.main(argv), 0)
+            mixed = dict(line.split("=", 1) for line in output.read_text().splitlines())
+            self.assertEqual(mixed["read_only_source_only"], "0")
+            with mock.patch.object(ex, "snapshot", side_effect=AssertionError("source-only operation loaded corpus")):
+                self.assertEqual(cli.main(["--lane", "read-only", "process", "--branch", branch,
+                                           "--commit", fields["request_commit"]]), 0)
+            for request in (search, passage):
+                self.assertEqual(json.loads(ex.store.read(remote.response_path(request["requestId"])))["status"], "OK")
+            self.assertFalse(ex.store.exists(remote.response_path(heavy["requestId"])))
+        self.assertFalse(cli.source_only_read(b"null"))
+        self.assertFalse(cli.source_only_read(b"not-json"))
+        self.assertFalse(cli.source_only_read(json.dumps(heavy).encode()))
+        self.assertFalse(cli.source_only_read(json.dumps(self.request("source.context", {})).encode()))
+
     def test_package_definition_requires_evidence_setup(self):
         ex = self.runner()
         body = self.request("packages.define", {"propositionIds": [pid(1)]})
@@ -2540,6 +2683,32 @@ class RequestValidationTest(Fixture):
 
 
 class ClaimTest(Fixture):
+    def test_lr7c_queue_excludes_live_claims_and_enforces_exclusivity_on_old_queue(self):
+        ex = self.runner()
+        parameters = {"scope": "all", "size": 1, "maxSize": 10, "includeRejected": True}
+        before = self.ok(ex, "queue.build", parameters)
+        data = ex.stored_json(before["requestId"], "queue.json")
+        package = data["packages"][0]
+        n = next(n for n in (1, 2, 3) if package["members"][0]["id"] == pid(n))
+        # An older ordinary claim is not revoked, and the same proposition is
+        # omitted from new allocation even if its package has a different ID.
+        ordinary, fence = self.claim(ex, [n], session=SESSION_B)
+        blocked = self.send(ex, self.request("claims.claim", {
+            "packageId": package["packageId"], "queueRequestId": before["requestId"], "role": "REVIEWER"}))
+        self.assertEqual(blocked["status"], "CONFLICT")
+        after = self.ok(ex, "queue.build", parameters)
+        self.assertEqual(after["result"]["allocation"]["activeExcluded"], 1)
+        self.assertNotIn(pid(n), {m["id"] for k in ex.stored_json(after["requestId"], "queue.json")["packages"]
+                                  for m in k["members"]})
+        self.ok(ex, "claims.release", {"packageId": ordinary["packageId"], "fence": fence}, SESSION_B)
+        claimed = self.ok(ex, "claims.claim", {"packageId": package["packageId"],
+                            "queueRequestId": before["requestId"], "role": "REVIEWER"})
+        self.assertTrue(claimed["result"]["claim"]["exclusiveLR7C"])
+        qid, normal = self.define(ex, [n], SESSION_B)
+        overlap = self.send(ex, self.request("claims.claim", {"packageId": normal["packageId"],
+                            "queueRequestId": qid, "role": "REVIEWER"}, SESSION_B))
+        self.assertEqual(overlap["status"], "CONFLICT")
+
     def test_explicit_package_claim_and_digest_lookup_skip_full_projection(self):
         ex = self.runner()
         expected = ex.snapshot(False)
@@ -2993,6 +3162,33 @@ class AssessmentTest(Fixture):
                 "resultReference": name, "resultSha256": queue.sha(review), "provenance": "INDEPENDENT_SEMANTIC",
                 "dimensions": dims, "productRelevance": {"construction": dim},
                 "findingSubcodes": [{"findingId": "f1", "subcode": "OUTSIDE_PRODUCT_SCOPE"}]}
+
+    def test_lr7c_queue_suppresses_complete_same_day_staged_reassessment(self):
+        ex = self.runner()
+        parameters = {"scope": "all", "size": 1, "maxSize": 10, "includeRejected": True}
+        original = self.ok(ex, "queue.build", parameters)
+        package = next(k for k in ex.stored_json(original["requestId"], "queue.json")["packages"]
+                       if [m["id"] for m in k["members"]] == [pid(1)])
+        old, fence = self.claim(ex, [1], session=SESSION_B)
+        review = self.review(old)
+        dims = {k: {"value": value, "rationale": "Synthetic unresolved dimension",
+                    "reviewedScope": "Synthetic facts", "evidenceRefs": ["e1"], "missingSources": []}
+                for k, value in quality.UNKNOWN.items()}
+        assessment = dict(self.assessment(review, **dims), lifecycleStage="REASSESSMENT")
+        submitted = self.ok(ex, "submit.result", {"fence": fence, "result": review,
+                            "assessments": [assessment]}, SESSION_B)
+        self.ok(ex, "claims.complete", {"packageId": old["packageId"], "fence": fence,
+                    "submissionRequestId": submitted["requestId"]}, SESSION_B)
+        with mock.patch.object(ex.store, "prefetch_paths", wraps=ex.store.prefetch_paths) as hydrate:
+            updated = self.ok(ex, "queue.build", parameters)
+        self.assertEqual({call.kwargs["purpose"] for call in hydrate.call_args_list},
+                         {"lr7c-markers", "lr7c-receipts", "lr7c-assessments"})
+        self.assertEqual(updated["result"]["allocation"]["sameDayReassessmentsExcluded"], 1)
+        retry = self.send(ex, self.request("claims.claim", {"packageId": package["packageId"],
+                          "queueRequestId": original["requestId"], "role": "REVIEWER"}))
+        self.assertEqual(retry["errors"][0]["code"], "LR7C_ALREADY_REASSESSED")
+        # Intentional independent follow-up is still available.
+        self.claim(ex, [1], session=SESSION_A)
 
     def test_pinned_assessment_context_reuses_static_inputs_and_keeps_stale_refusal(self):
         ex = self.runner()
@@ -3837,7 +4033,8 @@ class SubmissionTest(Fixture):
         package, fence = self.claim(ex, [2])
         self.ok(ex, "submit.result", {"fence": fence, "result": result(
             package["packageId"], "INITIAL_REVIEW", SESSION_A, [item(2, self.digest(2))])})
-        with mock.patch.object(ex.store, "read_blob", wraps=ex.store.read_blob) as read:
+        with mock.patch.object(ex.store, "read_blob", wraps=ex.store.read_blob) as read, \
+                mock.patch.object(ex.store, "prefetch_blobs", wraps=ex.store.prefetch_blobs) as prefetch:
             first = ex.staged_results()
             self.assertEqual(len(first), 1)
             self.assertEqual(ex.staged_results(), first)
@@ -3845,6 +4042,24 @@ class SubmissionTest(Fixture):
             ex.store.refresh()
             self.assertEqual(ex.staged_results(), first)
             self.assertEqual(read.call_count, 1)
+            self.assertEqual(prefetch.call_count, 3)
+        # A transport failure is never interpreted as an empty staged history.
+        fresh = self.runner()
+        with mock.patch.object(fresh.store, "prefetch_blobs",
+                               side_effect=claims.LedgerError("immutable blob unavailable")):
+            with self.assertRaisesRegex(claims.LedgerError, "immutable blob unavailable"):
+                fresh.staged_results()
+
+    def test_prefetch_paths_uses_only_present_immutable_blob_ids(self):
+        ex = self.runner()
+        ex.store.write({"responses/first.json": b"first", "responses/second.json": b"second"}, "seed")
+        ids = ex.store.blobs("responses")
+        with mock.patch.object(ex.store, "prefetch_blobs", return_value=2) as hydrate:
+            self.assertEqual(ex.store.prefetch_paths(
+                ["responses/first.json", "responses/missing.json", "responses/second.json",
+                 "responses/first.json"], purpose="test"), 2)
+            self.assertEqual(set(hydrate.call_args.args[0]), set(ids.values()))
+        self.assertEqual(ex.store.read("responses/first.json"), b"first")
 
     def test_parallel_publications_of_same_submission_create_only_one_branch(self):
         from concurrent.futures import ThreadPoolExecutor
@@ -4544,6 +4759,51 @@ class BatchedPersistenceTest(Fixture):
         self.assertEqual(len(sleeps), 11)
         self.assertLessEqual(sum(sleeps), 24.000001)
         self.assertFalse(self.runner().store.exists("responses/absent.json"))
+
+    def test_warm_response_append_reuses_only_acknowledged_tip_and_retries_exact_cas(self):
+        import contextlib
+        import io
+        from legalfactory.remotestore import AlreadyExists
+        store, competitor = self.runner().store, self.runner().store
+        out = io.StringIO()
+        with mock.patch.dict(os.environ, {"GITHUB_ACTIONS": "true"}), contextlib.redirect_stderr(out):
+            first = store.write({"responses/first.json": b"first"}, "first")
+            with mock.patch.object(store, "refresh", wraps=store.refresh) as refresh:
+                second = store.write({"responses/second.json": b"second"}, "second")
+                refresh.assert_not_called()
+            self.assertEqual(git(store.repo, "rev-list", "--parents", "-n", "1", second).split(),
+                             [second, first])
+            competitor.write({"responses/other.json": b"other"}, "concurrent append")
+            with mock.patch.object(store, "refresh", wraps=store.refresh) as refresh:
+                store.write({"responses/third.json": b"third"}, "retry on new parent")
+                self.assertGreaterEqual(refresh.call_count, 1)
+            competitor.refresh()
+            competitor.write({"responses/winner.json": b"winner"}, "winner")
+            with self.assertRaises(AlreadyExists):
+                store.write({"responses/winner.json": b"loser"}, "loser")
+        rows = [json.loads(line.split(": ", 1)[1]) for line in out.getvalue().splitlines()
+                if line.startswith("Factory response persistence v1: ")]
+        self.assertEqual(rows[1]["warmTipReuses"], 1)
+        self.assertEqual(rows[1]["refreshes"], 0)
+        self.assertEqual(rows[1]["casRejections"], 0)
+        self.assertTrue(all(v >= 0 for v in rows[1]["phaseSeconds"].values()))
+        self.assertTrue(any(r["warmTipReuses"] == 1 and r["casRejections"] >= 1
+                            and r["outcome"] == "recovered" for r in rows))
+        fresh = self.runner().store
+        for name in ("first", "second", "other", "third", "winner"):
+            self.assertEqual(fresh.read(f"responses/{name}.json"), name.encode())
+
+    def test_warm_response_append_refuses_rewound_history(self):
+        store = self.runner().store
+        first = store.write({"responses/first.json": b"first"}, "first")
+        second = store.write({"responses/second.json": b"second"}, "second")
+        self.assertNotEqual(first, second)
+        # Simulate an out-of-band administrative rewind of the bare remote.
+        git(self.origin, "update-ref", "refs/heads/" + store.branch, first, second)
+        with self.assertRaisesRegex(claims.LedgerError, "response history changed"):
+            store.write({"responses/third.json": b"third"}, "third")
+        self.assertEqual(git(self.origin, "rev-parse", store.branch), first)
+        self.assertFalse(self.runner().store.exists("responses/third.json"))
 
     def test_persistence_measurement_counts_clean_push_and_existing_path(self):
         import contextlib

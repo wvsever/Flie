@@ -321,6 +321,17 @@ def process_branch(ex, branch, commit, main_ref, lane="all", answered=None, stat
         count += 1
         if statuses is not None:
             statuses[response["status"]] += 1
+        # A durable accepted review may wake the existing publication lane.
+        # This is only a wake-up hint; never let output failure alter the response.
+        if (lane == "serialized" and response["operation"] == "submit.result"
+                and response["status"] == "OK"
+                and (response.get("result") or {}).get("publicationMode") == "BULK_CANDIDATE"
+                and os.environ.get("GITHUB_OUTPUT")):
+            try:
+                with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+                    out.write("bulk_candidate=1\n")
+            except OSError:
+                print("Bulk wake signal unavailable; scheduled recovery remains", file=sys.stderr)
         print(f"{response['requestId']} {response['operation']} -> {response['status']}"
               + (f" ({response['errors'][0]['code']})" if response["errors"] else ""))
     print(f"{branch}: {count} request(s) answered" + (f" in the {lane} lane" if lane != "all" else ""))
@@ -1026,6 +1037,40 @@ def legacy_setup_gate():
             and "--lane serialized sweep --adaptive --lease-only" in definition)
 
 
+LEASE_PREFLIGHT_LOOKAHEAD = 8
+
+
+def lease_preflight_hint(rows, limit=LEASE_PREFLIGHT_LOOKAHEAD):
+    """Bound the extra lookahead when the first pending request is lease-only.
+
+    One known heavy request is sufficient to bypass the redundant sparse
+    sweep. An entirely lease-only prefix is merely a hint: the sparse worker
+    must still independently validate the complete current inventory.
+    """
+    inspected = 0
+    for raw in itertools.islice(rows, limit):
+        inspected += 1
+        if not lease_only_request(raw):
+            return True, False, inspected
+    return bool(inspected), bool(inspected), inspected
+
+
+def source_only_read(raw):
+    """Only handlers whose complete inputs are the source archive and index.
+
+    A restricted setup never authorizes an operation or weakens evidence
+    checks. Mixed, malformed or dependent requests keep full setup.
+    """
+    try:
+        body = json.loads(raw) if len(raw) <= remote.MAX_REQUEST_BYTES else None
+        return (isinstance(body, dict)
+                and body.get("operation") in ("source.passages", "source.search")
+                and isinstance(body.get("parameters"), dict)
+                and not request_dependencies(raw))
+    except (ValueError, TypeError, AttributeError):
+        return False
+
+
 def cmd_pending(args):
     """Print the number of unanswered requests of a lane over every request branch (or one), from tree reads and
     the new requests' blobs only; write pending=<n> and both lane counts to $GITHUB_OUTPUT when it is set.
@@ -1045,15 +1090,21 @@ def cmd_pending(args):
         # A workflow gate only needs existence, not exact counts. A negative result still
         # requires scanning every head; the writer independently rechecks a fresh snapshot.
         heads.sort(key=lambda row: (row[1] != args.first, row[1]))
-        found = next((raw for sha, _ in heads for _, _, raw in request_rows(sha, answered)
-                      if lane_matches(remote.lane_of(raw), args.lane)), None)
-        pending = int(found is not None)
+        rows = (raw for sha, _ in heads for _, _, raw in request_rows(sha, answered)
+                if lane_matches(remote.lane_of(raw), args.lane))
+        if args.lease_candidate:
+            present, candidate, inspected = lease_preflight_hint(rows)
+            pending = int(present)
+            print("Lease preflight hint: " + json.dumps(
+                {"inspected": inspected, "leaseCandidate": candidate,
+                 "knownFullSetup": present and not candidate}, sort_keys=True), flush=True)
+        else:
+            pending = int(next(rows, None) is not None)
         print(f"Unanswered {args.lane} work present: {bool(pending)}")
         if os.environ.get("GITHUB_OUTPUT"):
             with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
                 out.write(f"pending={pending}\n")
                 if args.lease_candidate:
-                    candidate = found is not None and lease_only_request(found)
                     if pending and not candidate and legacy_setup_gate():
                         # Force the existing exact-inventory sparse probe to
                         # emit full_setup_required=1 for heavy work. Modern
@@ -1064,14 +1115,18 @@ def cmd_pending(args):
         return 0
     counts = {"read-only": 0, "serialized": 0, "publication": 0}
     read_only_needs_evidence = False
+    read_only_source_only = True
     for sha, _ in heads:
         # Exact routing needs counts, not createdAt order. Batch only size metadata;
         # the existence gate above deliberately retains lazy single-blob reads.
         for _, _, raw in request_rows(sha, answered, batch_sizes=True):
             lane = remote.lane_of(raw)
             counts[lane] += 1
-            if lane == "read-only" and not remote.lightweight_read_only(raw):
-                read_only_needs_evidence = True
+            if lane == "read-only":
+                if not remote.lightweight_read_only(raw):
+                    read_only_needs_evidence = True
+                if not source_only_read(raw):
+                    read_only_source_only = False
     pending = (sum(counts.values()) if args.lane == "all" else
                counts["read-only"] + counts["serialized"] if args.lane == "core" else counts[args.lane])
     print(f"{pending} unanswered {args.lane} request(s) on {len(heads)} branch(es)")
@@ -1081,6 +1136,7 @@ def cmd_pending(args):
                       f"publication={counts['publication']}\n")
             if args.capabilities:
                 out.write(f"read_only_needs_evidence={int(read_only_needs_evidence)}\n"
+                          f"read_only_source_only={int(bool(counts['read-only']) and read_only_source_only)}\n"
                           f"request_commit={heads[0][0] if heads else ''}\n")
     return 0
 
