@@ -1,0 +1,1036 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-8bfe29d1c5b861a76bf1ce25",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-lr7-eu1151-20261217"
+  },
+  "baseCommit": "44a5830c384a38e63331717cba7123fcd7f07254",
+  "startedAt": "2026-12-17T20:46:10Z",
+  "completedAt": "2026-12-17T20:58:36Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-regulation-2017-1151",
+      "sourceSha256": "449acb234d66de5e6954e56eba87bed5d24d14118685513c7bbf3a790fca6586"
+    }
+  ],
+  "assigned": [
+    "lk-46c1ed85-1f24-4d86-bc77-8a3956b40002",
+    "lk-46c1ed85-1f24-4d86-bc77-8a3956b40003",
+    "lk-46c1ed85-1f24-4d86-bc77-8a3956b40005",
+    "lk-4ab61e92-3f84-4b2d-97fe-1c583a06bd49",
+    "lk-51a3a63c-fd07-47e3-a86b-5fa0056b8342",
+    "lk-51a3a63c-fd07-47e3-a86b-5fa0056b8343",
+    "lk-51a3a63c-fd07-47e3-a86b-5fa0056b8344",
+    "lk-51a3a63c-fd07-47e3-a86b-5fa0056b8345",
+    "lk-6e9a43c2-67f1-46f2-a4d8-918f65ad000d",
+    "lk-6e9a43c2-67f1-46f2-a4d8-918f65ad000e",
+    "lk-91d405dc-19ac-4f2d-98a3-08bbd1bc0003",
+    "lk-91d405dc-19ac-4f2d-98a3-08bbd1bc0004",
+    "lk-91d405dc-19ac-4f2d-98a3-08bbd1bc0005",
+    "lk-b19c3a84-527e-4e31-bf65-1408eac20008",
+    "lk-b19c3a84-527e-4e31-bf65-1408eac20009",
+    "lk-c3a9c1b2-6d3e-4a81-91bb-6029c3cfba06",
+    "lk-c3a9c1b2-6d3e-4a81-91bb-6029c3cfba07",
+    "lk-f7e41d42-2891-4f4e-9fd0-392c25a6d945"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-46c1ed85-1f24-4d86-bc77-8a3956b40002",
+      "inputSha256": "8a7738c1831d30f2d7ba9c939635b4235cc05658046193846f2f7a6c3340b34e",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current force is not established by the archived excerpt. Article 10(1)-(2), Annex XIII points 2.1-2.2 and 5.1; UN Regulation 103 approval route. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Article 10(1)-(2), Annex XIII points 2.1-2.2 and 5.1; UN Regulation 103 approval route. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The action omits the actual information: approved vehicles and model years, OBD suitability marking where appropriate, installation instructions if needed, and inclusion in the product catalogue supplied to outlets. Original replacements meeting Article 10(2) follow the separate points 2.1-2.2 regime. Marking and documentation are separate duties.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Separately testable duties or criteria are combined in one proposition.",
+          "resolution": "OPEN",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fa4165b2efbf98f938330f16",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full referenced standards and version context not attested."
+        },
+        {
+          "passageId": "p-a9efea54666956fb8c6b9209",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read archived blind-bundle excerpt; full referenced standards and version context not attested."
+        },
+        {
+          "passageId": "p-1f59aca1c21bd0362cb4be44",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full referenced standards and version context not attested."
+        }
+      ],
+      "unreadSources": [
+        "Article 10(1)-(2), Annex XIII points 2.1-2.2 and 5.1; UN Regulation 103 approval route. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+      ],
+      "notes": "Annex XIII point 5.1 requires clear indelible manufacturer name or trademark marking and accompanying information. The action omits the actual information: approved vehicles and model years, OBD suitability marking where appropriate, installation instructions if needed, and inclusion in the product catalogue supplied to outlets. Original replacements meeting Article 10(2) follow the separate points 2.1-2.2 regime. Marking and documentation are separate duties."
+    },
+    {
+      "propositionId": "lk-46c1ed85-1f24-4d86-bc77-8a3956b40003",
+      "inputSha256": "bd2cca2b7aa9a6aaea864f0090ba1b5ab53465a4f00d35942b6e78e32ea7816d",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current force is not established by the archived excerpt. Article 10, Annex XIII points 3.1-3.4 and Appendix 3; Implementing Regulation 2020/683 Annex IV; UN Regulation 103. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Article 10, Annex XIII points 3.1-3.4 and Appendix 3; Implementing Regulation 2020/683 Annex IV; UN Regulation 103. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The mark has specific content under point 3.2 and must be legible and indelible, visible when installed where possible under point 3.3. Article 10(1) recognizes UN Regulation 103 approval and Article 10(2) exempts specified original replacements. Do not equate every replacement with this approval route.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b0b211edf11ac3b553b17b7f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full referenced standards and version context not attested."
+        },
+        {
+          "passageId": "p-12c1295802d9e16563f55d60",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read archived blind-bundle excerpt; full referenced standards and version context not attested."
+        },
+        {
+          "passageId": "p-fa4165b2efbf98f938330f16",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full referenced standards and version context not attested."
+        }
+      ],
+      "unreadSources": [
+        "Article 10, Annex XIII points 3.1-3.4 and Appendix 3; Implementing Regulation 2020/683 Annex IV; UN Regulation 103. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+      ],
+      "notes": "Annex XIII point 3.1 requires the EC approval mark for each replacement device conforming to a type approved under this regulation as a technical unit. The mark has specific content under point 3.2 and must be legible and indelible, visible when installed where possible under point 3.3. Article 10(1) recognizes UN Regulation 103 approval and Article 10(2) exempts specified original replacements. Do not equate every replacement with this approval route."
+    },
+    {
+      "propositionId": "lk-46c1ed85-1f24-4d86-bc77-8a3956b40005",
+      "inputSha256": "18b2ea4e5e98d96a2a3aa4062af1229c7de0773eaea1bf94c6136ea8f898942e",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current force is not established by the archived excerpt. Annex XIII points 4.1 and 4.4, UN Regulation 103 point 5 and original vehicle approval records. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Annex XIII points 4.1 and 4.4, UN Regulation 103 point 5 and original vehicle approval records. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The rule belongs to approval of replacement pollution-control devices. Points 4.1.2-4.1.4 adapt terminology, regulated pollutants and durability requirements; point 4.4 separately addresses periodically regenerating systems. It does not impose a new fleet inspection.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-12c1295802d9e16563f55d60",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full referenced standards and version context not attested."
+        },
+        {
+          "passageId": "p-fa4165b2efbf98f938330f16",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read archived blind-bundle excerpt; full referenced standards and version context not attested."
+        },
+        {
+          "passageId": "p-a9efea54666956fb8c6b9209",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full referenced standards and version context not attested."
+        }
+      ],
+      "unreadSources": [
+        "Annex XIII points 4.1 and 4.4, UN Regulation 103 point 5 and original vehicle approval records. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+      ],
+      "notes": "Annex XIII point 4.1.1 supports interpretation of the Regulation 103 point 5 cycle as the original vehicle type 1/type I test and cycle. The rule belongs to approval of replacement pollution-control devices. Points 4.1.2-4.1.4 adapt terminology, regulated pollutants and durability requirements; point 4.4 separately addresses periodically regenerating systems. It does not impose a new fleet inspection."
+    },
+    {
+      "propositionId": "lk-4ab61e92-3f84-4b2d-97fe-1c583a06bd49",
+      "inputSha256": "7533a4b42e053cc211201866b9d45e56d408af27913be5f76a2f572f1482abcf",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current force is not established by the archived excerpt. UN Regulation 85 points 5.2.3.1, 5.2.3.2.1, 5.2.3.3.1 and 5.2.3.4; Annex IX and Annex XX. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "UN Regulation 85 points 5.2.3.1, 5.2.3.2.1, 5.2.3.3.1 and 5.2.3.4; Annex IX and Annex XX. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The action is limited to the four referenced power-test fuel clauses, not all emission tests or the whole electric-drive power measurement. The applicable fuel type and original test method are not established by the excerpt.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d283c5e1623d48fc31d621e1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full referenced standards and version context not attested."
+        },
+        {
+          "passageId": "p-5d1ab803b3499661b95c90ec",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read archived blind-bundle excerpt; full referenced standards and version context not attested."
+        },
+        {
+          "passageId": "p-9881aa60b01e719ecb956658",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full referenced standards and version context not attested."
+        }
+      ],
+      "unreadSources": [
+        "UN Regulation 85 points 5.2.3.1, 5.2.3.2.1, 5.2.3.3.1 and 5.2.3.4; Annex IX and Annex XX. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+      ],
+      "notes": "Annex XX point 2.2 substitutes commercially available fuel and the appropriate Annex IX reference fuel in case of dispute for specified UN Regulation 85 provisions. The action is limited to the four referenced power-test fuel clauses, not all emission tests or the whole electric-drive power measurement. The applicable fuel type and original test method are not established by the excerpt."
+    },
+    {
+      "propositionId": "lk-51a3a63c-fd07-47e3-a86b-5fa0056b8342",
+      "inputSha256": "e6c3475b8f3b16b87ef09fd0a35a3ef5cb0edd2b815db08bb8741abf9e7703d2",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current force is not established by the archived excerpt. Annex I Appendix 8a Parts I and II, applicable type 1 and ATCT report templates. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Annex I Appendix 8a Parts I and II, applicable type 1 and ATCT report templates. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Both passages supply the alternative: a reference to the information document suffices when there are no multiple options. The report parts concern type 1 and ATCT respectively, and additional information is permitted. The proposition is not a generic fleet report rule.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1", "e2", "e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1ecacf187ba40b36a813c298",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full referenced standards and version context not attested."
+        },
+        {
+          "passageId": "p-b0dfb30d597ed2def3fa9fbf",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read archived blind-bundle excerpt; full referenced standards and version context not attested."
+        },
+        {
+          "passageId": "p-1cad9706eec7812a3f26a89c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full referenced standards and version context not attested."
+        },
+        {
+          "passageId": "p-72b5efb23301471bd532f176",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full referenced standards and version context not attested."
+        },
+        {
+          "passageId": "p-eeee30275c66b2ac3ba922a6",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read archived blind-bundle excerpt; full referenced standards and version context not attested."
+        },
+        {
+          "passageId": "p-72789ebf7f6d6b6af46eb522",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full referenced standards and version context not attested."
+        }
+      ],
+      "unreadSources": [
+        "Annex I Appendix 8a Parts I and II, applicable type 1 and ATCT report templates. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+      ],
+      "notes": "Annex I Appendix 8a Parts I and II require the technical service to describe the option tested when several options exist. Both passages supply the alternative: a reference to the information document suffices when there are no multiple options. The report parts concern type 1 and ATCT respectively, and additional information is permitted. The proposition is not a generic fleet report rule."
+    },
+    {
+      "propositionId": "lk-51a3a63c-fd07-47e3-a86b-5fa0056b8343",
+      "inputSha256": "12846551bdc5028d676f7f3e3a4f938bd0a4954d1932c8638deb8fbf67d6d0db",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current force is not established by the archived excerpt. Annex I Appendix 8a point 2.1.1.1.2-3, Annex XXI, Regulation 715/2007 Annex I Table 2, UN Regulation 154 applicable OVC-HEV method. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Annex I Appendix 8a point 2.1.1.1.2-3, Annex XXI, Regulation 715/2007 Annex I Table 2, UN Regulation 154 applicable OVC-HEV method. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The limits duty and cycle-specific reporting duty are distinct, with the latter attributed to the technical service preparing the report. The action does not identify the measured and limit values for each pollutant or distinguish single-cycle reporting from UF-weighted emissions and additional tests.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Separately testable duties or criteria are combined in one proposition.",
+          "resolution": "OPEN",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cf423d76f2131efb04ad4cc3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full referenced standards and version context not attested."
+        },
+        {
+          "passageId": "p-3d51f593dd1b5a4102b9b4db",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read archived blind-bundle excerpt; full referenced standards and version context not attested."
+        },
+        {
+          "passageId": "p-f944e0ea37a41004c05b92f0",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full referenced standards and version context not attested."
+        }
+      ],
+      "unreadSources": [
+        "Annex I Appendix 8a point 2.1.1.1.2-3, Annex XXI, Regulation 715/2007 Annex I Table 2, UN Regulation 154 applicable OVC-HEV method. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+      ],
+      "notes": "Annex I Appendix 8a point 2.1.1.1.2 requires pollutant limit compliance and repeating the indicated report entry for every charge-depleting OVC-HEV test cycle. The limits duty and cycle-specific reporting duty are distinct, with the latter attributed to the technical service preparing the report. The action does not identify the measured and limit values for each pollutant or distinguish single-cycle reporting from UF-weighted emissions and additional tests."
+    },
+    {
+      "propositionId": "lk-51a3a63c-fd07-47e3-a86b-5fa0056b8344",
+      "inputSha256": "26e4de933d53a43dca6ca0fc8da6588fba1561c482e1c946d646179126891da2",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current force is not established by the archived excerpt. Annex I Appendix 8b section 2, UN Regulation 154 Annex B4 road-load and interpolation procedures. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Annex I Appendix 8b section 2, UN Regulation 154 Annex B4 road-load and interpolation procedures. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The requirement concerns road-load testing report content, not selecting the least efficient fleet vehicle for procurement. The report contains different vehicle/method fields and family types; the technical criteria for energy demand and interpolation must be established separately.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0207dc2c42e231aae5b29786",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full referenced standards and version context not attested."
+        },
+        {
+          "passageId": "p-f650ad588c19d791004175cc",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read archived blind-bundle excerpt; full referenced standards and version context not attested."
+        },
+        {
+          "passageId": "p-18e58373b45689e8839d1189",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full referenced standards and version context not attested."
+        }
+      ],
+      "unreadSources": [
+        "Annex I Appendix 8b section 2, UN Regulation 154 Annex B4 road-load and interpolation procedures. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+      ],
+      "notes": "Annex I Appendix 8b section 2 requires describing the worst-case vehicle by energy demand where interpolation is not used. The requirement concerns road-load testing report content, not selecting the least efficient fleet vehicle for procurement. The report contains different vehicle/method fields and family types; the technical criteria for energy demand and interpolation must be established separately."
+    },
+    {
+      "propositionId": "lk-51a3a63c-fd07-47e3-a86b-5fa0056b8345",
+      "inputSha256": "0bf01a86eb58823c4ef5f6b22da138a6f239794810b02f46e334ddce2fe9eca9",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current force is not established by the archived excerpt. Annex I applicable test-report driving trace section and complete SAE J2951 January 2014 standard; UN Regulation 154 Annex B6. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Annex I applicable test-report driving trace section and complete SAE J2951 January 2014 standard; UN Regulation 154 Annex B6. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The cited fragment does not name the indices; the adjacent text identifies IWR and RMSSE. The test-specific report scope, applicability of individual fields and actual standard calculations require verification, rather than substituting a later revision.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-20915e3f58815d8f3a3a59ff",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full referenced standards and version context not attested."
+        },
+        {
+          "passageId": "p-5d84b14018726974727056ea",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read archived blind-bundle excerpt; full referenced standards and version context not attested."
+        },
+        {
+          "passageId": "p-d33a2d1577ab57a502b27b7d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full referenced standards and version context not attested."
+        }
+      ],
+      "unreadSources": [
+        "Annex I applicable test-report driving trace section and complete SAE J2951 January 2014 standard; UN Regulation 154 Annex B6. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+      ],
+      "notes": "The applicable Annex I test report requires the specified driving trace indices to be calculated under SAE J2951 January 2014 revision. The cited fragment does not name the indices; the adjacent text identifies IWR and RMSSE. The test-specific report scope, applicability of individual fields and actual standard calculations require verification, rather than substituting a later revision."
+    },
+    {
+      "propositionId": "lk-6e9a43c2-67f1-46f2-a4d8-918f65ad000d",
+      "inputSha256": "e7680cf5cdcfab6fa323096b1830adf8db839dbd1cff7c3c2e0fa65890d6039b",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current force is not established by the archived excerpt. Annex IX Part B complete relevant fuel tables and footnotes; Annex VIII points 2.3 and 3.2; EN ISO 20846 and 20884. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Annex IX Part B complete relevant fuel tables and footnotes; Annex VIII points 2.3 and 3.2; EN ISO 20846 and 20884. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The note is tied to the specified low-temperature reference fuel tables, not a general fuel declaration duty. Annex VIII point 2.3 excludes compression-ignition engines; sulfur determination and dispute methods depend on the particular fuel specification.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-721c61f10f04061532be309f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full referenced standards and version context not attested."
+        },
+        {
+          "passageId": "p-7a41e03bff20a09e3858bce4",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read archived blind-bundle excerpt; full referenced standards and version context not attested."
+        },
+        {
+          "passageId": "p-d67ce2801de01785698e3176",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full referenced standards and version context not attested."
+        }
+      ],
+      "unreadSources": [
+        "Annex IX Part B complete relevant fuel tables and footnotes; Annex VIII points 2.3 and 3.2; EN ISO 20846 and 20884. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+      ],
+      "notes": "Annex IX Part B reference fuel table footnote requires reporting actual sulfur content of fuel used in the Type 6 test. The note is tied to the specified low-temperature reference fuel tables, not a general fuel declaration duty. Annex VIII point 2.3 excludes compression-ignition engines; sulfur determination and dispute methods depend on the particular fuel specification."
+    },
+    {
+      "propositionId": "lk-6e9a43c2-67f1-46f2-a4d8-918f65ad000e",
+      "inputSha256": "f881eb67113fc38836e501894b4bbe2511acffb1c421b2b3a606908f133d1447",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current force is not established by the archived excerpt. Annex IX Part B relevant complete fuel table and footnotes 1-3; EN ISO 4259, EN 228 national annex, applicable sulfur method. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Annex IX Part B relevant complete fuel table and footnotes 1-3; EN ISO 4259, EN 228 national annex, applicable sulfur method. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The immediately following footnote 3 specifies national sulfur disputes use EN ISO 20846 or 20884 according to the national annex to EN 228. The generic action omits the specific reference-fuel table scope and sulfur-specific procedure; no general construction dispute resolution rule follows.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-31d0a49136b86a12f18dd18b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full referenced standards and version context not attested."
+        },
+        {
+          "passageId": "p-0f270d7a385fcfce0eed7259",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read archived blind-bundle excerpt; full referenced standards and version context not attested."
+        },
+        {
+          "passageId": "p-6192dfe80d87899647d750d8",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full referenced standards and version context not attested."
+        }
+      ],
+      "unreadSources": [
+        "Annex IX Part B relevant complete fuel table and footnotes 1-3; EN ISO 4259, EN 228 national annex, applicable sulfur method. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+      ],
+      "notes": "Annex IX Part B footnote 2 requires EN ISO 4259 dispute resolution and interpretation based on test-method precision. The immediately following footnote 3 specifies national sulfur disputes use EN ISO 20846 or 20884 according to the national annex to EN 228. The generic action omits the specific reference-fuel table scope and sulfur-specific procedure; no general construction dispute resolution rule follows."
+    },
+    {
+      "propositionId": "lk-91d405dc-19ac-4f2d-98a3-08bbd1bc0003",
+      "inputSha256": "c7968dc6a06b11a112b46fbad294863048f2fa9ebe5cded88af2bebbf3bfdfc7",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current force is not established by the archived excerpt. Annex I Appendix 3 complete information document; Regulation 2018/858 and applicable implementing approval documentation rules. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Annex I Appendix 3 complete information document; Regulation 2018/858 and applicable implementing approval documentation rules. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Submission form and conditional performance disclosure are independent duties. Drawings and photographs have separate format and detail requirements. Verify applicable electronic submission rules and current approval framework instead of assuming paper filing always required.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1", "e2"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Separately testable duties or criteria are combined in one proposition.",
+          "resolution": "OPEN",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e1", "e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4921378d4d4d070203ba8974",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full referenced standards and version context not attested."
+        },
+        {
+          "passageId": "p-75306e194111175ca4fd90df",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read archived blind-bundle excerpt; full referenced standards and version context not attested."
+        },
+        {
+          "passageId": "p-12efbbf696f5a1e0ba8f7ccf",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full referenced standards and version context not attested."
+        }
+      ],
+      "unreadSources": [
+        "Annex I Appendix 3 complete information document; Regulation 2018/858 and applicable implementing approval documentation rules. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+      ],
+      "notes": "Annex I Appendix 3 introductory instructions require applicable information in triplicate with contents and performance data for electronically controlled functions. Submission form and conditional performance disclosure are independent duties. Drawings and photographs have separate format and detail requirements. Verify applicable electronic submission rules and current approval framework instead of assuming paper filing always required."
+    },
+    {
+      "propositionId": "lk-91d405dc-19ac-4f2d-98a3-08bbd1bc0004",
+      "inputSha256": "c762ff8e6d81999b31a182902d024ca0debbe03d35aabec67f01e1b6d4de579d",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current force is not established by the archived excerpt. Annex I Appendix 3 full dimension fields referencing note 7, ISO 612:1978, Regulation 2018/858 Article 4. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Annex I Appendix 3 full dimension fields referencing note 7, ISO 612:1978, Regulation 2018/858 Article 4. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The requirement belongs to fields referencing note 7 in the approval form, not a universal obligation to declare accessories installed after approval. Note f distinguishes cab configurations, and note g refers to ISO 612:1978 dimension definitions.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c42c1f7f9540763438b527ae",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full referenced standards and version context not attested."
+        },
+        {
+          "passageId": "p-e082469abc19d445beb59503",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read archived blind-bundle excerpt; full referenced standards and version context not attested."
+        },
+        {
+          "passageId": "p-ecfaad8dd33ef1b19a82a9f6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full referenced standards and version context not attested."
+        }
+      ],
+      "unreadSources": [
+        "Annex I Appendix 3 full dimension fields referencing note 7, ISO 612:1978, Regulation 2018/858 Article 4. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+      ],
+      "notes": "Annex I Appendix 3 explanatory note 7 requires specifying optional equipment affecting vehicle dimensions. The requirement belongs to fields referencing note 7 in the approval form, not a universal obligation to declare accessories installed after approval. Note f distinguishes cab configurations, and note g refers to ISO 612:1978 dimension definitions."
+    },
+    {
+      "propositionId": "lk-91d405dc-19ac-4f2d-98a3-08bbd1bc0005",
+      "inputSha256": "e039f30a628af205e8f36a85448fa0f81a9b9b22dcf0b6c4ba6b5908f6783ee5",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current force is not established by the archived excerpt. Annex I Appendix 3 complete mass fields and notes h-i; Regulation 2018/858 vehicle categories and applicable mass definitions. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Annex I Appendix 3 complete mass fields and notes h-i; Regulation 2018/858 vehicle categories and applicable mass definitions. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The action omits the numerical assumptions and the note's exemption from providing data in points 2.6(b) and 2.6.1(b) for N2, N3, M2, M3, O3 and O4. These are documentation mass assumptions, not actual payload limits; driver and fluid criteria are independently testable.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1", "e2"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Separately testable duties or criteria are combined in one proposition.",
+          "resolution": "OPEN",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e1", "e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e082469abc19d445beb59503",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full referenced standards and version context not attested."
+        },
+        {
+          "passageId": "p-ecfaad8dd33ef1b19a82a9f6",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read archived blind-bundle excerpt; full referenced standards and version context not attested."
+        },
+        {
+          "passageId": "p-911a3bc8009fd29ed1b8b0d4",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full referenced standards and version context not attested."
+        }
+      ],
+      "unreadSources": [
+        "Annex I Appendix 3 complete mass fields and notes h-i; Regulation 2018/858 vehicle categories and applicable mass definitions. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+      ],
+      "notes": "Annex I Appendix 3 explanatory note h specifies a 75 kg driver assumption, 100 percent manufacturer-specified liquid-system fill and empty waste-water system. The action omits the numerical assumptions and the note's exemption from providing data in points 2.6(b) and 2.6.1(b) for N2, N3, M2, M3, O3 and O4. These are documentation mass assumptions, not actual payload limits; driver and fluid criteria are independently testable."
+    },
+    {
+      "propositionId": "lk-b19c3a84-527e-4e31-bf65-1408eac20008",
+      "inputSha256": "3db52885e4eebd83c1ebac1470b103e7fa6f79f6272c0f450a1d0706c0cf014e",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current force is not established by the archived excerpt. Annex VIII points 2-3; Regulation 715/2007 Annex I Table 4; UN Regulation 83 point 5.3.5 and Annex 8. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Annex VIII points 2-3; Regulation 715/2007 Annex I Table 4; UN Regulation 83 point 5.3.5 and Annex 8. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The adjacent point 2.3 excludes compression-ignition vehicles; technical method and road-load adjustment are separately specified in point 3. Limits depend on the applicable vehicle scope and parent regulation version.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5433c4055fd4040f999746a0",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full referenced standards and version context not attested."
+        },
+        {
+          "passageId": "p-77cbb56a262879d2f4c8f24b",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read archived blind-bundle excerpt; full referenced standards and version context not attested."
+        },
+        {
+          "passageId": "p-28e183a692fbad0281cc5457",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full referenced standards and version context not attested."
+        }
+      ],
+      "unreadSources": [
+        "Annex VIII points 2-3; Regulation 715/2007 Annex I Table 4; UN Regulation 83 point 5.3.5 and Annex 8. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+      ],
+      "notes": "Annex VIII point 2.2 identifies Regulation 715/2007 Annex I Table 4 as the limits referenced in UN Regulation 83 point 5.3.5.2. The adjacent point 2.3 excludes compression-ignition vehicles; technical method and road-load adjustment are separately specified in point 3. Limits depend on the applicable vehicle scope and parent regulation version."
+    },
+    {
+      "propositionId": "lk-b19c3a84-527e-4e31-bf65-1408eac20009",
+      "inputSha256": "099b715c34d0bd675ff05ab5ce4cef6ec7958bd3d53d70d05830b15355c3912a",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current force is not established by the archived excerpt. Annex IX Part B complete fuel tables, footnote 7 and applicable test methods; Annex VIII point 3.2. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Annex IX Part B complete fuel tables, footnote 7 and applicable test methods; Annex VIII point 3.2. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The prohibition concerns intentional additions to the particular reference fuel, not a zero analytical concentration or a general ban covering commercial fuel. The separate table limits and test methods must be read with the note. The supplier is responsible for formulation; test operators select compliant fuel.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0f270d7a385fcfce0eed7259",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full referenced standards and version context not attested."
+        },
+        {
+          "passageId": "p-6192dfe80d87899647d750d8",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read archived blind-bundle excerpt; full referenced standards and version context not attested."
+        },
+        {
+          "passageId": "p-acc1197a59fabf9ac5d9600a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full referenced standards and version context not attested."
+        }
+      ],
+      "unreadSources": [
+        "Annex IX Part B complete fuel tables, footnote 7 and applicable test methods; Annex VIII point 3.2. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+      ],
+      "notes": "Annex IX Part B footnote 7 prohibits intentional addition of phosphorus-, iron-, manganese- or lead-containing compounds to the specified reference fuel. The prohibition concerns intentional additions to the particular reference fuel, not a zero analytical concentration or a general ban covering commercial fuel. The separate table limits and test methods must be read with the note. The supplier is responsible for formulation; test operators select compliant fuel."
+    },
+    {
+      "propositionId": "lk-c3a9c1b2-6d3e-4a81-91bb-6029c3cfba06",
+      "inputSha256": "7d3a86482b4a9f32bbb719f94c90e0c2f1c8221b2f4bbe7dd460358db8e83a9a",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current force is not established by the archived excerpt. Annex IV Appendix 2 points 2-4, Figure IV.2.1; Annex I Appendix 4 addendum; UN Regulation 24 applicable scope. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Annex IV Appendix 2 points 2-4, Figure IV.2.1; Annex I Appendix 4 addendum; UN Regulation 24 applicable scope. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The action omits that the symbol is a rectangle containing the corrected coefficient in inverse metres obtained at approval from free acceleration. The vehicle is the object, not responsible legal actor; mark content and placement are independently testable. Scope is the specific opacity-test vehicle type.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1", "e2"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Separately testable duties or criteria are combined in one proposition.",
+          "resolution": "OPEN",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e1", "e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-34d2528ee7e90f7e4eaf6c74",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full referenced standards and version context not attested."
+        },
+        {
+          "passageId": "p-ae808f1859dd69fc30cf91c9",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read archived blind-bundle excerpt; full referenced standards and version context not attested."
+        },
+        {
+          "passageId": "p-e48f2a53b22ae8e96fd43db2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full referenced standards and version context not attested."
+        }
+      ],
+      "unreadSources": [
+        "Annex IV Appendix 2 points 2-4, Figure IV.2.1; Annex I Appendix 4 addendum; UN Regulation 24 applicable scope. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+      ],
+      "notes": "Annex IV Appendix 2 points 2.1-2.2 require marking each conforming vehicle where opacity testing applies, with legible indelible and accessible conspicuous placement specified in the approval addendum. The action omits that the symbol is a rectangle containing the corrected coefficient in inverse metres obtained at approval from free acceleration. The vehicle is the object, not responsible legal actor; mark content and placement are independently testable. Scope is the specific opacity-test vehicle type."
+    },
+    {
+      "propositionId": "lk-c3a9c1b2-6d3e-4a81-91bb-6029c3cfba07",
+      "inputSha256": "57f563f490f5d37cb1baabe9023ec0ba53a0867a364fd12e247abd7888e1fe9d",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current force is not established by the archived excerpt. Annex XXI points 2-3 complete exceptions; UN Regulation 154 point 6.3 and Part B annexes; Regulation 715/2007 Annex I Table 2. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Annex XXI points 2-3 complete exceptions; UN Regulation 154 point 6.3 and Part B annexes; Regulation 715/2007 Annex I Table 2. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The action omits the express replacement of UN Regulation 154 Table 1A limits by Regulation 715/2007 Annex I Table 2 under point 2.2. EU technical modifications include tyre rolling resistance and other specific provisions. The procedure is not a legal actor.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1", "e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5d1ab803b3499661b95c90ec",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full referenced standards and version context not attested."
+        },
+        {
+          "passageId": "p-9881aa60b01e719ecb956658",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read archived blind-bundle excerpt; full referenced standards and version context not attested."
+        },
+        {
+          "passageId": "p-c8620a82e44c59377bcf7792",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full referenced standards and version context not attested."
+        }
+      ],
+      "unreadSources": [
+        "Annex XXI points 2-3 complete exceptions; UN Regulation 154 point 6.3 and Part B annexes; Regulation 715/2007 Annex I Table 2. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+      ],
+      "notes": "Annex XXI points 2.1 and 3 adopt UN Regulation 154 general and technical type 1 requirements with EU-specific exceptions. The action omits the express replacement of UN Regulation 154 Table 1A limits by Regulation 715/2007 Annex I Table 2 under point 2.2. EU technical modifications include tyre rolling resistance and other specific provisions. The procedure is not a legal actor."
+    },
+    {
+      "propositionId": "lk-f7e41d42-2891-4f4e-9fd0-392c25a6d945",
+      "inputSha256": "d6ef0e3f19b3f949d02594049e3a8c4566393914d1bfbeeaba400c4413d79ebb",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current force is not established by the archived excerpt. Article 2(25), Articles 10-11, Annex XIII Appendix 1; UN Regulation 154 Annex B6 point 2.3. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Article 2(25), Articles 10-11, Annex XIII Appendix 1; UN Regulation 154 Annex B6 point 2.3. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The conditional additional sample must be deteriorated under Article 11(5) and Article 2(25). Point 11(4) requires legible indelible applicant and trade-name marking of samples. Article 11(2)(a) separately requires test vehicles. The general and additional sample obligations are independently testable.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1", "e2"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Separately testable duties or criteria are combined in one proposition.",
+          "resolution": "OPEN",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e1", "e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3f69d238df85eeb07a2f6540",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full referenced standards and version context not attested."
+        },
+        {
+          "passageId": "p-6b0efce2b2228232c68d7320",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read archived blind-bundle excerpt; full referenced standards and version context not attested."
+        },
+        {
+          "passageId": "p-248da7b94271d7f4355d0590",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read archived blind-bundle excerpt; full referenced standards and version context not attested."
+        }
+      ],
+      "unreadSources": [
+        "Article 2(25), Articles 10-11, Annex XIII Appendix 1; UN Regulation 154 Annex B6 point 2.3. Verify authentic amendment chain, operative dates and applicable Euro 7 transitions."
+      ],
+      "notes": "Article 11(2)(b)-(c) requires one replacement-device sample and an additional sample when intended for an OBD-equipped vehicle. The conditional additional sample must be deteriorated under Article 11(5) and Article 2(25). Point 11(4) requires legible indelible applicant and trade-name marking of samples. Article 11(2)(a) separately requires test vehicles. The general and additional sample obligations are independently testable."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 44a5830c384a38e63331717cba7123fcd7f07254",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11.6
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 44a5830c384a38e63331717cba7123fcd7f07254",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.6
+    }
+  ],
+  "notes": "Independent LR7 classification of other vehicle testing, replacement-device approval and documentation requirements. No remediation or retrieval promotion."
+}
