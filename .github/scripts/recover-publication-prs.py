@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Recover missing PRs for exactly bound Factory preparations (opt-in).
 
-Only creates an ordinary unqueued PR; never opens a closed PR, changes refs,
-labels, claims or legal results. A bot-created PR still needs owner approval.
+Historical recovery creates ordinary unqueued PRs. Targeted bulk recovery may
+admit a newly created, exactly verified bulk PR to the existing merge queue.
+Never reopens closed PRs, changes refs, claims or legal results.
 """
 import base64
 import hashlib
@@ -33,7 +34,8 @@ def api(method, path, body=None):
                  "Accept": "application/vnd.github+json",
                  "X-GitHub-Api-Version": "2022-11-28"})
     with urllib.request.urlopen(request, timeout=30) as response:
-        return json.load(response)
+        raw = response.read()
+        return json.loads(raw) if raw else None
 
 
 def ref_path(repo, branch):
@@ -107,7 +109,7 @@ def legacy_submission_inventory(row, rid, message):
     return ordered
 
 
-def verified_preparation(repo, ref, rid, head):
+def verified_preparation(repo, ref, rid, head, bulk_only=False):
     """Require the original successful prepare and exact commit, not a legacy
     replay or a later synchronized head. The existing CI gates remain mandatory."""
     row = receipt(repo, ref, rid)
@@ -136,11 +138,34 @@ def verified_preparation(repo, ref, rid, head):
             or len(set(submissions)) != len(submissions)
             or f"Submissions: {', '.join(submissions)}" not in commit["message"].splitlines()):
         return None
+    if bulk_only:
+        execution = row.get("execution") or {}
+        request_commit = execution.get("requestCommit")
+        if (legacy or row.get("sessionId") != BULK_SESSION
+                or not isinstance(request_commit, str) or not SHA.fullmatch(request_commit)):
+            return None
+        raw = read_blob(repo, request_commit, f"factory-requests/{rid}.json")
+        if raw is None or hashlib.sha256(raw).hexdigest() != row.get("requestSha256"):
+            return None
+        request = json.loads(raw)
+        if (request.get("requestId") != rid or request.get("sessionId") != BULK_SESSION
+                or request.get("operation") != "publish.prepare"
+                or request.get("parameters", {}).get("submissionRequestIds") != submissions):
+            return None
     for submission in submissions:
         if read_blob(repo, ref, f"publications/{submission}") != rid.encode():
             return None
-        if not accepted(receipt(repo, ref, submission), submission, {"submit.result", "submit.temporal", "submit.reconciliation", "submit.repair"}):
+        submitted = receipt(repo, ref, submission)
+        if not accepted(submitted, submission, {"submit.result", "submit.temporal", "submit.reconciliation", "submit.repair"}):
             return None
+        if bulk_only:
+            payload = submitted["result"]
+            if (submitted["operation"] != "submit.result"
+                    or payload.get("phase") not in {"INITIAL_REVIEW", "FINAL_REVIEW"}
+                    or payload.get("corrections") != []
+                    or type(payload.get("fence")) is not int or payload["fence"] < 1
+                    or not submitted.get("sessionId") or payload.get("reviewerSession") != submitted["sessionId"]):
+                return None
     return base
 
 
@@ -298,6 +323,71 @@ def candidates(repo, seen):
     return sorted(result.items())
 
 
+def bulk_pr_matches(pull, repo, branch, head, rid):
+    return (pull.get("state") == "open" and pull.get("draft") is False
+            and (pull.get("user") or {}).get("login") == "github-actions[bot]"
+            and (pull.get("head") or {}).get("ref") == branch
+            and (pull.get("head") or {}).get("sha") == head
+            and ((pull.get("head") or {}).get("repo") or {}).get("full_name", "").lower() == repo.lower()
+            and (pull.get("base") or {}).get("ref") == "main"
+            and ((pull.get("base") or {}).get("repo") or {}).get("full_name", "").lower() == repo.lower()
+            and f"Automatic bulk publication request: {rid}" in (pull.get("body") or "").splitlines())
+
+
+def bulk_queue_admission(repo, pull, branch, head, rid, main, apply):
+    """Only initial admission, never re-enqueue an owner-withdrawn publication."""
+    number = pull["number"]
+    current = api("GET", f"/repos/{repo}/pulls/{number}")
+    if not bulk_pr_matches(current, repo, branch, head, rid):
+        return False
+    labels = current.get("labels")
+    if not isinstance(labels, list):
+        return False
+    names = {label["name"] for label in labels}
+    if names & {"queue:ready", "queue:blocked"}:
+        return False
+    for page in range(1, 4):
+        events = api("GET", f"/repos/{repo}/issues/{number}/events?per_page=100&page={page}")
+        if not isinstance(events, list):
+            raise ValueError("invalid bulk PR event inventory")
+        if any(event.get("event") in {"labeled", "unlabeled"}
+               and (event.get("label") or {}).get("name") == "queue:ready" for event in events):
+            return False
+        if len(events) < 100:
+            break
+    else:
+        return False
+    # Owner withdrawal/close, main movement and head changes fail closed.
+    latest = api("GET", f"/repos/{repo}/pulls/{number}")
+    if (not bulk_pr_matches(latest, repo, branch, head, rid)
+            or not isinstance(latest.get("labels"), list)
+            or {label["name"] for label in latest["labels"]} & {"queue:ready", "queue:blocked"}
+            or tip(repo, branch) != head or tip(repo, "main") != main):
+        return False
+    print(f"{rid}: {'admitting' if apply else 'would admit'} verified bulk PR #{number}")
+    if not apply:
+        return False
+    result = api("POST", f"/repos/{repo}/issues/{number}/labels", {"labels": ["queue:ready"]})
+    if not isinstance(result, list) or not any(label.get("name") == "queue:ready" for label in result):
+        raise ValueError("bulk queue admission not confirmed")
+    return True
+
+
+def bulk_pull_history(repo, branch):
+    query = urllib.parse.urlencode({"state": "all", "head": repo.split("/")[0] + ":" + branch,
+                                   "per_page": 2})
+    rows = api("GET", f"/repos/{repo}/pulls?{query}")
+    if not isinstance(rows, list) or len(rows) > 1:
+        raise ValueError("ambiguous bulk PR inventory")
+    return rows
+
+
+def wake_bulk_queue(repo):
+    rows = api("GET", f"/repos/{repo}/actions/workflows/merge-queue.yml/runs?per_page=100")["workflow_runs"]
+    if not any(row.get("status") in {"queued", "pending", "requested", "waiting"} for row in rows):
+        api("POST", f"/repos/{repo}/actions/workflows/merge-queue.yml/dispatches", {"ref": "main"})
+
+
 def run(repo, apply=False, offset=0, bulk_only=False):
     ref = tip(repo, RESPONSE_REF)
     if bulk_only:
@@ -321,7 +411,7 @@ def run(repo, apply=False, offset=0, bulk_only=False):
     if rows:
         offset %= len(rows)
         rows = (rows[offset:] + rows[:offset])[:MAX_CANDIDATES]
-    created = failures = 0
+    created = failures = enqueued = 0
     outcomes = {}
     reader = TreeReader(repo)
     for rid, head in rows:
@@ -329,11 +419,16 @@ def run(repo, apply=False, offset=0, bulk_only=False):
             break
         branch = PREFIX + rid
         try:
-            if bulk_only:
-                row = receipt(repo, ref, rid)
-                if not row or row.get("sessionId") != BULK_SESSION or historical_pr_exists(repo, branch):
+            history = bulk_pull_history(repo, branch) if bulk_only else []
+            if history:
+                previous = history[0]
+                if not bulk_pr_matches(previous, repo, branch, head, rid):
                     continue
-            base = verified_preparation(repo, ref, rid, head)
+                labels = previous.get("labels", [])
+                if any(label.get("name") in {"queue:ready", "queue:blocked"} for label in labels):
+                    continue
+            base = (verified_preparation(repo, ref, rid, head, bulk_only=True) if bulk_only
+                    else verified_preparation(repo, ref, rid, head))
             if not base:
                 print(f"{rid}: not eligible for automatic PR recovery")
                 continue
@@ -348,6 +443,9 @@ def run(repo, apply=False, offset=0, bulk_only=False):
                              sort_keys=True))
             if outcome != "NEW_CONTENT":
                 continue
+            if history:
+                enqueued += bulk_queue_admission(repo, history[0], branch, head, rid, main, apply)
+                continue
             # Recheck live refs and PR history before making any mutation.
             if (tip(repo, branch) != head or historical_pr_exists(repo, branch)
                     or tip(repo, "main") != main):
@@ -356,17 +454,24 @@ def run(repo, apply=False, offset=0, bulk_only=False):
             if not apply:
                 continue
             pull = api("POST", f"/repos/{repo}/pulls", {
-                "head": branch, "base": "main", "title": f"Legal factory: recover prepared publication {rid}",
-                "body": (f"Recovered from the immutable Factory prepare response {rid}.\n\n"
+                "head": branch, "base": "main",
+                "title": (f"Legal factory: bulk review publication {rid[:11]}" if bulk_only else
+                          f"Legal factory: recover prepared publication {rid}"),
+                "body": ((f"Automatic bulk publication request: {rid}\n\n" if bulk_only else "")
+                         + f"Recovered from the immutable Factory prepare response {rid}.\n\n"
                          f"Prepared commit: {head}\nBase commit: {base}\n\n"
-                         "This PR is unqueued. Owner review, normal synchronization and required CI remain mandatory."),
+                         + ("Independent submitted review provenance and original preparation checks verified. "
+                            "Normal queue synchronization and required CI remain mandatory." if bulk_only else
+                            "This PR is unqueued. Owner review, normal synchronization and required CI remain mandatory.")),
                 "draft": False})
             created += 1
             if (pull.get("head") or {}).get("sha") != head:
                 print(f"{rid}: PR head changed during creation; manual reconciliation required", file=sys.stderr)
                 failures += 1
             else:
-                print(f"{rid}: created unqueued PR #{pull['number']}")
+                print(f"{rid}: created PR #{pull['number']}")
+                if bulk_only:
+                    enqueued += bulk_queue_admission(repo, pull, branch, head, rid, main, apply)
         except (OSError, ValueError, KeyError, TypeError) as error:
             failures += 1
             print(f"{rid}: recovery incomplete ({type(error).__name__})", file=sys.stderr)
@@ -374,7 +479,13 @@ def run(repo, apply=False, offset=0, bulk_only=False):
             # PR history and the exact branch again, including closed PRs.
             if isinstance(error, urllib.error.HTTPError) and error.code in (401, 403, 429):
                 break
-    print(json.dumps({"observedCandidates": len(rows), "created": created, "failures": failures,
+    if enqueued and os.environ.get("QUEUE_ENABLED", "").lower() == "true":
+        try:
+            wake_bulk_queue(repo)
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            failures += 1
+            print(f"Bulk queue wake-up incomplete ({type(error).__name__}); durable labels remain", file=sys.stderr)
+    print(json.dumps({"observedCandidates": len(rows), "created": created, "enqueued": enqueued, "failures": failures,
                       "apply": apply, "responseCommit": ref, "contentOutcomes": outcomes}, sort_keys=True))
     return int(bool(failures))
 
