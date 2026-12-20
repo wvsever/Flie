@@ -1,0 +1,67 @@
+{
+  "schemaVersion": "1.0.0",
+  "target": {
+    "assessments": [
+      {
+        "assessmentId": "qa-d7dad078be7968f4efa165ac9540eddbec3f5bc28b89aa8e71e6ce7773904f38",
+        "assessmentSha256": "d7dad078be7968f4efa165ac9540eddbec3f5bc28b89aa8e71e6ce7773904f38",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-b6d69e8b3671dab5c8608fbc-INITIAL_REVIEW-gpt62-energy-20261217-a4.json"
+      }
+    ],
+    "dependencyDigests": {},
+    "digestVersion": "2",
+    "phase": "INITIAL_REVIEW",
+    "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+    "policyVersion": "2.1.0",
+    "propositionDigest": "bb83ed1273d478307f3a7ffe47f7691e3c47438ed182660c86109a4cf78012ea",
+    "propositionId": "lk-019a77dd-79b3-484e-91dd-b17b8a074d06",
+    "results": [
+      {
+        "completedAt": "2026-12-14T17:52:34.843Z",
+        "disposition": "REJECT",
+        "itemSha256": "437095e612f4e1656afdaad044290be1ccf98aeee6bc2a719bb18ea71150e869",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-1bee34fe762132a47057c9a1-INITIAL_REVIEW-chatgpt-lr7d-ten-20261214.json",
+        "resultSha256": "ae4cf8d246260f3e62bc842736084b30555a89d9fdff0cbc91a67492673ace53",
+        "reviewerSession": "chatgpt-lr7d-ten-20261214"
+      },
+      {
+        "completedAt": "2026-12-17T15:44:52Z",
+        "disposition": "INCOMPLETE",
+        "itemSha256": "ef1be85806292726e6aea7394edb14c816c996df1abb044c62bbbe26c8a1243a",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-b6d69e8b3671dab5c8608fbc-INITIAL_REVIEW-gpt62-energy-20261217-a4.json",
+        "resultSha256": "b9ebfc5e13d3256c1b36109d9449521d7d3d72dc69c42d8e32b6c82bca0b7ca5",
+        "reviewerSession": "gpt62-energy-20261217-a4"
+      }
+    ],
+    "sourceDigests": {
+      "flemish-energy-decree-2009": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    }
+  },
+  "packageId": "lp-64936db12d7ec0fd1ee089fd",
+  "fence": 570,
+  "reviewerSession": "gpt62-environment-reconcile-20261220",
+  "reviewerFamily": "GPT-6.2",
+  "reviewedOn": "2026-12-20",
+  "outcome": "JUSTIFIED_DIFFERENCE",
+  "differenceDimensions": ["ACTOR", "SCOPE", "TEMPORAL_APPLICABILITY", "EVIDENCE_AVAILABILITY"],
+  "scope": "Flemish Energiedecreet 11.1.1 §2, archived version 1312295 starting 2017-03-30; limited to delegation and review scope, not operational EPB requirements.",
+  "conclusion": "Both reviews support delegation to the Flemish Government for energy-affecting works to existing buildings outside specified planning permit/notification requirements. Neither establishes blanket exemption or numerical threshold. Rejection concerns direct operational relevance and the whole-project versus individual works distinction; incompleteness concerns temporal and implementing-law evidence. Compatible on the narrow legal issue; retain all open findings, rejection and retrieval restrictions. No temporal restoration.",
+  "comparisons": {
+    "docs/legal-knowledge/review/results/lp-1bee34fe762132a47057c9a1-INITIAL_REVIEW-chatgpt-lr7d-ten-20261214.json": "Actor is government; no direct contractor threshold. Preserve project/individual works coverage finding.",
+    "docs/legal-knowledge/review/results/lp-b6d69e8b3671dab5c8608fbc-INITIAL_REVIEW-gpt62-energy-20261217-a4.json": "Archive wording supports delegation, while applicable dates and implementing VCRO/Energiebesluit remain unverified; no contrary legal assertion."
+  },
+  "evidence": [
+    {
+      "passageId": "p-ae682ffec70ff4ff862bf4ff",
+      "passageSha256": "fa29902dacdff09cf4015392015627caa334e0a8f2fe1334009d99df860583d9",
+      "provision": "Energiedecreet art. 11.1.1 § 2",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "versionId": "1312295"
+    }
+  ],
+  "blockers": []
+}

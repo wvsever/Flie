@@ -79,7 +79,11 @@
         "reconciliation.evidence",
         "submit.reconciliation",
         "submit.repair",
-        "repair.report"
+        "repair.report",
+        "mapping.discover",
+        "mapping.prepare",
+        "mapping.verify",
+        "mapping.evaluate"
       ]
     },
     "parameters": {
@@ -1585,6 +1589,9 @@
               },
               "temporalCandidatesOnly": {
                 "type": "boolean"
+              },
+              "reconciliationsOnly": {
+                "type": "boolean"
               }
             },
             "required": ["asOf"]
@@ -2063,6 +2070,129 @@
                 "maximum": 100
               }
             }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "mapping.discover"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "asOf": {
+                "type": "string",
+                "format": "date",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              "limit": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 50
+              }
+            },
+            "required": ["asOf"]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "mapping.prepare"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "asOf": {
+                "type": "string",
+                "format": "date",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              "mapping": {
+                "type": "object"
+              }
+            },
+            "required": ["asOf", "mapping"]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "mapping.verify"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "proposalRequestId": {
+                "type": "string",
+                "pattern": "^fr-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+              },
+              "verificationSubmissionId": {
+                "type": "string",
+                "pattern": "^fr-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+              },
+              "asOf": {
+                "type": "string",
+                "format": "date",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              }
+            },
+            "required": ["proposalRequestId", "verificationSubmissionId", "asOf"]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "mapping.evaluate"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "verificationRequestId": {
+                "type": "string",
+                "pattern": "^fr-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+              },
+              "asOf": {
+                "type": "string",
+                "format": "date",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              "facts": {
+                "type": "object"
+              }
+            },
+            "required": ["verificationRequestId", "asOf", "facts"]
           }
         }
       }

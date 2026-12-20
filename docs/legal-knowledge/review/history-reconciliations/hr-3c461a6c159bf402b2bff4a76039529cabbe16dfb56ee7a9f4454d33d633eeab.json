@@ -1,0 +1,83 @@
+{
+  "schemaVersion": "1.0.0",
+  "target": {
+    "assessments": [
+      {
+        "assessmentId": "qa-30bc715227317b3c16099591d647e18d4bfb52ad0740413206418e6176e2a984",
+        "assessmentSha256": "30bc715227317b3c16099591d647e18d4bfb52ad0740413206418e6176e2a984",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-4f015687f95a10ae0c43c9ab-INITIAL_REVIEW-chatgpt-20261217-agent20-social.json"
+      },
+      {
+        "assessmentId": "qa-6e887765747e86ee07cc16a3e8cbadedca5520b75f8da9eadbb8aa9eb09170ba",
+        "assessmentSha256": "6e887765747e86ee07cc16a3e8cbadedca5520b75f8da9eadbb8aa9eb09170ba",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-5b591d2994fab7f6abfd7bb8-INITIAL_REVIEW-chatgpt-lr7c-v2-20261213.json"
+      }
+    ],
+    "dependencyDigests": {},
+    "digestVersion": "2",
+    "phase": "INITIAL_REVIEW",
+    "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+    "policyVersion": "2.1.0",
+    "propositionDigest": "7c76acae8c04c0a1708c108ac5aa26a0723423a25c690f01e07452e70851655c",
+    "propositionId": "lk-1533ed81-cab7-43d6-82eb-049ba1443ba9",
+    "results": [
+      {
+        "completedAt": "2026-12-17T15:47:32Z",
+        "disposition": "REJECT",
+        "itemSha256": "66a9a766b98aa76b051733d6b2f639826da48fae485ca09c4d2e25081cdf59bf",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-4f015687f95a10ae0c43c9ab-INITIAL_REVIEW-chatgpt-20261217-agent20-social.json",
+        "resultSha256": "2b4333e34b7ada5ca838020085734a73e21b40549242713539b3be55edb943d0",
+        "reviewerSession": "chatgpt-20261217-agent20-social"
+      },
+      {
+        "completedAt": "2026-12-14T09:57:16Z",
+        "disposition": "CORRECT",
+        "itemSha256": "0f5312479e9d82ff30e47a55b8c1c602e3c2dd56af2501bba7b07783b2eb272d",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-5b591d2994fab7f6abfd7bb8-INITIAL_REVIEW-chatgpt-lr7c-v2-20261213.json",
+        "resultSha256": "7c6aac1a15961b6a0c724d5ad5e992526963a505392be042ae6c310282d21645",
+        "reviewerSession": "chatgpt-lr7c-v2-20261213"
+      }
+    ],
+    "sourceDigests": {
+      "dimona-royal-decree-2002": "7b950dff82590704bae073bbfae4770631a6301f09cb1d09d88a36f169acee32"
+    }
+  },
+  "packageId": "lp-8247d5571a82d3e841075df0",
+  "fence": 574,
+  "reviewerSession": "gpt62-social-reconcile-20261220-a",
+  "reviewerFamily": "GPT-6.2",
+  "reviewedOn": "2026-12-20",
+  "outcome": "UNRESOLVED",
+  "differenceDimensions": [
+    "SCOPE",
+    "ACTOR",
+    "MATERIALITY",
+    "REMEDIATION_STRATEGY",
+    "LEGISLATIVE_VERSION",
+    "EVIDENCE_AVAILABILITY"
+  ],
+  "scope": "Belgian federal Dimona decree 5 November 2002 art 5bis §§1–4, read with arts 5 and 6, archived consolidation 31 March 2022 and independently consulted Justel NUMAC 2002022901; RSZ 2026/4 occasional-worker instructions used only as administrative corroboration.",
+  "conclusion": "Both reviews support sector-specific daily reporting and identify omitted hospitality user identifiers. Ordinary PC124 employment does not become EXT by virtue of construction activity. The broader CORRECT proposal concerns conditional agency/user coverage and future product relevance, not approval of the current proposition; REJECT emphasizes present operational relevance. The statutory six-hour day-block wording must not be conflated with actual hours for social rights: RSZ guidance describes a contribution calculation basis. Council of Ministers qualification and statutory worker definitions remain material. The correct remediation and current legal scope remain unresolved; retain rejection and all material findings.",
+  "comparisons": {
+    "docs/legal-knowledge/review/results/lp-4f015687f95a10ae0c43c9ab-INITIAL_REVIEW-chatgpt-20261217-agent20-social.json": "REJECT: f1 distinguishes ordinary PC124 from specific occasional regimes, f2 MAJOR identifies omitted enterprise number and joint committee of hospitality user. Supported by arts 5bis §3 and 6; does not decide the other scope/condition omissions or future-sector relevance.",
+    "docs/legal-knowledge/review/results/lp-5b591d2994fab7f6abfd7bb8-INITIAL_REVIEW-chatgpt-lr7c-v2-20261213.json": "CORRECT: f1–f3 MAJOR identify statutory definitions, agency/user limits, day-block and Council of Ministers qualifications; f4 MINOR atomicity. Art 5bis §§1–4 and art 6 support the narrower reading; §3 specifically concerns hospitality users, while §2 and art 6 also cover defined other agency cases. No PASS follows from a proposed correction."
+  },
+  "evidence": [
+    {
+      "passageId": "p-05e73db9aed7743d13a7601d",
+      "passageSha256": "1163c7e043d03722b728efc90806a3d593078926d50b1d960ce02b937613d447",
+      "provision": "Article 5bis",
+      "sourceId": "dimona-royal-decree-2002",
+      "sourceSha256": "7b950dff82590704bae073bbfae4770631a6301f09cb1d09d88a36f169acee32",
+      "versionId": ""
+    }
+  ],
+  "blockers": [
+    "Current binding versions of 1969 Act art 2/4 and implementing RD 28 November 1969 arts 8bis and 31ter, amendment/sector chain and technical reporting contract not fully verified or bound.",
+    "Resolve scope, conditions and coverage findings through a separate independent correction/reassessment; no finding closure or disposition vote."
+  ]
+}
