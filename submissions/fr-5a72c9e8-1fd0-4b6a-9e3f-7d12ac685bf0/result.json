@@ -1,0 +1,591 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-4110dcdb17b7fbf511eaa27a",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-20261220-1725-6d3e"
+  },
+  "baseCommit": "6e7eb119c4a9a06009b28eb0cc5fe7e505185c35",
+  "startedAt": "2026-12-20T20:47:33Z",
+  "completedAt": "2026-12-20T20:53:41.598Z",
+  "assigned": [
+    "lk-e8d354b7-09b3-4f8e-b5a1-726e3c9df04a",
+    "lk-eaaef543-8fe8-4bbe-8522-4e51e16b22dd",
+    "lk-eed6af13-dd44-4343-9f89-0cfb637f06d0",
+    "lk-f2920043-ee89-4f94-89af-c178dfe2187d",
+    "lk-f2b89e3c-a8fe-4b16-8a27-dc5e371f209b",
+    "lk-f7e21c94-7c2b-4e19-9a3f-5e86d02bc174",
+    "lk-f9cec5b0-5ad8-4681-aaee-022bd4e5f6a7",
+    "lk-fbd8a1e7-756a-47eb-ad45-d496ae2cb260",
+    "lk-fd82c7a6-9b32-4e6a-a19c-df7258a0b461",
+    "lk-fdf047de-d842-4f20-89cb-af114da55468"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-e8d354b7-09b3-4f8e-b5a1-726e3c9df04a",
+      "inputSha256": "4de929e6b5f684af75c427532d3818ed922de5707495d46b1836389344cfc674",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The cited first paragraph of art. 6.1.5 supports immediate notification of all three enumerated categories, but the record does not expose the referenced eligibility and quantity conditions, the standard-dossier distinction (notification to the grid manager rather than VEKA), or the linked mandatory new inspection report for a >1 MW renewable installation reporting a point 2 change. The narrow reporting rule is supported, but not a complete operational rule.",
+          "proposedCorrection": "Keep the expertise-dossier actor and potential-impact threshold; distinguish standard dossiers, link the >1 MW inspection-report obligation and the referenced rules rather than imply a general VEKA notification.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "missingSource": "Art. 6.1.2–4, 6.1.8–13 and Energiedecreet arts. 7.1.1 and 7.1.6; dated amendments and authentic publication."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bb1975b01d992c64b96452a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-67f230aaeb9a8ccd6a5b87ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e5e2bf23a491936487cd332",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Art. 6.1.2–4, 6.1.8–13 and Energiedecreet arts. 7.1.1 and 7.1.6; dated amendments and authentic publication.",
+        "Remaining material context and current legal-force/commencement/transition chain not fully verified."
+      ],
+      "attestation": {
+        "propositionSha256": "4de929e6b5f684af75c427532d3818ed922de5707495d46b1836389344cfc674",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "All assigned cited and adjacent bundle passages read; selected prepared cross-reference context inspected. No clean PASS or current-law assertion; remaining omitted and linked material context requires verification."
+    },
+    {
+      "propositionId": "lk-eaaef543-8fe8-4bbe-8522-4e51e16b22dd",
+      "inputSha256": "90897c02a233418100622a666386978516e433e4c91933a2e97aa7013b92d8e7",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Art. 7.9.2/0/11 explicitly supplies a zero floor and additional one- or two-percentage-point reductions for specified borrower/income categories; the generic reference to derogations does not encode these conditions. A negative baseline could be calculated incorrectly.",
+          "proposedCorrection": "Represent the baseline and publication trigger with a zero floor; resolve borrower-category and income-band reductions and distinguish them from baseline; do not infer an actual rate without the published federal rate.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "missingSource": "Dated federal statutory-interest publication; art. 7.9.2/0/8 and Besluit Vlaamse Codex Wonen art. 5.187; current amendment chain."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e9e1025af070038fe3c98c2c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3b72802621e5c71832fbe30",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8964b8e3f7dc529049cf371",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Dated federal statutory-interest publication; art. 7.9.2/0/8 and Besluit Vlaamse Codex Wonen art. 5.187; current amendment chain.",
+        "Remaining material context and current legal-force/commencement/transition chain not fully verified."
+      ],
+      "attestation": {
+        "propositionSha256": "90897c02a233418100622a666386978516e433e4c91933a2e97aa7013b92d8e7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "All assigned cited and adjacent bundle passages read; selected prepared cross-reference context inspected. No clean PASS or current-law assertion; remaining omitted and linked material context requires verification."
+    },
+    {
+      "propositionId": "lk-eed6af13-dd44-4343-9f89-0cfb637f06d0",
+      "inputSha256": "ae540fe4a7445016288f2caa871e4978ab810479b6a8bda40a022fac07416df6",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Art. 7.12.1 §5 supports a three-month payout after proof of completed demolition. The whole target article in prepared context expressly limits the scheme to natural persons within available budget and permits granted by 31 December 2025 (including refusal by that date and later grant on appeal); §4 requires timely registration and §7 excludes specified reduced-VAT cohorts. The minister can determine accepted proof. Generic eligibility wording leaves the 2026 transition and evidence conditions non-operational.",
+          "proposedCorrection": "Make the deadline conditional on a qualifying, timely registered dossier including the permit cutoff and appeal exception; link proof requirements, eligibility, exclusion and recovery rules separately.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "missingSource": "Art. 7.12.1 §§1–7 dated version, ministerial proof rules, permit appeal dates and federal reduced VAT eligibility; authentic amendment/publication chain."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-392321e7d6a1387349e0ccac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9125c5f996f99e1a7d9b42e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2732c95c51ef3bb9e5f7f41",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Art. 7.12.1 §§1–7 dated version, ministerial proof rules, permit appeal dates and federal reduced VAT eligibility; authentic amendment/publication chain.",
+        "Remaining material context and current legal-force/commencement/transition chain not fully verified."
+      ],
+      "attestation": {
+        "propositionSha256": "ae540fe4a7445016288f2caa871e4978ab810479b6a8bda40a022fac07416df6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "All assigned cited and adjacent bundle passages read; selected prepared cross-reference context inspected. No clean PASS or current-law assertion; remaining omitted and linked material context requires verification."
+    },
+    {
+      "propositionId": "lk-f2920043-ee89-4f94-89af-c178dfe2187d",
+      "inputSha256": "66b4765ef5f30d8cb6d66efcac33d62f6e4eee3f954fb636417c9aa3fb33bde5",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The §7 exclusion correctly depends on eligibility under federal law rather than actually claiming reduced VAT. However the relevant commencement is specific to the works and target group, not a generic rate commencement. The whole target article establishes a 31 December 2025 permit-grant cutoff with a refusal-before-cutoff/later-appeal-grant exception. No 2026 active entitlement can be inferred.",
+          "proposedCorrection": "Retain cohort-specific commencement and eligibility (including potential eligibility, not receipt), link federal VAT scope and effective date and the separate Flemish permit cutoff/appeal and grant conditions.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "missingSource": "Federal VAT demolition/reconstruction legislation and effective dates by works and target group; art. 7.12.1 §§1–7 and subsequent amendments."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e2732c95c51ef3bb9e5f7f41",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-215ae05d9965497802c88c0a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-893a202e173824c08b9cbd68",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Federal VAT demolition/reconstruction legislation and effective dates by works and target group; art. 7.12.1 §§1–7 and subsequent amendments.",
+        "Remaining material context and current legal-force/commencement/transition chain not fully verified."
+      ],
+      "attestation": {
+        "propositionSha256": "66b4765ef5f30d8cb6d66efcac33d62f6e4eee3f954fb636417c9aa3fb33bde5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "All assigned cited and adjacent bundle passages read; selected prepared cross-reference context inspected. No clean PASS or current-law assertion; remaining omitted and linked material context requires verification."
+    },
+    {
+      "propositionId": "lk-f2b89e3c-a8fe-4b16-8a27-dc5e371f209b",
+      "inputSha256": "2328f67c07de0da2585093fa4b3429f80c7e62217698c772920e738e9fb4717d",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/exceptions/1",
+          "explanation": "Art. 9.1.11 §6 supports the strict >800 m³ OR one or more additional dwellings trigger and entire single dwelling IER exception. Art. 9.1.17 §3 sets the joint E-level target for that same IER scenario; it is not an independent exception triggered merely by a 20 July 2026 version label. Dated permit cohort and §1 target must be resolved together.",
+          "proposedCorrection": "Attach the §3 target to the exact IER scenario, not an unconditional exception; resolve art. 9.1.17 §1 applicable dated cohort and definitions, including volume and dwelling-count calculation.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "missingSource": "Dated arts. 9.1.11 and 9.1.17 §§1,3,4, scope definitions and applicable EPB calculation annexes and transition."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b86ba39bec7667f1b17f483d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73851119b8901827a81f2cb6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-237b3b389fd04c82cfec5ed2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22820a3f3b1e94d20399225b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-55c8933a5bc2911c750ed602",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-057c0ef4ec012298d977a8dd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Dated arts. 9.1.11 and 9.1.17 §§1,3,4, scope definitions and applicable EPB calculation annexes and transition.",
+        "Remaining material context and current legal-force/commencement/transition chain not fully verified."
+      ],
+      "attestation": {
+        "propositionSha256": "2328f67c07de0da2585093fa4b3429f80c7e62217698c772920e738e9fb4717d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "All assigned cited and adjacent bundle passages read; selected prepared cross-reference context inspected. No clean PASS or current-law assertion; remaining omitted and linked material context requires verification."
+    },
+    {
+      "propositionId": "lk-f7e21c94-7c2b-4e19-9a3f-5e86d02bc174",
+      "inputSha256": "7b1b3b12da859b9ec9fac6f77490cdc0031c6fa9bd713e68ec649ddad843fae5",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "Art. 7.18.2 §2 supports the cost categories and 2 FTE/100%/15% calculation. Adjacent §§1 and 3 set a maximum €100,000 annually per agreement and four-year maximum duration; art. 7.18.1/3 restricts grants to non-commercial institutions under published calls within budget and applicant criteria. An applicant is not an unrestricted construction-company beneficiary.",
+          "proposedCorrection": "Specify non-commercial institution, call and budget eligibility, cap and maximum agreement duration; keep cost calculation and overall grant limits as linked rules.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "missingSource": "Arts. 7.18.1–3 dated versions, applicable published call and budget, subsequent amendments."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a41a8213268cb83adc13ffbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df8cbde6c67b63fa63f0f8b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-842b7e7a3df3776c9e4b351b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Arts. 7.18.1–3 dated versions, applicable published call and budget, subsequent amendments.",
+        "Remaining material context and current legal-force/commencement/transition chain not fully verified."
+      ],
+      "attestation": {
+        "propositionSha256": "7b1b3b12da859b9ec9fac6f77490cdc0031c6fa9bd713e68ec649ddad843fae5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "All assigned cited and adjacent bundle passages read; selected prepared cross-reference context inspected. No clean PASS or current-law assertion; remaining omitted and linked material context requires verification."
+    },
+    {
+      "propositionId": "lk-f9cec5b0-5ad8-4681-aaee-022bd4e5f6a7",
+      "inputSha256": "aacfd262ba6101c62dbd5170b55dbad3d26e4be19ba6d82ff4ba5344ff6cd11d",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "Art. 7.9.2/0 §3 supports zero interest only upon compliance with art. 7.9.2/0/1. Prepared whole article §1 confines the historical scheme to natural persons acquiring full ownership of non-energy-efficient homes by inheritance or donation from 1 January 2021 through 31 December 2022 and bars cumulation with specified interest subsidies. The archived-scheme actor is too vague to resolve the exception.",
+          "proposedCorrection": "Encode the closed acquisition cohort, natural-person/full-ownership scope, distinguish energielening+ from verbouwlening, and resolve the substantive conditions in art. 7.9.2/0/1.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "missingSource": "Art. 7.9.2/0/1 complete dated conditions and applicable historical and surviving-loan transition provisions; authentic amendment chain."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cf445c85783899851a888001",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9cec5b05ad8d6811aee022b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e9325c44f942e1f53ae711a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Art. 7.9.2/0/1 complete dated conditions and applicable historical and surviving-loan transition provisions; authentic amendment chain.",
+        "Remaining material context and current legal-force/commencement/transition chain not fully verified."
+      ],
+      "attestation": {
+        "propositionSha256": "aacfd262ba6101c62dbd5170b55dbad3d26e4be19ba6d82ff4ba5344ff6cd11d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "All assigned cited and adjacent bundle passages read; selected prepared cross-reference context inspected. No clean PASS or current-law assertion; remaining omitted and linked material context requires verification."
+    },
+    {
+      "propositionId": "lk-fbd8a1e7-756a-47eb-ad45-d496ae2cb260",
+      "inputSha256": "f97907ca59cc2a51964d107c393f06089f42c2d6a3a666f6860ab14265fbada1",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Art. 6.7.7 supports the inclusive ≥100 MWh calendar-year gross electricity-offtake threshold from 2026, but the same passage and art. 6.7.6 restrict the public-organisation cohort to sole owners, emphyteutic lessees or superficies holders, or electricity offtakers of those buildings connected to the same offtake point. The data request is discretionary for VEKA and the response is a separate 60-day duty. A generic threshold risks applying to private sites.",
+          "proposedCorrection": "Specify the public-organisation/sole-holder and common-offtake-point scope, inclusive threshold and 2026 cohort. Link the 60-day response duty separately; do not equate this with a PV installation trigger.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "missingSource": "Art. 6.7.6–10/1, Energiedecreet art. 7.7.3 §1 definition and applicable dated transition/amendments."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3e8c750b8a27bbf7adc7bf86",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50e8d67d7e72e0df5501297c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5457853cb10d734c92a84e6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Art. 6.7.6–10/1, Energiedecreet art. 7.7.3 §1 definition and applicable dated transition/amendments.",
+        "Remaining material context and current legal-force/commencement/transition chain not fully verified."
+      ],
+      "attestation": {
+        "propositionSha256": "f97907ca59cc2a51964d107c393f06089f42c2d6a3a666f6860ab14265fbada1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "All assigned cited and adjacent bundle passages read; selected prepared cross-reference context inspected. No clean PASS or current-law assertion; remaining omitted and linked material context requires verification."
+    },
+    {
+      "propositionId": "lk-fd82c7a6-9b32-4e6a-a19c-df7258a0b461",
+      "inputSha256": "c7d50f5bad74df60de8733397cf2ea0fae8525d24b93cfb8fe4d6290154a781b",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 9.1.15(1) supports the default U/R requirement and the cited heritage and IER exceptions. Art. 9.1.30 additionally requires notification before work for listed exemptions and application for individual roof/floor derogations before work and at latest nine months after permit grant or notification, with dossier and decision; these are not automatic. The bundle also shows general <50 m² exemptions for specified building types. Annex VII dated numeric tables remain unresolved.",
+          "proposedCorrection": "Bind the default to applicable EPB scope and dated Annex VII; preserve separate general exemptions, heritage notification and individual derogation procedure, and distinguish EPW/EPN IER requirements.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10"
+          ],
+          "missingSource": "Dated Annex VII, arts. 9.1.17 and 9.1.20–30 including complete procedure, permit cohort and later amendments."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-66f868e1908a9c0c3965d05c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-934b696d12b08179bd6f16da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c831183ca5d7ef40b54a881",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a1ee4ad800e1e551cfa4c48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6b6c7e2cea067d78e571d59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e9d81d8ca86855053b497fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca8ed2c9cfb442a4f0c5532d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35a41aeef010376e9193425a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08a8560d341315166bbe3d52",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6dacdbcb13c083f40cd39c3c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Dated Annex VII, arts. 9.1.17 and 9.1.20–30 including complete procedure, permit cohort and later amendments.",
+        "Remaining material context and current legal-force/commencement/transition chain not fully verified."
+      ],
+      "attestation": {
+        "propositionSha256": "c7d50f5bad74df60de8733397cf2ea0fae8525d24b93cfb8fe4d6290154a781b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "All assigned cited and adjacent bundle passages read; selected prepared cross-reference context inspected. No clean PASS or current-law assertion; remaining omitted and linked material context requires verification."
+    },
+    {
+      "propositionId": "lk-fdf047de-d842-4f20-89cb-af114da55468",
+      "inputSha256": "c03c663a82d4e07796dd6b92a26e99198e836d13ccb8c50ffd9052262ca4c5b5",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Art. 7.9.2/0/16 provides the invoice date baseline but expressly derogates for borrowers under art. 7.9.2/0/8(2),(5) where a co-owners association exists: specific funding-call evidence is required; absent an association the invoice rule returns. The same article limits drawdown to 36 months from signing. Generic derogation wording leaves critical document selection unresolved.",
+          "proposedCorrection": "Represent invoice baseline and association funding-call pathway with exact borrower categories, 36-month drawdown limit and link early-repayment rules separately.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "missingSource": "Art. 7.9.2/0/8 and 7.9.2/0/15–17 dated full provisions; current applicable amendments."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9618b334e0927385f9876041",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e12647bdc7177f90a6d9ee10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-865aea62023f1ea43f94911e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Art. 7.9.2/0/8 and 7.9.2/0/15–17 dated full provisions; current applicable amendments.",
+        "Remaining material context and current legal-force/commencement/transition chain not fully verified."
+      ],
+      "attestation": {
+        "propositionSha256": "c03c663a82d4e07796dd6b92a26e99198e836d13ccb8c50ffd9052262ca4c5b5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "All assigned cited and adjacent bundle passages read; selected prepared cross-reference context inspected. No clean PASS or current-law assertion; remaining omitted and linked material context requires verification."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 6e7eb119c4a9a06009b28eb0cc5fe7e505185c35",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 9.6
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 6e7eb119c4a9a06009b28eb0cc5fe7e505185c35",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 3.4
+    }
+  ],
+  "notes": "Independent LR7-C semantic reassessment using immutable Factory bundle, archived legislative texts and selected prepared context; all 10 input and source digests bound. No claim of blindness or exhaustive context/temporal verification. All material findings remain OPEN. No external source corroboration claimed."
+}
