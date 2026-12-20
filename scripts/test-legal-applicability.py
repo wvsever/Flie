@@ -187,6 +187,10 @@ class Admission(unittest.TestCase):
              mock.patch.object(app.trusted_retrieval, "_history_blocks", return_value=ledger["history"]):
             return app.evaluate(pathlib.Path(root), "synthetic", facts(), DATE)
 
+    def test_canonical_lowercase_proposition_kind(self):
+        result = self.run_case(lambda r,a,d,m,p,e,l: r.update(kind="obligation"))
+        self.assertEqual(result["state"], "APPLIES")
+
     def test_approved_exact_mapping_provenance(self):
         result = self.run_case()
         self.assertEqual(result["state"], "APPLIES")
@@ -195,6 +199,92 @@ class Admission(unittest.TestCase):
         self.assertEqual(result["provenance"]["evidence"], EVIDENCE)
         self.assertEqual(result["provenance"]["authoritativeEvidence"], EVIDENCE)
         self.assertEqual(result["provenance"]["assessmentResultReference"], "synthetic-result")
+
+    @staticmethod
+    def multi_binding(row, assessment, dep, meta, report, entry, ledger):
+        mapping = entry["mapping"]
+        first = mapping.pop("assessmentId")
+        second = "qa-other"
+        mapping["assessmentIds"] = [first, second]
+        other = copy.deepcopy(assessment)
+        other.update(id=second, resultSha256="9" * 64, resultReference="synthetic-other-result",
+                     qualifiedDimensions=["legalForce", "productRelevance/construction"],
+                     sourceDigests={"example-other-act": "8" * 64})
+        assessment["qualifiedDimensions"] = sorted(set(assessment["qualifiedDimensions"])
+                                                   - {"legalForce", "productRelevance/construction"})
+        assessment["dependencyDigests"] = {}
+        mapping["sourceDigests"] = {"example-act": "c" * 64, "example-other-act": "8" * 64}
+        record = report["records"][0]
+        record["assessments"].append(other)
+        record["assessmentReferences"]["legalForce"] = [second]
+        record["assessmentReferences"]["productRelevance/construction"] = [second]
+        ledger["registry"]["example-other-act"] = {"sha256": "8" * 64, "status": "VERIFIED",
+                                                   "authority": "LEGISLATION"}
+        meta["sourceRegistryDigest"] = app.queue.sha(sorted(
+            [sid, source["sha256"]] for sid, source in ledger["registry"].items()))
+        entry["approval"]["mappingDigest"] = app.digest(mapping)
+
+    def test_complementary_assessment_bindings(self):
+        result = self.run_case(self.multi_binding)
+        self.assertEqual(result["state"], "APPLIES")
+        provenance = result["provenance"]
+        self.assertEqual(provenance["assessmentIds"], ["qa-example", "qa-other"])
+        self.assertNotIn("assessmentId", provenance)
+        self.assertNotIn("assessmentResultDigest", provenance)
+        self.assertEqual(provenance["assessmentReferences"]["legalForce"], ["qa-other"])
+        self.assertEqual(provenance["assessmentReferences"]["correctness"], ["qa-example"])
+        self.assertEqual([a["resultDigest"] for a in provenance["assessments"]], ["d" * 64, "9" * 64])
+        self.assertEqual(provenance["sourceDigests"], {"example-act": "c" * 64, "example-other-act": "8" * 64})
+        self.assertEqual(provenance["dependencyDigests"], {DEP: "b" * 64})
+
+    def test_agreeing_references_are_all_required(self):
+        def agree(r, a, d, m, p, e, l):
+            self.multi_binding(r, a, d, m, p, e, l)
+            a["qualifiedDimensions"].append("legalForce")
+            p["records"][0]["assessmentReferences"]["legalForce"] = ["qa-example", "qa-other"]
+        result = self.run_case(agree)
+        self.assertEqual(result["state"], "APPLIES")
+        self.assertEqual(result["provenance"]["assessmentReferences"]["legalForce"], ["qa-example", "qa-other"])
+
+    def test_multi_binding_fails_closed(self):
+        changes = [
+            lambda r,a,d,m,p,e,l: p["records"][0]["assessments"].pop(),
+            lambda r,a,d,m,p,e,l: p["records"][0]["assessments"][1].update(staleReasons=["STALE"]),
+            lambda r,a,d,m,p,e,l: p["records"][0]["assessments"][1].update(policyVersion="old"),
+            lambda r,a,d,m,p,e,l: p["records"][0]["assessments"][1].update(propositionDigest="0" * 64),
+            lambda r,a,d,m,p,e,l: p["records"][0]["assessments"][1].update(resultSha256="invalid"),
+            lambda r,a,d,m,p,e,l: p["records"][0]["assessments"][1]["qualifiedDimensions"].remove("legalForce"),
+            lambda r,a,d,m,p,e,l: p["records"][0]["assessmentReferences"].update(legalForce=["unbound"]),
+            lambda r,a,d,m,p,e,l: p["records"][0]["assessmentReferences"].update(correctness=["qa-example", "unbound"]),
+            lambda r,a,d,m,p,e,l: p["records"][0]["assessments"][1]["sourceDigests"].update({"example-act": "0" * 64}),
+            lambda r,a,d,m,p,e,l: p["records"][0]["assessments"][1].update(dependencyDigests={}),
+            lambda r,a,d,m,p,e,l: p["records"][0]["assessments"][1].update(sourceDigests={}),
+            lambda r,a,d,m,p,e,l: p["records"][0]["assessments"].append(copy.deepcopy(a)),
+            lambda r,a,d,m,p,e,l: r.update(conflicts=["legalForce"]),
+        ]
+        for change in changes:
+            def setup(r, a, d, m, p, e, l):
+                self.multi_binding(r, a, d, m, p, e, l)
+                change(r, a, d, m, p, e, l)
+            with self.subTest(change=change):
+                result = self.run_case(setup)
+                self.assertEqual(result["state"], "UNKNOWN")
+                self.assertEqual(result["reason"], "PROPOSITION_NOT_ELIGIBLE")
+                self.assertNotIn("action", result)
+
+    def test_mapping_assessment_id_contract(self):
+        for ids in ([], ["qa-example"], ["qa-other", "qa-example"],
+                    ["qa-example", "qa-example"], ["qa-example", None], "qa-example"):
+            with self.subTest(ids=ids):
+                m = mapping()
+                del m["assessmentId"]
+                m["assessmentIds"] = ids
+                with self.assertRaises(ValueError):
+                    app.check_mapping(m)
+        m = mapping()
+        m["assessmentIds"] = ["qa-example", "qa-other"]
+        with self.assertRaises(ValueError):
+            app.check_mapping(m)
 
     def test_dependency_boundaries(self):
         _, _, dep, _, _, _ = fixtures(mapping())
@@ -245,6 +335,41 @@ class Admission(unittest.TestCase):
                 self.assertEqual(result["state"], "UNKNOWN")
                 self.assertEqual(result["reason"], reason)
                 self.assertNotIn("action", result)
+
+
+
+class SemanticReceipt(unittest.TestCase):
+    def fixture(self):
+        from legalfactory import semantic_mapping as sm
+        m = mapping()
+        p = {"mapping": m, "mappingDigest": app.digest(m), "authorSession": "mapping-author",
+             "policyVersion": "test"}
+        r = {"actor": {"sessionId": "reviewer", "role": "REVIEWER"}, "protocolVersion": "1.1.0",
+             "phase": "FINAL_REVIEW", "policyVersion": "test", "startedAt": DATE + "T10:00:00Z",
+             "completedAt": DATE + "T11:00:00Z", "assigned": [PID],
+             "items": [{"propositionId": PID, "inputSha256": m["propositionDigest"], "disposition": "PASS",
+                        "attestation": {"evidenceRead": True, "contextRead": True, "applicability": "CONFIRMED"},
+                        "dependencyDigests": m["dependencyDigests"], "findings": [],
+                        "passages": [{"passageId": "example-passage"}]}],
+             "checks": [{"command": "semantic-mapping:" + app.digest(p), "kind": "OTHER", "result": "PASS",
+                         "detail": __import__("json").dumps({k: "synthetic reasoning" for k in sm.REVIEW_DIMENSIONS})}]}
+        return sm, p, r
+
+    def test_exact_independent_semantic_review(self):
+        sm, p, r = self.fixture()
+        self.assertEqual(set(sm.review(p, r, "reviewer", DATE + "T09:00:00Z", DATE)), set(sm.REVIEW_DIMENSIONS))
+        for change in (
+                lambda p, r: p.update(authorSession="reviewer"),
+                lambda p, r: p["mapping"].update(action="changed"),
+                lambda p, r: r["checks"].clear(),
+                lambda p, r: r["checks"][0].update(detail="{}"),
+                lambda p, r: r["items"][0]["passages"].clear(),
+                lambda p, r: r["items"][0]["attestation"].update(applicability="NOT_CHECKED"),
+                lambda p, r: r.update(startedAt=DATE + "T08:00:00Z")):
+            sm, p, r = self.fixture()
+            change(p, r)
+            with self.assertRaises(ValueError):
+                sm.review(p, r, "reviewer", DATE + "T09:00:00Z", DATE)
 
 
 if __name__ == "__main__":

@@ -161,7 +161,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          ref: ${{ needs.scope.outputs.tested_head }}
+          ref: ${{ github.sha }}
 
       - name: Set up Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -663,7 +663,7 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 1 # the history guard runs in scope
-          ref: ${{ needs.scope.outputs.tested_head }}
+          ref: ${{ github.sha }}
 
       - name: Set up Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -750,6 +750,9 @@ jobs:
       - name: Test legal review factory tooling
         run: python3 scripts/test-legal-factory.py
 
+      - name: Test bounded Factory runner timing telemetry
+        run: python3 scripts/test-legal-factory-runner-health.py
+
       - name: Test construction-dispute benchmark grader and fixtures
         run: python3 scripts/test-dispute-benchmark.py
 
@@ -761,6 +764,19 @@ jobs:
 
       - name: Test LR7 retrieval modes and read-only quality operations
         run: python3 scripts/test-legal-retrieval.py
+      - name: Test legal intelligence acceptance and public admission
+        run: |
+          python3 scripts/test-legal-acceptance-diagnostics.py
+          python3 scripts/legal-intelligence-acceptance.py --output "$RUNNER_TEMP/legal-intelligence-acceptance.json"
+
+      - name: Publish legal intelligence acceptance baseline
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: legal-intelligence-baseline
+          path: ${{ runner.temp }}/legal-intelligence-acceptance.json
+          if-no-files-found: warn
+          retention-days: 7
       - name: Test deterministic legal applicability evaluation
         run: python3 scripts/test-legal-applicability.py
 
