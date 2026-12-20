@@ -160,10 +160,21 @@ def check_mapping(mapping):
         raise ValueError("deadline requires reviewed timing")
 
 
+def unknown_fields(trace):
+    """Observed missing/invalid inputs, not necessarily decision-blocking inputs."""
+    if trace is None:
+        return set()
+    if "children" in trace:
+        return {field for child in trace["children"] for field in unknown_fields(child)}
+    return {trace["field"]} if trace["value"] == UNKNOWN else set()
+
+
 def evaluate_mapping(mapping, facts, as_of):
     """Internal logic only, never an authorization or public entry point."""
     check_mapping(mapping)
     day(as_of)
+    if not isinstance(facts, dict):
+        raise ValueError("scenario facts must be an object")
     if not mapping["validFrom"] <= as_of < mapping["validUntil"]:
         return {"state": UNKNOWN, "reason": "OUTSIDE_REVIEWED_INTERVAL", "compliance": UNKNOWN}
     condition = expression(mapping["condition"], facts)
@@ -177,7 +188,8 @@ def evaluate_mapping(mapping, facts, as_of):
         values.append({TRUE: FALSE, FALSE: TRUE, UNKNOWN: UNKNOWN}[exception["value"]])
     state = "NOT_APPLICABLE" if FALSE in values else UNKNOWN if UNKNOWN in values else "APPLIES"
     result = {"state": state, "kind": mapping["kind"], "compliance": UNKNOWN,
-              "trace": {"condition": condition, "exception": exception, "transition": transition}}
+              "trace": {"condition": condition, "exception": exception, "transition": transition},
+              "unknownFacts": sorted(unknown_fields(condition) | unknown_fields(exception) | unknown_fields(transition))}
     if state == "APPLIES":
         timing = mapping["timing"]
         if isinstance(timing, dict):
@@ -185,7 +197,8 @@ def evaluate_mapping(mapping, facts, as_of):
                 due = (day(facts.get(timing["eventField"])) +
                        datetime.timedelta(days=timing["calendarDays"])).isoformat()
             except (ValueError, OverflowError, TypeError):
-                return dict(result, state=UNKNOWN, reason="DEADLINE_FACT_UNKNOWN")
+                return dict(result, state=UNKNOWN, reason="DEADLINE_FACT_UNKNOWN",
+                            unknownFacts=sorted(set(result["unknownFacts"]) | {timing["eventField"]}))
             result["deadline"] = due
         result.update(action=mapping["action"], timing=timing)
     return result
