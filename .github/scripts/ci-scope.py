@@ -111,11 +111,13 @@ QUEUE_TOOLING_EXACT = {
     ".github/scripts/merge-queue-batch.py",
     ".github/scripts/merge-queue-git.py",
     ".github/scripts/merge-queue-recovery.py",
+    ".github/scripts/merge-queue-reviewed-import.py",
     ".github/scripts/queue-cancellation-report.py",
     ".github/scripts/queue_performance.py",
     ".github/scripts/test-merge-queue.py",
     ".github/scripts/test-merge-queue-batch.py",
     ".github/scripts/test-merge-queue-recovery.py",
+    ".github/scripts/test-merge-queue-reviewed-import.py",
     ".github/scripts/test-queue-cancellation-report.py",
 }
 

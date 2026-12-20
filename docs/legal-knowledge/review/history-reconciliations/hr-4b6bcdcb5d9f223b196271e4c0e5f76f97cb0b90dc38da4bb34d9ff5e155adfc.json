@@ -1,0 +1,89 @@
+{
+  "schemaVersion": "1.0.0",
+  "target": {
+    "assessments": [
+      {
+        "assessmentId": "qa-24b7bc8323f23e4f391dcdca746a320e7c3b7c21b757501db976a3b160d86bf0",
+        "assessmentSha256": "24b7bc8323f23e4f391dcdca746a320e7c3b7c21b757501db976a3b160d86bf0",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-1730eb45b12cdd5b8becfc01-INITIAL_REVIEW-chatgpt-lr7c-03-20261214.json"
+      },
+      {
+        "assessmentId": "qa-aa75d1d161d5cb2ea49975a0732c85ac71cde35f9489c62d42a12a6159854d02",
+        "assessmentSha256": "aa75d1d161d5cb2ea49975a0732c85ac71cde35f9489c62d42a12a6159854d02",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-0afa832a733101f1d1b37c8d-INITIAL_REVIEW-chatgpt-20261217-agent18-c7fc790f.json"
+      },
+      {
+        "assessmentId": "qa-e89aa8084b4767096cb2820a0cbf732eff73ec4eba300f210c1dffe25da694b4",
+        "assessmentSha256": "e89aa8084b4767096cb2820a0cbf732eff73ec4eba300f210c1dffe25da694b4",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-76d2530ffdcbd55586a18312-INITIAL_REVIEW-chatgpt-lr7-temporal-20261216.json"
+      }
+    ],
+    "dependencyDigests": {},
+    "digestVersion": "2",
+    "phase": "INITIAL_REVIEW",
+    "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+    "policyVersion": "2.1.0",
+    "propositionDigest": "28a36a420816f8d6573dca3baffdf10c5fcf01260884d8af058d86b48a593ac0",
+    "propositionId": "lk-d8f14ba0-6748-48a0-bc0d-83084afa2366",
+    "results": [
+      {
+        "completedAt": "2026-12-17T16:30:00Z",
+        "disposition": "REJECT",
+        "itemSha256": "75335c73afe10400079438f2055bbc300d05013507fa8f0ac43fa051056ce71e",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-0afa832a733101f1d1b37c8d-INITIAL_REVIEW-chatgpt-20261217-agent18-c7fc790f.json",
+        "resultSha256": "f1ab5a365eb7f9a9a9c3969a967fca5ca7142dd3f59efd84ea06a7adc1d9f158",
+        "reviewerSession": "chatgpt-20261217-agent18-c7fc790f"
+      },
+      {
+        "completedAt": "2026-12-14T17:31:33Z",
+        "disposition": "REJECT",
+        "itemSha256": "131134b0c8848e6c7679b1d1ec95eaa161ca905858127d1f104cc68f45022292",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-1730eb45b12cdd5b8becfc01-INITIAL_REVIEW-chatgpt-lr7c-03-20261214.json",
+        "resultSha256": "422a0bec56b0f557438a39f7ec841de393901125f792df131651673a04e89a84",
+        "reviewerSession": "chatgpt-lr7c-03-20261214"
+      },
+      {
+        "completedAt": "2026-12-16T03:54:47.100Z",
+        "disposition": "INCOMPLETE",
+        "itemSha256": "5698cf5ee01d5aba68f16e51ccb1ec40c7aa4fc463514d7ac4843ab5347b82e6",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-76d2530ffdcbd55586a18312-INITIAL_REVIEW-chatgpt-lr7-temporal-20261216.json",
+        "resultSha256": "5bcec8199f1c61a165c48a01c4b51ade6c015ee4ccb1636dcf9d3acd6d935671",
+        "reviewerSession": "chatgpt-lr7-temporal-20261216"
+      }
+    ],
+    "sourceDigests": {
+      "collective-agreements-act-1968": "9bcdab92898a6c477cf8022c6c885244cf3c0e76ce70fc0312b9039ffadacd30"
+    }
+  },
+  "packageId": "lp-671351254eac4a5d03f7233f",
+  "fence": 555,
+  "reviewerSession": "gpt62-reconcile-20261219-d1",
+  "reviewerFamily": "GPT-6.2",
+  "reviewedOn": "2026-12-19",
+  "outcome": "JUSTIFIED_DIFFERENCE",
+  "differenceDimensions": ["SCOPE", "ACTOR", "TEMPORAL_APPLICABILITY", "EVIDENCE_AVAILABILITY"],
+  "scope": "Belgian CAO Act art.4 in archived Justel consolidation through 27 January 2023; representative organisations' litigation standing, members' procedural rights and contractual damages restriction. No current force certification.",
+  "conclusion": "The archived article preserves members' own action, joinder and intervention, limits damages against organisations to explicit agreement provisions, and assigns default representation to the daily-management person unless statutes say otherwise. The proposition correctly captures the basic standing/damages rule but omits some procedural and representation qualifications. Both REJECT results identify substantive coverage gaps; the targeted INCOMPLETE result expressly recognizes the same separate actors and qualifications and does not decide current force. The differences reflect scope and temporal verification, not opposite legal propositions. All material coverage/actor/current-force findings remain open, and institutional context is not promoted to an executable employer rule.",
+  "comparisons": {
+    "docs/legal-knowledge/review/results/lp-0afa832a733101f1d1b37c8d-INITIAL_REVIEW-chatgpt-20261217-agent18-c7fc790f.json": "REJECT identifies omitted member procedural rights and default representation, as confirmed by art.4; it does not certify current force.",
+    "docs/legal-knowledge/review/results/lp-1730eb45b12cdd5b8becfc01-INITIAL_REVIEW-chatgpt-lr7c-03-20261214.json": "REJECT further specifies representative organisations, distinct procedural rights and currency gaps; compatible with the first substantive review.",
+    "docs/legal-knowledge/review/results/lp-76d2530ffdcbd55586a18312-INITIAL_REVIEW-chatgpt-lr7-temporal-20261216.json": "INCOMPLETE records the same actor distinctions and missing amendment history in a targeted temporal assessment; it neither rejects the coverage findings nor asserts current legal completeness."
+  },
+  "evidence": [
+    {
+      "passageId": "p-8c81dd1adf933828e5de2bb8",
+      "passageSha256": "2712c7594645f39f817dbec2d77b3802299a3cdf9ec58a4ca5d44068da856d2f",
+      "provision": "CAO Act, art. 4",
+      "sourceId": "collective-agreements-act-1968",
+      "sourceSha256": "9bcdab92898a6c477cf8022c6c885244cf3c0e76ce70fc0312b9039ffadacd30",
+      "versionId": ""
+    }
+  ],
+  "blockers": []
+}

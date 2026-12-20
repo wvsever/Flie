@@ -4,6 +4,8 @@ on:
   pull_request:
     paths:
       - '.github/scripts/*publish-reviewed-legal-import*.py'
+      - '.github/scripts/reviewed_legal_registry.py'
+      - '.prettierrc'
       - '.github/workflows/legal-source-reviewed-import-publication.yml'
   workflow_run:
     workflows: ['Reviewed legal source import preparation']
@@ -29,6 +31,11 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version-file: .nvmrc
+      - name: Install locked formatter without lifecycle scripts
+        run: npm ci --ignore-scripts --include=dev
       - run: python3 .github/scripts/test-publish-reviewed-legal-import.py
 
   publication:
@@ -50,6 +57,11 @@ jobs:
         with:
           ref: main
           persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version-file: .nvmrc
+      - name: Install locked formatter without lifecycle scripts
+        run: npm ci --ignore-scripts --include=dev
       - name: Verify and optionally publish the exact prepared tree
         env:
           GH_TOKEN: ${{ github.token }}
