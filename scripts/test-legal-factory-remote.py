@@ -2215,6 +2215,40 @@ class RequestValidationTest(Fixture):
         self.assertEqual(view["errorCodePreview"], ["FAILED_CHECK"])
         self.assertIn("required canonical fields", view["notice"])
 
+    def test_discarded_response_distinguishes_handler_race_from_admission_skip(self):
+        import contextlib
+        import io
+        for changed in (False, True):
+            with self.subTest(changed=changed):
+                loser, winner = self.runner(), self.runner()
+                body = self.request("packages.define", {"propositionIds": [pid(1)]})
+                competing = {**body, "parameters": {"propositionIds": [pid(2)]}} if changed else body
+                raw = json.dumps(body).encode()
+                name = body["requestId"] + ".json"
+                real_process = loser.process
+
+                def race(*args, **kwargs):
+                    result = real_process(*args, **kwargs)
+                    self.send(winner, competing)
+                    return result
+
+                out = io.StringIO()
+                with mock.patch.dict(os.environ, {"GITHUB_ACTIONS": "true"}), \
+                        contextlib.redirect_stderr(out), mock.patch.object(loser, "process", side_effect=race) as run:
+                    self.assertIsNone(loser.answer(raw, name, SESSION_A))
+                    self.assertIsNone(loser.answer(raw, name, SESSION_A))
+                    self.assertEqual(run.call_count, 1)
+                rows = [json.loads(line.split(": ", 1)[1]) for line in out.getvalue().splitlines()
+                        if line.startswith("Factory discarded response v1: ")]
+                self.assertEqual(len(rows), 1)
+                self.assertEqual(rows[0]["operation"], "packages.define")
+                self.assertTrue(rows[0]["handlerDispatched"])
+                self.assertEqual(rows[0]["sameRequestDigest"], not changed)
+                self.assertGreaterEqual(rows[0]["processSeconds"], 0)
+                self.assertNotIn(body["requestId"], out.getvalue())
+                self.assertEqual(loser.store.read(remote.response_path(body["requestId"])),
+                                 winner.store.read(remote.response_path(body["requestId"])))
+
     def test_request_is_answered_once(self):
         ex = self.runner()
         body = self.request("queue.build", {})

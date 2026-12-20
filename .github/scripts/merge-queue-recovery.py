@@ -18,6 +18,112 @@ GRACE = datetime.timedelta(hours=2)
 TRANSIENT = {"API_RATE_LIMIT", "API_TRANSIENT", "NETWORK_TRANSIENT"}
 
 
+def observed_stamp(value, observed):
+    """Only use non-future, offset-aware timestamps from the observed API snapshot."""
+    try:
+        stamp = datetime.datetime.fromisoformat(value.replace("Z", "+00:00"))
+        if stamp.tzinfo is not None and stamp <= observed:
+            return stamp
+    except (AttributeError, TypeError, ValueError):
+        pass
+    return None
+
+
+def attempt_anchor(run, observed):
+    created = observed_stamp(run.get("created_at"), observed)
+    if created is None:
+        raise ValueError("CI run creation time missing or invalid")
+    started = observed_stamp(run.get("run_started_at"), observed)
+    # Approval and rerun can retain the original created_at. GitHub's
+    # run_started_at is an attempt anchor, not proof of actual runner work.
+    return max(created, started or created)
+
+
+def ci_wait_decision(run, observed, queue_minutes, stuck_minutes, api):
+    """Classify a reservation, not the validity of CI.
+
+    A workflow can return to queued between dependent jobs. The short
+    runner timeout must not be based on the age of completed validation.
+    Read exact-attempt jobs only when a queued run exceeds the short limit.
+    The existing absolute attempt timeout still bounds every decision.
+    """
+    anchor = attempt_anchor(run, observed)
+    age = (observed - anchor).total_seconds()
+    run_age = (observed - observed_stamp(run["created_at"], observed)).total_seconds()
+    short = min(queue_minutes, stuck_minutes)
+    result = {"attemptAgeSeconds": int(age), "runAgeSeconds": int(run_age),
+              "limitMinutes": short, "ageSeconds": int(age)}
+
+    def outcome(reason, expired=False, **evidence):
+        return dict(result, reason=reason, expired=expired, **evidence)
+
+    if age > stuck_minutes * 60:
+        result["limitMinutes"] = stuck_minutes
+        return outcome("CI_STUCK", True)
+    if run["status"] not in PENDING:
+        result["limitMinutes"] = stuck_minutes
+        return outcome("CI_ACTIVE_STATUS")
+    if age <= short * 60:
+        return outcome("CI_INITIAL_RUNNER_GRACE", idleSeconds=int(age))
+
+    # Never use jobs from a prior attempt to extend a new attempt's
+    # reservation. A truncated/mismatched response is not evidence that
+    # no work has begun, so retain the reservation within the hard bound.
+    attempt = run.get("run_attempt") or 1
+    try:
+        answer = api("GET", f"/actions/runs/{run['id']}/attempts/{attempt}/jobs?per_page=100")
+        jobs = answer["jobs"]
+        count = answer.get("total_count", len(jobs))
+        if not isinstance(jobs, list) or type(count) is not int or count != len(jobs) or count > 100:
+            raise ValueError("incomplete job inventory")
+        active = completed = 0
+        progress = anchor
+        incomplete = False
+        for job in jobs:
+            if (job.get("run_id", run["id"]) != run["id"]
+                    or job.get("run_attempt", attempt) != attempt
+                    or job.get("head_sha", run.get("head_sha")) != run.get("head_sha")):
+                raise ValueError("job identity mismatch")
+            status = job.get("status")
+            if status == "completed" and job.get("conclusion") == "skipped":
+                continue  # skipped matrix jobs are not runner progress
+            started = observed_stamp(job.get("started_at"), observed)
+            ended = observed_stamp(job.get("completed_at"), observed)
+            if status == "in_progress":
+                if started is not None and started >= anchor:
+                    active += 1
+                else:
+                    incomplete = True
+            elif status == "completed":
+                if started is not None and ended is not None and anchor <= started <= ended:
+                    completed += 1
+                    progress = max(progress, ended)
+                else:
+                    incomplete = True
+            elif status in PENDING:
+                # A downstream job may only just have been created. Use its
+                # actual creation time, never an updated_at that polling can renew.
+                created = observed_stamp(job.get("created_at"), observed)
+                if created is not None:
+                    progress = max(progress, created)
+            else:
+                incomplete = True
+    except (urllib.error.URLError, TimeoutError, ConnectionError, KeyError, TypeError,
+            ValueError, AttributeError):
+        return outcome("CI_RUNNER_EVIDENCE_UNKNOWN")
+
+    evidence = {"jobCount": count, "activeJobs": active, "completedJobs": completed}
+    if active:
+        return outcome("CI_JOB_RUNNING", **evidence)
+    if incomplete:
+        return outcome("CI_RUNNER_EVIDENCE_UNKNOWN", **evidence)
+    idle = (observed - progress).total_seconds()
+    result["ageSeconds"] = int(idle)
+    if idle > short * 60:
+        return outcome("CI_RUNNER_WAIT_EXHAUSTED", True, idleSeconds=int(idle), **evidence)
+    return outcome("CI_RECENT_JOB_PROGRESS", idleSeconds=int(idle), **evidence)
+
+
 def operation(method, path):
     path = path.split("?")[0]
     if path == "/pulls" and method == "POST":
