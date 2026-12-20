@@ -2303,6 +2303,40 @@ class RequestValidationTest(Fixture):
         self.assertEqual(view["errorCodePreview"], ["FAILED_CHECK"])
         self.assertIn("required canonical fields", view["notice"])
 
+    def test_discarded_response_distinguishes_handler_race_from_admission_skip(self):
+        import contextlib
+        import io
+        for changed in (False, True):
+            with self.subTest(changed=changed):
+                loser, winner = self.runner(), self.runner()
+                body = self.request("packages.define", {"propositionIds": [pid(1)]})
+                competing = {**body, "parameters": {"propositionIds": [pid(2)]}} if changed else body
+                raw = json.dumps(body).encode()
+                name = body["requestId"] + ".json"
+                real_process = loser.process
+
+                def race(*args, **kwargs):
+                    result = real_process(*args, **kwargs)
+                    self.send(winner, competing)
+                    return result
+
+                out = io.StringIO()
+                with mock.patch.dict(os.environ, {"GITHUB_ACTIONS": "true"}), \
+                        contextlib.redirect_stderr(out), mock.patch.object(loser, "process", side_effect=race) as run:
+                    self.assertIsNone(loser.answer(raw, name, SESSION_A))
+                    self.assertIsNone(loser.answer(raw, name, SESSION_A))
+                    self.assertEqual(run.call_count, 1)
+                rows = [json.loads(line.split(": ", 1)[1]) for line in out.getvalue().splitlines()
+                        if line.startswith("Factory discarded response v1: ")]
+                self.assertEqual(len(rows), 1)
+                self.assertEqual(rows[0]["operation"], "packages.define")
+                self.assertTrue(rows[0]["handlerDispatched"])
+                self.assertEqual(rows[0]["sameRequestDigest"], not changed)
+                self.assertGreaterEqual(rows[0]["processSeconds"], 0)
+                self.assertNotIn(body["requestId"], out.getvalue())
+                self.assertEqual(loser.store.read(remote.response_path(body["requestId"])),
+                                 winner.store.read(remote.response_path(body["requestId"])))
+
     def test_request_is_answered_once(self):
         ex = self.runner()
         body = self.request("queue.build", {})
@@ -3229,11 +3263,28 @@ class AssessmentTest(Fixture):
                 remote.check_reconciliation_publication(ex, omitted, [], published["requestId"])
         with remote.Worktree(ex, published["result"]["commit"]) as exact:
             remote.check_reconciliation_publication(ex, exact, [], published["requestId"])
-            self.assertEqual(hr.report(exact, queue.snapshot(exact), "2026-12-12")["counts"]
-                             ["unresolvedHistoryReconciliations"], 0)
-            report = hr.report(exact, queue.snapshot(exact), "2026-12-12", lambda p, r: True)
+            snap = queue.snapshot(exact)
+            offline = hr.report(exact, snap, "2026-12-12")
+            self.assertFalse(offline["publicationAuthenticationPerformed"])
+            self.assertEqual(offline["counts"]["unresolvedHistoryReconciliations"], 0)
+            self.assertEqual(offline["counts"]["reconciliationAuthenticationNotPerformedRecords"], 1)
+            self.assertEqual(offline["counts"]["reconciliationAuthenticationFailedRecords"], 0)
+            refused = hr.report(exact, snap, "2026-12-12", lambda p, r: False)
+            self.assertTrue(refused["publicationAuthenticationPerformed"])
+            self.assertEqual(refused["counts"]["reconciliationAuthenticationNotPerformedRecords"], 0)
+            self.assertEqual(refused["counts"]["reconciliationAuthenticationFailedRecords"], 1)
+            self.assertEqual(refused["counts"]["authenticatedReconciliationRecords"], 0)
+            report = hr.report(exact, snap, "2026-12-12", lambda p, r: True)
+            self.assertEqual(report["counts"]["authenticatedReconciliationRecords"], 1)
+            self.assertEqual(report["counts"]["authenticatedCurrentReconciliationRecords"], 1)
+            self.assertEqual(report["counts"]["authenticatedNoncurrentReconciliationRecords"], 0)
             self.assertEqual(report["counts"]["unresolvedHistoryReconciliations"], 1)
             self.assertEqual(report["counts"]["verifiedHistoryReconciliations"], 0)
+            noncurrent = hr.report(exact, snap, "2026-12-11", lambda p, r: True)
+            self.assertEqual(noncurrent["counts"]["authenticatedReconciliationRecords"], 1)
+            self.assertEqual(noncurrent["counts"]["authenticatedNoncurrentReconciliationRecords"], 1)
+            self.assertEqual(noncurrent["counts"]["authenticatedCurrentReconciliationRecords"], 0)
+            self.assertEqual(noncurrent["counts"]["unresolvedHistoryReconciliations"], 0)
             (exact / path).unlink()
             with self.assertRaises(remote.Refusal):
                 remote.check_reconciliation_publication(ex, exact, [], published["requestId"])
@@ -4343,6 +4394,46 @@ class BatchedPersistenceTest(Fixture):
         self.assertLess(len(files["quality-projection.json"]), len(rejection_inventory.stable(projection).encode()))
         self.assertEqual(files["history.json"], b"[]")
         self.assertEqual(result["summary"], projection["summary"])
+
+    def test_focused_reconciliation_projection_preserves_authentication_and_outcomes(self):
+        ex = self.runner()
+        as_of = "2026-12-19"
+        counts = {"publishedReconciliationRecords": 2, "authenticatedCurrentReconciliationRecords": 2,
+                  "justifiedHistoryDifferences": 1, "unresolvedHistoryReconciliations": 1}
+        history = {"publicationAuthenticationPerformed": True, "counts": counts, "invalid": [],
+                   "entries": [{"id": "hr-" + "1" * 64, "outcome": "JUSTIFIED_DIFFERENCE",
+                                "authenticated": True, "current": True},
+                               {"id": "hr-" + "2" * 64, "outcome": "UNRESOLVED",
+                                "authenticated": True, "current": True}]}
+        projection = {"summary": {**counts, "currentSamePhaseDisagreementTargets": 3,
+                                   "remainingUnreconciledSamePhaseTargets": 2},
+                      "invalidAssessments": [], "baseCommit": ex.head(), "asOf": as_of,
+                      "evidenceValidationPerformed": True, "historyReconciliations": history,
+                      "records": [{"unrelated": "not exported"}]}
+        with mock.patch.object(quality, "build", return_value=projection) as build, \
+                mock.patch.object(quality, "markdown", side_effect=AssertionError("full serialization")), \
+                mock.patch.object(quality, "history_report_files", side_effect=AssertionError("full history")):
+            answer = self.ok(ex, "quality.report", {"asOf": as_of, "reconciliationsOnly": True})
+            self.assertTrue(callable(build.call_args.kwargs["authenticate_reconciliation"]))
+        name = "history-reconciliation-projection.json"
+        self.assertEqual([f["path"].rsplit("/", 1)[-1] for f in answer["files"]], [name])
+        focused = ex.stored_json(answer["requestId"], name)
+        self.assertEqual(focused["historyReconciliations"], history)
+        self.assertEqual(focused["baseCommit"], projection["baseCommit"])
+        self.assertEqual(focused["asOf"], as_of)
+        self.assertTrue(focused["evidenceValidationPerformed"])
+        self.assertFalse(focused["semanticApproval"])
+        self.assertEqual(focused["remainingUnreconciledSamePhaseTargets"], 2)
+        self.assertEqual(answer["result"]["historyReconciliations"]["counts"], counts)
+        for extra in ({"validateEvidence": False}, {"temporalCandidatesOnly": True}):
+            refused = self.send(ex, self.request("quality.report", {
+                "asOf": as_of, "reconciliationsOnly": True, **extra}))
+            self.assertEqual(refused["status"], "INVALID")
+        for incomplete in ({**projection, "evidenceValidationPerformed": False},
+                           {**projection, "historyReconciliations": {**history, "publicationAuthenticationPerformed": False}}):
+            with mock.patch.object(quality, "build", return_value=incomplete):
+                refused = self.send(ex, self.request("quality.report", {"asOf": as_of, "reconciliationsOnly": True}))
+            self.assertEqual(refused["status"], "INVALID")
 
     def test_invalid_blob_inventory_fails_before_ref_write(self):
         store = self.runner().store
