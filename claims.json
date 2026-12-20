@@ -44829,7 +44829,7 @@
    "baseCommit": "bd6b22438138d5af3174d56de769a0d50a850230",
    "claimedAt": "2026-12-20T10:23:45Z",
    "completion": null,
-   "expiresAt": "2026-12-20T11:23:45Z",
+   "expiresAt": null,
    "fence": 573,
    "heartbeatAt": "2026-12-20T10:23:45Z",
    "history": [
@@ -44842,6 +44842,16 @@
      "requestDigest": "130a6fe1192e2c0a43bba435c5f49c72bb3af335735557b6909b75dbbf72b646",
      "requestId": "fr-9ed1e028-cb2f-4dc5-a32c-bff785022002",
      "to": "CLAIMED"
+    },
+    {
+     "actor": "gpt62-materiality-20261220-a",
+     "at": "2026-12-20T10:33:58Z",
+     "baseCommit": "bd6b22438138d5af3174d56de769a0d50a850230",
+     "from": "CLAIMED",
+     "reason": "All three originals already SPLIT; existing successor propositions require independent review, not duplicate improvement.",
+     "requestDigest": "93b6782187911bac37593c2295910bcb08dd9b079bcd9017bafb548f291c2ace",
+     "requestId": "fr-9ed1e028-cb2f-4dc5-a32c-bff785022005",
+     "to": "QUEUED"
     }
    ],
    "members": [
@@ -44861,7 +44871,7 @@
    "packageId": "lp-770417d875160665d8fed2f7",
    "role": "IMPROVER",
    "session": "gpt62-materiality-20261220-a",
-   "state": "CLAIMED",
+   "state": "QUEUED",
    "ttl": 3600
   },
   {
@@ -44999,5 +45009,5 @@
  },
  "fence": 575,
  "ledgerVersion": "1.0.0",
- "revision": 822
+ "revision": 823
 }
