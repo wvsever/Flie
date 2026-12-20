@@ -662,9 +662,11 @@ class Executor:
         # The store is append-only, but keying by blob rather than name also handles a pruned/rebuilt tree.
         out = []
         current = {}
-        for path, sha in sorted(self.store.blobs("submissions").items()):
-            if not path.endswith("/result.json"):
-                continue
+        inventory = [(path, sha) for path, sha in sorted(self.store.blobs("submissions").items())
+                     if path.endswith("/result.json")]
+        self.store.prefetch_blobs((sha for _, sha in inventory if sha not in self._staged_cache),
+                                  purpose="staged-results")
+        for path, sha in inventory:
             if sha not in self._staged_cache:
                 result = json.loads(self.store.read_blob(sha))
                 self._staged_cache[sha] = (results_mod.RESULT_NAME.format(
@@ -713,17 +715,25 @@ def staged_lr7c_coverage(ex, snap, wanted):
             candidates.append((name, result, hits))
     if not candidates:
         return covered
-    writers = protocol.writer_index(results_mod.plain(snap["results"]) + [r for _, r in staged])
-    ctx = None
-    today = ex.now().date().isoformat()
+    # Hydrate exact immutable markers and receipts in bounded batches instead
+    # of one promisor-remote fetch per historical submission.
+    ex.store.prefetch_paths((f"staged-names/{name}" for name, _, _ in candidates),
+                            purpose="lr7c-markers")
+    bound_candidates = []
     for name, result, hits in candidates:
-        if not hits - covered:
-            continue
         try:
             marker = ex.store.read(f"staged-names/{name}")
             rid = marker.decode() if marker else ""
-            if not REQUEST_ID.fullmatch(rid):
-                continue
+            if REQUEST_ID.fullmatch(rid):
+                bound_candidates.append((name, result, hits, rid))
+        except (ValueError, TypeError, UnicodeError, OSError):
+            continue
+    ex.store.prefetch_paths((response_path(rid) for _, _, _, rid in bound_candidates),
+                            purpose="lr7c-receipts")
+    authenticated = []
+    assessment_paths = []
+    for name, result, hits, rid in bound_candidates:
+        try:
             receipt = ex.stored_response(rid)
             meta = (receipt or {}).get("result") or {}
             if (not receipt or receipt.get("requestId") != rid or receipt.get("status") != "OK"
@@ -737,9 +747,23 @@ def staged_lr7c_coverage(ex, snap, wanted):
                 continue
             if json.loads(repair_bound_file(ex, receipt, f"submissions/{rid}/result.json")) != result:
                 continue
-            for aid in meta["assessments"]:
-                if not isinstance(aid, str) or not re.fullmatch(r"qa-[a-f0-9]{64}", aid):
-                    continue
+            # Only receipt-listed, syntactically valid assessment IDs are
+            # prefetched. Binding, identity and legal checks still run below.
+            aids = [aid for aid in meta["assessments"] if isinstance(aid, str)
+                    and re.fullmatch(r"qa-[a-f0-9]{64}", aid)]
+            assessment_paths.extend(f"submissions/{rid}/assessments/{aid}.json" for aid in aids)
+            authenticated.append((name, result, hits, rid, receipt, aids))
+        except (Refusal, ValueError, KeyError, TypeError, UnicodeError, OSError):
+            continue
+    ex.store.prefetch_paths(assessment_paths, purpose="lr7c-assessments")
+    writers = protocol.writer_index(results_mod.plain(snap["results"]) + [r for _, r in staged])
+    ctx = None
+    today = ex.now().date().isoformat()
+    for name, result, hits, rid, receipt, aids in authenticated:
+        if not hits - covered:
+            continue
+        try:
+            for aid in aids:
                 a = json.loads(repair_bound_file(ex, receipt, f"submissions/{rid}/assessments/{aid}.json"))
                 pid = a.get("propositionId")
                 if (pid not in hits - covered or a.get("lifecycleStage") != "REASSESSMENT"
@@ -773,7 +797,10 @@ def op_queue_build(ex, request, given):
     max_size = p.get("maxSize", 10 if p.get("includeRejected") and size <= 10 else 25)
     if size > max_size:
         raise invalid("size must not exceed maxSize")
+    started = time.monotonic()
     snap = ex.snapshot(True)
+    snapshot_seconds = time.monotonic() - started
+    allocation_started = time.monotonic()
     built = queue.build_queue(snap, p.get("scope", "all"), size, max_size,
                               protocol.CURRENT_PROTOCOL_VERSION, include_rejected=p.get("includeRejected", False))
     allocation = None
@@ -793,6 +820,8 @@ def op_queue_build(ex, request, given):
                       "sameDayReassessmentsExcluded": len(staged),
                       "eligibleAfterAllocation": built["snapshot"]["counts"]["queued"]}
         built["allocation"] = allocation
+    allocation_seconds = time.monotonic() - allocation_started
+    preparation_started = time.monotonic()
     summary = [{"packageId": k["packageId"], "workId": k["workId"], "priority": k["priority"], "size": k["size"],
                 "regulatoryIds": k["regulatoryIds"]} for k in built["packages"]]
     result = {"snapshot": built["snapshot"], "scope": built["scope"], "packages": summary}
@@ -815,6 +844,17 @@ def op_queue_build(ex, request, given):
             files.update(prepared_files)
         else:
             result["preparedReview"] = None
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        try:
+            print("Factory queue discovery phases v1: " + json.dumps({
+                "snapshotSeconds": round(snapshot_seconds, 3),
+                "allocationSeconds": round(allocation_seconds, 3),
+                "preparationSeconds": round(time.monotonic() - preparation_started, 3),
+                "packages": len(built["packages"]), "exclusive": allocation is not None,
+                "prepareFirst": bool(p.get("prepareFirst"))}, sort_keys=True),
+                file=sys.stderr, flush=True)
+        except OSError:
+            pass
     return result, files
 
 

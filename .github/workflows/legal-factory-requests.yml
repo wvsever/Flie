@@ -110,13 +110,22 @@ jobs:
         if: steps.pending.outcome != 'success' || steps.pending.outputs.read_only != '0'
         env:
           NEEDS_EVIDENCE: ${{ steps.pending.outputs.read_only_needs_evidence }}
+          SOURCE_ONLY: ${{ steps.pending.outputs.read_only_source_only }}
           CLASSIFIED_COMMIT: ${{ steps.pending.outputs.request_commit }}
+          PREFLIGHT_OUTCOME: ${{ steps.pending.outcome }}
         run: |
           before=$(git rev-parse HEAD)
-          if [ "$NEEDS_EVIDENCE" = 0 ] && [ -n "$CLASSIFIED_COMMIT" ]; then
+          if [ "$PREFLIGHT_OUTCOME" = success ] && [ "$NEEDS_EVIDENCE" = 0 ] && [ -n "$CLASSIFIED_COMMIT" ]; then
             git sparse-checkout set scripts docs/legal-knowledge/propositions
+            echo "Factory read setup: proposition-only"
+          elif [ "$PREFLIGHT_OUTCOME" = success ] && [ "$SOURCE_ONLY" = 1 ] && [ -n "$CLASSIFIED_COMMIT" ]; then
+            # Keep the entire source archive: unscoped search must not omit
+            # sources, and the manifest determines exact local-copy identity.
+            git sparse-checkout set scripts .github/scripts legal-sources docs/legal-knowledge/generated
+            echo "Factory read setup: complete source archive and index"
           else
             git sparse-checkout disable
+            echo "Factory read setup: full corpus"
           fi
           test "$before" = "$(git rev-parse HEAD)"
 
@@ -151,11 +160,13 @@ jobs:
           REQUEST_BRANCH: ${{ github.ref_name }}
           MAIN_BRANCH: ${{ github.event.repository.default_branch }}
           NEEDS_EVIDENCE: ${{ steps.pending.outputs.read_only_needs_evidence }}
+          SOURCE_ONLY: ${{ steps.pending.outputs.read_only_source_only }}
           CLASSIFIED_COMMIT: ${{ steps.pending.outputs.request_commit }}
+          PREFLIGHT_OUTCOME: ${{ steps.pending.outcome }}
         run: |
-          # Without evidence setup, execute exactly the classified tip. Later pushes get their own
-          # workers; scheduled recovery covers interrupted/coalesced work. Unknown requirements are heavy.
-          if [ "$NEEDS_EVIDENCE" = 0 ] && [ -n "$CLASSIFIED_COMMIT" ]; then
+          # A restricted checkout executes only the exact classified tip.
+          # Later pushes get their own workers; recovery covers coalescing.
+          if [ "$PREFLIGHT_OUTCOME" = success ] && [ -n "$CLASSIFIED_COMMIT" ] && { [ "$NEEDS_EVIDENCE" = 0 ] || [ "$SOURCE_ONLY" = 1 ]; }; then
             python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane read-only process --branch "$REQUEST_BRANCH" --commit "$CLASSIFIED_COMMIT"
           else
             python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane read-only process --branch "$REQUEST_BRANCH" --drain-passes 3
