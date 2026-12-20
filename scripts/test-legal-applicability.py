@@ -99,13 +99,16 @@ class Conditions(unittest.TestCase):
                 result = self.evaluate(worksiteValueExclVatCents=value)
                 self.assertEqual(result["state"], "UNKNOWN")
                 self.assertNotIn("action", result)
+                self.assertEqual(result["unknownFacts"], ["worksiteValueExclVatCents"])
 
     def test_exceptions_and_transitions(self):
         self.assertEqual(self.evaluate(exceptionApplies=True)["state"], "NOT_APPLICABLE")
         self.assertEqual(self.evaluate(exceptionApplies=None)["state"], "UNKNOWN")
         self.assertEqual(self.evaluate(transitionalProvisionApplies=True)["state"], "NOT_APPLICABLE")
         self.assertEqual(self.evaluate(transitionalProvisionApplies=None)["state"], "UNKNOWN")
-        self.assertEqual(self.evaluate(jurisdiction="FR", exceptionApplies=None)["state"], "NOT_APPLICABLE")
+        excluded = self.evaluate(jurisdiction="FR", exceptionApplies=None)
+        self.assertEqual(excluded["state"], "NOT_APPLICABLE")
+        self.assertEqual(excluded["unknownFacts"], ["exceptionApplies"])
 
     def test_dates_and_modalities(self):
         m = mapping()
@@ -131,6 +134,7 @@ class Conditions(unittest.TestCase):
             self.assertEqual(result["state"], "UNKNOWN")
             self.assertNotIn("action", result)
             self.assertNotIn("deadline", result)
+            self.assertEqual(result["unknownFacts"], ["workStartDate"])
         self.assertEqual(app.evaluate_mapping(m, facts(exceptionApplies=True), DATE)["state"], "NOT_APPLICABLE")
         for timing in ({"eventField": "actor", "calendarDays": 1},
                        {"eventField": "workStartDate", "calendarDays": True},
@@ -191,6 +195,15 @@ class Admission(unittest.TestCase):
         self.assertEqual(result["provenance"]["evidence"], EVIDENCE)
         self.assertEqual(result["provenance"]["authoritativeEvidence"], EVIDENCE)
         self.assertEqual(result["provenance"]["assessmentResultReference"], "synthetic-result")
+
+    def test_dependency_boundaries(self):
+        _, _, dep, _, _, _ = fixtures(mapping())
+        self.assertTrue(app.dependency_in_force(dep, DATE))
+        for key, boundary in (("entryIntoForce", "2026-12-20"), ("applicationFrom", "2026-12-20"),
+                              ("applicationUntil", DATE), ("repeal", DATE)):
+            with self.subTest(key=key):
+                changed = dict(dep, legalValidity={key: {"value": boundary}})
+                self.assertFalse(app.dependency_in_force(changed, DATE))
 
     def test_admission_failures(self):
         cases = [
