@@ -211,6 +211,14 @@ def profiled_answer(ex, raw, name, session, commit, problem, lane):
         return response
     finally:
         op = response.get("operation") if isinstance(response, dict) else None
+        if outcome == "interrupted" and len(raw) <= remote.MAX_REQUEST_BYTES:
+            # Only the existing operation allowlist may enter diagnostic
+            # output. Never log request parameters, IDs or arbitrary strings.
+            try:
+                request = json.loads(raw)
+                op = request.get("operation") if isinstance(request, dict) else None
+            except (ValueError, TypeError):
+                pass
         status = response.get("status") if isinstance(response, dict) else None
         row = {"operation": op if isinstance(op, str) and op in remote.OPERATIONS else "unknown",
                "lane": lane if lane in remote.LANES else "unknown",
