@@ -1399,7 +1399,7 @@ def cmd_bulk_plan(args):
                                      if path.split("/")[1] in ids))
     report = health.staged_report(ex.store, ROOT, args.remote, main, markerless)
     report["sampleComplete"] = report["classified"] == len(markerless)
-    plan = health.review_publication_plan(report, ex.now())
+    plan = health.review_publication_plan(report, ex.now(), **health.bulk_publication_settings())
     plan["markerlessSubmissions"] = len(markerless)
     print("Bulk publication plan: " + json.dumps(plan, sort_keys=True), flush=True)
     if plan["trigger"] not in {"TARGET_REACHED", "SUBMISSION_LIMIT", "AGE_LIMIT", "SPLIT_RETRY"}:
