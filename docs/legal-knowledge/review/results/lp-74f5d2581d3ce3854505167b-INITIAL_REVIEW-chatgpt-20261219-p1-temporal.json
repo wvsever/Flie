@@ -1,0 +1,377 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-74f5d2581d3ce3854505167b",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-20261219-p1-temporal"
+  },
+  "baseCommit": "9c5eeb2fc16835a112bca3ba1969434f16098deb",
+  "startedAt": "2026-12-19T19:44:00Z",
+  "completedAt": "2026-12-19T20:01:38Z",
+  "assigned": [
+    "lk-25b1f61b-ba16-4536-b91b-5ceda4f5617b",
+    "lk-2b7f8030-1a24-4ec8-80c8-235c5d017c7c",
+    "lk-4957b17a-810f-436a-8b11-9a31ba667785",
+    "lk-889141c4-031c-4b4e-a276-286d1299c1e1",
+    "lk-dce5844b-2662-41de-adfe-7e5d43e2e7c5",
+    "lk-e4a3c132-b95d-4e32-809f-4f9f4746d40b"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-25b1f61b-ba16-4536-b91b-5ceda4f5617b",
+      "inputSha256": "ad1db7ef81132c59feb9a82bb2943b11cb00bb47ea0afbc9fb4c0f0da0347b4e",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Article VII.1-59 requires a medical statement only if the worker reports a recent vaccination. Article VII.1-60 requires the vaccine-specific timetable when workers were recently vaccinated or must receive compulsory vaccinations or revaccinations against different diseases. Both triggers are missing from the conditions.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The June 2026 consolidation does not establish legal force through 19 December 2026. Preserve the vaccinating doctor's scope, not an employer vaccination decision.",
+          "evidenceIds": ["e1", "e3"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-46ea56786f99c24dd80e85a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf5ef35f1200c6b1839999de",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic current Codex VII.1-59/60, surrounding compulsory vaccination provisions and amendment chain."
+      ],
+      "dependencyDigests": {},
+      "notes": "Independent non-blind review of cited archived passages and selected context. Prior historical preparation exposed earlier findings. No semantic PASS, finding closure, repair equivalence or verified temporal continuity claimed."
+    },
+    {
+      "propositionId": "lk-2b7f8030-1a24-4ec8-80c8-235c5d017c7c",
+      "inputSha256": "e4352844851e2948a950d2270f5dd30b67925902f1bc3b52a9e5a10c1b1a0839",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Article VII.1-21(3) requires level 3 or 4 where known or suspected necessary and allows the Minister to determine cases and conditions for a lower level. Article VII.1-20 includes suspected infection; Article VII.1-22(2) permits ministerial industrial-use measures after risk assessment. These material qualifications are absent.",
+          "evidenceIds": ["e1", "e2", "e4", "e5"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Separate operator-specific isolation-unit, laboratory, animal-room and industrial-process rules and the prior risk analysis and classification. Annexes VII.1-2 and VII.1-3 are essential for actual measures and remain unread.",
+          "evidenceIds": ["e1", "e3", "e4", "e5"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5ebf4230e5610c2c0e0eaf06",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ecf1865ee92b2d5d6d85987",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44781ddc99bef33ea9477538",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Codex annexes VII.1-2 and VII.1-3, article VII.1-3, applicable ministerial measures and authentic current versions."
+      ],
+      "dependencyDigests": {},
+      "notes": "Independent non-blind review of cited archived passages and selected context. Prior historical preparation exposed earlier findings. No semantic PASS, finding closure, repair equivalence or verified temporal continuity claimed."
+    },
+    {
+      "propositionId": "lk-4957b17a-810f-436a-8b11-9a31ba667785",
+      "inputSha256": "93fbf5c7f9cc5d64ec3a46ee893d4cd405a15ed405e3961f8045db2a526a5480",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "The 2023 supplement applies to centres identified in the preceding paragraph of 2022 CAO article 4. Article 50quater of the general decree is a separate legal basis; do not infer sectoral recognition is required for every provider or a specified certification is mandatory.",
+          "evidenceIds": ["e1", "e3", "e4", "e5", "e6"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Article 7 of the deposited 14 September 2023 CAO expressly states commencement on 15 April 2023 and indefinite duration. This does not independently establish generally binding effect or later amendments. Bind the 21 February 2024 binding decree and reconcile the overlapping proposition.",
+          "evidenceIds": ["e7", "e8"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-50257cbc9555c43d957381b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4e9883341f0130ad1473d921",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Original 12 May 2022 CAO article 4, general construction-site decree article 50quater, authentic binding decrees and amendment chain."
+      ],
+      "dependencyDigests": {},
+      "notes": "Independent non-blind review of cited archived passages and selected context. Prior historical preparation exposed earlier findings. No semantic PASS, finding closure, repair equivalence or verified temporal continuity claimed."
+    },
+    {
+      "propositionId": "lk-889141c4-031c-4b4e-a276-286d1299c1e1",
+      "inputSha256": "8ce9410f26cf30b131fd16f2c83510b1e6261346146f7252890750c50c571597",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Article 19 is the distinct proportionality principle for powers under the chapter and specified supervised legislation and implementing decrees. Article 20 is the legitimation card presentation rule. Its article 42/1 antidiscrimination exception is confined to the card and disclosure of capacity, not proportionality.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The article 20 exception is marked effective 1 April 2018 by the Act of 15 January 2018 article 33. Article 19 is distinct. The authentic amendment, subsequent changes and current article 42/1 applicability remain unverified.",
+          "evidenceIds": ["e3", "e4", "e5"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9e4b5916c26f7e22be69899c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e32747f3e3f6c9302f61dd5",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Act 15 January 2018 article 33 and current Social Penal Code articles 19, 20 and 42/1."
+      ],
+      "dependencyDigests": {},
+      "notes": "Independent non-blind review of cited archived passages and selected context. Prior historical preparation exposed earlier findings. No semantic PASS, finding closure, repair equivalence or verified temporal continuity claimed."
+    },
+    {
+      "propositionId": "lk-dce5844b-2662-41de-adfe-7e5d43e2e7c5",
+      "inputSha256": "78ca37e6694ea2e27e1a773cc329ed56f65bf2f1cc813930a28ba112091b95d8",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Article 39 §2 removes judicial authorization when images are intended to establish worker-wellbeing legislation violations during work and an accident has occurred or could result from that violation. The proposition omits the precise purpose and causal condition; the ordinary request must contain at least article 24 §2 data.",
+          "evidenceIds": ["e2", "e3", "e4", "e5", "e6"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Article 39 §3 requires article 64 data, inspector identity, date/time/place, device identity, description and link to infringement, detail-image scale, attachment and corresponding numbering for multiple images. The rebuttable presumption concerns inspectors' own images meeting statutory conditions; §1 separately permits lawful third-party images.",
+          "evidenceIds": ["e1", "e7", "e8", "e9", "e10"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The passage labels §3 as article 24 despite content belonging to article 39; the 15 May 2024 amendment marker records commencement 1 July 2024. Establish authentic article identity, cross-references and current amendment chain.",
+          "evidenceIds": ["e7", "e8", "e10"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-87bd590fedb882b5dcb8ad75",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14e19e4fa305f7ce6439158d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15673ff26b9dec068acb87b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d011a9824134d693136fb56",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Act 15 May 2024 article 23 and current Social Penal Code articles 24, 39 and 64."
+      ],
+      "dependencyDigests": {},
+      "notes": "Independent non-blind review of cited archived passages and selected context. Prior historical preparation exposed earlier findings. No semantic PASS, finding closure, repair equivalence or verified temporal continuity claimed."
+    },
+    {
+      "propositionId": "lk-e4a3c132-b95d-4e32-809f-4f9f4746d40b",
+      "inputSha256": "9aba73bf5c3b34a2bb9b0bb7b8b0944ddf8e031e42f312ae7b4c767923cd5ca3",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The cited §2 passages for information, access, rectification and restriction limit preparatory-work derogations to one year from the corresponding request. They include prejudice to preparatory work, secrecy of criminal investigation or safety of persons, not merely harm to control. These material limits are omitted.",
+          "evidenceIds": ["e5", "e6", "e7", "e8"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "DPO procedures include acknowledgement, extension notice and reasons within one month, DPA complaint and judicial remedy, recording factual/legal reasons and making them available to the DPA. Rights restoration and judicial or administrative transfer conditions must be separately tied to each article. No private-employer exemption follows.",
+          "evidenceIds": ["e9", "e10", "e11", "e12"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The consolidated code contains amended service names and incomplete article mapping in the proposition. Exact legal force and article-specific applicability through the verification date remain unproven.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-35cc91203df1c3730eb7aa5e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb94f78a464022bd32754c20",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f09fd321a6eb0d18622cb78b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-713da5a7a92f16fee0278c0a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5b65155fefc4b90e60de39b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fba491291268853f372377d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a2ba7eb2253918492b933d0c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d7870e25fbe4b2dd60df952",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cdd63c81e2a442560113aab4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28a869820e5092b1495bd5f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11a2dc6dbc9b1fd65e6ddeee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-699213a143fc8b48af97ad9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4353836d43fedffa3eba085d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Social Penal Code articles 100/14–100/17, GDPR restriction framework, named controllers, transfer conditions and amendment chain."
+      ],
+      "dependencyDigests": {},
+      "notes": "Independent non-blind review of cited archived passages and selected context. Prior historical preparation exposed earlier findings. No semantic PASS, finding closure, repair equivalence or verified temporal continuity claimed."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 9c5eeb2fc16835a112bca3ba1969434f16098deb",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 12.9
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 9c5eeb2fc16835a112bca3ba1969434f16098deb",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.3
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d"
+    },
+    {
+      "sourceId": "pc124-cao-2023-09-14-basic-safety",
+      "sourceSha256": "89f30e7b1c7a47b78c814925be49395f13aaf18c639357ca012cfafec70d00be"
+    },
+    {
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99"
+    }
+  ],
+  "notes": "Targeted P1 semantic reassessment support after repair.prepare found reassessment required; no technical equivalence is asserted. Preserve findings, historical context and restricted retrieval."
+}
