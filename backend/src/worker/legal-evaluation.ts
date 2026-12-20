@@ -76,7 +76,9 @@ export function legalFacts(value: unknown): value is Record<string, unknown> {
 }
 
 function exactKeys(value: Record<string, unknown>, keys: readonly string[]): boolean {
-  return Object.keys(value).length === keys.length && keys.every((key) => Object.hasOwn(value, key));
+  return (
+    Object.keys(value).length === keys.length && keys.every((key) => Object.hasOwn(value, key))
+  );
 }
 
 interface Trace {
@@ -107,7 +109,12 @@ function expression(
   const op = expr['op'];
   if (op === 'all' || op === 'any') {
     const args = expr['args'];
-    if (!exactKeys(expr, ['op', 'args']) || !Array.isArray(args) || !args.length || args.length > 64)
+    if (
+      !exactKeys(expr, ['op', 'args']) ||
+      !Array.isArray(args) ||
+      !args.length ||
+      args.length > 64
+    )
       throw new Error('Invalid operands');
     const children = args.map((arg: unknown) => expression(arg, facts, budget, depth + 1));
     const values = children.map((child) => child.value);
@@ -139,7 +146,8 @@ function expression(
   )
     throw new Error('Invalid comparison type');
   const actual = Object.hasOwn(facts, field) ? facts[field] : undefined;
-  if (!typed(actual, type)) return { op, field, value: 'UNKNOWN', reason: 'MISSING_OR_INVALID_FACT' };
+  if (!typed(actual, type))
+    return { op, field, value: 'UNKNOWN', reason: 'MISSING_OR_INVALID_FACT' };
   let match: boolean;
   if (op === 'eq') match = actual === expected;
   else if (op === 'ne') match = actual !== expected;

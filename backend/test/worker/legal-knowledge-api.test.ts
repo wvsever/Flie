@@ -107,7 +107,10 @@ describe('legal knowledge D1/R2 and authorized API', () => {
     expect(meter.calls).toBe(0);
     const limited = await call(base, {
       cookie: admin,
-      env: { ...bindings, MUTATION_RATE_LIMIT: { limit: () => Promise.resolve({ success: false }) } },
+      env: {
+        ...bindings,
+        MUTATION_RATE_LIMIT: { limit: () => Promise.resolve({ success: false }) },
+      },
     });
     expect(limited.status).toBe(429);
     expect(meter.calls).toBe(0);
@@ -180,13 +183,15 @@ describe('legal knowledge D1/R2 and authorized API', () => {
     const response = await call(detail, { cookie: admin, env: bindings });
     const etag = response.headers.get('etag') ?? '';
     expect(
-      (await call(detail, { cookie: admin, env: bindings, headers: { 'if-none-match': etag } })).status,
+      (await call(detail, { cookie: admin, env: bindings, headers: { 'if-none-match': etag } }))
+        .status,
     ).toBe(304);
     await env.DB.prepare('UPDATE legal_knowledge_versions SET revoked=1 WHERE version=?')
       .bind(f.version)
       .run();
     expect(
-      (await call(detail, { cookie: admin, env: bindings, headers: { 'if-none-match': etag } })).status,
+      (await call(detail, { cookie: admin, env: bindings, headers: { 'if-none-match': etag } }))
+        .status,
     ).toBe(404);
     await expect(
       env.DB.prepare('UPDATE legal_knowledge_versions SET revoked=0 WHERE version=?')

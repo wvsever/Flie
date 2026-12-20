@@ -614,7 +614,10 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/work-orders/:id/actions', methods: { POST: 'workOrder.act' } },
   { path: '/me/work-orders', methods: { GET: 'me.workOrders' } },
   { path: '/dashboard', methods: { GET: 'dashboard.get' } },
-  { path: '/legal-knowledge', methods: { GET: 'legalKnowledge.read', POST: 'legalKnowledge.read' } },
+  {
+    path: '/legal-knowledge',
+    methods: { GET: 'legalKnowledge.read', POST: 'legalKnowledge.read' },
+  },
   { path: '/compliance', methods: { GET: 'compliance.get' } },
   { path: '/me/compliance', methods: { GET: 'me.compliance' } },
   { path: '/compliance/evidence', methods: { POST: 'complianceEvidence.create' } },
