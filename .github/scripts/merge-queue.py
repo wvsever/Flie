@@ -258,6 +258,11 @@ _recovery_spec = importlib.util.spec_from_file_location(
 recovery = importlib.util.module_from_spec(_recovery_spec)
 _recovery_spec.loader.exec_module(recovery)
 
+_import_spec = importlib.util.spec_from_file_location(
+    "merge_queue_reviewed_import", Path(__file__).with_name("merge-queue-reviewed-import.py"))
+reviewed_import = importlib.util.module_from_spec(_import_spec)
+_import_spec.loader.exec_module(reviewed_import)
+
 
 def api(method, path, body=None, token=None):
     return recovery.call(lambda: _api_once(method, path, body, token), method, path, notice, sleep)
@@ -403,14 +408,35 @@ def owner_authored(pr, owner):
     return (pr.get("user") or {}).get("login", "").lower() == owner.lower()
 
 
-def owner_merge_allowed(pr, owner, reviews):
-    # No self-approval; still honor outstanding changes requested by any reviewer.
+def no_changes_requested(reviews):
+    # A review-only App merge still honors outstanding changes requested by any reviewer.
     decisions = {}
     for review in sorted(reviews, key=lambda x: (x.get("submitted_at") or "", x["id"])):
         user = (review.get("user") or {}).get("login", "").lower()
         if user and review["state"] in {"APPROVED", "CHANGES_REQUESTED", "DISMISSED"}:
             decisions[user] = review["state"]
-    return owner_authored(pr, owner) and "CHANGES_REQUESTED" not in decisions.values()
+    return "CHANGES_REQUESTED" not in decisions.values()
+
+
+def owner_merge_allowed(pr, owner, reviews):
+    return owner_authored(pr, owner) and no_changes_requested(reviews)
+
+
+def reviewed_import_candidate(pr):
+    return (os.environ.get("REVIEWED_IMPORT_PUBLISH_ENABLED", "").lower() == "true"
+            and reviewed_import.candidate(pr, REPO))
+
+
+def verified_import_merge_allowed(pr, base):
+    if not reviewed_import_candidate(pr):
+        return False
+    try:
+        return reviewed_import.verify(pr, base, REPO, api, read_file) is True
+    except Exception as error:  # noqa: BLE001 - unavailable or ambiguous evidence never authorizes an App merge
+        reason = str(error) if re.fullmatch(r"[A-Z_]{1,80}", str(error)) else type(error).__name__
+        notice(f"#{pr['number']}: reviewed-import proof unavailable ({reason}); "
+               "fresh exact preparation or ordinary owner approval required")
+        return False
 
 
 def same_repo(pr):
@@ -1368,8 +1394,10 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None, sync_blocked=
         # exact head. Approved heads retain the normal reservation.
         if not owner_authored(pr, owner) and not owner_approved(
                 list(pages(f"/pulls/{number}/reviews")), owner, head):
+            reason = ("reviewed import will be verified after green CI" if reviewed_import_candidate(pr)
+                      else "independent owner approval of this exact head required")
             mark(pr, "queue:waiting", f"CI {run['status']} ({run['html_url']}); "
-                 "independent owner approval of this exact head required; not holding the queue", enabled)
+                 f"{reason}; not holding the queue", enabled)
             return "skip"
         mark(pr, "queue:waiting", f"CI {run['status']} ({run['html_url']})", enabled)
         return "busy"
@@ -1416,19 +1444,27 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None, sync_blocked=
         return "skip"
     reviews = list(pages(f"/pulls/{number}/reviews"))
     own = owner_authored(pr, owner)
-    if own:
-        if not owner_merge_allowed(pr, owner, reviews):
+    # This additional review exemption is deliberately excluded from multi-merge
+    # admission. Only a verified complete import delta may use the existing
+    # review-only App, and all exact-head CI and conversation gates still apply.
+    trusted_import = not own and verified_import_merge_allowed(pr, base)
+    use_review_app = own or trusted_import
+    if use_review_app:
+        if not no_changes_requested(reviews):
             mark(pr, "queue:blocked", "Outstanding changes requested", enabled)
             return "skip"
         if not owner_token:
-            mark(pr, "queue:waiting", "Owner approval exempt; configure review-only merge App", enabled)
+            mark(pr, "queue:waiting", "Review approval exempt; configure review-only merge App", enabled)
             return "skip"
         if pr["mergeable_state"] not in {"clean", "blocked"}:
             mark(pr, "queue:waiting", f"GitHub merge state {pr['mergeable_state']} not eligible", enabled)
             return "retry" if pr["mergeable_state"] == "unknown" else "skip"
     else:
         if not owner_approved(reviews, owner, head):
-            mark(pr, "queue:waiting", "Independent owner approval of this exact head required", enabled)
+            reason = ("Reviewed import not independently bound to this exact head; fresh preparation required"
+                      if reviewed_import_candidate(pr)
+                      else "Independent owner approval of this exact head required")
+            mark(pr, "queue:waiting", reason, enabled)
             return "skip"
         if pr["mergeable_state"] != "clean":
             mark(pr, "queue:waiting", "GitHub protection or review gate not clean", enabled)
@@ -1440,6 +1476,15 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None, sync_blocked=
     if own and not owner_merge_allowed(fresh, owner, list(pages(f"/pulls/{number}/reviews"))):
         mark(fresh, "queue:blocked", "Review changed during reconciliation", enabled)
         return "skip"
+    if trusted_import:
+        # The proof binds the exact immutable head/base and original PR body.
+        # A concurrent change of identity, metadata or review invalidates it.
+        if (not reviewed_import_candidate(fresh) or fresh["head"]["ref"] != branch
+                or fresh.get("body") != pr.get("body") or not same_repo(fresh)
+                or not no_changes_requested(list(pages(f"/pulls/{number}/reviews")))
+                or unresolved_threads(number) or main_sha() != base):
+            mark(fresh, "queue:blocked", "Reviewed-import admission changed during reconciliation", enabled)
+            return "skip"
     if busy:
         # Main moves only for the PR in flight at the head of the queue. Merging this one first would put the head
         # behind main again and discard its fresh CI or its Factory publish.sync, whose checks are bound to the
@@ -1460,7 +1505,7 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None, sync_blocked=
         return "merged"
     try:
         result = api("PUT", f"/pulls/{number}/merge", {"sha": head, "merge_method": "merge"},
-                     token=owner_token if own else None)
+                     token=owner_token if use_review_app else None)
     except urllib.error.HTTPError as error:
         # GitHub's rules are the final gate (CI, conversations, reviews). A refusal blocks
         # this PR only, never the rest of the queue.
@@ -1479,7 +1524,7 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None, sync_blocked=
         return "skip"
     clear_state(fresh, enabled, QUEUE_LABELS)
     # Workflow-token merges do not trigger push workflows; App merges do. Reconciled next sweep.
-    if not own:
+    if not use_review_app:
         dispatch_ci("main")
     return "merged"
 
@@ -1866,7 +1911,7 @@ def prefile_next(head, ordered, prefiles):
 
 POLICY_PATHS = (".github/scripts/merge-queue.py", ".github/scripts/merge-queue-batch.py",
                 ".github/scripts/ci-scope.py", ".github/scripts/merge-queue-recovery.py",
-                ".github/scripts/merge-queue-git.py",
+                ".github/scripts/merge-queue-git.py", ".github/scripts/merge-queue-reviewed-import.py",
                 ".github/workflows/merge-queue.yml",
                 "scripts/legalfactory/__init__.py", "scripts/legalfactory/navindex.py",
                 "scripts/legalfactory/priority.py")
