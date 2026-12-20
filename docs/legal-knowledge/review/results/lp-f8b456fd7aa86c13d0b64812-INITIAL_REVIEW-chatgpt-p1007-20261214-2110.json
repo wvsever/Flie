@@ -1,0 +1,429 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-f8b456fd7aa86c13d0b64812",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-p1007-20261214-2110"
+  },
+  "baseCommit": "a151346398b263a5900b763cf0e124b8699a2ac9",
+  "startedAt": "2026-12-15T19:01:00Z",
+  "completedAt": "2026-12-15T21:18:00Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093"
+    }
+  ],
+  "assigned": [
+    "lk-00105970-1905-4e15-979b-9894e588b6ca",
+    "lk-442912f8-44e1-429a-9dc0-af77221fec81",
+    "lk-6c50c814-9bdd-4476-8ca1-6f7a310d531c",
+    "lk-7b7da24e-a0aa-4ca2-8b09-871bf1873caf",
+    "lk-8c75521e-6cd8-4ae0-9d0d-cd1016f51840",
+    "lk-9a4901a9-5b63-428a-9458-c65b7cc8d8a0",
+    "lk-ab1a8be4-052d-4778-b6fd-bcd35a1094b7",
+    "lk-acfabdc2-e8bf-4693-809e-56c566168a60",
+    "lk-af8590e1-9200-46a6-96c3-7a48efbc7408",
+    "lk-b118efd7-f82b-4a81-bd03-a8b344c7559a"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-00105970-1905-4e15-979b-9894e588b6ca",
+      "inputSha256": "380e3343c71270b72cf2454dbb2b1129d3a388d58a54b3f3cc5a5d6c4199331f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-20be1faa4da3e2d8bfb0271c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5eba2ac8f73340b35fe4a69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ab8c8c096a20fac97f8fd66",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7ea385996f766e3e8ff88ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-21c708815638de2519f21b00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b1dde55bfca38f7c8047a24c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e571e655b5e613a0a76d0342",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-687c240e00982f442c81be8f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full independent review of every amendment, corrigendum and referenced instrument not completed; current legal force and individual product/actor facts not established. Relevant archived Dutch statutory provisions and surrounding context read; mechanical Article 135 index aggregates unrelated annexes, not all read."
+      ],
+      "registerLinks": ["REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"],
+      "notes": "Annex XII Step 2 imposes collection of necessary additional information, not mandatory new testing in every case. The six Article 37(4) exemptions and aggregate annual threshold are supported by the complete text; Article 37(5) and (6) risk duties and Article 38 testing proposal/reporting duties remain separate. Article 2 Title V exemptions limit mandatory report scope. Step 2 applies to a report actually being prepared; no new general duty on every chemical recipient. Existing limitation explicitly separates testing proposals.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "380e3343c71270b72cf2454dbb2b1129d3a388d58a54b3f3cc5a5d6c4199331f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-442912f8-44e1-429a-9dc0-af77221fec81",
+      "inputSha256": "9a3f05d9443b434e42b1ce4907c888a73dc432b498d377fa6e98e7874d92ec7b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "The denominator is not stated and the Article 59(1) identification condition is vague. CJEU C-106/14, para 82 and operative part 2, establishes constituent-article calculation for complex products. Current limitation merely asks to verify it, leaving a material legal ambiguity for construction articles.",
+          "proposedCorrection": "Acquire and index CJEU judgment ECLI:EU:C:2015:576 (CELEX 62014CJ0106), attach pinpoint evidence; define >0.1% w/w of each constituent retaining Article 3(3) article status and actual SVHC identification under Art 59(1). Preserve 45 days, free of charge and safe-use information. Verify authentic language versions and do not silently amend the Dutch quote.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "missingSource": "CJEU C-106/14, ECLI:EU:C:2015:576, 10 September 2015, para 82 and operative part 2; https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX%3A62014CJ0106"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d551cd1f36c9232f749b1a78",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d95b8eb8cf9320e142e1339",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-757e5bb6dc1bc47834d23ac2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4f617aa86353f6ff4884692a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full independent review of every amendment, corrigendum and referenced instrument not completed; current legal force and individual product/actor facts not established. Relevant archived Dutch statutory provisions and surrounding context read; mechanical Article 135 index aggregates unrelated annexes, not all read.",
+        "CJEU C-106/14 official EUR-Lex text checked, but no indexed archive passage/digest binding found; authoritative language reconciliation still required."
+      ],
+      "registerLinks": ["REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"],
+      "notes": "Correct 45-day free information duty and strict >0.1% threshold. Dutch consolidation appears to conflate identification and concentration; CJEU C-106/14, 10 September 2015, paragraph 82 and operative part 2 independently confirm each constituent article that retains Article 3(3) status is the denominator, not total assembled product weight. Judgment verified on official EUR-Lex HTML; no case-number-named archive record found. Distinguish Article 33(1) recipient communication from consumer request. No specific substance or Candidate List entry verified.",
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-6c50c814-9bdd-4476-8ca1-6f7a310d531c",
+      "inputSha256": "9c07bd8c129717ab0f4ad68b217acb2ec580c01c643cc7808c3a9f0ee3f87a86",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Section 6 introduction contains a third mandatory sentence on differing containment and recovery practices. Broad title and action omit this distinct conditional requirement.",
+          "proposedCorrection": "Add or link an atomic obligation for specifying different practices where required by containment and recovery procedures, with an exact quote from the same passage. Do not invent a numerical large/small spill threshold.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5bd50b8d2ba24ae9a01b9f17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ad8524fd6d2f9c172137e73",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full independent review of every amendment, corrigendum and referenced instrument not completed; current legal force and individual product/actor facts not established. Relevant archived Dutch statutory provisions and surrounding context read; mechanical Article 135 index aggregates unrelated annexes, not all read."
+      ],
+      "registerLinks": ["REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"],
+      "notes": "The first two sentences are correct. Third sentence of section 6 introduction independently requires recording different practices where containment/recovery procedures require them. Sections 6.1–6.4 remain separate, not a universal instruction to workers.",
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-7b7da24e-a0aa-4ca2-8b09-871bf1873caf",
+      "inputSha256": "96d12f7743c6510c3bae3a885f8cb80f80390109b2287ffc4adc53c24103a6f4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c939ee6f4edc8b3a02b1ec53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ad8524fd6d2f9c172137e73",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full independent review of every amendment, corrigendum and referenced instrument not completed; current legal force and individual product/actor facts not established. Relevant archived Dutch statutory provisions and surrounding context read; mechanical Article 135 index aggregates unrelated annexes, not all read."
+      ],
+      "registerLinks": ["REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"],
+      "notes": "All four 7.1.1 recommendation categories are supported. Section 7 introduction requires advice appropriate to identified use and substance-specific properties, consistent with CSR/exposure scenarios where CSR required. These general compilation constraints are distinct from the four-category proposition. 7.1.2 occupational hygiene separately required. No operational measure or universal PPE assumed.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "96d12f7743c6510c3bae3a885f8cb80f80390109b2287ffc4adc53c24103a6f4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-8c75521e-6cd8-4ae0-9d0d-cd1016f51840",
+      "inputSha256": "79b4735e0186ce36d7ab664c3670958f7de941dbc9eadbb87956f7aa2db5abb9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "Scientific R&D exception lacks its statutory controlled-conditions and strict annual quantity boundary; entry-specific PPORD and Article 67(2) scope are not made explicit in the operative fields. A generic R&D label could wrongly permit industrial use.",
+          "proposedCorrection": "Bind Article 3(23) definition and its existing proposition lk-de20d719-fd52-40de-bf9f-6ea9934a08ea; distinguish PPORD under Art 3(22) and Annex XVII entry-specific maximum. Add or link the Art 67(2) conditional cosmetic-use exception and retain entry scope, dates and general Art 2 exclusions.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4b433aad6f1dd344db8bc976",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65f2623ec3dc20d2a28e8910",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c36173b0c84fdfb4754a2c3a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f06b49443e3e56821b12955",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full independent review of every amendment, corrigendum and referenced instrument not completed; current legal force and individual product/actor facts not established. Relevant archived Dutch statutory provisions and surrounding context read; mechanical Article 135 index aggregates unrelated annexes, not all read."
+      ],
+      "registerLinks": ["REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"],
+      "notes": "Article 67(1) basic restriction correct. Scientific R&D is defined by Art 3(23) as controlled scientific experimentation/analysis/chemical research under one tonne per year. PPORD is distinct (Art 3(22)) and derogation is entry-specific with maximum exempt quantity. Article 67(2) limited cosmetics health-risk derogation is not a blanket exemption. Article 67(3) historic deadline is not current permission.",
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-9a4901a9-5b63-428a-9458-c65b7cc8d8a0",
+      "inputSha256": "ab6925fbed6cd11c373dbe3f939e6cb18030fa5300affccec4ef5a0daa838dd2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-17fc624d2181093bdd0ed8bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9be3363dd05755b17675254b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full independent review of every amendment, corrigendum and referenced instrument not completed; current legal force and individual product/actor facts not established. Relevant archived Dutch statutory provisions and surrounding context read; mechanical Article 135 index aggregates unrelated annexes, not all read."
+      ],
+      "registerLinks": ["REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"],
+      "notes": "Art 56(6)(a) strictly below 0.1% w/w in mixture for Art 57(d),(e),(f) substances. Not <= threshold, not a general exemption from restrictions or other REACH obligations. Art 56(6)(b) has distinct CLP-based threshold for other substances. Annex XIV identity and actual use must be confirmed before operational reliance.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "ab6925fbed6cd11c373dbe3f939e6cb18030fa5300affccec4ef5a0daa838dd2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-ab1a8be4-052d-4778-b6fd-bcd35a1094b7",
+      "inputSha256": "1e735a112a6391a17b71e934b62b791cd2a67794829f2dbf1edb00a82d752117",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Empty exception field and general verify-later note fail to resolve Article 67's scientific R&D scope for the entry and the Annex XVII introductory limited export-related operations derogation. The latter is not a blanket permission to use/market propellant aerosols.",
+          "proposedCorrection": "Bind the verified Article 67 general scope, including definition Art 3(23), and the Annex XVII introductory restriction for entries 1–58 precisely (specified handling for export unless manufacture prohibited); distinguish activities to which they do not apply. Explicitly identify CAS/EC and retain separate use/placing-on-market branches, never a PVC ban.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-34dc636b313514263b5e8708",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b433aad6f1dd344db8bc976",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full independent review of every amendment, corrigendum and referenced instrument not completed; current legal force and individual product/actor facts not established. Relevant archived Dutch statutory provisions and surrounding context read; mechanical Article 135 index aggregates unrelated annexes, not all read."
+      ],
+      "registerLinks": ["REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"],
+      "notes": "Entry 2 covers vinyl chloride CAS 75-01-4 EC 200-831-0 as aerosol propellant, not PVC generally. Annex XVII introductory export-handling derogation for entries 1–58 does not exempt ordinary marketing/use and must be applied only to specified operations; Article 67(1) general R&D exemptions need explicit scope. Two activity branches share the propellant condition; consider separate atomic records.",
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-acfabdc2-e8bf-4693-809e-56c566168a60",
+      "inputSha256": "160dee6feaa46be31e8c4165f6622781e43bf83cca41449dec33f2dadc37c351",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ed4bf9216d9c5365b9f37521",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8703571373963c5e50a73403",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full independent review of every amendment, corrigendum and referenced instrument not completed; current legal force and individual product/actor facts not established. Relevant archived Dutch statutory provisions and surrounding context read; mechanical Article 135 index aggregates unrelated annexes, not all read."
+      ],
+      "registerLinks": ["REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"],
+      "notes": "Section 0.1.1 is a compilation-scope reference for SDS supplied pursuant to Article 31; it does not itself impose a universal delivery requirement. Section 0.1.2 consistency with registration/CSR and relevant exposure scenario attachments and 0.1.3 nanomaterial content are distinct obligations. General 0.4 information applicability and availability apply; specific Article 31 supply triggers and Article 2(6) scope must be assessed separately.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "160dee6feaa46be31e8c4165f6622781e43bf83cca41449dec33f2dadc37c351",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-af8590e1-9200-46a6-96c3-7a48efbc7408",
+      "inputSha256": "312b6917e435cbfa2bf40d5b386508f1507db43c16ddcc2833df0bd80ef1f212",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9be3363dd05755b17675254b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17fc624d2181093bdd0ed8bf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65f2623ec3dc20d2a28e8910",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c92ec317992b1cb81a18a7f1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full independent review of every amendment, corrigendum and referenced instrument not completed; current legal force and individual product/actor facts not established. Relevant archived Dutch statutory provisions and surrounding context read; mechanical Article 135 index aggregates unrelated annexes, not all read."
+      ],
+      "registerLinks": ["REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"],
+      "notes": "Art 56(2) permits downstream user's specified use within all conditions of an authorisation granted upstream for that use. Not automatic use of any Annex XIV substance. Art 66(1) separate notification within three months of first supply; Art 65 labelling applies in its own circumstances. Actual authorisation validity and chain not checked. Limitation identifies Article 66 and Annex XIV verification.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "312b6917e435cbfa2bf40d5b386508f1507db43c16ddcc2833df0bd80ef1f212",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-b118efd7-f82b-4a81-bd03-a8b344c7559a",
+      "inputSha256": "7e60d3f519bbd2d01ae5b9750ab8541d28c06314b08a7637e5b910f6b9ba3ce5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a4ae69ab529365ecac9676c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8703571373963c5e50a73403",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full independent review of every amendment, corrigendum and referenced instrument not completed; current legal force and individual product/actor facts not established. Relevant archived Dutch statutory provisions and surrounding context read; mechanical Article 135 index aggregates unrelated annexes, not all read."
+      ],
+      "registerLinks": ["REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"],
+      "notes": "Annex II 12.5 correctly requires PBT/vPvB assessment results as in required CSR; general 0.4 availability/applicability and section 12 reason-giving duty apply, with no blank subsection. Not a new independent PBT assessment requirement for every supplier or every substance. No product classification inferred.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "7e60d3f519bbd2d01ae5b9750ab8541d28c06314b08a7637e5b910f6b9ba3ce5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at a151346398b263a5900b763cf0e124b8699a2ac9",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11.6
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at a151346398b263a5900b763cf0e124b8699a2ac9",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 3.6
+    }
+  ],
+  "notes": "Independent review of ten unchanged digests; previous limitations visible, conservative non-blind attestation. PASS means bounded semantic interpretation of archive, not certification or confirmed applicability. Current main c3ef8492d896fb86e801b0d5cce7b18e4cace495 compared to bundle base; no assigned proposition or REACH source changed. Schema, evidence and graph validation zero errors/warnings, binding d6842471a215d2cfa40274674555008725bfbe14c15177f4d7c8820cc32e0dfc. CJEU judgment C-106/14 verified externally, flagged for indexed evidence acquisition; no claim that archive contains it."
+}

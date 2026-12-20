@@ -23,6 +23,7 @@
 # Scheduled and manual recovery sweeps reads separately from the exclusive claim writer; both recover durable work.
 # A third job starts ci.yml on publication branches whose pull-request runs wait for approval (see that job).
 name: Legal factory requests
+run-name: ${{ github.event_name == 'workflow_dispatch' && format('Legal factory requests ({0})', inputs.mode) || 'Legal factory requests' }}
 
 on:
   push:
@@ -33,9 +34,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: Full recovery, legacy serialized wake-up, or publication-only wake-up
+        description: Full recovery, serialized or publication wake-up, or targeted bulk publication
         type: choice
-        options: [recovery, serialized, publication]
+        options: [recovery, serialized, publication, bulk]
         default: recovery
 
 permissions:
@@ -188,11 +189,13 @@ jobs:
   execute:
     name: Answer legal factory requests
     needs: route
+    outputs:
+      bulk_ready: ${{ steps.bulk_hint.outputs.ready }}
     # Recovery and legacy dispatches keep their original semantics. A publication-only
     # wake-up must not reserve a runner or wait for the global claim/submission group.
     if: >-
       always() && !cancelled() &&
-      (github.event_name != 'workflow_dispatch' || (github.ref == 'refs/heads/main' && inputs.mode != 'publication')) &&
+      (github.event_name != 'workflow_dispatch' || (github.ref == 'refs/heads/main' && inputs.mode != 'publication' && inputs.mode != 'bulk')) &&
       (github.event_name != 'push' || (github.event.deleted != true &&
       (needs.route.result != 'success' || needs.route.outputs.serialized != '0')))
     runs-on: ubuntu-24.04
@@ -278,6 +281,7 @@ jobs:
             legal-factory-
 
       - name: Answer requests
+        id: answer
         if: steps.full_setup.outputs.required == '1'
         env:
           EVENT: ${{ github.event_name }}
@@ -292,6 +296,20 @@ jobs:
           else
             python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane serialized sweep --adaptive --drain-passes 3
           fi
+
+      - name: Check durable bulk review target
+        id: bulk_hint
+        if: >-
+          always() && !cancelled() && github.event_name == 'push' &&
+          vars.FLIE_FACTORY_BULK_PUBLICATION_ENABLED != 'false' &&
+          steps.answer.outputs.bulk_candidate == '1'
+        continue-on-error: true
+        timeout-minutes: 2
+        env:
+          FLIE_FACTORY_BULK_TARGET_PROPOSITIONS: ${{ vars.FLIE_FACTORY_BULK_TARGET_PROPOSITIONS }}
+          FLIE_FACTORY_BULK_MAX_PROPOSITIONS: ${{ vars.FLIE_FACTORY_BULK_MAX_PROPOSITIONS }}
+          FLIE_FACTORY_BULK_MAX_AGE_SECONDS: ${{ vars.FLIE_FACTORY_BULK_MAX_AGE_SECONDS }}
+        run: python3 scripts/legal-factory-bulk-wake.py hint
 
       # Cached extractions of other extraction code are never read again; drop them so this cache does not keep
       # one full set per legal-index.py or Python version.
@@ -317,6 +335,34 @@ jobs:
             .cache/legal-context
             .cache/legal-index
           key: legal-factory-${{ hashFiles('scripts/legal-review.py', 'scripts/legal-index.py', 'scripts/legal-context.py', 'docs/legal-knowledge/generated/sources.jsonl') }}-${{ steps.fingerprint.outputs.hash }}
+
+  wake-bulk:
+    name: Wake bulk publication at review target
+    needs: execute
+    if: >-
+      always() && !cancelled() && github.event_name == 'push' &&
+      vars.FLIE_FACTORY_BULK_PUBLICATION_ENABLED != 'false' &&
+      needs.execute.outputs.bulk_ready == '1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    continue-on-error: true # accepted results are durable; schedule remains the fallback
+    concurrency:
+      group: legal-factory-bulk-wake
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - name: Check out trusted wake-up code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+          sparse-checkout: scripts
+      - name: Coalesce and dispatch targeted bulk publication
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/legal-factory-bulk-wake.py dispatch
 
   recover-read-only:
     name: Recover unanswered read-only legal factory requests
@@ -436,6 +482,9 @@ jobs:
         if: always() && !cancelled()
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          FLIE_FACTORY_BULK_TARGET_PROPOSITIONS: ${{ vars.FLIE_FACTORY_BULK_TARGET_PROPOSITIONS }}
+          FLIE_FACTORY_BULK_MAX_PROPOSITIONS: ${{ vars.FLIE_FACTORY_BULK_MAX_PROPOSITIONS }}
+          FLIE_FACTORY_BULK_MAX_AGE_SECONDS: ${{ vars.FLIE_FACTORY_BULK_MAX_AGE_SECONDS }}
         run: |
           set -o pipefail
           python3 scripts/legal-factory-publication-health.py | tee "$RUNNER_TEMP/factory-publication-health.json"
@@ -492,11 +541,14 @@ jobs:
         if: >-
           vars.FLIE_FACTORY_BULK_PUBLICATION_ENABLED != 'false' &&
           github.ref == 'refs/heads/main' &&
-          (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'recovery'))
+          (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && (inputs.mode == 'recovery' || inputs.mode == 'bulk')))
         timeout-minutes: 5
         continue-on-error: true # manual publication and sync must survive planner failures
         env:
           MAIN_BRANCH: ${{ github.event.repository.default_branch }}
+          FLIE_FACTORY_BULK_TARGET_PROPOSITIONS: ${{ vars.FLIE_FACTORY_BULK_TARGET_PROPOSITIONS }}
+          FLIE_FACTORY_BULK_MAX_PROPOSITIONS: ${{ vars.FLIE_FACTORY_BULK_MAX_PROPOSITIONS }}
+          FLIE_FACTORY_BULK_MAX_AGE_SECONDS: ${{ vars.FLIE_FACTORY_BULK_MAX_AGE_SECONDS }}
         run: python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane publication bulk-plan
 
       - name: Check for unanswered publication requests
@@ -594,7 +646,7 @@ jobs:
       always() && !cancelled() &&
       (vars.FLIE_FACTORY_BULK_PUBLICATION_ENABLED != 'false' || vars.FLIE_FACTORY_RECOVER_STRANDED_PRS == 'true') &&
       github.ref == 'refs/heads/main' &&
-      (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'recovery'))
+      (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && (inputs.mode == 'recovery' || inputs.mode == 'bulk')))
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     concurrency:
@@ -614,7 +666,7 @@ jobs:
       - name: Recover missing unqueued publication PRs
         env:
           GITHUB_TOKEN: ${{ github.token }}
-          RECOVER_ALL: ${{ vars.FLIE_FACTORY_RECOVER_STRANDED_PRS }}
+          RECOVER_ALL: ${{ vars.FLIE_FACTORY_RECOVER_STRANDED_PRS == 'true' && (github.event_name == 'schedule' || inputs.mode == 'recovery') }}
           BULK_ENABLED: ${{ vars.FLIE_FACTORY_BULK_PUBLICATION_ENABLED }}
           QUEUE_ENABLED: ${{ vars.FLIE_MERGE_QUEUE_ENABLED }}
         run: |

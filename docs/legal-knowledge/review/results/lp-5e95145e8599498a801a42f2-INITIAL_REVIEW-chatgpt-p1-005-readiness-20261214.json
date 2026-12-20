@@ -1,0 +1,448 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-5e95145e8599498a801a42f2",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-p1-005-readiness-20261214"
+  },
+  "baseCommit": "c3ef8492d896fb86e801b0d5cce7b18e4cace495",
+  "startedAt": "2026-12-15T21:17:00Z",
+  "completedAt": "2026-12-15T21:20:00Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "sourceSha256": "fbbee85dffc1dea6aa651b3fb0e16d706f5d8da7b4cb6bd2c96d657ec0e3deeb"
+    },
+    {
+      "sourceId": "eu-construction-products-regulation-305-2011",
+      "sourceSha256": "631c7d034dc9a7a9682d151818f1a502a451dbde5329e8efbc352a71095a1e97"
+    },
+    {
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51"
+    }
+  ],
+  "assigned": [
+    "lk-7a2e9f4b-a6c2-48f1-9bd3-d1e7a3b20006",
+    "lk-7c9a1e2b-e31c-46a9-8db7-d31a6f2c0004",
+    "lk-a6b1f8d2-e31c-46a9-8db7-d31a6f2c0003",
+    "lk-a9c2e7b1-a71c-4bd3-9e82-c8d2a7f10003",
+    "lk-b17a9d3e-a71c-4bd3-9e82-c8d2a7f1000b",
+    "lk-b39f1a7d-e8d2-4c71-9a3b-f1e7a9c20001",
+    "lk-b9d1f6c3-e4b7-4a2d-9f31-c1b8d7a20004",
+    "lk-bc71f0a2-a37b-4ce2-9d81-b6c21f3a0001",
+    "lk-be7a1d23-a71c-4bd3-9e82-c8d2a7f10000",
+    "lk-c2b9e1a7-a71c-4bd3-9e82-c8d2a7f10009"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-7a2e9f4b-a6c2-48f1-9bd3-d1e7a3b20006",
+      "inputSha256": "14862c1fcfb5f820206e2ea92d9c5fb3f4e893cb3f5c0f692fbfd7b2cf63322c",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ce5e81358f8ce5add6295ef0",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived assigned evidence and targeted surrounding legal text; see item notes."
+        }
+      ],
+      "unreadSources": [
+        "Full Factory context bundle and all linked instruments/amendments have not been exhaustively read; source-specific unresolved matters in notes."
+      ],
+      "notes": "Article 9a statutory deadline and Commission actor accurately represented; 31 December 2025 is past. No verified report publication located; do not infer noncompliance or actual issuance. Institutional historical/contextual knowledge, not a contractor deadline.",
+      "attestation": {
+        "propositionSha256": "14862c1fcfb5f820206e2ea92d9c5fb3f4e893cb3f5c0f692fbfd7b2cf63322c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-7c9a1e2b-e31c-46a9-8db7-d31a6f2c0004",
+      "inputSha256": "5dd5ab35a4c2ac34e25289fafc12e0dbac2bceb900a9b7075e09020ca5148b12",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Article 16(1) specifies domestic regular passenger services and international regular services with both endpoints within 50 km as the crow flies of a border between two Member States and route no longer than 100 km, where no recording equipment is fitted. The generic scope hides material limits.",
+          "proposedCorrection": "State the exact service categories, distance conditions and absence of recording equipment; independently verify current tachograph duty under Regulation 165/2014, including Article 3 and applicable exemptions; do not assume operating without equipment is lawful.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Article 16(3)(c)–(d) additionally requires an extract on driver request and production/handing over to inspectors on request. The retention summary omits these related duties.",
+          "proposedCorrection": "Link or separately model these duties with direct evidence, without turning them into a general construction-transport obligation.",
+          "evidenceIds": ["e3"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6e49e9dbf11c0907d1d2c350",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived assigned evidence and targeted surrounding legal text; see item notes."
+        }
+      ],
+      "unreadSources": [
+        "Full Factory context bundle and all linked instruments/amendments have not been exhaustively read; source-specific unresolved matters in notes."
+      ],
+      "notes": "Archived Article 16(1)–(5) lines 1593–1710; day of inspection plus preceding 56 days, updates at most monthly, signature and one-year retention are correct.",
+      "attestation": {
+        "propositionSha256": "5dd5ab35a4c2ac34e25289fafc12e0dbac2bceb900a9b7075e09020ca5148b12",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-a6b1f8d2-e31c-46a9-8db7-d31a6f2c0003",
+      "inputSha256": "9e44a3006f774ea34492c04a631c48cc7b0e58c6a4f3c969e6961a316e121af4",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Article 16(1) exact scope is absent: national regular passenger services or international regular services with both endpoints within 50 km of a Member State border and route no longer than 100 km, and no recording equipment fitted.",
+          "proposedCorrection": "Bind exact scope and distances to Article 16(1), check Article 3 of Regulation 561/2006 and tachograph obligations under 165/2014; separately link driver obligation to carry an extract of roster and copy of timetable under Art 16(2).",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6e49e9dbf11c0907d1d2c350",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived assigned evidence and targeted surrounding legal text; see item notes."
+        }
+      ],
+      "unreadSources": [
+        "Full Factory context bundle and all linked instruments/amendments have not been exhaustively read; source-specific unresolved matters in notes."
+      ],
+      "notes": "Correct substantive roster fields. Conditional passenger-transport relevance, not generic employee roster.",
+      "attestation": {
+        "propositionSha256": "9e44a3006f774ea34492c04a631c48cc7b0e58c6a4f3c969e6961a316e121af4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-a9c2e7b1-a71c-4bd3-9e82-c8d2a7f10003",
+      "inputSha256": "3e638e5aa5da9e13dbc8fbc14e010522727ab1f6f5596f97dd018f4a76fd23a1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Article 23a(6) is institutional entry-into-force procedure for Article 8a delegated acts, not a definition or direct safe-parking duty for a business. Current limitation does not state this.",
+          "proposedCorrection": "Preserve as contextual legislative procedure; explicitly identify Art 23a(6), separate from actual delegated requirements and verify delegated acts in force. Do not generate contractor alerts from the objection deadline.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-38a41f253b4574a5a2d21136",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived assigned evidence and targeted surrounding legal text; see item notes."
+        }
+      ],
+      "unreadSources": [
+        "Full Factory context bundle and all linked instruments/amendments have not been exhaustively read; source-specific unresolved matters in notes."
+      ],
+      "notes": "Article 23a(6) two-month objection period, early joint no-objection and two-month extension match archived lines 1923–1952.",
+      "attestation": {
+        "propositionSha256": "3e638e5aa5da9e13dbc8fbc14e010522727ab1f6f5596f97dd018f4a76fd23a1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-b17a9d3e-a71c-4bd3-9e82-c8d2a7f1000b",
+      "inputSha256": "c35a3155f0061081902cad56b59f9eec94ac743e05315ae3132da3268d35bf3c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Article 61 of 305/2011 is not simply historical/repealed in 2026. Regulation 2024/3110 Articles 94 and 95(8) retain Articles 60–64 until 8 January 2040 for products covered by surviving old harmonised standards or European assessment documents in Article 95(3)–(4).",
+          "proposedCorrection": "Bind the exact transition and legal validity to the archived 2024/3110 source and distinguish institutional delegation renewal from direct operator obligations. Verify any actual revocation and applicable product-specific transition; do not assume all old provisions survive.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "STALE_VERSION",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ee97f79e4b263c5b99bbf8d7",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived assigned evidence and targeted surrounding legal text; see item notes."
+        }
+      ],
+      "unreadSources": [
+        "Full Factory context bundle and all linked instruments/amendments have not been exhaustively read; source-specific unresolved matters in notes."
+      ],
+      "notes": "Primary successor archive eu-construction-products-regulation-2024-3110 HTML lines 8933–8974 read, passages p-b00b697c73e5c88ab1c28501 and p-a0e7fd422e46bd34110ee851. Original Article 61 lines 1859–1873 includes six-month Commission report duty, separate institutional obligation.",
+      "attestation": {
+        "propositionSha256": "c35a3155f0061081902cad56b59f9eec94ac743e05315ae3132da3268d35bf3c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-b39f1a7d-e8d2-4c71-9a3b-f1e7a9c20001",
+      "inputSha256": "ad48b0ca5aa776f14fc75f53f3222c73ffed702e90947e64646217393f49cc78",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "Article 39(9) belongs to Chapter IV (Articles 35–51), which Article 71(2) makes applicable from 11 June 2026, not the general CRA date of 11 December 2027. Timing is empty and only a generic verification note exists.",
+          "proposedCorrection": "Add binding Article 71(2) evidence and 11 June 2026 application; preserve both national-liability exceptions and limit actor to conformity assessment bodies under Article 39(1).",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f91a95196809d51478706d6b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived assigned evidence and targeted surrounding legal text; see item notes."
+        },
+        {
+          "passageId": "p-3ea3848bfd46c583fe14ae28",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived assigned evidence and targeted surrounding legal text; see item notes."
+        }
+      ],
+      "unreadSources": [
+        "Full Factory context bundle and all linked instruments/amendments have not been exhaustively read; source-specific unresolved matters in notes."
+      ],
+      "notes": "Archived Article 71 full text lines 3272–3305 read. Not a liability-insurance requirement for ordinary contractors or all product manufacturers.",
+      "attestation": {
+        "propositionSha256": "ad48b0ca5aa776f14fc75f53f3222c73ffed702e90947e64646217393f49cc78",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-b9d1f6c3-e4b7-4a2d-9f31-c1b8d7a20004",
+      "inputSha256": "8c02943875332d27766df5a0eea365d63bc981b032c2d9d5ebf44d3832bb0156",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Article 47(3) of 305/2011 remains conditionally applicable until 8 January 2040 under 2024/3110 Articles 94 and 95(8), only for products covered by surviving standards/EADs. The old Article 43 cross-reference is regime-specific; the new regulation uses Article 46 requirements.",
+          "proposedCorrection": "Bind successor Articles 94 and 95(3),(4),(8) and new notification procedure. Preserve legacy rule conditionally; create or link separate successor proposition after checking new article and effective dates. Do not apply legacy Article 43 to the new regime.",
+          "evidenceIds": ["e1"],
+          "rootCause": "STALE_VERSION",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-53665f8ff0351c7bd7ddd748",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived assigned evidence and targeted surrounding legal text; see item notes."
+        }
+      ],
+      "unreadSources": [
+        "Full Factory context bundle and all linked instruments/amendments have not been exhaustively read; source-specific unresolved matters in notes."
+      ],
+      "notes": "Archived 305/2011 Article 47 lines 1567–1581; successor Articles 94–95 lines 8933–8974. New procedure separately verified in EUR-Lex 2024/3110. Belgian notification facts and applicable product standard require independent verification.",
+      "attestation": {
+        "propositionSha256": "8c02943875332d27766df5a0eea365d63bc981b032c2d9d5ebf44d3832bb0156",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-bc71f0a2-a37b-4ce2-9d81-b6c21f3a0001",
+      "inputSha256": "5262a5ffd4edd9701a264cb458a51ef4ece73c52e27beae5a41d063de1a62ade",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "Annex VIII Part IV point 3.5 manufacturer quality-system modification duty belongs to general CRA conformity assessment regime, applicable from 11 December 2027 under Article 71(2), not early Chapter IV notification dates. No explicit timing.",
+          "proposedCorrection": "Add Article 71(2) evidence, applicability date and condition that module H is selected or required under Article 32; distinguish notified body's subsequent evaluation and decision from manufacturer's notification.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1f46e27a2726ec6eec3d56d5",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived assigned evidence and targeted surrounding legal text; see item notes."
+        },
+        {
+          "passageId": "p-3ea3848bfd46c583fe14ae28",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived assigned evidence and targeted surrounding legal text; see item notes."
+        }
+      ],
+      "unreadSources": [
+        "Full Factory context bundle and all linked instruments/amendments have not been exhaustively read; source-specific unresolved matters in notes."
+      ],
+      "notes": "Archived Annex VIII actual lines 4272–4340 read; mechanical index Art 14 is inaccurate for Annex VIII. Verify transitional products under Article 69 and applicable conformity route.",
+      "attestation": {
+        "propositionSha256": "5262a5ffd4edd9701a264cb458a51ef4ece73c52e27beae5a41d063de1a62ade",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-be7a1d23-a71c-4bd3-9e82-c8d2a7f10000",
+      "inputSha256": "703325ba6b99c37f7935bce9d37a8ba035d463c8b73160fe4a7ff5ee435cd057",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Article 16(4) specifically ends the preceding-forms copy duty in point (b) at latest when the vehicle uses a tachograph capable of recording the passenger-service type in paragraph 5. Existing condition only says check cessation, leaving actionable exception unresolved; point (a) is distinct.",
+          "proposedCorrection": "Record the statutory point (b) cessation trigger without extending it to the current-journey form; verify actual tachograph capability and current implementing specifications under 16(5) and 2016/799. Specify Articles 7 third paragraph and 8(2a),(6a) derogations; avoid assuming digitisation has occurred.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b222749add35cc6ae70cc729",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived assigned evidence and targeted surrounding legal text; see item notes."
+        }
+      ],
+      "unreadSources": [
+        "Full Factory context bundle and all linked instruments/amendments have not been exhaustively read; source-specific unresolved matters in notes."
+      ],
+      "notes": "Article 16(4)–(5) archived lines 1662–1710. A draft specifications consultation was located but no final instrument was verified; preserve UNKNOWN on actual availability.",
+      "attestation": {
+        "propositionSha256": "703325ba6b99c37f7935bce9d37a8ba035d463c8b73160fe4a7ff5ee435cd057",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-c2b9e1a7-a71c-4bd3-9e82-c8d2a7f10009",
+      "inputSha256": "f876cc56f44d3dce501857170d256b88cd94e08e7e160ebfc61dd7de676ca65e",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3b488b4dd223d28584ceeb1e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined archived assigned evidence and targeted surrounding legal text; see item notes."
+        }
+      ],
+      "unreadSources": [
+        "Full Factory context bundle and all linked instruments/amendments have not been exhaustively read; source-specific unresolved matters in notes."
+      ],
+      "notes": "Article 70(1) deadline 11 December 2030 and four-year recurrence and public report are correct. Separate 2028 assessment of reporting platform in paragraph 2 is a different institutional duty. Contextual/future institutional knowledge, not an operator deadline; complete current law verification before PASS.",
+      "attestation": {
+        "propositionSha256": "f876cc56f44d3dce501857170d256b88cd94e08e7e160ebfc61dd7de676ca65e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at c3ef8492d896fb86e801b0d5cce7b18e4cace495",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 9.4
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at c3ef8492d896fb86e801b0d5cce7b18e4cace495",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 2.9
+    }
+  ],
+  "notes": "Ten independent targeted reviews: eight CORRECT, two INCOMPLETE. Archived primary provisions examined, successor 2024/3110 Articles 94–95 verified against archived Dutch text and official EUR-Lex. No PASS or blind claim; full context and applicable product facts incomplete. Preserve contextual and future-sector knowledge without promotion."
+}
