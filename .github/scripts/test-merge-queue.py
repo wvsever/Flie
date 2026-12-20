@@ -212,7 +212,7 @@ class DispatchDeduplication(unittest.TestCase):
             api.assert_not_called()
         with patch.dict(os.environ, {"FACTORY_PREPARED_POOL_WAKE": "true"}), patch.object(q, "api") as api:
             q.wake_prepared_pool()
-            api.assert_called_once_with("POST", path, {"ref": "main"})
+            api.assert_called_once_with("POST", path, {"ref": "main", "inputs": {"reason": "main-advanced"}})
             api.side_effect = TimeoutError("unavailable")
             q.wake_prepared_pool()  # a failed wake must not reverse the confirmed merge
 
