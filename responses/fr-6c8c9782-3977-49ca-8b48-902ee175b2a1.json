@@ -1,0 +1,90 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-20T10:58:46Z",
+  "executorCommit": "0c71c7cb5f0f7ae5bc61b7b5f72f090f9e9c2817",
+  "requestCommit": "6d4eed1bb967f38f6eedd8e394629019bdee2467",
+  "runAttempt": "1",
+  "runId": "50616083697",
+  "startedAt": "2026-12-20T10:58:41Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 11396,
+   "path": "responses/fr-6c8c9782-3977-49ca-8b48-902ee175b2a1/repair-proposals.json",
+   "sha256": "7dac9e7af1a716888075c85f45d6cc180c01947680694e2448c427f16c28bc71"
+  }
+ ],
+ "operation": "repair.prepare",
+ "requestId": "fr-6c8c9782-3977-49ca-8b48-902ee175b2a1",
+ "requestSha256": "8faeef41b01ed58df6d9a91be6cdbe8b158daf11b9d76072292c33704b57c28a",
+ "result": {
+  "baseCommit": "0c71c7cb5f0f7ae5bc61b7b5f72f090f9e9c2817",
+  "counts": {
+   "INVALID_ASSESSMENT": 0,
+   "NO_REPAIR_NEEDED": 0,
+   "REASSESSMENT_REQUIRED": 4,
+   "TECHNICAL_CANDIDATE": 0
+  },
+  "items": [
+   {
+    "assessmentId": "qa-1dde83e6aea797f8cc5cf66a50bb7fcbb117a9086bbbfd82ea123a596f287329",
+    "evidenceBlockers": [
+     "ORIGINAL_REVIEW_EVIDENCE_INCOMPLETE_OR_CONTRADICTORY"
+    ],
+    "proposalId": "ebr-3bdd8c2f3f2d551824ad2b239f54c34cb10181e8a6910d7ff57a54679d5355a8",
+    "propositionId": "lk-a5852833-3e19-4d0c-a0b1-ef41055c94cb",
+    "status": "REASSESSMENT_REQUIRED",
+    "technicalDefects": [
+     "REVIEW_SOURCE_SNAPSHOT_MISSING:royal-decree-2007-12-27-gazette"
+    ]
+   },
+   {
+    "assessmentId": "qa-350ed96cd05c2d908112cfa97aedfae240e92d12256ac386e66d5f6346376faf",
+    "evidenceBlockers": [
+     "ORIGINAL_REVIEW_EVIDENCE_INCOMPLETE_OR_CONTRADICTORY"
+    ],
+    "proposalId": "ebr-09ec96a8072136ff81528cc53d751e8ead0f3456ef7baa02916567b22dfff4ae",
+    "propositionId": "lk-c25a0abb-bd45-4468-bd17-3a4f936ce93d",
+    "status": "REASSESSMENT_REQUIRED",
+    "technicalDefects": [
+     "REVIEW_SOURCE_SNAPSHOT_MISSING:royal-decree-2007-12-27-gazette"
+    ]
+   },
+   {
+    "assessmentId": "qa-4835d195e85fd38f597f1192db8088c84289711087c3eabea7e39e07f5f04b7b",
+    "evidenceBlockers": [
+     "ORIGINAL_FINDING:ACTOR",
+     "ORIGINAL_FINDING:CURRENCY",
+     "ORIGINAL_REVIEW_EVIDENCE_INCOMPLETE_OR_CONTRADICTORY"
+    ],
+    "proposalId": "ebr-a71a81d6bc253c58fc097680b3cc083ce780d0cf9bbb15dcf81d01d909b0d927",
+    "propositionId": "lk-12652118-1aff-4fa8-9e1b-4f04c856b794",
+    "status": "REASSESSMENT_REQUIRED",
+    "technicalDefects": [
+     "REVIEW_SOURCE_SNAPSHOT_MISSING:collective-agreements-act-1968"
+    ]
+   },
+   {
+    "assessmentId": "qa-e89aa8084b4767096cb2820a0cbf732eff73ec4eba300f210c1dffe25da694b4",
+    "evidenceBlockers": [
+     "ORIGINAL_FINDING:ACTOR",
+     "ORIGINAL_FINDING:CURRENCY",
+     "ORIGINAL_REVIEW_EVIDENCE_INCOMPLETE_OR_CONTRADICTORY"
+    ],
+    "proposalId": "ebr-ce5c0fc4d88a41add3d134e1292e0d5fa1f95c3df964790fc784b4de57e9a83d",
+    "propositionId": "lk-d8f14ba0-6748-48a0-bc0d-83084afa2366",
+    "status": "REASSESSMENT_REQUIRED",
+    "technicalDefects": [
+     "REVIEW_SOURCE_SNAPSHOT_MISSING:collective-agreements-act-1968"
+    ]
+   }
+  ],
+  "requestedAssessments": 4,
+  "semanticApproval": false
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "chatgpt-20261219-p0p1-2313",
+ "status": "OK"
+}
