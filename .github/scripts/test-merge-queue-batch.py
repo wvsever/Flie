@@ -27,6 +27,52 @@ def source(number=1, head=A, ref="research/a"):
 
 class BatchTests(unittest.TestCase):
     @patch.object(batch, "member_changes")
+    @patch.object(batch, "eligible", return_value=True)
+    def test_stale_source_lookahead_only_starts_bounded_compatible_non_factory_ci(self, eligible, changes):
+        prs = [source(i, format(i, "040x")) for i in range(1, 8)]
+        prs[1]["head"]["ref"] = "legal-factory/publish/example"
+        prs[2]["labels"] = [{"name": "queue:blocked"}]
+        q = SimpleNamespace(
+            main_sha=lambda: BASE, candidates=lambda p: p, same_repo=lambda p: True,
+            labels=lambda p: {l["name"] for l in p.get("labels", [])},
+            publication_id=lambda ref: ref.startswith("legal-factory/"),
+            lookahead_stale_snapshot=lambda base, p: True,
+            api=Mock(side_effect=lambda method, path: prs[int(path.split("/")[-1]) - 1]),
+            ci_runs=Mock(return_value=[]), ci_approval_state=Mock(return_value=("missing", [], [])),
+            unresolved_threads=lambda n: False, queue_merge_allowed=lambda *a: True,
+            pages=lambda path: [], relevant_runs=lambda *a: [], MAX_DISPATCHES=2,
+            approve_held_ci=Mock(), dispatch_branch_ci=Mock(), notice=Mock())
+        changes.return_value = [{"path": "docs/a.md"}]
+        attempted = set()
+        batch.prewarm_stale_sources(q, 1, prs, "owner", attempted, 2)
+        self.assertEqual([call.args[1] for call in q.dispatch_branch_ci.call_args_list],
+                         [prs[3]["head"]["sha"], prs[4]["head"]["sha"]])
+        self.assertEqual(changes.call_count, 2)
+        self.assertTrue(all(call.kwargs["preparing"] for call in changes.call_args_list))
+        self.assertTrue(all(call.args[0] == "GET" for call in q.api.call_args_list))
+        batch.prewarm_stale_sources(q, 1, prs[:5], "owner", attempted, 2)
+        self.assertEqual(q.dispatch_branch_ci.call_count, 2)
+
+    @patch.object(batch, "member_changes")
+    @patch.object(batch, "eligible", return_value=True)
+    def test_stale_source_lookahead_rejects_incompatible_failed_and_changed_sources(self, eligible, changes):
+        prs = [source(i, format(i, "040x")) for i in range(1, 5)]
+        changes.side_effect = [batch.Ineligible("unsupported"), [], []]
+        changed = source(4, "f" * 40)
+        q = SimpleNamespace(
+            main_sha=lambda: BASE, candidates=lambda p: p, same_repo=lambda p: True,
+            labels=lambda p: set(), publication_id=lambda ref: False,
+            lookahead_stale_snapshot=lambda base, p: True,
+            api=Mock(side_effect=[prs[1], prs[2], prs[3], changed]),
+            ci_runs=Mock(return_value=[]),
+            ci_approval_state=Mock(side_effect=[("failed", [], []), ("held", [], [])]),
+            approve_held_ci=Mock(), dispatch_branch_ci=Mock(), notice=Mock())
+        batch.prewarm_stale_sources(q, 1, prs, "owner", set(), 2)
+        q.approve_held_ci.assert_not_called()
+        q.dispatch_branch_ci.assert_not_called()
+        self.assertEqual(changes.call_count, 3)
+
+    @patch.object(batch, "member_changes")
     def test_priority_pr_can_start_a_compatible_batch(self, changes):
         prs = [source(2, B), source(1, A)]
         prs[1]["labels"] = [{"name": "queue:priority"}]
@@ -366,6 +412,42 @@ class BatchTests(unittest.TestCase):
                     q.api.side_effect = ValueError("unavailable")
                 self.assertFalse(batch.pending_ci_poll(q, prs, base))
                 self.assertIsNone(q._batch_ci_poll_hint)
+
+    def test_pending_ci_hint_uses_verified_job_progress_after_initial_grace(self):
+        for reason, expected in (("CI_JOB_RUNNING", True), ("CI_RECENT_JOB_PROGRESS", True),
+                                 ("CI_RUNNER_EVIDENCE_UNKNOWN", False),
+                                 ("CI_RUNNER_WAIT_EXHAUSTED", False), ("CI_STUCK", False)):
+            with self.subTest(reason=reason):
+                q, prs, clock, run = self.pending_ci_poll_fixture()
+                run["status"] = "queued"
+                run["created_at"] = (clock - datetime.timedelta(minutes=20)).isoformat()
+                q._batch_ci_poll_hint = (BASE, batch.preparation_queue_signature(q, prs),
+                                         ((A, "research/a", 123, 1, "queued"),), clock, 0)
+                with patch.object(batch._recovery, "ci_wait_decision", return_value={
+                        "reason": reason, "expired": reason in {"CI_RUNNER_WAIT_EXHAUSTED", "CI_STUCK"}
+                }) as decision:
+                    self.assertEqual(batch.pending_ci_poll(q, prs, BASE), expected)
+                    decision.assert_called_once_with(run, clock, 10, 120, q.api)
+                    if expected:
+                        self.assertEqual(q._batch_ci_poll_hint[-1], 1)
+                        self.assertEqual(q._batch_ci_poll_hint[-2], clock)
+                    else:
+                        self.assertIsNone(q._batch_ci_poll_hint)
+
+    def test_pending_ci_hint_job_progress_cannot_extend_skip_budget(self):
+        q, prs, clock, run = self.pending_ci_poll_fixture()
+        run["status"] = "queued"
+        run["created_at"] = (clock - datetime.timedelta(minutes=20)).isoformat()
+        q._batch_ci_poll_hint = (BASE, batch.preparation_queue_signature(q, prs),
+                                 ((A, "research/a", 123, 1, "queued"),), clock, 0)
+        with patch.object(batch._recovery, "ci_wait_decision", return_value={
+                "reason": "CI_JOB_RUNNING", "expired": False}) as decision:
+            for i in range(batch.SYNC_POLL_MAX_SKIPS):
+                q.now.return_value = clock + datetime.timedelta(seconds=10 * (i + 1))
+                self.assertTrue(batch.pending_ci_poll(q, prs, BASE))
+            self.assertFalse(batch.pending_ci_poll(q, prs, BASE))
+            self.assertEqual(decision.call_count, batch.SYNC_POLL_MAX_SKIPS)
+            self.assertIsNone(q._batch_ci_poll_hint)
 
     def test_pending_ci_hint_never_overrides_reservation_or_admitted_group(self):
         for kwargs in ({"allow_prepare": False}, {"reserved": (1, A, BASE)}):
