@@ -1,0 +1,725 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-1a6916ae386b03f037c23a5a",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-lr7c-machinery-20261217-2320"
+  },
+  "baseCommit": "6ec97da7694056dd28a1ae96dbdefae960e4ce58",
+  "startedAt": "2026-12-18T07:34:00Z",
+  "completedAt": "2026-12-18T07:36:09Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-machinery-directive-2006-42",
+      "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690"
+    },
+    {
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d"
+    }
+  ],
+  "assigned": [
+    "lk-05932c1c-8613-4804-8e13-cc34d542ea66",
+    "lk-1656c40e-5b2b-4aa3-8256-fde8218b892a",
+    "lk-2dbccae1-465a-4657-90f2-4c624b1bb0c2",
+    "lk-404980b2-0c3f-4eeb-a680-8ac2471f3925",
+    "lk-5c8abf8d-863c-4368-8525-c86d6c281348",
+    "lk-73564e7b-f92d-42e6-9576-7c09da20c9af",
+    "lk-770c9cbe-784f-4572-9cdf-0eb09d6e8d36",
+    "lk-83857e1d-373e-4369-b047-8065c90604f2",
+    "lk-a11d26e2-13c4-4d58-ae64-a22fec451169",
+    "lk-a5d208cb-058f-462f-8db5-15e14d64a051"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-05932c1c-8613-4804-8e13-cc34d542ea66",
+      "inputSha256": "c9788fb99650b4e5cbf9cbdd235db28d344c3762fa628ff86cfd8f98bc6ad6de",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The record lacks Article 30(1) notification context and the second sentence of Article 30(3), which allows association membership if independence and absence of conflicts are demonstrated. General date limitation does not identify Article 54(a)'s earlier applicability.",
+          "proposedCorrection": "Add notification scope, association-member qualification, and the 20 January 2024 applicability date.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "This machinery product-conformity requirement does not attach to an ordinary employer or operator merely using equipment. Manufacturer and notified-body roles remain distinct; relevant manufacturer status may arise in own manufacture and, under the Regulation, substantial modification under Article 18.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8727f79f63ad03e07d179eeb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a2bdc834de69ec79dfe63024",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2ca9671e8e861776685af53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "registerLinks": ["REG-8e5fec06-2c21-4866-a437-72607cea98c9"],
+      "attestation": {
+        "propositionSha256": "c9788fb99650b4e5cbf9cbdd235db28d344c3762fa628ff86cfd8f98bc6ad6de",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {},
+      "notes": "The independence rule is accurate, but the notification-specific scope and conditional treatment of association members are omitted. Article 30 has applied since 20 January 2024 under Article 54(a), not the general 2027 date. Candidate for LR7-D correction or split, subject to Factory eligibility and prioritisation. National transposition and company-specific application are not verified; no retrieval promotion."
+    },
+    {
+      "propositionId": "lk-1656c40e-5b2b-4aa3-8256-fde8218b892a",
+      "inputSha256": "79a32c7e3a6f4f0b11502c7dbe64bebd5f6b7602b75df70ed1af79d22cb5ac22",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The record combines team competence, inspection visit and technical-documentation evaluation; each can fail independently and has distinct evidence.",
+          "proposedCorrection": "Separate those requirements with a common module H 3.3 scope and retain the one-member minimum and documentation reference.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "This machinery product-conformity requirement does not attach to an ordinary employer or operator merely using equipment. Manufacturer and notified-body roles remain distinct; relevant manufacturer status may arise in own manufacture and, under the Regulation, substantial modification under Article 18.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3248d79f6f4f2145d3f103c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e83bd70844cf17bdb683702",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5784f793e5a2863ad21b4ec6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-204768b46726578da6f94b94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "registerLinks": ["REG-8e5fec06-2c21-4866-a437-72607cea98c9"],
+      "attestation": {
+        "propositionSha256": "79a32c7e3a6f4f0b11502c7dbe64bebd5f6b7602b75df70ed1af79d22cb5ac22",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {},
+      "notes": "Annex IX 3.3 supports the experience requirement (including one member with relevant product/technology expertise and Annex III knowledge), mandatory site visit and technical-documentation evaluation. These are independently verifiable controls rather than one indivisible obligation. Candidate for LR7-D correction or split, subject to Factory eligibility and prioritisation. National transposition and company-specific application are not verified; no retrieval promotion."
+    },
+    {
+      "propositionId": "lk-2dbccae1-465a-4657-90f2-4c624b1bb0c2",
+      "inputSha256": "195c85a539e3ccede03f64fc66e09e3753449e1e2172b0dc17ab3c6dc1a73f81",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "This machinery product-conformity requirement does not attach to an ordinary employer or operator merely using equipment. Manufacturer and notified-body roles remain distinct; relevant manufacturer status may arise in own manufacture and, under the Regulation, substantial modification under Article 18.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cc26a72ec76df1a44e5dd6e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a2b5050195980d2ad1e7507b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7363ea3b486eefc7ab840cc3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-714b1e2d02c98a6600f7bfe6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "registerLinks": ["REG-8e5fec06-2c21-4866-a437-72607cea98c9"],
+      "attestation": {
+        "propositionSha256": "195c85a539e3ccede03f64fc66e09e3753449e1e2172b0dc17ab3c6dc1a73f81",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {},
+      "notes": "The three-year coverage requirement is exactly Annex X 3.3; it is not a three-year interval between all audits. Regulation Annex IX 4.3 does not repeat the fixed coverage interval. Retain the Directive-specific historical/transition context. No material content correction identified within this narrow EU claim; retain contextual rejection, no LR7-D edit proposed. National transposition and company-specific application are not verified; no retrieval promotion."
+    },
+    {
+      "propositionId": "lk-404980b2-0c3f-4eeb-a680-8ac2471f3925",
+      "inputSha256": "28a6b6bdc6bc9002de01f40bc246dfa7ad5efee38b06aa3b3327320f2804e4ab",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Two independently assessable duties (perform audits and provide audit report) are combined.",
+          "proposedCorrection": "Split audit performance and report delivery while preserving the approved-quality-system surveillance context.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "This machinery product-conformity requirement does not attach to an ordinary employer or operator merely using equipment. Manufacturer and notified-body roles remain distinct; relevant manufacturer status may arise in own manufacture and, under the Regulation, substantial modification under Article 18.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5784f793e5a2863ad21b4ec6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3248d79f6f4f2145d3f103c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2fea25b6d33a34e80a7239de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-204768b46726578da6f94b94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "registerLinks": ["REG-8e5fec06-2c21-4866-a437-72607cea98c9"],
+      "attestation": {
+        "propositionSha256": "28a6b6bdc6bc9002de01f40bc246dfa7ad5efee38b06aa3b3327320f2804e4ab",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {},
+      "notes": "Periodic audits and providing the manufacturer an audit report are both express obligations in 4.3. An audit can occur without a report being supplied. No fixed three-year interval appears in this paragraph; 4.4 separately permits unexpected visits. Candidate for LR7-D correction or split, subject to Factory eligibility and prioritisation. National transposition and company-specific application are not verified; no retrieval promotion."
+    },
+    {
+      "propositionId": "lk-5c8abf8d-863c-4368-8525-c86d6c281348",
+      "inputSha256": "d1e4fb71945e3a45511f7a74eb03a85e9fb0adf19d05e7e2a80c01d038af3388",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "This machinery product-conformity requirement does not attach to an ordinary employer or operator merely using equipment. Manufacturer and notified-body roles remain distinct; relevant manufacturer status may arise in own manufacture and, under the Regulation, substantial modification under Article 18.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-24c709e37d5afc75239b913d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-974808e79cb20f74b05ec169",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-edb65e5d714e93ece1711b83",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-204768b46726578da6f94b94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "registerLinks": ["REG-8e5fec06-2c21-4866-a437-72607cea98c9"],
+      "attestation": {
+        "propositionSha256": "d1e4fb71945e3a45511f7a74eb03a85e9fb0adf19d05e7e2a80c01d038af3388",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {},
+      "notes": "Point 6.1 requires issue to manufacturer when type meets applicable essential requirements; 6.4 requires reasoned refusal otherwise. Five-year maximum validity is a separate rule; module B is followed by module C, not a stand-alone equipment operating permission. No material content correction identified within this narrow EU claim; retain contextual rejection, no LR7-D edit proposed. National transposition and company-specific application are not verified; no retrieval promotion."
+    },
+    {
+      "propositionId": "lk-73564e7b-f92d-42e6-9576-7c09da20c9af",
+      "inputSha256": "b5c08122461ad5db0c8f15478d683b41416c0c2111576325d87760c7b0e52801",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The isolated reference to point 3.2 lacks the explicit Annex IX/module H locator and its mandatory presumption of compliance for qualifying quality-system elements.",
+          "proposedCorrection": "Anchor the referenced requirements and record the presumption separately or as a linked assessment qualification.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "This machinery product-conformity requirement does not attach to an ordinary employer or operator merely using equipment. Manufacturer and notified-body roles remain distinct; relevant manufacturer status may arise in own manufacture and, under the Regulation, substantial modification under Article 18.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3248d79f6f4f2145d3f103c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e83bd70844cf17bdb683702",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5784f793e5a2863ad21b4ec6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-204768b46726578da6f94b94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "registerLinks": ["REG-8e5fec06-2c21-4866-a437-72607cea98c9"],
+      "attestation": {
+        "propositionSha256": "b5c08122461ad5db0c8f15478d683b41416c0c2111576325d87760c7b0e52801",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {},
+      "notes": "Assessment obligation is accurate. The reference to point 3.2 is not self-contained, and the next sentence of 3.3 mandates a presumption where quality-system elements meet the relevant harmonised-standard specifications. This is a material assessment qualification. Candidate for LR7-D correction or split, subject to Factory eligibility and prioritisation. National transposition and company-specific application are not verified; no retrieval promotion."
+    },
+    {
+      "propositionId": "lk-770c9cbe-784f-4572-9cdf-0eb09d6e8d36",
+      "inputSha256": "7ff932b9481dd3e04c899c962dc78e8451cbced7259f32adfe3b54ff37ecc0ee",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The condition remains an unresolved point-c reference and could be applied to all certificate reviews. Point 7.4(c) expressly concerns review before expiry.",
+          "proposedCorrection": "State expiry-triggered review under 7.4(c); distinguish other review triggers, keep the 12-to-6-month renewal condition and original-expiry consequence.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "This machinery product-conformity requirement does not attach to an ordinary employer or operator merely using equipment. Manufacturer and notified-body roles remain distinct; relevant manufacturer status may arise in own manufacture and, under the Regulation, substantial modification under Article 18.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-edb65e5d714e93ece1711b83",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24c709e37d5afc75239b913d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e9733704d0f33a86c6bef379",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-204768b46726578da6f94b94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "registerLinks": ["REG-8e5fec06-2c21-4866-a437-72607cea98c9"],
+      "attestation": {
+        "propositionSha256": "7ff932b9481dd3e04c899c962dc78e8451cbced7259f32adfe3b54ff37ecc0ee",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {},
+      "notes": "The 12-to-6-month window and supplement/original-expiry consequence match the provision. However point c is not actually resolved in the structured condition: it is expiry-triggered review. Review triggers under 7.4(a)/(b) and the simplified pathway under 7.6 differ. The window is a condition for renewal, not a universal application deadline. Candidate for LR7-D correction or split, subject to Factory eligibility and prioritisation. National transposition and company-specific application are not verified; no retrieval promotion."
+    },
+    {
+      "propositionId": "lk-83857e1d-373e-4369-b047-8065c90604f2",
+      "inputSha256": "099bb3551dcbcf2e1465aec4e6c123aa9494928078888cd8515b4743790a34f3",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The record omits the Article 12(1) non-delegable obligations and written-mandate context; point 3.1 submission must not be interpreted as delegating preparation of Annex IV technical documentation.",
+          "proposedCorrection": "Explicitly link Article 12 restrictions and distinguish document submission/retention from preparation; retain the exhaustive listed module H tasks.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "This machinery product-conformity requirement does not attach to an ordinary employer or operator merely using equipment. Manufacturer and notified-body roles remain distinct; relevant manufacturer status may arise in own manufacture and, under the Regulation, substantial modification under Article 18.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2fea25b6d33a34e80a7239de",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5784f793e5a2863ad21b4ec6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-399e6c6ef5accefd2a2a9def",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e83bd70844cf17bdb683702",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-407b990c209ca3cb527e7000",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3df66fcf0df5610ae4acf6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-204768b46726578da6f94b94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "registerLinks": ["REG-8e5fec06-2c21-4866-a437-72607cea98c9"],
+      "attestation": {
+        "propositionSha256": "099bb3551dcbcf2e1465aec4e6c123aa9494928078888cd8515b4743790a34f3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {},
+      "notes": "The enumerated delegation permission and manufacturer responsibility are correct. Article 12(1) excludes design/manufacturing obligations under Articles 10(1), 11(1) and drawing up Annex IV technical documentation from the mandate. Delegated submission/retention is not authority to draw up the manufacturer's technical file. Candidate for LR7-D correction or split, subject to Factory eligibility and prioritisation. National transposition and company-specific application are not verified; no retrieval promotion."
+    },
+    {
+      "propositionId": "lk-a11d26e2-13c4-4d58-ae64-a22fec451169",
+      "inputSha256": "f245e4f4800cd76ecf9d70fef5be003f5cb6ef7559d07ef5be9a2bb6d07d34ff",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "This machinery product-conformity requirement does not attach to an ordinary employer or operator merely using equipment. Manufacturer and notified-body roles remain distinct; relevant manufacturer status may arise in own manufacture and, under the Regulation, substantial modification under Article 18.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a2b5050195980d2ad1e7507b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-02d6bc769327c8c4a8ac2767",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc26a72ec76df1a44e5dd6e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-714b1e2d02c98a6600f7bfe6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "registerLinks": ["REG-8e5fec06-2c21-4866-a437-72607cea98c9"],
+      "attestation": {
+        "propositionSha256": "f245e4f4800cd76ecf9d70fef5be003f5cb6ef7559d07ef5be9a2bb6d07d34ff",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {},
+      "notes": "Annex X 2.4 explicitly requires notification of every proposed change to the approving body; its evaluation and reasoned decision are separate obligations. No general site-management change notification follows from this provision. No material content correction identified within this narrow EU claim; retain contextual rejection, no LR7-D edit proposed. National transposition and company-specific application are not verified; no retrieval promotion."
+    },
+    {
+      "propositionId": "lk-a5d208cb-058f-462f-8db5-15e14d64a051",
+      "inputSha256": "75231c0fab676c56b5015adfbd25e43777e292444d3c4c6511e85bd2bbd6c2b2",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Mandatory preparation of the evaluation report and restricted publication of its contents are separate legal duties.",
+          "proposedCorrection": "Split report preparation from conditional disclosure.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "Disclosure is a trigger only for the confidentiality rule, not for the duty to prepare a report after point 4 activities.",
+          "proposedCorrection": "Attach the disclosure condition only to the publication rule; preserve the notifying-authority carve-out.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "This machinery product-conformity requirement does not attach to an ordinary employer or operator merely using equipment. Manufacturer and notified-body roles remain distinct; relevant manufacturer status may arise in own manufacture and, under the Regulation, substantial modification under Article 18.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-24c709e37d5afc75239b913d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-974808e79cb20f74b05ec169",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-edb65e5d714e93ece1711b83",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-204768b46726578da6f94b94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "registerLinks": ["REG-8e5fec06-2c21-4866-a437-72607cea98c9"],
+      "attestation": {
+        "propositionSha256": "75231c0fab676c56b5015adfbd25e43777e292444d3c4c6511e85bd2bbd6c2b2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {},
+      "notes": "The two sentences are accurately paraphrased but have different triggers. The record's single condition of disclosure improperly scopes the mandatory report-preparation duty. Manufacturer consent qualifies public disclosure, not report preparation or notification-authority obligations. Candidate for LR7-D correction or split, subject to Factory eligibility and prioritisation. National transposition and company-specific application are not verified; no retrieval promotion."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 6ec97da7694056dd28a1ae96dbdefae960e4ce58",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 16.2
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 6ec97da7694056dd28a1ae96dbdefae960e4ce58",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.3
+    }
+  ],
+  "notes": "Independent LR7-C reassessment of the ten claimed current digests. Source bundles plus exact archived annexes and Articles 12, 25, 30, 51, 52 and 54 distinguish product-role and temporal scope. Article 30 applies since 20 January 2024; Annex VII/IX general application starts 20 January 2027. Directive obligations remain applicable until repeal; previously issued certificates and approvals remain valid until expiry under Article 52. National implementation and exhaustive corpus uniqueness remain unverified. Prior classifications were identified for coordination; no blind claim. No remediation or retrieval promotion."
+}
