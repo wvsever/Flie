@@ -91,6 +91,18 @@ class ReviewedImportAdmissionTests(unittest.TestCase):
             m.review_bindings(dict(report, legalForceVerified=True), PATCH, BASE, PATCH_HASH, TREE,
                               lambda path, base: manifest)
 
+    def test_generated_path_contract_matches_publisher(self):
+        spec = importlib.util.spec_from_file_location(
+            "reviewed_import_publisher", Path(__file__).with_name("publish-reviewed-legal-import.py"))
+        publisher = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(publisher)
+        self.assertEqual(m.GENERATED.pattern, publisher.GENERATED.pattern)
+        for name in ("coverage.json", "sources.jsonl", "README.md", "passages/act-a.jsonl",
+                     "sources/act-a.md", "topics/employment.md"):
+            self.assertIsNotNone(m.GENERATED.fullmatch("docs/legal-knowledge/generated/" + name))
+        for name in ("coverage.json.bak", "coverage.py", "other.json", "nested/coverage.json"):
+            self.assertIsNone(m.GENERATED.fullmatch("docs/legal-knowledge/generated/" + name))
+
     def test_full_tree_replay_and_synchronized_head(self):
         # Actual synthetic Git objects; no network, real repository changes or CI shortcuts.
         with tempfile.TemporaryDirectory() as temp:
@@ -109,6 +121,7 @@ class ReviewedImportAdmissionTests(unittest.TestCase):
             git("config", "uploadpack.allowAnySHA1InWant", "true")
             for path in m.BASE_FILES:
                 write(path, "old\n")
+            write("docs/legal-knowledge/generated/coverage.json", '{"count": 0}\n')
             git("add", ".")
             git("commit", "-m", "base")
             original = git("rev-parse", "HEAD").decode().strip()
@@ -117,13 +130,15 @@ class ReviewedImportAdmissionTests(unittest.TestCase):
                 write(path, "old\nnew\n")
             write("legal-sources/act-a.html", "<html>synthetic</html>\n")
             write("docs/legal-knowledge/generated/passages/act-a.jsonl", "{}\n")
+            write("docs/legal-knowledge/generated/coverage.json", '{"count": 1}\n')
             git("add", ".")
             git("commit", "-m", "prepared")
             prepared = git("rev-parse", "HEAD").decode().strip()
             tree = git("rev-parse", "HEAD^{tree}").decode().strip()
             patch = git("diff", "--binary", original, prepared)
             declared = sorted(m.BASE_FILES | {"legal-sources/act-a.html",
-                                                "docs/legal-knowledge/generated/passages/act-a.jsonl"})
+                                                "docs/legal-knowledge/generated/passages/act-a.jsonl",
+                                                "docs/legal-knowledge/generated/coverage.json"})
             git("checkout", "main")
             write("unrelated.txt", "independent main change\n")
             git("add", ".")
