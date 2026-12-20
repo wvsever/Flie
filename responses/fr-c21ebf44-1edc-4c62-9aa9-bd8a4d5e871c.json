@@ -1,0 +1,268 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-20T10:47:06Z",
+  "executorCommit": "0639c0c8091cee8570cf4475d2df82f17e173e4c",
+  "requestCommit": "9b5890bfbe4d32c62039130242cdabd5d593ec14",
+  "runAttempt": "1",
+  "runId": "50615120373",
+  "startedAt": "2026-12-20T10:46:56Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "packages.find",
+ "requestId": "fr-c21ebf44-1edc-4c62-9aa9-bd8a4d5e871c",
+ "requestSha256": "3a79b7ce04cf01919902bac368eb1008452412089e354afbb28d6ff506b78380",
+ "result": {
+  "hint": "a record that is not queued (for example factory-ready) can be re-examined in a package made with packages.define",
+  "matchedPropositions": 1896,
+  "notQueued": [
+   {
+    "factoryReady": false,
+    "formalStatus": "PROPOSED",
+    "id": "lk-0002198c-1858-4b39-aae4-e1b225b203d6",
+    "lifecycle": "SPLIT",
+    "openFindings": [
+     {
+      "code": "ATOMICITY",
+      "finding": "f1",
+      "result": "lp-b41f4a8c8f8ac1313ac6b810-FINAL_REVIEW-run-lr5-opus-gpsr-fin-a.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "SCOPE",
+      "finding": "f2",
+      "result": "lp-b41f4a8c8f8ac1313ac6b810-FINAL_REVIEW-run-lr5-opus-gpsr-fin-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "EVIDENCE",
+      "finding": "f3",
+      "result": "lp-b41f4a8c8f8ac1313ac6b810-FINAL_REVIEW-run-lr5-opus-gpsr-fin-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "ATOMICITY",
+      "finding": "f1",
+      "result": "lp-b41f4a8c8f8ac1313ac6b810-FINAL_REVIEW-run-lr5-opus-gpsr-fin-b.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "SCOPE",
+      "finding": "f2",
+      "result": "lp-b41f4a8c8f8ac1313ac6b810-FINAL_REVIEW-run-lr5-opus-gpsr-fin-b.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "TIME",
+      "finding": "f3",
+      "result": "lp-b41f4a8c8f8ac1313ac6b810-FINAL_REVIEW-run-lr5-opus-gpsr-fin-b.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "SCOPE",
+      "finding": "f4",
+      "result": "lp-b41f4a8c8f8ac1313ac6b810-FINAL_REVIEW-run-lr5-opus-gpsr-fin-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": [
+     "lifecycle SPLIT",
+     "Opus run-lr5-opus-gpsr-fin-a: SPLIT with 1 open material finding(s)",
+     "Opus run-lr5-opus-gpsr-fin-b: SPLIT with 1 open material finding(s)",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent PASS from Opus on this digest"
+    ]
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-00229757-866c-4d48-a32f-7686e41437c6",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "TIME",
+      "finding": "f1",
+      "result": "lp-8ac080e0c2dee3301221acad-INITIAL_REVIEW-run-lr5-opus-w1-8ac0-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "CURRENCY",
+      "finding": "f2",
+      "result": "lp-8ac080e0c2dee3301221acad-INITIAL_REVIEW-run-lr5-opus-w1-8ac0-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "CURRENCY",
+      "finding": "f1",
+      "result": "lp-8ac080e0c2dee3301221acad-INITIAL_REVIEW-run-lr5-opus-w1-8ac0-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-0048ee3a-e913-4bc0-8b63-905b3aff4370",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "SCOPE",
+      "finding": "f1",
+      "result": "lp-874f035665dd017c7ec71c0a-INITIAL_REVIEW-run-lr5-opus-w13-874f-a.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-00644a0d-4d82-4941-a9f3-4796cd90a2e7",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "ATOMICITY",
+      "finding": "f1",
+      "result": "lp-1f9e39bd17a4f77e9925696e-FINAL_REVIEW-run-lr5-opus-w6-3275dep-fin-a.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-00bcae2c-e7cf-4897-965a-70b77a2994c7",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "TIME",
+      "finding": "f1",
+      "result": "lp-4719a1ed67840d5d07e27303-INITIAL_REVIEW-run-lr5-opus-r25-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-00bdb5bb-4c66-4473-995d-4ae635f6144b",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "GRAPH",
+      "finding": "f1",
+      "result": "lp-4d521a4f8f15af59b25450dc-FINAL_REVIEW-run-lr5-opus-fullctx-w5p53-a.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-00f1ceb3-848c-42d5-8ac9-3ca5a18ee94f",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-2534a951b901fef178ea24c9-FINAL_REVIEW-run-lr5-opus-w1-finC-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "ATOMICITY",
+      "finding": "f2",
+      "result": "lp-2534a951b901fef178ea24c9-FINAL_REVIEW-run-lr5-opus-w1-finC-a.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-012da4b2-79cf-4f32-9da0-86aa256e502c",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "ATOMICITY",
+      "finding": "f1",
+      "result": "lp-0d0cd0c2d4389acbbc99f635-FINAL_REVIEW-run-lr5-opus-w5-20321-fin-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-012f3666-1a8b-4ede-b652-bfac6ad3360c",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-aaa04c225a7c6a2d3141bcd3-INITIAL_REVIEW-run-lr5-opus-aaa0-a.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-01441f08-510f-43dd-b52c-67980a9027a2",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "ATOMICITY",
+      "finding": "f1",
+      "result": "lp-1d8cd4ec5ac772338266a8b5-INITIAL_REVIEW-run-lr5-opus-w8-1d8c-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "CURRENCY",
+      "finding": "f2",
+      "result": "lp-1d8cd4ec5ac772338266a8b5-INITIAL_REVIEW-run-lr5-opus-w8-1d8c-a.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   }
+  ],
+  "notQueuedTotal": 1889,
+  "packages": [
+   {
+    "matchingMembers": [
+     "lk-222ce3e8-f84f-4828-a605-1d25d3ba313a",
+     "lk-3a795633-5e0a-42de-84ba-1a78e882d91f"
+    ],
+    "openFindings": 6,
+    "packageId": "lp-023f60cefc693f4285ac1df4",
+    "priority": "P0",
+    "size": 2
+   },
+   {
+    "matchingMembers": [
+     "lk-12a93317-035f-45da-97e2-b21706992adc",
+     "lk-3286fe95-48b3-4249-875d-1d57c923554d",
+     "lk-95436492-a47d-419d-b285-34ff51bfdea3",
+     "lk-a3b1430c-2c21-443d-b9a3-b04f7846c1ed",
+     "lk-f4e279fe-342b-4816-aafc-c77bb1d1d32a"
+    ],
+    "openFindings": 12,
+    "packageId": "lp-54ea39eec7d1861c097a9168",
+    "priority": "P1",
+    "size": 6
+   }
+  ],
+  "packagesTruncated": false
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "gpt-remediate-20261219-2313",
+ "status": "OK"
+}
