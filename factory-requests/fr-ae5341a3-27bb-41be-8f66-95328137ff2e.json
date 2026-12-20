@@ -1,0 +1,2554 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-ae5341a3-27bb-41be-8f66-95328137ff2e",
+  "sessionId": "chatgpt-20261220-1731-a7e4",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 612,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-6b84c880f70fe54b6aa1eb17",
+      "phase": "INITIAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "GPT-6.2",
+        "sessionId": "chatgpt-20261220-1731-a7e4"
+      },
+      "baseCommit": "6e7eb119c4a9a06009b28eb0cc5fe7e505185c35",
+      "startedAt": "2026-12-20T20:25:22Z",
+      "completedAt": "2026-12-20T20:29:17Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "flemish-vlarebo-2007",
+          "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad"
+        },
+        {
+          "sourceId": "flemish-environment-technical-amending-decree-2026-10-16",
+          "sourceSha256": "8116c7de8d0bc6f71ce7c1b3c91f00b5ccc51cca805234c4d0710c9b6b66f5fd"
+        },
+        {
+          "sourceId": "special-act-institutional-reform-1980-08-08",
+          "sourceSha256": "66234c75f267d54160af07d88269af9e0117eb27b7faa297ea892ad29e1f5ffc"
+        }
+      ],
+      "assigned": [
+        "lk-cc3354e1-195f-4160-a50d-8cbcbf9072e3",
+        "lk-cd341b92-185c-4512-a33d-6ec338d6e3e3",
+        "lk-cee09ec8-61e1-4e14-8fd8-7fd7776e1080",
+        "lk-d136d973-f3f2-4f76-bb7e-0372a781f679",
+        "lk-d178f918-fccf-41f8-b810-e4eb10b6af38",
+        "lk-dc60ac27-6716-4fae-a0a0-56a4bf749f45",
+        "lk-e15163c6-e1d7-4360-97e0-5d3f26a9aab5",
+        "lk-e6d5c068-3106-4719-9568-c5644b2c97ae",
+        "lk-ed9ceb21-0f25-4bb1-880d-7f37a187ca64",
+        "lk-f5dd9441-ad12-4822-bb2e-a4a05cc4610c"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-cc3354e1-195f-4160-a50d-8cbcbf9072e3",
+          "inputSha256": "ed615b9c6fbf2a52e1e5d9110908f1200f70907dc2c3dc570b89c1b4205a6c5f",
+          "digestVersion": "2",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ACTOR",
+              "severity": "MAJOR",
+              "path": "/exceptions",
+              "explanation": "The minister's discretionary instruction to OVAM when supplemental investigations are insufficient is a separate actor/action, not an exception extinguishing OVAM's duty to impose additional investigation.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Separate the ministerial enforcement power from OVAM's mandatory determination of supplemental investigation and deadline.",
+              "evidenceIds": [
+                "e1"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "COVERAGE",
+              "severity": "MAJOR",
+              "path": "/action",
+              "explanation": "Article 157 requires OVAM to notify the commissioning party of decisions under articles 155 and 156; article 125 Bodemdecreet is the actual statutory trigger, not article 125 of VLAREBO (the context bundle retrieves the latter).",
+              "resolution": "OPEN",
+              "proposedCorrection": "Bind actual Bodemdecreet article 125 including the applicable amended version; cross-reference notification under article 157.",
+              "evidenceIds": [
+                "e1"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-0375420be48b0da3a0b4acb5",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read from immutable prepared Factory response for the stated finding; not an exhaustive coverage attestation."
+            },
+            {
+              "passageId": "p-84f8ee8d30090de187bffe15",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read from immutable prepared Factory response for the stated finding; not an exhaustive coverage attestation."
+            },
+            {
+              "passageId": "p-75af1c5c13def7fb2fd219d2",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read from immutable prepared Factory response for the stated finding; not an exhaustive coverage attestation."
+            },
+            {
+              "passageId": "p-eb13d06d54ecad11874b3ad8",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read from immutable prepared Factory response for the stated finding; not an exhaustive coverage attestation."
+            }
+          ],
+          "unreadSources": [
+            "Actual applicable Bodemdecreet art. 125; Gazette and amendment chain for waterbed provisions, including the 2026 amendment and its commencement."
+          ],
+          "attestation": {
+            "propositionSha256": "ed615b9c6fbf2a52e1e5d9110908f1200f70907dc2c3dc570b89c1b4205a6c5f",
+            "policyVersion": "2.1.0",
+            "evidenceRead": false,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "dependencyDigests": {},
+          "notes": "Independent bounded review; no clean PASS or exhaustive applicability attestation. Prior review commentary is visible in retained text for some members; blind=false used conservatively."
+        },
+        {
+          "propositionId": "lk-cd341b92-185c-4512-a33d-6ec338d6e3e3",
+          "inputSha256": "aaf14060267dbaca8420f9421efe8c12b85b92ca1f6ad23eafe529e670d3a655",
+          "digestVersion": "2",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MAJOR",
+              "path": "/action",
+              "explanation": "Article 202 contains fourteen cumulative recognition conditions and proof requirements; the action only summarizes conditions 1-3. Item 14, readable digital data, diplomas, CV and interview requirements are absent from operative fields.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Separate a clearly bounded overview from individually verifiable recognition conditions, including item 14 and proof rules.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e10",
+                "e17"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/action",
+              "explanation": "Legal form, staffing, record retention, traceability, insurance and OVAM reporting are independently testable conditions.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Split material recognition duties by condition; preserve the cumulative prerequisite relationship.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e10",
+                "e17"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-063c3a200428a00c97dc32d5",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read from immutable prepared Factory response for the stated finding; not an exhaustive coverage attestation."
+            },
+            {
+              "passageId": "p-15e4d207450cb8abac0a457b",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read from immutable prepared Factory response for the stated finding; not an exhaustive coverage attestation."
+            }
+          ],
+          "unreadSources": [
+            "Authentic current Gazette version and complete recognition framework including linked Bodemdecreet and organisational requirements."
+          ],
+          "attestation": {
+            "propositionSha256": "aaf14060267dbaca8420f9421efe8c12b85b92ca1f6ad23eafe529e670d3a655",
+            "policyVersion": "2.1.0",
+            "evidenceRead": false,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "dependencyDigests": {},
+          "notes": "Independent bounded review; no clean PASS or exhaustive applicability attestation. Prior review commentary is visible in retained text for some members; blind=false used conservatively."
+        },
+        {
+          "propositionId": "lk-cee09ec8-61e1-4e14-8fd8-7fd7776e1080",
+          "inputSha256": "0b963d92dd2bd1a57b9255406472651eb1e73acddbceeb9943ea8f2d1550bd9b",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MAJOR",
+              "path": "/action",
+              "explanation": "Article 138 establishes the three supporting materials; the annual application route is governed by amended Article 135 and Article 139, while actual Article 97 of Bodemdecreet determines the qualifying agreements. The retrieved same-instrument article 97 is not that provision.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Bind Bodemdecreet article 97 and current Articles 135 and 139; keep forecasts and audited report conditional on annual subsidy application.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-6f5f2f80d05cd0e2005b106f",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read from immutable prepared Factory response for the stated finding; not an exhaustive coverage attestation."
+            },
+            {
+              "passageId": "p-045fe57661a60ca50b4c3485",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read from immutable prepared Factory response for the stated finding; not an exhaustive coverage attestation."
+            },
+            {
+              "passageId": "p-1dcc6a7498e57c4cd9aaf0db",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read from immutable prepared Factory response for the stated finding; not an exhaustive coverage attestation."
+            }
+          ],
+          "unreadSources": [
+            "Bodemdecreet arts. 97-98 and full Article 129(5) source; authentic current versions and amendment chain."
+          ],
+          "attestation": {
+            "propositionSha256": "0b963d92dd2bd1a57b9255406472651eb1e73acddbceeb9943ea8f2d1550bd9b",
+            "policyVersion": "2.1.0",
+            "evidenceRead": false,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "dependencyDigests": {},
+          "notes": "Independent bounded review; no clean PASS or exhaustive applicability attestation. Prior review commentary is visible in retained text for some members; blind=false used conservatively."
+        },
+        {
+          "propositionId": "lk-d136d973-f3f2-4f76-bb7e-0372a781f679",
+          "inputSha256": "d20f2db58566028397fd52bb8d3920419ca0ebb3f08ab33d7ec0714a430e8f53",
+          "digestVersion": "2",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MAJOR",
+              "path": "/action",
+              "explanation": "Article 218 §1 restricts the fee to specific information under Article 19, after assessment of admissibility of a bespoke request; the operative action could be read as applying to any information request.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add the Article 19 bespoke information and admissibility trigger; do not generalise to standard requests.",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "ATOMICITY",
+              "severity": "MINOR",
+              "path": "/action",
+              "explanation": "Calculating the fee, publishing tariffs and providing them on request are separate OVAM duties.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Separate fee formula and tariff-transparency duties.",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-91fca202adce2e4604458146",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read from immutable prepared Factory response for the stated finding; not an exhaustive coverage attestation."
+            },
+            {
+              "passageId": "p-cee1ee24391133d50df32770",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read from immutable prepared Factory response for the stated finding; not an exhaustive coverage attestation."
+            }
+          ],
+          "unreadSources": [
+            "Full Article 19 and relevant applicable tariff provisions, Gazette and later amendment verification."
+          ],
+          "attestation": {
+            "propositionSha256": "d20f2db58566028397fd52bb8d3920419ca0ebb3f08ab33d7ec0714a430e8f53",
+            "policyVersion": "2.1.0",
+            "evidenceRead": false,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "dependencyDigests": {},
+          "notes": "Independent bounded review; no clean PASS or exhaustive applicability attestation. Prior review commentary is visible in retained text for some members; blind=false used conservatively."
+        },
+        {
+          "propositionId": "lk-d178f918-fccf-41f8-b810-e4eb10b6af38",
+          "inputSha256": "c66961aa4c59daf6585849b312cb4c200ce7186d28b83c52201c12c843dfe89c",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/action",
+              "explanation": "Article 135 third paragraph expressly derogates from Article 134 first paragraph: in the recognition year the start-up subsidy may exceed contributions; the difference is deducted over the subsequent three years. Both archived versions of Article 135 retain this exception.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add start-up subsidy exception and subsequent three-year deduction; distinguish Article 134 second-paragraph evaluation framework from the Article 135 derogation.",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-81d62e577ed243d5f0959153",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read from immutable prepared Factory response for the stated finding; not an exhaustive coverage attestation."
+            },
+            {
+              "passageId": "p-045fe57661a60ca50b4c3485",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read from immutable prepared Factory response for the stated finding; not an exhaustive coverage attestation."
+            },
+            {
+              "passageId": "p-d3cd5f72d03d7763127461e4",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read from immutable prepared Factory response for the stated finding; not an exhaustive coverage attestation."
+            }
+          ],
+          "unreadSources": [
+            "Actual Bodemdecreet arts. 97-98 and authentic commencement/amendment chain; underlying eligibility and financing scope."
+          ],
+          "attestation": {
+            "propositionSha256": "c66961aa4c59daf6585849b312cb4c200ce7186d28b83c52201c12c843dfe89c",
+            "policyVersion": "2.1.0",
+            "evidenceRead": false,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "dependencyDigests": {},
+          "notes": "Independent bounded review; no clean PASS or exhaustive applicability attestation. Prior review commentary is visible in retained text for some members; blind=false used conservatively."
+        },
+        {
+          "propositionId": "lk-dc60ac27-6716-4fae-a0a0-56a4bf749f45",
+          "inputSha256": "7bced2a07bf6ecabb77c267dd92bf273abef5b0f473b82029b187f0e7b12f4f0",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MAJOR",
+              "path": "/conditions",
+              "explanation": "Article 173/1 §1 second paragraph explicitly requires the contractor to hold the client's declaration when a technical report is not mandatory. Section 2 only expressly exempts reporting transport below 3.5 t; it does not expressly exempt holding the declaration. Whether the declaration applies when material is reused entirely on-site with no transport is unresolved by the provision and must not be inferred.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Keep the reporting exemption separate; resolve no-transport scope from the complete applicable legal framework and official guidance without treating guidance as law.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-8aa9def2dcd80669b66cd5f3",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read from immutable prepared Factory response for the stated finding; not an exhaustive coverage attestation."
+            },
+            {
+              "passageId": "p-295fd8943f03fcd11670796f",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read from immutable prepared Factory response for the stated finding; not an exhaustive coverage attestation."
+            },
+            {
+              "passageId": "p-48c01337e07fd6fc22e13b6d",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read from immutable prepared Factory response for the stated finding; not an exhaustive coverage attestation."
+            },
+            {
+              "passageId": "p-25f01f101b82cc522e5f68f3",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read from immutable prepared Factory response for the stated finding; not an exhaustive coverage attestation."
+            },
+            {
+              "passageId": "p-2d72bfa64d923795dc21819e",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read from immutable prepared Factory response for the stated finding; not an exhaustive coverage attestation."
+            },
+            {
+              "passageId": "p-f80ce151c8ea2359416d4352",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read from immutable prepared Factory response for the stated finding; not an exhaustive coverage attestation."
+            }
+          ],
+          "unreadSources": [
+            "Authentic Gazette amendment chain, complete Article 173 dependency context, and on-site/no-transport interpretation; no full corpus duplicate analysis."
+          ],
+          "attestation": {
+            "propositionSha256": "7bced2a07bf6ecabb77c267dd92bf273abef5b0f473b82029b187f0e7b12f4f0",
+            "policyVersion": "2.1.0",
+            "evidenceRead": false,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "dependencyDigests": {
+            "lk-3b97731e-7026-40a6-a1c5-6492fec690fe": "6d0a655178e2a8690a6b57a26f2bf366e45353c93632fab4fff6de02d06a477f"
+          },
+          "notes": "Independent bounded review; no clean PASS or exhaustive applicability attestation. Prior review commentary is visible in retained text for some members; blind=false used conservatively."
+        },
+        {
+          "propositionId": "lk-e15163c6-e1d7-4360-97e0-5d3f26a9aab5",
+          "inputSha256": "98e04909491e8eb802568bd440def010eddf9d478c01657fb908436d36f17e27",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MAJOR",
+              "path": "/action",
+              "explanation": "Article 83 supports the 14-day referral but eligibility requires actual Article 6 of the environmental-permit decree and the list in Article 37 of the implementing decision. Adjacent Article 84 creates a distinct 14-day referral for permit-required urban-planning acts.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Bind the actual referenced instruments; avoid treating this as a universal remediation-permit deadline or contractor obligation.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-d4d76ff88a70c20acd83373a",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read from immutable prepared Factory response for the stated finding; not an exhaustive coverage attestation."
+            },
+            {
+              "passageId": "p-4fc2bfc4af2f7289ea659fb3",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read from immutable prepared Factory response for the stated finding; not an exhaustive coverage attestation."
+            }
+          ],
+          "unreadSources": [
+            "Environmental Permit Decree Article 6 and implementing decree Article 37, current versions and transition rules."
+          ],
+          "attestation": {
+            "propositionSha256": "98e04909491e8eb802568bd440def010eddf9d478c01657fb908436d36f17e27",
+            "policyVersion": "2.1.0",
+            "evidenceRead": false,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "dependencyDigests": {},
+          "notes": "Independent bounded review; no clean PASS or exhaustive applicability attestation. Prior review commentary is visible in retained text for some members; blind=false used conservatively."
+        },
+        {
+          "propositionId": "lk-e6d5c068-3106-4719-9568-c5644b2c97ae",
+          "inputSha256": "7edbd7fa0355bc893c14ad454f2e9d12aa2514bb325bcd1430734c7ed7977235",
+          "digestVersion": "2",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ACTOR",
+              "severity": "MAJOR",
+              "path": "/timing",
+              "explanation": "Article 139 combines the organisation's 31 March submission deadline, the minister's 30-day acknowledgement/admissibility duties including revised applications, and the Flemish Government's 30 November decision deadline. The single actor field cannot represent all three.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Separate the organisation, minister and Government rules, including the distinct acknowledgement after a revised submission.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/timing",
+              "explanation": "Different actor-trigger-deadline tuples and the start-up submission exception require separate tests.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Split deadlines; link Article 135 digital-submission procedure and Article 139 start-up earliest submission.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-1dcc6a7498e57c4cd9aaf0db",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read from immutable prepared Factory response for the stated finding; not an exhaustive coverage attestation."
+            },
+            {
+              "passageId": "p-045fe57661a60ca50b4c3485",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read from immutable prepared Factory response for the stated finding; not an exhaustive coverage attestation."
+            }
+          ],
+          "unreadSources": [
+            "Complete Bodemdecreet subsidy context and authentic amendment chain; distinct start-up recognition procedure."
+          ],
+          "attestation": {
+            "propositionSha256": "7edbd7fa0355bc893c14ad454f2e9d12aa2514bb325bcd1430734c7ed7977235",
+            "policyVersion": "2.1.0",
+            "evidenceRead": false,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "dependencyDigests": {},
+          "notes": "Independent bounded review; no clean PASS or exhaustive applicability attestation. Prior review commentary is visible in retained text for some members; blind=false used conservatively."
+        },
+        {
+          "propositionId": "lk-ed9ceb21-0f25-4bb1-880d-7f37a187ca64",
+          "inputSha256": "c502f6a2c79129ed0f4545f3e7e9b062213d6a68b5da2f7d21dbe3d185e24df9",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MAJOR",
+              "path": "/exceptions",
+              "explanation": "Article 140's new deferral expressly refers to the maximum set for the relevant subsidy year in the Article 137 third-paragraph decision. The retrieved current Article 137 third paragraph describes the decision procedure but does not state the substantive reserve-ceiling criterion; the precise legal basis and decision content have not been independently established.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Bind the actual reserve-cap rule, Article 137 decision and Article 129(6) proof context; do not assume a numeric maximum.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "EVIDENCE",
+              "severity": "MAJOR",
+              "path": "/timing/1",
+              "explanation": "Article 25 of the archived amendment and publication link dated 26 November 2026, combined with special act Article 84 default tenth day, support 6 December 2026, matching Codex metadata. The complete authentic promulgated act and all commencement provisions have not been inspected in full.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Verify the complete authentic act, commencement provisions and any transitional rules before marking legal force verified.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-529dfc6fc5716972f44ea88e",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read from immutable prepared Factory response for the stated finding; not an exhaustive coverage attestation."
+            },
+            {
+              "passageId": "p-77372ba574e2e1a8ece0ed56",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read from immutable prepared Factory response for the stated finding; not an exhaustive coverage attestation."
+            },
+            {
+              "passageId": "p-e41b3aeca2665c86f0063618",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read from immutable prepared Factory response for the stated finding; not an exhaustive coverage attestation."
+            },
+            {
+              "passageId": "p-1fa46494327cc1183e91413e",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read from immutable prepared Factory response for the stated finding; not an exhaustive coverage attestation."
+            },
+            {
+              "passageId": "p-1c39761fa44d1b10bf4d56bf",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read from immutable prepared Factory response for the stated finding; not an exhaustive coverage attestation."
+            },
+            {
+              "passageId": "p-6a67a54a2c473fb32af34b37",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read from immutable prepared Factory response for the stated finding; not an exhaustive coverage attestation."
+            },
+            {
+              "passageId": "p-f7256827d9c91e8361726c4c",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read from immutable prepared Factory response for the stated finding; not an exhaustive coverage attestation."
+            }
+          ],
+          "unreadSources": [
+            "Authentic complete Gazette instrument including arts. 68-70, reserve ceiling basis and complete Article 129(6) proof context."
+          ],
+          "attestation": {
+            "propositionSha256": "c502f6a2c79129ed0f4545f3e7e9b062213d6a68b5da2f7d21dbe3d185e24df9",
+            "policyVersion": "2.1.0",
+            "evidenceRead": false,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "dependencyDigests": {},
+          "notes": "Independent bounded review; no clean PASS or exhaustive applicability attestation. Prior review commentary is visible in retained text for some members; blind=false used conservatively."
+        },
+        {
+          "propositionId": "lk-f5dd9441-ad12-4822-bb2e-a4a05cc4610c",
+          "inputSha256": "b458db2fdcfa23f3d3d8bd7fef2df33149f7ac2629191a7aad44ce0bf89e226d",
+          "digestVersion": "2",
+          "disposition": "SUPERSEDE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/action",
+              "explanation": "The cited Article 135 version 1520655 ends 5 December 2026 in the archived Codex. Version 1553779 beginning 6 December expressly changes both submissions to digital delivery to the minister. The registered-letter procedure is historical; the successor is identified in the proposition's limitations but the old operative action must not be applied as current law.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Preserve historical text and version provenance; use separately reviewed successor lk-bf1690e5-ed27-46b3-95f9-a8c24bd0545b for current procedure only after independent verification.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-d3cd5f72d03d7763127461e4",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read from immutable prepared Factory response for the stated finding; not an exhaustive coverage attestation."
+            },
+            {
+              "passageId": "p-045fe57661a60ca50b4c3485",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read from immutable prepared Factory response for the stated finding; not an exhaustive coverage attestation."
+            },
+            {
+              "passageId": "p-e41b3aeca2665c86f0063618",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read from immutable prepared Factory response for the stated finding; not an exhaustive coverage attestation."
+            }
+          ],
+          "unreadSources": [
+            "Full authentic amending provision and commencement verification; successor digest and all its legal dependencies not independently reviewed."
+          ],
+          "attestation": {
+            "propositionSha256": "b458db2fdcfa23f3d3d8bd7fef2df33149f7ac2629191a7aad44ce0bf89e226d",
+            "policyVersion": "2.1.0",
+            "evidenceRead": false,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "dependencyDigests": {},
+          "notes": "Independent bounded review; no clean PASS or exhaustive applicability attestation. Prior review commentary is visible in retained text for some members; blind=false used conservatively."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at 6e7eb119c4a9a06009b28eb0cc5fe7e505185c35",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 13.4
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at 6e7eb119c4a9a06009b28eb0cc5fe7e505185c35",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 5.4
+        }
+      ],
+      "notes": "LR7-C reassessment of all ten exact claimed P2 digests; reviewed cited original text and targeted adjacent/version passages. Unresolved contextual, primary-source and temporal verification explicitly retained. No clean PASS, no change to proposition or source files."
+    },
+    "assessments": [
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-cc3354e1-195f-4160-a50d-8cbcbf9072e3",
+        "propositionDigest": "ed615b9c6fbf2a52e1e5d9110908f1200f70907dc2c3dc570b89c1b4205a6c5f",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-vlarebo-2007": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+          "flemish-environment-technical-amending-decree-2026-10-16": "8116c7de8d0bc6f71ce7c1b3c91f00b5ccc51cca805234c4d0710c9b6b66f5fd",
+          "special-act-institutional-reform-1980-08-08": "66234c75f267d54160af07d88269af9e0117eb27b7faa297ea892ad29e1f5ffc"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-20",
+        "reviewerSession": "chatgpt-20261220-1731-a7e4",
+        "resultReference": "docs/legal-knowledge/review/results/lp-6b84c880f70fe54b6aa1eb17-INITIAL_REVIEW-chatgpt-20261220-1731-a7e4.json",
+        "resultSha256": "9cd3dfd947b43515f1760a16272c6e694f48ab43035f7d70689abd71654ecc9b",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "Article 156 supports the investigation and deadline rule; categorizing the subsequent ministerial power as an exception is misleading.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "p-0375420be48b0da3a0b4acb5",
+              "p-84f8ee8d30090de187bffe15",
+              "p-75af1c5c13def7fb2fd219d2",
+              "p-eb13d06d54ecad11874b3ad8"
+            ],
+            "missingSources": [
+              "Actual applicable Bodemdecreet art. 125; Gazette and amendment chain for waterbed provisions, including the 2026 amendment and its commencement."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Material cross-references or complete temporal/actor context remain open. Condition refers to statutory article 125; notification and distinct follow-up are not represented.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "p-0375420be48b0da3a0b4acb5",
+              "p-84f8ee8d30090de187bffe15",
+              "p-75af1c5c13def7fb2fd219d2",
+              "p-eb13d06d54ecad11874b3ad8"
+            ],
+            "missingSources": [
+              "Actual applicable Bodemdecreet art. 125; Gazette and amendment chain for waterbed provisions, including the 2026 amendment and its commencement."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Cited archived legislative passages were read for the stated findings; complete authentic source and omitted context are not verified.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "p-0375420be48b0da3a0b4acb5",
+              "p-84f8ee8d30090de187bffe15",
+              "p-75af1c5c13def7fb2fd219d2",
+              "p-eb13d06d54ecad11874b3ad8"
+            ],
+            "missingSources": [
+              "Actual applicable Bodemdecreet art. 125; Gazette and amendment chain for waterbed provisions, including the 2026 amendment and its commencement."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Archived version metadata and reviewed provisions do not independently establish the full legal commencement, amendment, transition and current applicability chain.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "p-0375420be48b0da3a0b4acb5",
+              "p-84f8ee8d30090de187bffe15",
+              "p-75af1c5c13def7fb2fd219d2",
+              "p-eb13d06d54ecad11874b3ad8"
+            ],
+            "missingSources": [
+              "Actual applicable Bodemdecreet art. 125; Gazette and amendment chain for waterbed provisions, including the 2026 amendment and its commencement."
+            ]
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "The scenario isolates the stated regulated actor and conditional facts; no definitive applicability decision is made.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "p-0375420be48b0da3a0b4acb5",
+              "p-84f8ee8d30090de187bffe15",
+              "p-75af1c5c13def7fb2fd219d2",
+              "p-eb13d06d54ecad11874b3ad8"
+            ],
+            "missingSources": [
+              "Actual applicable Bodemdecreet art. 125; Gazette and amendment chain for waterbed provisions, including the 2026 amendment and its commencement."
+            ],
+            "scenario": {
+              "actor": "OVAM and Flemish minister",
+              "jurisdiction": "BE-VLG",
+              "facts": [
+                "Waterbed investigation",
+                "OVAM considers it non-compliant with statutory requirements"
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "OVAM's mandatory action and ministerial discretion have different actors and triggers.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "p-0375420be48b0da3a0b4acb5",
+              "p-84f8ee8d30090de187bffe15",
+              "p-75af1c5c13def7fb2fd219d2",
+              "p-eb13d06d54ecad11874b3ad8"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No complete semantic comparison of the corpus or all overlapping records was completed.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "p-0375420be48b0da3a0b4acb5",
+              "p-84f8ee8d30090de187bffe15",
+              "p-75af1c5c13def7fb2fd219d2",
+              "p-eb13d06d54ecad11874b3ad8"
+            ],
+            "missingSources": []
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Condition refers to statutory article 125; notification and distinct follow-up are not represented.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "p-0375420be48b0da3a0b4acb5",
+              "p-84f8ee8d30090de187bffe15",
+              "p-75af1c5c13def7fb2fd219d2",
+              "p-eb13d06d54ecad11874b3ad8"
+            ],
+            "missingSources": [
+              "Actual applicable Bodemdecreet art. 125; Gazette and amendment chain for waterbed provisions, including the 2026 amendment and its commencement."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "INDIRECT",
+            "rationale": "Relevant to commissioned waterbed remediation work, but the stated duties are OVAM/minister duties, not ordinary construction employer duties.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "p-0375420be48b0da3a0b4acb5",
+              "p-84f8ee8d30090de187bffe15",
+              "p-75af1c5c13def7fb2fd219d2",
+              "p-eb13d06d54ecad11874b3ad8"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "INCORRECT_ACTOR"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "MISSING_CONTEXT"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-cd341b92-185c-4512-a33d-6ec338d6e3e3",
+        "propositionDigest": "aaf14060267dbaca8420f9421efe8c12b85b92ca1f6ad23eafe529e670d3a655",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-vlarebo-2007": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+          "flemish-environment-technical-amending-decree-2026-10-16": "8116c7de8d0bc6f71ce7c1b3c91f00b5ccc51cca805234c4d0710c9b6b66f5fd",
+          "special-act-institutional-reform-1980-08-08": "66234c75f267d54160af07d88269af9e0117eb27b7faa297ea892ad29e1f5ffc"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-20",
+        "reviewerSession": "chatgpt-20261220-1731-a7e4",
+        "resultReference": "docs/legal-knowledge/review/results/lp-6b84c880f70fe54b6aa1eb17-INITIAL_REVIEW-chatgpt-20261220-1731-a7e4.json",
+        "resultSha256": "9cd3dfd947b43515f1760a16272c6e694f48ab43035f7d70689abd71654ecc9b",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "All three summarized conditions are supported but the operative content is not a complete recognition rule.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e10",
+              "e17",
+              "p-063c3a200428a00c97dc32d5",
+              "p-15e4d207450cb8abac0a457b"
+            ],
+            "missingSources": [
+              "Authentic current Gazette version and complete recognition framework including linked Bodemdecreet and organisational requirements."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Material cross-references or complete temporal/actor context remain open. Cannot determine recognition from the three stated conditions; the limitation correctly warns of incompleteness.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e10",
+              "e17",
+              "p-063c3a200428a00c97dc32d5",
+              "p-15e4d207450cb8abac0a457b"
+            ],
+            "missingSources": [
+              "Authentic current Gazette version and complete recognition framework including linked Bodemdecreet and organisational requirements."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Cited archived legislative passages were read for the stated findings; complete authentic source and omitted context are not verified.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e10",
+              "e17",
+              "p-063c3a200428a00c97dc32d5",
+              "p-15e4d207450cb8abac0a457b"
+            ],
+            "missingSources": [
+              "Authentic current Gazette version and complete recognition framework including linked Bodemdecreet and organisational requirements."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Archived version metadata and reviewed provisions do not independently establish the full legal commencement, amendment, transition and current applicability chain.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e10",
+              "e17",
+              "p-063c3a200428a00c97dc32d5",
+              "p-15e4d207450cb8abac0a457b"
+            ],
+            "missingSources": [
+              "Authentic current Gazette version and complete recognition framework including linked Bodemdecreet and organisational requirements."
+            ]
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "The scenario isolates the stated regulated actor and conditional facts; no definitive applicability decision is made.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e10",
+              "e17",
+              "p-063c3a200428a00c97dc32d5",
+              "p-15e4d207450cb8abac0a457b"
+            ],
+            "missingSources": [
+              "Authentic current Gazette version and complete recognition framework including linked Bodemdecreet and organisational requirements."
+            ],
+            "scenario": {
+              "actor": "Applicant or recognised soil-management organisation",
+              "jurisdiction": "BE-VLG",
+              "facts": [
+                "Recognition sought or maintained",
+                "Distinct role from construction contractor"
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Fourteen distinct conditions plus proof provisions.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e10",
+              "e17",
+              "p-063c3a200428a00c97dc32d5",
+              "p-15e4d207450cb8abac0a457b"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No complete semantic comparison of the corpus or all overlapping records was completed.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e10",
+              "e17",
+              "p-063c3a200428a00c97dc32d5",
+              "p-15e4d207450cb8abac0a457b"
+            ],
+            "missingSources": []
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Cannot determine recognition from the three stated conditions; the limitation correctly warns of incompleteness.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e10",
+              "e17",
+              "p-063c3a200428a00c97dc32d5",
+              "p-15e4d207450cb8abac0a457b"
+            ],
+            "missingSources": [
+              "Authentic current Gazette version and complete recognition framework including linked Bodemdecreet and organisational requirements."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONDITIONAL",
+            "rationale": "Relevant only if the business actually operates as a recognised soil-management organisation, not merely an earthworks contractor.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e10",
+              "e17",
+              "p-063c3a200428a00c97dc32d5",
+              "p-15e4d207450cb8abac0a457b"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_CONTEXT"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "NON_ATOMIC"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-cee09ec8-61e1-4e14-8fd8-7fd7776e1080",
+        "propositionDigest": "0b963d92dd2bd1a57b9255406472651eb1e73acddbceeb9943ea8f2d1550bd9b",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-vlarebo-2007": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+          "flemish-environment-technical-amending-decree-2026-10-16": "8116c7de8d0bc6f71ce7c1b3c91f00b5ccc51cca805234c4d0710c9b6b66f5fd",
+          "special-act-institutional-reform-1980-08-08": "66234c75f267d54160af07d88269af9e0117eb27b7faa297ea892ad29e1f5ffc"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-20",
+        "reviewerSession": "chatgpt-20261220-1731-a7e4",
+        "resultReference": "docs/legal-knowledge/review/results/lp-6b84c880f70fe54b6aa1eb17-INITIAL_REVIEW-chatgpt-20261220-1731-a7e4.json",
+        "resultSha256": "9cd3dfd947b43515f1760a16272c6e694f48ab43035f7d70689abd71654ecc9b",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "The three materials match Article 138, but complete statutory context and qualifying agreements are not verified.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-6f5f2f80d05cd0e2005b106f",
+              "p-045fe57661a60ca50b4c3485",
+              "p-1dcc6a7498e57c4cd9aaf0db"
+            ],
+            "missingSources": [
+              "Bodemdecreet arts. 97-98 and full Article 129(5) source; authentic current versions and amendment chain."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Material cross-references or complete temporal/actor context remain open. Annual approved programme and application context must accompany the checklist.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-6f5f2f80d05cd0e2005b106f",
+              "p-045fe57661a60ca50b4c3485",
+              "p-1dcc6a7498e57c4cd9aaf0db"
+            ],
+            "missingSources": [
+              "Bodemdecreet arts. 97-98 and full Article 129(5) source; authentic current versions and amendment chain."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Cited archived legislative passages were read for the stated findings; complete authentic source and omitted context are not verified.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-6f5f2f80d05cd0e2005b106f",
+              "p-045fe57661a60ca50b4c3485",
+              "p-1dcc6a7498e57c4cd9aaf0db"
+            ],
+            "missingSources": [
+              "Bodemdecreet arts. 97-98 and full Article 129(5) source; authentic current versions and amendment chain."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Archived version metadata and reviewed provisions do not independently establish the full legal commencement, amendment, transition and current applicability chain.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-6f5f2f80d05cd0e2005b106f",
+              "p-045fe57661a60ca50b4c3485",
+              "p-1dcc6a7498e57c4cd9aaf0db"
+            ],
+            "missingSources": [
+              "Bodemdecreet arts. 97-98 and full Article 129(5) source; authentic current versions and amendment chain."
+            ]
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "The scenario isolates the stated regulated actor and conditional facts; no definitive applicability decision is made.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-6f5f2f80d05cd0e2005b106f",
+              "p-045fe57661a60ca50b4c3485",
+              "p-1dcc6a7498e57c4cd9aaf0db"
+            ],
+            "missingSources": [
+              "Bodemdecreet arts. 97-98 and full Article 129(5) source; authentic current versions and amendment chain."
+            ],
+            "scenario": {
+              "actor": "Recognised soil remediation organisation",
+              "jurisdiction": "BE-VLG",
+              "facts": [
+                "Annual subsidy application",
+                "Approved subsidy programme"
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "UNKNOWN",
+            "rationale": "Three conjunctive supporting documents can be one application completeness criterion; related procedural duties are separate.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-6f5f2f80d05cd0e2005b106f",
+              "p-045fe57661a60ca50b4c3485",
+              "p-1dcc6a7498e57c4cd9aaf0db"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No complete semantic comparison of the corpus or all overlapping records was completed.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-6f5f2f80d05cd0e2005b106f",
+              "p-045fe57661a60ca50b4c3485",
+              "p-1dcc6a7498e57c4cd9aaf0db"
+            ],
+            "missingSources": []
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Annual approved programme and application context must accompany the checklist.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-6f5f2f80d05cd0e2005b106f",
+              "p-045fe57661a60ca50b4c3485",
+              "p-1dcc6a7498e57c4cd9aaf0db"
+            ],
+            "missingSources": [
+              "Bodemdecreet arts. 97-98 and full Article 129(5) source; authentic current versions and amendment chain."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "A recognised remediation organisation's subsidy dossier, not an ordinary construction employer obligation.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-6f5f2f80d05cd0e2005b106f",
+              "p-045fe57661a60ca50b4c3485",
+              "p-1dcc6a7498e57c4cd9aaf0db"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_CONTEXT"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-d136d973-f3f2-4f76-bb7e-0372a781f679",
+        "propositionDigest": "d20f2db58566028397fd52bb8d3920419ca0ebb3f08ab33d7ec0714a430e8f53",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-vlarebo-2007": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+          "flemish-environment-technical-amending-decree-2026-10-16": "8116c7de8d0bc6f71ce7c1b3c91f00b5ccc51cca805234c4d0710c9b6b66f5fd",
+          "special-act-institutional-reform-1980-08-08": "66234c75f267d54160af07d88269af9e0117eb27b7faa297ea892ad29e1f5ffc"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-20",
+        "reviewerSession": "chatgpt-20261220-1731-a7e4",
+        "resultReference": "docs/legal-knowledge/review/results/lp-6b84c880f70fe54b6aa1eb17-INITIAL_REVIEW-chatgpt-20261220-1731-a7e4.json",
+        "resultSha256": "9cd3dfd947b43515f1760a16272c6e694f48ab43035f7d70689abd71654ecc9b",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "Formula and tariff basis are accurately described, but the scope trigger is omitted.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-91fca202adce2e4604458146",
+              "p-cee1ee24391133d50df32770"
+            ],
+            "missingSources": [
+              "Full Article 19 and relevant applicable tariff provisions, Gazette and later amendment verification."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Material cross-references or complete temporal/actor context remain open. The rule needs admissibility and specific-information scope.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-91fca202adce2e4604458146",
+              "p-cee1ee24391133d50df32770"
+            ],
+            "missingSources": [
+              "Full Article 19 and relevant applicable tariff provisions, Gazette and later amendment verification."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Cited archived legislative passages were read for the stated findings; complete authentic source and omitted context are not verified.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-91fca202adce2e4604458146",
+              "p-cee1ee24391133d50df32770"
+            ],
+            "missingSources": [
+              "Full Article 19 and relevant applicable tariff provisions, Gazette and later amendment verification."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Archived version metadata and reviewed provisions do not independently establish the full legal commencement, amendment, transition and current applicability chain.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-91fca202adce2e4604458146",
+              "p-cee1ee24391133d50df32770"
+            ],
+            "missingSources": [
+              "Full Article 19 and relevant applicable tariff provisions, Gazette and later amendment verification."
+            ]
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "The scenario isolates the stated regulated actor and conditional facts; no definitive applicability decision is made.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-91fca202adce2e4604458146",
+              "p-cee1ee24391133d50df32770"
+            ],
+            "missingSources": [
+              "Full Article 19 and relevant applicable tariff provisions, Gazette and later amendment verification."
+            ],
+            "scenario": {
+              "actor": "OVAM",
+              "jurisdiction": "BE-VLG",
+              "facts": [
+                "Specific information request within Article 19",
+                "Admissibility assessed"
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Fee calculation and disclosure obligations have different triggering events.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-91fca202adce2e4604458146",
+              "p-cee1ee24391133d50df32770"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No complete semantic comparison of the corpus or all overlapping records was completed.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-91fca202adce2e4604458146",
+              "p-cee1ee24391133d50df32770"
+            ],
+            "missingSources": []
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The rule needs admissibility and specific-information scope.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-91fca202adce2e4604458146",
+              "p-cee1ee24391133d50df32770"
+            ],
+            "missingSources": [
+              "Full Article 19 and relevant applicable tariff provisions, Gazette and later amendment verification."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "INDIRECT",
+            "rationale": "Potential cost context for a construction business requesting bespoke soil information; the statutory calculation duty is OVAM's.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-91fca202adce2e4604458146",
+              "p-cee1ee24391133d50df32770"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "INCORRECT_SCOPE"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "NON_ATOMIC"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-d178f918-fccf-41f8-b810-e4eb10b6af38",
+        "propositionDigest": "c66961aa4c59daf6585849b312cb4c200ce7186d28b83c52201c12c843dfe89c",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-vlarebo-2007": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+          "flemish-environment-technical-amending-decree-2026-10-16": "8116c7de8d0bc6f71ce7c1b3c91f00b5ccc51cca805234c4d0710c9b6b66f5fd",
+          "special-act-institutional-reform-1980-08-08": "66234c75f267d54160af07d88269af9e0117eb27b7faa297ea892ad29e1f5ffc"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-20",
+        "reviewerSession": "chatgpt-20261220-1731-a7e4",
+        "resultReference": "docs/legal-knowledge/review/results/lp-6b84c880f70fe54b6aa1eb17-INITIAL_REVIEW-chatgpt-20261220-1731-a7e4.json",
+        "resultSha256": "9cd3dfd947b43515f1760a16272c6e694f48ab43035f7d70689abd71654ecc9b",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "General ceiling matches Article 134 but omits an express exception.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-81d62e577ed243d5f0959153",
+              "p-045fe57661a60ca50b4c3485",
+              "p-d3cd5f72d03d7763127461e4"
+            ],
+            "missingSources": [
+              "Actual Bodemdecreet arts. 97-98 and authentic commencement/amendment chain; underlying eligibility and financing scope."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Material cross-references or complete temporal/actor context remain open. The absolute-looking ceiling is not valid for the recognition-year start-up subsidy.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-81d62e577ed243d5f0959153",
+              "p-045fe57661a60ca50b4c3485",
+              "p-d3cd5f72d03d7763127461e4"
+            ],
+            "missingSources": [
+              "Actual Bodemdecreet arts. 97-98 and authentic commencement/amendment chain; underlying eligibility and financing scope."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Cited archived legislative passages were read for the stated findings; complete authentic source and omitted context are not verified.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-81d62e577ed243d5f0959153",
+              "p-045fe57661a60ca50b4c3485",
+              "p-d3cd5f72d03d7763127461e4"
+            ],
+            "missingSources": [
+              "Actual Bodemdecreet arts. 97-98 and authentic commencement/amendment chain; underlying eligibility and financing scope."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Archived version metadata and reviewed provisions do not independently establish the full legal commencement, amendment, transition and current applicability chain.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-81d62e577ed243d5f0959153",
+              "p-045fe57661a60ca50b4c3485",
+              "p-d3cd5f72d03d7763127461e4"
+            ],
+            "missingSources": [
+              "Actual Bodemdecreet arts. 97-98 and authentic commencement/amendment chain; underlying eligibility and financing scope."
+            ]
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "The scenario isolates the stated regulated actor and conditional facts; no definitive applicability decision is made.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-81d62e577ed243d5f0959153",
+              "p-045fe57661a60ca50b4c3485",
+              "p-d3cd5f72d03d7763127461e4"
+            ],
+            "missingSources": [
+              "Actual Bodemdecreet arts. 97-98 and authentic commencement/amendment chain; underlying eligibility and financing scope."
+            ],
+            "scenario": {
+              "actor": "Recognised remediation organisation",
+              "jurisdiction": "BE-VLG",
+              "facts": [
+                "Subsidy under Bodemdecreet Article 98",
+                "Recognition year versus subsequent years"
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "UNKNOWN",
+            "rationale": "The ceiling is one financial test; the exception and deduction require explicit linked rule handling.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-81d62e577ed243d5f0959153",
+              "p-045fe57661a60ca50b4c3485",
+              "p-d3cd5f72d03d7763127461e4"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No complete semantic comparison of the corpus or all overlapping records was completed.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-81d62e577ed243d5f0959153",
+              "p-045fe57661a60ca50b4c3485",
+              "p-d3cd5f72d03d7763127461e4"
+            ],
+            "missingSources": []
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The absolute-looking ceiling is not valid for the recognition-year start-up subsidy.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-81d62e577ed243d5f0959153",
+              "p-045fe57661a60ca50b4c3485",
+              "p-d3cd5f72d03d7763127461e4"
+            ],
+            "missingSources": [
+              "Actual Bodemdecreet arts. 97-98 and authentic commencement/amendment chain; underlying eligibility and financing scope."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Relevant to specialised recognised remediation organisations, not general construction businesses.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-81d62e577ed243d5f0959153",
+              "p-045fe57661a60ca50b4c3485",
+              "p-d3cd5f72d03d7763127461e4"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_EXCEPTION"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-dc60ac27-6716-4fae-a0a0-56a4bf749f45",
+        "propositionDigest": "7bced2a07bf6ecabb77c267dd92bf273abef5b0f473b82029b187f0e7b12f4f0",
+        "digestVersion": "2",
+        "dependencyDigests": {
+          "lk-3b97731e-7026-40a6-a1c5-6492fec690fe": "6d0a655178e2a8690a6b57a26f2bf366e45353c93632fab4fff6de02d06a477f"
+        },
+        "sourceDigests": {
+          "flemish-vlarebo-2007": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+          "flemish-environment-technical-amending-decree-2026-10-16": "8116c7de8d0bc6f71ce7c1b3c91f00b5ccc51cca805234c4d0710c9b6b66f5fd",
+          "special-act-institutional-reform-1980-08-08": "66234c75f267d54160af07d88269af9e0117eb27b7faa297ea892ad29e1f5ffc"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-20",
+        "reviewerSession": "chatgpt-20261220-1731-a7e4",
+        "resultReference": "docs/legal-knowledge/review/results/lp-6b84c880f70fe54b6aa1eb17-INITIAL_REVIEW-chatgpt-20261220-1731-a7e4.json",
+        "resultSha256": "9cd3dfd947b43515f1760a16272c6e694f48ab43035f7d70689abd71654ecc9b",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "Core contractor declaration duty and mass distinction are text-supported; no-transport scenario remains unverified.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "p-8aa9def2dcd80669b66cd5f3",
+              "p-295fd8943f03fcd11670796f",
+              "p-48c01337e07fd6fc22e13b6d",
+              "p-25f01f101b82cc522e5f68f3",
+              "p-2d72bfa64d923795dc21819e",
+              "p-f80ce151c8ea2359416d4352"
+            ],
+            "missingSources": [
+              "Authentic Gazette amendment chain, complete Article 173 dependency context, and on-site/no-transport interpretation; no full corpus duplicate analysis."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Material cross-references or complete temporal/actor context remain open. Article 173 contains four exceptions plus the mixed-origin aggregation override, and on-site scope needs resolution.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "p-8aa9def2dcd80669b66cd5f3",
+              "p-295fd8943f03fcd11670796f",
+              "p-48c01337e07fd6fc22e13b6d",
+              "p-25f01f101b82cc522e5f68f3",
+              "p-2d72bfa64d923795dc21819e",
+              "p-f80ce151c8ea2359416d4352"
+            ],
+            "missingSources": [
+              "Authentic Gazette amendment chain, complete Article 173 dependency context, and on-site/no-transport interpretation; no full corpus duplicate analysis."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Cited archived legislative passages were read for the stated findings; complete authentic source and omitted context are not verified.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "p-8aa9def2dcd80669b66cd5f3",
+              "p-295fd8943f03fcd11670796f",
+              "p-48c01337e07fd6fc22e13b6d",
+              "p-25f01f101b82cc522e5f68f3",
+              "p-2d72bfa64d923795dc21819e",
+              "p-f80ce151c8ea2359416d4352"
+            ],
+            "missingSources": [
+              "Authentic Gazette amendment chain, complete Article 173 dependency context, and on-site/no-transport interpretation; no full corpus duplicate analysis."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Archived version metadata and reviewed provisions do not independently establish the full legal commencement, amendment, transition and current applicability chain.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "p-8aa9def2dcd80669b66cd5f3",
+              "p-295fd8943f03fcd11670796f",
+              "p-48c01337e07fd6fc22e13b6d",
+              "p-25f01f101b82cc522e5f68f3",
+              "p-2d72bfa64d923795dc21819e",
+              "p-f80ce151c8ea2359416d4352"
+            ],
+            "missingSources": [
+              "Authentic Gazette amendment chain, complete Article 173 dependency context, and on-site/no-transport interpretation; no full corpus duplicate analysis."
+            ]
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "The scenario isolates the stated regulated actor and conditional facts; no definitive applicability decision is made.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "p-8aa9def2dcd80669b66cd5f3",
+              "p-295fd8943f03fcd11670796f",
+              "p-48c01337e07fd6fc22e13b6d",
+              "p-25f01f101b82cc522e5f68f3",
+              "p-2d72bfa64d923795dc21819e",
+              "p-f80ce151c8ea2359416d4352"
+            ],
+            "missingSources": [
+              "Authentic Gazette amendment chain, complete Article 173 dependency context, and on-site/no-transport interpretation; no full corpus duplicate analysis."
+            ],
+            "scenario": {
+              "actor": "Works contractor in Flanders",
+              "jurisdiction": "BE-VLG",
+              "facts": [
+                "Works within Article 159",
+                "Technical report not mandatory under Article 173",
+                "Transport reporting and declaration are distinct"
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "UNKNOWN",
+            "rationale": "Declaration is a distinct action from reporting; corpus uniqueness and complete dependent scope not verified.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "p-8aa9def2dcd80669b66cd5f3",
+              "p-295fd8943f03fcd11670796f",
+              "p-48c01337e07fd6fc22e13b6d",
+              "p-25f01f101b82cc522e5f68f3",
+              "p-2d72bfa64d923795dc21819e",
+              "p-f80ce151c8ea2359416d4352"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No complete semantic comparison of the corpus or all overlapping records was completed.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "p-8aa9def2dcd80669b66cd5f3",
+              "p-295fd8943f03fcd11670796f",
+              "p-48c01337e07fd6fc22e13b6d",
+              "p-25f01f101b82cc522e5f68f3",
+              "p-2d72bfa64d923795dc21819e",
+              "p-f80ce151c8ea2359416d4352"
+            ],
+            "missingSources": []
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Article 173 contains four exceptions plus the mixed-origin aggregation override, and on-site scope needs resolution.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "p-8aa9def2dcd80669b66cd5f3",
+              "p-295fd8943f03fcd11670796f",
+              "p-48c01337e07fd6fc22e13b6d",
+              "p-25f01f101b82cc522e5f68f3",
+              "p-2d72bfa64d923795dc21819e",
+              "p-f80ce151c8ea2359416d4352"
+            ],
+            "missingSources": [
+              "Authentic Gazette amendment chain, complete Article 173 dependency context, and on-site/no-transport interpretation; no full corpus duplicate analysis."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "DIRECT",
+            "rationale": "Directly relevant to contractor evidence collection and soil-material traceability; not an automated legal determination.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "p-8aa9def2dcd80669b66cd5f3",
+              "p-295fd8943f03fcd11670796f",
+              "p-48c01337e07fd6fc22e13b6d",
+              "p-25f01f101b82cc522e5f68f3",
+              "p-2d72bfa64d923795dc21819e",
+              "p-f80ce151c8ea2359416d4352"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_CONTEXT"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-e15163c6-e1d7-4360-97e0-5d3f26a9aab5",
+        "propositionDigest": "98e04909491e8eb802568bd440def010eddf9d478c01657fb908436d36f17e27",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-vlarebo-2007": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+          "flemish-environment-technical-amending-decree-2026-10-16": "8116c7de8d0bc6f71ce7c1b3c91f00b5ccc51cca805234c4d0710c9b6b66f5fd",
+          "special-act-institutional-reform-1980-08-08": "66234c75f267d54160af07d88269af9e0117eb27b7faa297ea892ad29e1f5ffc"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-20",
+        "reviewerSession": "chatgpt-20261220-1731-a7e4",
+        "resultReference": "docs/legal-knowledge/review/results/lp-6b84c880f70fe54b6aa1eb17-INITIAL_REVIEW-chatgpt-20261220-1731-a7e4.json",
+        "resultSha256": "9cd3dfd947b43515f1760a16272c6e694f48ab43035f7d70689abd71654ecc9b",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "Article 83 supports the stated administrative deadline; referenced permit classification and authorities are unresolved.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "p-d4d76ff88a70c20acd83373a",
+              "p-4fc2bfc4af2f7289ea659fb3"
+            ],
+            "missingSources": [
+              "Environmental Permit Decree Article 6 and implementing decree Article 37, current versions and transition rules."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Material cross-references or complete temporal/actor context remain open. Permit classification and authority list are essential inputs.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "p-d4d76ff88a70c20acd83373a",
+              "p-4fc2bfc4af2f7289ea659fb3"
+            ],
+            "missingSources": [
+              "Environmental Permit Decree Article 6 and implementing decree Article 37, current versions and transition rules."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Cited archived legislative passages were read for the stated findings; complete authentic source and omitted context are not verified.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "p-d4d76ff88a70c20acd83373a",
+              "p-4fc2bfc4af2f7289ea659fb3"
+            ],
+            "missingSources": [
+              "Environmental Permit Decree Article 6 and implementing decree Article 37, current versions and transition rules."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Archived version metadata and reviewed provisions do not independently establish the full legal commencement, amendment, transition and current applicability chain.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "p-d4d76ff88a70c20acd83373a",
+              "p-4fc2bfc4af2f7289ea659fb3"
+            ],
+            "missingSources": [
+              "Environmental Permit Decree Article 6 and implementing decree Article 37, current versions and transition rules."
+            ]
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "The scenario isolates the stated regulated actor and conditional facts; no definitive applicability decision is made.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "p-d4d76ff88a70c20acd83373a",
+              "p-4fc2bfc4af2f7289ea659fb3"
+            ],
+            "missingSources": [
+              "Environmental Permit Decree Article 6 and implementing decree Article 37, current versions and transition rules."
+            ],
+            "scenario": {
+              "actor": "OVAM",
+              "jurisdiction": "BE-VLG",
+              "facts": [
+                "Admissible and complete remediation project",
+                "Classified installation requiring environmental permit"
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "UNKNOWN",
+            "rationale": "One referral event with multiple recipients; applicability of each recipient needs external context.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "p-d4d76ff88a70c20acd83373a",
+              "p-4fc2bfc4af2f7289ea659fb3"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No complete semantic comparison of the corpus or all overlapping records was completed.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "p-d4d76ff88a70c20acd83373a",
+              "p-4fc2bfc4af2f7289ea659fb3"
+            ],
+            "missingSources": []
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Permit classification and authority list are essential inputs.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "p-d4d76ff88a70c20acd83373a",
+              "p-4fc2bfc4af2f7289ea659fb3"
+            ],
+            "missingSources": [
+              "Environmental Permit Decree Article 6 and implementing decree Article 37, current versions and transition rules."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "INDIRECT",
+            "rationale": "Administrative timing may affect remediation project planning; the legal duty is OVAM's.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "p-d4d76ff88a70c20acd83373a",
+              "p-4fc2bfc4af2f7289ea659fb3"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_CONTEXT"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-e6d5c068-3106-4719-9568-c5644b2c97ae",
+        "propositionDigest": "7edbd7fa0355bc893c14ad454f2e9d12aa2514bb325bcd1430734c7ed7977235",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-vlarebo-2007": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+          "flemish-environment-technical-amending-decree-2026-10-16": "8116c7de8d0bc6f71ce7c1b3c91f00b5ccc51cca805234c4d0710c9b6b66f5fd",
+          "special-act-institutional-reform-1980-08-08": "66234c75f267d54160af07d88269af9e0117eb27b7faa297ea892ad29e1f5ffc"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-20",
+        "reviewerSession": "chatgpt-20261220-1731-a7e4",
+        "resultReference": "docs/legal-knowledge/review/results/lp-6b84c880f70fe54b6aa1eb17-INITIAL_REVIEW-chatgpt-20261220-1731-a7e4.json",
+        "resultSha256": "9cd3dfd947b43515f1760a16272c6e694f48ab43035f7d70689abd71654ecc9b",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "Dates are supported but the actor mapping and distinct application types are incomplete.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "p-1dcc6a7498e57c4cd9aaf0db",
+              "p-045fe57661a60ca50b4c3485"
+            ],
+            "missingSources": [
+              "Complete Bodemdecreet subsidy context and authentic amendment chain; distinct start-up recognition procedure."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Material cross-references or complete temporal/actor context remain open. Start-up earliest date and repeated 30-day acknowledgement are not represented.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "p-1dcc6a7498e57c4cd9aaf0db",
+              "p-045fe57661a60ca50b4c3485"
+            ],
+            "missingSources": [
+              "Complete Bodemdecreet subsidy context and authentic amendment chain; distinct start-up recognition procedure."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Cited archived legislative passages were read for the stated findings; complete authentic source and omitted context are not verified.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "p-1dcc6a7498e57c4cd9aaf0db",
+              "p-045fe57661a60ca50b4c3485"
+            ],
+            "missingSources": [
+              "Complete Bodemdecreet subsidy context and authentic amendment chain; distinct start-up recognition procedure."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Archived version metadata and reviewed provisions do not independently establish the full legal commencement, amendment, transition and current applicability chain.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "p-1dcc6a7498e57c4cd9aaf0db",
+              "p-045fe57661a60ca50b4c3485"
+            ],
+            "missingSources": [
+              "Complete Bodemdecreet subsidy context and authentic amendment chain; distinct start-up recognition procedure."
+            ]
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "The scenario isolates the stated regulated actor and conditional facts; no definitive applicability decision is made.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "p-1dcc6a7498e57c4cd9aaf0db",
+              "p-045fe57661a60ca50b4c3485"
+            ],
+            "missingSources": [
+              "Complete Bodemdecreet subsidy context and authentic amendment chain; distinct start-up recognition procedure."
+            ],
+            "scenario": {
+              "actor": "Recognised remediation organisation, minister and Flemish Government",
+              "jurisdiction": "BE-VLG",
+              "facts": [
+                "Annual approved programme",
+                "Application or revised application received"
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Independent applicant, minister and Government deadlines.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "p-1dcc6a7498e57c4cd9aaf0db",
+              "p-045fe57661a60ca50b4c3485"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No complete semantic comparison of the corpus or all overlapping records was completed.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "p-1dcc6a7498e57c4cd9aaf0db",
+              "p-045fe57661a60ca50b4c3485"
+            ],
+            "missingSources": []
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Start-up earliest date and repeated 30-day acknowledgement are not represented.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "p-1dcc6a7498e57c4cd9aaf0db",
+              "p-045fe57661a60ca50b4c3485"
+            ],
+            "missingSources": [
+              "Complete Bodemdecreet subsidy context and authentic amendment chain; distinct start-up recognition procedure."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Specialised subsidy administration, no general construction obligation.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "p-1dcc6a7498e57c4cd9aaf0db",
+              "p-045fe57661a60ca50b4c3485"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "INCORRECT_ACTOR"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "NON_ATOMIC"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-ed9ceb21-0f25-4bb1-880d-7f37a187ca64",
+        "propositionDigest": "c502f6a2c79129ed0f4545f3e7e9b062213d6a68b5da2f7d21dbe3d185e24df9",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-vlarebo-2007": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+          "flemish-environment-technical-amending-decree-2026-10-16": "8116c7de8d0bc6f71ce7c1b3c91f00b5ccc51cca805234c4d0710c9b6b66f5fd",
+          "special-act-institutional-reform-1980-08-08": "66234c75f267d54160af07d88269af9e0117eb27b7faa297ea892ad29e1f5ffc"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-20",
+        "reviewerSession": "chatgpt-20261220-1731-a7e4",
+        "resultReference": "docs/legal-knowledge/review/results/lp-6b84c880f70fe54b6aa1eb17-INITIAL_REVIEW-chatgpt-20261220-1731-a7e4.json",
+        "resultSha256": "9cd3dfd947b43515f1760a16272c6e694f48ab43035f7d70689abd71654ecc9b",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "New Article 140 paragraphs match amending Article 25; substantive reserve limit and complete commencement context remain open.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "p-529dfc6fc5716972f44ea88e",
+              "p-77372ba574e2e1a8ece0ed56",
+              "p-e41b3aeca2665c86f0063618",
+              "p-1fa46494327cc1183e91413e",
+              "p-1c39761fa44d1b10bf4d56bf"
+            ],
+            "missingSources": [
+              "Authentic complete Gazette instrument including arts. 68-70, reserve ceiling basis and complete Article 129(6) proof context."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Material cross-references or complete temporal/actor context remain open. Deferral requires a decision and proof; underlying maximum cannot be inferred.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "p-529dfc6fc5716972f44ea88e",
+              "p-77372ba574e2e1a8ece0ed56",
+              "p-e41b3aeca2665c86f0063618",
+              "p-1fa46494327cc1183e91413e",
+              "p-1c39761fa44d1b10bf4d56bf"
+            ],
+            "missingSources": [
+              "Authentic complete Gazette instrument including arts. 68-70, reserve ceiling basis and complete Article 129(6) proof context."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Cited archived legislative passages were read for the stated findings; complete authentic source and omitted context are not verified.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "p-529dfc6fc5716972f44ea88e",
+              "p-77372ba574e2e1a8ece0ed56",
+              "p-e41b3aeca2665c86f0063618",
+              "p-1fa46494327cc1183e91413e",
+              "p-1c39761fa44d1b10bf4d56bf"
+            ],
+            "missingSources": [
+              "Authentic complete Gazette instrument including arts. 68-70, reserve ceiling basis and complete Article 129(6) proof context."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Archived version metadata and reviewed provisions do not independently establish the full legal commencement, amendment, transition and current applicability chain.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "p-529dfc6fc5716972f44ea88e",
+              "p-77372ba574e2e1a8ece0ed56",
+              "p-e41b3aeca2665c86f0063618",
+              "p-1fa46494327cc1183e91413e",
+              "p-1c39761fa44d1b10bf4d56bf"
+            ],
+            "missingSources": [
+              "Authentic complete Gazette instrument including arts. 68-70, reserve ceiling basis and complete Article 129(6) proof context."
+            ]
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "The scenario isolates the stated regulated actor and conditional facts; no definitive applicability decision is made.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "p-529dfc6fc5716972f44ea88e",
+              "p-77372ba574e2e1a8ece0ed56",
+              "p-e41b3aeca2665c86f0063618",
+              "p-1fa46494327cc1183e91413e",
+              "p-1c39761fa44d1b10bf4d56bf"
+            ],
+            "missingSources": [
+              "Authentic complete Gazette instrument including arts. 68-70, reserve ceiling basis and complete Article 129(6) proof context."
+            ],
+            "scenario": {
+              "actor": "Flemish Government and recognised remediation organisation",
+              "jurisdiction": "BE-VLG",
+              "facts": [
+                "Subsidy payable",
+                "Decision to defer",
+                "Cumulative reserves below applicable maximum and audited proof"
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Default payment deadline, discretionary deferral and organisation proof have distinct actor/condition structures.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "p-529dfc6fc5716972f44ea88e",
+              "p-77372ba574e2e1a8ece0ed56",
+              "p-e41b3aeca2665c86f0063618",
+              "p-1fa46494327cc1183e91413e",
+              "p-1c39761fa44d1b10bf4d56bf"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No complete semantic comparison of the corpus or all overlapping records was completed.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "p-529dfc6fc5716972f44ea88e",
+              "p-77372ba574e2e1a8ece0ed56",
+              "p-e41b3aeca2665c86f0063618",
+              "p-1fa46494327cc1183e91413e",
+              "p-1c39761fa44d1b10bf4d56bf"
+            ],
+            "missingSources": []
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Deferral requires a decision and proof; underlying maximum cannot be inferred.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "p-529dfc6fc5716972f44ea88e",
+              "p-77372ba574e2e1a8ece0ed56",
+              "p-e41b3aeca2665c86f0063618",
+              "p-1fa46494327cc1183e91413e",
+              "p-1c39761fa44d1b10bf4d56bf"
+            ],
+            "missingSources": [
+              "Authentic complete Gazette instrument including arts. 68-70, reserve ceiling basis and complete Article 129(6) proof context."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Only specialised remediation subsidy administration; no ordinary construction business obligation.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "p-529dfc6fc5716972f44ea88e",
+              "p-77372ba574e2e1a8ece0ed56",
+              "p-e41b3aeca2665c86f0063618",
+              "p-1fa46494327cc1183e91413e",
+              "p-1c39761fa44d1b10bf4d56bf"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_CONTEXT"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "INSUFFICIENT_EVIDENCE"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-f5dd9441-ad12-4822-bb2e-a4a05cc4610c",
+        "propositionDigest": "b458db2fdcfa23f3d3d8bd7fef2df33149f7ac2629191a7aad44ce0bf89e226d",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-vlarebo-2007": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+          "flemish-environment-technical-amending-decree-2026-10-16": "8116c7de8d0bc6f71ce7c1b3c91f00b5ccc51cca805234c4d0710c9b6b66f5fd",
+          "special-act-institutional-reform-1980-08-08": "66234c75f267d54160af07d88269af9e0117eb27b7faa297ea892ad29e1f5ffc"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-20",
+        "reviewerSession": "chatgpt-20261220-1731-a7e4",
+        "resultReference": "docs/legal-knowledge/review/results/lp-6b84c880f70fe54b6aa1eb17-INITIAL_REVIEW-chatgpt-20261220-1731-a7e4.json",
+        "resultSha256": "9cd3dfd947b43515f1760a16272c6e694f48ab43035f7d70689abd71654ecc9b",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "Accurate as historical wording; not the current procedure shown by the archived replacement.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "p-d3cd5f72d03d7763127461e4",
+              "p-045fe57661a60ca50b4c3485",
+              "p-e41b3aeca2665c86f0063618"
+            ],
+            "missingSources": [
+              "Full authentic amending provision and commencement verification; successor digest and all its legal dependencies not independently reviewed."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Material cross-references or complete temporal/actor context remain open. Start-up subsidy option and three-year deduction are in the cited text but not operative fields.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "p-d3cd5f72d03d7763127461e4",
+              "p-045fe57661a60ca50b4c3485",
+              "p-e41b3aeca2665c86f0063618"
+            ],
+            "missingSources": [
+              "Full authentic amending provision and commencement verification; successor digest and all its legal dependencies not independently reviewed."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Cited archived legislative passages were read for the stated findings; complete authentic source and omitted context are not verified.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "p-d3cd5f72d03d7763127461e4",
+              "p-045fe57661a60ca50b4c3485",
+              "p-e41b3aeca2665c86f0063618"
+            ],
+            "missingSources": [
+              "Full authentic amending provision and commencement verification; successor digest and all its legal dependencies not independently reviewed."
+            ]
+          },
+          "legalForce": {
+            "value": "EXPIRED",
+            "rationale": "Archived cited version explicitly ends 5 December 2026; later version begins 6 December. This classifies the cited version, not repeal of Article 135 itself.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "p-d3cd5f72d03d7763127461e4",
+              "p-045fe57661a60ca50b4c3485",
+              "p-e41b3aeca2665c86f0063618"
+            ],
+            "missingSources": []
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "The scenario isolates the stated regulated actor and conditional facts; no definitive applicability decision is made.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "p-d3cd5f72d03d7763127461e4",
+              "p-045fe57661a60ca50b4c3485",
+              "p-e41b3aeca2665c86f0063618"
+            ],
+            "missingSources": [
+              "Full authentic amending provision and commencement verification; successor digest and all its legal dependencies not independently reviewed."
+            ],
+            "scenario": {
+              "actor": "Recognised remediation organisation",
+              "jurisdiction": "BE-VLG",
+              "facts": [
+                "Historical 2025-01-23 to 2026-12-05 publisher version",
+                "Subsidy programme approval and annual application"
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Five-year programme and annual application are different obligations.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "p-d3cd5f72d03d7763127461e4",
+              "p-045fe57661a60ca50b4c3485",
+              "p-e41b3aeca2665c86f0063618"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No complete semantic comparison of the corpus or all overlapping records was completed.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "p-d3cd5f72d03d7763127461e4",
+              "p-045fe57661a60ca50b4c3485",
+              "p-e41b3aeca2665c86f0063618"
+            ],
+            "missingSources": []
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Start-up subsidy option and three-year deduction are in the cited text but not operative fields.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "p-d3cd5f72d03d7763127461e4",
+              "p-045fe57661a60ca50b4c3485",
+              "p-e41b3aeca2665c86f0063618"
+            ],
+            "missingSources": [
+              "Full authentic amending provision and commencement verification; successor digest and all its legal dependencies not independently reviewed."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Historical specialised subsidy process, no general construction obligation.",
+            "reviewedScope": "Claimed exact proposition and specifically read archived legislative passages; complete current legislative history and every omitted context passage not established.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "p-d3cd5f72d03d7763127461e4",
+              "p-045fe57661a60ca50b4c3485",
+              "p-e41b3aeca2665c86f0063618"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "OUTDATED_LEGISLATION"
+          }
+        ]
+      }
+    ]
+  },
+  "baseCommit": "6e7eb119c4a9a06009b28eb0cc5fe7e505185c35",
+  "createdAt": "2026-12-20T20:29:17Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
