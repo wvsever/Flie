@@ -600,6 +600,12 @@ class Executor:
                     continue
                 for pack in data.get("packages", [data]) + data.get("recheckPackages", []):
                     if pack.get("packageId") == package_id:
+                        # Old immutable ten-member rejected-inclusive queues predate
+                        # the allocation marker. Preserve their package IDs, but
+                        # never bypass the current exclusive claim policy.
+                        if (name == "queue.json" and earlier.get("operation") == "queue.build"
+                                and lr7c_queue(data)):
+                            return dict(pack, exclusiveLR7C=True)
                         return pack
             raise Refusal("NOT_FOUND", "PACKAGE_NOT_FOUND", f"{package_id} is not in the files of {p['queueRequestId']}")
         built = queue.build_queue(self.snapshot(True), "all", 20, 25, protocol.CURRENT_PROTOCOL_VERSION)
@@ -632,6 +638,8 @@ class Executor:
             return None
         view = {k: claim.get(k) for k in ("packageId", "session", "role", "state", "fence", "expiresAt",
                                           "attempt", "members")}
+        if claim.get("exclusiveLR7C"):
+            view["exclusiveLR7C"] = True
         if "adversarialBinding" in claim:
             view["adversarialBinding"] = claim["adversarialBinding"]
         if "reconciliationTargetDigests" in claim:
@@ -669,18 +677,128 @@ class Executor:
 
 # ---- operations: queue and packages -------------------------------------------------------------------------------
 
+def lr7c_queue(data):
+    """The existing agent contract: rejected-inclusive packages capped at ten.
+    Other ordinary queues retain intentional overlapping independent reviews.
+    """
+    maximum = data.get("maxSize")
+    return (data.get("includeRejected") is True and type(maximum) is int
+            and 1 <= maximum <= 10)
+
+
+def staged_lr7c_coverage(ex, snap, wanted):
+    """Scheduling suppression only, never legal approval or temporal validity.
+
+    Count complete same-day REASSESSMENT sidecars bound to accepted immutable
+    receipts. Revalidate exact source/dependency/assessment bindings against
+    pinned main, including already-published retained submissions. Unknown
+    dimensions count as explicitly assessed, not as legally qualified.
+    """
+    if not wanted:
+        return set()
+    from . import quality
+    covered = set()
+    staged = ex.staged_results()
+    # Read expensive assessment inputs only if a candidate intersects the scope.
+    candidates = []
+    for name, result in staged:
+        if result.get("phase") not in REVIEW_PHASES or result.get("blocked"):
+            continue
+        if result.get("reviewPurpose") == "ADVERSARIAL":
+            continue
+        hits = {i["propositionId"] for i in result["items"]
+                if i["propositionId"] in wanted
+                and i["inputSha256"] == snap["records"][i["propositionId"]]["digest"]}
+        if hits:
+            candidates.append((name, result, hits))
+    if not candidates:
+        return covered
+    writers = protocol.writer_index(results_mod.plain(snap["results"]) + [r for _, r in staged])
+    ctx = None
+    today = ex.now().date().isoformat()
+    for name, result, hits in candidates:
+        if not hits - covered:
+            continue
+        try:
+            marker = ex.store.read(f"staged-names/{name}")
+            rid = marker.decode() if marker else ""
+            if not REQUEST_ID.fullmatch(rid):
+                continue
+            receipt = ex.stored_response(rid)
+            meta = (receipt or {}).get("result") or {}
+            if (not receipt or receipt.get("requestId") != rid or receipt.get("status") != "OK"
+                    or receipt.get("operation") != "submit.result"
+                    or meta.get("publicationMode") != "BULK_CANDIDATE"
+                    or meta.get("resultFile") != name or meta.get("phase") != result["phase"]
+                    or meta.get("packageId") != result["packageId"] or type(meta.get("fence")) is not int
+                    or meta.get("reviewerSession") != result["actor"]["sessionId"]
+                    or receipt.get("sessionId") != result["actor"]["sessionId"]
+                    or not meta.get("assessments")):
+                continue
+            if json.loads(repair_bound_file(ex, receipt, f"submissions/{rid}/result.json")) != result:
+                continue
+            for aid in meta["assessments"]:
+                if not isinstance(aid, str) or not re.fullmatch(r"qa-[a-f0-9]{64}", aid):
+                    continue
+                a = json.loads(repair_bound_file(ex, receipt, f"submissions/{rid}/assessments/{aid}.json"))
+                pid = a.get("propositionId")
+                if (pid not in hits - covered or a.get("lifecycleStage") != "REASSESSMENT"
+                        or a.get("asOf") != today or a.get("provenance") != "INDEPENDENT_SEMANTIC"
+                        or a.get("resultReference") != f"{queue.RESULTS}/{name}"
+                        or a.get("propositionDigest") != snap["records"][pid]["digest"]
+                        or set(a.get("dimensions", {})) != set(quality.DIMENSIONS)
+                        or "construction" not in a.get("productRelevance", {})
+                        or quality.assessment_id(a) != aid):
+                    continue
+                if ctx is None:
+                    ctx = ex.assessment_context(snap)
+                schema, domains, policies, passages, main_results, digests, incoming = ctx
+                indexed = {**main_results, f"{queue.RESULTS}/{name}": result}
+                if not quality.validate_assessment(
+                        a, schema, domains, snap["raw"], digests, snap["sources"], indexed, policies, passages,
+                        writers=protocol.indexed_writers(writers, pid, a["propositionDigest"]), incoming=incoming):
+                    covered.add(pid)
+            if wanted <= covered:
+                break
+        except (Refusal, ValueError, KeyError, TypeError, UnicodeError, OSError):
+            # Unreadable/invalid evidence cannot suppress a new reassessment.
+            continue
+    return covered
+
+
 def op_queue_build(ex, request, given):
     p = params(given, optional={"scope": scope, "size": integer(1, 25), "maxSize": integer(1, 25),
                                 "includeRejected": boolean, "prepareFirst": boolean})
-    size, max_size = p.get("size", 20), p.get("maxSize", 25)
+    size = p.get("size", 20)
+    max_size = p.get("maxSize", 10 if p.get("includeRejected") and size <= 10 else 25)
     if size > max_size:
         raise invalid("size must not exceed maxSize")
-    built = queue.build_queue(ex.snapshot(True), p.get("scope", "all"), size, max_size,
+    snap = ex.snapshot(True)
+    built = queue.build_queue(snap, p.get("scope", "all"), size, max_size,
                               protocol.CURRENT_PROTOCOL_VERSION, include_rejected=p.get("includeRejected", False))
+    allocation = None
+    if lr7c_queue(built):
+        wanted = {m["id"] for k in built["packages"] for m in k["members"]}
+        ledger = ex.ledger(request).load()
+        active = {m["id"] for c in ledger["claims"] if ex.live_claim_view(c, ex.now()) is not None
+                  for m in c["members"]} & wanted
+        staged = staged_lr7c_coverage(ex, snap, wanted - active)
+        built = queue.build_queue(snap, p.get("scope", "all"), size, max_size,
+                                  protocol.CURRENT_PROTOCOL_VERSION, include_rejected=True,
+                                  exclude_ids=active | staged)
+        for k in built["packages"]:
+            k["exclusiveLR7C"] = True
+        allocation = {"mode": "EXCLUSIVE_LR7C", "ledgerRevision": ledger["revision"],
+                      "eligibleBeforeAllocation": len(wanted), "activeExcluded": len(active),
+                      "sameDayReassessmentsExcluded": len(staged),
+                      "eligibleAfterAllocation": built["snapshot"]["counts"]["queued"]}
+        built["allocation"] = allocation
     summary = [{"packageId": k["packageId"], "workId": k["workId"], "priority": k["priority"], "size": k["size"],
                 "regulatoryIds": k["regulatoryIds"]} for k in built["packages"]]
     result = {"snapshot": built["snapshot"], "scope": built["scope"], "packages": summary}
     files = {"queue.json": queue.dump(built)}
+    if allocation is not None:
+        result["allocation"] = allocation
     if p.get("prepareFirst"):
         # Preparation is deliberately read-only; a concurrent claim remains possible.
         active = {m["id"] for claim in ex.ledger_factory().load()["claims"]
@@ -996,6 +1114,17 @@ def op_claim(ex, request, given):
                 package.get("findingTargets") != improvement.finding_targets(recheck["items"])):
             raise Refusal("CONFLICT", "REMEDIATION_HANDOFF_CHANGED", "replan the rejected records and finding scope",
                           {"items": recheck["items"]})
+    if package.get("exclusiveLR7C"):
+        if p["role"] != "REVIEWER":
+            raise invalid("exclusive LR7-C queue packages require REVIEWER; use remediation for improvements")
+        # A previously issued queue may be stale even while member digests
+        # are unchanged. Recheck durable coverage before claiming.
+        wanted = {m["id"] for m in package["members"]}
+        covered = staged_lr7c_coverage(ex, ex.snapshot(False), wanted)
+        if covered:
+            raise Refusal("CONFLICT", "LR7C_ALREADY_REASSESSED",
+                          "rediscover work: package contains accepted same-day reassessments",
+                          {"propositionIds": sorted(covered)})
     from . import quality
     evidence_blockers = quality.package_binding_blockers(ex.root, package["members"])
     base = ex.member_base_commit() if ordinary else ex.snapshot(False)["baseCommit"]
