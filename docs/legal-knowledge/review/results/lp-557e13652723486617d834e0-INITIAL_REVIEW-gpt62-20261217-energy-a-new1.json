@@ -1,0 +1,123 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-557e13652723486617d834e0",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "gpt62-20261217-energy-a-new1"
+  },
+  "baseCommit": "ecc749abe004ea6f27e926102a9ff53ab77c1fc2",
+  "startedAt": "2026-12-19T12:41:25Z",
+  "completedAt": "2026-12-19T13:13:53Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    }
+  ],
+  "assigned": [
+    "lk-cb95beb0-e74b-4917-bfb7-d8d53a418926",
+    "lk-f41ed761-a236-4da5-8acb-6e9ccdd69c52"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-cb95beb0-e74b-4917-bfb7-d8d53a418926",
+      "inputSha256": "85772c17bd4fa6b132728a06362dba895a9b734c74d79e3ff4fca2254ff8ac80",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The historical permission ended 31 December 2024, applied only to activities already effectively performed at commencement, preserved article 4.1.8/1 paragraph 2 and depended on absence of a government decision under article 4.1.8/6. It is not a present permission for additional activities.",
+          "evidenceIds": ["e1"],
+          "missingSource": "Historical versions of articles 4.1.8/1 and 4.1.8/6, commencement and government decision history",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Archived wording and deterministic quotation checks do not establish current legal force or application. Historical dates identify the stated historical window, not a verified current validity interval or repeal.",
+          "missingSource": "Authentic publication, provision-specific commencement, amendment, transitional and repeal coverage as of 2026-12-19",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9cf7c27407ac959b449ec1cb",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Historical versions of articles 4.1.8/1 and 4.1.8/6, commencement and government decision history",
+        "Authentic publication, provision-specific commencement, amendment, transitional and repeal coverage as of 2026-12-19"
+      ],
+      "dependencyDigests": {},
+      "notes": "Independent reassessment of archived wording and whole target article. Unverified cross-references, actual implementing provisions and temporal chain are explicit limitations. No PASS or retrieval promotion."
+    },
+    {
+      "propositionId": "lk-f41ed761-a236-4da5-8acb-6e9ccdd69c52",
+      "inputSha256": "f5a401a9e13497f636ac3c96ec57626957ddf580136b67be1fb98f71f6167fd7",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The 2015 free-electricity correction right lapses unless notification occurs within two years after the settlement invoice where allocation should have appeared. The date is invoice-specific, not two years after the supply year. Costs are borne by all customers in derogation from article 6.1.1, and the regulator supervises compliance.",
+          "evidenceIds": ["e1", "e2"],
+          "missingSource": "Historic 2015 entitlement and invoice records, notification proof and article 6.1.1 version",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Archived wording and deterministic quotation checks do not establish current legal force or application. Historical dates identify the stated historical window, not a verified current validity interval or repeal.",
+          "missingSource": "Authentic publication, provision-specific commencement, amendment, transitional and repeal coverage as of 2026-12-19",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3a4205b9c286a75fcfcc540a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Historic 2015 entitlement and invoice records, notification proof and article 6.1.1 version",
+        "Authentic publication, provision-specific commencement, amendment, transitional and repeal coverage as of 2026-12-19"
+      ],
+      "dependencyDigests": {},
+      "notes": "Independent reassessment of archived wording and whole target article. Unverified cross-references, actual implementing provisions and temporal chain are explicit limitations. No PASS or retrieval promotion."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at ecc749abe004ea6f27e926102a9ff53ab77c1fc2",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 12.4
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at ecc749abe004ea6f27e926102a9ff53ab77c1fc2",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.1
+    }
+  ],
+  "notes": "LR7-C second independent semantic review of previously classified P2 energy records; historical applicability and unresolved current force distinguished. No change to proposition or retrieval eligibility."
+}
