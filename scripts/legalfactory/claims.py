@@ -297,6 +297,11 @@ class Ledger:
                     raise ConflictError("history reconciliation overlaps an active claim")
             if any(c.get("exclusiveLR7C") and overlap(c) for c in live):
                 raise ConflictError("overlapping exclusive LR7-C reassessment claim is active")
+            if "preparedPool" in package:
+                if not exclusive_lr7c or role != "REVIEWER":
+                    raise ConflictError("prepared pool requires an exclusive LR7-C REVIEWER package")
+                if any(c["session"] == session for c in live):
+                    raise ConflictError("session already holds a live claim")
             if exclusive_lr7c:
                 if role != "REVIEWER" or not 1 <= len(ids) <= 10 or len(ids) != len(package["members"]):
                     raise ConflictError("exclusive LR7-C requires a REVIEWER package of one to ten distinct propositions")
@@ -353,6 +358,8 @@ class Ledger:
                 claim["adversarialBinding"] = package["adversarialBinding"]
             if exclusive_lr7c:
                 claim["exclusiveLR7C"] = True
+            if "preparedPool" in package:
+                claim["preparedPool"] = package["preparedPool"]
             if exclusive_reconciliation:
                 claim["reconciliationTargetDigests"] = package["reconciliationTargetDigests"]
             if exclusive_recheck:
