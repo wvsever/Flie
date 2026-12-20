@@ -462,6 +462,56 @@ def reconcile(store, heads, pulls, pulls_complete, repository, marker_limit=MARK
                             "Snapshots can change during collection; recheck before any repair."]}
 
 
+def preparation_status(raw, rid, request_sha):
+    """Distinguish a bound pre-dispatch refusal from an invalid receipt."""
+    if raw is None:
+        return "UNANSWERED"
+    receipt = json_object(raw)
+    if (receipt is None or receipt.get("requestId") != rid
+            or receipt.get("requestSha256") != request_sha):
+        return "RECEIPT_BINDING_MISMATCH"
+    status = receipt.get("status")
+    if receipt.get("operation") == "publish.prepare" and status in remote.STATUSES:
+        return status
+    errors = receipt.get("errors")
+    if (receipt.get("operation") is None and status == "INVALID"
+            and isinstance(errors, list) and len(errors) == 1
+            and isinstance(errors[0], dict) and errors[0].get("code") == "REQUEST_BRANCH_NOT_CLEAN"):
+        return "INVALID"
+    return "RECEIPT_BINDING_MISMATCH"
+
+
+def input_digest_diagnostic(result, main_read, digest_fn):
+    """Match the same input proposition digest check as publish.prepare, not its full validation."""
+    items = result.get("items") if isinstance(result, dict) else None
+    if not isinstance(items, list) or not items:
+        return {"state": "UNVERIFIED", "changed": [], "missing": []}
+    changed, missing, seen = [], [], set()
+    for item in items:
+        if not isinstance(item, dict):
+            return {"state": "UNVERIFIED", "changed": [], "missing": []}
+        pid, expected = item.get("propositionId"), item.get("inputSha256")
+        if (not isinstance(pid, str) or not re.fullmatch(r"lk-[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}", pid)
+                or pid in seen or not isinstance(expected, str) or not re.fullmatch(r"[0-9a-f]{64}", expected)
+                or item.get("digestVersion") != remote.protocol.DIGEST_VERSION):
+            return {"state": "UNVERIFIED", "changed": [], "missing": []}
+        seen.add(pid)
+        raw = main_read(f"{remote.queue.PROP_DIR}/{pid}.json")
+        current = json_object(raw)
+        if current is None or current.get("id") != pid:
+            missing.append(pid)
+            continue
+        try:
+            actual = digest_fn(current)
+        except (ValueError, TypeError, KeyError, AttributeError):
+            missing.append(pid)
+            continue
+        if actual != expected:
+            changed.append(pid)
+    return {"state": "CHANGED" if changed else "UNVERIFIED" if missing else "MATCH",
+            "changed": sorted(changed), "missing": sorted(missing), "checked": len(seen)}
+
+
 def staged_diagnostic(store, rid, ledger, request_read, main_read, preparations, history_complete, now):
     """Report observations only; never authorize a new preparation or claim transition."""
     receipt = json_object(store.read(remote.response_path(rid)))
@@ -569,6 +619,9 @@ def staged_diagnostic(store, rid, ledger, request_read, main_read, preparations,
         current = main_read(path)
         main_paths[path] = "ABSENT" if current is None else "EXACT_BYTES" if current == staged else "NAME_OCCUPIED"
     row["mainPaths"] = main_paths
+    if operation == "submit.result":
+        row["inputDigestCheck"] = input_digest_diagnostic(
+            json_object(bound[prefix + "result.json"]), main_read, remote.queue.review_module().proposition_digest)
     if any(p["status"] == "OK" for p in preparations):
         row["state"] = "PREPARE_OK_WITHOUT_MARKER"
     elif any(p["status"] == "UNANSWERED" for p in preparations):
@@ -642,26 +695,42 @@ def staged_report(store, repo, remote_name, main_commit, ids):
                 if not isinstance(submissions, list) or not all(isinstance(s, str) for s in submissions):
                     complete = False
                     continue
-                receipt = json_object(store.read(remote.response_path(rid)))
-                status = "UNANSWERED" if receipt is None else receipt.get("status")
-                if receipt is not None and (receipt.get("requestId") != rid or receipt.get("requestSha256") != identity[1]
-                                            or receipt.get("operation") != "publish.prepare"):
-                    status = "RECEIPT_BINDING_MISMATCH"
+                receipt_raw = store.read(remote.response_path(rid))
+                receipt = json_object(receipt_raw)
+                status = preparation_status(receipt_raw, rid, identity[1])
+                if status == "RECEIPT_BINDING_MISMATCH":
                     complete = False
                 for submission in set(submissions) & set(ids):
                     history[submission].append({"requestId": rid, "status": status,
                                                 "errors": [e.get("code") for e in (receipt or {}).get("errors", [])
                                                            if isinstance(e, dict)]})
     main_paths = set(git("ls-tree", "-r", "--name-only", "-z", main_commit, "--",
-                         "docs/legal-knowledge/review/").stdout.decode().split("\0"))
+                         "docs/legal-knowledge/review/", remote.queue.PROP_DIR + "/").stdout.decode().split("\0"))
+    # Hydrate only proposition blobs referenced by sampled immutable result files.
+    proposition_paths = set()
+    for rid in ids:
+        result = json_object(store.read(f"submissions/{rid}/result.json"))
+        items = result.get("items") if result else None
+        if isinstance(items, list):
+            for item in items:
+                pid = item.get("propositionId") if isinstance(item, dict) else None
+                if isinstance(pid, str) and re.fullmatch(r"lk-[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}", pid):
+                    proposition_paths.add(f"{remote.queue.PROP_DIR}/{pid}.json")
+    if proposition_paths:
+        prefetch_blobs(store, tree_blobs(store, main_commit, sorted(proposition_paths)).values())
+    main_cache = {}
     def main_read(path):
-        return git("cat-file", "blob", f"{main_commit}:{path}").stdout if path in main_paths else None
+        if path not in main_cache:
+            main_cache[path] = git("cat-file", "blob", f"{main_commit}:{path}").stdout if path in main_paths else None
+        return main_cache[path]
     now = datetime.datetime.now(datetime.timezone.utc)
     rows = [staged_diagnostic(store, rid, ledger["claims"], request_read, main_read,
                               sorted(history[rid], key=lambda p: p["requestId"]), complete, now) for rid in ids]
     return {"mainCommit": main_commit, "claimCommit": claim_commit, "requestTipCount": len(heads),
             "preparationInventoryCompleteForRetainedTips": complete, "classified": len(rows),
             "states": dict(sorted(collections.Counter(row["state"] for row in rows).items())),
+            "inputDigestStates": dict(sorted(collections.Counter(
+                row.get("inputDigestCheck", {}).get("state", "NOT_CHECKED") for row in rows).items())),
             "rows": rows, "recovered": 0,
             "limitations": ["Retained request tips only; deleted branches and pruned records are not reconstructed.",
                             "Claim state is current, not a reconstruction of historical lease validity.",
