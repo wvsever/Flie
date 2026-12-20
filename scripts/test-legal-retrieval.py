@@ -521,5 +521,50 @@ class Distribution(unittest.TestCase):
             d._bundle(self.metadata(), [row(kind="obligation")],
                       {A: dict(self.trusted(row())[A], digest="b" * 64)})
 
+
+    def test_publication_registration_last_and_revocation(self):
+        from legalfactory import distribution as d, distribution_publish as p
+
+        class Store:
+            def __init__(self):
+                self.objects, self.versions, self.calls = {}, {}, []
+            def read(self, digest):
+                return self.objects.get(digest)
+            def put(self, digest, raw):
+                self.calls.append(("put", digest))
+                self.objects[digest] = raw
+            def version(self, version):
+                return self.versions.get(version)
+            def register(self, version, date):
+                self.calls.append(("register", version))
+                self.versions.setdefault(version, {"as_of": date, "revoked": 0})
+            def revoke(self, version, date):
+                current = self.versions.get(version)
+                if current is None or current["as_of"] == date:
+                    self.versions[version] = {"as_of": date, "revoked": 1}
+
+        r = row(kind="obligation")
+        version, objects = d._bundle(self.metadata(), [r], self.trusted(r))
+        store = Store()
+        self.assertEqual(p.publish(store, version, objects)["createdObjects"], len(objects))
+        self.assertEqual(store.calls[-2:], [("put", version), ("register", version)])
+        self.assertEqual(p.publish(store, version, objects)["reusedObjects"], len(objects))
+        self.assertTrue(p.revoke(store, version, AS_OF)["revoked"])
+        with self.assertRaises(ValueError):
+            p.publish(store, version, objects)
+        store = Store()
+        digest = next(k for k in objects if k != version)
+        store.objects[digest] = b"corrupt"
+        with self.assertRaises(ValueError):
+            p.publish(store, version, objects)
+        self.assertIsNone(store.version(version))
+        with self.assertRaises(ValueError):
+            p.publish(store, version, dict(objects, **{digest: b"corrupt"}))
+        self.assertIsNone(store.version(version))
+        store = Store()
+        p.revoke(store, version, AS_OF)
+        with self.assertRaises(ValueError):
+            p.publish(store, version, objects)
+
 if __name__ == "__main__":
     unittest.main()

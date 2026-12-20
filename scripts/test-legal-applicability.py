@@ -155,6 +155,10 @@ class Admission(unittest.TestCase):
              mock.patch.object(app.finding_ledger, "build", return_value=ledger):
             return app.evaluate(pathlib.Path(root), "synthetic", facts(), DATE)
 
+    def test_canonical_lowercase_proposition_kind(self):
+        result = self.run_case(lambda r,a,d,m,p,e,l: r.update(kind="obligation"))
+        self.assertEqual(result["state"], "APPLIES")
+
     def test_approved_exact_mapping_provenance(self):
         result = self.run_case()
         self.assertEqual(result["state"], "APPLIES")

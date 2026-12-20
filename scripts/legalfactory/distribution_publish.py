@@ -140,7 +140,7 @@ class Cloudflare:
     def request(self, method, url, data=None, missing=False):
         headers = {"Authorization": "Bearer " + self.token}
         if data is not None:
-            headers["Content-Type"] = "application/json"
+            headers["Content-Type"] = "application/octet-stream" if method == "PUT" else "application/json"
         request = urllib.request.Request(url, data=data, method=method, headers=headers)
         try:
             with self.opener.open(request, timeout=60) as response:

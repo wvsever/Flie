@@ -144,18 +144,19 @@ function expression(
     (typeof actual === 'number' && typeof expected === 'number') ||
     (typeof actual === 'string' && typeof expected === 'string')
   ) {
+    const order = actual < expected ? -1 : actual > expected ? 1 : 0;
     switch (op) {
       case 'lt':
-        match = actual < expected;
+        match = order < 0;
         break;
       case 'lte':
-        match = actual <= expected;
+        match = order <= 0;
         break;
       case 'gt':
-        match = actual > expected;
+        match = order > 0;
         break;
       default:
-        match = actual >= expected;
+        match = order >= 0;
     }
   } else throw new Error('Invalid ordered comparison');
   return { op, field, value: match ? 'TRUE' : 'FALSE' };
@@ -214,6 +215,7 @@ export function evaluatePublishedMapping(
     !legalDate(end) ||
     start >= end ||
     typeof mapping['action'] !== 'string' ||
+    (kind === 'DEADLINE' && typeof mapping['timing'] !== 'string') ||
     (mapping['timing'] !== null && typeof mapping['timing'] !== 'string')
   ) {
     throw new Error('Invalid mapping binding');

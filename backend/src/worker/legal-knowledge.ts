@@ -8,22 +8,26 @@ const idPattern = /^lk-[0-9a-f-]{36}$/;
 export interface LegalKnowledgeStore {
   published(version: string, asOf: string): Promise<boolean>;
   read(digest: string): Promise<ArrayBuffer | null>;
+  registryRowsRead?(): number;
 }
 
 export function cloudflareLegalKnowledgeStore(
   db: D1Database,
   bucket: R2Bucket,
 ): LegalKnowledgeStore {
+  let rowsRead = 0;
   return {
     async published(version, asOf): Promise<boolean> {
-      const row = await db
+      const result = await db
         .prepare(
           'SELECT version FROM legal_knowledge_versions WHERE version = ? AND as_of = ? AND revoked = 0',
         )
         .bind(version, asOf)
-        .first<string>('version');
-      return row === version;
+        .all<{ version: string }>();
+      rowsRead = result.meta.rows_read ?? 0;
+      return result.results[0]?.version === version;
     },
+    registryRowsRead: () => rowsRead,
     async read(digest): Promise<ArrayBuffer | null> {
       const object = await bucket.get('legal/v2/objects/' + digest);
       if (!object || object.size > maxBytes) return null;
@@ -84,7 +88,7 @@ export async function readLegalKnowledge(
     !isDigest(version) ||
     !legalDate(asOf) ||
     (kind !== null && !kindPattern.test(kind)) ||
-    (page !== null && !/^(0|[1-9][0-9]{0,2})$/.test(page)) ||
+    (page !== null && (!/^(0|[1-9][0-9]{0,2})$/.test(page) || Number(page) > 511)) ||
     (id !== null && !idPattern.test(id)) ||
     (jurisdiction !== null && !/^(BE|BE-VLG|BE-WAL|BE-BRU|EU)$/.test(jurisdiction)) ||
     (kind === null && (page !== null || id !== null || jurisdiction !== null)) ||
@@ -102,21 +106,24 @@ export async function readLegalKnowledge(
     }
     const reader = request.body?.getReader();
     if (!reader) return error(400, 'FACTS_REQUIRED');
-    const decoder = new TextDecoder();
-    let text = '';
+    const buffer = new Uint8Array(8192);
     let length = 0;
     try {
       for (;;) {
         const chunk = await reader.read();
         if (chunk.done) break;
-        length += chunk.value.byteLength;
-        if (length > 8192) {
+        if (length + chunk.value.byteLength > buffer.length) {
           await reader.cancel();
           return error(413, 'FACTS_TOO_LARGE');
         }
-        text += decoder.decode(chunk.value, { stream: true });
+        buffer.set(chunk.value, length);
+        length += chunk.value.byteLength;
       }
-      text += decoder.decode();
+      const raw = buffer.subarray(0, length);
+      const text = new TextDecoder().decode(raw);
+      const roundTrip = new TextEncoder().encode(text);
+      if (roundTrip.length !== raw.length || roundTrip.some((b, i) => b !== raw[i]))
+        return error(400, 'INVALID_FACTS');
       const parsed: unknown = JSON.parse(text);
       if (!legalFacts(parsed)) return error(400, 'INVALID_FACTS');
       facts = parsed;
@@ -164,8 +171,11 @@ export async function readLegalKnowledge(
       'Referrer-Policy': 'no-referrer',
       'X-Content-Type-Options': 'nosniff',
       'X-Flie-Object-Reads': String(reads),
+      'X-Flie-Registry-Rows-Read': String(store.registryRowsRead?.() ?? 0),
       'X-Flie-Object-Bytes': String(bytes),
-      'X-Flie-Response-Bytes': String(data.byteLength),
+      'X-Flie-Response-Bytes': String(
+        !evaluation && request.headers.get('If-None-Match') === etag ? 0 : data.byteLength,
+      ),
       'Server-Timing': 'legal;dur=' + (performance.now() - start).toFixed(2),
     };
     if (!evaluation && request.headers.get('If-None-Match') === etag) {
