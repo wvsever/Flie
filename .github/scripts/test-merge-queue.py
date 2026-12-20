@@ -50,6 +50,39 @@ RUN_49164526632 = [
 EXIT_1 = [{"title": "", "message": "Process completed with exit code 1."}]
 
 
+class RetainedQueueTrace(unittest.TestCase):
+    def test_trace_filters_untrusted_fields_and_retains_confirmed_merges(self):
+        with tempfile.TemporaryDirectory() as directory, patch.dict(os.environ, {"QUEUE_TRACE_DIR": directory}):
+            with patch.object(q, "TRACE_COUNT", 0), patch.object(q, "TRACE_DROPPED", 0), \
+                    patch.object(q, "TRACE_FAILED", False), patch.object(q, "TRACE_MERGED", set()), \
+                    patch.object(q, "TRACE_GROUPS", set()), patch.object(q, "TRACE_DEPTH", []):
+                q.trace("queue_snapshot", ready=3)
+                q.notice('Queue batch diagnostic v1: ' + json.dumps(
+                    {"event": "abandon_requested", "group": 8, "reason": "CI_RUNNER_WAIT_EXHAUSTED",
+                     "head": "a" * 40, "unsupportedPaths": ["private/path"], "body": "secret text"}))
+                q.notice('Queue batch diagnostic v1: ' + json.dumps(
+                    {"event": "merged", "group": 9, "members": [1, 2]}))
+                q.trace("source_merged", pr=3, base="b" * 40)
+                q.trace_summary(True)
+                records = [json.loads(line) for line in (pathlib.Path(directory) / "events.jsonl").read_text().splitlines()]
+                self.assertEqual([r["sequence"] for r in records], [1, 2, 3, 4, 5])
+                self.assertNotIn("body", records[1])
+                self.assertNotIn("unsupportedPaths", records[1])
+                self.assertEqual(records[1]["reason"], "CI_RUNNER_WAIT_EXHAUSTED")
+                report = json.loads((pathlib.Path(directory) / "worker.json").read_text())
+                self.assertEqual(report["sourcePrsMergedObserved"], [1, 2, 3])
+                self.assertEqual(report["integrationGroupsMergedObserved"], [9])
+                self.assertEqual(report["firstObservedReadyDepth"], 3)
+
+    def test_trace_cap_reports_dropped_events(self):
+        with tempfile.TemporaryDirectory() as directory, patch.dict(os.environ, {"QUEUE_TRACE_DIR": directory}):
+            with patch.object(q, "TRACE_COUNT", 0), patch.object(q, "TRACE_DROPPED", 0), \
+                    patch.object(q, "TRACE_FAILED", False), patch.object(q, "TRACE_LIMIT", 1):
+                q.trace("worker_start")
+                q.trace("worker_summary")
+                self.assertEqual(q.TRACE_DROPPED, 1)
+
+
 class WakeRouting(unittest.TestCase):
     @unittest.skipUnless(shutil.which("jq") and shutil.which("bash"), "wake workflow tools unavailable")
     def test_exact_head_filter_and_conservative_fallback(self):
@@ -365,6 +398,11 @@ class QueuePolicy(unittest.TestCase):
                 self.assertEqual(api.call_count, 5)
         finally:
             q.reset_immutable_cache()
+
+    def test_ranking_reuses_observed_base_without_another_ref_read(self):
+        with patch.object(q, "main_sha") as main, patch.object(q, "priority_lanes", return_value={}):
+            self.assertEqual(q.rank_at_base([], "a" * 40), [])
+            main.assert_not_called()
 
     def test_immutable_cache_has_memory_and_entry_bounds(self):
         q.reset_immutable_cache()
@@ -1098,6 +1136,7 @@ class QueueSimulation(unittest.TestCase):
         self.gh.up_to_date.add("h1")
         run = self.gh.runs["h1"][-1]
         run.update(status="queued", conclusion=None, created_at="2026-12-14T11:55:00Z")
+        self.gh.jobs[run["id"]] = []
         self.sweep()
         self.assertEqual(self.gh.updates(), [])
         run["created_at"] = "2026-12-14T11:49:00Z"
@@ -1632,12 +1671,28 @@ class QueueSimulation(unittest.TestCase):
         pull = self.gh.add(1, labels=(q.READY, q.PRIORITY))
         run = self.pending(1, (NOW - datetime.timedelta(seconds=121)).isoformat())
         run["status"] = "queued"
+        self.gh.jobs[run["id"]] = []
         self.assertEqual(q.consider(pull, OWNER, "app", True, None), "skip")
         self.assertEqual(run["status"], "queued")
         self.assertEqual(self.gh.merges(), [])
         self.assertFalse(any(c[0] == "POST" and c[1].endswith("/cancel") for c in self.gh.calls))
         run["status"] = "in_progress"
         self.assertEqual(q.consider(pull, OWNER, "app", True, None), "busy")
+
+    @patch.object(q, "CI_QUEUE_WAIT_MINUTES", 2)
+    def test_ordinary_queued_aggregate_preserves_completed_job_progress(self):
+        pull = self.gh.add(1, labels=(q.READY, q.PRIORITY))
+        run = self.pending(1, (NOW - datetime.timedelta(seconds=165)).isoformat())
+        run.update(status="queued", run_attempt=2)
+        self.gh.jobs[run["id"]] = [
+            {"status": "completed", "conclusion": "success",
+             "run_id": run["id"], "run_attempt": 2, "head_sha": run["head_sha"],
+             "started_at": (NOW - datetime.timedelta(seconds=70)).isoformat(),
+             "completed_at": (NOW - datetime.timedelta(seconds=1)).isoformat()},
+            {"status": "queued", "created_at": (NOW - datetime.timedelta(seconds=1)).isoformat()}]
+        self.assertEqual(q.consider(pull, OWNER, "app", True, None), "busy")
+        self.assertEqual(self.gh.merges(), [])
+        self.assertTrue(any(f"/actions/runs/{run['id']}/attempts/2/jobs" in c[1] for c in self.gh.calls))
 
     def test_priority_polling_and_frozen_preparation_cap(self):
         self.assertEqual(q.polling_seconds(False), 15)
