@@ -40,7 +40,7 @@ class PreparationTests(unittest.TestCase):
         push = workflow.split("\n  push:\n", 1)[1].split("\n  workflow_dispatch:", 1)[0]
         self.assertIn("branches: [main]", push)
         self.assertIn("'docs/legal-acquisition-reviewed-*.json'", push)
-        self.assertIn("'.github/scripts/publish-reviewed-legal-import.py'", push)
+        self.assertIn("'.github/scripts/*publish-reviewed-legal-import*.py'", push)
         self.assertIn("'.github/workflows/legal-source-reviewed-import-publication.yml'", push)
 
     def test_select_independent_review(self):
