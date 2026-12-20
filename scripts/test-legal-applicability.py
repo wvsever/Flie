@@ -60,12 +60,17 @@ def fixtures(m):
         "asOf": DATE, "staleReasons": [], "temporalValidity": {"status": "VALID", "evaluatedAsOf": DATE},
         "qualifiedDimensions": sorted([*app.POSITIVE, "productRelevance/construction"]), "dependencyDigests": m["dependencyDigests"],
         "sourceDigests": m["sourceDigests"], "resultSha256": "d" * 64,
+        "resultReference": "synthetic-result", "policyVersion": "test",
     }
     dep = dict(row, id=DEP, digest="b" * 64)
     meta = {"evidenceValidationPerformed": True, "policyVersion": "test", "baseCommit": "test-commit",
-            "corpusDigest": "e" * 64, "sourceRegistryDigest": "f" * 64}
-    report = {"invalidResults": [], "invalidAssessments": [],
-              "records": [{"propositionId": PID, "assessments": [assessment]}]}
+            "corpusDigest": "e" * 64, "sourceRegistryDigest": app.queue.sha([["example-act", "c" * 64]])}
+    report = {"invalidResults": [], "invalidAssessments": [], "asOf": DATE,
+              "domains": {"construction": "CURRENT"}, "temporalAttestations": {"invalid": []},
+              "historyReconciliations": {"invalid": [], "entries": []}, "assessmentHistoryCandidates": [],
+              "records": [{"propositionId": PID, "assessments": [assessment],
+                           "assessmentReferences": {name: [m["assessmentId"]] for name in
+                                                    assessment["qualifiedDimensions"]}}]}
     entry = {"mapping": m, "approval": {"mappingDigest": app.digest(m), "author": "synthetic-author",
               "reviewer": "synthetic-reviewer", "reviewReference": "synthetic-review",
               "reviewedOn": DATE, "policyVersion": "test"}}
@@ -94,13 +99,16 @@ class Conditions(unittest.TestCase):
                 result = self.evaluate(worksiteValueExclVatCents=value)
                 self.assertEqual(result["state"], "UNKNOWN")
                 self.assertNotIn("action", result)
+                self.assertEqual(result["unknownFacts"], ["worksiteValueExclVatCents"])
 
     def test_exceptions_and_transitions(self):
         self.assertEqual(self.evaluate(exceptionApplies=True)["state"], "NOT_APPLICABLE")
         self.assertEqual(self.evaluate(exceptionApplies=None)["state"], "UNKNOWN")
         self.assertEqual(self.evaluate(transitionalProvisionApplies=True)["state"], "NOT_APPLICABLE")
         self.assertEqual(self.evaluate(transitionalProvisionApplies=None)["state"], "UNKNOWN")
-        self.assertEqual(self.evaluate(jurisdiction="FR", exceptionApplies=None)["state"], "NOT_APPLICABLE")
+        excluded = self.evaluate(jurisdiction="FR", exceptionApplies=None)
+        self.assertEqual(excluded["state"], "NOT_APPLICABLE")
+        self.assertEqual(excluded["unknownFacts"], ["exceptionApplies"])
 
     def test_dates_and_modalities(self):
         m = mapping()
@@ -126,6 +134,7 @@ class Conditions(unittest.TestCase):
             self.assertEqual(result["state"], "UNKNOWN")
             self.assertNotIn("action", result)
             self.assertNotIn("deadline", result)
+            self.assertEqual(result["unknownFacts"], ["workStartDate"])
         self.assertEqual(app.evaluate_mapping(m, facts(exceptionApplies=True), DATE)["state"], "NOT_APPLICABLE")
         for timing in ({"eventField": "actor", "calendarDays": 1},
                        {"eventField": "workStartDate", "calendarDays": True},
@@ -164,14 +173,18 @@ class Admission(unittest.TestCase):
     def run_case(self, change=None):
         m = mapping()
         row, assessment, dep, meta, report, entry = fixtures(m)
-        ledger = {"observations": []}
+        ledger = {"findings": {}, "history": {}, "registry": {
+            "example-act": {"sha256": "c" * 64, "status": "VERIFIED", "authority": "LEGISLATION"}}}
         if change:
             change(row, assessment, dep, meta, report, entry, ledger)
         with tempfile.TemporaryDirectory() as root, mock.patch.object(app, "APPROVED_RULES", {"synthetic": entry}), \
              mock.patch.object(app.quality, "build", return_value=report), \
              mock.patch.object(app.retrieval, "_from_fresh_report", return_value=(meta, [row, dep])), \
              mock.patch.object(app.rejection_inventory, "_load_results", return_value=([], [])), \
-             mock.patch.object(app.finding_ledger, "build", return_value=ledger):
+             mock.patch.object(app.queue, "base_commit", return_value="test-commit"), \
+             mock.patch.object(app.queue, "read_sources", return_value=ledger["registry"]), \
+             mock.patch.object(app.trusted_retrieval, "_finding_blocks", return_value=ledger["findings"]), \
+             mock.patch.object(app.trusted_retrieval, "_history_blocks", return_value=ledger["history"]):
             return app.evaluate(pathlib.Path(root), "synthetic", facts(), DATE)
 
     def test_approved_exact_mapping_provenance(self):
@@ -180,6 +193,17 @@ class Admission(unittest.TestCase):
         self.assertEqual(result["provenance"]["propositionDigest"], "a" * 64)
         self.assertEqual(result["provenance"]["assessmentResultDigest"], "d" * 64)
         self.assertEqual(result["provenance"]["evidence"], EVIDENCE)
+        self.assertEqual(result["provenance"]["authoritativeEvidence"], EVIDENCE)
+        self.assertEqual(result["provenance"]["assessmentResultReference"], "synthetic-result")
+
+    def test_dependency_boundaries(self):
+        _, _, dep, _, _, _ = fixtures(mapping())
+        self.assertTrue(app.dependency_in_force(dep, DATE))
+        for key, boundary in (("entryIntoForce", "2026-12-20"), ("applicationFrom", "2026-12-20"),
+                              ("applicationUntil", DATE), ("repeal", DATE)):
+            with self.subTest(key=key):
+                changed = dict(dep, legalValidity={key: {"value": boundary}})
+                self.assertFalse(app.dependency_in_force(changed, DATE))
 
     def test_admission_failures(self):
         cases = [
@@ -194,8 +218,26 @@ class Admission(unittest.TestCase):
             (lambda r,a,d,m,p,e,l: m.update(evidenceValidationPerformed=False), "FACTORY_PROJECTION_UNVERIFIED"),
             (lambda r,a,d,m,p,e,l: e["approval"].update(reviewer="synthetic-author"), "SEMANTIC_APPROVAL_MISMATCH"),
             (lambda r,a,d,m,p,e,l: e["mapping"].update(action="changed"), "SEMANTIC_APPROVAL_MISMATCH"),
-            (lambda r,a,d,m,p,e,l: l["observations"].append({"propositionId": PID, "closureVerified": False}),
+            (lambda r,a,d,m,p,e,l: l["findings"].update({PID: ["MATERIAL_FINDING_NOT_VERIFIED_CLOSED:synthetic"]}),
              "UNRESOLVED_MATERIAL_FINDING"),
+            (lambda r,a,d,m,p,e,l: l["history"].update({DEP: ["UNRECONCILED_HISTORY:REVIEW"]}),
+             "UNRECONCILED_ASSESSMENT_HISTORY"),
+            (lambda r,a,d,m,p,e,l: a.update(policyVersion="old"), "PROPOSITION_NOT_ELIGIBLE"),
+            (lambda r,a,d,m,p,e,l: p["records"][0]["assessmentReferences"].update(correctness=["other"]),
+             "PROPOSITION_NOT_ELIGIBLE"),
+            (lambda r,a,d,m,p,e,l: p["temporalAttestations"]["invalid"].append("invalid"),
+             "FACTORY_PROJECTION_UNVERIFIED"),
+            (lambda r,a,d,m,p,e,l: p["historyReconciliations"]["invalid"].append("invalid"),
+             "FACTORY_PROJECTION_UNVERIFIED"),
+            (lambda r,a,d,m,p,e,l: m.update(baseCommit="changed"), "FACTORY_PROJECTION_UNVERIFIED"),
+            (lambda r,a,d,m,p,e,l: l["registry"]["example-act"].update(status="UNKNOWN"),
+             "SOURCE_BINDING_UNVERIFIED"),
+            (lambda r,a,d,m,p,e,l: l["registry"]["example-act"].update(authority="GUIDANCE"),
+             "AUTHORITATIVE_PASSAGE_REQUIRED"),
+            (lambda r,a,d,m,p,e,l: l["registry"]["example-act"].update(sha256="0" * 64),
+             "SOURCE_REGISTRY_CHANGED"),
+            (lambda r,a,d,m,p,e,l: d.update(legalValidity={"applicationFrom": {"value": "2027-01-01"}}),
+             "DEPENDENCY_NOT_VERIFIED"),
         ]
         for change, reason in cases:
             with self.subTest(reason=reason):

@@ -641,7 +641,10 @@ class WorkflowTest(unittest.TestCase):
         self.assertEqual(mode["options"], ["recovery", "serialized", "publication"])
         jobs = wf["jobs"]
         self.assertEqual(jobs["route"]["if"], "github.event_name == 'push' && github.event.deleted != true")
-        self.assertIn("github.event_name != 'workflow_dispatch' || inputs.mode != 'publication'",
+        # Manual dispatch may enter the claim writer only on trusted main,
+        # and publication-only dispatch must never enter it.
+        self.assertIn("github.event_name != 'workflow_dispatch' || "
+                      "(github.ref == 'refs/heads/main' && inputs.mode != 'publication')",
                       jobs["execute"]["if"])
         self.assertEqual(jobs["publish"]["needs"], ["route", "execute"])
         self.assertIn("always() && !cancelled()", jobs["publish"]["if"])

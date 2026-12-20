@@ -2838,6 +2838,37 @@ def compare_url(ex, branch):
     return f"https://github.com/{ex.repository}/compare/{ex.main_ref}...{branch}?expand=1"
 
 
+def accepted_result_payloads(ex, rid, response):
+    """Read ordinary staged artifacts only from the accepted response's exact inventory."""
+    def refuse():
+        raise Refusal("CONFLICT", "RESULT_SUBMISSION_NOT_BOUND",
+                      "Staged result inventory or content differs from accepted response")
+
+    prefix = f"submissions/{rid}/"
+    result = response["result"]
+    corrections = result.get("corrections", [])
+    assessments = result.get("assessments", [])
+    if (len(set(corrections)) != len(corrections) or len(set(assessments)) != len(assessments)):
+        refuse()
+    expected = {prefix + "result.json"}
+    expected.update(prefix + f"propositions/{ident}.json" for ident in corrections)
+    expected.update(prefix + f"assessments/{ident}.json" for ident in assessments)
+    files = [entry for entry in response.get("files", []) if entry["path"].startswith(prefix)]
+    if len(files) != len(expected) or {entry["path"] for entry in files} != expected:
+        refuse()
+    if set(ex.store.list(prefix.rstrip("/"))) != expected:
+        refuse()
+    bound = {}
+    for entry in files:
+        raw = ex.store.read(entry["path"])
+        if raw is None or entry.get("sha256") != sha256(raw) or entry.get("bytes") != len(raw):
+            refuse()
+        bound[entry["path"]] = raw
+    return (bound[prefix + "result.json"],
+            {ident: bound[prefix + f"propositions/{ident}.json"] for ident in corrections},
+            {ident: bound[prefix + f"assessments/{ident}.json"] for ident in assessments})
+
+
 def check_legacy_result_publication(ex, wt, paths, submission_ids, record=False):
     """Authenticate ordinary result and assessment payloads before recovering legacy markers.
 
@@ -2970,13 +3001,9 @@ def op_publish_prepare(ex, request, given):
             for ident in response["result"]["attestations"]:
                 temporal.append((rid, ident, accepted_temporal(ex, rid, ident)))
             continue
-        result_raw = ex.store.read(f"submissions/{rid}/result.json")
-        props = {}
-        for path in ex.store.list(f"submissions/{rid}/propositions"):
-            props[pathlib.PurePosixPath(path).stem] = ex.store.read(path)
-        for path in ex.store.list(f"submissions/{rid}/assessments"):
-            assessments.append(("docs/legal-knowledge/review/assessments/" + pathlib.PurePosixPath(path).name,
-                                ex.store.read(path)))
+        result_raw, props, bound_assessments = accepted_result_payloads(ex, rid, response)
+        assessments.extend(("docs/legal-knowledge/review/assessments/" + ident + ".json", raw)
+                           for ident, raw in bound_assessments.items())
         staged.append((rid, response["result"]["resultFile"], result_raw, props))
     # Pin the exact base object, not a shared remote-tracking ref that another
     # publication worker can move while this worker validates.
@@ -3282,7 +3309,12 @@ def op_quality_report(ex, request, given):
         candidates = temporal_discovery.discover(report)
         files = {"temporal-review-candidates.json": rejection_inventory.stable(candidates).encode()}
     else:
-        files = {"quality-projection.json": rejection_inventory.stable(report).encode(),
+        # The full projection is machine-readable, not a human-facing
+        # report. Preserve every field and stable ordering, without the
+        # potentially very large pretty-print whitespace overhead on GitHub.
+        projection = (json.dumps(report, ensure_ascii=False, sort_keys=True,
+                                 separators=(",", ":"), allow_nan=False) + "\n").encode()
+        files = {"quality-projection.json": projection,
                  "quality-baseline.md": quality.markdown(report).encode()}
         files.update(quality.history_report_files(report))
     result = {"summary": {k: v for k, v in report["summary"].items() if isinstance(v, int)},

@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "1.0.0",
+  "propositionId": "lk-3a795633-5e0a-42de-84ba-1a78e882d91f",
+  "propositionDigest": "09c1a4a0457bb9a98b6a57572b35a369678a1637b66588bddb390fad02b0dc5b",
+  "digestVersion": "2",
+  "dependencyDigests": {},
+  "sourceDigests": {
+    "rsz-withholding-faq-invoice": "57a933b6954ad21f90af04d3c4764f614362582b4efd25f5b1df9b8191696849",
+    "recovery-code-art-55": "0f2f2fbf2e98db7d903436ef4e5849989d47999920f7100bf188fab76444cd2c"
+  },
+  "policyVersion": "2.1.0",
+  "asOf": "2026-12-19",
+  "reviewerSession": "gpt62-finding-20261219-2042",
+  "resultReference": "docs/legal-knowledge/review/results/lp-a469cd559dcb2a9ad04e5038-FINAL_REVIEW-gpt62-finding-20261219-2042.json",
+  "resultSha256": "1f0f245311fe264ef80f8213ce6959dd36c0509d77d4b06b5d6c01aee449ea14",
+  "provenance": "INDEPENDENT_SEMANTIC",
+  "lifecycleStage": "REASSESSMENT",
+  "findingResolutions": [
+    {
+      "originResultReference": "docs/legal-knowledge/review/results/lp-375792035f2cfa0d87f24cd9-FINAL_REVIEW-run-lr5-opus-pilot-03eea138.json",
+      "originResultSha256": "af23babfedd4a1e896f5576fc00fcf10a10ccf64d22a60586521ca801498a796",
+      "originFindingId": "f1",
+      "improvementResultReference": "docs/legal-knowledge/review/results/lp-375792035f2cfa0d87f24cd9-IMPROVEMENT-run-lr5-sonnet-imp-r3-5b07.json",
+      "improvementResultSha256": "7fce4862d083fc2f28d2d80b114af6bbb039e53b9717637cd4e9249899c62812",
+      "improvementFindingId": "f1",
+      "finalFindingId": "f1"
+    }
+  ],
+  "dimensions": {
+    "evidenceCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "Statutory invitation and fallback are supported; binding certificate validity period is not verified.",
+      "reviewedScope": "Recovery Code Article 55 section 5 and RSZ guidance on certificate validity.",
+      "evidenceRefs": ["p-2bba2ae34f1f7d38f95a79c2", "p-950a1d0cbbf0d17303d83c3b"],
+      "missingSources": [
+        "Binding implementing instrument determining certificate validity under Article 55 section 5."
+      ]
+    }
+  },
+  "productRelevance": {},
+  "findingSubcodes": [
+    {
+      "findingId": "f1",
+      "subcode": "MISSING_CONDITION"
+    },
+    {
+      "findingId": "f2",
+      "subcode": "AUTHORITY_MISMATCH"
+    }
+  ]
+}
