@@ -86,6 +86,7 @@ class Store:
         self._fetch_ref = "refs/legal-factory/store/" + uuid.uuid4().hex
         self.last_attempts = 0
         self._read_trace = None
+        self._last_stored_tip = None
 
     def git(self, *args, input=None, check=True, env=None):
         done = subprocess.run(["git", *args], cwd=self.repo, input=input, capture_output=True, env=git_env(env))
@@ -95,6 +96,7 @@ class Store:
 
     def refresh(self):
         """Fetch the branch tip; an absent branch is an empty store."""
+        self._last_stored_tip = None
         depth = ["--depth=1"] if self.shallow_read_only else []
         done = self.git("fetch", "--quiet", "--no-tags", "--no-write-fetch-head", "--refmap=", *depth, self.remote,
                         f"+refs/heads/{self.branch}:{self._fetch_ref}", check=False)
@@ -279,6 +281,30 @@ class Store:
         push_attempts = 0
         cas_rejections = 0
         recorded = False
+        refreshes = warm_tip_reuses = 0
+        phases = dict.fromkeys(("hash", "refresh", "collision", "tree", "guard", "push", "backoff"), 0.0)
+
+        def timed(phase, fn, *args, **kwargs):
+            began = time.monotonic()
+            try:
+                return fn(*args, **kwargs)
+            finally:
+                phases[phase] += time.monotonic() - began
+
+        def refresh():
+            nonlocal refreshes
+            refreshes += 1
+            return timed("refresh", self.refresh)
+
+        def collisions():
+            return timed("collision", self.existing_paths, files)
+
+        # Only reuse an acknowledged local append, not an arbitrary earlier
+        # read snapshot. The warm attempt is an exact-parent CAS, and its
+        # commit is a child of that parent; no history rewrite is permitted.
+        warm_parent = (self.tip if not publication and before_push is None
+                       and self._fetched and self.tip == self._last_stored_tip else None)
+        self._last_stored_tip = None
 
         def diagnostic(outcome, classification):
             nonlocal recorded
@@ -290,6 +316,8 @@ class Store:
                    "casRejections": cas_rejections, "fileCount": len(files),
                    "totalBytes": total_bytes, "largestBlobBytes": largest_blob,
                    "atomicPublication": bool(publication),
+                   "refreshes": refreshes, "warmTipReuses": warm_tip_reuses,
+                   "phaseSeconds": {k: round(v, 3) for k, v in phases.items()},
                    "wallSeconds": round(max(0, time.monotonic() - started), 3)}
             try:
                 print("Factory response persistence v1: " + json.dumps(row, sort_keys=True),
@@ -302,15 +330,9 @@ class Store:
                 diagnostic("interrupted", "PAYLOAD_LIMIT")
                 raise LedgerError("response payload exceeds GitHub's maximum blob size; original request retained")
             # Blob content never changes on CAS retry. Prepare index entries once.
-            index_entries = self.index_entries(files)
-            for attempt in range(attempts):
-                self.last_attempts = attempt + 1
-                self.refresh()
-                collisions = self.existing_paths(files)
-                if collisions:
-                    diagnostic("concurrent_winner" if push_attempts else "already_exists",
-                               "CAS_REJECTED" if cas_rejections else "EXISTING_PATH")
-                    raise AlreadyExists(min(collisions))
+            index_entries = timed("hash", self.index_entries, files)
+
+            def build_commit():
                 with tempfile.TemporaryDirectory() as temp:
                     env = {"GIT_INDEX_FILE": str(pathlib.Path(temp) / "index")}
                     if self.tip:
@@ -319,25 +341,53 @@ class Store:
                         self.git("read-tree", "--empty", env=env)
                     self.git("update-index", "-z", "--index-info", input=index_entries, env=env)
                     tree = self.git("write-tree", env=env).stdout.decode().strip()
-                commit = self.git("commit-tree", tree, *(["-p", self.tip] if self.tip else []), "-m",
-                                  message).stdout.decode().strip()
+                return self.git("commit-tree", tree, *(["-p", self.tip] if self.tip else []), "-m",
+                                message).stdout.decode().strip()
+
+            for attempt in range(attempts):
+                self.last_attempts = attempt + 1
+                warm = attempt == 0 and warm_parent is not None
+                if warm:
+                    warm_tip_reuses += 1
+                else:
+                    refresh()
+                    # A branch deletion or rewind after an acknowledged append
+                    # is not an ordinary competing writer. Preserve history.
+                    if warm_parent and (self.tip is None or self.git(
+                            "merge-base", "--is-ancestor", warm_parent, self.tip,
+                            check=False).returncode):
+                        diagnostic("interrupted", "RESPONSE_HISTORY_CHANGED")
+                        raise LedgerError("response history changed after acknowledged append")
+                existing = collisions()
+                if existing:
+                    diagnostic("concurrent_winner" if push_attempts else "already_exists",
+                               "CAS_REJECTED" if cas_rejections else "EXISTING_PATH")
+                    raise AlreadyExists(min(existing))
+                commit = timed("tree", build_commit)
                 if before_push:
                     try:
-                        before_push()
+                        timed("guard", before_push)
                     except Exception:
                         diagnostic("interrupted", "PRE_PUSH_GUARD")
                         raise
                 push_args = ["push", "--quiet", "--porcelain"]
                 refs = [f"{commit}:refs/heads/{self.branch}"]
+                if warm:
+                    # Explicit compare-and-set: the candidate is exactly one
+                    # commit on warm_parent. The lease cannot authorize any
+                    # non-fast-forward update or replacement of a newer tip.
+                    push_args.append(f"--force-with-lease=refs/heads/{self.branch}:{warm_parent}")
                 if publication:
                     branch, published_commit = publication
                     ref = f"refs/heads/{branch}"
                     push_args += ["--atomic", f"--force-with-lease={ref}:{publication_expected_head}"]
                     refs.append(f"{published_commit}:{ref}")
                 push_attempts += 1
-                done = self.git(*push_args, self.remote, *refs, check=False)
+                done = timed("push", self.git, *push_args, self.remote, *refs, check=False)
                 if done.returncode == 0:
                     self.tip = commit
+                    self._fetched = True
+                    self._last_stored_tip = commit if not publication and before_push is None else None
                     diagnostic("recovered" if cas_rejections else "stored",
                                "CAS_REJECTED" if cas_rejections else "NONE")
                     return commit
@@ -348,19 +398,19 @@ class Store:
                     # A non-CAS error may still hide an acknowledged-but-lost
                     # write. Reconcile write-once membership once, never blindly
                     # retry a policy/payload/permission failure or ambiguous push.
-                    self.refresh()
-                    collisions = self.existing_paths(files)
-                    if collisions:
+                    refresh()
+                    existing = collisions()
+                    if existing:
                         diagnostic("concurrent_winner", classification)
-                        raise AlreadyExists(min(collisions))
+                        raise AlreadyExists(min(existing))
                     diagnostic("interrupted", classification)
                     raise LedgerError(f"response push interrupted ({classification}); original request retained")
                 if publication:
                     # A concurrent same-request winner has the response and branch, so the
                     # next refresh must inspect write-once markers before any retry.
-                    self.refresh()
-                    if not self.existing_paths(files):
-                        existing = self.git("ls-remote", "--heads", self.remote,
+                    refresh()
+                    if not collisions():
+                        existing = timed("guard", self.git, "ls-remote", "--heads", self.remote,
                                             f"refs/heads/{publication[0]}").stdout
                         actual_head = existing.decode().split()[0] if existing else ""
                         if actual_head != publication_expected_head:
@@ -370,17 +420,17 @@ class Store:
                     # A concurrent same-request winner may have committed on the
                     # final rejected push. Reconcile against a fresh immutable
                     # tree before reporting an interruption, never overwrite it.
-                    self.refresh()
-                    collisions = self.existing_paths(files)
-                    if collisions:
+                    refresh()
+                    existing = collisions()
+                    if existing:
                         diagnostic("concurrent_winner", "CAS_REJECTED")
-                        raise AlreadyExists(min(collisions))
+                        raise AlreadyExists(min(existing))
                     diagnostic("interrupted", "CAS_REJECTED")
                     raise PushRejected("the response branch kept changing while this write ran")
                 delay = 0.2 * (2 ** attempt)
                 if not publication:
                     delay = min(delay, 3.0)
-                self.sleep(delay * (0.5 + random.random() / 2))
+                timed("backoff", self.sleep, delay * (0.5 + random.random() / 2))
         finally:
             if not recorded:
                 diagnostic("interrupted", "STORE_INTERRUPTION")
