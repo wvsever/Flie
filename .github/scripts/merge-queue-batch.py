@@ -992,8 +992,8 @@ def prior_groups(q, name):
 
 
 def may_defer(q, pr, skipped):
-    """Do not repeatedly overtake a PR, even across workers, heads or base changes."""
-    if len(skipped) >= MAX_DEFERRED:
+    """Never bypass priority for optional batching; bound ordinary deferrals durably."""
+    if "queue:priority" in q.labels(pr) or len(skipped) >= MAX_DEFERRED:
         return False
     comments = q.pages(f"/issues/{pr['number']}/comments")
     return not any((c.get("user") or {}).get("login") == BOT

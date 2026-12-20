@@ -39,6 +39,20 @@ class BatchTests(unittest.TestCase):
         self.assertEqual(result["members"], [[1, A], [2, B]])
 
     @patch.object(batch, "member_changes")
+    def test_incompatible_priority_head_cannot_be_deferred_to_ordinary_batch(self, changes):
+        prs = [source(i, format(i, "040x")) for i in range(1, 4)]
+        prs[0]["labels"] = [{"name": "queue:priority"}]
+        q = SimpleNamespace(labels=lambda p: {l["name"] for l in p.get("labels", [])},
+                            candidates=lambda p: p, in_flight_first=lambda p: p,
+                            notice=Mock(), pages=Mock(return_value=[]))
+        q.api = lambda method, path: prs[int(path.split("/")[-1]) - 1]
+        changes.side_effect = batch.Ineligible("incompatible")
+        self.assertIsNone(batch.choose(q, prs, "owner", BASE, 4))
+        self.assertEqual(changes.call_count, 1)
+        self.assertFalse(batch.may_defer(q, prs[0], []))
+        q.pages.assert_not_called()
+
+    @patch.object(batch, "member_changes")
     def test_lookahead_and_durable_fairness(self, changes):
         prs = [source(i, format(i, "040x")) for i in range(1, 7)]
         comments = {}

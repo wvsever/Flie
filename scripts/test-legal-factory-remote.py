@@ -264,10 +264,14 @@ class StrandedPublicationRecoveryTest(unittest.TestCase):
     def run_recovery(self, *, apply=True, exists=False, live=None, post=None):
         if post is None:
             post = {"number": 123, "head": {"sha": self.head}}
-        with mock.patch.object(self.recovery, "tip", side_effect=[self.ref, live or self.head]), \
+        with mock.patch.object(self.recovery, "tip", side_effect=lambda repo, branch: (
+                self.ref if branch == self.recovery.RESPONSE_REF else
+                self.base if branch == "main" else live or self.head)), \
                 mock.patch.object(self.recovery, "prior_publications", return_value=set()), \
                 mock.patch.object(self.recovery, "candidates", return_value=[(self.rid, self.head)]), \
                 mock.patch.object(self.recovery, "verified_preparation", return_value=self.base), \
+                mock.patch.object(self.recovery, "publication_content",
+                                  return_value=("NEW_CONTENT", 0, 0, 1)), \
                 mock.patch.object(self.recovery, "historical_pr_exists", return_value=exists), \
                 mock.patch.object(self.recovery, "api", return_value=post) as api:
             code = self.recovery.run(self.repo, apply=apply)
@@ -3377,6 +3381,45 @@ class SubmissionTest(Fixture):
         published = self.send(self.runner(), body)
         self.assertEqual(published["status"], "OK", published["errors"])
         self.assertEqual(remote.remote_branch_tip(ex, published["result"]["branch"]), published["result"]["commit"])
+
+    def test_normal_publication_refuses_unbound_staged_artifacts(self):
+        ex = self.runner()
+        package, fence = self.claim(ex, [2])
+        review = self.ok(ex, "submit.result", {"fence": fence, "result": result(
+            package["packageId"], "INITIAL_REVIEW", SESSION_A, [item(2, self.digest(2))])})
+        rid = review["requestId"]
+        prefix = f"submissions/{rid}"
+        source = prefix + "/result.json"
+        for alteration in ("changed", "missing", "extra"):
+            with self.subTest(alteration=alteration):
+                runner = self.runner()
+                body = self.request("publish.prepare", {"submissionRequestIds": [rid]})
+                original_read, original_list = runner.store.read, runner.store.list
+
+                def read(path):
+                    raw = original_read(path)
+                    if path == source and alteration == "changed":
+                        return raw + b" "
+                    if path == source and alteration == "missing":
+                        return None
+                    return raw
+
+                def listing(path):
+                    rows = original_list(path)
+                    if path == prefix and alteration == "extra":
+                        return rows + [prefix + "/propositions/unexpected.json"]
+                    return rows
+
+                with mock.patch.object(runner.store, "read", side_effect=read), \
+                        mock.patch.object(runner.store, "list", side_effect=listing):
+                    rejected = self.send(runner, body)
+                self.assertEqual((rejected["status"], rejected["errors"][0]["code"]),
+                                 ("CONFLICT", "RESULT_SUBMISSION_NOT_BOUND"))
+                self.assertFalse(runner.store.exists("publications/" + rid))
+                self.assertIsNone(remote.remote_branch_tip(
+                    runner, remote.PUBLISH_PREFIX + body["requestId"]))
+        published = self.ok(self.runner(), "publish.prepare", {"submissionRequestIds": [rid]})
+        self.assertEqual(published["result"]["submissionRequestIds"], [rid])
 
     def test_staged_results_reuse_exact_immutable_blob(self):
         ex = self.runner()

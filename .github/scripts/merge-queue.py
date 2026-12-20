@@ -42,9 +42,9 @@ FACTORY_WORKFLOW = "legal-factory-requests.yml"
 # Recovery deduplication is scoped to explicit main dispatches, not agent pushes.
 FACTORY_WAKE_FILTER = "branch=main&event=workflow_dispatch"
 FACTORY_RETRY_MINUTES = 15
-# A priority label advances the effective creation time by two hours. An older
-# ordinary PR eventually outranks newly arriving priority work.
-PRIORITY_ADVANCE = datetime.timedelta(hours=2)
+# A priority label advances effective creation by 24 hours. An older ordinary
+# PR still outranks newly arriving priority work; the lane is not absolute.
+PRIORITY_ADVANCE = datetime.timedelta(hours=24)
 IMMUTABLE_CACHE_MAX_ENTRIES = 128
 IMMUTABLE_CACHE_MAX_BYTES = 16 * 1024 * 1024
 IMMUTABLE_CACHE = OrderedDict()
@@ -1703,12 +1703,32 @@ def pending_sync_inventory(stale, base):
         return None
 
 
+def priority_lanes(pulls):
+    """Separate urgent work from ordinary backlog at an unreserved scheduling boundary.
+
+    Preserve the effective-age fence: ordinary PRs older than the earliest
+    urgent effective creation time retain precedence. Within each lane,
+    current-base work wins. This never interrupts a live reserved head or
+    an admitted integration group.
+    """
+    urgent = [priority_key(pr) for pr in pulls if PRIORITY in labels(pr)]
+    if not urgent:
+        return {pr["number"]: 0 for pr in pulls}
+    first = min(urgent)
+    return {pr["number"]: (1 if PRIORITY in labels(pr)
+                            else 0 if priority_key(pr) < first else 2)
+            for pr in pulls}
+
+
 def in_flight_first(pulls):
-    """Order the queue so that work already invested in the current main goes first: a PR that is up to date with
-    main (synchronized, CI running or done) or a publication whose publish.sync onto this main is pending. Within
-    each group the queue's effective priority/age order holds. Without this, a PR labelled later but older,
-    or a priority PR, would be synchronized and merged past the head and invalidate its CI or Factory sync."""
+    """Rank priority lanes before current-base investment at safe admission boundaries.
+
+    Within a lane, retain the existing synchronization/CI preference and
+    effective age ordering. Known red blocked heads remain last. Already
+    reserved heads and active groups are reconciled separately.
+    """
     base = main_sha()
+    lanes = priority_lanes(pulls)
     ranked, stale = [], []
     for index, pr in enumerate(pulls):
         try:
@@ -1740,7 +1760,17 @@ def in_flight_first(pulls):
         except Exception:  # noqa: BLE001 - consider() reports the error for this PR
             flight = False
         ranked.append((0 if flight else 1, index, pr))
-    return [pr for _, _, pr in sorted(ranked, key=lambda item: item[:2])]
+    ordered = sorted(ranked, key=lambda item: (
+        item[0] == 2, lanes[item[2]["number"]], item[0], item[1]))
+    if any(PRIORITY in labels(pr) for pr in pulls):
+        notice("Queue priority diagnostic v1: " + json.dumps({
+            "base": base,
+            "urgent": sum(PRIORITY in labels(pr) for pr in pulls),
+            "agedOrdinary": sum(lanes[pr["number"]] == 0 for pr in pulls),
+            "order": [pr["number"] for _, _, pr in ordered[:10]],
+            "first": ordered[0][2]["number"] if ordered else None,
+        }, sort_keys=True))
+    return [pr for _, _, pr in ordered]
 
 
 def sweep(owner, owner_token, enabled, progress=None, prefiles=None, sync_blocked=None, cleanup_state=None):
