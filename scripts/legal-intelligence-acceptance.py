@@ -11,7 +11,7 @@ import subprocess
 import sys
 import unittest
 
-from legalfactory import retrieval
+from legalfactory import acceptance_diagnostics, retrieval
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 AS_OF = "2026-12-19"
@@ -103,6 +103,41 @@ CASES = [
     case("PER-03", "permits", "operator",
          {"newOperation": True}, "UNKNOWN", ["class", "classificationVerified"], jurisdiction="BE-VLG"),
 ]
+
+
+# Independently checked legislative-text leads, not authenticated Factory reviews.
+# The historical start-date cases isolate the threshold, not general compliance.
+CASES.extend([
+    dict(case("SUB-04", "subcontracting", "reporting contractor",
+              {"coveredWorks": True, "contractExVatEur": 29999, "subcontractorCount": 0, "exception": False},
+              "NO_DECLARATION_UNDER_THIS_THRESHOLD"),
+         supportingSources=["Royal Decree of 27 December 2007, art. 31; amendment 21 December 2013, art. 3",
+                            "https://refli.be/fr/lex/2007003609"]),
+    dict(case("SUB-05", "subcontracting", "reporting contractor",
+              {"coveredWorks": True, "contractExVatEur": 30000, "subcontractorCount": 0, "exception": False},
+              "DECLARE_WORKS"),
+         supportingSources=["Royal Decree of 27 December 2007, art. 31",
+                            "https://refli.be/fr/lex/2007003609"]),
+    dict(case("SUB-06", "subcontracting", "reporting contractor",
+              {"coveredWorks": True, "contractExVatEur": 4999, "subcontractorCount": 2, "exception": False},
+              "DECLARE_WORKS"),
+         supportingSources=["Royal Decree of 27 December 2007, art. 31",
+                            "https://refli.be/fr/lex/2007003609"]),
+    dict(case("ATT-04", "attendance", "worker",
+              {"coveredConstructionWork": True, "siteTotalExVatEur": 500000,
+               "startDate": "2016-02-29", "arrivingForWork": True, "cleaning": False},
+              "NO_REGISTRATION_UNDER_THIS_THRESHOLD", date="2016-02-29"),
+         supportingSources=["Royal Decree of 15 February 2016, arts. 1–2, NUMAC 2016022061",
+                            "https://refli.be/nl/lex/2016022061",
+                            "https://werk.belgie.be/nl/news/aanwezigheidsregistratie-op-bouwplaatsen-verlaagd-drempelbedrag-vanaf-1-maart-2016"]),
+    dict(case("ATT-05", "attendance", "worker",
+              {"coveredConstructionWork": True, "siteTotalExVatEur": 500000,
+               "startDate": "2016-03-01", "arrivingForWork": True, "cleaning": False},
+              "REGISTER_PRESENCE", date="2016-03-01"),
+         supportingSources=["Royal Decree of 15 February 2016, arts. 1–2, NUMAC 2016022061",
+                            "https://refli.be/nl/lex/2016022061",
+                            "https://werk.belgie.be/nl/news/aanwezigheidsregistratie-op-bouwplaatsen-verlaagd-drempelbedrag-vanaf-1-maart-2016"]),
+])
 
 
 def canonical(value):
@@ -215,31 +250,43 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", required=True, type=pathlib.Path)
     parser.add_argument("--require-production-ready", action="store_true")
+    parser.add_argument("--live-corpus", action="store_true", help="Run evidence-validated corpus admission diagnostics")
     args = parser.parse_args()
     unit = unittest.TextTestRunner().run(unittest.defaultTestLoader.loadTestsFromTestCase(GraderTests))
     checks = retrieval_checks()
-    software_ok = unit.wasSuccessful() and all(c["pass"] for c in checks)
+    admission = acceptance_diagnostics.public_admission_probe(ROOT, AS_OF)
+    live = acceptance_diagnostics.live_corpus_probe(ROOT, AS_OF) if args.live_corpus else {"status": "NOT_REQUESTED"}
+    software_ok = (unit.wasSuccessful() and all(c["pass"] for c in checks)
+                   and admission["status"] == "PASS"
+                   and live["status"] in ("PASS", "NOT_REQUESTED"))
     # No production adapter or independently authenticated reference package is
     # established by this PR. Never grade reference facts against themselves.
     # An explicit subsequent integration must bind real outputs and verified
     # reference evidence before the production gate can possibly pass.
     report = {
-        "schemaVersion": 1,
+        "schemaVersion": 2,
         "testedCommit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
         "testedTree": subprocess.check_output(["git", "rev-parse", "HEAD^{tree}"], cwd=ROOT, text=True).strip(),
         "referenceDigest": digest(CASES),
         "software": {"status": "PASS" if software_ok else "FAIL",
-                     "graderTests": unit.testsRun, "retrievalChecks": checks},
+                     "graderTests": unit.testsRun, "retrievalChecks": checks,
+                     "publicAdmission": admission, "liveCorpus": live},
         "legal": {"status": "NOT_EVALUATED", "referenceCases": len(CASES),
                   "independentlyAuthenticatedCases": 0, "evaluatedCases": 0,
                   "referenceTopics": sorted(TOPICS),
-                  "cases": [dict(c, evaluationStatus="BLOCKED") for c in CASES],
+                  "cases": [dict(c, referenceDigest=digest(c), evaluationStatus="BLOCKED",
+                                 blockers=["INDEPENDENT_REFERENCE_REVIEW_MISSING",
+                                           "REFERENCE_EVIDENCE_DIGEST_BINDING_MISSING",
+                                           "CASE_TO_APPROVED_MAPPING_BINDING_MISSING"]) for c in CASES],
+                  "reviewBacklog": {topic: sum(c["topic"] == topic for c in CASES) for topic in sorted(TOPICS)},
+                  "coverageCounts": {"requiredCases": len(CASES), "authenticatedCases": 0,
+                                     "evaluatedCases": 0, "unknownExpectedCases": sum(c["expected"] == "UNKNOWN" for c in CASES)},
                   "metrics": dict(legalCorrectness=None, retrievalPrecision=None, coverage=0,
                                   falseAuthoritativeAnswers=None, unknownHandling=None, reproducibility=None)},
         "production": {"status": "BLOCKED", "ready": False,
                        "blockers": ["INDEPENDENT_REFERENCE_REVIEW_MISSING",
                                     "REFERENCE_EVIDENCE_DIGEST_BINDING_MISSING",
-                                    "PRODUCTION_ADAPTER_MISSING",
+                                    "CASE_TO_APPROVED_MAPPING_BINDING_MISSING",
                                     "END_TO_END_EVALUATIONS_MISSING"]},
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)
