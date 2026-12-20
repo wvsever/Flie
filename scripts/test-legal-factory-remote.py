@@ -200,6 +200,98 @@ class Fixture(unittest.TestCase):
         return DIGEST(prop(n))
 
 
+
+class PreparedPoolTest(Fixture):
+    def refill(self, ex, target=20):
+        self.clock.advance(1)
+        return self.send(ex, self.request("queue.preparePool", {"target": target},
+                                         remote.PREPARED_POOL_SESSION, baseCommit=ex.head()))
+
+    def seed_more(self):
+        for n in range(4, 22):
+            write_json(self.seed / queue.PROP_DIR / f"{pid(n)}.json", prop(n))
+        git(self.seed, "add", "-A")
+        git(self.seed, "commit", "-m", "additional review candidates")
+        git(self.seed, "push", "origin", "main")
+
+    def test_pool_prepares_without_claims_and_reuses_original_bound_bundles(self):
+        self.seed_more()
+        ex = self.runner()
+        first = self.refill(ex, 2)
+        self.assertEqual(first["status"], "OK", first["errors"])
+        self.assertEqual(first["result"]["preparedPackages"], 2)
+        self.assertEqual(first["result"]["preparedPropositions"], 20)
+        self.assertFalse(ex.ledger_factory().load()["claims"])
+        second = self.refill(ex, 2)
+        self.assertEqual(second["status"], "OK", second["errors"])
+        self.assertEqual(second["result"]["reusedPackages"], 2)
+        self.assertEqual(second["result"]["preparedPackages"], 0)
+        self.assertEqual(first["result"]["entries"], second["result"]["entries"])
+        a = self.ok(self.runner(), "claims.nextPrepared", {}, SESSION_A)["result"]
+        b = self.ok(self.runner(), "claims.nextPrepared", {}, SESSION_B)["result"]
+        self.assertTrue(a["leaseUsable"] and b["leaseUsable"])
+        self.assertTrue(a["claim"]["exclusiveLR7C"])
+        self.assertEqual(a["preparedReview"]["requestId"], first["requestId"])
+        self.assertFalse({m["id"] for m in a["claim"]["members"]} &
+                         {m["id"] for m in b["claim"]["members"]})
+        self.assertEqual(a["claim"]["preparedPool"], a["preparedReview"])
+        empty = self.ok(self.runner(), "claims.nextPrepared", {}, "third-reviewer")["result"]
+        self.assertEqual(empty["poolStatus"], "POOL_EMPTY")
+        self.assertIsNone(empty["claim"])
+        self.assertEqual(empty["fallback"]["operation"], "queue.build")
+        self.assertEqual(len(self.runner().ledger_factory().load()["claims"]), 2)
+
+    def test_pool_claim_replays_same_fence_and_bundle_after_lost_response(self):
+        ex = self.runner()
+        prepared = self.refill(ex)
+        self.assertEqual(prepared["status"], "OK", prepared["errors"])
+        request = self.request("claims.nextPrepared", {})
+        raw = json.dumps(request).encode()
+        response, _ = ex.process(raw, request["requestId"] + ".json", SESSION_A)
+        self.assertEqual(response["status"], "OK", response["errors"])
+        self.assertFalse(ex.store.exists(remote.response_path(request["requestId"])))
+        replay = self.send(self.runner(), request)
+        self.assertEqual(replay["status"], "OK", replay["errors"])
+        self.assertTrue(replay["result"]["replayed"])
+        self.assertEqual(replay["result"]["fence"], response["result"]["fence"])
+        self.assertEqual(replay["result"]["preparedReview"], response["result"]["preparedReview"])
+        self.assertEqual(len(self.runner().ledger_factory().load()["claims"]), 1)
+
+    def test_pool_is_pinned_to_current_main_and_cannot_be_filled_by_agent(self):
+        ex = self.runner()
+        forbidden = self.send(ex, self.request("queue.preparePool", {}, SESSION_A, baseCommit=ex.head()))
+        self.assertEqual(forbidden["status"], "INVALID")
+        prepared = self.refill(ex)
+        self.assertEqual(prepared["status"], "OK", prepared["errors"])
+        (self.seed / "unrelated.md").write_text("new main\n")
+        git(self.seed, "add", "-A")
+        git(self.seed, "commit", "-m", "advance main")
+        git(self.seed, "push", "origin", "main")
+        fresh = self.runner()
+        answer = self.ok(fresh, "claims.nextPrepared", {})["result"]
+        self.assertIsNone(answer["claim"])
+        self.assertEqual(answer["poolStatus"], "POOL_EMPTY")
+        self.assertFalse(fresh.ledger_factory().load()["claims"])
+        stale = self.send(fresh, self.request("queue.preparePool", {}, remote.PREPARED_POOL_SESSION,
+                                             baseCommit=ex.head()))
+        self.assertEqual(stale["status"], "STALE")
+
+    def test_pool_refuses_tampered_preparation_binding_without_claim(self):
+        ex = self.runner()
+        prepared = self.refill(ex)
+        self.assertEqual(prepared["status"], "OK", prepared["errors"])
+        entry = prepared["result"]["entries"][0]
+        path = remote.response_file(prepared["requestId"],
+                                    f"packages/{entry['package']['packageId']}/review.json")
+        real = ex.store.read
+        def tampered(name):
+            return b"{}" if name == path else real(name)
+        with mock.patch.object(ex.store, "read", side_effect=tampered):
+            refused = self.send(ex, self.request("claims.nextPrepared", {}))
+        self.assertEqual(refused["status"], "CONFLICT", refused["errors"])
+        self.assertFalse(ex.ledger_factory().load()["claims"])
+
+
 class StrandedPublicationRecoveryTest(unittest.TestCase):
     def setUp(self):
         spec = importlib.util.spec_from_file_location(
