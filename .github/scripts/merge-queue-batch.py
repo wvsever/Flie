@@ -317,7 +317,7 @@ def eligibility_failures(q, pr, owner):
     checks = {
         "NOT_QUEUE_CANDIDATE": bool(q.candidates([pr])),
         "OTHER_REPOSITORY": q.same_repo(pr),
-        "NOT_OWNER_AUTHORED": q.owner_authored(pr, owner),
+        "NOT_QUEUE_AUTHORIZED": q.queue_label_authorized(pr, owner),
         "QUEUE_BLOCKED": "queue:blocked" not in q.labels(pr),
         "INTEGRATION_BRANCH": not pr["head"]["ref"].startswith(PREFIX),
         "SOURCE_CONFLICT": pr.get("mergeable") is not False,
@@ -531,7 +531,7 @@ def member_changes(q, pr, owner, base, cache, preparing=False):
         cache[("workload-ci", head)] = runs
         remember_ci_duration(q, runs, head)
     require(not q.unresolved_threads(number), "source has unresolved conversations")
-    require(q.owner_merge_allowed(pr, owner, list(q.pages(f"/pulls/{number}/reviews"))),
+    require(q.queue_merge_allowed(pr, owner, list(q.pages(f"/pulls/{number}/reviews"))),
             "source has outstanding changes requested")
     result, _ = exact_member_inventory(q, base, head, comparison, cache, has_props, number)
     return result
@@ -992,8 +992,8 @@ def prior_groups(q, name):
 
 
 def may_defer(q, pr, skipped):
-    """Do not repeatedly overtake a PR, even across workers, heads or base changes."""
-    if len(skipped) >= MAX_DEFERRED:
+    """Never bypass priority for optional batching; bound ordinary deferrals durably."""
+    if "queue:priority" in q.labels(pr) or len(skipped) >= MAX_DEFERRED:
         return False
     comments = q.pages(f"/issues/{pr['number']}/comments")
     return not any((c.get("user") or {}).get("login") == BOT
@@ -1427,7 +1427,7 @@ def poll_member_current(q, number, head, owner, listed):
     matches = [p for p in (listed or ()) if p["number"] == number]
     if len(matches) == 1:
         item = matches[0]
-        if (q.candidates([item]) and q.same_repo(item) and q.owner_authored(item, owner)
+        if (q.candidates([item]) and q.same_repo(item) and q.queue_label_authorized(item, owner)
                 and "queue:blocked" not in q.labels(item) and item["head"]["sha"] == head
                 and item.get("mergeable") is not False):
             return True
@@ -1478,11 +1478,11 @@ def reconcile_group(q, pr, owner, owner_token, listed=None):
             source = q.api("GET", f"/pulls/{number}")
             require(eligible(q, source, owner) and source["head"]["sha"] == sha
                     and not q.unresolved_threads(number)
-                    and q.owner_merge_allowed(source, owner, list(q.pages(f"/pulls/{number}/reviews")))
+                    and q.queue_merge_allowed(source, owner, list(q.pages(f"/pulls/{number}/reviews")))
                     and q.ci_approval_state(source, data["base"], q.ci_runs(sha))[0] == "success",
                     "source eligibility, CI or review changed")
         require(q.main_sha() == data["base"], "main changed before merge")
-        # Same review-only App used for owner-authored PRs; every constituent is independently owner-authored.
+        # Same restricted review-only App; every constituent is queue-authorized.
         # GitHub's strict required CI and other core rules still enforce the merge of the group head.
         final_state, final_runs, _ = q.ci_approval_state(fresh, data["base"], q.ci_runs(head))
         require(final_state == "success", "combined CI disappeared or approval is unresolved")
@@ -1974,7 +1974,7 @@ def prepare_speculation(q, active, listed, owner, size):
         if (not eligible(q, fresh, owner) or fresh["head"]["sha"] != sha
                 or fresh["head"]["ref"] != ref or q.publication_id(ref)
                 or q.unresolved_threads(fresh["number"])
-                or not q.owner_merge_allowed(fresh, owner, list(q.pages(f"/pulls/{fresh['number']}/reviews")))):
+                or not q.queue_merge_allowed(fresh, owner, list(q.pages(f"/pulls/{fresh['number']}/reviews")))):
             continue
         if speculative_source_ci(q, fresh):
             started += 1
@@ -2037,14 +2037,19 @@ def maybe_speculate(q, active, listed, owner, size):
         q.notice(f"Speculative preparation deferred ({type(error).__name__}); ordinary queue continues")
 
 
-def potentially_owner_authored(pr, owner):
-    """Negative-only listing hint; unknown or malformed metadata cannot exclude."""
-    user = pr.get("user")
-    login = user.get("login") if isinstance(user, dict) else None
-    if not isinstance(login, str) or not login.strip() or not isinstance(owner, str) or not owner.strip():
-        return True
-    return login.lower() == owner.lower()
+def potentially_queue_authorized(pr, repo):
+    """Negative-only listing hint; unknown repository metadata cannot exclude.
 
+    Reviewed imports use their separate proof and ordinary merge lane.
+    """
+    head = pr.get("head") or {}
+    ref = head.get("ref")
+    if isinstance(ref, str) and ref.startswith("legal/reviewed-import/"):
+        return False
+    source_repo = (head.get("repo") or {}).get("full_name")
+    return (not isinstance(repo, str) or not repo or
+            not isinstance(source_repo, str) or not source_repo or
+            source_repo.lower() == repo.lower())
 
 def step(q, owner, owner_token, size, reserved=None, allow_prepare=True):
     """Reconcile normally, or admit a green group led by a reserved single-PR head.
@@ -2055,6 +2060,11 @@ def step(q, owner, owner_token, size, reserved=None, allow_prepare=True):
     if size < 2 or not owner_token:
         return "fallback"
     listed = list(q.pages("/pulls?state=open&base=main"))
+    # Reuse the exact live listing for priority-aware polling and optional
+    # preparation deadlines; do not make a second queue-wide API read.
+    observe = getattr(q, "observe_batch_queue", None)
+    if observe is not None:
+        observe(listed)
     active = [p for p in listed if group_pr(p, q)]
     if len(active) > 1:
         # No group merges until duplicates are resolved. Keep the oldest verified
@@ -2108,19 +2118,15 @@ def step(q, owner, owner_token, size, reserved=None, allow_prepare=True):
         if recovered:
             listed = list(q.pages("/pulls?state=open&base=main"))
     available = q.candidates([p for p in listed if "queue:blocked" not in q.labels(p)])
-    # Authorship is a necessary (not sufficient) condition for a constituent.
-    # A complete listing can rule out a possible pair without ranking, review,
-    # CI, or per-PR reads. Missing author metadata remains potentially eligible;
-    # every positive admission still uses fresh details and the existing gates.
-    # Keep non-owner PRs in the ordinary queue and in mixed-cohort fairness
-    # ordering. Never use this shortcut to authorize a merge.
-    possible = [p for p in available if potentially_owner_authored(p, owner)]
+    # Only exclude definitely ineligible sources from this cheap listing
+    # hint. Admission and final merge still re-read exact source metadata.
+    possible = [p for p in available if potentially_queue_authorized(p, getattr(q, "REPO", None))]
     if len(possible) < 2:
         if len(available) >= 2:
-            batch_diagnostic(q, "authorship_shortfall", candidates=len(available),
-                             potentialOwnerCandidates=len(possible),
-                             nonOwnerCandidates=len(available) - len(possible),
-                             reason="NOT_OWNER_AUTHORED")
+            batch_diagnostic(q, "authorization_shortfall", candidates=len(available),
+                             potentialAuthorizedCandidates=len(possible),
+                             excludedCandidates=len(available) - len(possible),
+                             reason="NOT_QUEUE_AUTHORIZED")
         q._batch_sync_poll_hint = None
         q._batch_ci_poll_hint = None
         q._batch_prepared_cohort = None
