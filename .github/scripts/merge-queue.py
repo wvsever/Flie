@@ -42,9 +42,9 @@ FACTORY_WORKFLOW = "legal-factory-requests.yml"
 # Recovery deduplication is scoped to explicit main dispatches, not agent pushes.
 FACTORY_WAKE_FILTER = "branch=main&event=workflow_dispatch"
 FACTORY_RETRY_MINUTES = 15
-# A priority label advances the effective creation time by two hours. An older
-# ordinary PR eventually outranks newly arriving priority work.
-PRIORITY_ADVANCE = datetime.timedelta(hours=2)
+# A priority label advances effective creation by 24 hours. An older ordinary
+# PR still outranks newly arriving priority work; the lane is not absolute.
+PRIORITY_ADVANCE = datetime.timedelta(hours=24)
 IMMUTABLE_CACHE_MAX_ENTRIES = 128
 IMMUTABLE_CACHE_MAX_BYTES = 16 * 1024 * 1024
 IMMUTABLE_CACHE = OrderedDict()
@@ -420,6 +420,20 @@ def no_changes_requested(reviews):
 
 def owner_merge_allowed(pr, owner, reviews):
     return owner_authored(pr, owner) and no_changes_requested(reviews)
+
+
+def queue_label_authorized(pr, owner):
+    """The owner delegates approval to durable queue membership for same-repo PRs.
+
+    Reviewed imports retain their separate evidence-binding gate. The review
+    App can bypass only the approval rule, never strict CI or conversation rules.
+    """
+    return (bool(candidates([pr])) and same_repo(pr)
+            and not pr["head"]["ref"].startswith(reviewed_import.PREFIX))
+
+
+def queue_merge_allowed(pr, owner, reviews):
+    return queue_label_authorized(pr, owner) and no_changes_requested(reviews)
 
 
 def reviewed_import_candidate(pr):
@@ -1388,16 +1402,11 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None, sync_blocked=
             mark(pr, "queue:waiting", f"CI run {run['html_url']} has been {run['status']} for "
                  f"{int(age.total_seconds() // 60)} min; no longer holding the queue", enabled)
             return "skip"
-        # A non-owner head cannot merge without independent approval, even
-        # when this CI finishes. Do not reserve main for that missing gate.
-        # CI continues, and a review event wakes the queue to recheck the
-        # exact head. Approved heads retain the normal reservation.
-        if not owner_authored(pr, owner) and not owner_approved(
-                list(pages(f"/pulls/{number}/reviews")), owner, head):
-            reason = ("reviewed import will be verified after green CI" if reviewed_import_candidate(pr)
-                      else "independent owner approval of this exact head required")
+        # Reviewed-import evidence must be verified after green CI. Do not
+        # reserve main for a candidate that still needs this special proof.
+        if not queue_label_authorized(pr, owner):
             mark(pr, "queue:waiting", f"CI {run['status']} ({run['html_url']}); "
-                 f"{reason}; not holding the queue", enabled)
+                 "reviewed-import evidence must be verified; not holding the queue", enabled)
             return "skip"
         mark(pr, "queue:waiting", f"CI {run['status']} ({run['html_url']})", enabled)
         return "busy"
@@ -1435,7 +1444,7 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None, sync_blocked=
     # one chance to join it. Batch admission rechecks source gates and exact
     # trees; if it declines, ordinary admission continues with fresh checks.
     if (try_batch is not None and enabled and not busy and owner_token
-            and state == "success" and owner_authored(pr, owner)):
+            and state == "success" and queue_label_authorized(pr, owner)):
         if try_batch(number, head, base) != "fallback":
             return "batch"  # outer loop reconciles the active integration, not this PR
     threads = unresolved_threads(number)
@@ -1443,46 +1452,37 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None, sync_blocked=
         mark(pr, "queue:blocked", f"{threads} unresolved review conversation(s)", enabled)
         return "skip"
     reviews = list(pages(f"/pulls/{number}/reviews"))
-    own = owner_authored(pr, owner)
-    # This additional review exemption is deliberately excluded from multi-merge
-    # admission. Only a verified complete import delta may use the existing
-    # review-only App, and all exact-head CI and conversation gates still apply.
-    trusted_import = not own and verified_import_merge_allowed(pr, base)
-    use_review_app = own or trusted_import
-    if use_review_app:
-        if not no_changes_requested(reviews):
-            mark(pr, "queue:blocked", "Outstanding changes requested", enabled)
-            return "skip"
-        if not owner_token:
-            mark(pr, "queue:waiting", "Review approval exempt; configure review-only merge App", enabled)
-            return "skip"
-        if pr["mergeable_state"] not in {"clean", "blocked"}:
-            mark(pr, "queue:waiting", f"GitHub merge state {pr['mergeable_state']} not eligible", enabled)
-            return "retry" if pr["mergeable_state"] == "unknown" else "skip"
-    else:
-        if not owner_approved(reviews, owner, head):
-            reason = ("Reviewed import not independently bound to this exact head; fresh preparation required"
-                      if reviewed_import_candidate(pr)
-                      else "Independent owner approval of this exact head required")
-            mark(pr, "queue:waiting", reason, enabled)
-            return "skip"
-        if pr["mergeable_state"] != "clean":
-            mark(pr, "queue:waiting", "GitHub protection or review gate not clean", enabled)
-            return "skip"
+    admitted = queue_label_authorized(pr, owner)
+    trusted_import = not admitted and verified_import_merge_allowed(pr, base)
+    if not (admitted or trusted_import):
+        mark(pr, "queue:waiting", "Reviewed-import evidence not independently bound to this exact head; "
+             "fresh preparation required", enabled)
+        return "skip"
+    if not no_changes_requested(reviews):
+        mark(pr, "queue:blocked", "Outstanding changes requested", enabled)
+        return "skip"
+    if not owner_token:
+        mark(pr, "queue:waiting", "Queue admission authorized; configure review-only merge App", enabled)
+        return "skip"
+    if pr["mergeable_state"] not in {"clean", "blocked", "unstable"}:
+        mark(pr, "queue:waiting", f"GitHub merge state {pr['mergeable_state']} not eligible", enabled)
+        return "retry" if pr["mergeable_state"] == "unknown" else "skip"
     fresh = api("GET", f"/pulls/{number}")
-    if not candidates([fresh]) or fresh["head"]["sha"] != head or main_sha() != base:
+    if (not candidates([fresh]) or not same_repo(fresh) or fresh["head"]["sha"] != head
+            or fresh["head"]["ref"] != branch or main_sha() != base):
         mark(pr, "queue:waiting", "Head, base or queue membership changed; retry next sweep", enabled)
         return "busy"
-    if own and not owner_merge_allowed(fresh, owner, list(pages(f"/pulls/{number}/reviews"))):
+    if (not no_changes_requested(list(pages(f"/pulls/{number}/reviews")))
+            or unresolved_threads(number)):
         mark(fresh, "queue:blocked", "Review changed during reconciliation", enabled)
+        return "skip"
+    if admitted and not queue_label_authorized(fresh, owner):
+        mark(fresh, "queue:blocked", "Queue admission changed during reconciliation", enabled)
         return "skip"
     if trusted_import:
         # The proof binds the exact immutable head/base and original PR body.
-        # A concurrent change of identity, metadata or review invalidates it.
-        if (not reviewed_import_candidate(fresh) or fresh["head"]["ref"] != branch
-                or fresh.get("body") != pr.get("body") or not same_repo(fresh)
-                or not no_changes_requested(list(pages(f"/pulls/{number}/reviews")))
-                or unresolved_threads(number) or main_sha() != base):
+        if (not reviewed_import_candidate(fresh) or fresh.get("body") != pr.get("body")
+                or main_sha() != base):
             mark(fresh, "queue:blocked", "Reviewed-import admission changed during reconciliation", enabled)
             return "skip"
     if busy:
@@ -1505,7 +1505,7 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None, sync_blocked=
         return "merged"
     try:
         result = api("PUT", f"/pulls/{number}/merge", {"sha": head, "merge_method": "merge"},
-                     token=owner_token if use_review_app else None)
+                     token=owner_token)
     except urllib.error.HTTPError as error:
         # GitHub's rules are the final gate (CI, conversations, reviews). A refusal blocks
         # this PR only, never the rest of the queue.
@@ -1523,9 +1523,7 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None, sync_blocked=
         mark(pr, "queue:blocked", "GitHub did not merge", enabled)
         return "skip"
     clear_state(fresh, enabled, QUEUE_LABELS)
-    # Workflow-token merges do not trigger push workflows; App merges do. Reconciled next sweep.
-    if not use_review_app:
-        dispatch_ci("main")
+    # The review-only App merge triggers main push workflows; reconcile next sweep.
     return "merged"
 
 
@@ -1705,12 +1703,32 @@ def pending_sync_inventory(stale, base):
         return None
 
 
+def priority_lanes(pulls):
+    """Separate urgent work from ordinary backlog at an unreserved scheduling boundary.
+
+    Preserve the effective-age fence: ordinary PRs older than the earliest
+    urgent effective creation time retain precedence. Within each lane,
+    current-base work wins. This never interrupts a live reserved head or
+    an admitted integration group.
+    """
+    urgent = [priority_key(pr) for pr in pulls if PRIORITY in labels(pr)]
+    if not urgent:
+        return {pr["number"]: 0 for pr in pulls}
+    first = min(urgent)
+    return {pr["number"]: (1 if PRIORITY in labels(pr)
+                            else 0 if priority_key(pr) < first else 2)
+            for pr in pulls}
+
+
 def in_flight_first(pulls):
-    """Order the queue so that work already invested in the current main goes first: a PR that is up to date with
-    main (synchronized, CI running or done) or a publication whose publish.sync onto this main is pending. Within
-    each group the queue's effective priority/age order holds. Without this, a PR labelled later but older,
-    or a priority PR, would be synchronized and merged past the head and invalidate its CI or Factory sync."""
+    """Rank priority lanes before current-base investment at safe admission boundaries.
+
+    Within a lane, retain the existing synchronization/CI preference and
+    effective age ordering. Known red blocked heads remain last. Already
+    reserved heads and active groups are reconciled separately.
+    """
     base = main_sha()
+    lanes = priority_lanes(pulls)
     ranked, stale = [], []
     for index, pr in enumerate(pulls):
         try:
@@ -1742,7 +1760,17 @@ def in_flight_first(pulls):
         except Exception:  # noqa: BLE001 - consider() reports the error for this PR
             flight = False
         ranked.append((0 if flight else 1, index, pr))
-    return [pr for _, _, pr in sorted(ranked, key=lambda item: item[:2])]
+    ordered = sorted(ranked, key=lambda item: (
+        item[0] == 2, lanes[item[2]["number"]], item[0], item[1]))
+    if any(PRIORITY in labels(pr) for pr in pulls):
+        notice("Queue priority diagnostic v1: " + json.dumps({
+            "base": base,
+            "urgent": sum(PRIORITY in labels(pr) for pr in pulls),
+            "agedOrdinary": sum(lanes[pr["number"]] == 0 for pr in pulls),
+            "order": [pr["number"] for _, _, pr in ordered[:10]],
+            "first": ordered[0][2]["number"] if ordered else None,
+        }, sort_keys=True))
+    return [pr for _, _, pr in ordered]
 
 
 def sweep(owner, owner_token, enabled, progress=None, prefiles=None, sync_blocked=None, cleanup_state=None):
