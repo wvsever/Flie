@@ -240,6 +240,41 @@ class StrandedPublicationRecoveryTest(unittest.TestCase):
         self.prepare["result"]["replayed"] = True
         self.assertIsNone(self.verify())
 
+    def test_expanded_explicit_bulk_preparation_inventory(self):
+        submissions = [f"fr-{uuid.uuid4()}" for _ in range(12)]
+        self.prepare["result"]["submissionRequestIds"] = submissions
+        self.commit["message"] = f"Published by the remote factory executor for request {self.rid}.\nSubmissions: " + ", ".join(submissions)
+        receipts = [dict(self.submit, requestId=sid) for sid in submissions]
+        with mock.patch.object(self.recovery, "receipt", side_effect=[self.prepare, *receipts]), \
+                mock.patch.object(self.recovery, "api", return_value=self.commit), \
+                mock.patch.object(self.recovery, "read_blob", return_value=self.rid.encode()):
+            self.assertEqual(self.recovery.verified_preparation(self.repo, self.ref, self.rid, self.head), self.base)
+
+    def test_bulk_queue_admission_preserves_withdrawal_and_exact_head(self):
+        branch = self.recovery.PREFIX + self.rid
+        pull = {"number": 123, "state": "open", "draft": False,
+                "user": {"login": "github-actions[bot]"},
+                "head": {"ref": branch, "sha": self.head, "repo": {"full_name": self.repo}},
+                "base": {"ref": "main", "repo": {"full_name": self.repo}},
+                "body": f"Automatic bulk publication request: {self.rid}", "labels": []}
+        for events, expected in (([], True), ([{"event": "unlabeled", "label": {"name": "queue:ready"}}], False)):
+            def api(method, path, body=None):
+                if method == "POST":
+                    return [{"name": "queue:ready"}]
+                if "/events?" in path:
+                    return events
+                return pull
+            with mock.patch.object(self.recovery, "api", side_effect=api) as called, \
+                    mock.patch.object(self.recovery, "tip", side_effect=[self.head, self.base]):
+                self.assertEqual(self.recovery.bulk_queue_admission(
+                    self.repo, pull, branch, self.head, self.rid, self.base, True), expected)
+                self.assertEqual(sum(call.args[0] == "POST" for call in called.call_args_list), int(expected))
+        changed = dict(pull, head=dict(pull["head"], sha="d" * 40))
+        with mock.patch.object(self.recovery, "api", return_value=changed) as called:
+            self.assertFalse(self.recovery.bulk_queue_admission(
+                self.repo, pull, branch, self.head, self.rid, self.base, True))
+            self.assertEqual(called.call_count, 1)
+
     def test_legacy_marker_manifest_recovers_exact_original_preparation(self):
         import hashlib
         del self.prepare["result"]["submissionRequestIds"]
