@@ -343,6 +343,37 @@ class PreparedPoolTest(Fixture):
         self.clock.advance(24 * 3600)
         self.assertEqual(self.ok(self.runner(), "claims.nextPrepared", {})["result"]["poolStatus"], "POOL_EMPTY")
 
+    def test_cold_refill_publishes_seed_then_grows_and_skips_healthy_pool(self):
+        for n in range(4, 52):
+            write_json(self.seed / queue.PROP_DIR / f"{pid(n)}.json", prop(n))
+        git(self.seed, "add", "-A")
+        git(self.seed, "commit", "-m", "additional review candidates")
+        git(self.seed, "push", "origin", "main")
+        ex = self.runner()
+        spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
+        cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
+        observed = []
+        real_process = cli.process_branch
+
+        def process(*args, **kwargs):
+            self.clock.advance(1)
+            count = real_process(*args, **kwargs)
+            observed.append(remote.pool_latest(ex, ex.head()))
+            return count
+
+        with mock.patch.object(cli, "ROOT", ex.root), mock.patch.object(cli, "executor", return_value=ex), \
+                mock.patch.object(cli, "process_branch", side_effect=process), \
+                mock.patch.object(remote, "pool_target", return_value=8):
+            self.assertEqual(cli.main(["--lane", "read-only", "pool-refill", "--if-low"]), 0)
+            self.assertEqual([m["targetPackages"] for m in observed], [4, 8])
+            self.assertEqual(observed[0]["preparedPackages"], 4)
+            self.assertEqual(observed[1]["reusedPackages"], 4)
+            self.assertEqual(observed[1]["preparedPropositions"], 51)
+            self.assertEqual(cli.main(["--lane", "read-only", "pool-refill", "--if-low"]), 0)
+            self.assertEqual(len(observed), 2)
+        self.assertFalse(ex.ledger_factory().load()["claims"])
+
     def test_pool_target_is_bounded_and_deduplicates_recent_reviewers(self):
         now = self.clock()
         def claim(n, age=0, exclusive=True, role="REVIEWER"):
