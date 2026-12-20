@@ -70,6 +70,8 @@ jobs:
         run: python3 .github/scripts/test-ci-infra.py
       - name: Test publication CI dispatch
         run: python3 .github/scripts/test-dispatch-publication-ci.py
+      - name: Test stranded publication duplicate recovery
+        run: python3 .github/scripts/test-recover-publication-prs.py
       - name: Test validation receipt trust and invalidation
         run: python3 .github/scripts/test-ci-validation-reuse.py
       - name: Test merge queue policy

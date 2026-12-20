@@ -264,10 +264,14 @@ class StrandedPublicationRecoveryTest(unittest.TestCase):
     def run_recovery(self, *, apply=True, exists=False, live=None, post=None):
         if post is None:
             post = {"number": 123, "head": {"sha": self.head}}
-        with mock.patch.object(self.recovery, "tip", side_effect=[self.ref, live or self.head]), \
+        with mock.patch.object(self.recovery, "tip", side_effect=lambda repo, branch: (
+                self.ref if branch == self.recovery.RESPONSE_REF else
+                self.base if branch == "main" else live or self.head)), \
                 mock.patch.object(self.recovery, "prior_publications", return_value=set()), \
                 mock.patch.object(self.recovery, "candidates", return_value=[(self.rid, self.head)]), \
                 mock.patch.object(self.recovery, "verified_preparation", return_value=self.base), \
+                mock.patch.object(self.recovery, "publication_content",
+                                  return_value=("NEW_CONTENT", 0, 0, 1)), \
                 mock.patch.object(self.recovery, "historical_pr_exists", return_value=exists), \
                 mock.patch.object(self.recovery, "api", return_value=post) as api:
             code = self.recovery.run(self.repo, apply=apply)
