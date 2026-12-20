@@ -852,6 +852,38 @@ def ci_approval_state(pr, base, runs, workflow="ci.yml"):
             if len(unrelated) == 1 and len(other_rows) == 1:
                 notice(f"#{pr['number']}: suite {suite} belongs to {other_workflow}, not {workflow}")
                 continue
+        # A suite can belong to another PR workflow (CodeQL, acceptance,
+        # wake-up, etc.), or be omitted by the workflow-specific listing.
+        # Resolve its identity through the repository-wide suite filter.
+        # A conflicting/nonempty target listing is not overridden.
+        if not rows:
+            broad = api("GET", f"/actions/runs?check_suite_id={suite}&per_page=100")
+            broad_rows = broad["workflow_runs"]
+            if broad.get("total_count", len(broad_rows)) != len(broad_rows):
+                raise RuntimeError("Incomplete repository-wide suite listing")
+            if len(broad_rows) == 1:
+                candidate = broad_rows[0]
+                path = candidate.get("path")
+                exact = (candidate.get("check_suite_id") == suite
+                         and candidate.get("head_sha") == head
+                         and candidate.get("head_branch") == branch
+                         and candidate.get("event") == "pull_request"
+                         and type(candidate.get("id")) is int and candidate["id"] > 0
+                         and any(p.get("number") == pr["number"] and (p.get("head") or {}).get("sha") == head
+                                 and (p.get("base") or {}).get("sha") == base
+                                 for p in candidate.get("pull_requests") or []))
+                # GitHub reports paths with an optional @ref suffix.
+                identity = path.split("@", 1)[0] if isinstance(path, str) else ""
+                if exact and re.fullmatch(r"\.github/workflows/[A-Za-z0-9_.-]+\.ya?ml", identity):
+                    if identity == f".github/workflows/{workflow}":
+                        recovered.append(candidate)
+                        notice(f"#{pr['number']}: recovered suite {suite} through repository-wide listing")
+                    else:
+                        # This identifies a different workflow, not a passed
+                        # check. Required checks and branch protection remain
+                        # independently enforced on the exact merge tree.
+                        notice(f"#{pr['number']}: suite {suite} belongs to {identity}, not {workflow}")
+                    continue
         unresolved.append(suite)
     merged = list({r["id"]: r for r in runs + recovered}.values())
     if unresolved:

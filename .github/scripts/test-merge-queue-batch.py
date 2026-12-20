@@ -367,6 +367,42 @@ class BatchTests(unittest.TestCase):
                 self.assertFalse(batch.pending_ci_poll(q, prs, base))
                 self.assertIsNone(q._batch_ci_poll_hint)
 
+    def test_pending_ci_hint_uses_verified_job_progress_after_initial_grace(self):
+        for reason, expected in (("CI_JOB_RUNNING", True), ("CI_RECENT_JOB_PROGRESS", True),
+                                 ("CI_RUNNER_EVIDENCE_UNKNOWN", False),
+                                 ("CI_RUNNER_WAIT_EXHAUSTED", False), ("CI_STUCK", False)):
+            with self.subTest(reason=reason):
+                q, prs, clock, run = self.pending_ci_poll_fixture()
+                run["status"] = "queued"
+                run["created_at"] = (clock - datetime.timedelta(minutes=20)).isoformat()
+                q._batch_ci_poll_hint = (BASE, batch.preparation_queue_signature(q, prs),
+                                         ((A, "research/a", 123, 1, "queued"),), clock, 0)
+                with patch.object(batch._recovery, "ci_wait_decision", return_value={
+                        "reason": reason, "expired": reason in {"CI_RUNNER_WAIT_EXHAUSTED", "CI_STUCK"}
+                }) as decision:
+                    self.assertEqual(batch.pending_ci_poll(q, prs, BASE), expected)
+                    decision.assert_called_once_with(run, clock, 10, 120, q.api)
+                    if expected:
+                        self.assertEqual(q._batch_ci_poll_hint[-1], 1)
+                        self.assertEqual(q._batch_ci_poll_hint[-2], clock)
+                    else:
+                        self.assertIsNone(q._batch_ci_poll_hint)
+
+    def test_pending_ci_hint_job_progress_cannot_extend_skip_budget(self):
+        q, prs, clock, run = self.pending_ci_poll_fixture()
+        run["status"] = "queued"
+        run["created_at"] = (clock - datetime.timedelta(minutes=20)).isoformat()
+        q._batch_ci_poll_hint = (BASE, batch.preparation_queue_signature(q, prs),
+                                 ((A, "research/a", 123, 1, "queued"),), clock, 0)
+        with patch.object(batch._recovery, "ci_wait_decision", return_value={
+                "reason": "CI_JOB_RUNNING", "expired": False}) as decision:
+            for i in range(batch.SYNC_POLL_MAX_SKIPS):
+                q.now.return_value = clock + datetime.timedelta(seconds=10 * (i + 1))
+                self.assertTrue(batch.pending_ci_poll(q, prs, BASE))
+            self.assertFalse(batch.pending_ci_poll(q, prs, BASE))
+            self.assertEqual(decision.call_count, batch.SYNC_POLL_MAX_SKIPS)
+            self.assertIsNone(q._batch_ci_poll_hint)
+
     def test_pending_ci_hint_never_overrides_reservation_or_admitted_group(self):
         for kwargs in ({"allow_prepare": False}, {"reserved": (1, A, BASE)}):
             q, prs, clock, run = self.pending_ci_poll_fixture()
