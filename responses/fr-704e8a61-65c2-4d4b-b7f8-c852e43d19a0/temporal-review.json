@@ -1,0 +1,439 @@
+{
+ "assessments": [
+  {
+   "assessmentId": "qa-6222caaa77ba5f73b85c093dddaed8e19d4b9f006508f9cd9d36a30226a41a68",
+   "assessmentSha256": "6222caaa77ba5f73b85c093dddaed8e19d4b9f006508f9cd9d36a30226a41a68",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "86e2f6dbc082f697fc403e24e4cf2451e91b3c105303e1730dd039105a564b44",
+    "atomicity": "e2d21a63ff6181aebe883eb41740be9ec9eefd887af94381f8799c716c8ce780",
+    "contextCompleteness": "8aeac3acbfa5d45594e40ff714258765500738e3d146ecc14ee631e52e0f8c28",
+    "correctness": "c953d7a5c5532ff2e93cb17634fcc4ef4114e2fb4b855a14b4e6d0caeffd5367",
+    "evidenceCompleteness": "865bb7699214ef3e3397f465fd1afa6b23fe533be8b1f971b5ee5135eb4f15b3",
+    "legalForce": "cca166c40666bfd32ba2229f5527b41ced13931ad49da9bb67a401a6513ad357",
+    "logicalCompleteness": "82df24b6a1e55695e6abb7a70fb8818481472d2817b99e304cbbd2e860df87b0",
+    "productRelevance/cleaning": "5bac69a93aff128f949c84b5d31a5f75b404cb7dd14b5d49f847667571f84af1",
+    "productRelevance/construction": "f4e4aa2bca3670934ecba6740dfa0e85838d2f4eaf3dfd7372c08d073c64c70d",
+    "productRelevance/employment-agencies": "e5ae6db1496f1806c5c0fc57e503110fc34e633fab862ddaca13c78fef1dd670",
+    "productRelevance/logistics": "b645cd5aec171857f248d0b1d86e57cd77b9d09ce10856cca83792fc9a654d18",
+    "productRelevance/maintenance": "d715736f2e29b5097cadb7b6902f9d1e4fc073c751a207a97c448aef115b2360",
+    "productRelevance/manufacturing": "472b3301eda699bb1879a3af57d5fb186451385613fa18c108559d8bc32c9901",
+    "uniqueness": "778ee760e7952f6ee9333b3bede03f821a1c83bf4f22caef883be621135aec2d"
+   },
+   "originalAsOf": "2026-12-17",
+   "originalFindings": [
+    {
+     "code": "RELEVANCE",
+     "evidenceIds": [
+      "e1"
+     ],
+     "explanation": "No Belgian insurance amount or ordinary employer liability insurance requirement is established by this provision.",
+     "id": "f1",
+     "path": "/actor/text",
+     "resolution": "OPEN",
+     "severity": "INFO"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-b0507a98731778a418cbef18-INITIAL_REVIEW-chatgpt-20261217-lr7-machinery-10.json",
+   "originalResultSha256": "2f507010c46c430b40990ad1e455cc717f12d2495bf3e2c928300af83949c2da",
+   "originalResultSourceSnapshot": [
+    {
+     "sourceId": "eu-machinery-regulation-2023-1230",
+     "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d"
+    }
+   ],
+   "originalReviewedPassages": [
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-e2ca9671e8e861776685af53"
+    },
+    {
+     "outcome": "YIELDED_CLAIMS",
+     "passageId": "p-00059e211898de175bb12c16"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-b343949377466af8eec7d245"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-a06daab11490f2b92f419673"
+    }
+   ],
+   "originalReviewerSession": "chatgpt-20261217-lr7-machinery-10",
+   "originalUnreadSources": [],
+   "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [],
+   "propositionDigest": "0d9347bc9185ac77079b9c3078acd9b47fcb9553d3c3a0f294976eb93fb8f36d",
+   "propositionId": "lk-f07fdf42-8d18-4391-8484-1dac982d75bb",
+   "records": {
+    "lk-f07fdf42-8d18-4391-8484-1dac982d75bb": {
+     "declaredLegalValidity": null,
+     "digest": "0d9347bc9185ac77079b9c3078acd9b47fcb9553d3c3a0f294976eb93fb8f36d",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-00059e211898de175bb12c16",
+       "quote": "Een conformiteitsbeoordelingsinstantie sluit een aansprakelijkheidsverzekering af, tenzij de wettelijke aansprakelijkheid op basis van het nationale recht door de lidstaat wordt gedekt of de lidstaat zelf rechtstreeks verantwoordelijk is voor de conformiteitsbeoordeling.",
+       "sourceId": "eu-machinery-regulation-2023-1230",
+       "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "eu-machinery-regulation-2023-1230": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d"
+   }
+  },
+  {
+   "assessmentId": "qa-6a5838f24a54a7ee7fc6a7ccd1f41d8b86866bddec7db746e058efdf55083c54",
+   "assessmentSha256": "6a5838f24a54a7ee7fc6a7ccd1f41d8b86866bddec7db746e058efdf55083c54",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "3c6f89648ed8b8f458b9ab55380ea459743e516b82857f1ef4e3032376cbe441",
+    "atomicity": "7c2b498545798939877d2c9d74913b627dd284a1472fe90752ab962afe568325",
+    "contextCompleteness": "e385293ee93b05b1ef317eef670c1031144a35d31c5b2e5c752f2cc8cc401733",
+    "correctness": "eb3b91dac8d742eb3a1511b131dd5bb59909ce24b5cd72e6ba2498699eb0b4fe",
+    "evidenceCompleteness": "53ac6d3abc0f803df657fdd37b23647298ab9360ed076ba057e5cbfca49c4f8d",
+    "legalForce": "8cb040e6adb57da6466c22420022e08c24c83153f6be3390ffd795693104ffe8",
+    "logicalCompleteness": "2291083ea3b31ca9cfe0f52137859594ba8b4d887bb75999362dd99214e00b88",
+    "productRelevance/cleaning": "16f61f6c9d624a78cb24a8ef1edcfd9d27329ded49fac4996efff0e1fd4e8401",
+    "productRelevance/construction": "78559e95faf0ec1d6a8015f9590c68b040e0509e53fd91b956c344e067da8706",
+    "productRelevance/employment-agencies": "2cf123f873d5a6740d42e57a05f1d469dc187f160b3b4375c09645d81bc594a7",
+    "productRelevance/logistics": "73021e52104c3408411484cb79609922ff5706dc7170d959307e577fd963ae56",
+    "productRelevance/maintenance": "bb28857de38e367ab1c46e35a7e6a888ec3f6d068b54ed385b58a37c3719a0c0",
+    "productRelevance/manufacturing": "0025b86e4519f24ea269f06f6944ee4b8926774a7d769f0bcf514685ebbe9e8d",
+    "uniqueness": "09f67bee7f144a53a5f388a51724054dc800744ec2480a59f3f7d4175347825c"
+   },
+   "originalAsOf": "2026-12-17",
+   "originalFindings": [
+    {
+     "code": "RELEVANCE",
+     "evidenceIds": [
+      "e1"
+     ],
+     "explanation": "Only a conformity assessment body applying for notification owes this documentation; ordinary manufacturers and construction employers do not.",
+     "id": "f1",
+     "path": "/actor/text",
+     "resolution": "OPEN",
+     "severity": "INFO"
+    },
+    {
+     "code": "CONDITIONS",
+     "evidenceIds": [
+      "e1"
+     ],
+     "explanation": "Article 33(3) requires the alternative evidence route when an accreditation certificate cannot be supplied. The record is incomplete as an application-document rule.",
+     "id": "f2",
+     "path": "/action/text",
+     "resolution": "OPEN",
+     "severity": "MAJOR"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-b0507a98731778a418cbef18-INITIAL_REVIEW-chatgpt-20261217-lr7-machinery-10.json",
+   "originalResultSha256": "2f507010c46c430b40990ad1e455cc717f12d2495bf3e2c928300af83949c2da",
+   "originalResultSourceSnapshot": [
+    {
+     "sourceId": "eu-machinery-regulation-2023-1230",
+     "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d"
+    }
+   ],
+   "originalReviewedPassages": [
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-529d093cccd36d8a37c57766"
+    },
+    {
+     "outcome": "YIELDED_CLAIMS",
+     "passageId": "p-d03b2cb9b6240245afca1b68"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-43ece8a955e70d8bbc5e3243"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-a06daab11490f2b92f419673"
+    }
+   ],
+   "originalReviewerSession": "chatgpt-20261217-lr7-machinery-10",
+   "originalUnreadSources": [],
+   "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [],
+   "propositionDigest": "d5a7b49d8fa941807625dfd959d754302963c150cb029049de0cc7f7b18d8be3",
+   "propositionId": "lk-8744bfda-e35e-4578-9d98-6cc70b329d16",
+   "records": {
+    "lk-8744bfda-e35e-4578-9d98-6cc70b329d16": {
+     "declaredLegalValidity": null,
+     "digest": "d5a7b49d8fa941807625dfd959d754302963c150cb029049de0cc7f7b18d8be3",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-d03b2cb9b6240245afca1b68",
+       "quote": "Het verzoek om aanmelding gaat vergezeld van een beschrijving van de conformiteitsbeoordelingsactiviteiten, van de in de bijlagen VII, IX en X beschreven conformiteitsbeoordelingsprocedures en van de soorten of categorieën machines of verwante producten waarvoor de conformiteitsbeoordelingsinstantie verklaart bevoegd te zijn, alsook in voorkomend geval van een accreditatiecertificaat dat is afgegeven door een nationale accreditatie-instantie waarin wordt verklaard dat de conformiteitsbeoordelingsinstantie voldoet aan de eisen van artikel 30.",
+       "sourceId": "eu-machinery-regulation-2023-1230",
+       "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "eu-machinery-regulation-2023-1230": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d"
+   }
+  },
+  {
+   "assessmentId": "qa-fd4be16a65852d18b958f21c34e2d5d765452ea61bb7712cff761470d3429082",
+   "assessmentSha256": "fd4be16a65852d18b958f21c34e2d5d765452ea61bb7712cff761470d3429082",
+   "dependencyDigests": {},
+   "digestVersion": "2",
+   "dimensionDigests": {
+    "applicability": "2cf2f7d590eb6df39e5868bf4253b6eba0eac847fe9ee986082d24ab82a9d608",
+    "atomicity": "18b10e372e5492793c016c7a22f167b7b460933a1027b7826e7d65ae895a7a1e",
+    "contextCompleteness": "bf78b3f45e1e872eb1de2c46eb9255cdaf47c615207fbe3a3694f27f5041580c",
+    "correctness": "ec69dc9eddd500dd3b4ace796f0f261e0da47f0e50beffaac27ae7a5ee827ffc",
+    "evidenceCompleteness": "2b8d522a83c67d68de94700ab55aa4a9195de3a5facc8b98ba3cd1ec9363af67",
+    "legalForce": "9d31bb1dcabac3fd5f0f1bded08164f58577740db5a72ce9a8ca5840a511fc49",
+    "logicalCompleteness": "52c3b76ac4b81283a47c22ded1f6bd8c3e0542fcac1ee22ec95499e0fa97628d",
+    "productRelevance/cleaning": "b86da004f32dca0684fadf4f93347124d38e3b50e6a4f9bef0fe0adf345847a7",
+    "productRelevance/construction": "446611cb39998f9ce0bc6c316f1a93dc943565208b937b907090c8f1ee756b44",
+    "productRelevance/employment-agencies": "8a523f26aa2262811edce5f295cf119f20133b664aba9f409d85688e2caff752",
+    "productRelevance/logistics": "3ed36b0ee69183edc6413b62873abee6e7c9e4b090111ab51513766edfc4b180",
+    "productRelevance/maintenance": "a48b70d385cef182e9a528f36610a3e15b8b2374a940fc76ddf7480476c7353c",
+    "productRelevance/manufacturing": "c5df1c08446fc2657d84302d022240d2ccdad468f36ea42a4f53e936afd61a7f",
+    "uniqueness": "8c172a3df847a3583a754bdf4676018365ce55aea8ff0bee30d0bf91035c51bf"
+   },
+   "originalAsOf": "2026-12-17",
+   "originalFindings": [
+    {
+     "code": "RELEVANCE",
+     "evidenceIds": [
+      "e1"
+     ],
+     "explanation": "Legislative process context only, no notification duty for construction or other candidate businesses.",
+     "id": "f1",
+     "path": "/actor/text",
+     "resolution": "OPEN",
+     "severity": "INFO"
+    }
+   ],
+   "originalResultReference": "docs/legal-knowledge/review/results/lp-a32419e788c48221dc4a6f4b-INITIAL_REVIEW-chatgpt-20261217-lr7-machinery-10.json",
+   "originalResultSha256": "aef8888083696195279b5011793a8244e0c76325443edf422c6b490f7e1ce0bc",
+   "originalResultSourceSnapshot": [
+    {
+     "sourceId": "eu-machinery-regulation-2023-1230",
+     "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d"
+    }
+   ],
+   "originalReviewedPassages": [
+    {
+     "outcome": "YIELDED_CLAIMS",
+     "passageId": "p-e30f0daea2c633b50a6ff3ef"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-dcd57fda0ce99ede2c6a67cb"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-f10044cc559021cd8709f269"
+    },
+    {
+     "outcome": "CONTEXT_ONLY",
+     "passageId": "p-a06daab11490f2b92f419673"
+    }
+   ],
+   "originalReviewerSession": "chatgpt-20261217-lr7-machinery-10",
+   "originalUnreadSources": [],
+   "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+   "policyVersion": "2.1.0",
+   "preparationBlockers": [],
+   "propositionDigest": "55e6430a325ad9bf8c159837d32cd554d871410121f074773a7016821f56547c",
+   "propositionId": "lk-a17c0c57-11e7-4566-b27b-8e877fd3d8d4",
+   "records": {
+    "lk-a17c0c57-11e7-4566-b27b-8e877fd3d8d4": {
+     "declaredLegalValidity": null,
+     "digest": "55e6430a325ad9bf8c159837d32cd554d871410121f074773a7016821f56547c",
+     "evidence": [
+      {
+       "id": "e1",
+       "passageId": "p-e30f0daea2c633b50a6ff3ef",
+       "quote": "Zodra de Commissie een gedelegeerde handeling heeft vastgesteld, doet zij daarvan gelijktijdig kennisgeving aan het Europees Parlement en de Raad.",
+       "sourceId": "eu-machinery-regulation-2023-1230",
+       "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+       "versionEnd": "",
+       "versionId": "",
+       "versionStart": ""
+      }
+     ],
+     "recordPresent": true,
+     "relationships": []
+    }
+   },
+   "reviewStatus": "INDEPENDENT_TEMPORAL_REVIEW_REQUIRED",
+   "sourceDigests": {
+    "eu-machinery-regulation-2023-1230": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d"
+   }
+  }
+ ],
+ "baseCommit": "be257aa6b20c5c5c5315f0b0de215c2bc2a305ab",
+ "manifestSha256": "2deb4f6c1580afafc9dcb2bb1446f86008733fc38f752a10537624eb7cd0a020",
+ "packageId": "lp-0ee724c4bc284d59f4f42b63",
+ "passages": {
+  "p-00059e211898de175bb12c16": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/eu-machinery-regulation-2023-1230.jsonl",
+   "indexedRowSha256": "8869990571c431a1351f2136be02f0360f1462d70554e08014efdcd503972956",
+   "metadataConsistent": true,
+   "passageId": "p-00059e211898de175bb12c16",
+   "sourceId": "eu-machinery-regulation-2023-1230",
+   "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-43ece8a955e70d8bbc5e3243": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/eu-machinery-regulation-2023-1230.jsonl",
+   "indexedRowSha256": "ff20d988a893a808639e985cb255bd2ecf77ec7fa6f4d1845e7b4119df7530c5",
+   "metadataConsistent": true,
+   "passageId": "p-43ece8a955e70d8bbc5e3243",
+   "sourceId": "eu-machinery-regulation-2023-1230",
+   "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-529d093cccd36d8a37c57766": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/eu-machinery-regulation-2023-1230.jsonl",
+   "indexedRowSha256": "a274009935bd81651d2ef8ca8dba5241ac459f2948e704b0a9558da12a5f7757",
+   "metadataConsistent": true,
+   "passageId": "p-529d093cccd36d8a37c57766",
+   "sourceId": "eu-machinery-regulation-2023-1230",
+   "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-a06daab11490f2b92f419673": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/eu-machinery-regulation-2023-1230.jsonl",
+   "indexedRowSha256": "d71debb9bedd1acd37f626b6f0f9c1fc23b2af958d6fe2564b35f5d3b9a7da6f",
+   "metadataConsistent": true,
+   "passageId": "p-a06daab11490f2b92f419673",
+   "sourceId": "eu-machinery-regulation-2023-1230",
+   "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-b343949377466af8eec7d245": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/eu-machinery-regulation-2023-1230.jsonl",
+   "indexedRowSha256": "0a777377df193e61c981e7221ea8f57390bea0c5ccd3e3425f796f1884e084ca",
+   "metadataConsistent": true,
+   "passageId": "p-b343949377466af8eec7d245",
+   "sourceId": "eu-machinery-regulation-2023-1230",
+   "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-d03b2cb9b6240245afca1b68": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/eu-machinery-regulation-2023-1230.jsonl",
+   "indexedRowSha256": "8287939bbc72e88921199d31ec9abdc91b4c9ce665d631ec0705b199983970ee",
+   "metadataConsistent": true,
+   "passageId": "p-d03b2cb9b6240245afca1b68",
+   "sourceId": "eu-machinery-regulation-2023-1230",
+   "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-dcd57fda0ce99ede2c6a67cb": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/eu-machinery-regulation-2023-1230.jsonl",
+   "indexedRowSha256": "071e4a48e9726f23d95841c1cb4a6e3ba8e6b339e136ff2a7464283669c7c992",
+   "metadataConsistent": true,
+   "passageId": "p-dcd57fda0ce99ede2c6a67cb",
+   "sourceId": "eu-machinery-regulation-2023-1230",
+   "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-e2ca9671e8e861776685af53": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/eu-machinery-regulation-2023-1230.jsonl",
+   "indexedRowSha256": "e22da01779d853c070361275b1e23a133a1ab76e6dfedb2dcf35be29562d3f13",
+   "metadataConsistent": true,
+   "passageId": "p-e2ca9671e8e861776685af53",
+   "sourceId": "eu-machinery-regulation-2023-1230",
+   "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-e30f0daea2c633b50a6ff3ef": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/eu-machinery-regulation-2023-1230.jsonl",
+   "indexedRowSha256": "cff8f1c13ee6a9b8cb8091aab67acdb13f894ba79d9c18a03ef18408df7a4219",
+   "metadataConsistent": true,
+   "passageId": "p-e30f0daea2c633b50a6ff3ef",
+   "sourceId": "eu-machinery-regulation-2023-1230",
+   "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+   "status": "VERIFIED",
+   "versionId": ""
+  },
+  "p-f10044cc559021cd8709f269": {
+   "authoritativeVerifiedCandidate": true,
+   "authority": "LEGISLATION",
+   "indexPath": "docs/legal-knowledge/generated/passages/eu-machinery-regulation-2023-1230.jsonl",
+   "indexedRowSha256": "06fa12c383fc61183e0a0d58702344663eb3b6f1493ac8e0aced254a1a05df56",
+   "metadataConsistent": true,
+   "passageId": "p-f10044cc559021cd8709f269",
+   "sourceId": "eu-machinery-regulation-2023-1230",
+   "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+   "status": "VERIFIED",
+   "versionId": ""
+  }
+ },
+ "purpose": "EVIDENCE_LEADS_ONLY",
+ "questions": [
+  "publication and authentic text/version",
+  "entry into force, including partial or conditional commencement",
+  "application dates and applicability conditions",
+  "amendments, replacements, suspension, expiry and repeal",
+  "transitional provisions, exceptions and implementing instruments",
+  "continuity of each bound dimension across the requested interval"
+ ],
+ "requestedAsOf": "2026-12-20",
+ "schemaVersion": "1.0.0",
+ "semanticApproval": false,
+ "sources": {
+  "eu-machinery-regulation-2023-1230": {
+   "authority": "LEGISLATION",
+   "sha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+   "status": "VERIFIED"
+  }
+ },
+ "sourcesDigest": "3a7473489a832932bc3b5584b5fb38eff37bdf374ece0a170dd7d4aab1f16d80"
+}
