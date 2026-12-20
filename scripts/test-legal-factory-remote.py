@@ -240,6 +240,41 @@ class StrandedPublicationRecoveryTest(unittest.TestCase):
         self.prepare["result"]["replayed"] = True
         self.assertIsNone(self.verify())
 
+    def test_expanded_explicit_bulk_preparation_inventory(self):
+        submissions = [f"fr-{uuid.uuid4()}" for _ in range(12)]
+        self.prepare["result"]["submissionRequestIds"] = submissions
+        self.commit["message"] = f"Published by the remote factory executor for request {self.rid}.\nSubmissions: " + ", ".join(submissions)
+        receipts = [dict(self.submit, requestId=sid) for sid in submissions]
+        with mock.patch.object(self.recovery, "receipt", side_effect=[self.prepare, *receipts]), \
+                mock.patch.object(self.recovery, "api", return_value=self.commit), \
+                mock.patch.object(self.recovery, "read_blob", return_value=self.rid.encode()):
+            self.assertEqual(self.recovery.verified_preparation(self.repo, self.ref, self.rid, self.head), self.base)
+
+    def test_bulk_queue_admission_preserves_withdrawal_and_exact_head(self):
+        branch = self.recovery.PREFIX + self.rid
+        pull = {"number": 123, "state": "open", "draft": False,
+                "user": {"login": "github-actions[bot]"},
+                "head": {"ref": branch, "sha": self.head, "repo": {"full_name": self.repo}},
+                "base": {"ref": "main", "repo": {"full_name": self.repo}},
+                "body": f"Automatic bulk publication request: {self.rid}", "labels": []}
+        for events, expected in (([], True), ([{"event": "unlabeled", "label": {"name": "queue:ready"}}], False)):
+            def api(method, path, body=None):
+                if method == "POST":
+                    return [{"name": "queue:ready"}]
+                if "/events?" in path:
+                    return events
+                return pull
+            with mock.patch.object(self.recovery, "api", side_effect=api) as called, \
+                    mock.patch.object(self.recovery, "tip", side_effect=[self.head, self.base]):
+                self.assertEqual(self.recovery.bulk_queue_admission(
+                    self.repo, pull, branch, self.head, self.rid, self.base, True), expected)
+                self.assertEqual(sum(call.args[0] == "POST" for call in called.call_args_list), int(expected))
+        changed = dict(pull, head=dict(pull["head"], sha="d" * 40))
+        with mock.patch.object(self.recovery, "api", return_value=changed) as called:
+            self.assertFalse(self.recovery.bulk_queue_admission(
+                self.repo, pull, branch, self.head, self.rid, self.base, True))
+            self.assertEqual(called.call_count, 1)
+
     def test_legacy_marker_manifest_recovers_exact_original_preparation(self):
         import hashlib
         del self.prepare["result"]["submissionRequestIds"]
@@ -632,6 +667,61 @@ class ReadFailureIsolationTest(Fixture):
 
 
 class PublicationCheckpointTest(unittest.TestCase):
+    def test_expanded_publication_inventory_and_advisory_batch(self):
+        spec = importlib.util.spec_from_file_location(
+            "publication_health", HERE / "legal-factory-publication-health.py")
+        health = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(health)
+        ids = [f"fr-{uuid.uuid4()}" for _ in range(51)]
+        self.assertEqual(health.inventory_ids(ids[:50]), sorted(ids[:50]))
+        self.assertIsNone(health.inventory_ids(ids))
+        self.assertIsNone(health.inventory_ids([ids[0], ids[0]]))
+        check = remote.id_list(remote.REQUEST_ID, "request IDs", high=remote.MAX_PUBLICATION_SUBMISSIONS)
+        self.assertEqual(check(ids[:50], "submissionRequestIds"), ids[:50])
+        with self.assertRaises(remote.Refusal):
+            check(ids, "submissionRequestIds")
+        now = datetime.datetime(2026, 12, 20, 12, tzinfo=datetime.timezone.utc)
+        rows = [{"state": "NO_PREPARE_REQUEST_OBSERVED", "submissionRequestId": ids[i],
+                 "acceptedAt": remote.stamp(now - datetime.timedelta(seconds=100-i)),
+                 "reviewFileCount": 11,
+                 "reviewPropositionIds": [pid(n) for n in range(i*10, (i+1)*10)]}
+                for i in range(12)]
+        staged = {"sampleComplete": True, "preparationInventoryCompleteForRetainedTips": True,
+                  "rows": rows}
+        plan = health.review_publication_plan(staged, now)
+        self.assertEqual(plan["trigger"], "TARGET_REACHED")
+        self.assertEqual(plan["propositionCount"], 120)
+        self.assertEqual(plan["submissionRequestIds"], ids[:12])
+        self.assertTrue(plan["advisoryOnly"])
+        rows[1]["reviewPropositionIds"] = rows[0]["reviewPropositionIds"]
+        rows[2]["state"] = "PREPARE_REQUEST_UNANSWERED"
+        plan = health.review_publication_plan(staged, now)
+        self.assertEqual(plan["propositionCount"], 100)
+        self.assertEqual(plan["overlappingSubmissions"], [ids[1]])
+        self.assertNotIn(ids[2], plan["submissionRequestIds"])
+        staged["rows"] = rows[:1]
+        self.assertEqual(health.review_publication_plan(staged, now)["trigger"], "WAIT")
+        self.assertEqual(health.review_publication_plan(
+            staged, now + datetime.timedelta(seconds=900))["trigger"], "AGE_LIMIT")
+        staged["sampleComplete"] = False
+        plan = health.review_publication_plan(staged, now)
+        self.assertEqual(plan["trigger"], "INVENTORY_INCOMPLETE")
+        self.assertEqual(plan["submissionRequestIds"], [])
+        staged["sampleComplete"] = True
+        staged["rows"] = rows[:4]
+        for row in staged["rows"]:
+            row["state"] = "PREPARE_NON_OK_RECORDED"
+            row["preparations"] = [{"requestId": ids[50], "sessionId": health.BULK_SESSION,
+                                    "submissionCount": 4, "status": "FAILED",
+                                    "errors": ["PUBLICATION_CHECKS_FAILED"]}]
+        split = health.review_publication_plan(staged, now)
+        self.assertEqual(split["trigger"], "SPLIT_RETRY")
+        self.assertEqual(len(split["submissionRequestIds"]), 2)
+        for row in staged["rows"]:
+            row["preparations"][0]["submissionCount"] = 1
+        self.assertEqual(health.review_publication_plan(staged, now)["trigger"], "WAIT")
+        self.assertEqual(len(health.review_publication_plan(staged, now)["quarantinedSubmissions"]), 4)
+
     def test_staged_recovery_triage_is_conservative_and_never_authorizes_publication(self):
         spec = importlib.util.spec_from_file_location(
             "publication_health", HERE / "legal-factory-publication-health.py")
@@ -1989,6 +2079,30 @@ class PendingLaneRoutingTest(Fixture):
 
 
 class PublicationLaneTest(Fixture):
+    def test_bulk_request_is_append_only_and_recoverable(self):
+        spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
+        cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
+        session = "flie-bulk-publication"
+        branch = remote.REQUEST_PREFIX + session
+        main = git(self.seed, "rev-parse", "HEAD")
+        first = self.request("publish.prepare", {"submissionRequestIds": [f"fr-{uuid.uuid4()}"]},
+                             session, baseCommit=main)
+        second = self.request("publish.prepare", {"submissionRequestIds": [f"fr-{uuid.uuid4()}"]},
+                              session, baseCommit=main)
+        first_raw, second_raw = remote.pretty(first), remote.pretty(second)
+        with mock.patch.object(cli, "ROOT", self.seed):
+            head = cli.persist_bulk_request("origin", branch, main, first["requestId"], first_raw)
+            next_head = cli.persist_bulk_request("origin", branch, head, second["requestId"], second_raw)
+            self.assertEqual(cli.branch_problem(next_head, main), None)
+            self.assertEqual(set(p for p, _ in cli.request_entries(next_head)),
+                             {f"{remote.REQUEST_DIR}/{body['requestId']}.json" for body in (first, second)})
+            self.assertEqual(git(self.seed, "show", f"{next_head}:{remote.REQUEST_DIR}/{first['requestId']}.json"),
+                             first_raw.decode().strip())
+            with self.assertRaises(subprocess.CalledProcessError):
+                cli.persist_bulk_request("origin", branch, main, first["requestId"], first_raw)
+            self.assertEqual(git(self.seed, "ls-remote", "--heads", "origin", branch).split()[0], next_head)
+
     def test_only_disjoint_fenced_queue_syncs_can_overlap(self):
         spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
         cli = importlib.util.module_from_spec(spec)
