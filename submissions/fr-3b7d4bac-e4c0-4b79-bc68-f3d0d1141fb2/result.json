@@ -1,0 +1,844 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-6f5469a6a3f8462f49d252c5",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "gpt62-lr7c-20261220-1723"
+  },
+  "baseCommit": "88704f54511690a04f4fdb083cc5c54bbd94c4bf",
+  "startedAt": "2026-12-20T21:38:34Z",
+  "completedAt": "2026-12-20T22:10:53Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "pipelines-works-royal-decree-1988",
+      "sourceSha256": "5f0c06c7cdb5febdfa87aa74d4dce3f69956bb093c4486d131075e1da3f1f8a3"
+    },
+    {
+      "sourceId": "public-road-code-royal-decree-2024",
+      "sourceSha256": "49f298bf26f394ed66bd80a698198b7b30a5695fc9cfdf41f375ecb82125e9ce"
+    },
+    {
+      "sourceId": "public-road-code-amendment-royal-decree-2026-06-30",
+      "sourceSha256": "e192f24df3e572675851389f286d85864a340599a788da6d7959c3f48d4138cf"
+    },
+    {
+      "sourceId": "flemish-traffic-regulation-2024",
+      "sourceSha256": "114b3ee90b2c58fee5ef43f1943240b07067f8d89b52340b26f65c68fde373b7"
+    },
+    {
+      "sourceId": "road-code-1975",
+      "sourceSha256": "3bb0999a8e13804dda68098bd360c74eba6751924b5f9ff2ce0db8f1d6d9a21d"
+    },
+    {
+      "sourceId": "council-of-state-judgment-266069-2026-03-18",
+      "sourceSha256": "16db413bbbb4956cc03ce271435f6399a34c634ea3e2cbbf3c2258f5ccd43d97"
+    },
+    {
+      "sourceId": "road-works-signalling-ministerial-decree-1999",
+      "sourceSha256": "3647b4b08a1b6cc422d790a02ef18998294a70a1b9cab656bfe6cfa687dfe78c"
+    }
+  ],
+  "assigned": [
+    "lk-09c76cb5-897d-4e43-b1ba-32f89facfa42",
+    "lk-105b6784-495d-47a5-9b2e-bb6f7ef4badd",
+    "lk-304408ba-4dc4-4bfa-9e2c-4cf564d9b780",
+    "lk-414514ef-d478-4eef-a966-7e743739c36b",
+    "lk-608832f4-cb9a-47e7-88b2-d4505472b646",
+    "lk-80ae8983-85a3-49e9-ba57-fddd2b38ada5",
+    "lk-dfe85876-249f-403e-974d-230971cfc041",
+    "lk-e2500539-d84e-43a5-a6c4-f592766650ca",
+    "lk-eeaa3b14-b5fd-4678-958d-f94d028210d4",
+    "lk-f3397c4e-74f6-4c53-91c5-d8efa76caf22"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-09c76cb5-897d-4e43-b1ba-32f89facfa42",
+      "inputSha256": "2163a6109307672767454ea90965d58fb56eea28b27699371b90f07d48aacf0b",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Article 4 contains contractor consultation, electronic notification, post-response consultation/protective measures and three-working-day telephone confirmation; transporters have a separate fifteen-working-day response duty. Responses include new or modified installations and general and specific safety measures. Article 1(8) also includes minister-designated central application or connected region-recognized equivalent, omitted from the operative condition. Separate the Chapter II actor and tasks, do not imply this is all underground networks.",
+          "proposedCorrection": "Split independent actor/trigger/deadline obligations; include response content and central point definition, link Article 5 work-start prohibition and Article 5/1 urgent exception.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-47a0b23ea1202b2d0795436a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37dda205312d282f0a8f92b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c218bbbc97c7ee129e09cb22",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e306bcb22b1291ec6570a257",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d706e4d2bb6c0e5462a4b30c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d7bd2b5b1c5ac751ee5298f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic 22 April 2019 amending decree and subsequent amendment/repeal chain establishing the operative interval as of 20 December 2026.",
+        "Exact designated central point or connected recognized regional application, applicable technical code and operator recognition where relevant; working-day calculation."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "2163a6109307672767454ea90965d58fb56eea28b27699371b90f07d48aacf0b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Targeted independent review of cited operative provisions and available material context. Remaining passages, authentic visual layouts, full temporal chain and corpus-wide uniqueness not verified. Article 4 contains contractor consultation, electronic notification, post-response consultation/protective measures and three-working-day telephone confirmation; transporters have a separate fifteen-working-day response duty. Responses include new or modified installations and general and specific safety measures. Article 1(8) also includes minister-designated central application or connected region-recognized equivalent, omitted from the operative condition. Separate the Chapter II actor and tasks, do not imply this is all underground networks."
+    },
+    {
+      "propositionId": "lk-105b6784-495d-47a5-9b2e-bb6f7ef4badd",
+      "inputSha256": "899511d7fc284ad3e14dfc3456677079ca5dec8a8d197b40184e16ec1961c576",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "Thirteen cited evidence bindings were refused as PASSAGE_UNVERIFIED (future-effective federal/Flemish texts). Article 5 text includes activity-specific minimum ages, restrictions on slip roads as well as motorways/expressways and only stopping/diverting traffic; federal Article 6 and Flemish hierarchy require priority of competent officers and traffic lights. The report is explanatory rather than an independent legal duty; the current 1975 rule and Flemish implementing disc characteristics are not established. Separate federal and Flemish rules rather than assuming all future signallers have identical requirements.",
+          "proposedCorrection": "Resolve future-effective source evidence bindings without treating future law as current; split federal activity/age/equipment rules and Flemish worksite supervisor authority; establish actual commencement and current-law transition.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e10"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c34b042a516085d211394907",
+          "outcome": "BLOCKED",
+          "note": "Future-effective source binding is not VERIFIED; read for diagnostic context only, not treated as verified evidence."
+        },
+        {
+          "passageId": "p-625220546926f686841918c0",
+          "outcome": "BLOCKED",
+          "note": "Future-effective source binding is not VERIFIED; read for diagnostic context only, not treated as verified evidence."
+        },
+        {
+          "passageId": "p-179d4bbb17da0e07f23a2add",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-206c1886a7d633f728a80be1",
+          "outcome": "BLOCKED",
+          "note": "Future-effective source binding is not VERIFIED; read for diagnostic context only, not treated as verified evidence."
+        },
+        {
+          "passageId": "p-fa1bb2c7f34a99d8acdea1fd",
+          "outcome": "BLOCKED",
+          "note": "Future-effective source binding is not VERIFIED; read for diagnostic context only, not treated as verified evidence."
+        },
+        {
+          "passageId": "p-30a3dc8a054d85ce26cfb778",
+          "outcome": "BLOCKED",
+          "note": "Future-effective source binding is not VERIFIED; read for diagnostic context only, not treated as verified evidence."
+        }
+      ],
+      "unreadSources": [
+        "Verified bindings to the future-effective federal 2024 Code and Flemish traffic regulation; authentic Gazette texts, applicable commencement amendments, subsequent changes and implementing instruments.",
+        "Region-specific transitional applicability; current 1975 regime must remain distinct.",
+        "Current 1975 signaller rules and Flemish C3 characteristics; exact jurisdictional interplay."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "899511d7fc284ad3e14dfc3456677079ca5dec8a8d197b40184e16ec1961c576",
+        "policyVersion": "2.1.0",
+        "evidenceRead": false,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Targeted independent review of cited operative provisions and available material context. Remaining passages, authentic visual layouts, full temporal chain and corpus-wide uniqueness not verified. Thirteen cited evidence bindings were refused as PASSAGE_UNVERIFIED (future-effective federal/Flemish texts). Article 5 text includes activity-specific minimum ages, restrictions on slip roads as well as motorways/expressways and only stopping/diverting traffic; federal Article 6 and Flemish hierarchy require priority of competent officers and traffic lights. The report is explanatory rather than an independent legal duty; the current 1975 rule and Flemish implementing disc characteristics are not established. Separate federal and Flemish rules rather than assuming all future signallers have identical requirements."
+    },
+    {
+      "propositionId": "lk-304408ba-4dc4-4bfa-9e2c-4cf564d9b780",
+      "inputSha256": "1881029edab0c02cef478e757707ab513f8f56767fa1195af78912d24276261f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Article 6/2 §1 requires design-stage immediate notification, transporter response within fifteen working days, consultation with client/designer if needed and transfer of information/measures to contractor; §2 has a separate response and conditional consultation involving the contractor. The structured action misses the design-stage handoff, the explicit two response duties, protective measures and maintenance of route marking in §3. Later consultations must be by agreement within reasonable/binding time. Trial-trench waiver does not waive all protective measures. Off-site assessment document must be transmitted.",
+          "proposedCorrection": "Represent §1 design handoff and §2 contractor response as separate stages, with receipt-based deadlines, binding utility time limits, §3 protective measures and maintenance of marking, off-site document and narrow waiver.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e2cbbd99ccae0ae2383355a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d005a8d707b3a97f83022a68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5b3530fa4aa01619f09f5fb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42fe6b048470d71868897e48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37fd8d60cfa27614b9b7c4be",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d7bd2b5b1c5ac751ee5298f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e306bcb22b1291ec6570a257",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d706e4d2bb6c0e5462a4b30c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic 22 April 2019 amending decree and subsequent amendment/repeal chain establishing the operative interval as of 20 December 2026.",
+        "Exact designated central point or connected recognized regional application, applicable technical code and operator recognition where relevant; working-day calculation."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "1881029edab0c02cef478e757707ab513f8f56767fa1195af78912d24276261f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Targeted independent review of cited operative provisions and available material context. Remaining passages, authentic visual layouts, full temporal chain and corpus-wide uniqueness not verified. Article 6/2 §1 requires design-stage immediate notification, transporter response within fifteen working days, consultation with client/designer if needed and transfer of information/measures to contractor; §2 has a separate response and conditional consultation involving the contractor. The structured action misses the design-stage handoff, the explicit two response duties, protective measures and maintenance of route marking in §3. Later consultations must be by agreement within reasonable/binding time. Trial-trench waiver does not waive all protective measures. Off-site assessment document must be transmitted."
+    },
+    {
+      "propositionId": "lk-414514ef-d478-4eef-a966-7e743739c36b",
+      "inputSha256": "258a2c98cc57273635259a4cf80fa7a1df9711fcb895304149f3676d4cec0a89",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Article 6/3 §1 nonmanual small planned works requires not only trial trenches but all protective and preservation measures before execution. It also requires route-marking maintenance and an assessment document sent when transporter does not attend. The waiver concerns trenches or transporter presence only. Article 6/1 transfer of information does not replace notification. The §1 first sentence mentions §2 despite §2 expressly addressing manual works; preserve this textual tension rather than conflating categories.",
+          "proposedCorrection": "Include protective measures, route-marking maintenance and absent-transporter document, distinguish §1 from §2 and document the narrow waiver and Article 6/1 interaction.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-42fe6b048470d71868897e48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37fd8d60cfa27614b9b7c4be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7cd03c10ae62bc1d5673e42f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d7bd2b5b1c5ac751ee5298f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e306bcb22b1291ec6570a257",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d706e4d2bb6c0e5462a4b30c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2cbbd99ccae0ae2383355a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d005a8d707b3a97f83022a68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5b3530fa4aa01619f09f5fb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic 22 April 2019 amending decree and subsequent amendment/repeal chain establishing the operative interval as of 20 December 2026.",
+        "Exact designated central point or connected recognized regional application, applicable technical code and operator recognition where relevant; working-day calculation."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "258a2c98cc57273635259a4cf80fa7a1df9711fcb895304149f3676d4cec0a89",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Targeted independent review of cited operative provisions and available material context. Remaining passages, authentic visual layouts, full temporal chain and corpus-wide uniqueness not verified. Article 6/3 §1 nonmanual small planned works requires not only trial trenches but all protective and preservation measures before execution. It also requires route-marking maintenance and an assessment document sent when transporter does not attend. The waiver concerns trenches or transporter presence only. Article 6/1 transfer of information does not replace notification. The §1 first sentence mentions §2 despite §2 expressly addressing manual works; preserve this textual tension rather than conflating categories."
+    },
+    {
+      "propositionId": "lk-608832f4-cb9a-47e7-88b2-d4505472b646",
+      "inputSha256": "8333051f3365f63fb8b4d9bcb60d11e27051f644db7a19ac12f789efff6c32a6",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Article 5 first paragraph exempts urgent repairs from the information-before-start bar specifically. Its second paragraph is without prejudice to the transporter's technical-code obligations and requires all protection/preservation measures; the third paragraph allows only a waiver of trenches or presence, not a general waiver of protection. The title's 'unless the transporter waives' risks extending that waiver to protective measures. Article 5/1 urgent repairs independently require appropriate protection and separate procedure.",
+          "proposedCorrection": "Limit waiver strictly to trial trench execution or attendance; explicitly preserve all protection measures and transporter technical-code duties; link separate urgent-repair rule.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-37dda205312d282f0a8f92b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c218bbbc97c7ee129e09cb22",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2cbbd99ccae0ae2383355a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d7bd2b5b1c5ac751ee5298f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e306bcb22b1291ec6570a257",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d706e4d2bb6c0e5462a4b30c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic 22 April 2019 amending decree and subsequent amendment/repeal chain establishing the operative interval as of 20 December 2026.",
+        "Exact designated central point or connected recognized regional application, applicable technical code and operator recognition where relevant; working-day calculation."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "8333051f3365f63fb8b4d9bcb60d11e27051f644db7a19ac12f789efff6c32a6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Targeted independent review of cited operative provisions and available material context. Remaining passages, authentic visual layouts, full temporal chain and corpus-wide uniqueness not verified. Article 5 first paragraph exempts urgent repairs from the information-before-start bar specifically. Its second paragraph is without prejudice to the transporter's technical-code obligations and requires all protection/preservation measures; the third paragraph allows only a waiver of trenches or presence, not a general waiver of protection. The title's 'unless the transporter waives' risks extending that waiver to protective measures. Article 5/1 urgent repairs independently require appropriate protection and separate procedure."
+    },
+    {
+      "propositionId": "lk-80ae8983-85a3-49e9-ba57-fddd2b38ada5",
+      "inputSha256": "8cd5acffe4ee47dee1c8e88fbf0db534b1af0b67a548cc1e14545db06577cbc9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Article 6/3 §2 specifies the client electronic notice, contractor telephone confirmation and possibility that transporter chooses to attend at start. If hard top layer exceeds 25 cm the immediate telephone notification may be made by the transporter wishing to work, utility operator or contractor. The proposition assigns the stop and reporting broadly to contractor, and says contractor signs the record; the text instead requires joint on-site recording, without express signature language in §2. Two working days run from stop notification, after appointment; continuation is conditional on permission and any additional measures.",
+          "proposedCorrection": "Preserve all authorized notifying actors, optional transporter attendance, exact joint recording rather than unsupported mandatory signature, and conditional permission/timing.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-42fe6b048470d71868897e48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37fd8d60cfa27614b9b7c4be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7cd03c10ae62bc1d5673e42f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d7bd2b5b1c5ac751ee5298f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e306bcb22b1291ec6570a257",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d706e4d2bb6c0e5462a4b30c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2cbbd99ccae0ae2383355a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d005a8d707b3a97f83022a68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5b3530fa4aa01619f09f5fb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic 22 April 2019 amending decree and subsequent amendment/repeal chain establishing the operative interval as of 20 December 2026.",
+        "Exact designated central point or connected recognized regional application, applicable technical code and operator recognition where relevant; working-day calculation."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "8cd5acffe4ee47dee1c8e88fbf0db534b1af0b67a548cc1e14545db06577cbc9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Targeted independent review of cited operative provisions and available material context. Remaining passages, authentic visual layouts, full temporal chain and corpus-wide uniqueness not verified. Article 6/3 §2 specifies the client electronic notice, contractor telephone confirmation and possibility that transporter chooses to attend at start. If hard top layer exceeds 25 cm the immediate telephone notification may be made by the transporter wishing to work, utility operator or contractor. The proposition assigns the stop and reporting broadly to contractor, and says contractor signs the record; the text instead requires joint on-site recording, without express signature language in §2. Two working days run from stop notification, after appointment; continuation is conditional on permission and any additional measures."
+    },
+    {
+      "propositionId": "lk-dfe85876-249f-403e-974d-230971cfc041",
+      "inputSha256": "ac710721e5fa531b7a6cb6a17665d42bf273e549a8768b141b58288d3ef3e976",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Article 6/4 permits immediate urgent repair only after notice and consultation. Mechanical removal of the upper layer is restricted to manual impossibility and prior transporter instructions. The stop exception is the transporter's or utility operator's assessment of safety of persons or goods, not contractor discretion. Joint staking and recording follow only when continuation by mechanical means is not authorized and temporary urgent-repair solution is inappropriate; immediate action then required. Written confirmation by the working transporter or utility operator within eight days differs from Chapter II 24-hour confirmation.",
+          "proposedCorrection": "Bind prior instructions, distinguish responsible actors, condition joint staking and immediate action on denied continuation plus inappropriate temporary solution, preserve separate eight-day confirmation and narrow safety exception.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-37fd8d60cfa27614b9b7c4be",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7cd03c10ae62bc1d5673e42f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed7f1e4b79e16e1e720b2187",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d7bd2b5b1c5ac751ee5298f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e306bcb22b1291ec6570a257",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d706e4d2bb6c0e5462a4b30c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2cbbd99ccae0ae2383355a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d005a8d707b3a97f83022a68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5b3530fa4aa01619f09f5fb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic 22 April 2019 amending decree and subsequent amendment/repeal chain establishing the operative interval as of 20 December 2026.",
+        "Exact designated central point or connected recognized regional application, applicable technical code and operator recognition where relevant; working-day calculation."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "ac710721e5fa531b7a6cb6a17665d42bf273e549a8768b141b58288d3ef3e976",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Targeted independent review of cited operative provisions and available material context. Remaining passages, authentic visual layouts, full temporal chain and corpus-wide uniqueness not verified. Article 6/4 permits immediate urgent repair only after notice and consultation. Mechanical removal of the upper layer is restricted to manual impossibility and prior transporter instructions. The stop exception is the transporter's or utility operator's assessment of safety of persons or goods, not contractor discretion. Joint staking and recording follow only when continuation by mechanical means is not authorized and temporary urgent-repair solution is inappropriate; immediate action then required. Written confirmation by the working transporter or utility operator within eight days differs from Chapter II 24-hour confirmation."
+    },
+    {
+      "propositionId": "lk-e2500539-d84e-43a5-a6c4-f592766650ca",
+      "inputSha256": "be7548c82c8c12d8c10f38802b249a802e0e957e2f00fa6838d3e3f464497594",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Article 3 supports the design-stage client/designer consultation, immediate electronic notification and handoff, but separately imposes a fifteen-working-day transporter response with existing and planned installation situation plans and pre/post-start safety rules. Consultation expressly determines general and particular instructions and location methods; these are not fully structured. Article 1(8) includes designated and connected recognized applications. Separate actor/deadline responsibilities and preserve Chapter II exclusion of small planned and urgent works.",
+          "proposedCorrection": "Split design notification, transporter reply, consultation and information handoff with precise contents, central point definition and links to contractor Article 4.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d706e4d2bb6c0e5462a4b30c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47a0b23ea1202b2d0795436a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37dda205312d282f0a8f92b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e306bcb22b1291ec6570a257",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d7bd2b5b1c5ac751ee5298f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic 22 April 2019 amending decree and subsequent amendment/repeal chain establishing the operative interval as of 20 December 2026.",
+        "Exact designated central point or connected recognized regional application, applicable technical code and operator recognition where relevant; working-day calculation."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "be7548c82c8c12d8c10f38802b249a802e0e957e2f00fa6838d3e3f464497594",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Targeted independent review of cited operative provisions and available material context. Remaining passages, authentic visual layouts, full temporal chain and corpus-wide uniqueness not verified. Article 3 supports the design-stage client/designer consultation, immediate electronic notification and handoff, but separately imposes a fifteen-working-day transporter response with existing and planned installation situation plans and pre/post-start safety rules. Consultation expressly determines general and particular instructions and location methods; these are not fully structured. Article 1(8) includes designated and connected recognized applications. Separate actor/deadline responsibilities and preserve Chapter II exclusion of small planned and urgent works."
+    },
+    {
+      "propositionId": "lk-eeaa3b14-b5fd-4678-958d-f94d028210d4",
+      "inputSha256": "4c7655ade86dd1aac58aa22974c7646df5a206dbb5e648da6c79783bb75c4d1e",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "Three federal consolidated bindings are PASSAGE_UNVERIFIED. Verified amending Articles 57 and 58 corroborate the postponement and F17/F18 transition, but Article 85 §2 also extends school transport/taxis access to bus lanes until 1 June 2030, and §3 sets a distinct 1 January 2035 F111/F113 transition; the general 2045 statement is incomplete. Judgment 266.069 supports annulment of Article 8 §2, not permanent exclusion of any later replacement. The assertion that no open question exists is premature absent verified successor and regional amendments. Keep the judgment, repeal/commencement and sign transitions distinct.",
+          "proposedCorrection": "Resolve future evidence binding, split commencement/repeal, transitions (including §2 access and §3) and partial annulment, verify subsequent replacement and regional dates. Treat signs' missing graphics as unverified, not full evidence.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e2",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-72333dac1a20a6467933c6d7",
+          "outcome": "BLOCKED",
+          "note": "Future-effective source binding is not VERIFIED; read for diagnostic context only, not treated as verified evidence."
+        },
+        {
+          "passageId": "p-8f5d2ffcb91bb51354e24fc9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ea0792f6046419d413c6e50",
+          "outcome": "BLOCKED",
+          "note": "Future-effective source binding is not VERIFIED; read for diagnostic context only, not treated as verified evidence."
+        },
+        {
+          "passageId": "p-bfbcceeb26912ed24f025c9f",
+          "outcome": "BLOCKED",
+          "note": "Future-effective source binding is not VERIFIED; read for diagnostic context only, not treated as verified evidence."
+        },
+        {
+          "passageId": "p-74a1f81a7c238d45fdab3120",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c3900c6bf13b16b112cfe6f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f08596d48fdd3e066d50d863",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c8dc2e3a6d5f8cf88ecbd9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4d8c326724d011060797f5c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Verified bindings to the future-effective federal 2024 Code and Flemish traffic regulation; authentic Gazette texts, applicable commencement amendments, subsequent changes and implementing instruments.",
+        "Region-specific transitional applicability; current 1975 regime must remain distinct.",
+        "Full authentic sign/marking annexes, regional repeal and commencement instruments, replacement if any of annulled Article 8 §2."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "4c7655ade86dd1aac58aa22974c7646df5a206dbb5e648da6c79783bb75c4d1e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": false,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Targeted independent review of cited operative provisions and available material context. Remaining passages, authentic visual layouts, full temporal chain and corpus-wide uniqueness not verified. Three federal consolidated bindings are PASSAGE_UNVERIFIED. Verified amending Articles 57 and 58 corroborate the postponement and F17/F18 transition, but Article 85 §2 also extends school transport/taxis access to bus lanes until 1 June 2030, and §3 sets a distinct 1 January 2035 F111/F113 transition; the general 2045 statement is incomplete. Judgment 266.069 supports annulment of Article 8 §2, not permanent exclusion of any later replacement. The assertion that no open question exists is premature absent verified successor and regional amendments. Keep the judgment, repeal/commencement and sign transitions distinct."
+    },
+    {
+      "propositionId": "lk-f3397c4e-74f6-4c53-91c5-d8efa76caf22",
+      "inputSha256": "31e634ff1c27c9e88f1e98009c264e52e648e15e4adc43a7a1ae95b86fa330c6",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "Six cited future-effective evidence bindings are PASSAGE_UNVERIFIED. Verified amending Article 54 changes the future federal marking wording; 1975 Article 73 confirms the current orange marking regime in the archived version. Flemish Article 55 text additionally requires authorization specifying signs and removal once work ends, omitted here. The PTV 662 fluorescent foil material appears in explanatory reports, not a verified binding technical instrument; it is not equivalent to the marking-color rule. Regional successor implementing measures and continued 1999 decree applicability are unresolved.",
+          "proposedCorrection": "Separate operative federal future marking rule, current marking regime, regional worksite duties/authorization and explanatory sign-foil material. Resolve future evidence and relevant technical/implementing instruments before promotion.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e12",
+            "e13",
+            "e14"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2c6d50efb69ade0fea9a77ab",
+          "outcome": "BLOCKED",
+          "note": "Future-effective source binding is not VERIFIED; read for diagnostic context only, not treated as verified evidence."
+        },
+        {
+          "passageId": "p-9ef74222df9a55fa93655ee0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c633eee72343ea6fe40a264e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b2d7084f53212e73b4c3ecd0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14f731dfd0a80357be79dea2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94d606f0c1f7072a4a339097",
+          "outcome": "BLOCKED",
+          "note": "Future-effective source binding is not VERIFIED; read for diagnostic context only, not treated as verified evidence."
+        },
+        {
+          "passageId": "p-cb9b4dd85c76f6fa57baa35c",
+          "outcome": "BLOCKED",
+          "note": "Future-effective source binding is not VERIFIED; read for diagnostic context only, not treated as verified evidence."
+        },
+        {
+          "passageId": "p-5dd82077ecab6f90dff7370e",
+          "outcome": "BLOCKED",
+          "note": "Future-effective source binding is not VERIFIED; read for diagnostic context only, not treated as verified evidence."
+        },
+        {
+          "passageId": "p-174e657f5f5b2d1a65501433",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-186b5b51ba86cadcc7612ea6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63e386793d173c824a48ba9a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Verified bindings to the future-effective federal 2024 Code and Flemish traffic regulation; authentic Gazette texts, applicable commencement amendments, subsequent changes and implementing instruments.",
+        "Region-specific transitional applicability; current 1975 regime must remain distinct.",
+        "PTV 662 or authoritative equivalent; Flemish implementing signalling rules, status of 1999 decree after transition; Brussels and Walloon rules."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "31e634ff1c27c9e88f1e98009c264e52e648e15e4adc43a7a1ae95b86fa330c6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": false,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Targeted independent review of cited operative provisions and available material context. Remaining passages, authentic visual layouts, full temporal chain and corpus-wide uniqueness not verified. Six cited future-effective evidence bindings are PASSAGE_UNVERIFIED. Verified amending Article 54 changes the future federal marking wording; 1975 Article 73 confirms the current orange marking regime in the archived version. Flemish Article 55 text additionally requires authorization specifying signs and removal once work ends, omitted here. The PTV 662 fluorescent foil material appears in explanatory reports, not a verified binding technical instrument; it is not equivalent to the marking-color rule. Regional successor implementing measures and continued 1999 decree applicability are unresolved."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 88704f54511690a04f4fdb083cc5c54bbd94c4bf",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 12.6
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 88704f54511690a04f4fdb083cc5c54bbd94c4bf",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.2
+    }
+  ],
+  "notes": "Independent LR7-C semantic review. Future-effective unverified passages deliberately BLOCKED; archived text examined diagnostically without certifying evidence. Full context, current and historic validity, and corpus-wide uniqueness not established. No PASS."
+}
