@@ -142,6 +142,118 @@ def verified_preparation(repo, ref, rid, head):
     return base
 
 
+
+def preparation_files(repo, ref, rid, base, head):
+    """Bind the complete receipt inventory to the single prepared commit.
+
+    The compare endpoint caps file inventories at 300. Refuse at the cap
+    rather than misclassifying a truncated publication as a duplicate.
+    """
+    result = receipt(repo, ref, rid)["result"]
+    paths = result.get("changedFiles")
+    if (not isinstance(paths, list) or not 1 <= len(paths) < 300
+            or any(not isinstance(p, str) or not p or
+                   any(part in ("", ".", "..") for part in p.split("/"))
+                   for p in paths) or len(set(paths)) != len(paths)):
+        raise ValueError("unverified prepared file inventory")
+    comparison = api("GET", f"/repos/{repo}/compare/{base}...{head}?per_page=1")
+    files = comparison.get("files")
+    if (comparison.get("status") != "ahead" or comparison.get("ahead_by") != 1
+            or (comparison.get("merge_base_commit") or {}).get("sha") != base
+            or not isinstance(files, list) or len(files) >= 300
+            or len(files) != len(paths)
+            or any(not isinstance(f, dict) or f.get("status") not in
+                   ("added", "modified", "removed") for f in files)
+            or {f.get("filename") for f in files} != set(paths)):
+        raise ValueError("incomplete or inconsistent prepared file inventory")
+    return sorted(paths)
+
+
+class TreeReader:
+    """Read immutable Git tree entries, including mode; never read branch code."""
+    def __init__(self, repo):
+        self.repo = repo
+        self.commits = {}
+        self.trees = {}
+
+    def root(self, commit):
+        if commit not in self.commits:
+            row = api("GET", f"/repos/{self.repo}/git/commits/{commit}")
+            tree = (row.get("tree") or {}).get("sha", "")
+            if row.get("sha") != commit or not SHA.fullmatch(tree):
+                raise ValueError("unverified commit tree")
+            self.commits[commit] = tree
+        return self.commits[commit]
+
+    def entries(self, tree):
+        if tree not in self.trees:
+            row = api("GET", f"/repos/{self.repo}/git/trees/{tree}")
+            entries = row.get("tree")
+            if (row.get("sha") != tree or row.get("truncated") is not False
+                    or not isinstance(entries, list)):
+                raise ValueError("incomplete Git tree")
+            indexed = {}
+            for entry in entries:
+                name, sha = entry.get("path"), entry.get("sha", "")
+                if (not isinstance(name, str) or not name or "/" in name
+                        or name in indexed or not SHA.fullmatch(sha)):
+                    raise ValueError("invalid Git tree entry")
+                indexed[name] = (entry.get("type"), entry.get("mode"), sha)
+            self.trees[tree] = indexed
+        return self.trees[tree]
+
+    def file(self, commit, path):
+        tree = self.root(commit)
+        parts = path.split("/")
+        for i, part in enumerate(parts):
+            entry = self.entries(tree).get(part)
+            if entry is None:
+                return None
+            kind, mode, sha = entry
+            if i == len(parts) - 1:
+                if kind != "blob" or mode not in ("100644", "100755"):
+                    raise ValueError("unsupported publication file type")
+                return mode, sha
+            if kind != "tree" or mode != "040000":
+                raise ValueError("non-directory publication ancestor")
+            tree = sha
+        raise ValueError("empty publication path")
+
+
+def classify_content(base_files, prepared_files, main_files):
+    """Classify exact tree entries; absence is distinct from a failed read."""
+    if not base_files or not (base_files.keys() == prepared_files.keys() == main_files.keys()):
+        raise ValueError("incomplete comparison")
+    if any(base_files[p] == prepared_files[p] for p in base_files):
+        raise ValueError("unchanged entry in prepared inventory")
+    matched = sum(main_files[p] == prepared_files[p] for p in base_files)
+    conflicts = sum(main_files[p] != base_files[p] and main_files[p] != prepared_files[p]
+                    for p in base_files)
+    if matched == len(base_files):
+        return "DUPLICATE_CONTENT_UNRECONCILED", matched, conflicts
+    if conflicts:
+        return "CONFLICTING_CONTENT", matched, conflicts
+    if matched:
+        return "PARTIAL_DUPLICATE_CONTENT", matched, conflicts
+    return "NEW_CONTENT", matched, conflicts
+
+
+def publication_content(repo, ref, rid, base, head, main, reader):
+    paths = preparation_files(repo, ref, rid, base, head)
+    snapshots = [{p: reader.file(commit, p) for p in paths}
+                 for commit in (base, head, main)]
+    outcome, matched, conflicts = classify_content(*snapshots)
+    if outcome == "DUPLICATE_CONTENT_UNRECONCILED":
+        # Exact ancestry proves the original prepared commit, whose trailer and
+        # accepted markers were checked by verified_preparation, reached main.
+        # Squash/cherry-pick or independent identical content is NOT proof.
+        comparison = api("GET", f"/repos/{repo}/compare/{head}...{main}?per_page=1")
+        if (comparison.get("status") in ("ahead", "identical")
+                and (comparison.get("merge_base_commit") or {}).get("sha") == head):
+            outcome = "ALREADY_PUBLISHED"
+    return outcome, matched, conflicts, len(paths)
+
+
 def historical_pr_exists(repo, branch):
     # A branch with any previous PR (including a closed PR) is not recoverable
     # here. The exact head filter avoids relying on eventual full-list paging.
@@ -191,6 +303,8 @@ def run(repo, apply=False, offset=0):
         offset %= len(rows)
         rows = (rows[offset:] + rows[:offset])[:MAX_CANDIDATES]
     created = failures = 0
+    outcomes = {}
+    reader = TreeReader(repo)
     for rid, head in rows:
         if created >= MAX_CREATIONS:
             break
@@ -200,8 +314,20 @@ def run(repo, apply=False, offset=0):
             if not base:
                 print(f"{rid}: not eligible for automatic PR recovery")
                 continue
-            # Recheck the live branch and absence of any historical PR.
-            if tip(repo, branch) != head or historical_pr_exists(repo, branch):
+            main = tip(repo, "main")
+            outcome, matched, conflicts, total = publication_content(
+                repo, ref, rid, base, head, main, reader)
+            outcomes[outcome] = outcomes.get(outcome, 0) + 1
+            print(json.dumps({"requestId": rid, "outcome": outcome,
+                              "preparedCommit": head, "mainCommit": main,
+                              "responseCommit": ref, "matchedFiles": matched,
+                              "conflictingFiles": conflicts, "totalFiles": total},
+                             sort_keys=True))
+            if outcome != "NEW_CONTENT":
+                continue
+            # Recheck live refs and PR history before making any mutation.
+            if (tip(repo, branch) != head or historical_pr_exists(repo, branch)
+                    or tip(repo, "main") != main):
                 continue
             print(f"{rid}: verified original preparation at {head[:12]}")
             if not apply:
@@ -226,7 +352,7 @@ def run(repo, apply=False, offset=0):
             if isinstance(error, urllib.error.HTTPError) and error.code in (401, 403, 429):
                 break
     print(json.dumps({"observedCandidates": len(rows), "created": created, "failures": failures,
-                      "apply": apply, "responseCommit": ref}, sort_keys=True))
+                      "apply": apply, "responseCommit": ref, "contentOutcomes": outcomes}, sort_keys=True))
     return int(bool(failures))
 
 
