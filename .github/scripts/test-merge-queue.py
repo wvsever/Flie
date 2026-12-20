@@ -399,6 +399,11 @@ class QueuePolicy(unittest.TestCase):
         finally:
             q.reset_immutable_cache()
 
+    def test_ranking_reuses_observed_base_without_another_ref_read(self):
+        with patch.object(q, "main_sha") as main, patch.object(q, "priority_lanes", return_value={}):
+            self.assertEqual(q.rank_at_base([], "a" * 40), [])
+            main.assert_not_called()
+
     def test_immutable_cache_has_memory_and_entry_bounds(self):
         q.reset_immutable_cache()
         try:

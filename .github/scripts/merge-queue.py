@@ -45,8 +45,10 @@ FACTORY_RETRY_MINUTES = 15
 # A priority label advances effective creation by 24 hours. An older ordinary
 # PR still outranks newly arriving priority work; the lane is not absolute.
 PRIORITY_ADVANCE = datetime.timedelta(hours=24)
-IMMUTABLE_CACHE_MAX_ENTRIES = 128
-IMMUTABLE_CACHE_MAX_BYTES = 16 * 1024 * 1024
+# Keep exact immutable objects across several admission cycles, with a hard memory cap.
+IMMUTABLE_CACHE_MAX_ENTRIES = 384
+IMMUTABLE_CACHE_MAX_BYTES = 32 * 1024 * 1024
+BATCH_NEGATIVE_SCAN_ENABLED = True
 IMMUTABLE_CACHE = OrderedDict()
 IMMUTABLE_CACHE_BYTES = 0
 IMMUTABLE_CACHE_HITS = 0
@@ -989,7 +991,7 @@ def recover_blocked_candidate(pr, owner, base):
     if (not candidates([fresh]) or "queue:blocked" not in labels(fresh) or not same_repo(fresh)
             or not owner_authored(fresh, owner) or fresh["mergeable"] is not True
             or (fresh["head"]["sha"], fresh["head"]["ref"]) != (head, branch)
-            or api("GET", f"/compare/{base}...{head}?per_page=1")["behind_by"] != 0):
+            or ranking_behind_count(base, head) != 0):
         return False
     state, runs, _ = ci_approval_state(fresh, base, ci_runs(head))
     run = latest_run(runs, head, branch)
@@ -1381,8 +1383,7 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None, sync_blocked=
     # The fresh pre-write and pre-merge head/base checks below are unchanged.
     base = main_sha() if observed_base is None else observed_base
     trace("candidate_evaluation", pr=number, head=head, base=base)
-    comparison = api("GET", f"/compare/{base}...{head}?per_page=1")
-    if comparison["behind_by"] != 0:
+    if ranking_behind_count(base, head) != 0:
         publication = publication_id(branch)
         if busy:
             mark(pr, "queue:stale", "Behind main; synchronized when it reaches the head of the queue", enabled)
@@ -1466,7 +1467,13 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None, sync_blocked=
         if enabled:
             try:
                 api("PUT", f"/pulls/{number}/update-branch", {"expected_head_sha": head})
-                trace("branch_update_requested", pr=number, head=head, base=base)
+                previous_run = latest_run(running, head, branch)
+                trace("branch_update_requested", pr=number, head=head, base=base,
+                      state=stale_ci, runId=previous_run.get("id") if previous_run else None,
+                      runAttempt=(previous_run.get("run_attempt") or 1) if previous_run else None)
+                notice("Queue synchronization diagnostic v1: " + json.dumps(
+                    {"pr": number, "head": head, "base": base, "state": stale_ci,
+                     "runId": previous_run.get("id") if previous_run else None}, sort_keys=True))
             except urllib.error.HTTPError as error:
                 outcome = update_refused(pr, error, enabled)
                 if outcome == "skip":
@@ -1904,14 +1911,14 @@ def bounded_preparation_deadline(started, deadline, priority):
     return min(deadline, started + PRIORITY_PREPARE_SECONDS) if priority else deadline
 
 
-def in_flight_first(pulls):
+def in_flight_first(pulls, observed_base=None):
     """Rank priority lanes before current-base investment at safe admission boundaries.
 
     Within a lane, retain the existing synchronization/CI preference and
     effective age ordering. Known red blocked heads remain last. Already
     reserved heads and active groups are reconciled separately.
     """
-    base = main_sha()
+    base = main_sha() if observed_base is None else observed_base
     lanes = priority_lanes(pulls)
     ranked, stale = [], []
     for index, pr in enumerate(pulls):
@@ -1955,6 +1962,11 @@ def in_flight_first(pulls):
             "first": ordered[0][2]["number"] if ordered else None,
         }, sort_keys=True))
     return [pr for _, _, pr in ordered]
+
+
+def rank_at_base(pulls, base):
+    """Reuse a live base observation for scheduling only, never final admission."""
+    return in_flight_first(pulls, observed_base=base)
 
 
 def sweep(owner, owner_token, enabled, progress=None, prefiles=None, sync_blocked=None, cleanup_state=None):
@@ -2093,7 +2105,7 @@ def prewarm_ci(reserved, ordered, attempted):
                     or pr["mergeable"] is not True):
                 continue
             head, branch = pr["head"]["sha"], pr["head"]["ref"]
-            if api("GET", f"/compare/{base}...{head}?per_page=1")["behind_by"] != 0:
+            if ranking_behind_count(base, head) != 0:
                 continue
             state, runs, _ = ci_approval_state(pr, base, ci_runs(head))
             key = (pr["number"], head, base)
@@ -2135,7 +2147,7 @@ def prefile_next(head, ordered, prefiles):
     """
     base = main_sha()
     sha, branch = head["head"]["sha"], head["head"]["ref"]
-    if (api("GET", f"/compare/{base}...{sha}?per_page=1")["behind_by"] != 0
+    if (ranking_behind_count(base, sha) != 0
             or ci_state(ci_runs(sha), sha, branch) != "pending"):
         return
     for item in ordered:
@@ -2151,7 +2163,7 @@ def prefile_next(head, ordered, prefiles):
         other_head = pr["head"]["sha"]
         if pr["number"] in prefiles:
             return
-        if api("GET", f"/compare/{base}...{other_head}?per_page=1")["behind_by"] == 0:
+        if ranking_behind_count(base, other_head) == 0:
             return
         if main_sha() != base:
             return

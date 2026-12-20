@@ -16,6 +16,7 @@ from pathlib import Path
 import re
 import sys
 import tempfile
+import time
 import urllib.error
 import urllib.parse
 from types import SimpleNamespace
@@ -58,6 +59,11 @@ SPEC_ATTEMPTS = 2
 _speculation_attempt = None
 STRUCTURAL_REJECTIONS = {"UNSUPPORTED_PATHS", "UNSUPPORTED_CHANGE", "BASE_PATH_CHANGED", "NAVIGATION_ONLY"}
 STRUCTURAL_CACHE_LIMIT = 256
+# A negative scheduling hint cannot authorize a merge, reserve main, or
+# suppress an active group. Re-evaluate even identical snapshots periodically.
+NEGATIVE_SCAN_MAX_SECONDS = 30
+NEGATIVE_SCAN_MAX_SKIPS = 2
+NEGATIVE_SCAN_MAX_ENTRIES = 32
 
 _spec = importlib.util.spec_from_file_location("ci_scope", Path(__file__).with_name("ci-scope.py"))
 _scope = importlib.util.module_from_spec(_spec)
@@ -1065,6 +1071,10 @@ def scan_once(q, listed, owner, base, size, preparing=False, required_first=None
     committed_skips = []
     profiles = []
     rejected = structural_rejections(q)
+    if required_first is not None and (base, required_first[1]) in rejected:
+        batch_diagnostic(q, "reserved_structural_shortfall", base=base, pr=required_first[0],
+                         head=required_first[1], reason=rejected[(base, required_first[1])])
+        return [], []
     if sum(structural_key(base, p) not in rejected for p in queued) < 2:
         # No possible group even if every remaining mutable gate turns green.
         # Do not consume a fairness deferral or repeat prepare/CI API reads.
@@ -1078,7 +1088,8 @@ def scan_once(q, listed, owner, base, size, preparing=False, required_first=None
     if ordering is not None and "ordered" in ordering:
         ordered = ordering["ordered"]
     else:
-        ordered = q.in_flight_first(queued)
+        rank = getattr(q, "rank_at_base", None)
+        ordered = rank(queued, base) if rank is not None else q.in_flight_first(queued)
         if ordering is not None:
             ordering["ordered"] = ordered
     if required_first is not None:
@@ -1087,7 +1098,12 @@ def scan_once(q, listed, owner, base, size, preparing=False, required_first=None
         if len(reserved) != 1:
             return [], []
         ordered = reserved + [p for p in ordered if p["number"] != number]
-    pressure = workload_capacity(q)
+    if ordering is not None and "pressure" in ordering:
+        pressure = ordering["pressure"]
+    else:
+        pressure = workload_capacity(q)
+        if ordering is not None:
+            ordering["pressure"] = pressure
     for item in ordered[:LOOKAHEAD]:
         # Cached rejects can use the listed exact head only to decline batching.
         # A changed head is re-evaluated, and positive admission always reads
@@ -1165,6 +1181,44 @@ def scan_once(q, listed, owner, base, size, preparing=False, required_first=None
 
 
 def scan(q, listed, owner, base, size, preparing=False, required_first=None):
+    """Suppress only repeated unsuccessful optional scans on the same live identity.
+
+    No successful cohort is cached. Membership, head, base, mode, reserved
+    head, label/order and listing metadata changes invalidate the hint.
+    Hidden CI/review changes are rechecked after at most two skipped scans
+    or 30 seconds; ordinary admission remains available in the meantime.
+    """
+    if not getattr(q, "BATCH_NEGATIVE_SCAN_ENABLED", False):
+        return scan_uncached(q, listed, owner, base, size, preparing, required_first)
+    signature = tuple((p["number"], p["head"]["sha"], p["head"]["ref"],
+                       (p["head"].get("repo") or {}).get("full_name"),
+                       tuple(sorted(q.labels(p))), p.get("updated_at"),
+                       p.get("mergeable"), p.get("mergeable_state"))
+                      for p in q.candidates(listed))
+    key = (base, owner, size, preparing, required_first, signature)
+    cache = getattr(q, "_batch_negative_scans", None)
+    if cache is None:
+        cache = q._batch_negative_scans = OrderedDict()
+    started = time.monotonic()
+    hint = cache.pop(key, None)
+    if hint is not None:
+        first, skips = hint
+        age = started - first
+        if 0 <= age < NEGATIVE_SCAN_MAX_SECONDS and skips < NEGATIVE_SCAN_MAX_SKIPS:
+            cache[key] = (first, skips + 1)
+            batch_diagnostic(q, "negative_scan_skipped", base=base, preparing=preparing,
+                             reason="UNCHANGED_NEGATIVE_SCAN", count=skips + 1,
+                             elapsedSeconds=int(age), candidates=len(signature))
+            return [], []
+    selected, deferred = scan_uncached(q, listed, owner, base, size, preparing, required_first)
+    if len(selected) < 2:
+        cache[key] = (time.monotonic(), 0)
+        while len(cache) > NEGATIVE_SCAN_MAX_ENTRIES:
+            cache.popitem(last=False)
+    return selected, deferred
+
+
+def scan_uncached(q, listed, owner, base, size, preparing=False, required_first=None):
     ordering = {}
     selected, skipped = scan_once(q, listed, owner, base, size, preparing, required_first, ordering=ordering)
     # A greedy singleton may have the wrong workload class or overlap with
