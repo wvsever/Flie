@@ -1277,7 +1277,8 @@ def wake_prepared_pool():
     if os.environ.get("FACTORY_PREPARED_POOL_WAKE") != "true":
         return
     try:
-        api("POST", "/actions/workflows/legal-factory-prepared-pool.yml/dispatches", {"ref": "main"})
+        api("POST", "/actions/workflows/legal-factory-prepared-pool.yml/dispatches",
+            {"ref": "main", "inputs": {"reason": "main-advanced"}})
         notice("Prepared review pool refill dispatched after main advanced")
     except Exception as error:  # noqa: BLE001 - push, demand and recovery remain independent
         notice(f"Prepared review pool wake deferred: {type(error).__name__}")
