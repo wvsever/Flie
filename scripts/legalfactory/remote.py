@@ -9,6 +9,7 @@ Nothing here calls a model, uses a secret beyond the workflow's own token, runs 
 writes to main. Request payloads, proposition text and legal documents are untrusted data: every parameter is checked
 against a fixed type and pattern, and external programs run only with argument lists built from checked values."""
 import concurrent.futures
+import copy
 import datetime
 import hashlib
 import json
@@ -349,6 +350,8 @@ class Executor:
         self._staged_cache = {}
         self._assessment_context = None
         self._assessment_validation_cache = None
+        self.quality_report_reuse_enabled = False
+        self._quality_report_receipt = None
         self._validator = validator
         self.digest_fn = digest_fn or queue.review_module().proposition_digest
         self.tools = tools or Tools(self.root)
@@ -3375,6 +3378,60 @@ def op_quality_report(ex, request, given):
     return result, files
 
 
+# Retain at most one encoded full projection per dedicated read-only sweep.
+# Never reuse across runners, main commits, dates or evidence modes.
+QUALITY_REPORT_CACHE_BYTES = 96 * 1024 * 1024
+
+
+def op_quality_report_with_reuse(ex, request, given):
+    # Focused output modes and non-evidence-validated reports keep their
+    # existing independent execution. A future option is not implicitly cached.
+    if (not ex.quality_report_reuse_enabled or not isinstance(given, dict)
+            or set(given) - {"asOf", "validateEvidence", "temporalCandidatesOnly"}
+            or given.get("validateEvidence", True) is not True
+            or given.get("temporalCandidatesOnly", False) is not False
+            or not isinstance(given.get("asOf"), str)):
+        return op_quality_report(ex, request, given)
+    head = ex.head()
+    rid = request.get("requestId")
+    if not head or not isinstance(rid, str) or not REQUEST_ID.fullmatch(rid):
+        return op_quality_report(ex, request, given)
+    key = (head, given["asOf"])
+    # The corpus is pinned by the recovery worker. The response ref can
+    # advance independently, including publication of previously absent
+    # authentication markers. Refresh it before checking the exact read set.
+    ex.store.refresh()
+    receipt = ex._quality_report_receipt
+    if receipt is not None and receipt["key"] == key:
+        if ex.store.path_entries(receipt["inputs"]) == receipt["inputs"]:
+            result = copy.deepcopy(receipt["result"])
+            result["projectionReuse"] = {
+                "computedForRequestId": receipt["requestId"],
+                "baseCommit": head,
+                "computedAgainstStoreCommit": receipt["storeCommit"],
+                "checkedAgainstStoreCommit": ex.store.tip,
+                "authenticationPathsRechecked": len(receipt["inputs"]),
+                "freshValidationExecuted": False,
+            }
+            return result, dict(receipt["files"])
+    ex._quality_report_receipt = None
+    tip = ex.store.tip
+    with ex.store.capture_reads() as trace:
+        result, files = op_quality_report(ex, request, given)
+    # Cache only successful validated output from one immutable authentication
+    # snapshot. Missing paths are included: a later marker invalidates a
+    # negative result. Do not retain oversized projections in memory.
+    if (result.get("baseCommit") == head and result.get("evidenceValidationPerformed") is True
+            and ex.head() == head and ex.store.tip == tip and trace["tips"] <= {tip}
+            and sum(map(len, files.values())) <= QUALITY_REPORT_CACHE_BYTES):
+        ex._quality_report_receipt = {
+            "key": key, "requestId": rid, "storeCommit": tip,
+            "inputs": ex.store.path_entries(trace["paths"]),
+            "result": copy.deepcopy(result), "files": dict(files),
+        }
+    return result, files
+
+
 def op_source_coverage(ex, request, given):
     p = params(given, required={"asOf": date}, optional={"validateEvidence": boolean})
     from . import quality, sourcecoverage
@@ -3619,7 +3676,7 @@ OPERATIONS = {
     "validate.branch": (op_validate_branch, "validate a branch or pull request's legal changes with main's code"),
     "validate.history": (op_validate_history, "review-history guard on a branch, or for inline corrections"),
     "source.coverage": (op_source_coverage, "Known legal source coverage and dependency blockers"),
-    "quality.report": (op_quality_report, "LR7 quality projection: dimensions, relevance, conflicts and review status"),
+    "quality.report": (op_quality_report_with_reuse, "LR7 quality projection: dimensions, relevance, conflicts and review status"),
     "retrieval.query": (op_retrieval_query, "LR7 retrieval: propositions by domain, mode, date, actor and quality"),
 }
 

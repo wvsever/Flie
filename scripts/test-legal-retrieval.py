@@ -460,6 +460,63 @@ class TrustedRetrieval(unittest.TestCase):
         self.assertIn(A, self.trusted._history_blocks(self.report))
 
 
+class TrustedPassageProvenance(unittest.TestCase):
+    def setUp(self):
+        from legalfactory import trusted_passages
+        self.module = trusted_passages
+        self.evidence = {"id": "ev-1", "sourceId": "act", "sourceSha256": "a" * 64,
+                         "passageId": "p-1", "versionId": "version-1"}
+        self.indexed = {"p-1": {"id": "p-1", "source": "act", "sourceSha256": "a" * 64,
+                               "versionId": "version-1", "authority": "LEGISLATION",
+                               "status": "VERIFIED", "text": "synthetic"}}
+        self.registry = {"act": {"sha256": "a" * 64, "authority": "LEGISLATION", "status": "VERIFIED"}}
+        self.result = {"evidence": ["act#p-1"]}
+
+    def bind(self):
+        return self.module.bind(self.result, {"evidence": [self.evidence]}, self.registry, self.indexed)
+
+    def test_exact_passage_digest_and_version(self):
+        bindings, reasons = self.bind()
+        self.assertEqual(reasons, [])
+        self.assertEqual(bindings[0]["versionId"], "version-1")
+        self.assertEqual(bindings[0]["passageSha256"], self.module.queue.sha(self.indexed["p-1"]))
+        self.assertEqual(bindings[0]["bindingKind"], "INDEXED_PUBLISHER_VERSION")
+        self.assertNotIn("text", bindings[0])
+        self.evidence["versionId"] = self.indexed["p-1"]["versionId"] = ""
+        bindings, reasons = self.bind()
+        self.assertEqual(reasons, [])
+        self.assertEqual(bindings[0]["bindingKind"], "INDEXED_ARCHIVE_SNAPSHOT")
+
+    def test_missing_changed_or_unverified_passage_blocks(self):
+        for change in (
+                lambda: self.evidence.pop("versionId"),
+                lambda: self.indexed["p-1"].update(versionId="other"),
+                lambda: self.indexed["p-1"].update(sourceSha256="b" * 64),
+                lambda: self.registry["act"].update(status="UNKNOWN"),
+                lambda: self.indexed.pop("p-1"),
+                lambda: self.result.update(evidence=["act#missing"])):
+            self.setUp()
+            change()
+            bindings, reasons = self.bind()
+            self.assertEqual(bindings, [])
+            self.assertTrue(reasons)
+
+    def test_attach_withholds_provisional_success_when_passage_missing(self):
+        result = dict(self.result, id=A, digest="a" * 64, authoritative=True, title="synthetic",
+                      assessments=[{}], applicabilityScope={}, regulatoryIds=[])
+        with tempfile.TemporaryDirectory() as temp:
+            path = pathlib.Path(temp) / self.module.queue.PROP_DIR / f"{A}.json"
+            path.parent.mkdir(parents=True)
+            path.write_text(json.dumps({"id": A, "evidence": [self.evidence]}))
+            with mock.patch.object(self.module.queue, "review_module") as review, \
+                    mock.patch.object(quality, "index_passages"):
+                review.return_value.proposition_digest.return_value = result["digest"]
+                self.module.attach(temp, [result], self.registry)
+        self.assertFalse(result["authoritative"])
+        self.assertEqual(result["classification"], "INSUFFICIENT_VERIFICATION")
+        self.assertFalse({"title", "evidence", "assessments", "applicabilityScope"} & result.keys())
+
+
 class Distribution(unittest.TestCase):
     def metadata(self):
         return {"asOf": AS_OF, "evidenceValidationPerformed": True, "committedDomains": ["construction"],
