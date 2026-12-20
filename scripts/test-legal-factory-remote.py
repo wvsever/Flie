@@ -1244,6 +1244,35 @@ class LeaseOnlySchedulingTest(Fixture):
             self.assertEqual(output.read_text(), "full_setup_required=1\n")
         self.assertFalse(ex.store.exists(remote.response_path(request["requestId"])))
 
+    def test_mixed_lease_preflight_bypasses_redundant_sparse_sweep(self):
+        ex = self.runner()
+        package, fence = self.claim(ex, [1])
+        qid, candidate = self.define(ex, [2], SESSION_B)
+        first = remote.REQUEST_PREFIX + SESSION_A
+        self.push(self.request("claims.renew", {"packageId": package["packageId"], "fence": fence}),
+                  first, create=True)
+        heavy = self.request("claims.claim", {"packageId": candidate["packageId"],
+                             "role": "REVIEWER", "queueRequestId": qid}, SESSION_B)
+        self.push(heavy, remote.REQUEST_PREFIX + SESSION_B, create=True)
+        cli = self.cli()
+        output = self.base / "output"
+        with mock.patch.object(cli, "ROOT", ex.root), mock.patch.dict(os.environ, {"GITHUB_OUTPUT": str(output)}):
+            argv = ["--lane", "serialized", "pending", "--any", "--lease-candidate", "--first", first]
+            with mock.patch.object(cli, "legacy_setup_gate", return_value=False):
+                self.assertEqual(cli.main(argv), 0)
+                self.assertEqual(output.read_text(), "pending=1\nlease_candidate=0\n")
+            output.write_text("")
+            with mock.patch.object(cli, "legacy_setup_gate", return_value=True):
+                self.assertEqual(cli.main(argv), 0)
+                self.assertEqual(output.read_text(), "pending=1\nlease_candidate=1\n")
+        # A bounded lease prefix is not proof of sparse eligibility.
+        renew = json.dumps({"operation": "claims.renew", "parameters": {}}).encode()
+        full = json.dumps({"operation": "claims.claim", "parameters": {}}).encode()
+        self.assertEqual(cli.lease_preflight_hint(iter([])), (False, False, 0))
+        self.assertEqual(cli.lease_preflight_hint(iter([renew, full])), (True, False, 2))
+        self.assertEqual(cli.lease_preflight_hint(iter([renew] * 8 + [full])), (True, True, 8))
+        self.assertFalse(ex.store.exists(remote.response_path(heavy["requestId"])))
+
     def test_idle_core_recovery_reaps_without_corpus(self):
         ex = self.runner()
         _, expired_fence = self.claim(ex, [1], ttl=60)
