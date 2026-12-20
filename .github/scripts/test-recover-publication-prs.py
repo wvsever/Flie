@@ -1,5 +1,8 @@
 """Deterministic publication recovery duplicate tests; no network."""
 import importlib.util
+import hashlib
+import json
+import base64
 import pathlib
 import unittest
 from unittest import mock
@@ -15,6 +18,104 @@ OLD, NEW, OTHER = (("100644", c * 40) for c in "123")
 
 
 class RecoveryTest(unittest.TestCase):
+    def test_historical_review_provenance_uses_exact_original_fence(self):
+        session, package, prop = "reviewer-session", "lp-123", "lk-example"
+        digest = "d" * 64
+        reviewed = {"phase": "INITIAL_REVIEW", "packageId": package,
+                    "actor": {"role": "REVIEWER", "sessionId": session},
+                    "assigned": [prop], "items": [{"propositionId": prop, "inputSha256": digest}],
+                    "blocked": []}
+        request = {"requestId": RID, "sessionId": session, "operation": "submit.result",
+                   "parameters": {"fence": 159, "result": reviewed}}
+        original = json.dumps(request).encode()
+        staged = json.dumps(reviewed, indent=2).encode()
+        path = f"submissions/{RID}/result.json"
+        receipt = {"requestId": RID, "operation": "submit.result", "status": "OK",
+                   "sessionId": session, "execution": {"requestCommit": BASE},
+                   "requestSha256": hashlib.sha256(original).hexdigest(),
+                   "result": {"packageId": package, "phase": "INITIAL_REVIEW", "corrections": []},
+                   "files": [{"path": path, "bytes": len(staged),
+                              "sha256": hashlib.sha256(staged).hexdigest()}]}
+        claim = {"packageId": package, "session": session, "fence": 159, "role": "REVIEWER",
+                 "state": "QUEUED", "members": [{"id": prop, "digest": digest}]}
+        def verify(row=receipt, claims=None, original_bytes=original, staged_bytes=staged):
+            with mock.patch.object(recover, "read_blob", side_effect=[original_bytes, staged_bytes]):
+                return recover.verified_review_submission("example/flie", RESPONSE, RID, row,
+                                                          [claim] if claims is None else claims)
+        self.assertTrue(verify())  # actual historical receipt shape: no summary fence/reviewerSession
+        self.assertFalse(verify(claims=[]))
+        self.assertFalse(verify(claims=[claim, claim]))
+        self.assertFalse(verify(claims=[dict(claim, role="IMPROVER")]))
+        self.assertFalse(verify(claims=[dict(claim, fence=160)]))
+        self.assertFalse(verify(claims=[dict(claim, members=[{"id": prop, "digest": "e" * 64}])]))
+        self.assertFalse(verify(original_bytes=original + b" "))
+        self.assertFalse(verify(staged_bytes=staged + b" "))
+        self.assertFalse(verify(row=dict(receipt, result=dict(receipt["result"], fence=160))))
+        self.assertFalse(verify(row=dict(receipt, result=dict(receipt["result"], reviewerSession="other"))))
+
+    def test_large_ledger_uses_pinned_git_blob(self):
+        raw = json.dumps({"claims": [], "padding": "x" * (1024 * 1024)}).encode()
+        sha = hashlib.sha1(f"blob {len(raw)}".encode() + bytes([0]) + raw).hexdigest()
+        row = {"sha": sha, "encoding": "base64", "size": len(raw),
+               "content": base64.b64encode(raw).decode()}
+        with mock.patch.object(recover, "tip", return_value=BASE), \
+                mock.patch.object(recover.TreeReader, "file", return_value=("100644", sha)), \
+                mock.patch.object(recover, "api", return_value=row) as api:
+            self.assertEqual(recover.retained_claims("example/flie"), [])
+            api.assert_called_once_with("GET", f"/repos/example/flie/git/blobs/{sha}")
+            api.return_value = dict(row, size=len(raw) + 1)
+            with self.assertRaises(ValueError):
+                recover.retained_claims("example/flie")
+
+    def test_bulk_wake_counts_only_complete_distinct_packages(self):
+        spec = importlib.util.spec_from_file_location(
+            "bulk_wake", pathlib.Path(__file__).resolve().parents[2] / "scripts/legal-factory-bulk-wake.py")
+        wake = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(wake)
+        session, package = "review-session", "lp-123"
+        reviewed = {"phase": "INITIAL_REVIEW", "packageId": package,
+                    "actor": {"role": "REVIEWER", "sessionId": session},
+                    "assigned": ["lk-one"], "items": [{"propositionId": "lk-one"}], "blocked": []}
+        raw = json.dumps(reviewed).encode()
+        receipt = {"requestId": RID, "operation": "submit.result", "status": "OK",
+                   "sessionId": session, "execution": {"completedAt": "2026-12-20T17:00:00Z"},
+                   "result": {"packageId": package, "phase": "INITIAL_REVIEW", "corrections": [],
+                              "publicationMode": "BULK_CANDIDATE", "assessments": []},
+                   "files": [{"path": f"submissions/{RID}/result.json", "bytes": len(raw),
+                              "sha256": hashlib.sha256(raw).hexdigest()}]}
+        candidate = wake.accepted_candidate(receipt, raw, RID)
+        self.assertIsNotNone(candidate)
+        self.assertIsNone(wake.accepted_candidate(receipt, raw + b" ", RID))
+        self.assertIsNone(wake.accepted_candidate(dict(receipt, status="FAILED"), raw, RID))
+        self.assertIsNone(wake.accepted_candidate(
+            dict(receipt, result=dict(receipt["result"], publicationMode="EXPLICIT")), raw, RID))
+        duplicate = (candidate[0], "other", candidate[2], 1)
+        self.assertFalse(wake.hint_plan([candidate, duplicate], 2, 2)["ready"])
+        distinct = (candidate[0], "third", {"lk-two"}, 1)
+        self.assertTrue(wake.hint_plan([candidate, duplicate, distinct], 2, 2)["ready"])
+        self.assertFalse(wake.hint_plan([candidate, distinct], 2, 2, max_files=1)["ready"])
+        batches = [("2026-12-20T17:00:00Z", str(i),
+                    {str(n) for n in range(i * 10, (i + 1) * 10)}, 11) for i in range(12)]
+        self.assertEqual(wake.hint_plan(batches, 100, 100)["candidatePropositions"], 100)
+        self.assertFalse(wake.hint_plan(batches[:9], 100, 100)["ready"])
+
+    def test_bulk_wake_coalesces_only_targeted_runs(self):
+        import datetime
+        spec = importlib.util.spec_from_file_location(
+            "bulk_wake", pathlib.Path(__file__).resolve().parents[2] / "scripts/legal-factory-bulk-wake.py")
+        wake = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(wake)
+        now = datetime.datetime(2026, 12, 20, 17, 0, tzinfo=datetime.timezone.utc)
+        row = {"display_title": wake.RUN_TITLE, "event": "workflow_dispatch",
+               "head_branch": "main", "status": "queued", "created_at": "2026-12-20T16:59:30Z"}
+        self.assertTrue(wake.dispatch_allowed([], now))
+        self.assertFalse(wake.dispatch_allowed([row], now))
+        self.assertFalse(wake.dispatch_allowed([dict(row, status="completed")], now))
+        self.assertTrue(wake.dispatch_allowed(
+            [dict(row, status="completed", created_at="2026-12-20T16:58:00Z")], now))
+        self.assertTrue(wake.dispatch_allowed([dict(row, display_title="Legal factory requests (publication)")], now))
+        self.assertTrue(wake.dispatch_allowed([dict(row, head_branch="other")], now))
+
     def test_exact_content_classification(self):
         base = {"a": OLD, "b": None}
         prepared = {"a": NEW, "b": NEW}

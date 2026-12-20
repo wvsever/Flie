@@ -24,7 +24,7 @@ import threading
 import time
 
 from . import acquisition, claims, contextview, guard, history_reconciliation, improvement, pilot, protocol, queue, results as results_mod, temporal_attestation
-from . import repair_publication
+from . import repair_publication, review_preparation
 from .remotestore import AlreadyExists, git_env
 
 SCHEMA_VERSION = "1.0.0"
@@ -348,6 +348,7 @@ class Executor:
         self._snapshot_fn = snapshot
         self._snapshots = {}
         self._member_digests = {}
+        self._prepared_review_checks = None
         self._remediation_reports = improvement.RunReports()
         self._staged_cache = {}
         self._assessment_context = None
@@ -599,6 +600,12 @@ class Executor:
                     continue
                 for pack in data.get("packages", [data]) + data.get("recheckPackages", []):
                     if pack.get("packageId") == package_id:
+                        # Old immutable ten-member rejected-inclusive queues predate
+                        # the allocation marker. Preserve their package IDs, but
+                        # never bypass the current exclusive claim policy.
+                        if (name == "queue.json" and earlier.get("operation") == "queue.build"
+                                and lr7c_queue(data)):
+                            return dict(pack, exclusiveLR7C=True)
                         return pack
             raise Refusal("NOT_FOUND", "PACKAGE_NOT_FOUND", f"{package_id} is not in the files of {p['queueRequestId']}")
         built = queue.build_queue(self.snapshot(True), "all", 20, 25, protocol.CURRENT_PROTOCOL_VERSION)
@@ -631,6 +638,8 @@ class Executor:
             return None
         view = {k: claim.get(k) for k in ("packageId", "session", "role", "state", "fence", "expiresAt",
                                           "attempt", "members")}
+        if claim.get("exclusiveLR7C"):
+            view["exclusiveLR7C"] = True
         if "adversarialBinding" in claim:
             view["adversarialBinding"] = claim["adversarialBinding"]
         if "reconciliationTargetDigests" in claim:
@@ -668,17 +677,145 @@ class Executor:
 
 # ---- operations: queue and packages -------------------------------------------------------------------------------
 
+def lr7c_queue(data):
+    """The existing agent contract: rejected-inclusive packages capped at ten.
+    Other ordinary queues retain intentional overlapping independent reviews.
+    """
+    maximum = data.get("maxSize")
+    return (data.get("includeRejected") is True and type(maximum) is int
+            and 1 <= maximum <= 10)
+
+
+def staged_lr7c_coverage(ex, snap, wanted):
+    """Scheduling suppression only, never legal approval or temporal validity.
+
+    Count complete same-day REASSESSMENT sidecars bound to accepted immutable
+    receipts. Revalidate exact source/dependency/assessment bindings against
+    pinned main, including already-published retained submissions. Unknown
+    dimensions count as explicitly assessed, not as legally qualified.
+    """
+    if not wanted:
+        return set()
+    from . import quality
+    covered = set()
+    staged = ex.staged_results()
+    # Read expensive assessment inputs only if a candidate intersects the scope.
+    candidates = []
+    for name, result in staged:
+        if result.get("phase") not in REVIEW_PHASES or result.get("blocked"):
+            continue
+        if result.get("reviewPurpose") == "ADVERSARIAL":
+            continue
+        hits = {i["propositionId"] for i in result["items"]
+                if i["propositionId"] in wanted
+                and i["inputSha256"] == snap["records"][i["propositionId"]]["digest"]}
+        if hits:
+            candidates.append((name, result, hits))
+    if not candidates:
+        return covered
+    writers = protocol.writer_index(results_mod.plain(snap["results"]) + [r for _, r in staged])
+    ctx = None
+    today = ex.now().date().isoformat()
+    for name, result, hits in candidates:
+        if not hits - covered:
+            continue
+        try:
+            marker = ex.store.read(f"staged-names/{name}")
+            rid = marker.decode() if marker else ""
+            if not REQUEST_ID.fullmatch(rid):
+                continue
+            receipt = ex.stored_response(rid)
+            meta = (receipt or {}).get("result") or {}
+            if (not receipt or receipt.get("requestId") != rid or receipt.get("status") != "OK"
+                    or receipt.get("operation") != "submit.result"
+                    or meta.get("publicationMode") != "BULK_CANDIDATE"
+                    or meta.get("resultFile") != name or meta.get("phase") != result["phase"]
+                    or meta.get("packageId") != result["packageId"] or type(meta.get("fence")) is not int
+                    or meta.get("reviewerSession") != result["actor"]["sessionId"]
+                    or receipt.get("sessionId") != result["actor"]["sessionId"]
+                    or not meta.get("assessments")):
+                continue
+            if json.loads(repair_bound_file(ex, receipt, f"submissions/{rid}/result.json")) != result:
+                continue
+            for aid in meta["assessments"]:
+                if not isinstance(aid, str) or not re.fullmatch(r"qa-[a-f0-9]{64}", aid):
+                    continue
+                a = json.loads(repair_bound_file(ex, receipt, f"submissions/{rid}/assessments/{aid}.json"))
+                pid = a.get("propositionId")
+                if (pid not in hits - covered or a.get("lifecycleStage") != "REASSESSMENT"
+                        or a.get("asOf") != today or a.get("provenance") != "INDEPENDENT_SEMANTIC"
+                        or a.get("resultReference") != f"{queue.RESULTS}/{name}"
+                        or a.get("propositionDigest") != snap["records"][pid]["digest"]
+                        or set(a.get("dimensions", {})) != set(quality.DIMENSIONS)
+                        or "construction" not in a.get("productRelevance", {})
+                        or quality.assessment_id(a) != aid):
+                    continue
+                if ctx is None:
+                    ctx = ex.assessment_context(snap)
+                schema, domains, policies, passages, main_results, digests, incoming = ctx
+                indexed = {**main_results, f"{queue.RESULTS}/{name}": result}
+                if not quality.validate_assessment(
+                        a, schema, domains, snap["raw"], digests, snap["sources"], indexed, policies, passages,
+                        writers=protocol.indexed_writers(writers, pid, a["propositionDigest"]), incoming=incoming):
+                    covered.add(pid)
+            if wanted <= covered:
+                break
+        except (Refusal, ValueError, KeyError, TypeError, UnicodeError, OSError):
+            # Unreadable/invalid evidence cannot suppress a new reassessment.
+            continue
+    return covered
+
+
 def op_queue_build(ex, request, given):
     p = params(given, optional={"scope": scope, "size": integer(1, 25), "maxSize": integer(1, 25),
-                                "includeRejected": boolean})
-    size, max_size = p.get("size", 20), p.get("maxSize", 25)
+                                "includeRejected": boolean, "prepareFirst": boolean})
+    size = p.get("size", 20)
+    max_size = p.get("maxSize", 10 if p.get("includeRejected") and size <= 10 else 25)
     if size > max_size:
         raise invalid("size must not exceed maxSize")
-    built = queue.build_queue(ex.snapshot(True), p.get("scope", "all"), size, max_size,
+    snap = ex.snapshot(True)
+    built = queue.build_queue(snap, p.get("scope", "all"), size, max_size,
                               protocol.CURRENT_PROTOCOL_VERSION, include_rejected=p.get("includeRejected", False))
+    allocation = None
+    if lr7c_queue(built):
+        wanted = {m["id"] for k in built["packages"] for m in k["members"]}
+        ledger = ex.ledger(request).load()
+        active = {m["id"] for c in ledger["claims"] if ex.live_claim_view(c, ex.now()) is not None
+                  for m in c["members"]} & wanted
+        staged = staged_lr7c_coverage(ex, snap, wanted - active)
+        built = queue.build_queue(snap, p.get("scope", "all"), size, max_size,
+                                  protocol.CURRENT_PROTOCOL_VERSION, include_rejected=True,
+                                  exclude_ids=active | staged)
+        for k in built["packages"]:
+            k["exclusiveLR7C"] = True
+        allocation = {"mode": "EXCLUSIVE_LR7C", "ledgerRevision": ledger["revision"],
+                      "eligibleBeforeAllocation": len(wanted), "activeExcluded": len(active),
+                      "sameDayReassessmentsExcluded": len(staged),
+                      "eligibleAfterAllocation": built["snapshot"]["counts"]["queued"]}
+        built["allocation"] = allocation
     summary = [{"packageId": k["packageId"], "workId": k["workId"], "priority": k["priority"], "size": k["size"],
                 "regulatoryIds": k["regulatoryIds"]} for k in built["packages"]]
-    return {"snapshot": built["snapshot"], "scope": built["scope"], "packages": summary}, {"queue.json": queue.dump(built)}
+    result = {"snapshot": built["snapshot"], "scope": built["scope"], "packages": summary}
+    files = {"queue.json": queue.dump(built)}
+    if allocation is not None:
+        result["allocation"] = allocation
+    if p.get("prepareFirst"):
+        # Preparation is deliberately read-only; a concurrent claim remains possible.
+        active = {m["id"] for claim in ex.ledger_factory().load()["claims"]
+                  if ex.live_claim_view(claim, ex.now()) is not None
+                  for m in claim["members"]}
+        candidate = next((k for k in built["packages"]
+                          if not active.intersection(m["id"] for m in k["members"])), None)
+        if candidate is not None:
+            prepared, prepared_files = op_bundle_review(ex, request, {
+                "propositionIds": [m["id"] for m in candidate["members"]],
+                "includeChecks": True, "prepared": True})
+            prepared["preparation"]["packageId"] = candidate["packageId"]
+            result["preparedReview"] = prepared
+            files.update(prepared_files)
+        else:
+            result["preparedReview"] = None
+    return result, files
 
 
 def op_packages_define(ex, request, given):
@@ -873,9 +1010,43 @@ def verify_adversarial_binding(ex, snap, binding):
         raise Refusal("STALE", "ADVERSARIAL_BINDING_CHANGED", "proposition, dependency, source or policy changed")
 
 
+def prepared_claim_reference(ex, request, p, package, base):
+    """Reuse a canonical preparation across runners, never across changed snapshots.
+    Only a pre-claim response belonging to this session is eligible here.
+    """
+    rid = p["preparedRequestId"]
+    response = ex.stored_response(rid)
+    if (not response or response.get("requestId") != rid or response.get("status") != "OK"
+            or response.get("sessionId") != request["sessionId"]):
+        raise Refusal("CONFLICT", "PREPARATION_NOT_BOUND", "no accepted preparation for this session")
+    operation = response.get("operation")
+    result = response.get("result") or {}
+    if operation == "queue.build":
+        result = result.get("preparedReview") or {}
+    elif operation != "bundle.review":
+        raise invalid("preparedRequestId must identify a prepared review or queue response")
+    prepared = result.get("preparation") or {}
+    members = {m["id"]: results_mod.member_digest(m) for m in package["members"]}
+    if (prepared.get("packageId") != package["packageId"]
+            or prepared.get("baseCommit") != base
+            or response.get("execution", {}).get("executorCommit") != base
+            or {m["id"]: m["digest"] for m in result.get("members", [])} != members):
+        raise Refusal("STALE", "PREPARATION_STALE", "package members or pinned executor snapshot changed")
+    index_path = response_file(rid, "review-bundle-index.json")
+    bundle_path = response_file(rid, "review-bundle.md")
+    nav = json.loads(repair_bound_file(ex, response, index_path))
+    bound = [f for f in response.get("files", []) if f.get("path") == bundle_path]
+    if (len(bound) != 1 or bound[0].get("sha256") != nav.get("sha256")
+            or bound[0].get("bytes") != nav.get("bytes")):
+        raise Refusal("CONFLICT", "PREPARATION_NOT_BOUND", "bundle index and manifest disagree")
+    return {"requestId": rid, "baseCommit": base, "packageId": package["packageId"],
+            "bundleSha256": nav["sha256"], "states": prepared["states"]}
+
+
 def op_claim(ex, request, given):
     p = params(given, required={"packageId": PACKAGE, "role": claims.ROLES},
-               optional={"ttl": integer(60, claims.MAX_TTL), "queueRequestId": REQUEST_REF})
+               optional={"ttl": integer(60, claims.MAX_TTL), "queueRequestId": REQUEST_REF,
+                         "preparedRequestId": REQUEST_REF})
     led = ex.ledger(request)
     again = replayed(ex, led, request)
     if again:
@@ -943,13 +1114,33 @@ def op_claim(ex, request, given):
                 package.get("findingTargets") != improvement.finding_targets(recheck["items"])):
             raise Refusal("CONFLICT", "REMEDIATION_HANDOFF_CHANGED", "replan the rejected records and finding scope",
                           {"items": recheck["items"]})
+    if package.get("exclusiveLR7C"):
+        if p["role"] != "REVIEWER":
+            raise invalid("exclusive LR7-C queue packages require REVIEWER; use remediation for improvements")
+        # A previously issued queue may be stale even while member digests
+        # are unchanged. Recheck durable coverage before claiming.
+        wanted = {m["id"] for m in package["members"]}
+        covered = staged_lr7c_coverage(ex, ex.snapshot(False), wanted)
+        if covered:
+            raise Refusal("CONFLICT", "LR7C_ALREADY_REASSESSED",
+                          "rediscover work: package contains accepted same-day reassessments",
+                          {"propositionIds": sorted(covered)})
     from . import quality
     evidence_blockers = quality.package_binding_blockers(ex.root, package["members"])
     base = ex.member_base_commit() if ordinary else ex.snapshot(False)["baseCommit"]
+    preparation = None
+    if "preparedRequestId" in p:
+        if p["role"] != "REVIEWER" or package.get("scope", "").startswith(
+                ("adversarial:", "temporal:", "reconciliation:", "remediation:")):
+            raise invalid("preparedRequestId is only supported for ordinary semantic review claims")
+        preparation = prepared_claim_reference(ex, request, p, package, base)
     revision = led.retrying(lambda: led.claim(package, request["sessionId"], p["role"], p.get("ttl", 3600), None, base))
     view = ex.claim_view(led, package["packageId"], request["sessionId"], led.last_fence)
-    return {"revision": revision, "fence": led.last_fence, "claim": view,
-            "leaseUsable": view is not None, "replayed": False, "evidenceBindingBlockers": evidence_blockers}, {}
+    result = {"revision": revision, "fence": led.last_fence, "claim": view,
+              "leaseUsable": view is not None, "replayed": False, "evidenceBindingBlockers": evidence_blockers}
+    if preparation is not None:
+        result["preparedReview"] = preparation
+    return result, {}
 
 
 def op_renew(ex, request, given):
@@ -995,17 +1186,55 @@ def own_improvements(ex, led, request, package_id, current):
     return adjusted
 
 
+def completion_from_submission(ex, request, p):
+    """Bind completion to a durable, accepted review at this exact claim fence.
+    This is not a two-ref atomic transaction. A lost acknowledgement is recovered
+    through the normal immutable request and ledger replay path.
+    """
+    rid = p["submissionRequestId"]
+    response = ex.stored_response(rid)
+    meta = (response or {}).get("result") or {}
+    if (not response or response.get("requestId") != rid or response.get("status") != "OK"
+            or response.get("operation") != "submit.result"
+            or response.get("sessionId") != request["sessionId"]
+            or meta.get("reviewerSession") != request["sessionId"]
+            or meta.get("packageId") != p["packageId"] or meta.get("fence") != p["fence"]
+            or meta.get("phase") not in REVIEW_PHASES):
+        raise Refusal("CONFLICT", "COMPLETION_SUBMISSION_NOT_BOUND", "no accepted review at this session/package/fence")
+    name = meta.get("resultFile")
+    if (not isinstance(name, str) or not RESULT_FILE.fullmatch(name)
+            or ex.store.read(f"staged-names/{name}") != rid.encode()):
+        raise Refusal("CONFLICT", "COMPLETION_SUBMISSION_NOT_BOUND", "missing immutable submission marker")
+    result = json.loads(repair_bound_file(ex, response, f"submissions/{rid}/result.json"))
+    claim = ex.require_live_claim(request, p["packageId"], p["fence"], "REVIEWER")
+    assigned = {m["id"] for m in claim["members"]}
+    blocked = sorted(b["propositionId"] for b in result["blocked"])
+    if (result["actor"]["sessionId"] != request["sessionId"] or result["actor"]["role"] != "REVIEWER"
+            or result["packageId"] != p["packageId"] or result["phase"] != meta["phase"]
+            or set(result["assigned"]) != assigned
+            or set(blocked) | {i["propositionId"] for i in result["items"]} != assigned
+            or ("blocked" in p and sorted(p["blocked"]) != blocked)):
+        raise Refusal("CONFLICT", "COMPLETION_SUBMISSION_NOT_BOUND", "completion coverage differs from staged result")
+    return blocked
+
+
 def op_complete(ex, request, given):
     p = params(given, required={"packageId": PACKAGE, "fence": FENCE},
-               optional={"blocked": id_list(protocol.PROP_ID, "proposition IDs", low=0, high=50)})
+               optional={"blocked": id_list(protocol.PROP_ID, "proposition IDs", low=0, high=50),
+                         "submissionRequestId": REQUEST_REF})
     led = ex.ledger(request)
     again = replayed(ex, led, request)
     if again:
         return again, {}
+    blocked = (completion_from_submission(ex, request, p) if "submissionRequestId" in p
+               else p.get("blocked", []))
     current = own_improvements(ex, led, request, p["packageId"], ex.current_digests())
-    revision = led.retrying(lambda: led.complete(p["packageId"], request["sessionId"], current, p.get("blocked", []),
+    revision = led.retrying(lambda: led.complete(p["packageId"], request["sessionId"], current, blocked,
                                                  None, fence=p["fence"], advance=True))
-    return {"revision": revision, "replayed": False}, {}
+    result = {"revision": revision, "replayed": False}
+    if "submissionRequestId" in p:
+        result.update(submissionRequestId=p["submissionRequestId"], blocked=blocked)
+    return result, {}
 
 
 def op_status(ex, request, given):
@@ -1087,7 +1316,13 @@ def op_bundle_context(ex, request, given):
 def op_bundle_review(ex, request, given):
     p = params(given, optional={"propositionIds": PROP_IDS, "packageId": PACKAGE, "queueRequestId": REQUEST_REF,
                                 "lean": boolean, "withFindingsFrom": id_list(RESULT_FILE, "result file names", high=10),
-                                "includeChecks": boolean, "fence": FENCE})
+                                "includeChecks": boolean, "fence": FENCE, "prepared": boolean,
+                                "contextBudget": integer(1000, 400000), "prefetchLimit": integer(1, 50)})
+    prepared = p.get("prepared", False)
+    if not prepared and ("contextBudget" in p or "prefetchLimit" in p):
+        raise invalid("contextBudget and prefetchLimit require prepared=true")
+    if prepared and ("withFindingsFrom" in p or ("packageId" in p and "propositionIds" in p)):
+        raise invalid("prepared review requires one selection and no previous findings")
     if "packageId" in p:
         package = ex.find_package(request, p)
         if package.get("scope", "").startswith("adversarial:"):
@@ -1098,6 +1333,13 @@ def op_bundle_review(ex, request, given):
                 raise invalid("adversarial bundle must match the claimed binding")
             verify_adversarial_binding(ex, ex.snapshot(False), claim["adversarialBinding"])
     ids = package_ids(ex, request, p)
+    digests = ex.member_digests(ids)
+    if prepared and "packageId" in p:
+        package = ex.find_package(request, p)
+        if any(digests.get(m["id"]) != results_mod.member_digest(m) for m in package["members"]):
+            raise Refusal("STALE", "PACKAGE_STALE", "prepare a fresh package before review")
+        if "fence" in p:
+            ex.require_live_claim(request, package["packageId"], p["fence"], "REVIEWER")
     with tempfile.TemporaryDirectory() as temp:
         out = pathlib.Path(temp) / "bundle.md"
         index = pathlib.Path(temp) / "bundle-index.json"
@@ -1114,17 +1356,51 @@ def op_bundle_review(ex, request, given):
             args += ["--with-findings", *paths]
         checks = None
         if p.get("includeChecks"):
-            checks = precheck(ex)
+            # Reuse successful deterministic checks only inside this pinned executor.
+            if prepared and ex._prepared_review_checks is not None:
+                checks = ex._prepared_review_checks
+            else:
+                checks = precheck(ex)
+                if prepared and all(c["result"] == "PASS" for c in checks):
+                    ex._prepared_review_checks = checks
             (pathlib.Path(temp) / "checks.json").write_text(json.dumps(checks), encoding="utf-8")
             args += ["--checks", str(pathlib.Path(temp) / "checks.json")]
         tool_output(ex.tools.run("legal-review-package.py", *args), "legal-review-package.py")
         data = out.read_bytes()
         index_data = index.read_bytes()
-    digests = ex.member_digests(ids)
-    return {"members": [{"id": i, "digest": digests[i]} for i in ids if digests[i] is not None],
-            "checks": checks, "blind": "withFindingsFrom" not in p,
-            "note": "the bundle hides review and secondOpinions; read it before any other session's conclusions"}, \
-        {"review-bundle.md": data, "review-bundle-index.json": index_data}
+    records = [queue.review_module().read(ex.root / queue.PROP_DIR / f"{pid}.json")
+               for pid in ids if digests[pid] is not None]
+    exposure = sorted(record["id"] for record in records if review_preparation.exposed_review(record))
+    result = {"members": [{"id": i, "digest": digests[i]} for i in ids if digests[i] is not None],
+              "checks": checks, "blind": "withFindingsFrom" not in p and not exposure,
+              "knownReviewExposure": exposure,
+              "note": "review and secondOpinions are hidden; digest-bearing text remains intact. "
+                      "No detected exposure does not prove blindness; attest truthfully."}
+    files = {"review-bundle.md": data, "review-bundle-index.json": index_data}
+    if prepared:
+        context, context_files = op_bundle_context(ex, request, {
+            "propositionIds": ids, "budget": p.get("contextBudget", 24000)})
+        navigation = json.loads(index_data)
+        article_leads = review_preparation.same_article_leads(ex.root, records)
+        selected, omitted = review_preparation.passage_leads(
+            records, navigation, context_files, p.get("prefetchLimit", 50), article_leads)
+        # An absent locator must not prevent retrieval of the available evidence.
+        known = passage_sources(ex.root, selected)
+        missing = [pid for pid in selected if pid not in known]
+        available = [pid for pid in selected if pid in known]
+        passage_files = {}
+        if available:
+            _, passage_files = op_source_passages(ex, request, {"passageIds": available})
+        files.update(context_files)
+        files.update(passage_files)
+        result["preparation"] = dict(
+            review_preparation.diagnostics(records, navigation, context_files, missing, omitted, checks),
+            baseCommit=ex.member_base_commit(), packageId=p.get("packageId"),
+            context=context, candidatePassageCount=len(selected) + len(omitted),
+            prefetchedPassageIds=available, prefetchedBytes=sum(map(len, passage_files.values())),
+            contextBytes=sum(map(len, context_files.values())), sameArticleCandidateIds=article_leads,
+            temporalCuePassageIds=review_preparation.temporal_passage_leads(passage_files))
+    return result, files
 
 
 PASSAGES = "docs/legal-knowledge/generated/passages"
@@ -1876,6 +2152,13 @@ def op_submit_result(ex, request, given):
     files = {}
     known = results_mod.plain(snap["results"]) + [r for _, r in staged_results]
     if phase in REVIEW_PHASES:
+        exposed = sorted(i["propositionId"] for i in result["items"]
+                         if i.get("attestation", {}).get("blind")
+                         and review_preparation.exposed_review(snap["raw"].get(i["propositionId"], {})))
+        if exposed:
+            raise Refusal("INVALID", "BLINDNESS_EXPOSURE",
+                          "digest-bearing text contains known prior review commentary; attest non-blind or block",
+                          {"propositionIds": exposed})
         if p.get("propositions"):
             raise invalid("a review submits findings only; corrections are an IMPROVEMENT under an IMPROVER claim")
         # Rebuild from the complete current main + staged result population for each submission.

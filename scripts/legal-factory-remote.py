@@ -160,7 +160,8 @@ def request_dependencies(raw):
         if not isinstance(p, dict):
             return set()
         values = [p.get("queueRequestId"), p.get("publicationRequestId"), p.get("proposalRequestId"),
-                  p.get("verificationSubmissionId"), p.get("verificationRequestId")]
+                  p.get("verificationSubmissionId"), p.get("verificationRequestId"),
+                  p.get("preparedRequestId"), p.get("submissionRequestId")]
         if isinstance(p.get("submissionRequestIds"), list):
             values.extend(p["submissionRequestIds"])
         return {v for v in values if isinstance(v, str) and remote.REQUEST_ID.fullmatch(v)}
@@ -320,6 +321,17 @@ def process_branch(ex, branch, commit, main_ref, lane="all", answered=None, stat
         count += 1
         if statuses is not None:
             statuses[response["status"]] += 1
+        # A durable accepted review may wake the existing publication lane.
+        # This is only a wake-up hint; never let output failure alter the response.
+        if (lane == "serialized" and response["operation"] == "submit.result"
+                and response["status"] == "OK"
+                and (response.get("result") or {}).get("publicationMode") == "BULK_CANDIDATE"
+                and os.environ.get("GITHUB_OUTPUT")):
+            try:
+                with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+                    out.write("bulk_candidate=1\n")
+            except OSError:
+                print("Bulk wake signal unavailable; scheduled recovery remains", file=sys.stderr)
         print(f"{response['requestId']} {response['operation']} -> {response['status']}"
               + (f" ({response['errors'][0]['code']})" if response["errors"] else ""))
     print(f"{branch}: {count} request(s) answered" + (f" in the {lane} lane" if lane != "all" else ""))
@@ -1399,7 +1411,7 @@ def cmd_bulk_plan(args):
                                      if path.split("/")[1] in ids))
     report = health.staged_report(ex.store, ROOT, args.remote, main, markerless)
     report["sampleComplete"] = report["classified"] == len(markerless)
-    plan = health.review_publication_plan(report, ex.now())
+    plan = health.review_publication_plan(report, ex.now(), **health.bulk_publication_settings())
     plan["markerlessSubmissions"] = len(markerless)
     print("Bulk publication plan: " + json.dumps(plan, sort_keys=True), flush=True)
     if plan["trigger"] not in {"TARGET_REACHED", "SUBMISSION_LIMIT", "AGE_LIMIT", "SPLIT_RETRY"}:
