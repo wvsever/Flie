@@ -41,6 +41,7 @@ jobs:
       format_paths: ${{ steps.scope.outputs.format_paths }}
       format_head: ${{ steps.scope.outputs.format_head }}
       tested_head: ${{ steps.scope.outputs.tested_head }}
+      browser_required: ${{ steps.scope.outputs.browser_required }}
     steps:
       # Rapid editing of an unready same-repository PR should be superseded before expensive jobs start.
       # Ready PRs, forks, main and merge groups have no added delay. Cancellation still invalidates the run.
@@ -57,6 +58,12 @@ jobs:
           # Profiling #445 showed that a shallow checkout plus an unshallow fetch added about 19 s.
           # Use the faster single checkout; retain the legal npm and formatting caches below.
           fetch-depth: 0
+      - name: Enforce hosted CI runner policy
+        env:
+          FLIE_RUNNER_ENVIRONMENT: ${{ runner.environment }}
+        run: |
+          ruby .github/scripts/check-hosted-ci.rb --self-test
+          ruby .github/scripts/check-hosted-ci.rb
       - name: Test change routing
         run: python3 .github/scripts/test-ci-scope.py
       - name: Test download retries and apt source restriction
@@ -121,9 +128,15 @@ jobs:
           ref: ${{ needs.scope.outputs.format_head }}
       - name: Set up Node.js for reduced checks
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        id: npm-cache
         with:
           node-version-file: .nvmrc
           cache: npm
+      - name: Report npm cache restore
+        continue-on-error: true
+        env:
+          CACHE_HIT: ${{ steps.npm-cache.outputs.cache-hit }}
+        run: python3 .github/scripts/ci-resource.py cache npm "$CACHE_HIT" ""
       - name: Documentation, secret, licence and release-note checks
         run: npm run check:repo
       - name: Check changed reduced-scope files with locked Prettier
@@ -149,17 +162,24 @@ jobs:
 
       - name: Set up Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        id: npm-cache
         with:
           node-version-file: .nvmrc
           cache: npm
+      - name: Report npm cache restore
+        continue-on-error: true
+        env:
+          CACHE_HIT: ${{ steps.npm-cache.outputs.cache-hit }}
+        run: python3 .github/scripts/ci-resource.py cache npm "$CACHE_HIT" ""
 
       - name: Install the locked dependency tree
-        run: python3 .github/scripts/ci-retry.py -- npm ci
+        run: python3 .github/scripts/ci-resource.py run npm-install -- python3 .github/scripts/ci-retry.py -- npm ci
 
       # Prettier's cache is keyed by file content and tsc's build info by file hashes, so a restored cache only
       # skips work whose inputs are unchanged. ESLint is not cached: its type-aware rules depend on other files.
       # Saved from main only, so pull-request pushes do not fill the repository's cache budget.
       - name: Restore the formatter and type-checker caches
+        id: static-cache
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
@@ -167,6 +187,13 @@ jobs:
             node_modules/.cache/tsc
           key: static-${{ hashFiles('package-lock.json') }}-${{ github.run_id }}
           restore-keys: static-${{ hashFiles('package-lock.json') }}-
+
+      - name: Report static cache restore
+        continue-on-error: true
+        env:
+          CACHE_HIT: ${{ steps.static-cache.outputs.cache-hit }}
+          CACHE_MATCHED: ${{ steps.static-cache.outputs.cache-matched-key != '' }}
+        run: python3 .github/scripts/ci-resource.py cache static "$CACHE_HIT" "$CACHE_MATCHED"
 
       # Independent read-only checks, side by side; each one's log is a group in this step.
       - name: Audit, format, lint, type check, demo quota tests and repository checks
@@ -224,20 +251,26 @@ jobs:
 
       - name: Set up Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        id: npm-cache
         with:
           node-version-file: .nvmrc
           cache: npm
+      - name: Report npm cache restore
+        continue-on-error: true
+        env:
+          CACHE_HIT: ${{ steps.npm-cache.outputs.cache-hit }}
+        run: python3 .github/scripts/ci-resource.py cache npm "$CACHE_HIT" ""
 
       - name: Install the locked dependency tree
-        run: python3 .github/scripts/ci-retry.py -- npm ci
+        run: python3 .github/scripts/ci-resource.py run npm-install -- python3 .github/scripts/ci-retry.py -- npm ci
 
       # Each suite exits non-zero when a test fails or when it finds no tests.
       - name: Backend unit and local D1/R2 tests
-        run: npm run test -w backend
+        run: python3 .github/scripts/ci-resource.py run backend-tests -- npm run test -w backend
 
       # A3: a crew week against local D1 with a year of history; fails if a request reads too many rows.
       - name: Local cost workload
-        run: npm run workload
+        run: python3 .github/scripts/ci-resource.py run cost-workload -- npm run workload
 
   frontend:
     needs: scope
@@ -278,9 +311,15 @@ jobs:
 
       - name: Set up Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        id: npm-cache
         with:
           node-version-file: .nvmrc
           cache: npm
+      - name: Report npm cache restore
+        continue-on-error: true
+        env:
+          CACHE_HIT: ${{ steps.npm-cache.outputs.cache-hit }}
+        run: python3 .github/scripts/ci-resource.py cache npm "$CACHE_HIT" ""
 
       - name: Look up trusted frontend validation receipt
         id: frontend_reuse
@@ -291,11 +330,11 @@ jobs:
 
       - name: Install the locked dependency tree
         if: steps.frontend_reuse.outputs.hit != 'true'
-        run: python3 .github/scripts/ci-retry.py -- npm ci
+        run: python3 .github/scripts/ci-resource.py run npm-install -- python3 .github/scripts/ci-retry.py -- npm ci
 
       - name: Angular unit tests
         if: steps.frontend_reuse.outputs.hit != 'true'
-        run: npm run test -w frontend
+        run: python3 .github/scripts/ci-resource.py run frontend-tests -- npm run test -w frontend
 
       - name: Record fresh frontend validation
         if: steps.frontend_reuse.outputs.hit != 'true'
@@ -350,15 +389,21 @@ jobs:
 
       - name: Set up Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        id: npm-cache
         with:
           node-version-file: .nvmrc
           cache: npm
+      - name: Report npm cache restore
+        continue-on-error: true
+        env:
+          CACHE_HIT: ${{ steps.npm-cache.outputs.cache-hit }}
+        run: python3 .github/scripts/ci-resource.py cache npm "$CACHE_HIT" ""
 
       - name: Install the locked dependency tree
-        run: python3 .github/scripts/ci-retry.py -- npm ci
+        run: python3 .github/scripts/ci-resource.py run npm-install -- python3 .github/scripts/ci-retry.py -- npm ci
 
       - name: Build PWA and Worker bundle
-        run: npm run build
+        run: python3 .github/scripts/ci-resource.py run build -- npm run build
       - name: First-download size
         run: npm run check:bundle
 
@@ -374,7 +419,7 @@ jobs:
 
   browser:
     needs: scope
-    if: needs.scope.outputs.mode == 'full'
+    if: needs.scope.outputs.browser_required == 'true'
     name: Browser tests (${{ matrix.project }}, shard ${{ matrix.shard }}/3)
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -402,6 +447,10 @@ jobs:
             !/docs/legal-knowledge/
             !/.github/scripts/merge-queue.py
             !/.github/scripts/merge-queue-batch.py
+            !/.github/scripts/merge-queue-git.py
+            !/.github/scripts/merge-queue-recovery.py
+            !/.github/scripts/test-merge-queue-recovery.py
+            !/.github/scripts/queue_performance.py
             !/.github/scripts/test-merge-queue.py
             !/.github/scripts/test-merge-queue-batch.py
             !/.github/scripts/queue-cancellation-report.py
@@ -424,25 +473,39 @@ jobs:
 
       - name: Set up Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        id: npm-cache
         with:
           node-version-file: .nvmrc
           cache: npm
+      - name: Report npm cache restore
+        continue-on-error: true
+        env:
+          CACHE_HIT: ${{ steps.npm-cache.outputs.cache-hit }}
+        run: python3 .github/scripts/ci-resource.py cache npm "$CACHE_HIT" ""
 
       - name: Install the locked dependency tree
-        run: python3 .github/scripts/ci-retry.py -- npm ci
+        run: python3 .github/scripts/ci-resource.py run npm-install -- python3 .github/scripts/ci-retry.py -- npm ci
 
       - name: Find the Playwright version
         id: playwright
         run: echo "version=$(node -p "require('playwright-core/package.json').version")" >> "$GITHUB_OUTPUT"
 
       - name: Restore the Playwright browsers
+        id: browser-cache
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}
 
+      - name: Report browser cache restore
+        continue-on-error: true
+        env:
+          CACHE_HIT: ${{ steps.browser-cache.outputs.cache-hit }}
+          CACHE_MATCHED: ${{ steps.browser-cache.outputs.cache-matched-key != '' }}
+        run: python3 .github/scripts/ci-resource.py cache playwright "$CACHE_HIT" "$CACHE_MATCHED"
+
       - name: Install Chromium for browser tests
-        run: bash .github/scripts/install-chromium.sh
+        run: python3 .github/scripts/ci-resource.py run chromium-install -- bash .github/scripts/install-chromium.sh
 
       # Verify actual installed browser and native library inputs before
       # accepting a receipt. Each matrix shard has its own receipt.
@@ -465,11 +528,11 @@ jobs:
 
       - name: Build frontend for local Worker
         if: steps.browser_reuse.outputs.hit != 'true'
-        run: npm run build -w frontend
+        run: python3 .github/scripts/ci-resource.py run frontend-build -- npm run build -w frontend
 
       - name: Browser tests
         if: steps.browser_reuse.outputs.hit != 'true'
-        run: npm run e2e -- --project=${{ matrix.project }} --shard=${{ matrix.shard }}/3
+        run: python3 .github/scripts/ci-resource.py run browser-tests -- npm run e2e -- --project=${{ matrix.project }} --shard=${{ matrix.shard }}/3
 
       - name: Record fresh browser shard validation
         if: steps.browser_reuse.outputs.hit != 'true'
@@ -536,12 +599,18 @@ jobs:
           sparse-checkout-cone-mode: false
           filter: blob:none
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        id: npm-cache
         with:
           node-version-file: .nvmrc
           cache: npm
+      - name: Report npm cache restore
+        continue-on-error: true
+        env:
+          CACHE_HIT: ${{ steps.npm-cache.outputs.cache-hit }}
+        run: python3 .github/scripts/ci-resource.py cache npm "$CACHE_HIT" ""
       - name: Install the locked dependency tree
-        run: python3 .github/scripts/ci-retry.py -- npm ci
-      - run: npm run build -w frontend
+        run: python3 .github/scripts/ci-resource.py run npm-install -- python3 .github/scripts/ci-retry.py -- npm ci
+      - run: python3 .github/scripts/ci-resource.py run frontend-build -- npm run build -w frontend
       - name: Find the Playwright version
         if: matrix.suite == 'guide'
         id: playwright
@@ -549,17 +618,26 @@ jobs:
 
       - name: Restore the Playwright browsers
         if: matrix.suite == 'guide'
+        id: browser-cache
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}
 
+      - name: Report browser cache restore
+        if: matrix.suite == 'guide'
+        continue-on-error: true
+        env:
+          CACHE_HIT: ${{ steps.browser-cache.outputs.cache-hit }}
+          CACHE_MATCHED: ${{ steps.browser-cache.outputs.cache-matched-key != '' }}
+        run: python3 .github/scripts/ci-resource.py cache playwright "$CACHE_HIT" "$CACHE_MATCHED"
+
       - name: Install Chromium for browser tests
         if: matrix.suite == 'guide'
-        run: bash .github/scripts/install-chromium.sh
+        run: python3 .github/scripts/ci-resource.py run chromium-install -- bash .github/scripts/install-chromium.sh
       - name: Walk the demo guide
         if: matrix.suite == 'guide'
-        run: npm run e2e:demo
+        run: python3 .github/scripts/ci-resource.py run demo-tests -- npm run e2e:demo
       - name: Generate and rehearse the hosted demo export
         if: matrix.suite == 'export'
         run: |
@@ -618,6 +696,17 @@ jobs:
           key: legal-evidence-v2-${{ hashFiles('scripts/legal-review.py', 'scripts/legal-index.py', 'scripts/legalfactory/graph.py') }}-${{ github.run_id }}
           restore-keys: legal-evidence-v2-${{ hashFiles('scripts/legal-review.py', 'scripts/legal-index.py', 'scripts/legalfactory/graph.py') }}-
 
+      - name: Report legal cache restores
+        continue-on-error: true
+        env:
+          EXTRACTION_HIT: ${{ steps.extraction-cache.outputs.cache-hit }}
+          EXTRACTION_MATCHED: ${{ steps.extraction-cache.outputs.cache-matched-key != '' }}
+          EVIDENCE_HIT: ${{ steps.evidence-passes.outputs.cache-hit }}
+          EVIDENCE_MATCHED: ${{ steps.evidence-passes.outputs.cache-matched-key != '' }}
+        run: |
+          python3 .github/scripts/ci-resource.py cache legal-extraction "$EXTRACTION_HIT" "$EXTRACTION_MATCHED"
+          python3 .github/scripts/ci-resource.py cache legal-evidence "$EVIDENCE_HIT" "$EVIDENCE_MATCHED"
+
       - name: Validate relationship graph, review results and run records
         run: |
           set -uo pipefail
@@ -646,6 +735,9 @@ jobs:
 
       - name: Test source dependency discovery
         run: python3 scripts/test-legal-source-dependencies.py
+
+      - name: Test provision timeline candidates and review attachments
+        run: python3 scripts/test-legal-provision-timeline.py
       - name: Test legal context bundle
         run: python3 scripts/test-legal-context.py
 
@@ -666,6 +758,8 @@ jobs:
 
       - name: Test LR7 retrieval modes and read-only quality operations
         run: python3 scripts/test-legal-retrieval.py
+      - name: Test deterministic legal applicability evaluation
+        run: python3 scripts/test-legal-applicability.py
 
       - name: Test legal review change guard
         run: python3 scripts/test-legal-factory-guard.py
@@ -686,6 +780,9 @@ jobs:
 
       - name: Test the DOCX property cleaner
         run: python3 scripts/test-legal-docx-clean.py
+
+      - name: Temporal validity regression diagnostics
+        run: python3 scripts/test-legal-lr7-temporal-regression.py
 
       - name: Legal tooling and acquisition regressions
         if: needs.scope.outputs.mode == 'legal-tooling'
@@ -799,6 +896,7 @@ jobs:
           FRONTEND_RESULT: ${{ needs.frontend.result }}
           OPERATIONS_RESULT: ${{ needs.operations.result }}
           BROWSER_RESULT: ${{ needs.browser.result }}
+          BROWSER_REQUIRED: ${{ needs.scope.outputs.browser_required }}
           DEMO_RESULT: ${{ needs.demo-guide.result }}
           LEGAL_INDEX_RESULT: ${{ needs.legal_index.result }}
         run: |
@@ -808,6 +906,8 @@ jobs:
             full|legal|legal-tooling|queue-tooling|markdown) ;;
             *) echo "Invalid CI scope: $MODE"; exit 1 ;;
           esac
+          case "$BROWSER_REQUIRED" in true|false) ;; *) echo "Invalid browser selection"; exit 1 ;; esac
+          if [[ "$MODE" != full && "$BROWSER_REQUIRED" == true ]]; then exit 1; fi
           failed=0
           expected_reduced=skipped
           if [[ "$MODE" == legal || "$MODE" == queue-tooling ]]; then expected_reduced=success; fi
@@ -819,6 +919,10 @@ jobs:
             expected=skipped
             if [[ "$MODE" == full || ( "$MODE" == legal && "$job" == LEGAL_INDEX ) || ( "$MODE" == legal-tooling && ( "$job" == STATIC || "$job" == LEGAL_INDEX ) ) ]]; then
               expected=success
+            fi
+            if [[ "$job" == BROWSER ]]; then
+              expected=skipped
+              if [[ "$BROWSER_REQUIRED" == true ]]; then expected=success; fi
             fi
             printf '%s: %s (expected %s)\n' "$job" "$result" "$expected"
             if [[ "$result" != "$expected" ]]; then

@@ -1,0 +1,481 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-174cebfc9cc6bd486a7ead5e",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-20261217-lr7-machinery-10"
+  },
+  "baseCommit": "34a21bacebcc1fdc10f8ffd664a5b0d94dcbbdb8",
+  "startedAt": "2026-12-17T20:06:00Z",
+  "completedAt": "2026-12-17T20:08:00Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d"
+    }
+  ],
+  "assigned": [
+    "lk-15a0a9ba-0657-4722-9fb5-c508c01f9acd",
+    "lk-a5bcc056-c1d5-4835-90e9-a148bd6a2654",
+    "lk-a779ab06-0cd1-4f4a-9c54-ea5fe0f8b489",
+    "lk-bf665c45-8a26-4313-8a39-b80db41fa93b",
+    "lk-cd36123d-c554-4d6e-aa38-514565af995a",
+    "lk-d64187a3-71a3-4436-9895-8431b75c5b7b",
+    "lk-e1ab3585-4795-4ffc-9a82-2d424f2a88f1",
+    "lk-ec93ab98-5d19-4cf5-8e66-8a5e69b38645",
+    "lk-f070391d-0a0c-41d9-b2d1-45b09f49a81a",
+    "lk-f8c2715a-cb0b-4326-95e3-7efa7088a57e"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-15a0a9ba-0657-4722-9fb5-c508c01f9acd",
+      "inputSha256": "27d8cfe3dfdb6345be06b066df6fc182123ed0663eb41fa8ccdaf817c19dddee",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Relevant to future autonomous equipment and site supervision; the manufacturer designs the function, while use-site supervision duties require a separate legal basis.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Remote information, limited remote actions and visibility/protective-device prerequisites are correct. The broad description omits the complete and accurate operational information, hazard warnings and prevention of operation when supervision is inactive.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1647c3661d5181b098282cca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a690196d8972b0405c74ec13",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20dcd5e1902bd61cb845a859",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Classification only. Annex III 3.2.4 autonomous remote supervision. Remote information, limited remote actions and visibility/protective-device prerequisites are correct. The broad description omits the complete and accurate operational information, hazard warnings and prevention of operation when supervision is inactive."
+    },
+    {
+      "propositionId": "lk-a5bcc056-c1d5-4835-90e9-a148bd6a2654",
+      "inputSha256": "7de1b70c04489ed5f3d6695020d5be88cd6d798663f6ced4634bcfa112ef3eeb",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Relevant to crane and mobile equipment procurement near overhead lines; does not replace site risk controls.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-34d7ca322e8b09ca38fe3c7e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9fb62bed67be6117885fb2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0dc3b14c6d2a25cd24c4bb3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Classification only. Annex III 3.5.4 overhead electrical lines. The fallback design requirement where contact risk cannot be entirely avoided is accurate. The preceding paragraph separately requires risk prevention where applicable depending on height, including arcing."
+    },
+    {
+      "propositionId": "lk-a779ab06-0cd1-4f4a-9c54-ea5fe0f8b489",
+      "inputSha256": "7123d5780334a4256a57066bc49fac8681f1ae545634120d43be1fb35309ab2a",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Relevant to construction machinery specifications and equipment checks, with direct design duties for manufacturers.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-eb2dacab1225dd1cdf18d9f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2bee6b0adce3fb4132cc4c12",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34d7ca322e8b09ca38fe3c7e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Classification only. Annex III 3.4.3 rollover protection. The requirement for suitable protection for self-propelled machinery carrying persons and presenting rollover risk is accurate, including greater-risk exception. Subsequent paragraphs separately specify deformation-limiting volume and tests."
+    },
+    {
+      "propositionId": "lk-bf665c45-8a26-4313-8a39-b80db41fa93b",
+      "inputSha256": "a822fd53b172ead11c10c51aa10acaa6842d9e3480e6f5f0f0b26a3ec88b9f10",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Relevant to autonomous construction equipment and logistics systems; direct applicability requires manufacturer status.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a690196d8972b0405c74ec13",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-20dcd5e1902bd61cb845a859",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb2dacab1225dd1cdf18d9f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Classification only. Annex III 3.3 autonomous safety functions. The control system must itself execute safety functions even when actions are remotely commanded. Remote supervision cannot replace these independent functions."
+    },
+    {
+      "propositionId": "lk-cd36123d-c554-4d6e-aa38-514565af995a",
+      "inputSha256": "edcac36d9f35c36ffff0aa823b56e093c48c182963de25948ac0405ca714b658",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Relevant to construction plant procurement and maintenance; manufacturer responsible for design.",
+          "evidenceIds": ["e1", "e2"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e0997c81a3bb7aaf14b72f41",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1647c3661d5181b098282cca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a690196d8972b0405c74ec13",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Classification only. Annex III 3.2.1 visibility. Visibility must permit safe operation with tools in foreseeable conditions without endangering persons. Suitable means address inadequate direct visibility where necessary."
+    },
+    {
+      "propositionId": "lk-d64187a3-71a3-4436-9895-8431b75c5b7b",
+      "inputSha256": "b24249b5c316019208cad33adcf6ca978c981371ce83b82b1abf05182ad5374a",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Relevant to specifications for self-propelled site machinery; not a periodic operator testing requirement.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Main and emergency braking are separately testable requirements.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-20dcd5e1902bd61cb845a859",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eb2dacab1225dd1cdf18d9f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2bee6b0adce3fb4132cc4c12",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Classification only. Annex III 3.3.3 main and emergency braking. Main braking and conditional independent emergency braking are accurately distinguished. Emergency control is independent and accessible where necessary for safety in case of failure or insufficient energy."
+    },
+    {
+      "propositionId": "lk-e1ab3585-4795-4ffc-9a82-2d424f2a88f1",
+      "inputSha256": "f8196efa3903772da9d7fbc13962669377f49e10fcdbce79f4daaab8276d4440",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Relevant to mobile plant design and equipment checks, depending on risks and manufacturer scope.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-20dcd5e1902bd61cb845a859",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eb2dacab1225dd1cdf18d9f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2bee6b0adce3fb4132cc4c12",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Classification only. Annex III 3.3.3 parking brake. Parking brake is required where necessary for safety. Combination with one of the specified preceding devices is permitted only where it operates purely mechanically."
+    },
+    {
+      "propositionId": "lk-ec93ab98-5d19-4cf5-8e66-8a5e69b38645",
+      "inputSha256": "3de33707d0e78aeb730c9fb0c773ccac277dcd5834cac594f9b111c69479c345",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Relevant to classification of mobile construction machinery and related products; user sector alone does not determine manufacturer obligations.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-071c4f0f1431045f864da891",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0997c81a3bb7aaf14b72f41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1647c3661d5181b098282cca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Classification only. Annex III chapter 3 mobility risks. The chapter applies to machines and related products presenting mobility risks, defined in 3.1.1. The general principles govern relevance of individual essential requirements."
+    },
+    {
+      "propositionId": "lk-f070391d-0a0c-41d9-b2d1-45b09f49a81a",
+      "inputSha256": "7b9073a5e66ac3dd51824dba576cc9d5f4281686bae7622c463820db98b2c9e9",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Relevant to battery-powered and autonomous equipment procurement and charging-area administration.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-34d7ca322e8b09ca38fe3c7e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9fb62bed67be6117885fb2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0dc3b14c6d2a25cd24c4bb3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Classification only. Annex III 3.5.1 automatic charging. Automatic charging provision refers to mechanical and electrical hazards in 1.3.8.2 and 1.5.1, including contact or collision during autonomous movement to charging station. Scope and design duty match source."
+    },
+    {
+      "propositionId": "lk-f8c2715a-cb0b-4326-95e3-7efa7088a57e",
+      "inputSha256": "c5b3b3d1e2e7e425bcb74e63b62ba1aa56b70a1ba6c7ce07a0e46944813c3703",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Relevant to planning movement and work areas for autonomous construction or logistics equipment; manufacturer supplies instructions.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f0dc3b14c6d2a25cd24c4bb3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f37b26ad2cd5044b3162bb03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bca7cd1444230586cce761ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Classification only. Annex III 3.6.3.3 autonomous instructions. Instructions must state characteristics of intended movement and working areas and danger zones. This does not itself designate the site operator or establish a universal zoning method."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 34a21bacebcc1fdc10f8ffd664a5b0d94dcbbdb8",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 13.3
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 34a21bacebcc1fdc10f8ffd664a5b0d94dcbbdb8",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 3.4
+    }
+  ],
+  "notes": "Independent classification of ten restricted mobile machinery and autonomous equipment records. No remediation, promotion or acceptance vote. Uniqueness remains unknown."
+}

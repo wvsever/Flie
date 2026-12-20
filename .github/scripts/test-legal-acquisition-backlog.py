@@ -28,6 +28,21 @@ class BacklogTests(unittest.TestCase):
                 (docs / name).write_text("{}")
             self.assertEqual([p.name for p in b.manifest_paths(root)], ["legal-acquisition-2026-12-16.json", "legal-acquisition-retry-2026-12-07.json"])
 
+    def test_requested_source_prioritized_without_bypassing_backoff(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = pathlib.Path(d)
+            a = self.row("https://example.invalid/one", "one")
+            c = self.row("https://example.invalid/two", "two")
+            rows, batch = b.build(root, [], [a, c], {}, set(), {"one": {"p1"}}, set(), {},
+                                  "2026-12-19", 1, requested=["two"])
+            self.assertEqual(batch[0]["id"], "two")
+            key = next(r["key"] for r in rows if r["sourceIds"] == ["two"])
+            rows, batch = b.build(root, [], [a, c], {}, set(), {"one": {"p1"}}, set(),
+                                  {key: {"nextAttempt": "2026-12-20", "outcome": "NOT_DOWNLOADED"}},
+                                  "2026-12-19", 1, requested=["two"])
+            self.assertEqual(batch[0]["id"], "one")
+            self.assertEqual(next(r["status"] for r in rows if r["sourceIds"] == ["two"]), "RETRY_DEFERRED")
+
     def test_equivalent_original(self):
         a = self.row("https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32024L0869")
         c = self.row("https://publications.europa.eu/resource/celex/32024L0869?language=eng", "other")
@@ -234,6 +249,67 @@ class BacklogTests(unittest.TestCase):
         row["otherManifestations"] = []
         self.assertEqual(review_queue.project({"rows": [row]}, state, "2026-12-16")["counts"],
                          {"AWAITING_INDEPENDENT_SOURCE_REVIEW": 1})
+
+    def test_published_review_routes_exact_bytes_to_import_preflight(self):
+        import copy
+        digest = "a" * 64
+        url = "https://example.invalid/act"
+        candidate = {"id":"test","title":"Synthetic act","url":url,"authority":"LEGISLATION"}
+        row = {"key":"k","identity":["EU"],"sourceIds":["test"],"status":"CANDIDATE_AWAITING_REVIEW",
+               "candidates":[candidate],"constructionFindingCount":0,"propositionIds":[]}
+        artifact = {"sourceId":"test","sha256":digest,"bytes":100,"runId":"123","artifactId":"456",
+                    "artifactName":"legal-source-candidates","expectedExpiryDay":"2026-12-22"}
+        state = {"k":{"outcome":"DOWNLOADED_UNREVIEWED","sha256":digest,"url":url,"candidateArtifact":artifact}}
+        source = dict(candidate, rawSha256=digest, rawBytes=100, status="VERIFIED", format="html",
+                      language="nl", version="original", legalForce="UNVERIFIED",
+                      review={"reviewer":"synthetic-test","decision":"APPROVE_ARCHIVE",
+                              "notes":"Synthetic fixture only.","reviewedSha256":digest,
+                              "checks":{k:"PASS" for k in ("identity","version","language","completeness",
+                                                         "provenance","copyright","privacy","archiveSafety")}})
+        manifest = {"schemaVersion":"1.0.0","runId":"123","artifactId":"456",
+                    "artifactName":"legal-source-candidates","sources":[source]}
+        def item(day="2026-12-17", m=manifest):
+            return review_queue.project({"rows":[row]}, state, day, [("reviewed.json",m)])["items"][0]
+        routed = item()
+        self.assertEqual(routed["status"], "REVIEWED_IMPORT_PENDING_VALIDATION")
+        self.assertEqual(routed["publishedReviewManifests"][0]["sha256"], digest)
+        self.assertFalse(routed["archiveApprovalGranted"])
+        self.assertEqual(routed["legalForce"], "UNVERIFIED")
+        for field, value in (("rawSha256","b"*64),("rawBytes",101),("url",url+"-other"),
+                             ("legalForce","IN_FORCE"),("authority","CAO")):
+            mismatch = copy.deepcopy(manifest)
+            mismatch["sources"][0][field] = value
+            self.assertEqual(item(m=mismatch)["status"], "AWAITING_INDEPENDENT_SOURCE_REVIEW")
+        mismatch = copy.deepcopy(manifest)
+        mismatch["runId"] = "999"
+        self.assertFalse(item(m=mismatch)["publishedReviewManifests"])
+        mismatch = copy.deepcopy(manifest)
+        mismatch["artifactId"] = "999"
+        self.assertFalse(item(m=mismatch)["publishedReviewManifests"])
+        mismatch = copy.deepcopy(manifest)
+        mismatch["sources"][0]["review"]["checks"]["privacy"] = "UNKNOWN"
+        self.assertFalse(item(m=mismatch)["publishedReviewManifests"])
+        self.assertEqual(item("2026-12-22")["status"], "REVIEW_ARTIFACT_EXPECTED_EXPIRED")
+        row["status"] = "ARCHIVED_DIFFERENT_MANIFESTATION_REVIEW"
+        self.assertEqual(item()["status"], "ARCHIVED_DIFFERENT_MANIFESTATION_REVIEW")
+        row["status"] = "REGISTRY_WAIT_OR_RESTRICTED"
+        self.assertNotEqual(item()["status"], "REVIEWED_IMPORT_PENDING_VALIDATION")
+        row["status"] = "SOURCE_NOT_INDEXED"
+        self.assertFalse(review_queue.project({"rows":[row]}, state, "2026-12-17",
+                                              [("reviewed.json",manifest)])["items"])
+
+    def test_review_manifest_discovery_ignores_legacy_and_reports_invalid(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = pathlib.Path(d)
+            docs = root / "docs"
+            docs.mkdir()
+            (docs / "legal-acquisition-reviewed-2026-12-07.json").write_text(json.dumps({"sources":[]}))
+            (docs / "legal-acquisition-reviewed-2026-12-16.json").write_text(json.dumps({"schemaVersion":"1.0.0","sources":[]}))
+            (docs / "legal-acquisition-reviewed-invalid.json").write_text("{")
+            records, diagnostics = review_queue.reviewed_manifests(root)
+            self.assertEqual([name for name, _ in records], ["legal-acquisition-reviewed-2026-12-16.json"])
+            self.assertEqual({r["status"] for r in diagnostics},
+                             {"LEGACY_OR_UNSUPPORTED_REVIEW_SCHEMA","INVALID_REVIEW_MANIFEST"})
 
     def test_candidate_digest_checked_before_recording_artifact(self):
         with tempfile.TemporaryDirectory() as d:

@@ -115,6 +115,60 @@ def response_summary(response, canonical):
     return raw if len(raw) <= SUMMARY_LIMIT else None
 
 
+def shared_context_view(files):
+    """Optional compact reading view of canonical context Markdown, never a new evidence source.
+
+    Only identical rendered quotations with identical source heading and passage
+    IDs are shared across documents. Keep all other lines (including reasons,
+    scope, truncation notices and missing evidence). Canonical files are untouched.
+    """
+    if len(files) < 2:
+        return None
+    documents = {path: raw.decode("utf-8").split("\n") for path, raw in files.items()}
+    occurrences = {}
+    for path, lines in documents.items():
+        for i in range(4, len(lines)):
+            heading, blank, why, gap, quote = lines[i - 4:i + 1]
+            if not (heading.startswith("### ") and not blank and why.startswith("Why: ")
+                    and not gap and quote.startswith("> ") and len(quote) >= 256):
+                continue
+            passages = re.search(r"\. Passages: (p-[0-9a-f]{24}(?:, p-[0-9a-f]{24})*)\.", why)
+            if passages is None:
+                continue
+            key = (heading, passages[1], quote)
+            occurrences.setdefault(key, []).append((path, i))
+    replacements = {}
+    duplicates = 0
+    for positions in occurrences.values():
+        if len({path for path, _ in positions}) < 2:
+            continue
+        first_path, first_line = positions[0]
+        label = f"S{len(replacements) + 1}"
+        locator = f"{first_path}:{first_line + 1}"
+        replacements[positions[0]] = (
+            f"Shared excerpt {label} (canonical {locator}):\n\n"
+            + documents[first_path][first_line])
+        for pos in positions[1:]:
+            replacements[pos] = f"Read identical shared excerpt {label} above (canonical {locator})."
+            duplicates += 1
+    if not duplicates:
+        return None
+    parts = ["# Shared legal context (navigation view)\n\n"
+             "Read every proposition section and each referenced shared excerpt. Only exactly identical "
+             "rendered quotations from the same source and passage IDs are shared. Original context files "
+             "remain canonical; their line numbers are one-based. Excerpts and omissions are not proof of "
+             "completeness. Retrieve full authoritative passages before deciding or attesting.\n"]
+    for path, lines in documents.items():
+        parts.append(f"\n---\n\nCanonical context: {path}\n\n"
+                     + "\n".join(replacements.get((path, i), line) for i, line in enumerate(lines)))
+    raw = "".join(parts).encode("utf-8")
+    original_bytes = sum(len(data) for data in files.values())
+    if len(raw) >= original_bytes:
+        return None
+    return raw, {"file": "context/shared.md", "bytes": len(raw), "originalBytes": original_bytes,
+                 "bytesSaved": original_bytes - len(raw), "duplicateExcerpts": duplicates}
+
+
 def render_request_index(schema):
     """Generate an exact line-oriented index from the canonical request schema."""
     operations = schema["properties"]["operation"]["enum"]

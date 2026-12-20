@@ -1,7 +1,9 @@
 """Synthetic tests for the LR7-C diagnostic join."""
+import copy
 import importlib.util
 import pathlib
 import unittest
+from unittest import mock
 
 spec = importlib.util.spec_from_file_location("lr7c", pathlib.Path(__file__).with_name("legal-lr7-c.py"))
 mod = importlib.util.module_from_spec(spec)
@@ -71,6 +73,38 @@ class ReconcileTests(unittest.TestCase):
         r = mod.reconcile(i, p, c)
         self.assertEqual(r["summary"]["changedBaselineDigests"], 1)
         self.assertEqual(r["records"][0]["state"], "PENDING")
+
+    def test_shared_results_are_read_and_hashed_once_but_every_binding_is_checked(self):
+        inv, proj, cohort = fixture()
+        other = "lk-other"
+        for doc in (inv, proj, cohort):
+            row = copy.deepcopy(doc["records"][0])
+            row["propositionId"] = other
+            doc["records"].append(row)
+        result = {"items": [{"propositionId": row["propositionId"], "inputSha256": "x",
+                             "passages": [], "disposition": "REJECTED", "findings": []}
+                            for row in proj["records"]]}
+        records = {"shared-result": result}
+        for row in proj["records"]:
+            pid = row["propositionId"]
+            sidecar = {"propositionId": pid, "propositionDigest": "x",
+                       "resultReference": "shared-result", "resultSha256": mod.queue.sha(result),
+                       "reviewerSession": "independent-session", "dimensions": {}, "productRelevance": {}}
+            aid = mod.quality.assessment_id(sidecar)
+            records[mod.quality.ASSESSMENTS + "/" + aid + ".json"] = sidecar
+            row["assessments"] = [{"id": aid, "asOf": proj["asOf"], "staleReasons": [],
+                                   "resultReference": "shared-result", "findingSubcodes": []}]
+        reader = mock.Mock(side_effect=records.__getitem__)
+        with mock.patch.object(mod.queue, "sha", wraps=mod.queue.sha) as digest:
+            report = mod.reconcile(inv, proj, cohort, read_record=reader)
+            self.assertEqual(report["summary"]["currentIndependentAssessmentCoverage"], 2)
+            self.assertEqual(reader.call_args_list.count(mock.call("shared-result")), 1)
+            self.assertEqual(digest.call_args_list.count(mock.call(result)), 1)
+        # A new invocation must read the result again and detect changed content.
+        records["shared-result"] = {**result, "changed": True}
+        with self.assertRaisesRegex(ValueError, "assessment/result binding mismatch"):
+            mod.reconcile(inv, proj, cohort, read_record=reader)
+        self.assertEqual(reader.call_args_list.count(mock.call("shared-result")), 2)
 
     def test_deterministic(self):
         self.assertEqual(mod.markdown(mod.reconcile(*fixture())), mod.markdown(mod.reconcile(*fixture())))

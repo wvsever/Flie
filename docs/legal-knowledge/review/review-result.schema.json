@@ -188,6 +188,10 @@
     "notes": {
       "type": "string"
     },
+    "reviewPurpose": {
+      "const": "ADVERSARIAL",
+      "description": "Optional targeted independent challenge, not an ordinary acceptance vote."
+    },
     "policyVersion": {
       "type": "string",
       "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$",
@@ -489,6 +493,15 @@
     }
   },
   "allOf": [
+    {
+      "if": { "required": ["reviewPurpose"] },
+      "then": {
+        "properties": {
+          "protocolVersion": { "const": "1.1.0" },
+          "phase": { "const": "INITIAL_REVIEW" }
+        }
+      }
+    },
     {
       "if": {
         "properties": {

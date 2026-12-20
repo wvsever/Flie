@@ -40,6 +40,9 @@ ACQUISITION_MANIFEST = re.compile(
     r"docs/legal-acquisition-(?:(?:retry-)?[0-9]{4}-[0-9]{2}-[0-9]{2}|"
     r"reviewed-[0-9]{4}-[0-9]{2}-[0-9]{2}(?:-[a-z0-9]+(?:-[a-z0-9]+)*)?)\.json"
 )
+# Explicitly inspected candidate manifests with nonstandard descriptive names.
+# Do not generalize to arbitrary dated configuration or schema JSON.
+ACQUISITION_MANIFEST_EXACT = {"docs/legal-acquisition-2026-12-17-child-labour-amendment.json"}
 LEGAL_DOCS = {"docs/legal-sources.md", "docs/regulations.md", "docs/regulations-details.md"}
 
 
@@ -50,7 +53,8 @@ def classify(paths):
     for path in paths:
         if path == "docs/demo-guide.md":
             return "full"
-        if PROPOSITION.fullmatch(path) or LEGAL_RECORD.fullmatch(path) or ACQUISITION_MANIFEST.fullmatch(path):
+        if (PROPOSITION.fullmatch(path) or LEGAL_RECORD.fullmatch(path) or ACQUISITION_MANIFEST.fullmatch(path)
+                or path in ACQUISITION_MANIFEST_EXACT):
             mode = "legal"
         elif not (ROOT_MARKDOWN.fullmatch(path) or DOC_MARKDOWN.fullmatch(path)):
             return "full"
@@ -62,7 +66,11 @@ def classify(paths):
 # Deliberately separate application CI routing from the merge queue's existing
 # compatibility classification. These paths are absent from every application's
 # sparse checkout; static checks and the complete legal index still run.
+# Only an edit to this existing standalone Factory workflow qualifies; additions,
+# deletions, mode changes and all other workflows remain full CI.
+FACTORY_REQUEST_WORKFLOW = ".github/workflows/legal-factory-requests.yml"
 LEGAL_TOOLING_EXACT = {
+    FACTORY_REQUEST_WORKFLOW,
     # Factory contracts are not application inputs. Keep classify() unchanged:
     # contract edits require legal-tooling regressions and are not legal data.
     "docs/legal-knowledge/review/quality-assessment.schema.json",
@@ -123,7 +131,31 @@ def classify_ci(paths):
     return "full"
 
 
+# Full validation and browser validation are independent. Unknown paths fail closed.
+# The Markdown locator is a standalone CLI, not an application input.
+BROWSER_INDEPENDENT_EXACT = {"scripts/doc-sections.mjs", ".github/scripts/run-parallel.sh"}
+# Only this existing, reviewed executable is allowed to retain its executable mode.
+# Additions, deletions, mode changes and unknown executable files remain full CI.
+STABLE_EXECUTABLE_EXACT = {".github/scripts/run-parallel.sh"}
+
+
+def browser_relevant(path):
+    return not (path in BROWSER_INDEPENDENT_EXACT
+                or path in QUEUE_TOOLING_EXACT
+                or legal_tooling_path(path)
+                or classify([path]) != "full")
+
+
 ROUTING = {}
+
+
+def browser_required(mode, event):
+    if mode != "full":
+        return False
+    # Keep full main-push/deployment and explicit/unverifiable full runs intact.
+    return not (event in ("pull_request", "workflow_dispatch")
+                and ROUTING.get("reason") in ("FULL_PATHS", "MIXED_VALIDATION_SCOPES")
+                and ROUTING.get("browserRelevant") is False)
 
 
 def route_reason(code, **details):
@@ -132,7 +164,7 @@ def route_reason(code, **details):
 
 def routing_diagnostic(mode, event, head, manifest):
     data = dict(ROUTING, mode=mode, event=event, testedHead=head,
-                browserShardsSelected=6 if mode == "full" else 0,
+                browserShardsSelected=6 if browser_required(mode, event) else 0,
                 formattingManifestBytes=len(manifest.encode()))
     data.setdefault("reason", "UNCLASSIFIED_FULL_FALLBACK")
     return data
@@ -217,17 +249,23 @@ def diff_mode(base, changed=None):
     existing = []
     for i in range(0, len(records) - 1, 2):
         fields = records[i].split()
-        # Symlinks, submodules, executable or other unusual modes require full CI.
-        if len(fields) != 5 or fields[0] not in (b":100644", b":000000"):
+        # Existing allowlisted executables with unchanged mode can be classified.
+        # All other unusual modes and actual mode transitions require full CI.
+        path = records[i + 1].decode("utf-8")
+        stable_executable = (len(fields) == 5 and path in STABLE_EXECUTABLE_EXACT
+                             and fields[0] == b":100755" and fields[1] == b"100755" and fields[4] == b"M")
+        if len(fields) != 5 or (not stable_executable and fields[0] not in (b":100644", b":000000")):
             route_reason("UNSUPPORTED_OLD_MODE", path=records[i + 1].decode("utf-8", errors="replace")[:240])
             return "full"
-        if fields[1] not in (b"100644", b"000000"):
+        if not stable_executable and fields[1] not in (b"100644", b"000000"):
             route_reason("UNSUPPORTED_NEW_MODE", path=records[i + 1].decode("utf-8", errors="replace")[:240])
             return "full"
         if fields[4] not in (b"A", b"D", b"M"):
             route_reason("UNSUPPORTED_DIFF_STATUS")
             return "full"
-        path = records[i + 1].decode("utf-8")
+        if path == FACTORY_REQUEST_WORKFLOW and fields[4] != b"M":
+            route_reason("FACTORY_WORKFLOW_STRUCTURE_CHANGED", path=path)
+            return "full"
         paths.append(path)
         if fields[4] != b"D":
             existing.append(path)
@@ -237,6 +275,7 @@ def diff_mode(base, changed=None):
               else "VERIFIED_" + mode.upper().replace("-", "_") if paths else "EMPTY_DIFF")
     route_reason(reason,
                  changedCount=len(paths), fullPathCount=len(full_paths),
+                 browserRelevant=not paths or any(browser_relevant(p) for p in paths),
                  fullPaths=[p[:240] for p in full_paths[:20]])
     if changed is not None and mode in ("legal", "queue-tooling"):
         # Python queue tools are covered by their own regression tests, not
@@ -295,7 +334,8 @@ def main():
     print(f"CI mode: {mode}")
     with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
         output.write(f"mode={mode}\nformat_paths={manifest}\nformat_head={head}\n"
-                     f"tested_head={tested_head or ''}\n")
+                     f"tested_head={tested_head or ''}\n"
+                     f"browser_required={str(browser_required(mode, event_name)).lower()}\n")
 
 
 if __name__ == "__main__":
