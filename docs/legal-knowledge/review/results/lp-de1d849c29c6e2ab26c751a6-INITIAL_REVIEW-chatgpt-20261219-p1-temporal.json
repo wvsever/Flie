@@ -1,0 +1,274 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-de1d849c29c6e2ab26c751a6",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-20261219-p1-temporal"
+  },
+  "baseCommit": "9c5eeb2fc16835a112bca3ba1969434f16098deb",
+  "startedAt": "2026-12-19T21:27:00Z",
+  "completedAt": "2026-12-19T21:29:00Z",
+  "assigned": [
+    "lk-0571b5a2-9167-42df-abbe-cd5f9f6835dc",
+    "lk-261193a7-00e0-47cc-a040-54a927cfaccc",
+    "lk-5c3def68-cf3f-479f-bf39-992551d347bd",
+    "lk-5dd96c7c-4dda-4d30-9e65-dd7739a44c34",
+    "lk-98f04a28-a263-43c6-9a57-8a463f6159c2"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0571b5a2-9167-42df-abbe-cd5f9f6835dc",
+      "inputSha256": "b63057aa9ff926d09cbc6e25d6ab6086b3db18bc4bc7983f77f9ad197ffc4009",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Article 66 specifically refers to RD article 104 §1bis for the income guarantee allowance. The older-worker comparison is to the wage previously used as the calculation base, not an arbitrary current article 65 wage. The title alone omits these distinct cases.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The archived text records changes effective 1 June 1993, 1 July 2000, 1 January 2003 and 1 July 2013. Those markers do not establish the entire current applicability interval or exact current articles 65 and 104 §1bis following later unemployment reforms.",
+          "evidenceIds": ["e1", "e2", "e4"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bd2499c88bd94b78f54ae8fa",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic article 66 amendments, current article 65 and RD article 104 §1bis, including post-archive changes and applicable transitions."
+      ],
+      "dependencyDigests": {},
+      "notes": "Independent non-blind review of archived cited passages, with incomplete context explicitly identified. No semantic PASS, finding closure, repair equivalence or verified temporal continuity claimed."
+    },
+    {
+      "propositionId": "lk-261193a7-00e0-47cc-a040-54a927cfaccc",
+      "inputSha256": "d2bed541d1367c0e4423a71c4447046e1c2718e28ccbdc559d08986c01642531",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "The title describes a version as in force, whereas the archived 26 April 2024 decree initially set 1 January 2025 and the 20 December 2024 decree replaced that date with 1 January 2026, effective 31 December 2024. The intermediate 2023 wording must not be presented as an operative 2025 version. The current Flemish Codex corroborates the 2026 scope; the September 2026 government decision also indicates subsequent changes requiring independent binding.",
+          "evidenceIds": ["e8", "e12", "e13", "e14"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The cited text includes unauthorized self-employed activity as well as illegal employment; the written declaration and due diligence are cumulative conditions. The later version includes the principal and limits due diligence to specified risk sectors. The proposition mixes direct and indirect chain actors and distinct knowledge requirements, and paraphrases a distinct statutory penalty as liability as if committing the offense. Preserve historical restriction rather than applying this wording today.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e9", "e10", "e11"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ac4635f9c9cf11d58d29efa7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c702c801b37e52b62548619",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dfcdc5f09b1e6b0f24f24440",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-84d487f67eab8f1fb546a962",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c7a94324071413467302c5e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic complete article 12/4 versions, 2025/2026 scope amendments, current implementing decree and risk-sector definition; complete passage p-8c702c801b37e52b62548619 and current data requirements. External Codex corroboration: https://codex.vlaanderen.be/PrintDocument.ashx?id=1040532 and https://codex.vlaanderen.be/PrintDocument.ashx?geannoteerd=false&id=1027853."
+      ],
+      "dependencyDigests": {},
+      "notes": "Independent non-blind review of archived cited passages, with incomplete context explicitly identified. No semantic PASS, finding closure, repair equivalence or verified temporal continuity claimed."
+    },
+    {
+      "propositionId": "lk-5c3def68-cf3f-479f-bf39-992551d347bd",
+      "inputSha256": "d5aa443cad9e6d61ca321b32660d0378b570b21d9b0e4eb4128d6e2a5d7c5dc1",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Article 92 §2(2) starts the two-month period on the first day of the month following the requested benefit month, rather than a generic two months. Article 92 §1 distinguishes stamping received documents from electronic receipt and transmission via the central administration. It is the payment institution's filing duty, not an employer declaration deadline.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The three-year exception is specifically RD article 133 §1 4° b or d, and the six-month exception concerns strike or lock-out. Article 92 §4 separately governs permanent impossibility, including director recognition and deemed completeness for articles 95/96. The §5 extension is not fully quoted; its precise scope and duration remain unverified.",
+          "evidenceIds": ["e4", "e5", "e6"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4433ffbb6664d45953b28a42",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Full authentic article 92 §5, RD article 133 §1 4° b/d, current versions and amendments and transitions."
+      ],
+      "dependencyDigests": {},
+      "notes": "Independent non-blind review of archived cited passages, with incomplete context explicitly identified. No semantic PASS, finding closure, repair equivalence or verified temporal continuity claimed."
+    },
+    {
+      "propositionId": "lk-5dd96c7c-4dda-4d30-9e65-dd7739a44c34",
+      "inputSha256": "d578e473e8c422c36d4e00f7d0182888b396f6609a9bf4a0da81aeda63920b22",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Article 93 §2 starts the one-month re-filing period on the day after return and prohibits its last day from preceding the last day of article 92 §2's filing period. The source contains encoding corruption for the one-month duration; the quoted fragments do not independently establish the full rule.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Article 93 §3 requires the incomplete dossier and proof of impossibility to be sent back within the §2 period. Director recognition of temporary impossibility triggers the additional two months; permanent impossibility leads to a decision after investigations. A late re-filed dossier arriving before the end of the fifth month following article 92 deadlines may be timely if reasons are recognized. These distinct qualifications are not captured.",
+          "evidenceIds": ["e2", "e3", "e4"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5ef66dabc9e8818e18945b72",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic complete article 93 and article 92 cross-reference, encoding-correct source, exact current commencement and transition chain."
+      ],
+      "dependencyDigests": {},
+      "notes": "Independent non-blind review of archived cited passages, with incomplete context explicitly identified. No semantic PASS, finding closure, repair equivalence or verified temporal continuity claimed."
+    },
+    {
+      "propositionId": "lk-98f04a28-a263-43c6-9a57-8a463f6159c2",
+      "inputSha256": "fb4ddaaa3749f970640f037d3b6306a1f6170070ac280624084bb79a0bbbb744",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Article 165 §2 second paragraph requires separate reporting when multiple beneficiaries in a combination cannot be allocated the total value: report the number of such contracts and their total value broken down by works, supplies and services. The proposition merely notes this in limitations, rather than stating the exception to per-beneficiary allocation.",
+          "evidenceIds": ["e2", "e3", "e4"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Compliance indicators are published by the federal digitization service, not a condition on the contracting authority's reporting duty. The reporting actor is the aanbesteder, not the contractor; the exception is strictly award amount below EUR 3000. Distinguish the §1 statistical reporting on request from §2 annual reporting.",
+          "evidenceIds": ["e1", "e4", "e5", "e7"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The article's amendment marker identifies the Act of 8 February 2023 article 10 effective 1 January 2025. Verify the authentic enactment, later amendments and current applicability; the archived February 2026 consolidation alone does not establish continuity.",
+          "evidenceIds": ["e6"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4d33ff4369b92fe151669e06",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Act 8 February 2023 article 10, current articles 163/165, later amendments and the indicator-method implementing measure."
+      ],
+      "dependencyDigests": {},
+      "notes": "Independent non-blind review of archived cited passages, with incomplete context explicitly identified. No semantic PASS, finding closure, repair equivalence or verified temporal continuity claimed."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 9c5eeb2fc16835a112bca3ba1969434f16098deb",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 12.7
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 9c5eeb2fc16835a112bca3ba1969434f16098deb",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.3
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122"
+    },
+    {
+      "sourceId": "foreign-workers-act-1999",
+      "sourceSha256": "e769f178cecb6ee65e09d1e941459fcc1a13f6525e073a7c15950e9a1ebf3189"
+    },
+    {
+      "sourceId": "flemish-foreign-workers-amendment-2024-04-26-gazette",
+      "sourceSha256": "3bb2fe0dc4f9bfd9d3b8316abf53c3cd7da64d30931f04a3913ab2da09ee8dd7"
+    },
+    {
+      "sourceId": "flemish-foreign-workers-amendment-2024-12-20",
+      "sourceSha256": "68a778f7b05522f9fdeae701f692aca1aac11aa1206be9686007642efc115f51"
+    },
+    {
+      "sourceId": "public-procurement-act-2016",
+      "sourceSha256": "55e5e8de82f172620eeb24bfce2ea61b2bf6dafcb33558b33566e3fd358b8a48"
+    }
+  ],
+  "notes": "P1 independent supporting review; no technical equivalence or current-law attestation. Earlier review history was exposed during historical preparation."
+}
