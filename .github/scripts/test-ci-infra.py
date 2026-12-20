@@ -45,6 +45,22 @@ class OwnerFactoryDispatch(unittest.TestCase):
             "sender": {"id": 123, "type": "User"},
         }
 
+    def test_factory_manual_recovery_jobs_require_literal_main_ref(self):
+        workflow = (HERE.parent / "workflows" / "legal-factory-requests.yml").read_text()
+        # Check the job-level predicate rather than comments or later step guards.
+        jobs = dict(re.findall(r"(?ms)^  ([a-z-]+):\n(.*?)(?=^  [a-z-]+:\n|\Z)", workflow))
+        for name in ("execute", "recover-read-only", "report", "publish",
+                     "recover-publication-prs", "start-publication-ci"):
+            with self.subTest(job=name):
+                predicate = re.search(r"(?m)^    if: (.*(?:\n      [^\n]*)*)", jobs[name])
+                self.assertIsNotNone(predicate)
+                self.assertIn("github.ref == 'refs/heads/main'", predicate.group(1))
+        for name in ("route", "read-only"):
+            with self.subTest(job=name):
+                predicate = re.search(r"(?m)^    if: (.*(?:\n      [^\n]*)*)", jobs[name])
+                self.assertIsNotNone(predicate)
+                self.assertIn("github.event_name == 'push'", predicate.group(1))
+
     def test_only_fixed_modes_and_endpoint(self):
         dispatch = load("owner_dispatch", "factory-owner-dispatch.py")
         for mode in ("recovery", "serialized", "publication"):

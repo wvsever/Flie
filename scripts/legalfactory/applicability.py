@@ -10,9 +10,9 @@ import json
 import pathlib
 import re
 
-from . import finding_ledger, quality, rejection_inventory, retrieval
+from . import quality, queue, rejection_inventory, retrieval, trusted_retrieval
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 # Populate only through independent semantic review of the exact mapping digest.
 # Never populate from narrative extraction, a retrieval response or scenario input.
 APPROVED_RULES = {}
@@ -160,10 +160,21 @@ def check_mapping(mapping):
         raise ValueError("deadline requires reviewed timing")
 
 
+def unknown_fields(trace):
+    """Observed missing/invalid inputs, not necessarily decision-blocking inputs."""
+    if trace is None:
+        return set()
+    if "children" in trace:
+        return {field for child in trace["children"] for field in unknown_fields(child)}
+    return {trace["field"]} if trace["value"] == UNKNOWN else set()
+
+
 def evaluate_mapping(mapping, facts, as_of):
     """Internal logic only, never an authorization or public entry point."""
     check_mapping(mapping)
     day(as_of)
+    if not isinstance(facts, dict):
+        raise ValueError("scenario facts must be an object")
     if not mapping["validFrom"] <= as_of < mapping["validUntil"]:
         return {"state": UNKNOWN, "reason": "OUTSIDE_REVIEWED_INTERVAL", "compliance": UNKNOWN}
     condition = expression(mapping["condition"], facts)
@@ -177,7 +188,8 @@ def evaluate_mapping(mapping, facts, as_of):
         values.append({TRUE: FALSE, FALSE: TRUE, UNKNOWN: UNKNOWN}[exception["value"]])
     state = "NOT_APPLICABLE" if FALSE in values else UNKNOWN if UNKNOWN in values else "APPLIES"
     result = {"state": state, "kind": mapping["kind"], "compliance": UNKNOWN,
-              "trace": {"condition": condition, "exception": exception, "transition": transition}}
+              "trace": {"condition": condition, "exception": exception, "transition": transition},
+              "unknownFacts": sorted(unknown_fields(condition) | unknown_fields(exception) | unknown_fields(transition))}
     if state == "APPLIES":
         timing = mapping["timing"]
         if isinstance(timing, dict):
@@ -185,27 +197,51 @@ def evaluate_mapping(mapping, facts, as_of):
                 due = (day(facts.get(timing["eventField"])) +
                        datetime.timedelta(days=timing["calendarDays"])).isoformat()
             except (ValueError, OverflowError, TypeError):
-                return dict(result, state=UNKNOWN, reason="DEADLINE_FACT_UNKNOWN")
+                return dict(result, state=UNKNOWN, reason="DEADLINE_FACT_UNKNOWN",
+                            unknownFacts=sorted(set(result["unknownFacts"]) | {timing["eventField"]}))
             result["deadline"] = due
         result.update(action=mapping["action"], timing=timing)
     return result
 
 
-def eligible(mapping, row, assessment, as_of):
+def dependency_in_force(row, as_of):
+    """Positive force assessment cannot override a recorded application boundary."""
+    if retrieval.legal_force(row, as_of)[0] != "IN_FORCE":
+        return False
+    for key in ("entryIntoForce", "applicationFrom", "applicationUntil", "repeal"):
+        value = row["legalValidity"].get(key, {}).get("value")
+        if value is not None:
+            date = day(value)
+            if (date > day(as_of) if key in ("entryIntoForce", "applicationFrom")
+                    else date <= day(as_of)):
+                return False
+    return True
+
+
+def eligible(mapping, row, record, assessment, as_of, policy_version):
     """Require independent, current, fully qualified Factory evidence."""
     if row["digest"] != mapping["propositionDigest"] or row["kind"] != mapping["kind"]:
         return False
     if retrieval.mode(row, as_of, "construction")[0] != "ACTIONABLE":
         return False
-    if row["reviewStatus"] != "PASSED" or any(row["dimensions"].get(k) != v for k, v in POSITIVE.items()):
+    if row["lifecycle"] != "ACTIVE" or row["reviewStatus"] != "PASSED" or any(
+            row["dimensions"].get(k) != v for k, v in POSITIVE.items()):
         return False
     if set(mapping["evidence"]) != set(row["evidence"]):
         return False
+    # The named assessment must actually support each projected conclusion, not
+    # merely have a known (possibly different) value for each dimension.
+    required = {*POSITIVE, "productRelevance/construction"}
+    if any(record.get("assessmentReferences", {}).get(name) != [assessment["id"]]
+           for name in required):
+        return False
     return (assessment["id"] == mapping["assessmentId"]
+            and assessment["policyVersion"] == policy_version
+            and assessment.get("temporalValidity", {}).get("status") == "VALID"
             and assessment["propositionDigest"] == mapping["propositionDigest"]
             and not assessment["staleReasons"]
             and quality.assessment_current(assessment, as_of)
-            and {*POSITIVE, "productRelevance/construction"} <= set(assessment["qualifiedDimensions"])
+            and required <= set(assessment["qualifiedDimensions"])
             and assessment["dependencyDigests"] == mapping["dependencyDigests"]
             and assessment["sourceDigests"] == mapping["sourceDigests"])
 
@@ -231,15 +267,33 @@ def evaluate(root, rule_id, facts, as_of):
         report = quality.build(root, as_of, evidence_cache=cache)
         meta, rows = retrieval._from_fresh_report(root, report)
         if (meta["evidenceValidationPerformed"] is not True or report["invalidResults"]
-                or report["invalidAssessments"] or meta["policyVersion"] != approval["policyVersion"]):
+                or report["invalidAssessments"] or report["temporalAttestations"]["invalid"]
+                or report["historyReconciliations"]["invalid"]
+                or report["asOf"] != as_of or report["domains"].get("construction") != "CURRENT"
+                or meta["policyVersion"] != approval["policyVersion"]
+                or not meta["baseCommit"] or meta["baseCommit"] != queue.base_commit(root)):
             return dict(result, reason="FACTORY_PROJECTION_UNVERIFIED")
         pid = mapping["propositionId"]
         row_map = {row["id"]: row for row in rows}
         record_map = {rec["propositionId"]: rec for rec in report["records"]}
         row = row_map[pid]
         assessments = [a for a in record_map[pid]["assessments"] if a["id"] == mapping["assessmentId"]]
-        if len(assessments) != 1 or not eligible(mapping, row, assessments[0], as_of):
+        if len(assessments) != 1 or not eligible(mapping, row, record_map[pid], assessments[0], as_of,
+                                                  meta["policyVersion"]):
             return dict(result, reason="PROPOSITION_NOT_ELIGIBLE")
+        registry = queue.read_sources(root)
+        # Every bound source must still be verified, and at least one exact
+        # cited passage must come from an authoritative legislative source.
+        if queue.sha(sorted([sid, source["sha256"]] for sid, source in registry.items())) != meta["sourceRegistryDigest"]:
+            return dict(result, reason="SOURCE_REGISTRY_CHANGED")
+        for sid, expected in mapping["sourceDigests"].items():
+            source = registry.get(sid, {})
+            if source.get("status") != "VERIFIED" or source.get("sha256") != expected:
+                return dict(result, reason="SOURCE_BINDING_UNVERIFIED")
+        authoritative = [ref for ref in mapping["evidence"]
+                         if registry[ref.split("#", 1)[0]]["authority"] in quality.INTERVAL_AUTHORITIES]
+        if not authoritative:
+            return dict(result, reason="AUTHORITATIVE_PASSAGE_REQUIRED")
         for dep, expected in mapping["dependencyDigests"].items():
             dependency = row_map.get(dep)
             if (not dependency or dependency["digest"] != expected or dependency["factoryReady"] is not True
@@ -247,22 +301,32 @@ def evaluate(root, rule_id, facts, as_of):
                     or dependency["reviewStatus"] != "PASSED" or dependency["conflicts"]
                     or dependency["negativeAssessments"] or dependency["lifecycle"] != "ACTIVE"
                     or dependency["formalStatus"] == "REJECTED"
-                    or retrieval.legal_force(dependency, as_of)[0] != "IN_FORCE"):
+                    or not dependency_in_force(dependency, as_of)):
                 return dict(result, reason="DEPENDENCY_NOT_VERIFIED")
         entries, errors = rejection_inventory._load_results(root)
         if errors:
             return dict(result, reason="FINDING_HISTORY_UNVERIFIED")
         history = rejection_inventory._index_results(entries)
-        ledger = finding_ledger.build(report, [], history)
         bound = {pid, *mapping["dependencyDigests"]}
-        if any(o["propositionId"] in bound and not o["closureVerified"] for o in ledger["observations"]):
-            return dict(result, reason="UNRESOLVED_MATERIAL_FINDING")
+        history_blocks = trusted_retrieval._history_blocks(report)
+        finding_blocks = trusted_retrieval._finding_blocks(report, history)
+        # Use the same strict OPEN/BOUNDED finding and authenticated history
+        # checks as trusted retrieval. Never treat a later PASS as closure.
+        for blocks, reason in ((history_blocks, "UNRECONCILED_ASSESSMENT_HISTORY"),
+                               (finding_blocks, "UNRESOLVED_MATERIAL_FINDING")):
+            details = sorted({detail for key in bound for detail in blocks.get(key, [])})
+            if details:
+                return dict(result, reason=reason, blockers=details)
+        if queue.base_commit(root) != meta["baseCommit"]:
+            return dict(result, reason="FACTORY_PROJECTION_UNVERIFIED")
         provenance = {"baseCommit": meta["baseCommit"], "policyVersion": meta["policyVersion"],
                       "corpusDigest": meta["corpusDigest"], "sourceRegistryDigest": meta["sourceRegistryDigest"],
                       "propositionId": pid, "propositionDigest": mapping["propositionDigest"],
                       "assessmentId": mapping["assessmentId"], "assessmentResultDigest": assessments[0]["resultSha256"],
                       "dependencyDigests": mapping["dependencyDigests"], "sourceDigests": mapping["sourceDigests"],
-                      "evidence": mapping["evidence"], "mappingDigest": approval["mappingDigest"],
+                      "evidence": mapping["evidence"], "authoritativeEvidence": authoritative,
+                      "assessmentResultReference": assessments[0]["resultReference"],
+                      "mappingDigest": approval["mappingDigest"],
                       "semanticReviewReference": approval["reviewReference"]}
         evaluated = evaluate_mapping(mapping, facts, as_of)
         return {"engineVersion": VERSION, "ruleId": rule_id, "asOf": as_of,
