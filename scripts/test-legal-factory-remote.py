@@ -256,7 +256,7 @@ class PreparedPoolTest(Fixture):
                   if call.args and isinstance(call.args[0], str) and call.args[0].startswith(prefix)]
         self.assertEqual([event["outcome"] for event in events],
                          ["NO_CURRENT_POOL", "ALLOCATED", "ALL_CLAIMED"])
-        self.assertEqual(events[1]["allocatedPropositions"], hit["claim"]["size"])
+        self.assertEqual(events[1]["allocatedPropositions"], len(hit["claim"]["members"]))
         for field in ("manifestSeconds", "claimFilterSeconds", "coverageSeconds", "bindingSeconds", "ledgerSeconds"):
             self.assertGreaterEqual(events[1][field], 0)
 
