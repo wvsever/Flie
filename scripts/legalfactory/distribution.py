@@ -11,7 +11,7 @@ import time
 
 from . import applicability, quality, retrieval, trusted_retrieval
 
-SCHEMA = "flie-legal-distribution-v1"
+SCHEMA = "flie-legal-distribution-v2"
 PAGE_SIZE = 20
 MAX_OBJECT_BYTES = 131072
 MAX_PAGES = 512

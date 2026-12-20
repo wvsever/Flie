@@ -1,0 +1,49 @@
+# Explicit owner-authorized operation only. No PR artifacts or deployment.
+name: Legal knowledge publication
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        type: choice
+        options: [publish, revoke]
+        required: true
+      as_of:
+        description: Exact projection date (YYYY-MM-DD)
+        type: string
+        required: true
+      version:
+        description: SHA-256 manifest digest (revoke only; leave blank for publish)
+        type: string
+        required: false
+permissions:
+  contents: read
+concurrency:
+  group: legal-knowledge-publication
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main' && github.ref_protected
+    environment: legal-knowledge-publication
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Ensure PDF evidence extractor
+        if: inputs.operation == 'publish'
+        run: bash .github/scripts/apt-install.sh pdftotext poppler-utils
+      - name: Authorized publication or revocation
+        env:
+          PYTHONPATH: scripts
+          OPERATION: ${{ inputs.operation }}
+          AS_OF: ${{ inputs.as_of }}
+          VERSION: ${{ inputs.version }}
+          FLIE_LEGAL_PUBLICATION_AUTHORIZED: ${{ vars.FLIE_LEGAL_PUBLICATION_AUTHORIZED }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          FLIE_LEGAL_D1_ID: ${{ vars.FLIE_LEGAL_D1_ID }}
+          FLIE_LEGAL_R2_BUCKET: ${{ vars.FLIE_LEGAL_R2_BUCKET }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          set -euo pipefail
+          python3 -m legalfactory.distribution_publish --root . --operation "$OPERATION" --as-of "$AS_OF" --version "$VERSION" | tee -a "$GITHUB_STEP_SUMMARY"
