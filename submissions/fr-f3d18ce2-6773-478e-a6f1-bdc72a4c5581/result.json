@@ -1,0 +1,516 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ab6382d4a3ca8860a33b056d",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-lr7c-20261220-1725-e7b3"
+  },
+  "baseCommit": "a8c6291750d5e72197ebf51aed4d1faa63d8e26e",
+  "startedAt": "2026-12-20T17:09:52Z",
+  "completedAt": "2026-12-20T17:34:53Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "chamber-55-3697-010",
+      "sourceSha256": "04dcc11dc5f87dde79f71656534951ca71231b200440b4f3130ea18f84bd4e0e"
+    },
+    {
+      "sourceId": "recovery-code-art-55",
+      "sourceSha256": "0f2f2fbf2e98db7d903436ef4e5849989d47999920f7100bf188fab76444cd2c"
+    },
+    {
+      "sourceId": "royal-decree-2007-12-27",
+      "sourceSha256": "f508aeb8c8683db04a46db78325f9caf20b9f72bf819d1c1b0432ece3521933b"
+    },
+    {
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890"
+    },
+    {
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801"
+    },
+    {
+      "sourceId": "rsz-withholding-faq-invoice",
+      "sourceSha256": "57a933b6954ad21f90af04d3c4764f614362582b4efd25f5b1df9b8191696849"
+    },
+    {
+      "sourceId": "social-security-act-1969",
+      "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882"
+    },
+    {
+      "sourceId": "subcontracting-act-2024-05-15",
+      "sourceSha256": "3d7bc49c2139337b797768f0f484a16b8b9e8c343a394701951322d364d4968e"
+    }
+  ],
+  "assigned": [
+    "lk-3a795633-5e0a-42de-84ba-1a78e882d91f",
+    "lk-5ecbc2c1-e122-4669-ac15-610ec208a24b",
+    "lk-738f76c4-b502-4347-bb4b-97fb92416140",
+    "lk-7abe16ad-12d3-4320-8957-8c57b8fde550",
+    "lk-7b342a47-cede-4eee-9ed6-192d9a8ea936",
+    "lk-9baf03d0-2562-420c-ad8c-7975094cdec9",
+    "lk-d7ba004e-0551-4aee-8c3c-6115901cfb4c",
+    "lk-df8ac719-5e87-4d95-aaa0-a832c2c29d7a",
+    "lk-e77c778a-4a46-495b-9a25-6b4567d86d1e",
+    "lk-f7956d6b-7d00-445e-8ab8-c5feb7f447eb"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-3a795633-5e0a-42de-84ba-1a78e882d91f",
+      "inputSha256": "09c1a4a0457bb9a98b6a57572b35a369678a1637b66588bddb390fad02b0dc5b",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "evidenceIds": [
+            "e2",
+            "e11"
+          ],
+          "explanation": "Statute expressly uses invoice amount >= EUR 7,143 without an express VAT basis, and 15 percent of amount owed excluding VAT; the FAQ uses a strict greater-than test. The King determines certificate validity; the FAQ alone cannot establish the binding 20-day period.",
+          "proposedCorrection": "Retain statutory boundary, separate guidance and statutory rules, bind implementing decree before using validity operationally.",
+          "resolution": "OPEN",
+          "missingSource": "Authentic current implementing decree under Recovery Code art. 55 §5 establishing certificate validity and current amendment history"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2bba2ae34f1f7d38f95a79c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0092b24d6492a5a0f04cfbbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca666b97bb201a4a20e8cb9b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-15bee4ef2a912785b70b9baa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-950a1d0cbbf0d17303d83c3b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic current implementing decree under Recovery Code art. 55 §5 establishing certificate validity and current amendment history"
+      ],
+      "dependencyDigests": {},
+      "notes": "Bounded semantic reassessment; full context and omitted material not certified. Earlier conclusions embedded in proposition limitations were visible, so no blind PASS attestation is made."
+    },
+    {
+      "propositionId": "lk-5ecbc2c1-e122-4669-ac15-610ec208a24b",
+      "inputSha256": "f5d91e9ecfb8f9530d58100f73ad59ef9937666b32f25f887222a716c4bb9828",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "explanation": "Three-year cap and three alternative trigger events are supported by the amendment. The 1 January 2027 latest commencement does not establish that the provision is not already applicable on 20 December 2026; the implementing commencement decision is not established.",
+          "proposedCorrection": "Replace categorical future classification with evidence-bound commencement or UNKNOWN; reconcile overlapping record grounded directly in art. 203.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-932230bae82cddc3a1f7442d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c5f937d295b9ef02b8dfd34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d116f1cb6561a70e0193a9f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic commencement decree under article 204 and subsequent amendment chain through assessment date"
+      ],
+      "dependencyDigests": {},
+      "notes": "Bounded semantic reassessment; full context and omitted material not certified. Earlier conclusions embedded in proposition limitations were visible, so no blind PASS attestation is made."
+    },
+    {
+      "propositionId": "lk-738f76c4-b502-4347-bb4b-97fb92416140",
+      "inputSha256": "cf6170a469142662defcf13a96975b142b4781c96e25a3194af4edc44350e74e",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e5",
+            "e6"
+          ],
+          "explanation": "The report records a projected temporary suspension and retains implementing provisions; French abrogation and Dutch opschorting differ. Preparatory material cannot prove enacted duration or dates.",
+          "proposedCorrection": "Keep explicitly historical explanatory reference only; verify adopted law independently.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-01fb4e9221323c1c0ea5c5c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-189afc8ccc76624d88bdc10b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c7f16d32d3806bef7ad35ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aae736c5d95667989f3d3104",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d988675a2a09a95dca765643",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Adopted programme law establishing suspension and subsequent commencement/lifting instrument; original bilingual page visual verification"
+      ],
+      "dependencyDigests": {},
+      "notes": "Bounded semantic reassessment; full context and omitted material not certified. Earlier conclusions embedded in proposition limitations were visible, so no blind PASS attestation is made."
+    },
+    {
+      "propositionId": "lk-7abe16ad-12d3-4320-8957-8c57b8fde550",
+      "inputSha256": "941cff8787c4f53fd856d01328fb4e5c63639d406b7cbc522bbb8ee0a642766d",
+      "digestVersion": "2",
+      "disposition": "SUPERSEDE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "explanation": "The original registration-routing provision is not the current art. 3: consolidated text restored art. 3 in 2015 for the meat sector. Historical text is not an actionable registration requirement.",
+          "proposedCorrection": "Restrict to historical context and bind repeal interval, do not treat restored art. 3 as continuation.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b4b412cdf72881d38420fedd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e7b6fdc69fb80c7804dd495",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Original authentic repeal/amendment instrument and complete historical validity interval; full bilingual original page"
+      ],
+      "dependencyDigests": {},
+      "notes": "Bounded semantic reassessment; full context and omitted material not certified. Earlier conclusions embedded in proposition limitations were visible, so no blind PASS attestation is made."
+    },
+    {
+      "propositionId": "lk-7b342a47-cede-4eee-9ed6-192d9a8ea936",
+      "inputSha256": "80845479be9d32b3a2c5ae633facfda713235d65fd66fbad2f1c39550dfb106a",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "explanation": "Committee report records end-2025 forecast, not law. Consolidated statutory note shows insertion effective 1 July 2024 and amended database provisions effective 11 June 2026; payment duty depends on database listing. Forecast does not prove first listing or commencement.",
+          "proposedCorrection": "Preserve as historical preparatory statement only; do not infer an operative date from it.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-75436baed82338201ac0123a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-448779aab39c9265d543089e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d1fd1bc5f33efbce48d7361d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b318df032fa7a5a808cf9e5c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-128cadafd96d426933a3f9ca",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authenticated first operational listing and any applicable commencement or deferral instrument; full parliamentary PDF visual verification"
+      ],
+      "dependencyDigests": {},
+      "notes": "Bounded semantic reassessment; full context and omitted material not certified. Earlier conclusions embedded in proposition limitations were visible, so no blind PASS attestation is made."
+    },
+    {
+      "propositionId": "lk-9baf03d0-2562-420c-ad8c-7975094cdec9",
+      "inputSha256": "03a4c5a976f4e5e25c8705cef0506b45ae854061ca2ac9f568bdac875f11a7da",
+      "digestVersion": "2",
+      "disposition": "SUPERSEDE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "explanation": "Original text referred to VAT decree art. 20 §2. Consolidated article instead addresses security services; amendment annotation dates replacement to 1 September 2013. Original definition cannot describe current construction scope.",
+          "proposedCorrection": "Classify original definition historically; use current statutory scope separately.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cf73224791fa23401e836c4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e66fe06fdaeab2b70c6c0a6d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-589fa99b71948c71da8ea551",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic original 2013 amending decree and complete source chain; full original bilingual visual verification"
+      ],
+      "dependencyDigests": {},
+      "notes": "Bounded semantic reassessment; full context and omitted material not certified. Earlier conclusions embedded in proposition limitations were visible, so no blind PASS attestation is made."
+    },
+    {
+      "propositionId": "lk-d7ba004e-0551-4aee-8c3c-6115901cfb4c",
+      "inputSha256": "8e9f88380c69cf8c52ff0ae934caa76ac0aac8bca2c652662a41299d8c4acb10",
+      "digestVersion": "2",
+      "disposition": "SUPERSEDE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "explanation": "Original and consolidated art. 38 explicitly restrict the derogation to 1 January 2008 through 31 May 2009. The period is spent; no present-day PC 124-only declaration scope follows.",
+          "proposedCorrection": "Keep historical restriction and exclude as current operative scope; verify successors separately.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5389eafb9fed0852c2824c93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7c80fe78423304a83701d7e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Complete current statutory scope and historical implementing amendments outside the reviewed interval"
+      ],
+      "dependencyDigests": {},
+      "notes": "Bounded semantic reassessment; full context and omitted material not certified. Earlier conclusions embedded in proposition limitations were visible, so no blind PASS attestation is made."
+    },
+    {
+      "propositionId": "lk-df8ac719-5e87-4d95-aaa0-a832c2c29d7a",
+      "inputSha256": "f7d5fc999f5b0ad52c966290dd2b804bb1c1862e47be5494eed4b07b63ccb11d",
+      "digestVersion": "2",
+      "disposition": "SUPERSEDE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "explanation": "Consolidated art. 39 confirms pre-1 June written contracts, exemption under art. 38, before-1 August filing and work not completed before 1 October 2009. The one-time filing deadline is spent.",
+          "proposedCorrection": "Preserve as spent historical duty; never use the 2009 deadline operationally.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-78f66be892dbd91170cfacaf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b10b1b65eda8deb8a7c67144",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full current successor declaration provisions and historical cross-reference verification for arts. 30–31"
+      ],
+      "dependencyDigests": {},
+      "notes": "Bounded semantic reassessment; full context and omitted material not certified. Earlier conclusions embedded in proposition limitations were visible, so no blind PASS attestation is made."
+    },
+    {
+      "propositionId": "lk-e77c778a-4a46-495b-9a25-6b4567d86d1e",
+      "inputSha256": "a36c50693864f40859b961391c9194bc3299f651663400baa4442c4629be2394",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/timing/1",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "explanation": "Primary amending text establishes the data categories, purpose and maximum three-year retention after three alternative triggers. Article 204 sets a royal-decree commencement no later than 1 January 2027; as-of actual commencement is unverified. Similar proposition in package repeats retention.",
+          "proposedCorrection": "Resolve commencement before operational use; compare consolidated counterpart and avoid duplicate retrieval.",
+          "resolution": "OPEN",
+          "missingSource": "Authentic royal decree fixing chapter 12 commencement and later amendment chain"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2c5f937d295b9ef02b8dfd34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d116f1cb6561a70e0193a9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-932230bae82cddc3a1f7442d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic royal decree fixing chapter 12 commencement and later amendment chain"
+      ],
+      "dependencyDigests": {},
+      "notes": "Bounded semantic reassessment; full context and omitted material not certified. Earlier conclusions embedded in proposition limitations were visible, so no blind PASS attestation is made."
+    },
+    {
+      "propositionId": "lk-f7956d6b-7d00-445e-8ab8-c5feb7f447eb",
+      "inputSha256": "bd73be210bcb0330c4714c56263673308c32e4da45528d3dd47f4ebcc012151e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "evidenceIds": [
+            "e6"
+          ],
+          "explanation": "Original operative art. 31 exempts only contractors using no subcontractor when entrusted works total is below EUR 25,000 excluding VAT. The report's unconditional site threshold is overbroad even historically. Consolidated art. 31 shows amended exemptions below EUR 30,000 without subcontractor and EUR 5,000 with one from 1 January 2014.",
+          "proposedCorrection": "Separate report summary from operative historical exemption; include subcontractor and VAT conditions. Keep historical and current versions distinct.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-189afc8ccc76624d88bdc10b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36eec66f7039f2e84b3645d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2846003fe10ab52a8ea7e457",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7c80fe78423304a83701d7e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b10b1b65eda8deb8a7c67144",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Complete present-day amendment chain and original report page visual verification; arts. 30–31 full historical context"
+      ],
+      "dependencyDigests": {},
+      "notes": "Bounded semantic reassessment; full context and omitted material not certified. Earlier conclusions embedded in proposition limitations were visible, so no blind PASS attestation is made."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at a8c6291750d5e72197ebf51aed4d1faa63d8e26e",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 9.4
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at a8c6291750d5e72197ebf51aed4d1faa63d8e26e",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 3.8
+    }
+  ],
+  "notes": "All ten digests verified unchanged against a4e48d5772d58f85f07028bf9188050957402eda. Bounded non-PASS assessments; no assertion of exhaustive legal coverage, current applicability or blind acceptance."
+}
