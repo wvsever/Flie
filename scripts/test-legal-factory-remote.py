@@ -1901,6 +1901,30 @@ class PendingLaneRoutingTest(Fixture):
 
 
 class PublicationLaneTest(Fixture):
+    def test_bulk_request_is_append_only_and_recoverable(self):
+        spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
+        cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
+        session = "flie-bulk-publication"
+        branch = remote.REQUEST_PREFIX + session
+        main = git(self.seed, "rev-parse", "HEAD")
+        first = self.request("publish.prepare", {"submissionRequestIds": [f"fr-{uuid.uuid4()}"]},
+                             session, baseCommit=main)
+        second = self.request("publish.prepare", {"submissionRequestIds": [f"fr-{uuid.uuid4()}"]},
+                              session, baseCommit=main)
+        first_raw, second_raw = remote.pretty(first), remote.pretty(second)
+        with mock.patch.object(cli, "ROOT", self.seed):
+            head = cli.persist_bulk_request("origin", branch, main, first["requestId"], first_raw)
+            next_head = cli.persist_bulk_request("origin", branch, head, second["requestId"], second_raw)
+            self.assertEqual(cli.branch_problem(next_head, main), None)
+            self.assertEqual(set(p for p, _ in cli.request_entries(next_head)),
+                             {f"{remote.REQUEST_DIR}/{body['requestId']}.json" for body in (first, second)})
+            self.assertEqual(git(self.seed, "show", f"{next_head}:{remote.REQUEST_DIR}/{first['requestId']}.json"),
+                             first_raw.decode().strip())
+            with self.assertRaises(subprocess.CalledProcessError):
+                cli.persist_bulk_request("origin", branch, main, first["requestId"], first_raw)
+            self.assertEqual(git(self.seed, "ls-remote", "--heads", "origin", branch).split()[0], next_head)
+
     def test_only_disjoint_fenced_queue_syncs_can_overlap(self):
         spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
         cli = importlib.util.module_from_spec(spec)
