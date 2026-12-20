@@ -4,10 +4,12 @@ The same plumbing as the shared claim ledger (claims.GitBackend): fetch the bran
 index, push it without force. The working tree, the index and the current branch are never touched. A push that is
 not a fast-forward lost a race with another executor: the whole write is rebuilt on the new tip and tried again. A
 path that already exists is never replaced, so a response, once published, is immutable."""
+import json
 import os
 import pathlib
 import random
 import subprocess
+import sys
 import tempfile
 import time
 import uuid
@@ -16,6 +18,37 @@ from .claims import LedgerError, PushRejected
 
 IDENTITY = {"GIT_AUTHOR_NAME": "legal-factory", "GIT_AUTHOR_EMAIL": "legal-factory@example.invalid",
             "GIT_COMMITTER_NAME": "legal-factory", "GIT_COMMITTER_EMAIL": "legal-factory@example.invalid"}
+
+
+# GitHub rejects individual Git blobs above 100 MiB. Check the actual
+# immutable payload before spending time building commits or retrying pushes.
+MAX_BLOB_BYTES = 100 * 1024 * 1024
+
+
+def push_failure_kind(done):
+    """Classify bounded known Git push outcomes, never log arbitrary remote text."""
+    text = (done.stdout + b"\n" + done.stderr).decode(errors="replace").lower()
+    if any(signal in text for signal in ("gh001", "exceeds github's file size limit",
+                                          "file size limit", "large files detected",
+                                          "maximum allowed size", "request entity too large",
+                                          "http 413")):
+        return "PAYLOAD_LIMIT"
+    if any(signal in text for signal in ("gh013", "gh006", "protected branch",
+                                          "repository rule violations", "pre-receive hook declined")):
+        return "REPOSITORY_POLICY"
+    if any(signal in text for signal in ("permission denied", "authentication failed",
+                                          "http 401", "http 403", "returned error: 403",
+                                          "write access to repository not granted")):
+        return "ACCESS_DENIED"
+    # Git's explicit stale/ref-race reasons. A bare [remote rejected],
+    # failed-to-update-ref or atomic-transaction failure is not proof of CAS.
+    if any(signal in text for signal in ("non-fast-forward", "fetch first", "stale info")):
+        return "CAS_REJECTED"
+    if "cannot lock ref" in text and ("expected" in text or "is at" in text):
+        return "CAS_REJECTED"
+    if "[remote rejected]" in text:
+        return "REMOTE_REJECTED"
+    return "UNKNOWN_PUSH_FAILURE"
 
 
 class AlreadyExists(Exception):
@@ -199,6 +232,28 @@ class Store:
         if attempts is None:
             attempts = 8 if publication else 12
         files = {safe_path(p): bytes(b) for p, b in files.items()}
+        self.last_attempts = 0
+        started = time.monotonic()
+        total_bytes = sum(map(len, files.values()))
+        largest_blob = max(map(len, files.values()), default=0)
+
+        def diagnostic(outcome, classification):
+            if os.environ.get("GITHUB_ACTIONS") != "true":
+                return
+            row = {"outcome": outcome, "classification": classification,
+                   "attempts": self.last_attempts, "fileCount": len(files),
+                   "totalBytes": total_bytes, "largestBlobBytes": largest_blob,
+                   "atomicPublication": bool(publication),
+                   "wallSeconds": round(max(0, time.monotonic() - started), 3)}
+            try:
+                print("Factory response persistence v1: " + json.dumps(row, sort_keys=True),
+                      file=sys.stderr, flush=True)
+            except OSError:
+                pass
+
+        if largest_blob > MAX_BLOB_BYTES:
+            diagnostic("interrupted", "PAYLOAD_LIMIT")
+            raise LedgerError("response payload exceeds GitHub's maximum blob size; original request retained")
         # Blob content never changes on CAS retry. Prepare index entries once.
         index_entries = self.index_entries(files)
         for attempt in range(attempts):
@@ -219,7 +274,7 @@ class Store:
                               message).stdout.decode().strip()
             if before_push:
                 before_push()
-            push_args = ["push", "--quiet"]
+            push_args = ["push", "--quiet", "--porcelain"]
             refs = [f"{commit}:refs/heads/{self.branch}"]
             if publication:
                 branch, published_commit = publication
@@ -229,11 +284,21 @@ class Store:
             done = self.git(*push_args, self.remote, *refs, check=False)
             if done.returncode == 0:
                 self.tip = commit
+                if attempt:
+                    diagnostic("recovered", "CAS_REJECTED")
                 return commit
-            err = done.stderr.decode(errors="replace")
-            if not any(t in err for t in ("rejected", "non-fast-forward", "fetch first", "cannot lock ref",
-                                          "failed to update ref", "stale info", "atomic push failed", "atomic transaction failed")):
-                raise LedgerError(f"git push failed: {err.strip()[:300]}")
+            classification = push_failure_kind(done)
+            if classification != "CAS_REJECTED":
+                # A non-CAS error may still hide an acknowledged-but-lost
+                # write. Reconcile write-once membership once, never blindly
+                # retry a policy/payload/permission failure or ambiguous push.
+                self.refresh()
+                collisions = self.existing_paths(files)
+                if collisions:
+                    diagnostic("concurrent_winner", classification)
+                    raise AlreadyExists(min(collisions))
+                diagnostic("interrupted", classification)
+                raise LedgerError(f"response push interrupted ({classification}); original request retained")
             if publication:
                 # A concurrent same-request winner has the response and branch, so the
                 # next refresh must inspect write-once markers before any retry.
@@ -251,7 +316,9 @@ class Store:
                 self.refresh()
                 collisions = self.existing_paths(files)
                 if collisions:
+                    diagnostic("concurrent_winner", "CAS_REJECTED")
                     raise AlreadyExists(min(collisions))
+                diagnostic("interrupted", "CAS_REJECTED")
                 raise PushRejected("the response branch kept changing while this write ran")
             delay = 0.2 * (2 ** attempt)
             if not publication:
