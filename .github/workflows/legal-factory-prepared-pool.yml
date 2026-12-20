@@ -10,6 +10,12 @@ on:
     types: [completed]
     branches: [main]
   workflow_dispatch:
+    inputs:
+      reason:
+        description: Demand wake or confirmed main advance
+        type: choice
+        options: [demand, main-advanced]
+        default: demand
 
 permissions: {}
 
@@ -60,7 +66,7 @@ jobs:
     # and history are preserved exactly; repository rules remain authoritative.
     if: >-
       github.ref == 'refs/heads/main' && vars.FLIE_FACTORY_REQUEST_REFRESH_ENABLED != 'false' &&
-      (github.event_name == 'push' ||
+      (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.reason == 'main-advanced') ||
        (github.event_name == 'workflow_run' && github.event.workflow_run.head_branch == github.event.repository.default_branch &&
         github.event.workflow_run.conclusion == 'success' &&
         (github.event.workflow_run.name == 'CI' || github.event.workflow_run.head_sha != github.sha)))
