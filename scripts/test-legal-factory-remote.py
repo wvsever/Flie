@@ -241,6 +241,28 @@ class PreparedPoolTest(Fixture):
         self.assertEqual(empty["fallback"]["operation"], "queue.build")
         self.assertEqual(len(self.runner().ledger_factory().load()["claims"]), 2)
 
+    def test_prepared_allocation_telemetry_distinguishes_hits_and_fallbacks(self):
+        ex = self.runner()
+        with mock.patch.dict(os.environ, {"GITHUB_ACTIONS": "true"}), mock.patch("builtins.print") as output:
+            empty = self.ok(ex, "claims.nextPrepared", {})["result"]
+            self.assertEqual(self.refill(ex)["status"], "OK")
+            hit = self.ok(ex, "claims.nextPrepared", {})["result"]
+            full = self.ok(ex, "claims.nextPrepared", {}, SESSION_B)["result"]
+        self.assertEqual(empty["poolStatus"], "POOL_EMPTY")
+        self.assertEqual(hit["poolStatus"], "ALLOCATED")
+        self.assertEqual(full["poolStatus"], "POOL_EMPTY")
+        self.assertTrue(empty["poolRefillSuggested"])
+        self.assertTrue(hit["poolRefillSuggested"])
+        self.assertTrue(full["poolRefillSuggested"])
+        prefix = "Factory prepared allocation v1: "
+        events = [json.loads(call.args[0][len(prefix):]) for call in output.call_args_list
+                  if call.args and isinstance(call.args[0], str) and call.args[0].startswith(prefix)]
+        self.assertEqual([event["outcome"] for event in events],
+                         ["NO_CURRENT_POOL", "ALLOCATED", "ALL_CLAIMED"])
+        self.assertEqual(events[1]["allocatedPropositions"], len(hit["claim"]["members"]))
+        for field in ("manifestSeconds", "claimFilterSeconds", "coverageSeconds", "bindingSeconds", "ledgerSeconds"):
+            self.assertGreaterEqual(events[1][field], 0)
+
     def test_pool_claim_replays_same_fence_and_bundle_after_lost_response(self):
         ex = self.runner()
         prepared = self.refill(ex)
@@ -275,6 +297,93 @@ class PreparedPoolTest(Fixture):
         stale = self.send(fresh, self.request("queue.preparePool", {}, remote.PREPARED_POOL_SESSION,
                                              baseCommit=ex.head()))
         self.assertEqual(stale["status"], "STALE")
+
+    def test_compatible_application_revision_reuses_original_receipt_and_current_claim(self):
+        self.seed_more()
+        old = self.runner()
+        first = self.refill(old, 2)
+        self.assertEqual(first["status"], "OK", first["errors"])
+        path = self.seed / "frontend" / "example.ts"
+        path.parent.mkdir()
+        path.write_text("export const example = 1;\n")
+        git(self.seed, "add", "-A")
+        git(self.seed, "commit", "-m", "application-only change")
+        git(self.seed, "push", "origin", "main")
+        fresh = self.runner()
+        a = self.ok(fresh, "claims.nextPrepared", {})["result"]
+        self.assertEqual(a["poolStatus"], "ALLOCATED")
+        self.assertEqual(a["preparedReview"]["requestId"], first["requestId"])
+        self.assertEqual(a["preparedReview"]["baseCommit"], old.head())
+        self.assertEqual(a["preparedReview"]["allocationBaseCommit"], fresh.head())
+        ledger_claim = fresh.ledger_factory().load()["claims"][0]
+        self.assertEqual(ledger_claim["baseCommit"], fresh.head())
+        # Refill carries the second original preparation, without reconstructing it.
+        second = self.refill(self.runner(), 1)
+        self.assertEqual(second["status"], "OK", second["errors"])
+        self.assertEqual(second["result"]["reusedPackages"], 1)
+        self.assertEqual(second["result"]["preparedPackages"], 0)
+        b = self.ok(self.runner(), "claims.nextPrepared", {}, SESSION_B)["result"]
+        self.assertEqual(b["preparedReview"]["requestId"], first["requestId"])
+        self.assertFalse({m["id"] for m in a["claim"]["members"]} &
+                         {m["id"] for m in b["claim"]["members"]})
+
+    def test_pool_rejects_changed_legal_inputs_and_next_utc_day(self):
+        old = self.runner()
+        first = self.refill(old)
+        self.assertEqual(first["status"], "OK", first["errors"])
+        changed = prop(1, "changed legal proposition")
+        write_json(self.seed / queue.PROP_DIR / f"{pid(1)}.json", changed)
+        git(self.seed, "add", "-A")
+        git(self.seed, "commit", "-m", "changed legal input")
+        git(self.seed, "push", "origin", "main")
+        fresh = self.runner()
+        self.assertFalse(remote.pool_compatible(fresh, old.head(), fresh.head()))
+        self.assertEqual(self.ok(fresh, "claims.nextPrepared", {})["result"]["poolStatus"], "POOL_EMPTY")
+        self.assertEqual(self.refill(fresh)["status"], "OK")
+        self.clock.advance(24 * 3600)
+        self.assertEqual(self.ok(self.runner(), "claims.nextPrepared", {})["result"]["poolStatus"], "POOL_EMPTY")
+
+    def test_cold_refill_publishes_seed_then_grows_and_skips_healthy_pool(self):
+        for n in range(4, 52):
+            write_json(self.seed / queue.PROP_DIR / f"{pid(n)}.json", prop(n))
+        git(self.seed, "add", "-A")
+        git(self.seed, "commit", "-m", "additional review candidates")
+        git(self.seed, "push", "origin", "main")
+        ex = self.runner()
+        spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
+        cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
+        observed = []
+        real_process = cli.process_branch
+
+        def process(*args, **kwargs):
+            self.clock.advance(1)
+            count = real_process(*args, **kwargs)
+            observed.append(remote.pool_latest(ex, ex.head()))
+            return count
+
+        with mock.patch.object(cli, "ROOT", ex.root), mock.patch.object(cli, "executor", return_value=ex), \
+                mock.patch.object(cli, "process_branch", side_effect=process), \
+                mock.patch.object(remote, "pool_target", return_value=8):
+            self.assertEqual(cli.main(["--lane", "read-only", "pool-refill", "--if-low"]), 0)
+            self.assertEqual([m["targetPackages"] for m in observed], [4, 8])
+            self.assertEqual(observed[0]["preparedPackages"], 4)
+            self.assertEqual(observed[1]["reusedPackages"], 4)
+            self.assertEqual(observed[1]["preparedPropositions"], 51)
+            self.assertEqual(cli.main(["--lane", "read-only", "pool-refill", "--if-low"]), 0)
+            self.assertEqual(len(observed), 2)
+        self.assertFalse(ex.ledger_factory().load()["claims"])
+
+    def test_pool_target_is_bounded_and_deduplicates_recent_reviewers(self):
+        now = self.clock()
+        def claim(n, age=0, exclusive=True, role="REVIEWER"):
+            return {"session": f"reviewer-{n}", "exclusiveLR7C": exclusive, "role": role,
+                    "state": "COMPLETE", "claimedAt": remote.stamp(now - datetime.timedelta(seconds=age))}
+        self.assertEqual(remote.pool_target({"claims": []}, now), 20)
+        rows = [claim(i) for i in range(14)]
+        rows += [claim(0), claim(15, 7200), claim(16, exclusive=False), claim(17, role="IMPROVER")]
+        self.assertEqual(remote.pool_target({"claims": rows}, now), 28)
+        self.assertEqual(remote.pool_target({"claims": rows + [claim(i) for i in range(20, 50)]}, now), 40)
 
     def test_pool_refuses_tampered_preparation_binding_without_claim(self):
         ex = self.runner()
@@ -4508,8 +4617,10 @@ class ReadOperationsTest(Fixture):
         path = ex.root / remote.PASSAGES / "src-a.jsonl"
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps({"id": passage}) + "\n")
-        response = self.ok(ex, "bundle.review", {"propositionIds": [pid(1), pid(2)],
-                                                 "prepared": True, "prefetchLimit": 1})
+        with mock.patch.object(remote, "passage_sources", wraps=remote.passage_sources) as resolve:
+            response = self.ok(ex, "bundle.review", {"propositionIds": [pid(1), pid(2)],
+                                                     "prepared": True, "prefetchLimit": 1})
+        resolve.assert_called_once()
         preparation = response["result"]["preparation"]
         self.assertFalse(preparation["legalApproval"])
         self.assertFalse(preparation["temporalApplicabilityVerified"])
