@@ -211,7 +211,7 @@ class DispatchDeduplication(unittest.TestCase):
             self.assertEqual(dispatch.call_count, 2)
             runs.return_value = [{"id": 7, "head_sha": "old", "head_branch": "branch",
                                   "event": "workflow_dispatch", "status": "completed",
-                                  "conclusion": "failure"}]
+                                  "conclusion": "failure", "created_at": "2026-12-14T11:59:00Z"}]
             self.assertTrue(q.dispatch_branch_ci("branch", "old"))
             self.assertEqual(q.ci_state(runs.return_value, "old", "branch"), "failed")
             self.assertEqual(dispatch.call_count, 2)
