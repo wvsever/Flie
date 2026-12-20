@@ -21,6 +21,8 @@ SHA = re.compile(r"[0-9a-f]{40}")
 MAX_CANDIDATES = 20
 MAX_CREATIONS = 3
 MAX_PR_PAGES = 20
+MAX_PUBLICATION_SUBMISSIONS = 50
+BULK_SESSION = "flie-bulk-publication"
 
 
 def api(method, path, body=None):
@@ -129,7 +131,7 @@ def verified_preparation(repo, ref, rid, head):
         return None
     if legacy:
         submissions = legacy_submission_inventory(row, rid, commit["message"])
-    if (not isinstance(submissions, list) or not 1 <= len(submissions) <= 10
+    if (not isinstance(submissions, list) or not 1 <= len(submissions) <= MAX_PUBLICATION_SUBMISSIONS
             or any(not isinstance(s, str) or not RID.fullmatch(s) for s in submissions)
             or len(set(submissions)) != len(submissions)
             or f"Submissions: {', '.join(submissions)}" not in commit["message"].splitlines()):
@@ -296,9 +298,26 @@ def candidates(repo, seen):
     return sorted(result.items())
 
 
-def run(repo, apply=False, offset=0):
+def run(repo, apply=False, offset=0, bulk_only=False):
     ref = tip(repo, RESPONSE_REF)
-    rows = candidates(repo, prior_publications(repo))
+    if bulk_only:
+        # Restrict automatic recovery to retained bulk requests. Check exact
+        # PR history rather than relying on an unbounded global pull listing.
+        try:
+            request_tip = tip(repo, "legal-factory/requests/" + BULK_SESSION)
+        except urllib.error.HTTPError as error:
+            if error.code == 404:
+                return 0
+            raise
+        reader = TreeReader(repo)
+        directory = reader.entries(reader.root(request_tip)).get("factory-requests")
+        if not directory or directory[:2] != ("tree", "040000"):
+            raise ValueError("invalid bulk request inventory")
+        request_ids = {name[:-5] for name, entry in reader.entries(directory[2]).items()
+                       if name.endswith(".json") and RID.fullmatch(name[:-5]) and entry[0] == "blob"}
+        rows = [(rid, head) for rid, head in candidates(repo, set()) if rid in request_ids]
+    else:
+        rows = candidates(repo, prior_publications(repo))
     if rows:
         offset %= len(rows)
         rows = (rows[offset:] + rows[:offset])[:MAX_CANDIDATES]
@@ -310,6 +329,10 @@ def run(repo, apply=False, offset=0):
             break
         branch = PREFIX + rid
         try:
+            if bulk_only:
+                row = receipt(repo, ref, rid)
+                if not row or row.get("sessionId") != BULK_SESSION or historical_pr_exists(repo, branch):
+                    continue
             base = verified_preparation(repo, ref, rid, head)
             if not base:
                 print(f"{rid}: not eligible for automatic PR recovery")
@@ -358,4 +381,5 @@ def run(repo, apply=False, offset=0):
 
 if __name__ == "__main__":
     sys.exit(run(os.environ["GITHUB_REPOSITORY"], "--apply" in sys.argv[1:],
-                 int(os.environ.get("GITHUB_RUN_NUMBER", "0")) * MAX_CANDIDATES))
+                 int(os.environ.get("GITHUB_RUN_NUMBER", "0")) * MAX_CANDIDATES,
+                 bulk_only="--bulk-only" in sys.argv[1:]))
