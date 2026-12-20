@@ -317,7 +317,7 @@ def eligibility_failures(q, pr, owner):
     checks = {
         "NOT_QUEUE_CANDIDATE": bool(q.candidates([pr])),
         "OTHER_REPOSITORY": q.same_repo(pr),
-        "NOT_OWNER_AUTHORED": q.owner_authored(pr, owner),
+        "NOT_QUEUE_AUTHORIZED": q.queue_label_authorized(pr, owner),
         "QUEUE_BLOCKED": "queue:blocked" not in q.labels(pr),
         "INTEGRATION_BRANCH": not pr["head"]["ref"].startswith(PREFIX),
         "SOURCE_CONFLICT": pr.get("mergeable") is not False,
@@ -475,6 +475,18 @@ def admission_reason(error):
              "combined CI failed": "COMBINED_CI_FAILED",
              "combined LR7 reconciliation failed": "COMBINED_LR7_FAILED",
              "combined required check is not green": "REQUIRED_CHECK_NOT_GREEN",
+             "group withdrawn": "GROUP_WITHDRAWN",
+             "group has unresolved conversations": "GROUP_UNRESOLVED_REVIEW",
+             "group has outstanding changes requested": "GROUP_CHANGES_REQUESTED",
+             "group changed during validation": "GROUP_CHANGED",
+             "group not mergeable": "GROUP_NOT_MERGEABLE",
+             "group review changed": "GROUP_REVIEW_CHANGED",
+             "main changed before merge": "MAIN_ADVANCED_BEFORE_MERGE",
+             "combined CI disappeared or approval is unresolved": "COMBINED_CI_NOT_GREEN",
+             "combined CI disappeared": "COMBINED_CI_MISSING",
+             "combined commit differs from exact planned tree": "COMBINED_TREE_MISMATCH",
+             "combined required-check refusal previously exhausted": "REQUIRED_CHECK_REFUSAL_EXHAUSTED",
+             "GitHub refused combined merge": "MERGE_REFUSED",
              "source membership or head changed": "SOURCE_CHANGED",
              "source eligibility, CI or review changed": "SOURCE_CHANGED"}
     return codes.get(str(error), "OTHER_INELIGIBLE")
@@ -531,7 +543,7 @@ def member_changes(q, pr, owner, base, cache, preparing=False):
         cache[("workload-ci", head)] = runs
         remember_ci_duration(q, runs, head)
     require(not q.unresolved_threads(number), "source has unresolved conversations")
-    require(q.owner_merge_allowed(pr, owner, list(q.pages(f"/pulls/{number}/reviews"))),
+    require(q.queue_merge_allowed(pr, owner, list(q.pages(f"/pulls/{number}/reviews"))),
             "source has outstanding changes requested")
     result, _ = exact_member_inventory(q, base, head, comparison, cache, has_props, number)
     return result
@@ -980,8 +992,16 @@ def close(q, pr, why, infrastructure=None):
     q.notice(f"Merge group #{pr['number']} abandoned: {why}; source PRs stay queued")
     details = ({"reason": infrastructure.reason, "stage": infrastructure.stage}
                if infrastructure is not None else {"reason": admission_reason(Ineligible(why))})
-    batch_diagnostic(q, "abandoned", group=pr["number"], **details)
+    details["head"] = (pr.get("head") or {}).get("sha")
+    try:
+        data = parse(pr)
+    except (Ineligible, KeyError, TypeError):
+        pass
+    else:
+        details.update(base=data["base"], members=[n for n, _ in data["members"]])
+    batch_diagnostic(q, "abandon_requested", group=pr["number"], **details)
     q.api("PATCH", f"/pulls/{pr['number']}", {"state": "closed"})
+    batch_diagnostic(q, "abandoned", group=pr["number"], **details)
     return "fallback"
 
 
@@ -992,8 +1012,8 @@ def prior_groups(q, name):
 
 
 def may_defer(q, pr, skipped):
-    """Do not repeatedly overtake a PR, even across workers, heads or base changes."""
-    if len(skipped) >= MAX_DEFERRED:
+    """Never bypass priority for optional batching; bound ordinary deferrals durably."""
+    if "queue:priority" in q.labels(pr) or len(skipped) >= MAX_DEFERRED:
         return False
     comments = q.pages(f"/issues/{pr['number']}/comments")
     return not any((c.get("user") or {}).get("login") == BOT
@@ -1360,6 +1380,10 @@ def group_ci(q, pr, workflow, nonblocking=False):
         waiting_for_runner = run["status"] in {"queued", "requested", "waiting", "pending"}
         limit = min(q.CI_QUEUE_WAIT_MINUTES, q.CI_STUCK_MINUTES) if waiting_for_runner else q.CI_STUCK_MINUTES
         age = q.now() - q.parse_time(run["created_at"])
+        batch_diagnostic(q, "validation_run", pr=pr["number"], head=head,
+                         base=pr["base"]["sha"], workflow=workflow, state=state,
+                         runId=run.get("id"), runAttempt=run.get("run_attempt"),
+                         status=run.get("status"), ageSeconds=int(max(0, age.total_seconds())))
         if age > q.datetime.timedelta(minutes=limit):
             reason = "CI_RUNNER_WAIT_EXHAUSTED" if waiting_for_runner else "CI_STUCK"
             batch_diagnostic(q, "validation_reservation_expired", pr=pr["number"], head=head,
@@ -1427,7 +1451,7 @@ def poll_member_current(q, number, head, owner, listed):
     matches = [p for p in (listed or ()) if p["number"] == number]
     if len(matches) == 1:
         item = matches[0]
-        if (q.candidates([item]) and q.same_repo(item) and q.owner_authored(item, owner)
+        if (q.candidates([item]) and q.same_repo(item) and q.queue_label_authorized(item, owner)
                 and "queue:blocked" not in q.labels(item) and item["head"]["sha"] == head
                 and item.get("mergeable") is not False):
             return True
@@ -1478,11 +1502,11 @@ def reconcile_group(q, pr, owner, owner_token, listed=None):
             source = q.api("GET", f"/pulls/{number}")
             require(eligible(q, source, owner) and source["head"]["sha"] == sha
                     and not q.unresolved_threads(number)
-                    and q.owner_merge_allowed(source, owner, list(q.pages(f"/pulls/{number}/reviews")))
+                    and q.queue_merge_allowed(source, owner, list(q.pages(f"/pulls/{number}/reviews")))
                     and q.ci_approval_state(source, data["base"], q.ci_runs(sha))[0] == "success",
                     "source eligibility, CI or review changed")
         require(q.main_sha() == data["base"], "main changed before merge")
-        # Same review-only App used for owner-authored PRs; every constituent is independently owner-authored.
+        # Same restricted review-only App; every constituent is queue-authorized.
         # GitHub's strict required CI and other core rules still enforce the merge of the group head.
         final_state, final_runs, _ = q.ci_approval_state(fresh, data["base"], q.ci_runs(head))
         require(final_state == "success", "combined CI disappeared or approval is unresolved")
@@ -1546,6 +1570,7 @@ def prepare_syncs(q, stale, base):
         head = pr["head"]["sha"]
         publication = q.publication_id(pr["head"]["ref"])
         rid = q.sync_request_id("batch:" + publication, head, base)
+        batch_diagnostic(q, "sync_observed", pr=pr["number"], head=head, base=base, requestId=rid)
         path = f"factory-requests/{rid}.json"
         stored = q.read_file(f"responses/{rid}.json", q.FACTORY_RESPONSES)
         if stored is not None:
@@ -1777,6 +1802,8 @@ def prepare(q, listed, owner, base, size):
     q._batch_prepared_cohort = (base, tuple(preparation_identity(pr) for pr in selected))
     batch_diagnostic(q, "preparation_progress", base=base, members=len(selected),
                      staleMembers=len(stale), currentMembers=len(current),
+                     prepared=[p["number"] for p in selected],
+                     stale=[p["number"] for p in stale], current=[p["number"] for p in current],
                      estimatedReservationSeconds=preparation_budget(q, 600))
     # Start/approve checks on all current members, not just the first one.
     # Unlisted original runs now get bounded grace while other members start CI.
@@ -1974,7 +2001,7 @@ def prepare_speculation(q, active, listed, owner, size):
         if (not eligible(q, fresh, owner) or fresh["head"]["sha"] != sha
                 or fresh["head"]["ref"] != ref or q.publication_id(ref)
                 or q.unresolved_threads(fresh["number"])
-                or not q.owner_merge_allowed(fresh, owner, list(q.pages(f"/pulls/{fresh['number']}/reviews")))):
+                or not q.queue_merge_allowed(fresh, owner, list(q.pages(f"/pulls/{fresh['number']}/reviews")))):
             continue
         if speculative_source_ci(q, fresh):
             started += 1
@@ -2037,6 +2064,20 @@ def maybe_speculate(q, active, listed, owner, size):
         q.notice(f"Speculative preparation deferred ({type(error).__name__}); ordinary queue continues")
 
 
+def potentially_queue_authorized(pr, repo):
+    """Negative-only listing hint; unknown repository metadata cannot exclude.
+
+    Reviewed imports use their separate proof and ordinary merge lane.
+    """
+    head = pr.get("head") or {}
+    ref = head.get("ref")
+    if isinstance(ref, str) and ref.startswith("legal/reviewed-import/"):
+        return False
+    source_repo = (head.get("repo") or {}).get("full_name")
+    return (not isinstance(repo, str) or not repo or
+            not isinstance(source_repo, str) or not source_repo or
+            source_repo.lower() == repo.lower())
+
 def step(q, owner, owner_token, size, reserved=None, allow_prepare=True):
     """Reconcile normally, or admit a green group led by a reserved single-PR head.
 
@@ -2046,6 +2087,11 @@ def step(q, owner, owner_token, size, reserved=None, allow_prepare=True):
     if size < 2 or not owner_token:
         return "fallback"
     listed = list(q.pages("/pulls?state=open&base=main"))
+    # Reuse the exact live listing for priority-aware polling and optional
+    # preparation deadlines; do not make a second queue-wide API read.
+    observe = getattr(q, "observe_batch_queue", None)
+    if observe is not None:
+        observe(listed)
     active = [p for p in listed if group_pr(p, q)]
     if len(active) > 1:
         # No group merges until duplicates are resolved. Keep the oldest verified
@@ -2098,7 +2144,16 @@ def step(q, owner, owner_token, size, reserved=None, allow_prepare=True):
                 q.notice(f"#{candidate['number']}: blocker recovery deferred ({type(error).__name__})")
         if recovered:
             listed = list(q.pages("/pulls?state=open&base=main"))
-    if len(q.candidates([p for p in listed if "queue:blocked" not in q.labels(p)])) < 2:
+    available = q.candidates([p for p in listed if "queue:blocked" not in q.labels(p)])
+    # Only exclude definitely ineligible sources from this cheap listing
+    # hint. Admission and final merge still re-read exact source metadata.
+    possible = [p for p in available if potentially_queue_authorized(p, getattr(q, "REPO", None))]
+    if len(possible) < 2:
+        if len(available) >= 2:
+            batch_diagnostic(q, "authorization_shortfall", candidates=len(available),
+                             potentialAuthorizedCandidates=len(possible),
+                             excludedCandidates=len(available) - len(possible),
+                             reason="NOT_QUEUE_AUTHORIZED")
         q._batch_sync_poll_hint = None
         q._batch_ci_poll_hint = None
         q._batch_prepared_cohort = None

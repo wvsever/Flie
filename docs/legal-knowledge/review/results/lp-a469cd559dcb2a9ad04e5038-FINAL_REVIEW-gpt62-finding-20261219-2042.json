@@ -1,0 +1,200 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-a469cd559dcb2a9ad04e5038",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "gpt62-finding-20261219-2042"
+  },
+  "baseCommit": "5391556b13fb03f3219801eef5d5f28d194dd22a",
+  "startedAt": "2026-12-19T20:46:48Z",
+  "completedAt": "2026-12-19T22:06:42Z",
+  "assigned": [
+    "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80003",
+    "lk-222ce3e8-f84f-4828-a605-1d25d3ba313a",
+    "lk-3286fe95-48b3-4249-875d-1d57c923554d",
+    "lk-3a795633-5e0a-42de-84ba-1a78e882d91f",
+    "lk-b449c4a0-a018-4cc3-b7f0-d8dd674f34f1"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-3286fe95-48b3-4249-875d-1d57c923554d",
+      "inputSha256": "1ffafca19bdb8633fb5af3c64e19a4f4e042774d32105570df28429e8eefc883",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "dependencyDigests": {},
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The original omission is substantively corrected at the exact output digest. Article 15 section 4 paragraph 3 permits a daily global entry when supporting documents precisely describe the goods as well as the receipt. The corrected title and exception state this and distinguish the report to the King from law.",
+          "resolution": "BOUNDED",
+          "resolutionNote": "The correction itself is supported by the archived binding article and the amendment, but a clean final PASS is withheld because the normal separate entry still lacks its mandatory description of the nature of the goods. This is not a verified closure.",
+          "resolutionEvidence": ["p-6737430bf320608acbe5bc5b", "p-35f808d90113ec6067d56a1d"],
+          "evidenceIds": ["e6", "e10"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/quantities/0/text",
+          "explanation": "Article 15 section 4 paragraph 2 requires the separate entry to identify the nature of the goods sold, not merely to be separate. The title and quantity omit that substantive content requirement for the ordinary case. The exception only states the supporting-document requirement.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Explicitly state that the ordinary separate entry records the nature of the goods sold, and preserve the distinct exception for sufficiently detailed supporting documents.",
+          "evidenceIds": ["e6", "e10"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-14927676543e80804e3e7051",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6737430bf320608acbe5bc5b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcf29c92ca91b2f2e2b0fe6c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d8f8e40e8e126ddab7493e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df74c2e043eb546b29bc2102",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f631e7e630a8f337d9768e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd84332dfad42fd30e11b317",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35f808d90113ec6067d56a1d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-224d83d3a509d91fbc955463",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "1ffafca19bdb8633fb5af3c64e19a4f4e042774d32105570df28429e8eefc883",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Targeted non-blind finding verification, not full acceptance. The archived Justel annotation and amending Article 2 support the 500 euro threshold effective 10 January 2026. Other statutory context and current temporal coverage are not certified."
+    },
+    {
+      "propositionId": "lk-3a795633-5e0a-42de-84ba-1a78e882d91f",
+      "inputSha256": "09c1a4a0457bb9a98b6a57572b35a369678a1637b66588bddb390fad02b0dc5b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "dependencyDigests": {},
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The statutory invitation and one-month fallback have been incorporated in the action and conditions at the exact corrected digest. Article 55 section 5 explicitly supports both.",
+          "resolution": "BOUNDED",
+          "resolutionNote": "The missing steps were substantively added. The exact final digest still contains an unqualified 20-day condition based on guidance; the binding validity instrument has not been verified. No clean PASS or closure is attested.",
+          "resolutionEvidence": ["p-2bba2ae34f1f7d38f95a79c2", "p-950a1d0cbbf0d17303d83c3b"],
+          "evidenceIds": ["e9", "e10", "e12"]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/conditions/3/text",
+          "explanation": "This structured condition states a 20-day validity as an unqualified requirement, although the timing and limitations acknowledge that the period is based on RSZ guidance and Article 55 section 5 delegates the period to the King. The binding instrument is not verified for this review.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Verify the binding implementing instrument and qualify the condition consistently with the timing and limitations until verified.",
+          "evidenceIds": ["e2", "e11"],
+          "missingSource": "Binding implementing instrument determining the certificate validity period under Recovery Code Article 55 section 5."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-15bee4ef2a912785b70b9baa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-950a1d0cbbf0d17303d83c3b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2bba2ae34f1f7d38f95a79c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0092b24d6492a5a0f04cfbbd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca666b97bb201a4a20e8cb9b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Binding instrument setting certificate validity under Article 55 section 5; current consolidation and relevant implementing provisions not independently verified."
+      ],
+      "attestation": {
+        "propositionSha256": "09c1a4a0457bb9a98b6a57572b35a369678a1637b66588bddb390fad02b0dc5b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": false,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Finding-specific review of the archived statutory paragraph and related guidance; no full legal acceptance or current legal-force claim."
+    }
+  ],
+  "blocked": [
+    {
+      "propositionId": "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80003",
+      "inputSha256": "3bb9a2ef2cfec65fbfe377428aadd3e946d5b58ad37bcd4fde81e62d9f7fddcd",
+      "reason": "Facade exceptions identified; exact origin/improvement identities, complete test criteria and permit-date scope not fully reviewed in this submission."
+    },
+    {
+      "propositionId": "lk-222ce3e8-f84f-4828-a605-1d25d3ba313a",
+      "inputSha256": "76782858eed15df428bcd0c849be567472038815858f5f30e594145ffdafb080",
+      "reason": "Binding decree references present, but complete Article 30ter and incorporated sector definition/context not fully reviewed in this submission."
+    },
+    {
+      "propositionId": "lk-b449c4a0-a018-4cc3-b7f0-d8dd674f34f1",
+      "inputSha256": "402cb84dadce9f002a6a7bd512387547e021f3c8e9bc16a063d5495e65bffcf0",
+      "reason": "Successor split and exact correction identity require independent verification; no closure inferred from historical successor links."
+    }
+  ],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12,
+      "detail": "run by the remote factory executor at 4499822c837beefc0637765a2824bbf5044ac41c"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 5,
+      "detail": "run by the remote factory executor at 4499822c837beefc0637765a2824bbf5044ac41c"
+    }
+  ],
+  "notes": "Independent, non-blind targeted finding-resolution review. Two substantive corrections confirmed against exact cited legislation but final correctness remains incomplete. No closure credited, and three assigned records explicitly blocked rather than fabricated."
+}
