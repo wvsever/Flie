@@ -1,0 +1,285 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-2a1eca15a3c4284dfb298763",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-p1-011-20261212"
+  },
+  "baseCommit": "209a072319a487b16472bfba49b78b6533bac7e7",
+  "startedAt": "2026-12-14T08:22:15Z",
+  "completedAt": "2026-12-14T08:22:17Z",
+  "assigned": [
+    "lk-20462924-fad4-43c3-b28b-78b69c1de3de",
+    "lk-49c28c76-fae4-4862-aa8d-89324d7898d5",
+    "lk-93e64d05-e69e-4eab-bc84-10c85051a9be"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-20462924-fad4-43c3-b28b-78b69c1de3de",
+      "inputSha256": "b1de56f5270a23cca1aa3aba74076d81a9c4e5d1faf1ee4f5bb01d8d0be4cfb8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "resolution": "OPEN",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "explanation": "The phrase 'at the stated stage' does not identify the first VEKA notice deadline as the independent trigger for the additional doubled substantive fine. The daily coercive fine instead follows default at the second deadline; the EUR 10,000 cap applies to the declaration fine only.",
+          "proposedCorrection": "Encode the distinct first-notice, first-default, second-deadline and inspection branches as explicit conditions and timing; keep the volume calculation and cap confined to the initial fine. No fine simply because the original filing deadline passed if the person complies with the initial notice.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "resolution": "OPEN",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "evidenceIds": ["e1"],
+          "explanation": "The declarant is named without the actual legal role test. Article 11.1.9 identifies the permit holder or notifying person, subject to statutory transfers; the EPB reporter files on behalf of the declarant. A contractor performing work is not automatically either actor.",
+          "proposedCorrection": "Link existing declarant and transfer propositions and the operative article 11.1.8 deadlines, including phased and historic cohorts and possible delegated derogations under 11.1.5; restrict contractor applicability to a verified role.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "resolution": "OPEN",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e4"],
+          "explanation": "The doubled fine delegates the calculation to article 13.4.6, but the record has no dependency links; the base calculation has its own minimum, caps and non-cumulation. Current consolidated art. 13.4.6 includes EUR 250 minimum and differentiated volume caps. July 2026 policy announcement is not binding amendment.",
+          "proposedCorrection": "Reuse existing 13.4.6 financial record lk-b9ab44fa-4a51-4b0d-9790-adfd8ae4279a after checking digest and legal scope. Do not invent a doubled cap or executable calculation until full article, annex and applicable temporal cohort verified.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-10d34c303408476458c499da",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 13.4.5 §5; all four cited branches."
+        },
+        {
+          "passageId": "p-59bba2c9e71928c630db4b7f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Different reporter sanction §4."
+        },
+        {
+          "passageId": "p-2a3769da145e3e7ec711719e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Unqualified reporter §6."
+        },
+        {
+          "passageId": "p-fb6a1a2525d03ee23247fc14",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Underlying art. 13.4.6 calculation; annex not read in full."
+        },
+        {
+          "passageId": "p-5ab220046569b68baec21c40",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Reporter independence and appointment context."
+        }
+      ],
+      "registerLinks": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+      "unreadSources": [
+        "Full historical cohorts and derogations under arts. 11.1.5/11.1.8/11.1.9; authentic amendment and transition chain; full article 13.4.6 annex and implementing formula; Kaderdecreet Vlaamse Handhaving art. 71 §3 and any applicable transitional provisions."
+      ],
+      "notes": "Target text and cited evidence match current consolidated Codex art. 13.4.5 §5. No PASS: applicability and context incomplete. Earlier draft research report read; no other review attestations relied on. Conditional relevance to developer/declarant, indirect relevance to ordinary contractor.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "b1de56f5270a23cca1aa3aba74076d81a9c4e5d1faf1ee4f5bb01d8d0be4cfb8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-49c28c76-fae4-4862-aa8d-89324d7898d5",
+      "inputSha256": "a77356e4b59cfd1df869d4b57d7d61b0bedb36e2512b461b8e109197f420adb3",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "resolution": "OPEN",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/actor/evidenceIds",
+          "evidenceIds": ["e1", "e6", "e7"],
+          "explanation": "Actor cites e1, the owner transfer/availability sanction in §3, rather than e6–e7, the minimum-label rule in §3/1/1. This is a semantic evidence mismatch although exact quotations validate.",
+          "proposedCorrection": "Cite e6/e7 for the actor and hearing/summons condition. Preserve the wording difference: first sentence includes real-right holder, while hearing and new deadline clauses name owner or user. Do not resolve that distinction by inference.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "resolution": "OPEN",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/action/evidenceIds",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e11"],
+          "explanation": "Transfer, advertising, mandate and notary sanctions are unrelated to the scoped minimum-label action. Their quotations are attached indiscriminately; they do not prove the minimum-label sanction.",
+          "proposedCorrection": "Retain only e6–e10 as direct evidence for this action; move other rules to contextual links to existing records, including lk-59d74758-68d9-4ad3-b7bd-ac93a79e3d3a, without creating duplicates. Keep prior review history.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "resolution": "OPEN",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": ["e6", "e7", "e8", "e9", "e10"],
+          "explanation": "General EPC possession, minimum-label obligations under art. 11.2.1 §1 fourth paragraph, and transaction-triggered renovation under art. 11.2/2.1 are distinct. The decree delegates actual scope; the Energiebesluit distinguishes building types and phased dates (e.g. small non-residential art. 9.2.7/3). The current text lacks links to the operative obligation and non-cumulation scope.",
+          "proposedCorrection": "Explicitly link applicable label requirements, differentiate initial mandatory sanction and discretionary renewed fines, add actual non-cumulation constraints with §2 and 13.4.9/1, and retain unknowns where the liable person, building category or operative date is not verified. Do not use the EUR 200,000 maximum for all residential renovation infringements.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-98d31684e3ee09b60910b22c",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 13.4.10 §3/1/1; separate unrelated sanctions in same passage."
+        },
+        {
+          "passageId": "p-60fe4db55083fa2bcfd7bdaf",
+          "outcome": "CONTEXT_ONLY",
+          "note": "§2 absence of valid EPC."
+        },
+        {
+          "passageId": "p-11dcd52568b9b8585b8b35a9",
+          "outcome": "CONTEXT_ONLY",
+          "note": "§4 procedural cross-reference."
+        },
+        {
+          "passageId": "p-ff5763e6b81d210559a1a562",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 13.4.9/1 renovation sanctions per unit."
+        },
+        {
+          "passageId": "p-6aa9115e9b0b8acc9f73d64f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 13.4.9/1 procedure."
+        },
+        {
+          "passageId": "p-447b7af81a86b2a8b60d5abe",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 11.2.1 delegated EPC/label scope."
+        }
+      ],
+      "registerLinks": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+      "unreadSources": [
+        "Full current Energiebesluit minimum-label requirements, operative dates, exemptions, alternative EPC routes and ministerial scope rules for all building categories; exact commencement and authentic amendment chain; hearing/deadline application to real-right holder not also owner/user; complete corpus semantic duplicate scan."
+      ],
+      "notes": "Core amount and non-cumulation clause match current Codex. Major semantic evidence and applicability defects; construction relevance conditional or contextual unless liable legal role. No PASS.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "a77356e4b59cfd1df869d4b57d7d61b0bedb36e2512b461b8e109197f420adb3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-93e64d05-e69e-4eab-bc84-10c85051a9be",
+      "inputSha256": "a95b80e3d7166ccdf006096ce4bf70e53fb1a0f1a982e95d405f0c55cd28a167",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "resolution": "OPEN",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "explanation": "The sanction's statutory predicate is an actual duty under art. 11.2.1 §1 first paragraph; that provision delegates scope and includes owners, real-right holders or users, while §2 sanction specifically names owner or user. A merely expired or absent certificate is not a universal infringement. The repeated sanction requires VEKA to have set a new deadline and continued default.",
+          "proposedCorrection": "Encode actual applicable possession duty, hearing/summons, discretionary first new deadline and required repeat sanction conditional on expiry. Distinguish statutory actor from contractual contractor or EPC expert. Link existing operative EPC obligations by category and date; retain explicit unknown if not established.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "resolution": "OPEN",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "evidenceIds": ["e1"],
+          "explanation": "Non-cumulation is absent: §3 transfer sanction cannot be combined with §2; §3/1 advertising sanction cannot be combined with §2 or §3 for owner/user (not a blanket exemption for agents); §3/1/1 minimum-label sanction cannot be combined with §2. Article 13.4.10 §4 applies article 13.4.8 procedure.",
+          "proposedCorrection": "Add exact evidence from the adjacent §3, §3/1, §3/1/1 and §4 passages, structured exception links and procedure references. Keep distinct fine regimes and repeat deadlines; avoid double counting in retrieval and any downstream estimation.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-60fe4db55083fa2bcfd7bdaf",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 13.4.10 §2."
+        },
+        {
+          "passageId": "p-98d31684e3ee09b60910b22c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Adjacent anti-cumulation and distinct minimum-label sanctions."
+        },
+        {
+          "passageId": "p-11dcd52568b9b8585b8b35a9",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Procedural link."
+        },
+        {
+          "passageId": "p-447b7af81a86b2a8b60d5abe",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 11.2.1 delegated scope."
+        },
+        {
+          "passageId": "p-99e5af68e6edc6cf584259e7",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 13.4.8 notification and counterarguments."
+        },
+        {
+          "passageId": "p-3c97ca3c283912f4ee4719c3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Payment procedure."
+        }
+      ],
+      "registerLinks": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+      "unreadSources": [
+        "Full Energiebesluit art. 9.2 possession obligations by building type, validity, exemptions and transfer dates; authentic amendment and transition history; full-corpus semantic duplicate scan."
+      ],
+      "notes": "Core §2 amount and repeated-deadline modality match archived and current text. Context, applicability and anti-cumulation require improvement. Conditional relevance for liable building owner/user, indirect project relevance; not universal contractor duty. No PASS.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "a95b80e3d7166ccdf006096ce4bf70e53fb1a0f1a982e95d405f0c55cd28a167",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 209a072319a487b16472bfba49b78b6533bac7e7",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 7.4
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 209a072319a487b16472bfba49b78b6533bac7e7",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 2.3
+    }
+  ],
+  "notes": "Targeted non-PASS review. Read blind bundle and relevant context excerpts, current consolidated Energiedecreet arts. 11.1.6/1, 11.1.8–9, 13.4.5–6, 11.2.1–2 and 13.4.8–10; compared VEKA guidance and targeted Energiebesluit provisions. No assertion of full context, legal applicability or full duplicate scan. Prior research report read; conservative nonblind attestation. Corrective findings only; no proposition edits."
+}

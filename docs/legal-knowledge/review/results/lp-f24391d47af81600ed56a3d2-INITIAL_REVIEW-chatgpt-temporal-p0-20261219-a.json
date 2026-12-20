@@ -1,0 +1,235 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-f24391d47af81600ed56a3d2",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-temporal-p0-20261219-a"
+  },
+  "baseCommit": "5391556b13fb03f3219801eef5d5f28d194dd22a",
+  "startedAt": "2026-12-19T22:01:43Z",
+  "completedAt": "2026-12-19T22:31:23.461Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890"
+    }
+  ],
+  "assigned": [
+    "lk-7b78e4c8-993a-43ce-ab81-306a5f8158ea",
+    "lk-e75bc5b6-2f5a-4a77-a347-4b9cf92911b7",
+    "lk-f7956d6b-7d00-445e-8ab8-c5feb7f447eb",
+    "lk-ff882596-407a-477e-9f85-2c5ba683ca3f"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-7b78e4c8-993a-43ce-ab81-306a5f8158ea",
+      "inputSha256": "91b30f17028246e480af26a3e54cf8770ad8fd2f2a5126e71947632b4f6270bd",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations/1",
+          "explanation": "Original Article 31 applies strictly below EUR 25,000 excluding VAT and only without a subcontractor. Royal decree 21 December 2013 NUMAC 2013207188 Articles 3–4 replaced it from 1 January 2014 with EUR 30,000 without subcontractor and EUR 5,000 with exactly one. Historical only; no current operational rule.",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Historical or contextual restriction retained; no independent closure claimed.",
+          "resolutionEvidence": ["p-36eec66f7039f2e84b3645d6"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/conditions/0",
+          "explanation": "Historical parent-law and exception chain remains incomplete; no inference that the excerpt alone establishes every historical reporting scenario.",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Historical or contextual restriction retained; no independent closure claimed.",
+          "resolutionEvidence": ["p-36eec66f7039f2e84b3645d6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-36eec66f7039f2e84b3645d6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic indexed 2013 amending decree and complete contemporaneous Article 30bis, including transitional and exclusion provisions."
+      ],
+      "notes": "Independent targeted, non-blind review of exact digest. Public guidance and legal reproductions corroborate findings but do not replace authenticated indexed evidence. No proposition changes or temporal restoration claimed."
+    },
+    {
+      "propositionId": "lk-e75bc5b6-2f5a-4a77-a347-4b9cf92911b7",
+      "inputSha256": "1846cef4c0cf7e831cd54b3b85b994b0d0300e202d516721a15eba973c60ab48",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Original Article 2 §1 contains thirteen conditions. Summary omits establishment/seat and treaty-equivalent state requirement, bankruptcy proceedings, separate company manager/representative bans and five-year misconduct test; VAT alternative is limited to §5 applicants without Belgian VAT number and only if a foreign number exists. Financial criteria require ministerial instrument.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations/2",
+          "explanation": "Original registration regime repealed 1 September 2012; subsequent Article 2 has different subject. Do not treat historical summary as current.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1d90a79dc6ea6073883c4dc6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e3ad3ac1300f77695d06d6e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e3850be47fa7c1f7de2bd9a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5ce6fb1c3431e5e1f2d78b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25aae485c36a402d9a2cc375",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Contemporaneous Articles 1 and 2 §§2–5, implementing ministerial financial criteria, authentic complete 2011 abolition statute and applicable 2012 repeal chain."
+      ],
+      "notes": "Independent targeted, non-blind review of exact digest. Public guidance and legal reproductions corroborate findings but do not replace authenticated indexed evidence. No proposition changes or temporal restoration claimed."
+    },
+    {
+      "propositionId": "lk-f7956d6b-7d00-445e-8ab8-c5feb7f447eb",
+      "inputSha256": "bd73be210bcb0330c4714c56263673308c32e4da45528d3dd47f4ebcc012151e",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "Report to the King says total invoice EUR 25,000; operative original Article 31 instead exempts only no-subcontractor works below EUR 25,000 excluding VAT. A smaller subcontracted work is not exempt solely by amount. The report's condition is materially misleading even historically.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The cited report is explanatory rather than an operative rule; separate it from binding Articles 30–31 and parent statute. Article 38 transition is not the complete current scope.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "2013 decree changed thresholds from 1 January 2014; historical report cannot establish current Checkinatwork requirements.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-189afc8ccc76624d88bdc10b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-599b4848b7d9479eb122ba17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5389eafb9fed0852c2824c93",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36eec66f7039f2e84b3645d6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Exact indexed operative Article 30, historical Article 30bis, authentic 2013 amendment and full subsequent scope/exception chain."
+      ],
+      "notes": "Independent targeted, non-blind review of exact digest. Public guidance and legal reproductions corroborate findings but do not replace authenticated indexed evidence. No proposition changes or temporal restoration claimed."
+    },
+    {
+      "propositionId": "lk-ff882596-407a-477e-9f85-2c5ba683ca3f",
+      "inputSha256": "8b11c971c3018d8d259d53adbb6609310b15eff0030dbd9e44910f07b8cdfc39",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations/1",
+          "explanation": "Original Article 5 §1 requires missing documents or documents without useful data in accessible public databases to be requested; counter sets the period without numerical deadline. Repealed registration procedure, not present-day registration duty.",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Historical or contextual restriction retained; no independent closure claimed.",
+          "resolutionEvidence": ["p-b04df1aafecf56af98f92134"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "Database availability is assessed for this counter, and historical substitution provisions and applicant classes require separate context.",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Historical or contextual restriction retained; no independent closure claimed.",
+          "resolutionEvidence": ["p-b04df1aafecf56af98f92134"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b04df1aafecf56af98f92134",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8eac12a61656e65e57edb4c5",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic 2011 abolition statutory chain, historical Article 2 §5 and Article 5 §2 substitution/eligibility context."
+      ],
+      "notes": "Independent targeted, non-blind review of exact digest. Public guidance and legal reproductions corroborate findings but do not replace authenticated indexed evidence. No proposition changes or temporal restoration claimed."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 5391556b13fb03f3219801eef5d5f28d194dd22a",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 9
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 5391556b13fb03f3219801eef5d5f28d194dd22a",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 3.7
+    }
+  ],
+  "notes": "Independent bounded review; preserve existing material findings and restrictions."
+}

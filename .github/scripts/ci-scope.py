@@ -133,19 +133,30 @@ def classify_ci(paths):
     return "full"
 
 
-# Full validation and browser validation are independent. Unknown paths fail closed.
-# The Markdown locator is a standalone CLI, not an application input.
-BROWSER_INDEPENDENT_EXACT = {"scripts/doc-sections.mjs", ".github/scripts/run-parallel.sh"}
+# Browser shards are a separate positive selection on a verified tree delta.
+# Angular sources, assets, styles and configuration are all UI inputs. Keep
+# browser harness and shared dependency/toolchain changes covered as well.
+# Non-UI backend, Factory and queue changes still receive their ordinary CI.
+BROWSER_INPUT_EXACT = {
+    "package.json", "package-lock.json", "npm-shrinkwrap.json", ".npmrc", ".nvmrc",
+    "angular.json", "tsconfig.json", "tsconfig.base.json",
+    "playwright.config.ts", "playwright.demo.config.ts",
+    "scripts/e2e-server.ts", "scripts/local-d1.ts",
+    ".github/workflows/ci.yml", ".github/workflows/browser-regression.yml",
+    ".github/scripts/install-chromium.sh", ".github/scripts/ci-validation-reuse.py",
+}
+BROWSER_INPUT_PREFIXES = ("frontend/", "tests/e2e/", "backend/test/e2e-front/")
 # Only this existing, reviewed executable is allowed to retain its executable mode.
 # Additions, deletions, mode changes and unknown executable files remain full CI.
 STABLE_EXECUTABLE_EXACT = {".github/scripts/run-parallel.sh"}
 
 
 def browser_relevant(path):
-    return not (path in BROWSER_INDEPENDENT_EXACT
-                or path in QUEUE_TOOLING_EXACT
-                or legal_tooling_path(path)
-                or classify([path]) != "full")
+    # Archived legislative HTML is evidence, not an application template.
+    if legal_tooling_path(path) or classify([path]) != "full":
+        return False
+    return (path in BROWSER_INPUT_EXACT or path.startswith(BROWSER_INPUT_PREFIXES)
+            or path.endswith((".html", ".htm")))
 
 
 ROUTING = {}
@@ -154,8 +165,9 @@ ROUTING = {}
 def browser_required(mode, event):
     if mode != "full":
         return False
-    # Keep full main-push/deployment and explicit/unverifiable full runs intact.
-    return not (event in ("pull_request", "workflow_dispatch")
+    # The verified delta is authoritative for PRs, combined queue trees and
+    # main pushes alike. Explicit full runs and unverifiable diffs fail closed.
+    return not (event in ("pull_request", "workflow_dispatch", "push")
                 and ROUTING.get("reason") in ("FULL_PATHS", "MIXED_VALIDATION_SCOPES")
                 and ROUTING.get("browserRelevant") is False)
 
