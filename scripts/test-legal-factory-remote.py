@@ -315,7 +315,8 @@ class PreparedPoolTest(Fixture):
         self.assertEqual(a["preparedReview"]["requestId"], first["requestId"])
         self.assertEqual(a["preparedReview"]["baseCommit"], old.head())
         self.assertEqual(a["preparedReview"]["allocationBaseCommit"], fresh.head())
-        self.assertEqual(a["claim"]["baseCommit"], fresh.head())
+        ledger_claim = fresh.ledger_factory().load()["claims"][0]
+        self.assertEqual(ledger_claim["baseCommit"], fresh.head())
         # Refill carries the second original preparation, without reconstructing it.
         second = self.refill(self.runner(), 1)
         self.assertEqual(second["status"], "OK", second["errors"])
