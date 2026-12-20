@@ -1618,6 +1618,51 @@ class QueueSimulation(unittest.TestCase):
         self.assertEqual(self.gh.merges(), [("/pulls/1/merge", "app")])
 
     @patch.object(q, "CI_LOOKAHEAD", 2)
+    def test_lookahead_large_stale_backlog_uses_no_candidate_detail_reads(self):
+        base = "a" * 40
+        self.gh.main = base
+        self.gh.add(1)
+        pulls = [self.gh.pulls[1]]
+        # Twenty immutable stale pairs already verified by ordinary ranking.
+        # The optional pass must not issue twenty redundant PR detail reads.
+        for number in range(2, 22):
+            pull = self.gh.add(number, behind=1)
+            pull["head"]["sha"] = format(number, "040x")
+            pulls.append(pull)
+        with patch.object(q, "ANCESTRY_CACHE", q.OrderedDict(
+                (q.ranking_cache_key(base, p["head"]["sha"]), 1) for p in pulls[1:])):
+            self.gh.calls.clear()
+            for _ in range(3):
+                q.prewarm_ci(1, pulls, set())
+            self.assertEqual(self.gh.calls, [("GET", "/git/ref/heads/main", None, None)] * 3)
+            self.assertTrue(any('"staleSnapshotSkips": 20' in n for n in self.notices))
+            self.assertEqual(self.gh.merges(), [])
+            self.assertEqual(self.gh.updates(), [])
+
+    @patch.object(q, "CI_LOOKAHEAD", 2)
+    def test_lookahead_stale_hint_is_negative_only_and_invalidated_by_head_or_base(self):
+        base, head, new_head, new_base = (c * 40 for c in "abcd")
+        pull = self.gh.add(2)
+        pull["head"]["sha"] = head
+        with patch.object(q, "ANCESTRY_CACHE", q.OrderedDict({
+                q.ranking_cache_key(base, head): 1,
+                q.ranking_cache_key(base, new_head): 0})):
+            self.assertTrue(q.lookahead_stale_snapshot(base, pull))
+            self.assertFalse(q.lookahead_stale_snapshot(new_base, pull))
+            pull["head"]["sha"] = new_head
+            self.assertFalse(q.lookahead_stale_snapshot(base, pull))
+            # Zero is not authority: still require a live PR and comparison.
+            self.gh.main = base
+            self.gh.up_to_date.add(new_head)
+            self.gh.calls.clear()
+            with patch.object(q, "ci_approval_state", return_value=("missing", [], [])), \
+                    patch.object(q, "dispatch_branch_ci", return_value=True) as dispatch:
+                q.prewarm_ci(1, [pull], set())
+            dispatch.assert_called_once_with(pull["head"]["ref"], new_head)
+            self.assertTrue(any(c[0] == "GET" and c[1] == "/pulls/2" for c in self.gh.calls))
+            self.assertTrue(any(c[0] == "GET" and c[1].startswith("/compare/") for c in self.gh.calls))
+
+    @patch.object(q, "CI_LOOKAHEAD", 2)
     def test_lookahead_starts_bounded_current_base_ci_without_merging(self):
         self.gh.add(1)
         self.pending(1)
