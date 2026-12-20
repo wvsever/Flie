@@ -1,0 +1,160 @@
+{
+  "schemaVersion": "1.0.0",
+  "propositionId": "lk-3a795633-5e0a-42de-84ba-1a78e882d91f",
+  "propositionDigest": "09c1a4a0457bb9a98b6a57572b35a369678a1637b66588bddb390fad02b0dc5b",
+  "digestVersion": "2",
+  "dependencyDigests": {},
+  "sourceDigests": {
+    "royal-decree-2007-12-27": "f508aeb8c8683db04a46db78325f9caf20b9f72bf819d1c1b0432ece3521933b",
+    "royal-decree-38-1967": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+    "social-security-act-1969": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+    "subcontracting-act-2024-05-15": "3d7bc49c2139337b797768f0f484a16b8b9e8c343a394701951322d364d4968e",
+    "rsz-withholding-faq-invoice": "57a933b6954ad21f90af04d3c4764f614362582b4efd25f5b1df9b8191696849",
+    "recovery-code-art-55": "0f2f2fbf2e98db7d903436ef4e5849989d47999920f7100bf188fab76444cd2c"
+  },
+  "policyVersion": "2.1.0",
+  "asOf": "2026-12-20",
+  "reviewerSession": "chatgpt-20261220-1731-a7e4",
+  "resultReference": "docs/legal-knowledge/review/results/lp-ab6382d4a3ca8860a33b056d-INITIAL_REVIEW-chatgpt-20261220-1731-a7e4.json",
+  "resultSha256": "e8b98c3da4c8386caba4a18660208e4ccc8f9a435608574b0b837f9421da6525",
+  "provenance": "INDEPENDENT_SEMANTIC",
+  "lifecycleStage": "REASSESSMENT",
+  "dimensions": {
+    "correctness": {
+      "value": "PARTIALLY_CORRECT",
+      "rationale": "Art. 55 confirms the invitation, >= EUR 7143 boundary, one-month fallback, amount payable excluding VAT and debt cap; characterization of the 20-day term as guidance-only is incomplete.",
+      "reviewedScope": "The stated proposition, its cited provision, and the specifically identified historical or current scenario; not the entire legislative corpus.",
+      "evidenceRefs": [
+        "e5",
+        "e6",
+        "e7",
+        "e10",
+        "e11",
+        "e12",
+        "e2"
+      ],
+      "missingSources": [
+        "Royal Decree of 20 December 2019, NUMAC 2019042912, art. 5: official Justel text located and read externally, but acquisition and exact indexed passage binding remain unverified.",
+        "Complete current amendment chain and statutory scope/exceptions for Recovery Code arts. 53-59, including interaction with separate withholding regimes, not fully assessed."
+      ]
+    },
+    "contextCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "The principal rule is present; current scope, implementing decree and cross-regime exceptions still need exact binding.",
+      "reviewedScope": "The stated proposition, its cited provision, and the specifically identified historical or current scenario; not the entire legislative corpus.",
+      "evidenceRefs": [
+        "e9",
+        "e10",
+        "e11"
+      ],
+      "missingSources": [
+        "Royal Decree of 20 December 2019, NUMAC 2019042912, art. 5: official Justel text located and read externally, but acquisition and exact indexed passage binding remain unverified.",
+        "Complete current amendment chain and statutory scope/exceptions for Recovery Code arts. 53-59, including interaction with separate withholding regimes, not fully assessed."
+      ]
+    },
+    "evidenceCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "The cited statute supports the core rule and FAQ describes practice; authoritative art. 5 needs an indexed source.",
+      "reviewedScope": "The stated proposition, its cited provision, and the specifically identified historical or current scenario; not the entire legislative corpus.",
+      "evidenceRefs": [
+        "e2",
+        "e5",
+        "e11"
+      ],
+      "missingSources": [
+        "Royal Decree of 20 December 2019, NUMAC 2019042912, art. 5: official Justel text located and read externally, but acquisition and exact indexed passage binding remain unverified.",
+        "Complete current amendment chain and statutory scope/exceptions for Recovery Code arts. 53-59, including interaction with separate withholding regimes, not fully assessed."
+      ]
+    },
+    "legalForce": {
+      "value": "UNKNOWN",
+      "rationale": "Archived commencement annotation and official decree support a 2020 start, but the complete currently applicable amendment and transition chain is not bound.",
+      "reviewedScope": "The stated proposition, its cited provision, and the specifically identified historical or current scenario; not the entire legislative corpus.",
+      "evidenceRefs": [
+        "e11",
+        "e12",
+        "p-09cd636441a49a7fcd17daae"
+      ],
+      "missingSources": []
+    },
+    "applicability": {
+      "value": "PARTIAL",
+      "rationale": "For a payer of covered Belgian works with tax debts identified by the public database, the certificate mechanism is conditional. VAT basis of the invoice threshold is not established by the quoted statutory wording; full scenario coverage not verified.",
+      "reviewedScope": "The stated proposition, its cited provision, and the specifically identified historical or current scenario; not the entire legislative corpus.",
+      "evidenceRefs": [
+        "e5",
+        "e9",
+        "e10",
+        "e12"
+      ],
+      "missingSources": [],
+      "scenario": {
+        "actor": "Client or contractor paying a contractor or subcontractor",
+        "jurisdiction": "BE",
+        "facts": [
+          "Covered works",
+          "Tax/non-tax debt indication at payment",
+          "Invoice at or above EUR 7143",
+          "Certificate and payment timing matter"
+        ]
+      }
+    },
+    "atomicity": {
+      "value": "COMPOUND",
+      "rationale": "Invitation, fallback payment, validity and debt limitation are separately testable rules even though they describe one workflow.",
+      "reviewedScope": "The stated proposition, its cited provision, and the specifically identified historical or current scenario; not the entire legislative corpus.",
+      "evidenceRefs": [
+        "e2",
+        "e7",
+        "e10",
+        "e12"
+      ],
+      "missingSources": []
+    },
+    "uniqueness": {
+      "value": "UNKNOWN",
+      "rationale": "No complete semantic corpus comparison performed; do not infer uniqueness from package membership.",
+      "reviewedScope": "The stated proposition, its cited provision, and the specifically identified historical or current scenario; not the entire legislative corpus.",
+      "evidenceRefs": [
+        "e5",
+        "e10"
+      ],
+      "missingSources": []
+    },
+    "logicalCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "Threshold equality and part-payment distinction are explained, but the authority and issuance anchor for validity require correction.",
+      "reviewedScope": "The stated proposition, its cited provision, and the specifically identified historical or current scenario; not the entire legislative corpus.",
+      "evidenceRefs": [
+        "e2",
+        "e5",
+        "e6",
+        "e7",
+        "e11"
+      ],
+      "missingSources": [
+        "Royal Decree of 20 December 2019, NUMAC 2019042912, art. 5: official Justel text located and read externally, but acquisition and exact indexed passage binding remain unverified.",
+        "Complete current amendment chain and statutory scope/exceptions for Recovery Code arts. 53-59, including interaction with separate withholding regimes, not fully assessed."
+      ]
+    }
+  },
+  "productRelevance": {
+    "construction": {
+      "value": "DIRECT",
+      "rationale": "Directly relevant to covered construction invoice payment and withholding research; not a compliance determination.",
+      "reviewedScope": "The stated proposition, its cited provision, and the specifically identified historical or current scenario; not the entire legislative corpus.",
+      "evidenceRefs": [
+        "e5",
+        "e6",
+        "e9"
+      ],
+      "missingSources": []
+    }
+  },
+  "findingSubcodes": [
+    {
+      "findingId": "f1",
+      "subcode": "INSUFFICIENT_EVIDENCE"
+    }
+  ]
+}
