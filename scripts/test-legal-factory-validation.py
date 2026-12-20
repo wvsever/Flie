@@ -638,13 +638,14 @@ class WorkflowTest(unittest.TestCase):
         triggers = wf.get("on", wf.get(True))
         mode = triggers["workflow_dispatch"]["inputs"]["mode"]
         self.assertEqual(mode["default"], "recovery")
-        self.assertEqual(mode["options"], ["recovery", "serialized", "publication"])
+        self.assertEqual(mode["options"], ["recovery", "serialized", "publication", "bulk"])
         jobs = wf["jobs"]
         self.assertEqual(jobs["route"]["if"], "github.event_name == 'push' && github.event.deleted != true")
         # Manual dispatch may enter the claim writer only on trusted main,
         # and publication-only dispatch must never enter it.
         self.assertIn("github.event_name != 'workflow_dispatch' || "
-                      "(github.ref == 'refs/heads/main' && inputs.mode != 'publication')",
+                      "(github.ref == 'refs/heads/main' && inputs.mode != 'publication' && "
+                      "inputs.mode != 'bulk')",
                       jobs["execute"]["if"])
         self.assertEqual(jobs["publish"]["needs"], ["route", "execute"])
         self.assertIn("always() && !cancelled()", jobs["publish"]["if"])
@@ -654,6 +655,17 @@ class WorkflowTest(unittest.TestCase):
         self.assertIn("--first legal-factory/requests/flie-merge-queue --drain-passes 3", answer["run"])
         self.assertEqual(jobs["publish"]["concurrency"]["group"], "legal-factory-publications")
         self.assertFalse(jobs["publish"]["concurrency"]["cancel-in-progress"])
+        # Targeted bulk wake-up is publication-only; no claim writer or full report.
+        self.assertIn("inputs.mode == 'recovery'", jobs["recover-read-only"]["if"])
+        self.assertNotIn("inputs.mode == 'bulk'", jobs["recover-read-only"]["if"])
+        planner = next(step for step in jobs["publish"]["steps"]
+                       if "bulk-plan" in step.get("run", ""))
+        self.assertIn("inputs.mode == 'bulk'", planner["if"])
+        wake = jobs["wake-bulk"]
+        self.assertEqual(wake["needs"], "execute")
+        self.assertEqual(wake["permissions"], {"contents": "read", "actions": "write"})
+        self.assertIn("needs.execute.outputs.bulk_ready == '1'", wake["if"])
+        self.assertFalse(wake["concurrency"]["cancel-in-progress"])
 
     def test_lease_fast_path_and_reporting_do_not_hold_unnecessary_setup(self):
         jobs = self.load("legal-factory-requests.yml")["jobs"]
