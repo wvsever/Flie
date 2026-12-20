@@ -1,0 +1,2789 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-6890b325-72f3-4f20-a910-fc445acc0568",
+  "sessionId": "chatgpt-lr7c-20261220-1725-e7b3",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 618,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-402fa0ac194ca3a9735400fb",
+      "phase": "INITIAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "GPT-6.2",
+        "sessionId": "chatgpt-lr7c-20261220-1725-e7b3"
+      },
+      "baseCommit": "6e7eb119c4a9a06009b28eb0cc5fe7e505185c35",
+      "startedAt": "2026-12-20T20:46:42Z",
+      "completedAt": "2026-12-20T20:53:51Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "flemish-rainwater-decree-2023",
+          "sourceSha256": "c9b2685c07804f4f0a04c41dcb3782c9c9b29e55c5dc5eb90617d749cbdd91f0"
+        },
+        {
+          "sourceId": "flemish-permit-government-decree-2015",
+          "sourceSha256": "e59bf004a362ca1fc567824c31ea42270f7ce6cbdb717db23103cd11aaf2955e"
+        },
+        {
+          "sourceId": "flemish-notification-acts-amendment-decree-2026-02-06",
+          "sourceSha256": "7dbea71df5fc3c6d9987daf6f5624ddaac1e92b3739d2e7f2e2e0eb500bc4985"
+        },
+        {
+          "sourceId": "flemish-permit-decree-2014",
+          "sourceSha256": "1871f4e86935bfcf1c18ad985449e0e158e087ad6bd6c6f29a1fab156ffa5118"
+        }
+      ],
+      "assigned": [
+        "lk-278071f6-16fb-4e55-9016-5439013ddf0f",
+        "lk-40b5938b-1243-48cf-b897-09b963cab401",
+        "lk-67c68819-9177-47c4-a7f1-f42e255d3157",
+        "lk-9a75d1f6-4fa2-49d1-b5ff-1a7ad16ab321",
+        "lk-aa9d66ab-4b3b-401e-9a72-f9e53e965275",
+        "lk-b04fef4f-f70a-4ce9-b617-947f75d47a9f",
+        "lk-ebfae28d-403c-4852-811e-d870e1d36c90",
+        "lk-ed8ae202-ff5c-4f9e-9767-262677b59fc7",
+        "lk-f3d8d795-30e2-4864-9cbd-37810a49e1e6",
+        "lk-fda7d3ee-533a-48b4-973b-f492ba8f0040"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-278071f6-16fb-4e55-9016-5439013ddf0f",
+          "inputSha256": "28ec97d907998fc81752012f9c7d6e319d9ab18d01573c85818e0a0aa1498f51",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MAJOR",
+              "path": "/limitations",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6",
+                "e7"
+              ],
+              "explanation": "Art. 4 supports quarter-area threshold, own land, gutter/downpipe exception and contaminated paving exclusion. Structured conditions omit the retained-foundation maintenance exclusion and public-domain permit-exempt exception, which are acknowledged in limitations and companion IDs. Art. 22 sets 7 January 2025 for public-domain applications except land-subdivision applications. Report's broad reference to exempt works is not operative authority. No claim that the record entirely omits these matters.",
+              "proposedCorrection": "Make temporal and scope exceptions explicit in structured decision logic or link verified companion rules; distinguish legislative report from binding art. 4.",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-ee8b8648599b4ed5b6bd6ebb",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4d314f3b8558fb42708b064a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-79831a29e6baba146fb84b03",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e3514f916d29cfbe447b172e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-da557c0e46e3344e6ad37b43",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Current exemption decree art. 10 including amendments, code of good practice, local regulations, current version and companion digest-bound dependency checks"
+          ],
+          "dependencyDigests": {},
+          "notes": "Bounded independent semantic review of archived operative text and form; no unqualified PASS. Prior-review exposure recorded for six members, no blind attestation."
+        },
+        {
+          "propositionId": "lk-40b5938b-1243-48cf-b897-09b963cab401",
+          "inputSha256": "60b7304d8223e66f8d443622638fb787c6b74d832458e6e50d270e88eecd9841",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MAJOR",
+              "path": "/limitations",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3"
+              ],
+              "explanation": "Original article supports >=1000 m², 43 litres/m², maximum 5 l/s/ha and volume between emergency overflow and delayed outlet. Art. 11 adds collective provision context for new or relaid roads, with road paving plus 80 m² per qualifying building plot. Context excerpt for VLAREM II art. 6.2.2.1.2 §4 indicates discharge priority but full original §4 was not retrieved in this session. No current site compliance conclusion.",
+              "proposedCorrection": "Verify discharge hierarchy and scope before executable calculation; distinguish individual and collective sizing and statutory deviations.",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-c00a75c77bfe7fca58bfa324",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1d9be1dc2daecbd80806940c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-18a7fac83783015e8050afec",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ee8b8648599b4ed5b6bd6ebb",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-79831a29e6baba146fb84b03",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Full original current VLAREM II art. 6.2.2.1.2 §4, art. 12 reasoned deviations, site-specific technical impossibility and local requirements, subsequent amendments"
+          ],
+          "dependencyDigests": {},
+          "notes": "Bounded independent semantic review of archived operative text and form; no unqualified PASS. Prior-review exposure recorded for six members, no blind attestation."
+        },
+        {
+          "propositionId": "lk-67c68819-9177-47c4-a7f1-f42e255d3157",
+          "inputSha256": "9fffafa3dc5095bf45766dd49c1053db1df6b6acadf7937596147ac7f965ef94",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MAJOR",
+              "path": "/limitations",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5"
+              ],
+              "explanation": "Archived wording confirms <120 m² parcel exception, permeable paving slope strictly <2%, extension increment capped by existing paving, compliant tank reduction per connected dwelling and motivated larger reduction. Art. 7 §6 roof calculation includes existing-roof increment and halves qualifying green roof area at storage >=50 l/m². Exact wording is consistent with the proposition's stated interpretation of the increment cap, but that interpretation and cross-referenced roof calculation are not fully operationally resolved.",
+              "proposedCorrection": "Bind roof calculation and actor-specific tank prerequisites; use explicit test cases for cap and threshold boundaries without asserting unverified universal formula.",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-d4734a86157a8be54a1371b6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1d9be1dc2daecbd80806940c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-71f295c02bdfd03acc21c734",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-39d3675dfb606ce6eb9d117b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-984a8ea5d8c4c9b46133884a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b09ec17a05dacada80469ba9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-369c0c446e7550f408167c35",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ee8b8648599b4ed5b6bd6ebb",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Official interpretation of extension cap if needed, full site applicability including art. 4 and collective works, art. 12 exceptions, local requirements and current amendments"
+          ],
+          "dependencyDigests": {},
+          "notes": "Bounded independent semantic review of archived operative text and form; no unqualified PASS. Prior-review exposure recorded for six members, no blind attestation."
+        },
+        {
+          "propositionId": "lk-9a75d1f6-4fa2-49d1-b5ff-1a7ad16ab321",
+          "inputSha256": "d7ff0f1b5d00f48814fc1da64007181c689c5603f094db263d8b2dff8b632573",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MAJOR",
+              "path": "/limitations",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4"
+              ],
+              "explanation": "Original form maps 3.8,53.1.1°,53.2,53.5 to R53B and 55 to R55. Addendum lists questions for the four situations. It also mentions 53.11.1° and 53.11.2° when explaining net/gross flows. These are form instructions, not proof of substantive classification or a permit duty. The record's limited scope is accurate as far as the inspected form, not a complete routing rule.",
+              "proposedCorrection": "Keep a versioned form-reference rule distinct from classification and permit determination; verify 53.11 and applicable question branches.",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-18764b6c74793145d89df5de",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ad48a4af4c997e9ac0b3dca8",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Current VLAREM classification list including 53.11, governing dewatering/discharge conditions, current form versions, R55 applicability"
+          ],
+          "dependencyDigests": {},
+          "notes": "Bounded independent semantic review of archived operative text and form; no unqualified PASS. Prior-review exposure recorded for six members, no blind attestation."
+        },
+        {
+          "propositionId": "lk-aa9d66ab-4b3b-401e-9a72-f9e53e965275",
+          "inputSha256": "165785b3ebd9776c0d9035e0f702d50a0f4de490b243a52ae2704790146fed3f",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MAJOR",
+              "path": "/limitations",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "explanation": "Art. 162/3 confirms 14-day lookback and deemed earlier filing date only for determination of applicable rules; separately reduces specified 12/36-month periods. Art. 162/2 expressly supplies the departmental list of general technical failure days, updated immediately and no later than first working day thereafter; record says announcement not found. Art. 162/4 suspends advice, decision and public-inquiry clocks during processing but not appeal filing periods. Do not equate any private IT outage with recorded general failure.",
+              "proposedCorrection": "Add official outage-list verification and distinguish deemed filing date, reduced periods, suspended administrative clocks and unsuspended appeal period.",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-b29784a2079ea17dd06c4703",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bd9ae08de058341ce75ba672",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a54633c5e41619ccf46c035d",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Art. 162/1 definition and applicable arts. 70/390 historical/current versions, actual official list and later amendments"
+          ],
+          "dependencyDigests": {},
+          "notes": "Bounded independent semantic review of archived operative text and form; no unqualified PASS. Prior-review exposure recorded for six members, no blind attestation."
+        },
+        {
+          "propositionId": "lk-b04fef4f-f70a-4ce9-b617-947f75d47a9f",
+          "inputSha256": "3000c57eb51ff8730d21793ee28aecb097158ebee06bb23afa9f368b76697e5b",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MAJOR",
+              "path": "/limitations",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6"
+              ],
+              "explanation": "Ten-day rule and secure/digital delivery recipient categories are supported. Demolition recipient clause defines sewer manager by water-policy sanitation arrangements; proposition is selective and not a complete recipient matrix. Expiry of decision period does not by itself establish the legal outcome as a tacit grant. Authority, not contractor, has notification duty.",
+              "proposedCorrection": "Use as administrative tracking context, separate delivery channels and recipient conditions; avoid predicting legal decision on expiry.",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-860da2b5703d0d37a7f32299",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9e47b445e92103a209ba90d0",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "VCRO art. 4.2.1, governing decision/expiry provisions, water policy art. 2.1.2 23°, current recipient and applicability rules"
+          ],
+          "dependencyDigests": {},
+          "notes": "Bounded independent semantic review of archived operative text and form; no unqualified PASS. Prior-review exposure recorded for six members, no blind attestation."
+        },
+        {
+          "propositionId": "lk-ebfae28d-403c-4852-811e-d870e1d36c90",
+          "inputSha256": "161b3a74d8d14fcc67a02b50e53ac9c20664acf73f26ffa5c7fe8d71609998d5",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MAJOR",
+              "path": "/limitations",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6",
+                "e7",
+                "e8"
+              ],
+              "explanation": "Archived clauses confirm secure notice, hearing on request, same-day advice request, 60-day lapse period, 120-day decision clock, 10-day notice, 30-day appeal from day after notification and suspensive effect except no appeal to Flemish Government against its own decision. Art. 134 §2 also makes art. 29 applicable by analogy and §4 includes supervisor and municipal college unless it decided. Art. 162/4 must be distinguished from appeal filing; no comprehensive deadline calculation established.",
+              "proposedCorrection": "Split authority workflow from operator hearing and appeal rights; record triggers and limitations, not automatically computed deadlines.",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-8e49e2fdd7189641472349cd",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b6561b7c92b9a03e699f2d70",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e256c483881efc18fcf677f8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9fa2d95477bbc858edeb0161",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0cc569bcb54a1e445965f012",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4f23ea3a9853dc35f18ea663",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a54633c5e41619ccf46c035d",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Permit Decree arts. 15,29,92; implementing arts. 110-114 and art. 135 §3; complete current version and triggering facts"
+          ],
+          "dependencyDigests": {},
+          "notes": "Bounded independent semantic review of archived operative text and form; no unqualified PASS. Prior-review exposure recorded for six members, no blind attestation."
+        },
+        {
+          "propositionId": "lk-ed8ae202-ff5c-4f9e-9767-262677b59fc7",
+          "inputSha256": "c61699cb41cc686bc220187e15ac0742439d8fc41e4793c3bd4af30a1028a221",
+          "digestVersion": "2",
+          "disposition": "SUPERSEDE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/limitations",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6",
+                "e7",
+                "e8",
+                "e9"
+              ],
+              "explanation": "Form accurately quotes historic categories and limits but arts. 2–5 of the notification decree were repealed from 1 March 2026; pre-effective-date notifications retain procedural rules at notification date. The record acknowledges this, yet action still says use notification route. Attached outbuilding form branch also requires no permit-requiring change of use or number of dwellings, not stated in its structured condition. Current alternative route cannot be inferred merely from repealing text. Part g municipal transition unresolved.",
+              "proposedCorrection": "Keep pre-repeal form as historical reference; separate remaining categories and verify new permit/exemption regime from operative law before product use.",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-c93b136aacede46842d8cb1f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d1622ac9c89d841b30daeb5f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-afd5d0d1695cfe9152320d03",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-da3d76fae107b527d3539c12",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c3d01c53412c531904c2cdf5",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Full operative successor permit-free acts decree, VCRO and municipal-list transition provisions and exact cutoff, later form versions"
+          ],
+          "dependencyDigests": {},
+          "notes": "Bounded independent semantic review of archived operative text and form; no unqualified PASS. Prior-review exposure recorded for six members, no blind attestation."
+        },
+        {
+          "propositionId": "lk-f3d8d795-30e2-4864-9cbd-37810a49e1e6",
+          "inputSha256": "7cb5a9976b5ea76405f127c48737f9fcc21e808accda6bae05753c9291bba51f",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MAJOR",
+              "path": "/limitations",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4"
+              ],
+              "explanation": "Article 11 supports listed project types, subject to statutory exclusions. Art. 17 §3 excludes projects requiring environmental-impact report, safety report or appropriate assessment; §4 excludes projects requiring municipal council road decision. These are acknowledged but not resolved in the record. Art. 14 specifies combined project conditions. Archived future Art.17 numbered version starts 3000-01-01 as placeholder, cannot be treated as currently operative or literal real commencement.",
+              "proposedCorrection": "Bind statutory exclusions and mixed-project requirements to separate explicit routing conditions; avoid universal simplified procedure.",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-69895b3f44ba44374f4103b1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-46771a9dc3f2b05ce4723aa3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ce3621ff4b2c0a36eec7c686",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-20818f5d529b7a4d6e4fe6bc",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d404a2c2e05d2279ac855364",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1855bb94d0b097291bbc84ef",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-929dde03b79fd71e388c29e2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b2b305f72801aa9e877a501e",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Full arts. 12 and 13, DABM art. 5.1.1 11°, applicable amendments/commencement and project facts"
+          ],
+          "dependencyDigests": {},
+          "notes": "Bounded independent semantic review of archived operative text and form; no unqualified PASS. Prior-review exposure recorded for six members, no blind attestation."
+        },
+        {
+          "propositionId": "lk-fda7d3ee-533a-48b4-973b-f492ba8f0040",
+          "inputSha256": "fa19d761550cfc9d6357113580c84e5d11854ec468918ae81104820117e0c695",
+          "digestVersion": "2",
+          "disposition": "SUPERSEDE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/limitations",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6",
+                "e7",
+                "e8",
+                "e9",
+                "e10",
+                "e11"
+              ],
+              "explanation": "Form reproduces the former numeric thresholds after repeal on 1 March 2026, confirmed by operative amendment and transitional rule. Its old route must not be used for new notifications. The original form excludes park areas from vulnerable-area setback condition and refers to predominantly permitted or deemed-permitted buildings/paving; structured summary loses these qualifiers. Existing limitations acknowledge historical status and successor differences, but successor operative arts. 4.1-4.4 were not independently read.",
+              "proposedCorrection": "Retain historical form scope only; separately verify permit-free successor conditions and distinctions including park-area exclusion, cumulative area and legal status.",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-88a64c4a9ca61c7bc4baa5e4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a4e8f44ff7cf038b07219e43",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-de682da48f662371f2f96359",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3251a060db8bd37f70862c11",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c0dc845b480bb675770c833f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7ee9afad90facb1f3318e1bd",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-afd5d0d1695cfe9152320d03",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-da3d76fae107b527d3539c12",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c3d01c53412c531904c2cdf5",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Full current permit-free acts decree arts. 4.1-4.4 and general conditions, spatial boundaries/plan and subsequent amendments, current form"
+          ],
+          "dependencyDigests": {},
+          "notes": "Bounded independent semantic review of archived operative text and form; no unqualified PASS. Prior-review exposure recorded for six members, no blind attestation."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at 6e7eb119c4a9a06009b28eb0cc5fe7e505185c35",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 15.2
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at 6e7eb119c4a9a06009b28eb0cc5fe7e505185c35",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 5.3
+        }
+      ],
+      "notes": "Exact exclusive claim members; evidence and graph checks PASS. Bounded findings distinguish historical references, actual operative text, and unread context; no claims of present-day legal approval. Factory must validate bindings at submission."
+    },
+    "assessments": [
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-278071f6-16fb-4e55-9016-5439013ddf0f",
+        "propositionDigest": "28ec97d907998fc81752012f9c7d6e319d9ab18d01573c85818e0a0aa1498f51",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-rainwater-decree-2023": "c9b2685c07804f4f0a04c41dcb3782c9c9b29e55c5dc5eb90617d749cbdd91f0",
+          "flemish-permit-government-decree-2015": "e59bf004a362ca1fc567824c31ea42270f7ce6cbdb717db23103cd11aaf2955e",
+          "flemish-notification-acts-amendment-decree-2026-02-06": "7dbea71df5fc3c6d9987daf6f5624ddaac1e92b3739d2e7f2e2e0eb500bc4985",
+          "flemish-permit-decree-2014": "1871f4e86935bfcf1c18ad985449e0e158e087ad6bd6c6f29a1fab156ffa5118"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-20",
+        "reviewerSession": "chatgpt-lr7c-20261220-1725-e7b3",
+        "resultReference": "docs/legal-knowledge/review/results/lp-402fa0ac194ca3a9735400fb-INITIAL_REVIEW-chatgpt-lr7c-20261220-1725-e7b3.json",
+        "resultSha256": "5f08e3b77d6d25a6bce23935e0b268bd268074a652b27eac2f5b3755bb077f91",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "Art. 4 supports quarter-area threshold, own land, gutter/downpipe exception and contaminated paving exclusion. Structured conditions omit the retained-foundation maintenance exclusion and public-domain permit-exempt exception, which are acknowledged in limitations and companion IDs. Art. 22 sets 7 January 2025 for public-domain applications except land-subdivision applications. Report's broad reference to exempt works is not operative authority. No claim that the record entirely omits these matters.",
+            "reviewedScope": "Rainwater regulation arts. 4,21,22 in archived 2026 consolidation",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "p-ee8b8648599b4ed5b6bd6ebb",
+              "p-4d314f3b8558fb42708b064a",
+              "p-79831a29e6baba146fb84b03",
+              "p-e3514f916d29cfbe447b172e",
+              "p-da557c0e46e3344e6ad37b43"
+            ],
+            "missingSources": [
+              "Current exemption decree art. 10 including amendments, code of good practice, local regulations, current version and companion digest-bound dependency checks"
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Material original passages checked; listed additional context and exact current scope remain unverified.",
+            "reviewedScope": "Rainwater regulation arts. 4,21,22 in archived 2026 consolidation",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "p-ee8b8648599b4ed5b6bd6ebb",
+              "p-4d314f3b8558fb42708b064a",
+              "p-79831a29e6baba146fb84b03",
+              "p-e3514f916d29cfbe447b172e",
+              "p-da557c0e46e3344e6ad37b43"
+            ],
+            "missingSources": [
+              "Current exemption decree art. 10 including amendments, code of good practice, local regulations, current version and companion digest-bound dependency checks"
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Archived cited and selected cross-reference passages read; full contextual and current evidence remains incomplete.",
+            "reviewedScope": "Rainwater regulation arts. 4,21,22 in archived 2026 consolidation",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "p-ee8b8648599b4ed5b6bd6ebb",
+              "p-4d314f3b8558fb42708b064a",
+              "p-79831a29e6baba146fb84b03",
+              "p-e3514f916d29cfbe447b172e",
+              "p-da557c0e46e3344e6ad37b43"
+            ],
+            "missingSources": [
+              "Current exemption decree art. 10 including amendments, code of good practice, local regulations, current version and companion digest-bound dependency checks"
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Archived version wording read, but current commencement, amendment chain and applicability not exhaustively verified.",
+            "reviewedScope": "Rainwater regulation arts. 4,21,22 in archived 2026 consolidation",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "p-ee8b8648599b4ed5b6bd6ebb",
+              "p-4d314f3b8558fb42708b064a",
+              "p-79831a29e6baba146fb84b03",
+              "p-e3514f916d29cfbe447b172e",
+              "p-da557c0e46e3344e6ad37b43"
+            ],
+            "missingSources": [
+              "Current exemption decree art. 10 including amendments, code of good practice, local regulations, current version and companion digest-bound dependency checks"
+            ]
+          },
+          "applicability": {
+            "value": "UNKNOWN",
+            "rationale": "Site, actor, date and current applicable procedural facts not fully established.",
+            "reviewedScope": "Rainwater regulation arts. 4,21,22 in archived 2026 consolidation",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "p-ee8b8648599b4ed5b6bd6ebb",
+              "p-4d314f3b8558fb42708b064a",
+              "p-79831a29e6baba146fb84b03",
+              "p-e3514f916d29cfbe447b172e",
+              "p-da557c0e46e3344e6ad37b43"
+            ],
+            "missingSources": [
+              "Current exemption decree art. 10 including amendments, code of good practice, local regulations, current version and companion digest-bound dependency checks"
+            ]
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Multiple actors, procedural routes, conditions or legal effects should be distinguished.",
+            "reviewedScope": "Rainwater regulation arts. 4,21,22 in archived 2026 consolidation",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "p-ee8b8648599b4ed5b6bd6ebb",
+              "p-4d314f3b8558fb42708b064a",
+              "p-79831a29e6baba146fb84b03",
+              "p-e3514f916d29cfbe447b172e",
+              "p-da557c0e46e3344e6ad37b43"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "Related records identified in prepared context; full semantic and exact-digest comparison not established.",
+            "reviewedScope": "Rainwater regulation arts. 4,21,22 in archived 2026 consolidation",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "p-ee8b8648599b4ed5b6bd6ebb",
+              "p-4d314f3b8558fb42708b064a",
+              "p-79831a29e6baba146fb84b03",
+              "p-e3514f916d29cfbe447b172e",
+              "p-da557c0e46e3344e6ad37b43"
+            ],
+            "missingSources": [
+              "Corpus-wide semantic comparison"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Art. 4 supports quarter-area threshold, own land, gutter/downpipe exception and contaminated paving exclusion. Structured conditions omit the retained-foundation maintenance exclusion and public-domain permit-exempt exception, which are acknowledged in limitations and companion IDs. Art. 22 sets 7 January 2025 for public-domain applications except land-subdivision applications. Report's broad reference to exempt works is not operative authority. No claim that the record entirely omits these matters.",
+            "reviewedScope": "Rainwater regulation arts. 4,21,22 in archived 2026 consolidation",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "p-ee8b8648599b4ed5b6bd6ebb",
+              "p-4d314f3b8558fb42708b064a",
+              "p-79831a29e6baba146fb84b03",
+              "p-e3514f916d29cfbe447b172e",
+              "p-da557c0e46e3344e6ad37b43"
+            ],
+            "missingSources": [
+              "Current exemption decree art. 10 including amendments, code of good practice, local regulations, current version and companion digest-bound dependency checks"
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONDITIONAL",
+            "rationale": "Potential permit or construction-administration support subject to verified project and actor conditions.",
+            "reviewedScope": "Rainwater regulation arts. 4,21,22 in archived 2026 consolidation",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "p-ee8b8648599b4ed5b6bd6ebb",
+              "p-4d314f3b8558fb42708b064a",
+              "p-79831a29e6baba146fb84b03",
+              "p-e3514f916d29cfbe447b172e",
+              "p-da557c0e46e3344e6ad37b43"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_EXCEPTION"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-40b5938b-1243-48cf-b897-09b963cab401",
+        "propositionDigest": "60b7304d8223e66f8d443622638fb787c6b74d832458e6e50d270e88eecd9841",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-rainwater-decree-2023": "c9b2685c07804f4f0a04c41dcb3782c9c9b29e55c5dc5eb90617d749cbdd91f0",
+          "flemish-permit-government-decree-2015": "e59bf004a362ca1fc567824c31ea42270f7ce6cbdb717db23103cd11aaf2955e",
+          "flemish-notification-acts-amendment-decree-2026-02-06": "7dbea71df5fc3c6d9987daf6f5624ddaac1e92b3739d2e7f2e2e0eb500bc4985",
+          "flemish-permit-decree-2014": "1871f4e86935bfcf1c18ad985449e0e158e087ad6bd6c6f29a1fab156ffa5118"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-20",
+        "reviewerSession": "chatgpt-lr7c-20261220-1725-e7b3",
+        "resultReference": "docs/legal-knowledge/review/results/lp-402fa0ac194ca3a9735400fb-INITIAL_REVIEW-chatgpt-lr7c-20261220-1725-e7b3.json",
+        "resultSha256": "5f08e3b77d6d25a6bce23935e0b268bd268074a652b27eac2f5b3755bb077f91",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "UNVERIFIED",
+            "rationale": "Original article supports >=1000 m², 43 litres/m², maximum 5 l/s/ha and volume between emergency overflow and delayed outlet. Art. 11 adds collective provision context for new or relaid roads, with road paving plus 80 m² per qualifying building plot. Context excerpt for VLAREM II art. 6.2.2.1.2 §4 indicates discharge priority but full original §4 was not retrieved in this session. No current site compliance conclusion.",
+            "reviewedScope": "Rainwater regulation arts. 9,8 §2,11",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "p-c00a75c77bfe7fca58bfa324",
+              "p-1d9be1dc2daecbd80806940c",
+              "p-18a7fac83783015e8050afec",
+              "p-ee8b8648599b4ed5b6bd6ebb",
+              "p-79831a29e6baba146fb84b03"
+            ],
+            "missingSources": [
+              "Full original current VLAREM II art. 6.2.2.1.2 §4, art. 12 reasoned deviations, site-specific technical impossibility and local requirements, subsequent amendments"
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Material original passages checked; listed additional context and exact current scope remain unverified.",
+            "reviewedScope": "Rainwater regulation arts. 9,8 §2,11",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "p-c00a75c77bfe7fca58bfa324",
+              "p-1d9be1dc2daecbd80806940c",
+              "p-18a7fac83783015e8050afec",
+              "p-ee8b8648599b4ed5b6bd6ebb",
+              "p-79831a29e6baba146fb84b03"
+            ],
+            "missingSources": [
+              "Full original current VLAREM II art. 6.2.2.1.2 §4, art. 12 reasoned deviations, site-specific technical impossibility and local requirements, subsequent amendments"
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Archived cited and selected cross-reference passages read; full contextual and current evidence remains incomplete.",
+            "reviewedScope": "Rainwater regulation arts. 9,8 §2,11",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "p-c00a75c77bfe7fca58bfa324",
+              "p-1d9be1dc2daecbd80806940c",
+              "p-18a7fac83783015e8050afec",
+              "p-ee8b8648599b4ed5b6bd6ebb",
+              "p-79831a29e6baba146fb84b03"
+            ],
+            "missingSources": [
+              "Full original current VLAREM II art. 6.2.2.1.2 §4, art. 12 reasoned deviations, site-specific technical impossibility and local requirements, subsequent amendments"
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Archived version wording read, but current commencement, amendment chain and applicability not exhaustively verified.",
+            "reviewedScope": "Rainwater regulation arts. 9,8 §2,11",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "p-c00a75c77bfe7fca58bfa324",
+              "p-1d9be1dc2daecbd80806940c",
+              "p-18a7fac83783015e8050afec",
+              "p-ee8b8648599b4ed5b6bd6ebb",
+              "p-79831a29e6baba146fb84b03"
+            ],
+            "missingSources": [
+              "Full original current VLAREM II art. 6.2.2.1.2 §4, art. 12 reasoned deviations, site-specific technical impossibility and local requirements, subsequent amendments"
+            ]
+          },
+          "applicability": {
+            "value": "UNKNOWN",
+            "rationale": "Site, actor, date and current applicable procedural facts not fully established.",
+            "reviewedScope": "Rainwater regulation arts. 9,8 §2,11",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "p-c00a75c77bfe7fca58bfa324",
+              "p-1d9be1dc2daecbd80806940c",
+              "p-18a7fac83783015e8050afec",
+              "p-ee8b8648599b4ed5b6bd6ebb",
+              "p-79831a29e6baba146fb84b03"
+            ],
+            "missingSources": [
+              "Full original current VLAREM II art. 6.2.2.1.2 §4, art. 12 reasoned deviations, site-specific technical impossibility and local requirements, subsequent amendments"
+            ]
+          },
+          "atomicity": {
+            "value": "ATOMIC",
+            "rationale": "One sizing or calculation rule with linked conditions.",
+            "reviewedScope": "Rainwater regulation arts. 9,8 §2,11",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "p-c00a75c77bfe7fca58bfa324",
+              "p-1d9be1dc2daecbd80806940c",
+              "p-18a7fac83783015e8050afec",
+              "p-ee8b8648599b4ed5b6bd6ebb",
+              "p-79831a29e6baba146fb84b03"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "Related records identified in prepared context; full semantic and exact-digest comparison not established.",
+            "reviewedScope": "Rainwater regulation arts. 9,8 §2,11",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "p-c00a75c77bfe7fca58bfa324",
+              "p-1d9be1dc2daecbd80806940c",
+              "p-18a7fac83783015e8050afec",
+              "p-ee8b8648599b4ed5b6bd6ebb",
+              "p-79831a29e6baba146fb84b03"
+            ],
+            "missingSources": [
+              "Corpus-wide semantic comparison"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Original article supports >=1000 m², 43 litres/m², maximum 5 l/s/ha and volume between emergency overflow and delayed outlet. Art. 11 adds collective provision context for new or relaid roads, with road paving plus 80 m² per qualifying building plot. Context excerpt for VLAREM II art. 6.2.2.1.2 §4 indicates discharge priority but full original §4 was not retrieved in this session. No current site compliance conclusion.",
+            "reviewedScope": "Rainwater regulation arts. 9,8 §2,11",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "p-c00a75c77bfe7fca58bfa324",
+              "p-1d9be1dc2daecbd80806940c",
+              "p-18a7fac83783015e8050afec",
+              "p-ee8b8648599b4ed5b6bd6ebb",
+              "p-79831a29e6baba146fb84b03"
+            ],
+            "missingSources": [
+              "Full original current VLAREM II art. 6.2.2.1.2 §4, art. 12 reasoned deviations, site-specific technical impossibility and local requirements, subsequent amendments"
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONDITIONAL",
+            "rationale": "Potential permit or construction-administration support subject to verified project and actor conditions.",
+            "reviewedScope": "Rainwater regulation arts. 9,8 §2,11",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "p-c00a75c77bfe7fca58bfa324",
+              "p-1d9be1dc2daecbd80806940c",
+              "p-18a7fac83783015e8050afec",
+              "p-ee8b8648599b4ed5b6bd6ebb",
+              "p-79831a29e6baba146fb84b03"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_CONTEXT"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-67c68819-9177-47c4-a7f1-f42e255d3157",
+        "propositionDigest": "9fffafa3dc5095bf45766dd49c1053db1df6b6acadf7937596147ac7f965ef94",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-rainwater-decree-2023": "c9b2685c07804f4f0a04c41dcb3782c9c9b29e55c5dc5eb90617d749cbdd91f0",
+          "flemish-permit-government-decree-2015": "e59bf004a362ca1fc567824c31ea42270f7ce6cbdb717db23103cd11aaf2955e",
+          "flemish-notification-acts-amendment-decree-2026-02-06": "7dbea71df5fc3c6d9987daf6f5624ddaac1e92b3739d2e7f2e2e0eb500bc4985",
+          "flemish-permit-decree-2014": "1871f4e86935bfcf1c18ad985449e0e158e087ad6bd6c6f29a1fab156ffa5118"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-20",
+        "reviewerSession": "chatgpt-lr7c-20261220-1725-e7b3",
+        "resultReference": "docs/legal-knowledge/review/results/lp-402fa0ac194ca3a9735400fb-INITIAL_REVIEW-chatgpt-lr7c-20261220-1725-e7b3.json",
+        "resultSha256": "5f08e3b77d6d25a6bce23935e0b268bd268074a652b27eac2f5b3755bb077f91",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "UNVERIFIED",
+            "rationale": "Archived wording confirms <120 m² parcel exception, permeable paving slope strictly <2%, extension increment capped by existing paving, compliant tank reduction per connected dwelling and motivated larger reduction. Art. 7 §6 roof calculation includes existing-roof increment and halves qualifying green roof area at storage >=50 l/m². Exact wording is consistent with the proposition's stated interpretation of the increment cap, but that interpretation and cross-referenced roof calculation are not fully operationally resolved.",
+            "reviewedScope": "Rainwater regulation art. 8 §§1-2 and art. 7 §6",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "p-d4734a86157a8be54a1371b6",
+              "p-1d9be1dc2daecbd80806940c",
+              "p-71f295c02bdfd03acc21c734",
+              "p-39d3675dfb606ce6eb9d117b",
+              "p-984a8ea5d8c4c9b46133884a",
+              "p-b09ec17a05dacada80469ba9",
+              "p-369c0c446e7550f408167c35",
+              "p-ee8b8648599b4ed5b6bd6ebb"
+            ],
+            "missingSources": [
+              "Official interpretation of extension cap if needed, full site applicability including art. 4 and collective works, art. 12 exceptions, local requirements and current amendments"
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Material original passages checked; listed additional context and exact current scope remain unverified.",
+            "reviewedScope": "Rainwater regulation art. 8 §§1-2 and art. 7 §6",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "p-d4734a86157a8be54a1371b6",
+              "p-1d9be1dc2daecbd80806940c",
+              "p-71f295c02bdfd03acc21c734",
+              "p-39d3675dfb606ce6eb9d117b",
+              "p-984a8ea5d8c4c9b46133884a",
+              "p-b09ec17a05dacada80469ba9",
+              "p-369c0c446e7550f408167c35",
+              "p-ee8b8648599b4ed5b6bd6ebb"
+            ],
+            "missingSources": [
+              "Official interpretation of extension cap if needed, full site applicability including art. 4 and collective works, art. 12 exceptions, local requirements and current amendments"
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Archived cited and selected cross-reference passages read; full contextual and current evidence remains incomplete.",
+            "reviewedScope": "Rainwater regulation art. 8 §§1-2 and art. 7 §6",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "p-d4734a86157a8be54a1371b6",
+              "p-1d9be1dc2daecbd80806940c",
+              "p-71f295c02bdfd03acc21c734",
+              "p-39d3675dfb606ce6eb9d117b",
+              "p-984a8ea5d8c4c9b46133884a",
+              "p-b09ec17a05dacada80469ba9",
+              "p-369c0c446e7550f408167c35",
+              "p-ee8b8648599b4ed5b6bd6ebb"
+            ],
+            "missingSources": [
+              "Official interpretation of extension cap if needed, full site applicability including art. 4 and collective works, art. 12 exceptions, local requirements and current amendments"
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Archived version wording read, but current commencement, amendment chain and applicability not exhaustively verified.",
+            "reviewedScope": "Rainwater regulation art. 8 §§1-2 and art. 7 §6",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "p-d4734a86157a8be54a1371b6",
+              "p-1d9be1dc2daecbd80806940c",
+              "p-71f295c02bdfd03acc21c734",
+              "p-39d3675dfb606ce6eb9d117b",
+              "p-984a8ea5d8c4c9b46133884a",
+              "p-b09ec17a05dacada80469ba9",
+              "p-369c0c446e7550f408167c35",
+              "p-ee8b8648599b4ed5b6bd6ebb"
+            ],
+            "missingSources": [
+              "Official interpretation of extension cap if needed, full site applicability including art. 4 and collective works, art. 12 exceptions, local requirements and current amendments"
+            ]
+          },
+          "applicability": {
+            "value": "UNKNOWN",
+            "rationale": "Site, actor, date and current applicable procedural facts not fully established.",
+            "reviewedScope": "Rainwater regulation art. 8 §§1-2 and art. 7 §6",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "p-d4734a86157a8be54a1371b6",
+              "p-1d9be1dc2daecbd80806940c",
+              "p-71f295c02bdfd03acc21c734",
+              "p-39d3675dfb606ce6eb9d117b",
+              "p-984a8ea5d8c4c9b46133884a",
+              "p-b09ec17a05dacada80469ba9",
+              "p-369c0c446e7550f408167c35",
+              "p-ee8b8648599b4ed5b6bd6ebb"
+            ],
+            "missingSources": [
+              "Official interpretation of extension cap if needed, full site applicability including art. 4 and collective works, art. 12 exceptions, local requirements and current amendments"
+            ]
+          },
+          "atomicity": {
+            "value": "ATOMIC",
+            "rationale": "One sizing or calculation rule with linked conditions.",
+            "reviewedScope": "Rainwater regulation art. 8 §§1-2 and art. 7 §6",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "p-d4734a86157a8be54a1371b6",
+              "p-1d9be1dc2daecbd80806940c",
+              "p-71f295c02bdfd03acc21c734",
+              "p-39d3675dfb606ce6eb9d117b",
+              "p-984a8ea5d8c4c9b46133884a",
+              "p-b09ec17a05dacada80469ba9",
+              "p-369c0c446e7550f408167c35",
+              "p-ee8b8648599b4ed5b6bd6ebb"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "Related records identified in prepared context; full semantic and exact-digest comparison not established.",
+            "reviewedScope": "Rainwater regulation art. 8 §§1-2 and art. 7 §6",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "p-d4734a86157a8be54a1371b6",
+              "p-1d9be1dc2daecbd80806940c",
+              "p-71f295c02bdfd03acc21c734",
+              "p-39d3675dfb606ce6eb9d117b",
+              "p-984a8ea5d8c4c9b46133884a",
+              "p-b09ec17a05dacada80469ba9",
+              "p-369c0c446e7550f408167c35",
+              "p-ee8b8648599b4ed5b6bd6ebb"
+            ],
+            "missingSources": [
+              "Corpus-wide semantic comparison"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Archived wording confirms <120 m² parcel exception, permeable paving slope strictly <2%, extension increment capped by existing paving, compliant tank reduction per connected dwelling and motivated larger reduction. Art. 7 §6 roof calculation includes existing-roof increment and halves qualifying green roof area at storage >=50 l/m². Exact wording is consistent with the proposition's stated interpretation of the increment cap, but that interpretation and cross-referenced roof calculation are not fully operationally resolved.",
+            "reviewedScope": "Rainwater regulation art. 8 §§1-2 and art. 7 §6",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "p-d4734a86157a8be54a1371b6",
+              "p-1d9be1dc2daecbd80806940c",
+              "p-71f295c02bdfd03acc21c734",
+              "p-39d3675dfb606ce6eb9d117b",
+              "p-984a8ea5d8c4c9b46133884a",
+              "p-b09ec17a05dacada80469ba9",
+              "p-369c0c446e7550f408167c35",
+              "p-ee8b8648599b4ed5b6bd6ebb"
+            ],
+            "missingSources": [
+              "Official interpretation of extension cap if needed, full site applicability including art. 4 and collective works, art. 12 exceptions, local requirements and current amendments"
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONDITIONAL",
+            "rationale": "Potential permit or construction-administration support subject to verified project and actor conditions.",
+            "reviewedScope": "Rainwater regulation art. 8 §§1-2 and art. 7 §6",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "p-d4734a86157a8be54a1371b6",
+              "p-1d9be1dc2daecbd80806940c",
+              "p-71f295c02bdfd03acc21c734",
+              "p-39d3675dfb606ce6eb9d117b",
+              "p-984a8ea5d8c4c9b46133884a",
+              "p-b09ec17a05dacada80469ba9",
+              "p-369c0c446e7550f408167c35",
+              "p-ee8b8648599b4ed5b6bd6ebb"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_CONTEXT"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-9a75d1f6-4fa2-49d1-b5ff-1a7ad16ab321",
+        "propositionDigest": "d7ff0f1b5d00f48814fc1da64007181c689c5603f094db263d8b2dff8b632573",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-rainwater-decree-2023": "c9b2685c07804f4f0a04c41dcb3782c9c9b29e55c5dc5eb90617d749cbdd91f0",
+          "flemish-permit-government-decree-2015": "e59bf004a362ca1fc567824c31ea42270f7ce6cbdb717db23103cd11aaf2955e",
+          "flemish-notification-acts-amendment-decree-2026-02-06": "7dbea71df5fc3c6d9987daf6f5624ddaac1e92b3739d2e7f2e2e0eb500bc4985",
+          "flemish-permit-decree-2014": "1871f4e86935bfcf1c18ad985449e0e158e087ad6bd6c6f29a1fab156ffa5118"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-20",
+        "reviewerSession": "chatgpt-lr7c-20261220-1725-e7b3",
+        "resultReference": "docs/legal-knowledge/review/results/lp-402fa0ac194ca3a9735400fb-INITIAL_REVIEW-chatgpt-lr7c-20261220-1725-e7b3.json",
+        "resultSha256": "5f08e3b77d6d25a6bce23935e0b268bd268074a652b27eac2f5b3755bb077f91",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "UNVERIFIED",
+            "rationale": "Original form maps 3.8,53.1.1°,53.2,53.5 to R53B and 55 to R55. Addendum lists questions for the four situations. It also mentions 53.11.1° and 53.11.2° when explaining net/gross flows. These are form instructions, not proof of substantive classification or a permit duty. The record's limited scope is accurate as far as the inspected form, not a complete routing rule.",
+            "reviewedScope": "OV-07 form and R53B addendum versions 1 December 2025 and 3 November 2026",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-18764b6c74793145d89df5de",
+              "p-ad48a4af4c997e9ac0b3dca8"
+            ],
+            "missingSources": [
+              "Current VLAREM classification list including 53.11, governing dewatering/discharge conditions, current form versions, R55 applicability"
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Material original passages checked; listed additional context and exact current scope remain unverified.",
+            "reviewedScope": "OV-07 form and R53B addendum versions 1 December 2025 and 3 November 2026",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-18764b6c74793145d89df5de",
+              "p-ad48a4af4c997e9ac0b3dca8"
+            ],
+            "missingSources": [
+              "Current VLAREM classification list including 53.11, governing dewatering/discharge conditions, current form versions, R55 applicability"
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Archived cited and selected cross-reference passages read; full contextual and current evidence remains incomplete.",
+            "reviewedScope": "OV-07 form and R53B addendum versions 1 December 2025 and 3 November 2026",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-18764b6c74793145d89df5de",
+              "p-ad48a4af4c997e9ac0b3dca8"
+            ],
+            "missingSources": [
+              "Current VLAREM classification list including 53.11, governing dewatering/discharge conditions, current form versions, R55 applicability"
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Archived version wording read, but current commencement, amendment chain and applicability not exhaustively verified.",
+            "reviewedScope": "OV-07 form and R53B addendum versions 1 December 2025 and 3 November 2026",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-18764b6c74793145d89df5de",
+              "p-ad48a4af4c997e9ac0b3dca8"
+            ],
+            "missingSources": [
+              "Current VLAREM classification list including 53.11, governing dewatering/discharge conditions, current form versions, R55 applicability"
+            ]
+          },
+          "applicability": {
+            "value": "UNKNOWN",
+            "rationale": "Site, actor, date and current applicable procedural facts not fully established.",
+            "reviewedScope": "OV-07 form and R53B addendum versions 1 December 2025 and 3 November 2026",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-18764b6c74793145d89df5de",
+              "p-ad48a4af4c997e9ac0b3dca8"
+            ],
+            "missingSources": [
+              "Current VLAREM classification list including 53.11, governing dewatering/discharge conditions, current form versions, R55 applicability"
+            ]
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Multiple actors, procedural routes, conditions or legal effects should be distinguished.",
+            "reviewedScope": "OV-07 form and R53B addendum versions 1 December 2025 and 3 November 2026",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-18764b6c74793145d89df5de",
+              "p-ad48a4af4c997e9ac0b3dca8"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "Related records identified in prepared context; full semantic and exact-digest comparison not established.",
+            "reviewedScope": "OV-07 form and R53B addendum versions 1 December 2025 and 3 November 2026",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-18764b6c74793145d89df5de",
+              "p-ad48a4af4c997e9ac0b3dca8"
+            ],
+            "missingSources": [
+              "Corpus-wide semantic comparison"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Original form maps 3.8,53.1.1°,53.2,53.5 to R53B and 55 to R55. Addendum lists questions for the four situations. It also mentions 53.11.1° and 53.11.2° when explaining net/gross flows. These are form instructions, not proof of substantive classification or a permit duty. The record's limited scope is accurate as far as the inspected form, not a complete routing rule.",
+            "reviewedScope": "OV-07 form and R53B addendum versions 1 December 2025 and 3 November 2026",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-18764b6c74793145d89df5de",
+              "p-ad48a4af4c997e9ac0b3dca8"
+            ],
+            "missingSources": [
+              "Current VLAREM classification list including 53.11, governing dewatering/discharge conditions, current form versions, R55 applicability"
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "DIRECT",
+            "rationale": "Useful for versioned document checklist once source and classification scope verified.",
+            "reviewedScope": "OV-07 form and R53B addendum versions 1 December 2025 and 3 November 2026",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-18764b6c74793145d89df5de",
+              "p-ad48a4af4c997e9ac0b3dca8"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_CONTEXT"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-aa9d66ab-4b3b-401e-9a72-f9e53e965275",
+        "propositionDigest": "165785b3ebd9776c0d9035e0f702d50a0f4de490b243a52ae2704790146fed3f",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-rainwater-decree-2023": "c9b2685c07804f4f0a04c41dcb3782c9c9b29e55c5dc5eb90617d749cbdd91f0",
+          "flemish-permit-government-decree-2015": "e59bf004a362ca1fc567824c31ea42270f7ce6cbdb717db23103cd11aaf2955e",
+          "flemish-notification-acts-amendment-decree-2026-02-06": "7dbea71df5fc3c6d9987daf6f5624ddaac1e92b3739d2e7f2e2e0eb500bc4985",
+          "flemish-permit-decree-2014": "1871f4e86935bfcf1c18ad985449e0e158e087ad6bd6c6f29a1fab156ffa5118"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-20",
+        "reviewerSession": "chatgpt-lr7c-20261220-1725-e7b3",
+        "resultReference": "docs/legal-knowledge/review/results/lp-402fa0ac194ca3a9735400fb-INITIAL_REVIEW-chatgpt-lr7c-20261220-1725-e7b3.json",
+        "resultSha256": "5f08e3b77d6d25a6bce23935e0b268bd268074a652b27eac2f5b3755bb077f91",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "Art. 162/3 confirms 14-day lookback and deemed earlier filing date only for determination of applicable rules; separately reduces specified 12/36-month periods. Art. 162/2 expressly supplies the departmental list of general technical failure days, updated immediately and no later than first working day thereafter; record says announcement not found. Art. 162/4 suspends advice, decision and public-inquiry clocks during processing but not appeal filing periods. Do not equate any private IT outage with recorded general failure.",
+            "reviewedScope": "Environmental Permit Government Decree arts. 162/2-4",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-b29784a2079ea17dd06c4703",
+              "p-bd9ae08de058341ce75ba672",
+              "p-a54633c5e41619ccf46c035d"
+            ],
+            "missingSources": [
+              "Art. 162/1 definition and applicable arts. 70/390 historical/current versions, actual official list and later amendments"
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Material original passages checked; listed additional context and exact current scope remain unverified.",
+            "reviewedScope": "Environmental Permit Government Decree arts. 162/2-4",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-b29784a2079ea17dd06c4703",
+              "p-bd9ae08de058341ce75ba672",
+              "p-a54633c5e41619ccf46c035d"
+            ],
+            "missingSources": [
+              "Art. 162/1 definition and applicable arts. 70/390 historical/current versions, actual official list and later amendments"
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Archived cited and selected cross-reference passages read; full contextual and current evidence remains incomplete.",
+            "reviewedScope": "Environmental Permit Government Decree arts. 162/2-4",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-b29784a2079ea17dd06c4703",
+              "p-bd9ae08de058341ce75ba672",
+              "p-a54633c5e41619ccf46c035d"
+            ],
+            "missingSources": [
+              "Art. 162/1 definition and applicable arts. 70/390 historical/current versions, actual official list and later amendments"
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Archived version wording read, but current commencement, amendment chain and applicability not exhaustively verified.",
+            "reviewedScope": "Environmental Permit Government Decree arts. 162/2-4",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-b29784a2079ea17dd06c4703",
+              "p-bd9ae08de058341ce75ba672",
+              "p-a54633c5e41619ccf46c035d"
+            ],
+            "missingSources": [
+              "Art. 162/1 definition and applicable arts. 70/390 historical/current versions, actual official list and later amendments"
+            ]
+          },
+          "applicability": {
+            "value": "UNKNOWN",
+            "rationale": "Site, actor, date and current applicable procedural facts not fully established.",
+            "reviewedScope": "Environmental Permit Government Decree arts. 162/2-4",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-b29784a2079ea17dd06c4703",
+              "p-bd9ae08de058341ce75ba672",
+              "p-a54633c5e41619ccf46c035d"
+            ],
+            "missingSources": [
+              "Art. 162/1 definition and applicable arts. 70/390 historical/current versions, actual official list and later amendments"
+            ]
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Multiple actors, procedural routes, conditions or legal effects should be distinguished.",
+            "reviewedScope": "Environmental Permit Government Decree arts. 162/2-4",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-b29784a2079ea17dd06c4703",
+              "p-bd9ae08de058341ce75ba672",
+              "p-a54633c5e41619ccf46c035d"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "Related records identified in prepared context; full semantic and exact-digest comparison not established.",
+            "reviewedScope": "Environmental Permit Government Decree arts. 162/2-4",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-b29784a2079ea17dd06c4703",
+              "p-bd9ae08de058341ce75ba672",
+              "p-a54633c5e41619ccf46c035d"
+            ],
+            "missingSources": [
+              "Corpus-wide semantic comparison"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Art. 162/3 confirms 14-day lookback and deemed earlier filing date only for determination of applicable rules; separately reduces specified 12/36-month periods. Art. 162/2 expressly supplies the departmental list of general technical failure days, updated immediately and no later than first working day thereafter; record says announcement not found. Art. 162/4 suspends advice, decision and public-inquiry clocks during processing but not appeal filing periods. Do not equate any private IT outage with recorded general failure.",
+            "reviewedScope": "Environmental Permit Government Decree arts. 162/2-4",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-b29784a2079ea17dd06c4703",
+              "p-bd9ae08de058341ce75ba672",
+              "p-a54633c5e41619ccf46c035d"
+            ],
+            "missingSources": [
+              "Art. 162/1 definition and applicable arts. 70/390 historical/current versions, actual official list and later amendments"
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONDITIONAL",
+            "rationale": "Potential permit or construction-administration support subject to verified project and actor conditions.",
+            "reviewedScope": "Environmental Permit Government Decree arts. 162/2-4",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-b29784a2079ea17dd06c4703",
+              "p-bd9ae08de058341ce75ba672",
+              "p-a54633c5e41619ccf46c035d"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_CONTEXT"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-b04fef4f-f70a-4ce9-b617-947f75d47a9f",
+        "propositionDigest": "3000c57eb51ff8730d21793ee28aecb097158ebee06bb23afa9f368b76697e5b",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-rainwater-decree-2023": "c9b2685c07804f4f0a04c41dcb3782c9c9b29e55c5dc5eb90617d749cbdd91f0",
+          "flemish-permit-government-decree-2015": "e59bf004a362ca1fc567824c31ea42270f7ce6cbdb717db23103cd11aaf2955e",
+          "flemish-notification-acts-amendment-decree-2026-02-06": "7dbea71df5fc3c6d9987daf6f5624ddaac1e92b3739d2e7f2e2e0eb500bc4985",
+          "flemish-permit-decree-2014": "1871f4e86935bfcf1c18ad985449e0e158e087ad6bd6c6f29a1fab156ffa5118"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-20",
+        "reviewerSession": "chatgpt-lr7c-20261220-1725-e7b3",
+        "resultReference": "docs/legal-knowledge/review/results/lp-402fa0ac194ca3a9735400fb-INITIAL_REVIEW-chatgpt-lr7c-20261220-1725-e7b3.json",
+        "resultSha256": "5f08e3b77d6d25a6bce23935e0b268bd268074a652b27eac2f5b3755bb077f91",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "UNVERIFIED",
+            "rationale": "Ten-day rule and secure/digital delivery recipient categories are supported. Demolition recipient clause defines sewer manager by water-policy sanitation arrangements; proposition is selective and not a complete recipient matrix. Expiry of decision period does not by itself establish the legal outcome as a tacit grant. Authority, not contractor, has notification duty.",
+            "reviewedScope": "Environmental Permit Government Decree art. 62, archived version from 1 December 2025",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "p-860da2b5703d0d37a7f32299",
+              "p-9e47b445e92103a209ba90d0"
+            ],
+            "missingSources": [
+              "VCRO art. 4.2.1, governing decision/expiry provisions, water policy art. 2.1.2 23°, current recipient and applicability rules"
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Material original passages checked; listed additional context and exact current scope remain unverified.",
+            "reviewedScope": "Environmental Permit Government Decree art. 62, archived version from 1 December 2025",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "p-860da2b5703d0d37a7f32299",
+              "p-9e47b445e92103a209ba90d0"
+            ],
+            "missingSources": [
+              "VCRO art. 4.2.1, governing decision/expiry provisions, water policy art. 2.1.2 23°, current recipient and applicability rules"
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Archived cited and selected cross-reference passages read; full contextual and current evidence remains incomplete.",
+            "reviewedScope": "Environmental Permit Government Decree art. 62, archived version from 1 December 2025",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "p-860da2b5703d0d37a7f32299",
+              "p-9e47b445e92103a209ba90d0"
+            ],
+            "missingSources": [
+              "VCRO art. 4.2.1, governing decision/expiry provisions, water policy art. 2.1.2 23°, current recipient and applicability rules"
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Archived version wording read, but current commencement, amendment chain and applicability not exhaustively verified.",
+            "reviewedScope": "Environmental Permit Government Decree art. 62, archived version from 1 December 2025",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "p-860da2b5703d0d37a7f32299",
+              "p-9e47b445e92103a209ba90d0"
+            ],
+            "missingSources": [
+              "VCRO art. 4.2.1, governing decision/expiry provisions, water policy art. 2.1.2 23°, current recipient and applicability rules"
+            ]
+          },
+          "applicability": {
+            "value": "UNKNOWN",
+            "rationale": "Site, actor, date and current applicable procedural facts not fully established.",
+            "reviewedScope": "Environmental Permit Government Decree art. 62, archived version from 1 December 2025",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "p-860da2b5703d0d37a7f32299",
+              "p-9e47b445e92103a209ba90d0"
+            ],
+            "missingSources": [
+              "VCRO art. 4.2.1, governing decision/expiry provisions, water policy art. 2.1.2 23°, current recipient and applicability rules"
+            ]
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Multiple actors, procedural routes, conditions or legal effects should be distinguished.",
+            "reviewedScope": "Environmental Permit Government Decree art. 62, archived version from 1 December 2025",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "p-860da2b5703d0d37a7f32299",
+              "p-9e47b445e92103a209ba90d0"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "Related records identified in prepared context; full semantic and exact-digest comparison not established.",
+            "reviewedScope": "Environmental Permit Government Decree art. 62, archived version from 1 December 2025",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "p-860da2b5703d0d37a7f32299",
+              "p-9e47b445e92103a209ba90d0"
+            ],
+            "missingSources": [
+              "Corpus-wide semantic comparison"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Ten-day rule and secure/digital delivery recipient categories are supported. Demolition recipient clause defines sewer manager by water-policy sanitation arrangements; proposition is selective and not a complete recipient matrix. Expiry of decision period does not by itself establish the legal outcome as a tacit grant. Authority, not contractor, has notification duty.",
+            "reviewedScope": "Environmental Permit Government Decree art. 62, archived version from 1 December 2025",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "p-860da2b5703d0d37a7f32299",
+              "p-9e47b445e92103a209ba90d0"
+            ],
+            "missingSources": [
+              "VCRO art. 4.2.1, governing decision/expiry provisions, water policy art. 2.1.2 23°, current recipient and applicability rules"
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "INDIRECT",
+            "rationale": "Authority-side workflow useful for permit record tracking, no contractor duty.",
+            "reviewedScope": "Environmental Permit Government Decree art. 62, archived version from 1 December 2025",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "p-860da2b5703d0d37a7f32299",
+              "p-9e47b445e92103a209ba90d0"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_CONTEXT"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-ebfae28d-403c-4852-811e-d870e1d36c90",
+        "propositionDigest": "161b3a74d8d14fcc67a02b50e53ac9c20664acf73f26ffa5c7fe8d71609998d5",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-rainwater-decree-2023": "c9b2685c07804f4f0a04c41dcb3782c9c9b29e55c5dc5eb90617d749cbdd91f0",
+          "flemish-permit-government-decree-2015": "e59bf004a362ca1fc567824c31ea42270f7ce6cbdb717db23103cd11aaf2955e",
+          "flemish-notification-acts-amendment-decree-2026-02-06": "7dbea71df5fc3c6d9987daf6f5624ddaac1e92b3739d2e7f2e2e0eb500bc4985",
+          "flemish-permit-decree-2014": "1871f4e86935bfcf1c18ad985449e0e158e087ad6bd6c6f29a1fab156ffa5118"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-20",
+        "reviewerSession": "chatgpt-lr7c-20261220-1725-e7b3",
+        "resultReference": "docs/legal-knowledge/review/results/lp-402fa0ac194ca3a9735400fb-INITIAL_REVIEW-chatgpt-lr7c-20261220-1725-e7b3.json",
+        "resultSha256": "5f08e3b77d6d25a6bce23935e0b268bd268074a652b27eac2f5b3755bb077f91",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "UNVERIFIED",
+            "rationale": "Archived clauses confirm secure notice, hearing on request, same-day advice request, 60-day lapse period, 120-day decision clock, 10-day notice, 30-day appeal from day after notification and suspensive effect except no appeal to Flemish Government against its own decision. Art. 134 §2 also makes art. 29 applicable by analogy and §4 includes supervisor and municipal college unless it decided. Art. 162/4 must be distinguished from appeal filing; no comprehensive deadline calculation established.",
+            "reviewedScope": "Environmental Permit Government Decree arts. 134-135",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "p-8e49e2fdd7189641472349cd",
+              "p-b6561b7c92b9a03e699f2d70",
+              "p-e256c483881efc18fcf677f8",
+              "p-9fa2d95477bbc858edeb0161",
+              "p-0cc569bcb54a1e445965f012",
+              "p-4f23ea3a9853dc35f18ea663",
+              "p-a54633c5e41619ccf46c035d"
+            ],
+            "missingSources": [
+              "Permit Decree arts. 15,29,92; implementing arts. 110-114 and art. 135 §3; complete current version and triggering facts"
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Material original passages checked; listed additional context and exact current scope remain unverified.",
+            "reviewedScope": "Environmental Permit Government Decree arts. 134-135",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "p-8e49e2fdd7189641472349cd",
+              "p-b6561b7c92b9a03e699f2d70",
+              "p-e256c483881efc18fcf677f8",
+              "p-9fa2d95477bbc858edeb0161",
+              "p-0cc569bcb54a1e445965f012",
+              "p-4f23ea3a9853dc35f18ea663",
+              "p-a54633c5e41619ccf46c035d"
+            ],
+            "missingSources": [
+              "Permit Decree arts. 15,29,92; implementing arts. 110-114 and art. 135 §3; complete current version and triggering facts"
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Archived cited and selected cross-reference passages read; full contextual and current evidence remains incomplete.",
+            "reviewedScope": "Environmental Permit Government Decree arts. 134-135",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "p-8e49e2fdd7189641472349cd",
+              "p-b6561b7c92b9a03e699f2d70",
+              "p-e256c483881efc18fcf677f8",
+              "p-9fa2d95477bbc858edeb0161",
+              "p-0cc569bcb54a1e445965f012",
+              "p-4f23ea3a9853dc35f18ea663",
+              "p-a54633c5e41619ccf46c035d"
+            ],
+            "missingSources": [
+              "Permit Decree arts. 15,29,92; implementing arts. 110-114 and art. 135 §3; complete current version and triggering facts"
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Archived version wording read, but current commencement, amendment chain and applicability not exhaustively verified.",
+            "reviewedScope": "Environmental Permit Government Decree arts. 134-135",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "p-8e49e2fdd7189641472349cd",
+              "p-b6561b7c92b9a03e699f2d70",
+              "p-e256c483881efc18fcf677f8",
+              "p-9fa2d95477bbc858edeb0161",
+              "p-0cc569bcb54a1e445965f012",
+              "p-4f23ea3a9853dc35f18ea663",
+              "p-a54633c5e41619ccf46c035d"
+            ],
+            "missingSources": [
+              "Permit Decree arts. 15,29,92; implementing arts. 110-114 and art. 135 §3; complete current version and triggering facts"
+            ]
+          },
+          "applicability": {
+            "value": "UNKNOWN",
+            "rationale": "Site, actor, date and current applicable procedural facts not fully established.",
+            "reviewedScope": "Environmental Permit Government Decree arts. 134-135",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "p-8e49e2fdd7189641472349cd",
+              "p-b6561b7c92b9a03e699f2d70",
+              "p-e256c483881efc18fcf677f8",
+              "p-9fa2d95477bbc858edeb0161",
+              "p-0cc569bcb54a1e445965f012",
+              "p-4f23ea3a9853dc35f18ea663",
+              "p-a54633c5e41619ccf46c035d"
+            ],
+            "missingSources": [
+              "Permit Decree arts. 15,29,92; implementing arts. 110-114 and art. 135 §3; complete current version and triggering facts"
+            ]
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Multiple actors, procedural routes, conditions or legal effects should be distinguished.",
+            "reviewedScope": "Environmental Permit Government Decree arts. 134-135",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "p-8e49e2fdd7189641472349cd",
+              "p-b6561b7c92b9a03e699f2d70",
+              "p-e256c483881efc18fcf677f8",
+              "p-9fa2d95477bbc858edeb0161",
+              "p-0cc569bcb54a1e445965f012",
+              "p-4f23ea3a9853dc35f18ea663",
+              "p-a54633c5e41619ccf46c035d"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "Related records identified in prepared context; full semantic and exact-digest comparison not established.",
+            "reviewedScope": "Environmental Permit Government Decree arts. 134-135",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "p-8e49e2fdd7189641472349cd",
+              "p-b6561b7c92b9a03e699f2d70",
+              "p-e256c483881efc18fcf677f8",
+              "p-9fa2d95477bbc858edeb0161",
+              "p-0cc569bcb54a1e445965f012",
+              "p-4f23ea3a9853dc35f18ea663",
+              "p-a54633c5e41619ccf46c035d"
+            ],
+            "missingSources": [
+              "Corpus-wide semantic comparison"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Archived clauses confirm secure notice, hearing on request, same-day advice request, 60-day lapse period, 120-day decision clock, 10-day notice, 30-day appeal from day after notification and suspensive effect except no appeal to Flemish Government against its own decision. Art. 134 §2 also makes art. 29 applicable by analogy and §4 includes supervisor and municipal college unless it decided. Art. 162/4 must be distinguished from appeal filing; no comprehensive deadline calculation established.",
+            "reviewedScope": "Environmental Permit Government Decree arts. 134-135",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "p-8e49e2fdd7189641472349cd",
+              "p-b6561b7c92b9a03e699f2d70",
+              "p-e256c483881efc18fcf677f8",
+              "p-9fa2d95477bbc858edeb0161",
+              "p-0cc569bcb54a1e445965f012",
+              "p-4f23ea3a9853dc35f18ea663",
+              "p-a54633c5e41619ccf46c035d"
+            ],
+            "missingSources": [
+              "Permit Decree arts. 15,29,92; implementing arts. 110-114 and art. 135 §3; complete current version and triggering facts"
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONDITIONAL",
+            "rationale": "Potential permit or construction-administration support subject to verified project and actor conditions.",
+            "reviewedScope": "Environmental Permit Government Decree arts. 134-135",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "p-8e49e2fdd7189641472349cd",
+              "p-b6561b7c92b9a03e699f2d70",
+              "p-e256c483881efc18fcf677f8",
+              "p-9fa2d95477bbc858edeb0161",
+              "p-0cc569bcb54a1e445965f012",
+              "p-4f23ea3a9853dc35f18ea663",
+              "p-a54633c5e41619ccf46c035d"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_CONTEXT"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-ed8ae202-ff5c-4f9e-9767-262677b59fc7",
+        "propositionDigest": "c61699cb41cc686bc220187e15ac0742439d8fc41e4793c3bd4af30a1028a221",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-rainwater-decree-2023": "c9b2685c07804f4f0a04c41dcb3782c9c9b29e55c5dc5eb90617d749cbdd91f0",
+          "flemish-permit-government-decree-2015": "e59bf004a362ca1fc567824c31ea42270f7ce6cbdb717db23103cd11aaf2955e",
+          "flemish-notification-acts-amendment-decree-2026-02-06": "7dbea71df5fc3c6d9987daf6f5624ddaac1e92b3739d2e7f2e2e0eb500bc4985",
+          "flemish-permit-decree-2014": "1871f4e86935bfcf1c18ad985449e0e158e087ad6bd6c6f29a1fab156ffa5118"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-20",
+        "reviewerSession": "chatgpt-lr7c-20261220-1725-e7b3",
+        "resultReference": "docs/legal-knowledge/review/results/lp-402fa0ac194ca3a9735400fb-INITIAL_REVIEW-chatgpt-lr7c-20261220-1725-e7b3.json",
+        "resultSha256": "5f08e3b77d6d25a6bce23935e0b268bd268074a652b27eac2f5b3755bb077f91",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "Form accurately quotes historic categories and limits but arts. 2–5 of the notification decree were repealed from 1 March 2026; pre-effective-date notifications retain procedural rules at notification date. The record acknowledges this, yet action still says use notification route. Attached outbuilding form branch also requires no permit-requiring change of use or number of dwellings, not stated in its structured condition. Current alternative route cannot be inferred merely from repealing text. Part g municipal transition unresolved.",
+            "reviewedScope": "OV-07 December 2025 form, repeal and transition decree February 2026",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "p-c93b136aacede46842d8cb1f",
+              "p-d1622ac9c89d841b30daeb5f",
+              "p-afd5d0d1695cfe9152320d03",
+              "p-da3d76fae107b527d3539c12",
+              "p-c3d01c53412c531904c2cdf5"
+            ],
+            "missingSources": [
+              "Full operative successor permit-free acts decree, VCRO and municipal-list transition provisions and exact cutoff, later form versions"
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Material original passages checked; listed additional context and exact current scope remain unverified.",
+            "reviewedScope": "OV-07 December 2025 form, repeal and transition decree February 2026",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "p-c93b136aacede46842d8cb1f",
+              "p-d1622ac9c89d841b30daeb5f",
+              "p-afd5d0d1695cfe9152320d03",
+              "p-da3d76fae107b527d3539c12",
+              "p-c3d01c53412c531904c2cdf5"
+            ],
+            "missingSources": [
+              "Full operative successor permit-free acts decree, VCRO and municipal-list transition provisions and exact cutoff, later form versions"
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Archived cited and selected cross-reference passages read; full contextual and current evidence remains incomplete.",
+            "reviewedScope": "OV-07 December 2025 form, repeal and transition decree February 2026",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "p-c93b136aacede46842d8cb1f",
+              "p-d1622ac9c89d841b30daeb5f",
+              "p-afd5d0d1695cfe9152320d03",
+              "p-da3d76fae107b527d3539c12",
+              "p-c3d01c53412c531904c2cdf5"
+            ],
+            "missingSources": [
+              "Full operative successor permit-free acts decree, VCRO and municipal-list transition provisions and exact cutoff, later form versions"
+            ]
+          },
+          "legalForce": {
+            "value": "REPEALED",
+            "rationale": "The underlying notification provisions (not necessarily the form instrument itself) were repealed effective 1 March 2026; transitional procedures preserved.",
+            "reviewedScope": "OV-07 December 2025 form, repeal and transition decree February 2026",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "p-c93b136aacede46842d8cb1f",
+              "p-d1622ac9c89d841b30daeb5f",
+              "p-afd5d0d1695cfe9152320d03",
+              "p-da3d76fae107b527d3539c12",
+              "p-c3d01c53412c531904c2cdf5"
+            ],
+            "missingSources": []
+          },
+          "applicability": {
+            "value": "UNKNOWN",
+            "rationale": "Site, actor, date and current applicable procedural facts not fully established.",
+            "reviewedScope": "OV-07 December 2025 form, repeal and transition decree February 2026",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "p-c93b136aacede46842d8cb1f",
+              "p-d1622ac9c89d841b30daeb5f",
+              "p-afd5d0d1695cfe9152320d03",
+              "p-da3d76fae107b527d3539c12",
+              "p-c3d01c53412c531904c2cdf5"
+            ],
+            "missingSources": [
+              "Full operative successor permit-free acts decree, VCRO and municipal-list transition provisions and exact cutoff, later form versions"
+            ]
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Multiple actors, procedural routes, conditions or legal effects should be distinguished.",
+            "reviewedScope": "OV-07 December 2025 form, repeal and transition decree February 2026",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "p-c93b136aacede46842d8cb1f",
+              "p-d1622ac9c89d841b30daeb5f",
+              "p-afd5d0d1695cfe9152320d03",
+              "p-da3d76fae107b527d3539c12",
+              "p-c3d01c53412c531904c2cdf5"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "Related records identified in prepared context; full semantic and exact-digest comparison not established.",
+            "reviewedScope": "OV-07 December 2025 form, repeal and transition decree February 2026",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "p-c93b136aacede46842d8cb1f",
+              "p-d1622ac9c89d841b30daeb5f",
+              "p-afd5d0d1695cfe9152320d03",
+              "p-da3d76fae107b527d3539c12",
+              "p-c3d01c53412c531904c2cdf5"
+            ],
+            "missingSources": [
+              "Corpus-wide semantic comparison"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Form accurately quotes historic categories and limits but arts. 2–5 of the notification decree were repealed from 1 March 2026; pre-effective-date notifications retain procedural rules at notification date. The record acknowledges this, yet action still says use notification route. Attached outbuilding form branch also requires no permit-requiring change of use or number of dwellings, not stated in its structured condition. Current alternative route cannot be inferred merely from repealing text. Part g municipal transition unresolved.",
+            "reviewedScope": "OV-07 December 2025 form, repeal and transition decree February 2026",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "p-c93b136aacede46842d8cb1f",
+              "p-d1622ac9c89d841b30daeb5f",
+              "p-afd5d0d1695cfe9152320d03",
+              "p-da3d76fae107b527d3539c12",
+              "p-c3d01c53412c531904c2cdf5"
+            ],
+            "missingSources": [
+              "Full operative successor permit-free acts decree, VCRO and municipal-list transition provisions and exact cutoff, later form versions"
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Historical forms relevant to preventing stale administrative advice, not current rules.",
+            "reviewedScope": "OV-07 December 2025 form, repeal and transition decree February 2026",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "p-c93b136aacede46842d8cb1f",
+              "p-d1622ac9c89d841b30daeb5f",
+              "p-afd5d0d1695cfe9152320d03",
+              "p-da3d76fae107b527d3539c12",
+              "p-c3d01c53412c531904c2cdf5"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "OUTDATED_LEGISLATION"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-f3d8d795-30e2-4864-9cbd-37810a49e1e6",
+        "propositionDigest": "7cb5a9976b5ea76405f127c48737f9fcc21e808accda6bae05753c9291bba51f",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-rainwater-decree-2023": "c9b2685c07804f4f0a04c41dcb3782c9c9b29e55c5dc5eb90617d749cbdd91f0",
+          "flemish-permit-government-decree-2015": "e59bf004a362ca1fc567824c31ea42270f7ce6cbdb717db23103cd11aaf2955e",
+          "flemish-notification-acts-amendment-decree-2026-02-06": "7dbea71df5fc3c6d9987daf6f5624ddaac1e92b3739d2e7f2e2e0eb500bc4985",
+          "flemish-permit-decree-2014": "1871f4e86935bfcf1c18ad985449e0e158e087ad6bd6c6f29a1fab156ffa5118"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-20",
+        "reviewerSession": "chatgpt-lr7c-20261220-1725-e7b3",
+        "resultReference": "docs/legal-knowledge/review/results/lp-402fa0ac194ca3a9735400fb-INITIAL_REVIEW-chatgpt-lr7c-20261220-1725-e7b3.json",
+        "resultSha256": "5f08e3b77d6d25a6bce23935e0b268bd268074a652b27eac2f5b3755bb077f91",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "Article 11 supports listed project types, subject to statutory exclusions. Art. 17 §3 excludes projects requiring environmental-impact report, safety report or appropriate assessment; §4 excludes projects requiring municipal council road decision. These are acknowledged but not resolved in the record. Art. 14 specifies combined project conditions. Archived future Art.17 numbered version starts 3000-01-01 as placeholder, cannot be treated as currently operative or literal real commencement.",
+            "reviewedScope": "Environmental Permit Government Decree art. 11, Permit Decree art. 17 §§1-4 and art. 14",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-69895b3f44ba44374f4103b1",
+              "p-46771a9dc3f2b05ce4723aa3",
+              "p-ce3621ff4b2c0a36eec7c686",
+              "p-20818f5d529b7a4d6e4fe6bc",
+              "p-d404a2c2e05d2279ac855364",
+              "p-1855bb94d0b097291bbc84ef",
+              "p-929dde03b79fd71e388c29e2",
+              "p-b2b305f72801aa9e877a501e"
+            ],
+            "missingSources": [
+              "Full arts. 12 and 13, DABM art. 5.1.1 11°, applicable amendments/commencement and project facts"
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Material original passages checked; listed additional context and exact current scope remain unverified.",
+            "reviewedScope": "Environmental Permit Government Decree art. 11, Permit Decree art. 17 §§1-4 and art. 14",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-69895b3f44ba44374f4103b1",
+              "p-46771a9dc3f2b05ce4723aa3",
+              "p-ce3621ff4b2c0a36eec7c686",
+              "p-20818f5d529b7a4d6e4fe6bc",
+              "p-d404a2c2e05d2279ac855364",
+              "p-1855bb94d0b097291bbc84ef",
+              "p-929dde03b79fd71e388c29e2",
+              "p-b2b305f72801aa9e877a501e"
+            ],
+            "missingSources": [
+              "Full arts. 12 and 13, DABM art. 5.1.1 11°, applicable amendments/commencement and project facts"
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Archived cited and selected cross-reference passages read; full contextual and current evidence remains incomplete.",
+            "reviewedScope": "Environmental Permit Government Decree art. 11, Permit Decree art. 17 §§1-4 and art. 14",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-69895b3f44ba44374f4103b1",
+              "p-46771a9dc3f2b05ce4723aa3",
+              "p-ce3621ff4b2c0a36eec7c686",
+              "p-20818f5d529b7a4d6e4fe6bc",
+              "p-d404a2c2e05d2279ac855364",
+              "p-1855bb94d0b097291bbc84ef",
+              "p-929dde03b79fd71e388c29e2",
+              "p-b2b305f72801aa9e877a501e"
+            ],
+            "missingSources": [
+              "Full arts. 12 and 13, DABM art. 5.1.1 11°, applicable amendments/commencement and project facts"
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Archived version wording read, but current commencement, amendment chain and applicability not exhaustively verified.",
+            "reviewedScope": "Environmental Permit Government Decree art. 11, Permit Decree art. 17 §§1-4 and art. 14",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-69895b3f44ba44374f4103b1",
+              "p-46771a9dc3f2b05ce4723aa3",
+              "p-ce3621ff4b2c0a36eec7c686",
+              "p-20818f5d529b7a4d6e4fe6bc",
+              "p-d404a2c2e05d2279ac855364",
+              "p-1855bb94d0b097291bbc84ef",
+              "p-929dde03b79fd71e388c29e2",
+              "p-b2b305f72801aa9e877a501e"
+            ],
+            "missingSources": [
+              "Full arts. 12 and 13, DABM art. 5.1.1 11°, applicable amendments/commencement and project facts"
+            ]
+          },
+          "applicability": {
+            "value": "UNKNOWN",
+            "rationale": "Site, actor, date and current applicable procedural facts not fully established.",
+            "reviewedScope": "Environmental Permit Government Decree art. 11, Permit Decree art. 17 §§1-4 and art. 14",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-69895b3f44ba44374f4103b1",
+              "p-46771a9dc3f2b05ce4723aa3",
+              "p-ce3621ff4b2c0a36eec7c686",
+              "p-20818f5d529b7a4d6e4fe6bc",
+              "p-d404a2c2e05d2279ac855364",
+              "p-1855bb94d0b097291bbc84ef",
+              "p-929dde03b79fd71e388c29e2",
+              "p-b2b305f72801aa9e877a501e"
+            ],
+            "missingSources": [
+              "Full arts. 12 and 13, DABM art. 5.1.1 11°, applicable amendments/commencement and project facts"
+            ]
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Multiple actors, procedural routes, conditions or legal effects should be distinguished.",
+            "reviewedScope": "Environmental Permit Government Decree art. 11, Permit Decree art. 17 §§1-4 and art. 14",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-69895b3f44ba44374f4103b1",
+              "p-46771a9dc3f2b05ce4723aa3",
+              "p-ce3621ff4b2c0a36eec7c686",
+              "p-20818f5d529b7a4d6e4fe6bc",
+              "p-d404a2c2e05d2279ac855364",
+              "p-1855bb94d0b097291bbc84ef",
+              "p-929dde03b79fd71e388c29e2",
+              "p-b2b305f72801aa9e877a501e"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "Related records identified in prepared context; full semantic and exact-digest comparison not established.",
+            "reviewedScope": "Environmental Permit Government Decree art. 11, Permit Decree art. 17 §§1-4 and art. 14",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-69895b3f44ba44374f4103b1",
+              "p-46771a9dc3f2b05ce4723aa3",
+              "p-ce3621ff4b2c0a36eec7c686",
+              "p-20818f5d529b7a4d6e4fe6bc",
+              "p-d404a2c2e05d2279ac855364",
+              "p-1855bb94d0b097291bbc84ef",
+              "p-929dde03b79fd71e388c29e2",
+              "p-b2b305f72801aa9e877a501e"
+            ],
+            "missingSources": [
+              "Corpus-wide semantic comparison"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Article 11 supports listed project types, subject to statutory exclusions. Art. 17 §3 excludes projects requiring environmental-impact report, safety report or appropriate assessment; §4 excludes projects requiring municipal council road decision. These are acknowledged but not resolved in the record. Art. 14 specifies combined project conditions. Archived future Art.17 numbered version starts 3000-01-01 as placeholder, cannot be treated as currently operative or literal real commencement.",
+            "reviewedScope": "Environmental Permit Government Decree art. 11, Permit Decree art. 17 §§1-4 and art. 14",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-69895b3f44ba44374f4103b1",
+              "p-46771a9dc3f2b05ce4723aa3",
+              "p-ce3621ff4b2c0a36eec7c686",
+              "p-20818f5d529b7a4d6e4fe6bc",
+              "p-d404a2c2e05d2279ac855364",
+              "p-1855bb94d0b097291bbc84ef",
+              "p-929dde03b79fd71e388c29e2",
+              "p-b2b305f72801aa9e877a501e"
+            ],
+            "missingSources": [
+              "Full arts. 12 and 13, DABM art. 5.1.1 11°, applicable amendments/commencement and project facts"
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONDITIONAL",
+            "rationale": "Potential permit or construction-administration support subject to verified project and actor conditions.",
+            "reviewedScope": "Environmental Permit Government Decree art. 11, Permit Decree art. 17 §§1-4 and art. 14",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-69895b3f44ba44374f4103b1",
+              "p-46771a9dc3f2b05ce4723aa3",
+              "p-ce3621ff4b2c0a36eec7c686",
+              "p-20818f5d529b7a4d6e4fe6bc",
+              "p-d404a2c2e05d2279ac855364",
+              "p-1855bb94d0b097291bbc84ef",
+              "p-929dde03b79fd71e388c29e2",
+              "p-b2b305f72801aa9e877a501e"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_EXCEPTION"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-fda7d3ee-533a-48b4-973b-f492ba8f0040",
+        "propositionDigest": "fa19d761550cfc9d6357113580c84e5d11854ec468918ae81104820117e0c695",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-rainwater-decree-2023": "c9b2685c07804f4f0a04c41dcb3782c9c9b29e55c5dc5eb90617d749cbdd91f0",
+          "flemish-permit-government-decree-2015": "e59bf004a362ca1fc567824c31ea42270f7ce6cbdb717db23103cd11aaf2955e",
+          "flemish-notification-acts-amendment-decree-2026-02-06": "7dbea71df5fc3c6d9987daf6f5624ddaac1e92b3739d2e7f2e2e0eb500bc4985",
+          "flemish-permit-decree-2014": "1871f4e86935bfcf1c18ad985449e0e158e087ad6bd6c6f29a1fab156ffa5118"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-20",
+        "reviewerSession": "chatgpt-lr7c-20261220-1725-e7b3",
+        "resultReference": "docs/legal-knowledge/review/results/lp-402fa0ac194ca3a9735400fb-INITIAL_REVIEW-chatgpt-lr7c-20261220-1725-e7b3.json",
+        "resultSha256": "5f08e3b77d6d25a6bce23935e0b268bd268074a652b27eac2f5b3755bb077f91",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "Form reproduces the former numeric thresholds after repeal on 1 March 2026, confirmed by operative amendment and transitional rule. Its old route must not be used for new notifications. The original form excludes park areas from vulnerable-area setback condition and refers to predominantly permitted or deemed-permitted buildings/paving; structured summary loses these qualifiers. Existing limitations acknowledge historical status and successor differences, but successor operative arts. 4.1-4.4 were not independently read.",
+            "reviewedScope": "B35/B36 November 2026 form quoting repealed seaport notification art. 5",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11",
+              "p-88a64c4a9ca61c7bc4baa5e4",
+              "p-a4e8f44ff7cf038b07219e43",
+              "p-de682da48f662371f2f96359",
+              "p-3251a060db8bd37f70862c11",
+              "p-c0dc845b480bb675770c833f",
+              "p-7ee9afad90facb1f3318e1bd",
+              "p-afd5d0d1695cfe9152320d03",
+              "p-da3d76fae107b527d3539c12",
+              "p-c3d01c53412c531904c2cdf5"
+            ],
+            "missingSources": [
+              "Full current permit-free acts decree arts. 4.1-4.4 and general conditions, spatial boundaries/plan and subsequent amendments, current form"
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Material original passages checked; listed additional context and exact current scope remain unverified.",
+            "reviewedScope": "B35/B36 November 2026 form quoting repealed seaport notification art. 5",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11",
+              "p-88a64c4a9ca61c7bc4baa5e4",
+              "p-a4e8f44ff7cf038b07219e43",
+              "p-de682da48f662371f2f96359",
+              "p-3251a060db8bd37f70862c11",
+              "p-c0dc845b480bb675770c833f",
+              "p-7ee9afad90facb1f3318e1bd",
+              "p-afd5d0d1695cfe9152320d03",
+              "p-da3d76fae107b527d3539c12",
+              "p-c3d01c53412c531904c2cdf5"
+            ],
+            "missingSources": [
+              "Full current permit-free acts decree arts. 4.1-4.4 and general conditions, spatial boundaries/plan and subsequent amendments, current form"
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Archived cited and selected cross-reference passages read; full contextual and current evidence remains incomplete.",
+            "reviewedScope": "B35/B36 November 2026 form quoting repealed seaport notification art. 5",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11",
+              "p-88a64c4a9ca61c7bc4baa5e4",
+              "p-a4e8f44ff7cf038b07219e43",
+              "p-de682da48f662371f2f96359",
+              "p-3251a060db8bd37f70862c11",
+              "p-c0dc845b480bb675770c833f",
+              "p-7ee9afad90facb1f3318e1bd",
+              "p-afd5d0d1695cfe9152320d03",
+              "p-da3d76fae107b527d3539c12",
+              "p-c3d01c53412c531904c2cdf5"
+            ],
+            "missingSources": [
+              "Full current permit-free acts decree arts. 4.1-4.4 and general conditions, spatial boundaries/plan and subsequent amendments, current form"
+            ]
+          },
+          "legalForce": {
+            "value": "REPEALED",
+            "rationale": "The underlying notification provisions (not necessarily the form instrument itself) were repealed effective 1 March 2026; transitional procedures preserved.",
+            "reviewedScope": "B35/B36 November 2026 form quoting repealed seaport notification art. 5",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11",
+              "p-88a64c4a9ca61c7bc4baa5e4",
+              "p-a4e8f44ff7cf038b07219e43",
+              "p-de682da48f662371f2f96359",
+              "p-3251a060db8bd37f70862c11",
+              "p-c0dc845b480bb675770c833f",
+              "p-7ee9afad90facb1f3318e1bd",
+              "p-afd5d0d1695cfe9152320d03",
+              "p-da3d76fae107b527d3539c12",
+              "p-c3d01c53412c531904c2cdf5"
+            ],
+            "missingSources": []
+          },
+          "applicability": {
+            "value": "UNKNOWN",
+            "rationale": "Site, actor, date and current applicable procedural facts not fully established.",
+            "reviewedScope": "B35/B36 November 2026 form quoting repealed seaport notification art. 5",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11",
+              "p-88a64c4a9ca61c7bc4baa5e4",
+              "p-a4e8f44ff7cf038b07219e43",
+              "p-de682da48f662371f2f96359",
+              "p-3251a060db8bd37f70862c11",
+              "p-c0dc845b480bb675770c833f",
+              "p-7ee9afad90facb1f3318e1bd",
+              "p-afd5d0d1695cfe9152320d03",
+              "p-da3d76fae107b527d3539c12",
+              "p-c3d01c53412c531904c2cdf5"
+            ],
+            "missingSources": [
+              "Full current permit-free acts decree arts. 4.1-4.4 and general conditions, spatial boundaries/plan and subsequent amendments, current form"
+            ]
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Multiple actors, procedural routes, conditions or legal effects should be distinguished.",
+            "reviewedScope": "B35/B36 November 2026 form quoting repealed seaport notification art. 5",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11",
+              "p-88a64c4a9ca61c7bc4baa5e4",
+              "p-a4e8f44ff7cf038b07219e43",
+              "p-de682da48f662371f2f96359",
+              "p-3251a060db8bd37f70862c11",
+              "p-c0dc845b480bb675770c833f",
+              "p-7ee9afad90facb1f3318e1bd",
+              "p-afd5d0d1695cfe9152320d03",
+              "p-da3d76fae107b527d3539c12",
+              "p-c3d01c53412c531904c2cdf5"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "Related records identified in prepared context; full semantic and exact-digest comparison not established.",
+            "reviewedScope": "B35/B36 November 2026 form quoting repealed seaport notification art. 5",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11",
+              "p-88a64c4a9ca61c7bc4baa5e4",
+              "p-a4e8f44ff7cf038b07219e43",
+              "p-de682da48f662371f2f96359",
+              "p-3251a060db8bd37f70862c11",
+              "p-c0dc845b480bb675770c833f",
+              "p-7ee9afad90facb1f3318e1bd",
+              "p-afd5d0d1695cfe9152320d03",
+              "p-da3d76fae107b527d3539c12",
+              "p-c3d01c53412c531904c2cdf5"
+            ],
+            "missingSources": [
+              "Corpus-wide semantic comparison"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Form reproduces the former numeric thresholds after repeal on 1 March 2026, confirmed by operative amendment and transitional rule. Its old route must not be used for new notifications. The original form excludes park areas from vulnerable-area setback condition and refers to predominantly permitted or deemed-permitted buildings/paving; structured summary loses these qualifiers. Existing limitations acknowledge historical status and successor differences, but successor operative arts. 4.1-4.4 were not independently read.",
+            "reviewedScope": "B35/B36 November 2026 form quoting repealed seaport notification art. 5",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11",
+              "p-88a64c4a9ca61c7bc4baa5e4",
+              "p-a4e8f44ff7cf038b07219e43",
+              "p-de682da48f662371f2f96359",
+              "p-3251a060db8bd37f70862c11",
+              "p-c0dc845b480bb675770c833f",
+              "p-7ee9afad90facb1f3318e1bd",
+              "p-afd5d0d1695cfe9152320d03",
+              "p-da3d76fae107b527d3539c12",
+              "p-c3d01c53412c531904c2cdf5"
+            ],
+            "missingSources": [
+              "Full current permit-free acts decree arts. 4.1-4.4 and general conditions, spatial boundaries/plan and subsequent amendments, current form"
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Historical forms relevant to preventing stale administrative advice, not current rules.",
+            "reviewedScope": "B35/B36 November 2026 form quoting repealed seaport notification art. 5",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11",
+              "p-88a64c4a9ca61c7bc4baa5e4",
+              "p-a4e8f44ff7cf038b07219e43",
+              "p-de682da48f662371f2f96359",
+              "p-3251a060db8bd37f70862c11",
+              "p-c0dc845b480bb675770c833f",
+              "p-7ee9afad90facb1f3318e1bd",
+              "p-afd5d0d1695cfe9152320d03",
+              "p-da3d76fae107b527d3539c12",
+              "p-c3d01c53412c531904c2cdf5"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "OUTDATED_LEGISLATION"
+          }
+        ]
+      }
+    ]
+  },
+  "baseCommit": "3526d2b00a6b17e81e0b5ac2b198c3df0c1aa064",
+  "createdAt": "2026-12-20T20:53:51Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
