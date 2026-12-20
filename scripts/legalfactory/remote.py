@@ -12,6 +12,7 @@ import concurrent.futures
 import datetime
 import hashlib
 import json
+import os
 import pathlib
 import re
 import shlex
@@ -469,8 +470,35 @@ class Executor:
             return None
         if self.store.exists(response_path(request_id)):
             return None
+        started = time.monotonic()
         response, files = self.process(raw, file_name, branch_session, request_commit, branch_problem)
+        process_seconds = round(max(0, time.monotonic() - started), 3)
         files.update(stored_response_files(response))
+
+        def observe_discarded():
+            # A canonical response appearing after process() is different from
+            # an admission skip. Measure discarded handler work, not a second
+            # durable mutation. The optional digest comparison uses the exact
+            # refreshed tree and never influences the existing collision result.
+            if os.environ.get("GITHUB_ACTIONS") != "true":
+                return
+            same_digest = None
+            try:
+                winner = self.stored_response(request_id)
+                if isinstance(winner, dict) and isinstance(winner.get("requestSha256"), str):
+                    same_digest = winner["requestSha256"] == response["requestSha256"]
+            except (claims.LedgerError, OSError, subprocess.SubprocessError, ValueError, TypeError):
+                pass
+            op = response.get("operation")
+            dispatched = isinstance(op, str) and op in OPERATIONS
+            row = {"operation": op if dispatched else "unknown", "handlerDispatched": dispatched,
+                   "sameRequestDigest": same_digest, "processSeconds": process_seconds}
+            try:
+                print("Factory discarded response v1: " + json.dumps(row, sort_keys=True),
+                      file=sys.stderr, flush=True)
+            except OSError:
+                pass
+
         try:
             if self.pending_publication and response["status"] == "OK":
                 branch, commit, base, expected_head = self.pending_publication
@@ -486,6 +514,7 @@ class Executor:
         except AlreadyExists as clash:
             self.store.refresh()
             if self.store.exists(response_path(request_id)):
+                observe_discarded()
                 return None  # a concurrent run answered it
             # another request staged or published the same thing first: answer CONFLICT without those files
             response["status"] = "CONFLICT"
@@ -498,6 +527,7 @@ class Executor:
             except AlreadyExists:
                 self.store.refresh()
                 if self.store.exists(response_path(request_id)):
+                    observe_discarded()
                     return None
                 raise
         return response
