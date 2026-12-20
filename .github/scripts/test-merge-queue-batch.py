@@ -27,6 +27,24 @@ def source(number=1, head=A, ref="research/a"):
 
 class BatchTests(unittest.TestCase):
     @patch.object(batch, "member_changes")
+    def test_closed_listing_member_does_not_consume_fairness(self, changes):
+        prs = [source(i, format(i, "040x")) for i in range(1, 4)]
+        prs[0]["labels"] = [{"name": "queue:priority"}]
+        closed = dict(prs[0], state="closed")
+        q = SimpleNamespace(labels=lambda p: {l["name"] for l in p.get("labels", [])},
+                            candidates=lambda p: [x for x in p if x.get("state") != "closed"],
+                            in_flight_first=lambda p: p, notice=Mock(), pages=Mock(return_value=[]))
+        q.api = lambda method, path: [closed, prs[1], prs[2]][int(path.split("/")[-1]) - 1]
+        changes.side_effect = lambda q, pr, owner, base, cache, **kw: [{"path": f"docs/{pr['number']}.md"}]
+        deferred = []
+        result = batch.choose(q, prs, "owner", BASE, 4, deferred)
+        self.assertEqual([m[0] for m in result["members"]], [2, 3])
+        self.assertEqual(deferred, [])
+        q.pages.assert_not_called()
+        self.assertIsNone(batch.choose(q, prs, "owner", BASE, 4,
+                                       required_first=(1, prs[0]["head"]["sha"])))
+
+    @patch.object(batch, "member_changes")
     @patch.object(batch, "eligible", return_value=True)
     def test_stale_source_lookahead_only_starts_bounded_compatible_non_factory_ci(self, eligible, changes):
         prs = [source(i, format(i, "040x")) for i in range(1, 8)]

@@ -1112,6 +1112,18 @@ def scan_once(q, listed, owner, base, size, preparing=False, required_first=None
         pr = item if reason else q.api("GET", f"/pulls/{item['number']}")
         if required_first is not None and not selected and (pr["number"], pr["head"]["sha"]) != required_first:
             return [], []
+        # An eventually consistent open-PR listing can retain members that
+        # just closed (especially after an integration merge). A fresh PR
+        # read proving withdrawal is not a fairness deferral. Do not let an
+        # obsolete durable deferral marker or priority label fence later work.
+        # The reserved exact head, however, must always survive revalidation.
+        if not reason and (pr.get("state") == "closed" or not q.candidates([pr])
+                           or "queue:blocked" in q.labels(pr)):
+            if required_first is not None and not selected:
+                return [], []
+            batch_diagnostic(q, "withdrawn_candidate_skipped", pr=pr["number"],
+                             head=pr["head"]["sha"], base=base)
+            continue
         try:
             if skip_anchor == (pr["number"], pr["head"]["sha"]):
                 # The alternate cohort may overtake the singleton only through
