@@ -1,5 +1,8 @@
 """Deterministic publication recovery duplicate tests; no network."""
 import importlib.util
+import hashlib
+import json
+import base64
 import pathlib
 import unittest
 from unittest import mock
@@ -15,6 +18,55 @@ OLD, NEW, OTHER = (("100644", c * 40) for c in "123")
 
 
 class RecoveryTest(unittest.TestCase):
+    def test_historical_review_provenance_uses_exact_original_fence(self):
+        session, package, prop = "reviewer-session", "lp-123", "lk-example"
+        digest = "d" * 64
+        reviewed = {"phase": "INITIAL_REVIEW", "packageId": package,
+                    "actor": {"role": "REVIEWER", "sessionId": session},
+                    "assigned": [prop], "items": [{"propositionId": prop, "inputSha256": digest}],
+                    "blocked": []}
+        request = {"requestId": RID, "sessionId": session, "operation": "submit.result",
+                   "parameters": {"fence": 159, "result": reviewed}}
+        original = json.dumps(request).encode()
+        staged = json.dumps(reviewed, indent=2).encode()
+        path = f"submissions/{RID}/result.json"
+        receipt = {"requestId": RID, "operation": "submit.result", "status": "OK",
+                   "sessionId": session, "execution": {"requestCommit": BASE},
+                   "requestSha256": hashlib.sha256(original).hexdigest(),
+                   "result": {"packageId": package, "phase": "INITIAL_REVIEW", "corrections": []},
+                   "files": [{"path": path, "bytes": len(staged),
+                              "sha256": hashlib.sha256(staged).hexdigest()}]}
+        claim = {"packageId": package, "session": session, "fence": 159, "role": "REVIEWER",
+                 "state": "QUEUED", "members": [{"id": prop, "digest": digest}]}
+        def verify(row=receipt, claims=None, original_bytes=original, staged_bytes=staged):
+            with mock.patch.object(recover, "read_blob", side_effect=[original_bytes, staged_bytes]):
+                return recover.verified_review_submission("example/flie", RESPONSE, RID, row,
+                                                          [claim] if claims is None else claims)
+        self.assertTrue(verify())  # actual historical receipt shape: no summary fence/reviewerSession
+        self.assertFalse(verify(claims=[]))
+        self.assertFalse(verify(claims=[claim, claim]))
+        self.assertFalse(verify(claims=[dict(claim, role="IMPROVER")]))
+        self.assertFalse(verify(claims=[dict(claim, fence=160)]))
+        self.assertFalse(verify(claims=[dict(claim, members=[{"id": prop, "digest": "e" * 64}])]))
+        self.assertFalse(verify(original_bytes=original + b" "))
+        self.assertFalse(verify(staged_bytes=staged + b" "))
+        self.assertFalse(verify(row=dict(receipt, result=dict(receipt["result"], fence=160))))
+        self.assertFalse(verify(row=dict(receipt, result=dict(receipt["result"], reviewerSession="other"))))
+
+    def test_large_ledger_uses_pinned_git_blob(self):
+        raw = json.dumps({"claims": [], "padding": "x" * (1024 * 1024)}).encode()
+        sha = hashlib.sha1(f"blob {len(raw)}\\0".encode() + raw).hexdigest()
+        row = {"sha": sha, "encoding": "base64", "size": len(raw),
+               "content": base64.b64encode(raw).decode()}
+        with mock.patch.object(recover, "tip", return_value=BASE), \\
+                mock.patch.object(recover.TreeReader, "file", return_value=("100644", sha)), \\
+                mock.patch.object(recover, "api", return_value=row) as api:
+            self.assertEqual(recover.retained_claims("example/flie"), [])
+            api.assert_called_once_with("GET", f"/repos/example/flie/git/blobs/{sha}")
+            api.return_value = dict(row, size=len(raw) + 1)
+            with self.assertRaises(ValueError):
+                recover.retained_claims("example/flie")
+
     def test_exact_content_classification(self):
         base = {"a": OLD, "b": None}
         prepared = {"a": NEW, "b": NEW}
