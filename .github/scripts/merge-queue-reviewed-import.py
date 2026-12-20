@@ -23,7 +23,7 @@ SHA = re.compile(r"[a-f0-9]{40}\Z")
 HEX = re.compile(r"[a-f0-9]{64}\Z")
 ID = re.compile(r"[a-z0-9][a-z0-9-]{0,159}\Z")
 MANIFEST = re.compile(r"docs/legal-acquisition-reviewed-[a-zA-Z0-9_.-]+\.json\Z")
-GENERATED = re.compile(r"docs/legal-knowledge/generated/(?:README\.md|sources\.jsonl|(?:sources|topics)/[a-z0-9-]+\.md|passages/[a-z0-9-]+\.jsonl)\Z")
+GENERATED = re.compile(r"docs/legal-knowledge/generated/(?:README\.md|sources\.jsonl|coverage\.json|(?:sources|topics)/[a-z0-9-]+\.md|passages/[a-z0-9-]+\.jsonl)\Z")
 BASE_FILES = {"scripts/legal-sources.ts", "docs/legal-sources.md"}
 CHECKS = {"identity", "version", "language", "completeness", "provenance",
           "copyright", "privacy", "archiveSafety"}
