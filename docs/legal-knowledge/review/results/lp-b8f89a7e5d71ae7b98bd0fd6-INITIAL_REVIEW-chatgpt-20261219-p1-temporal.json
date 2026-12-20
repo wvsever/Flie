@@ -1,0 +1,233 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-b8f89a7e5d71ae7b98bd0fd6",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-20261219-p1-temporal"
+  },
+  "baseCommit": "435b0772d9c60d04eea84dd3fc3a19ad3b2718a0",
+  "startedAt": "2026-12-19T22:29:00Z",
+  "completedAt": "2026-12-19T22:32:00Z",
+  "assigned": [
+    "lk-69ff8703-6f35-467e-831f-accd937bb11b",
+    "lk-72120cff-50ba-4c97-a3db-e06d2dbf26e0",
+    "lk-84de28ce-e750-4067-979b-662591f31b3c",
+    "lk-8f886b24-61e7-48f6-8c7c-441b7dc1f548",
+    "lk-ed3839c4-8dd3-45a6-b4f3-534907370e31"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-69ff8703-6f35-467e-831f-accd937bb11b",
+      "inputSha256": "49ea35bff308a3d69cf71ac668dbdd0ebe144f8e53b90f0a6f96a4ac1b8399cf",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Article 13 §§1–2 requires registered notification no later than fifteen days before termination takes effect, with simultaneous communication of the effective date. The action only says before cancellation and omits the material fifteen-day threshold. Insurer quarterly reporting of terminated/suspended policies is separate.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "The 2019 text names the Federal Council. The law of 27 March 2023 establishes the Order of Surveyors and the royal decree of 25 April 2024 sets general commencement and repeal of the 2003 laws for 1 January 2025. Parliamentary document 56 1923/005 proposes updating article 13 to the National Council; it is not proof of enacted or commenced amendment. Verify actual current recipient and transitional arrangements before use.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-51cb3af4b6e610df2a75dd09",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic current article 13, law 27 March 2023 NUMAC 2023041904, RD 25 April 2024 NUMAC 2024005013 and enacted successor if any; https://refli.be/fr/lex/2023041904 and https://refli.be/fr/lex/2024005013; bill 56 1923/005 is a lead only."
+      ],
+      "dependencyDigests": {},
+      "notes": "Independent non-blind review of archived cited passages and selected context. Public consolidated sources corroborate research leads but are not authenticated Factory passage bindings. No PASS, repair equivalence, finding closure or verified temporal continuity claimed."
+    },
+    {
+      "propositionId": "lk-72120cff-50ba-4c97-a3db-e06d2dbf26e0",
+      "inputSha256": "b7db074843dc6f25f4899ee60a1b262ec185982b0c71bd6f965bc24982d06f9b",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Article 19/2 sets alternative triggers: prosecutor declines criminal prosecution or settlement/mediation under articles 216bis/216ter, or takes no decision within three months from receipt of the infringement report. The proposition only points to preceding alternatives and omits the material trigger and the exact clock. The officials decide whether to start, not automatically impose a fine.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The archived insertion marker identifies Act 9 February 2024 article 192 effective 31 March 2024; authenticate the insertion and current procedural cross-references, including later criminal procedure amendments.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-64b3d5dff0545d8db522019b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic 9 February 2024 act art.192; Economic Law Code XV.60/4 and current criminal procedure cross-references."
+      ],
+      "dependencyDigests": {},
+      "notes": "Independent non-blind review of archived cited passages and selected context. Public consolidated sources corroborate research leads but are not authenticated Factory passage bindings. No PASS, repair equivalence, finding closure or verified temporal continuity claimed."
+    },
+    {
+      "propositionId": "lk-84de28ce-e750-4067-979b-662591f31b3c",
+      "inputSha256": "b911992e4bbc44f371d3148789d26f6264b1bbfc273b7ed8e1422feb4baef16b",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "Article 13 §3 concerns the agreement for services as a surveyor-expert and the contact details of the body consulted on compliance with insurance obligations, not every construction agreement. Article 2 professional/intellectual service scope and the separate ten-year regime must be established.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The cited 2019 provision identifies the Federal Council. The law of 27 March 2023 and royal decree of 25 April 2024 create a new professional Order and repeal the 2003 framework as of 1 January 2025 generally. A recent parliamentary amendment proposal is not evidence that the 2019 provision has already changed. Verify legally operative successor contact body and commencement before encoding the duty.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-51cb3af4b6e610df2a75dd09",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic current article 13 §3, law 27 March 2023, RD 25 April 2024 and any enacted amendment to the 2019 act; https://refli.be/fr/lex/2023041904 and https://refli.be/fr/lex/2024005013."
+      ],
+      "dependencyDigests": {},
+      "notes": "Independent non-blind review of archived cited passages and selected context. Public consolidated sources corroborate research leads but are not authenticated Factory passage bindings. No PASS, repair equivalence, finding closure or verified temporal continuity claimed."
+    },
+    {
+      "propositionId": "lk-8f886b24-61e7-48f6-8c7c-441b7dc1f548",
+      "inputSha256": "6e34e3ab30a689c25098f86a7aab799ef87f127d74f5fbc5f1559ee683199576",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Article 11 §3 limits joint contribution to risks priced under article 10. If the minister established the fund, contribution-calculation rules are determined by ministerial decree. The fund's mission and bureau operating costs, recognition and supervision in §§1–2 must be distinguished from the insurers' duty; this is not a contractor contribution.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The archived provision alone does not establish a current amount or applicability interval. Verify authentic article 10/11 versions and applicable contribution-calculation decree and fund status.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7b5a14f1f0db0017e80fc5e4",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Current articles 10–11, recognition and contribution-calculation instrument where applicable."
+      ],
+      "dependencyDigests": {},
+      "notes": "Independent non-blind review of archived cited passages and selected context. Public consolidated sources corroborate research leads but are not authenticated Factory passage bindings. No PASS, repair equivalence, finding closure or verified temporal continuity claimed."
+    },
+    {
+      "propositionId": "lk-ed3839c4-8dd3-45a6-b4f3-534907370e31",
+      "inputSha256": "e34b920f52373c529c4fdbbfd90ad9ebe6f6a0cbfd0d497c991e0741e7dca548",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Article 19 caps the settlement at the maximum criminal fine applicable to the established infringement plus statutory surcharges, and the King determines payment and collection arrangements. The title references a ceiling but the action omits it. This is a discretionary offer to the architect, not automatic fine liability for all construction professionals.",
+          "evidenceIds": ["e1", "e2"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The ceiling and collection paragraph is marked as inserted by Act 9 February 2024 article 190, effective 31 March 2024. Establish authentic current article 19, applicable fine and surcharge rules and Economic Law Code XV.61; avoid inferring a current euro amount.",
+          "evidenceIds": ["e1", "e2"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-13ad20cbb7c05652c4593104",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic 9 February 2024 act art.190, current XV.61, applicable criminal fine and surcharges and collection instrument."
+      ],
+      "dependencyDigests": {},
+      "notes": "Independent non-blind review of archived cited passages and selected context. Public consolidated sources corroborate research leads but are not authenticated Factory passage bindings. No PASS, repair equivalence, finding closure or verified temporal continuity claimed."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 435b0772d9c60d04eea84dd3fc3a19ad3b2718a0",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 8.6
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 435b0772d9c60d04eea84dd3fc3a19ad3b2718a0",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 3.4
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "construction-liability-insurance-act-2019",
+      "sourceSha256": "d91585db2cfbe0d296f59f8080d6fd6bb85593e4cf0569ac2469f1383b3fc829"
+    }
+  ],
+  "notes": "Supporting independent semantic review, not technical evidence equivalence. Prior assessments were visible during preparation."
+}

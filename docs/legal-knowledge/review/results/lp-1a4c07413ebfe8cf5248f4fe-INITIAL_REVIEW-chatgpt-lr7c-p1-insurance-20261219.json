@@ -1,0 +1,328 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-1a4c07413ebfe8cf5248f4fe",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-lr7c-p1-insurance-20261219"
+  },
+  "baseCommit": "5903ab46e39c3525a36e51c2aeb2434a19d3eefb",
+  "startedAt": "2026-12-19T12:39:59Z",
+  "completedAt": "2026-12-19T13:13:35Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "construction-liability-insurance-act-2019",
+      "sourceSha256": "d91585db2cfbe0d296f59f8080d6fd6bb85593e4cf0569ac2469f1383b3fc829"
+    }
+  ],
+  "assigned": [
+    "lk-69ff8703-6f35-467e-831f-accd937bb11b",
+    "lk-72120cff-50ba-4c97-a3db-e06d2dbf26e0",
+    "lk-84de28ce-e750-4067-979b-662591f31b3c",
+    "lk-8f886b24-61e7-48f6-8c7c-441b7dc1f548",
+    "lk-ed3839c4-8dd3-45a6-b4f3-534907370e31"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-69ff8703-6f35-467e-831f-accd937bb11b",
+      "inputSha256": "49ea35bff308a3d69cf71ac668dbdd0ebe144f8e53b90f0a6f96a4ac1b8399cf",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Historical article 13(1) and (2) support registered notice 15 days before effective cancellation and communication of date. The establishing laws of the Federal Councils were repealed from 1 January 2025 under RD 25 April 2024; exact successor addressee and transitional scope under the insurance statute remain unresolved. Do not infer direct substitution.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "missingSource": "Act 27 March 2023 NUMAC 2023041904, RD 25 April 2024 NUMAC 2024005013, exact insurance article 13 successor/amendment and transitional instruments"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Full temporal and referenced-source coverage remains unverified. Preserve restricted retrieval; no automatic material finding resolution.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "missingSource": "Complete authoritative amendment and applicability chain, including source/version-bound commencement and transitions; exhaustive semantic uniqueness not established."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0739f9f17e6662ec5bc9d81c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-51cb3af4b6e610df2a75dd09",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5546674b7bfa8a1a76c7b8d5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Act 27 March 2023 NUMAC 2023041904, RD 25 April 2024 NUMAC 2024005013, exact insurance article 13 successor/amendment and transitional instruments",
+        "Complete authoritative amendment and applicability chain, including source/version-bound commencement and transitions; exhaustive semantic uniqueness not established."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "49ea35bff308a3d69cf71ac668dbdd0ebe144f8e53b90f0a6f96a4ac1b8399cf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Independent non-blind LR7-C reassessment; no remediation or acceptance. Historical article 13(1) and (2) support registered notice 15 days before effective cancellation and communication of date. The establishing laws of the Federal Councils were repealed from 1 January 2025 under RD 25 April 2024; exact successor addressee and transitional scope under the insurance statute remain unresolved. Do not infer direct substitution."
+    },
+    {
+      "propositionId": "lk-72120cff-50ba-4c97-a3db-e06d2dbf26e0",
+      "inputSha256": "b7db074843dc6f25f4899ee60a1b262ec185982b0c71bd6f965bc24982d06f9b",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The three-month no-decision trigger is accurately cited, but the preceding non-prosecution, settlement and mediation alternatives and chapter 7 architect-specific scope are not represented as executable predicates. This is a decision by competent officials, not a contractor deadline.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "missingSource": "Economic Law Code XV.60/4 and title 1/2, authentic Act 9 February 2024 art. 192 and later amendments"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Full temporal and referenced-source coverage remains unverified. Preserve restricted retrieval; no automatic material finding resolution.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "missingSource": "Complete authoritative amendment and applicability chain, including source/version-bound commencement and transitions; exhaustive semantic uniqueness not established."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c50f0401c45e6bb5d5cf126a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-64b3d5dff0545d8db522019b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2e14b3ace1749ca47ec82f9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Economic Law Code XV.60/4 and title 1/2, authentic Act 9 February 2024 art. 192 and later amendments",
+        "Complete authoritative amendment and applicability chain, including source/version-bound commencement and transitions; exhaustive semantic uniqueness not established."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "b7db074843dc6f25f4899ee60a1b262ec185982b0c71bd6f965bc24982d06f9b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Independent non-blind LR7-C reassessment; no remediation or acceptance. The three-month no-decision trigger is accurately cited, but the preceding non-prosecution, settlement and mediation alternatives and chapter 7 architect-specific scope are not represented as executable predicates. This is a decision by competent officials, not a contractor deadline."
+    },
+    {
+      "propositionId": "lk-84de28ce-e750-4067-979b-662591f31b3c",
+      "inputSha256": "b911992e4bbc44f371d3148789d26f6264b1bbfc273b7ed8e1422feb4baef16b",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Article 13(3) historically requires council contact details in surveyor service contracts; repeal of the old councils' establishing laws on 1 January 2025 leaves the current recipient unresolved. This is not a generic contractor contract field.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "missingSource": "Act 27 March 2023 NUMAC 2023041904, RD 25 April 2024 NUMAC 2024005013, exact insurance article 13 successor/amendment and transition"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Full temporal and referenced-source coverage remains unverified. Preserve restricted retrieval; no automatic material finding resolution.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "missingSource": "Complete authoritative amendment and applicability chain, including source/version-bound commencement and transitions; exhaustive semantic uniqueness not established."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0739f9f17e6662ec5bc9d81c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-51cb3af4b6e610df2a75dd09",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5546674b7bfa8a1a76c7b8d5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Act 27 March 2023 NUMAC 2023041904, RD 25 April 2024 NUMAC 2024005013, exact insurance article 13 successor/amendment and transition",
+        "Complete authoritative amendment and applicability chain, including source/version-bound commencement and transitions; exhaustive semantic uniqueness not established."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "b911992e4bbc44f371d3148789d26f6264b1bbfc273b7ed8e1422feb4baef16b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Independent non-blind LR7-C reassessment; no remediation or acceptance. Article 13(3) historically requires council contact details in surveyor service contracts; repeal of the old councils' establishing laws on 1 January 2025 leaves the current recipient unresolved. This is not a generic contractor contract field."
+    },
+    {
+      "propositionId": "lk-8f886b24-61e7-48f6-8c7c-441b7dc1f548",
+      "inputSha256": "6e34e3ab30a689c25098f86a7aab799ef87f127d74f5fbc5f1559ee683199576",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Article 11(3) limits joint contributions to article 10 priced risks; article 10 requires at least three refusals for an application and permits additional conditions. If the minister establishes the fund, a ministerial decision determines contribution calculations. The legal actor is the insurer, not the insured contractor.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "missingSource": "Article 10 implementing instruments and ministerial contribution calculation rules, exact fund status and current amendment chain"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Full temporal and referenced-source coverage remains unverified. Preserve restricted retrieval; no automatic material finding resolution.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "missingSource": "Complete authoritative amendment and applicability chain, including source/version-bound commencement and transitions; exhaustive semantic uniqueness not established."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9b8a1f94c3eaeebbcd536811",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b5a14f1f0db0017e80fc5e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0739f9f17e6662ec5bc9d81c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Article 10 implementing instruments and ministerial contribution calculation rules, exact fund status and current amendment chain",
+        "Complete authoritative amendment and applicability chain, including source/version-bound commencement and transitions; exhaustive semantic uniqueness not established."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "6e34e3ab30a689c25098f86a7aab799ef87f127d74f5fbc5f1559ee683199576",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Independent non-blind LR7-C reassessment; no remediation or acceptance. Article 11(3) limits joint contributions to article 10 priced risks; article 10 requires at least three refusals for an application and permits additional conditions. If the minister establishes the fund, a ministerial decision determines contribution calculations. The legal actor is the insurer, not the insured contractor."
+    },
+    {
+      "propositionId": "lk-ed3839c4-8dd3-45a6-b4f3-534907370e31",
+      "inputSha256": "e34b920f52373c529c4fdbbfd90ad9ebe6f6a0cbfd0d497c991e0741e7dca548",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Article 19 supports the discretionary settlement and maximum criminal fine plus surcharges; payment and collection are delegated to the King, and XV.61 procedure and the underlying fine schedule are not bound. No employer payment obligation follows.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "missingSource": "Economic Law Code XV.61; royal implementing payment/collection rules; authentic Act 9 February 2024 art. 190 and later amendments"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Full temporal and referenced-source coverage remains unverified. Preserve restricted retrieval; no automatic material finding resolution.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "missingSource": "Complete authoritative amendment and applicability chain, including source/version-bound commencement and transitions; exhaustive semantic uniqueness not established."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-37159422a96ab75abb419214",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13ad20cbb7c05652c4593104",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c50f0401c45e6bb5d5cf126a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Economic Law Code XV.61; royal implementing payment/collection rules; authentic Act 9 February 2024 art. 190 and later amendments",
+        "Complete authoritative amendment and applicability chain, including source/version-bound commencement and transitions; exhaustive semantic uniqueness not established."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "e34b920f52373c529c4fdbbfd90ad9ebe6f6a0cbfd0d497c991e0741e7dca548",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Independent non-blind LR7-C reassessment; no remediation or acceptance. Article 19 supports the discretionary settlement and maximum criminal fine plus surcharges; payment and collection are delegated to the King, and XV.61 procedure and the underlying fine schedule are not bound. No employer payment obligation follows."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.4,
+      "detail": "run by the remote factory executor at bceff40893313f8355f2c2b998ae6d5418345e96"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 5.4,
+      "detail": "run by the remote factory executor at bceff40893313f8355f2c2b998ae6d5418345e96"
+    }
+  ],
+  "notes": "Independent non-blind LR7-C reassessment. Archive bundle and exact target/adjacent provisions inspected. Current external cross-check: https://refli.be/fr/lex/2019013002, https://refli.be/fr/lex/2023041904 and https://refli.be/fr/lex/2024005013. External sources are corroboration, not newly archived evidence; temporal coverage remains unresolved. No promotion or remediation."
+}
