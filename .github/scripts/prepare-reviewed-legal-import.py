@@ -381,6 +381,8 @@ def prepare(args):
         if not imported:
             report["status"] = "NO_VALIDATED_IMPORTS"
             return
+        # Fail before retaining a patch if the exact registry would fail required CI.
+        run(["node_modules/.bin/prettier", "--check", "scripts/legal-sources.ts"])
         run(["node", "scripts/legal-sources.ts", "verify"])
         run([sys.executable, "scripts/legal-personal-data.py", "--check"])
         run([sys.executable, "scripts/legal-index.py", "--build"])
