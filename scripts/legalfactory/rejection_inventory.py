@@ -90,6 +90,8 @@ def _index_results(entries):
                 "actor": result["actor"], "phase": result["phase"],
                 "protocolVersion": result["protocolVersion"], "schemaVersion": result["schemaVersion"],
                 "policyVersion": result.get("policyVersion", "UNKNOWN"), "completedAt": result["completedAt"]}
+        if "remediationClaim" in result:
+            base["remediationClaim"] = result["remediationClaim"]
         for item in result["items"]:
             by_id[item["propositionId"]].append({**base, "item": item})
         for item in result["blocked"]:

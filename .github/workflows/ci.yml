@@ -58,6 +58,12 @@ jobs:
           # Profiling #445 showed that a shallow checkout plus an unshallow fetch added about 19 s.
           # Use the faster single checkout; retain the legal npm and formatting caches below.
           fetch-depth: 0
+      - name: Enforce hosted CI runner policy
+        env:
+          FLIE_RUNNER_ENVIRONMENT: ${{ runner.environment }}
+        run: |
+          ruby .github/scripts/check-hosted-ci.rb --self-test
+          ruby .github/scripts/check-hosted-ci.rb
       - name: Test change routing
         run: python3 .github/scripts/test-ci-scope.py
       - name: Test download retries and apt source restriction
@@ -729,6 +735,9 @@ jobs:
 
       - name: Test source dependency discovery
         run: python3 scripts/test-legal-source-dependencies.py
+
+      - name: Test provision timeline candidates and review attachments
+        run: python3 scripts/test-legal-provision-timeline.py
       - name: Test legal context bundle
         run: python3 scripts/test-legal-context.py
 
@@ -749,6 +758,8 @@ jobs:
 
       - name: Test LR7 retrieval modes and read-only quality operations
         run: python3 scripts/test-legal-retrieval.py
+      - name: Test deterministic legal applicability evaluation
+        run: python3 scripts/test-legal-applicability.py
 
       - name: Test legal review change guard
         run: python3 scripts/test-legal-factory-guard.py
@@ -769,6 +780,9 @@ jobs:
 
       - name: Test the DOCX property cleaner
         run: python3 scripts/test-legal-docx-clean.py
+
+      - name: Temporal validity regression diagnostics
+        run: python3 scripts/test-legal-lr7-temporal-regression.py
 
       - name: Legal tooling and acquisition regressions
         if: needs.scope.outputs.mode == 'legal-tooling'
