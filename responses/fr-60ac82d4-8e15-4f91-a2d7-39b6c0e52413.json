@@ -1,0 +1,47 @@
+{
+ "errors": [
+  {
+   "code": "ASSESSMENT_NOT_FRESH",
+   "message": "assessments[9]: DEPENDENCY_DIGEST_CHANGED_OR_MISSING"
+  }
+ ],
+ "execution": {
+  "completedAt": "2026-12-21T08:39:46Z",
+  "executorCommit": "25aea64338cd812174641936e4cdf7e54b52160b",
+  "requestCommit": "e59be8480352a95c621965f23eabd1aa6e216115",
+  "runAttempt": "1",
+  "runId": "50761932632",
+  "startedAt": "2026-12-21T08:39:39Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "submit.result",
+ "requestId": "fr-60ac82d4-8e15-4f91-a2d7-39b6c0e52413",
+ "requestSha256": "93c70bc49feb81affad1a9b0efc8980376367b2c65e99880c1704f6313f3acd7",
+ "result": {
+  "blockers": [
+   {
+    "actualDigest": "91795cad2cf4ad332e5d3757f34cda709841cf8647e439623db5d4871801c64a",
+    "code": "DEPENDENCY_DIGEST_CHANGED_OR_MISSING",
+    "dependencyId": "lk-554d663e-8b4d-455a-8365-baf03cd53cee",
+    "expectedDigest": null,
+    "propositionId": "lk-706711d3-e828-4e53-9730-a88642876483"
+   }
+  ],
+  "expectedDependencyDigests": {
+   "lk-3b97731e-7026-40a6-a1c5-6492fec690fe": "6d0a655178e2a8690a6b57a26f2bf366e45353c93632fab4fff6de02d06a477f"
+  },
+  "expectedSourceDigests": {
+   "flemish-environment-technical-amending-decree-2026-10-16": "8116c7de8d0bc6f71ce7c1b3c91f00b5ccc51cca805234c4d0710c9b6b66f5fd",
+   "flemish-vlarebo-2007": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+   "special-act-institutional-reform-1980-08-08": "66234c75f267d54160af07d88269af9e0117eb27b7faa297ea892ad29e1f5ffc"
+  },
+  "propositionId": "lk-706711d3-e828-4e53-9730-a88642876483",
+  "reasons": [
+   "DEPENDENCY_DIGEST_CHANGED_OR_MISSING"
+  ]
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "gpt62-lr7c-20261220-1731-a7c9",
+ "status": "STALE"
+}
