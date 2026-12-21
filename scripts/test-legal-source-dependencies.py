@@ -46,6 +46,46 @@ class Discovery(unittest.TestCase):
         e = d.scan_passage(ROW, "Article 4 du code inconnu.")[0]
         self.assertIsNone(e["targetKey"])
 
+    def test_qualified_named_external_provisions_never_resolve_to_self(self):
+        # Synthetic citations model the comma, paragraph and ordinal structure
+        # of the reported dependency misrouting, without copying legal text.
+        cases = [
+            ("Overeenkomstig artikel 5, § 1, eerste lid, van het EXAMPLE-decreet van 14 maart 2008.",
+             ["artikel 5, § 1"]),
+            ("In afwijking van artikel 36, negende lid, en artikel 38, negende lid, van het Strafwetboek.",
+             ["artikel 36", "artikel 38"]),
+            ("Article 4 du code inconnu.", ["Article 4"]),
+        ]
+        for citation, locators in cases:
+            with self.subTest(citation=citation):
+                edges = [e for e in d.scan_passage(ROW, citation) if e["targetProvision"]]
+                self.assertEqual([e["targetProvision"] for e in edges], locators)
+                for edge in edges:
+                    self.assertIsNone(edge["targetKey"])
+                    target = d.resolve(edge, {}, {"a": {"file": "a"}})["target"]
+                    self.assertEqual(target["resolution"], "UNRESOLVED_SOURCE_IDENTITY")
+                    self.assertIsNone(target["sourceId"])
+                    self.assertEqual(target["candidatePassageIds"], [])
+
+    def test_coordinated_qualified_provisions_with_literal_instrument(self):
+        citation = ("Overeenkomstig artikel 4, eerste lid, en artikel 5, § 2, "
+                    "van de wet van 5 december 1968.")
+        edges = d.scan_passage(ROW, citation)
+        self.assertEqual({e["targetProvision"] for e in edges}, {"artikel 4", "artikel 5, § 2"})
+        for edge in edges:
+            self.assertEqual(edge["targetKey"], "act:1968-12-05")
+            target = d.resolve(edge, {"act:1968-12-05": {"b"}},
+                               {"a": {"file": "a"}, "b": {"file": "b"}})["target"]
+            self.assertEqual(target["sourceId"], "b")
+
+    def test_internal_reference_and_unrelated_instrument_are_not_grouped(self):
+        edges = d.scan_passage(ROW, "Zie artikel 4, eerste lid, van dit besluit en artikel 5 van de wet van 5 december 1968.")
+        self.assertEqual({e["targetProvision"]: e["targetKey"] for e in edges},
+                         {"artikel 4": "self", "artikel 5": "act:1968-12-05"})
+        edges = d.scan_passage(ROW, "Zie artikel 4 van het onbekende besluit en de wet van 5 december 1968.")
+        external = next(e for e in edges if e["targetProvision"] == "artikel 4")
+        self.assertIsNone(external["targetKey"])
+
     def test_digest_cache_and_change(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = pathlib.Path(tmp)
