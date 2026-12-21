@@ -94,7 +94,7 @@ def passage_leads(records, navigation, context_files, limit=50, article_leads=()
         if not name.startswith("context/"):
             continue
         for line in raw.decode("utf-8").splitlines():
-            if line.startswith("Why:") or "Not shown: budget reached" in line:
+            if line.startswith(("Why:", "- Context omitted:")) or "Not shown: budget reached" in line:
                 for passage in PASSAGE.findall(line):
                     ordered.setdefault(passage, None)
     candidates = list(ordered)
@@ -106,7 +106,8 @@ def diagnostics(records, navigation, context_files, missing, omitted, checks):
     incomplete = any(
         marker in raw.decode("utf-8")
         for raw in context_files.values()
-        for marker in ("Not shown: budget reached", "not archived", "## Not available", "[cut; read the original]")
+        for marker in ("Not shown: budget reached", "not archived", "## Not available", "[cut; read the original]",
+                       "## Additional context omitted by collection limits")
     )
     states = []
     if contaminated:
