@@ -219,6 +219,7 @@ jobs:
       cancel-in-progress: false
     permissions:
       contents: write
+      issues: write # bounded defect intake, serialized with other Factory mutations
     steps:
       - name: Check out main, not the request branch
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -296,6 +297,7 @@ jobs:
         id: answer
         if: steps.full_setup.outputs.required == '1'
         env:
+          FACTORY_ISSUE_TOKEN: ${{ github.token }}
           EVENT: ${{ github.event_name }}
           MODE: ${{ inputs.mode }}
           REQUEST_BRANCH: ${{ github.ref_name }}

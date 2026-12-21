@@ -30,6 +30,9 @@ import json
 import pathlib
 import re
 import sys
+from urllib.parse import parse_qs, urlsplit
+
+from legalfactory import source_dependencies
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SPEC = importlib.util.spec_from_file_location("legal_index", pathlib.Path(__file__).with_name("legal-index.py"))
@@ -40,7 +43,7 @@ SPEC.loader.exec_module(legal_index)
 CACHE = ROOT / ".cache/legal-context"
 PROPOSITIONS = ROOT / "docs/legal-knowledge/propositions"
 RESEARCH = ROOT / "docs/legal-knowledge/research"
-CACHE_VERSION = "1"
+CACHE_VERSION = "2"
 
 MONTHS = {
     # Dutch, French, German, English month names → month number
@@ -62,8 +65,6 @@ INSTRUMENT = re.compile(
     r"code|convention|cct|gesetz|erlass|verordnung|dekret|act|decree|order|agreement|regulation|verordening|"
     r"règlement|reglement|richtlijn|directive)\b[^.;]{0,60}$", re.I)
 # Justel amendment markers: <W 2023-12-22/06, art. 92 ...> and older <W 20-07-1978, art. 1>.
-MARKER_ISO = re.compile(r"<\s*[A-Z][A-Za-z]{0,6}\s+([12][0-9]{3})-([01][0-9])-([0-3][0-9])\s*/")
-MARKER_OLD = re.compile(r"<\s*[A-Z][A-Za-z]{0,6}\s+([0-3]?[0-9])-([01]?[0-9])-([12][0-9]{3})\s*[,>]")
 ID_DATE = re.compile(r"(?<![0-9])([12][0-9]{3})-([01][0-9])-([0-3][0-9])(?![0-9])")
 SUFFIX = (r"(?:bis|ter|quater|quinquies|sexies|septies|octies|novies|nonies|decies|undecies|duodecies|terdecies|"
           r"quaterdecies|quinquiesdecies|sexiesdecies|septiesdecies|octiesdecies)?(?:/[0-9]+)?")
@@ -200,21 +201,93 @@ def cited_dates(text):
             key = date_key(match.group(3), MONTHS[match.group(2).lower()], match.group(1))
             if key:
                 keys.add(key)
-    for match in MARKER_ISO.finditer(text):
-        keys.add(date_key(*match.groups()))
-    for match in MARKER_OLD.finditer(text):
-        day, month, year = match.groups()
-        keys.add(date_key(year, month, day))
+    keys.update(amendment_dates(text))
     keys.discard("")
     return keys
+
+
+# Preserve the complete annotation, including the dossier suffix, article and any
+# version/commencement notes. A Justel dossier is NOT a NUMAC.
+AMENDMENT_MARKER = re.compile(
+    r"<\s*(?:(?:ingevoegd bij|inséré par|gewijzigd bij|modifié par)\s+)?"
+    r"(?P<kind>[A-Z][A-Za-z]{0,6})\s+"
+    r"(?:(?P<iso>[12]\d{3}-\d{2}-\d{2})(?:/(?P<suffix>\d{2}))?"
+    r"|(?P<old>\d{1,2}-\d{1,2}-[12]\d{3}))\s*(?:,[^<>]*)?>")
+MARKER_KINDS = {"W": ("act", "FEDERAL"), "L": ("act", "FEDERAL"),
+                "KB": ("royal-decree", "FEDERAL"), "AR": ("royal-decree", "FEDERAL")}
+
+
+def amendment_markers(text):
+    """Literal Justel annotations; retain distinct same-day dossiers and articles."""
+    markers = []
+    for match in AMENDMENT_MARKER.finditer(text):
+        kind = match["kind"].upper()
+        if match["iso"]:
+            day = date_key(*match["iso"].split("-"))
+        else:
+            d, m, y = match["old"].split("-")
+            day = date_key(y, m, d)
+        if not day:
+            continue
+        suffix = match["suffix"]
+        markers.append({"marker": match[0], "kind": kind, "date": day,
+                        "dossier": f"{day}/{suffix}" if suffix else None})
+    return markers
 
 
 def amendment_dates(text):
     """Dates in Justel amendment markers only: the acts that changed this text."""
-    keys = {date_key(*m.groups()) for m in MARKER_ISO.finditer(text)}
-    keys |= {date_key(m.group(3), m.group(2), m.group(1)) for m in MARKER_OLD.finditer(text)}
-    keys.discard("")
-    return keys
+    return {marker["date"] for marker in amendment_markers(text)}
+
+
+def amendment_identity(marker, source):
+    """Conservative archive identity, never an assertion of legal force.
+
+    The dependency scanner supplies kind/date and jurisdiction hints. Only an
+    explicit publisher dossier (or literal NUMAC in the annotation) can establish
+    identity; the dossier suffix must never be converted into a guessed NUMAC.
+    """
+    expected = MARKER_KINDS.get(marker["kind"])
+    if (not expected or source.get("authority") != "LEGISLATION"
+            or source.get("status") not in {"VERIFIED", "FUTURE_EFFECTIVE", "SUPERSEDED"}
+            or not source.get("file")):
+        return False
+    kind, jurisdiction = expected
+    if source_dependencies.jurisdiction(source) not in {jurisdiction, "UNKNOWN"}:
+        return False
+    title = source.get("title", "")
+    own_keys = {key for start, _, key in source_dependencies.identities(title)
+                if title[:start].strip().lower() in {"", "the", "belgian", "federal", "national"}}
+    if f"{kind}:{marker['date']}" not in own_keys:
+        return False
+    url = source.get("url") or ""
+    parsed = urlsplit(url)
+    if (parsed.scheme != "https" or parsed.username or parsed.password
+            or parsed.hostname not in {"www.ejustice.just.fgov.be", "ejustice.just.fgov.be"}):
+        return False
+    query = parse_qs(parsed.query)
+    # List/search pages identify other instruments, not the archived act itself.
+    if parsed.path == "/cgi_loi/article.pl" and marker["dossier"] and "arrexec" not in query:
+        dossier = marker["dossier"].replace("-", "").replace("/", "")
+        if (query.get("cn_search") == [dossier]
+                and query.get("view_numac") in (None, [dossier], [dossier + "nl"], [dossier + "fr"],
+                                                [dossier + "de"])):
+            return True
+    # NUMAC is an independent explicit publisher identifier, not the dossier.
+    literal_numacs = {key for _, _, key in source_dependencies.identities(marker["marker"].split(";")[0])
+                      if key.startswith("numac:")}
+    publisher = source_dependencies.publisher_key(url)
+    return len(literal_numacs) == 1 and publisher in literal_numacs
+
+
+def resolve_amendment(marker, article, candidates, sources):
+    candidates = sorted(set(candidates))
+    exact = [sid for sid in candidates if amendment_identity(marker, sources[sid])]
+    status = "EXACT" if len(exact) == 1 else "AMBIGUOUS" if exact else "UNVERIFIED" if candidates else "MISSING"
+    return {**marker, "article": article, "identityStatus": status,
+            "archived": exact if status == "EXACT" else [],
+            "identityCandidates": exact if status == "AMBIGUOUS" else [],
+            "dateCandidates": [sid for sid in candidates if sid not in exact]}
 
 
 def own_dates(source):
@@ -336,8 +409,10 @@ def gather(targets, sources, load, mentions, limits=None):
         return matching_articles(other_units, number)
     out = {"target": [], "neighbours": [], "scope": [], "inbound": [], "outbound": [], "external": [], "cited": [],
            "versions": [],
-           "amendedBy": [], "externalMore": [], "linked": [], "missing": []}
+           "amendedBy": [], "externalMore": [], "linked": [], "missing": [], "omitted": []}
     seen = set()
+    omitted = {}
+    per_source_counts = {}
 
     def add(section, unit, why, offset=None):
         key = (unit.source, unit.index)
@@ -349,7 +424,27 @@ def gather(targets, sources, load, mentions, limits=None):
                              "why": why, "text": unit.text, "offset": offset})
         return True
 
-    for sid, pids in targets.items():
+    def add_limited(section, unit, why, offset=None, target_source=None):
+        key = (unit.source, unit.index)
+        if key in seen:
+            return False
+        # These sections originally had a per-target-source budget. Keep it so
+        # one large instrument cannot starve the scope of another target.
+        counter = (section, target_source)
+        count = per_source_counts.get(counter, 0) if target_source else len(out[section])
+        if count >= lim[section]:
+            omitted.setdefault(key, {"section": section, "source": unit.source, "article": unit.article,
+                                     "passages": unit.passages, "why": why})
+            return False
+        added = add(section, unit, why, offset)
+        if added and target_source:
+            per_source_counts[counter] = count + 1
+        return added
+
+    # Reserve every assigned article before discovering supporting context. Otherwise a
+    # cross-reference from an earlier source can consume a later target's full-text slot.
+    assigned = {}
+    for sid, pids in sorted(targets.items()):
         _, units = load(sid)
         if not units:
             out["missing"].append(f"{sid}: no extracted text in the archive (read the original or record it as unread)")
@@ -359,7 +454,10 @@ def gather(targets, sources, load, mentions, limits=None):
         out["missing"] += [f"{sid}: passage {p} not in this source version" for p in pids if p not in by_passage]
         for unit in sorted(set(u.index for u in wanted)):
             add("target", units[unit], "assigned passage, whole article")
-        numbers = {article_number(u.article) for u in wanted} - {""}
+        assigned[sid] = (units, wanted)
+
+    for sid, (units, wanted) in assigned.items():
+        numbers = sorted({article_number(u.article) for u in wanted} - {""})
         own = own_dates(sources.get(sid, {"id": sid}))
         words = type_words(sources.get(sid, {}))
         # Same instrument: articles that refer to the target article (derogations first), and articles it refers to.
@@ -372,22 +470,24 @@ def gather(targets, sources, load, mentions, limits=None):
                 if hits and article_number(unit.article) != number:
                     derog = any(DEROGATION.search(unit.text[max(0, h - 120):h + 160]) for h in hits)
                     inbound.append((0 if derog else 1, unit.index, unit, number, hits[0], derog))
-        for _, _, unit, number, offset, derog in sorted(inbound, key=lambda x: x[:2])[:lim["inbound"]]:
-            add("inbound", unit, f"{'derogates from or limits' if derog else 'refers to'} art. {number} of this instrument",
-                offset)
+        for _, _, unit, number, offset, derog in sorted(inbound, key=lambda x: x[:2]):
+            add_limited("inbound", unit, f"{'derogates from or limits' if derog else 'refers to'} art. {number} of this instrument",
+                        offset, target_source=sid)
         refs = []
         for unit in wanted:
             refs += [r for r, _, external in references(unit.text) if not external and r not in numbers]
         for number in list(dict.fromkeys(refs)):
-            for candidate in matching_articles(units, number):
-                if len(out["outbound"]) >= lim["outbound"]:
-                    break
-                add("outbound", candidate, f"article cited by the target (art. {number})")
+            candidates = matching_articles(units, number)
+            if not candidates:
+                out["missing"].append(f"{sid}: cited art. {number} not resolved in the extracted text")
+            for candidate in candidates:
+                add_limited("outbound", candidate, f"article cited by the target (art. {number})")
         # Articles of other instruments that the target cites ('artikel 30bis van de wet van 27 juni 1969'): the
         # binding text behind guidance, or the act a decree implements. Binding sources first.
         cited = []
         for unit in wanted:
             for number, key, before in external_citations(unit.text):
+                resolved = False
                 for other_sid in dates_by_source.get(key, []):
                     other = sources[other_sid]
                     words = type_words(other)
@@ -396,8 +496,12 @@ def gather(targets, sources, load, mentions, limits=None):
                     for found_unit in article_units(other_sid, number):
                         rank = 1 if other.get("authority") in GUIDANCE else 0
                         cited.append((rank, other_sid, number, found_unit))
-        for rank, other_sid, number, found_unit in sorted(cited, key=lambda x: x[:3])[:lim["cited"]]:
-            add("cited", found_unit, f"art. {number} of another instrument, cited by the target")
+                        resolved = True
+                if not resolved:
+                    out["missing"].append(f"{sid}: cited art. {number} of instrument dated {key} not resolved")
+        for rank, other_sid, number, found_unit in sorted(cited, key=lambda x: x[:3]):
+            add_limited("cited", found_unit, f"art. {number} of another instrument, cited by the target",
+                        target_source=sid)
         # Other archived versions or copies of the same instrument (same date and type): the same article there.
         words = type_words(sources.get(sid, {}))
         for key in sorted(own):
@@ -408,8 +512,8 @@ def gather(targets, sources, load, mentions, limits=None):
                     continue
                 for number in sorted(numbers):
                     for found_unit in article_units(other_sid, number):
-                        if len(out["versions"]) < lim["versions"]:
-                            add("versions", found_unit, "same article in another archived version or copy of this instrument")
+                        add_limited("versions", found_unit,
+                                    "same article in another archived version or copy of this instrument")
         # Neighbouring articles (or neighbouring passages when the source has no article labels).
         for unit in wanted:
             for step in range(1, lim["neighbours"] + 1):
@@ -417,12 +521,9 @@ def gather(targets, sources, load, mentions, limits=None):
                     if 0 <= j < len(units):
                         add("neighbours", units[j], "neighbouring article" if units[j].article else "neighbouring passage")
         # Scope and definition articles of the same instrument.
-        count = 0
         for unit in units:
-            if count >= lim["scope"]:
-                break
-            if article_number(unit.article) and SCOPE.search(unit.text[:400]) and add("scope", unit, "scope or definitions of the instrument"):
-                count += 1
+            if article_number(unit.article) and SCOPE.search(unit.text[:400]):
+                add_limited("scope", unit, "scope or definitions of the instrument", target_source=sid)
         # Pointers: archived instruments the target passages cite, that this instrument cites, or that cite it.
         def resolve(keys_with_text):
             found = {}
@@ -446,11 +547,11 @@ def gather(targets, sources, load, mentions, limits=None):
             out["linked"].append({"source": other_sid, "authority": sources[other_sid].get("authority", ""),
                                   "title": sources[other_sid].get("title", ""), "citedByTarget": in_target.get(other_sid, 0),
                                   "citedByInstrument": in_source.get(other_sid, 0), "citesInstrument": citing.get(other_sid, 0)})
-        # Acts that amended the target text (Justel markers) and are archived.
+        # Justel annotations are not resolved by date alone.
         for unit in wanted:
-            for key in sorted(amendment_dates(unit.text)):
-                archived = [s for s in dates_by_source.get(key, []) if s != sid]
-                out["amendedBy"].append({"date": key, "article": unit.article, "archived": archived})
+            for marker in amendment_markers(unit.text):
+                candidates = [s for s in dates_by_source.get(marker["date"], []) if s != sid]
+                out["amendedBy"].append(resolve_amendment(marker, unit.article, candidates, sources))
         # Other archived texts citing this instrument and the target article.
         found = []
         for key in sorted(own):
@@ -468,15 +569,18 @@ def gather(targets, sources, load, mentions, limits=None):
                         auth = sources.get(other_sid, {}).get("authority", "")
                         rank = (0 if derog else 1, 1 if auth in GUIDANCE else 0)
                         found.append((rank, other_sid, index, unit, number, hits[0], derog, auth))
-        extra = {}
         for rank, other_sid, index, unit, number, offset, derog, auth in sorted(found, key=lambda x: x[:3]):
-            if len(out["external"]) < lim["external"]:
-                why = (f"{'derogates from, amends or limits' if derog else 'cites'} art. {number} of this instrument"
-                       + (" (guidance, not law)" if auth in GUIDANCE else ""))
-                add("external", unit, why, offset)
-            elif (other_sid, index) not in seen:
-                extra[other_sid] = extra.get(other_sid, 0) + 1
-        out["externalMore"] += [{"source": s, "units": n} for s, n in sorted(extra.items())]
+            why = (f"{'derogates from, amends or limits' if derog else 'cites'} art. {number} of this instrument"
+                   + (" (guidance, not law)" if auth in GUIDANCE else ""))
+            add_limited("external", unit, why, offset)
+    # A candidate shown in any section need not also be fetched as an omission.
+    out["omitted"] = [entry for key, entry in sorted(omitted.items()) if key not in seen]
+    out["missing"] = sorted(set(out["missing"]))
+    extra = {}
+    for item in out["omitted"]:
+        if item["section"] == "external":
+            extra[item["source"]] = extra.get(item["source"], 0) + 1
+    out["externalMore"] = [{"source": s, "units": n} for s, n in sorted(extra.items())]
     return out
 
 
@@ -525,8 +629,18 @@ def render(bundle, records, title, budget=60000):
     if not bundle["amendedBy"]:
         lines.append("None found mechanically.")
     for item in bundle["amendedBy"]:
-        lines.append(f"- {item['date']} ({item['article']}): "
-                     + (("archived as " + ", ".join(item["archived"])) if item["archived"] else "not archived"))
+        lines.append(f"- {item['date']} ({item['article']}): `{item['marker']}`")
+        if item["identityStatus"] == "EXACT":
+            lines.append("  - Publisher identity matched: " + ", ".join(item["archived"])
+                         + " (legal force not established).")
+        elif item["identityStatus"] == "AMBIGUOUS":
+            lines.append("  - Ambiguous publisher identity; verify archive version: "
+                         + ", ".join(item["identityCandidates"]))
+        else:
+            lines.append("  - Authoritative amendment identity not resolved; retrieve the original.")
+        if item["dateCandidates"]:
+            lines.append("  - Unverified date-only candidates (not confirmed amendments): "
+                         + ", ".join(item["dateCandidates"]))
     lines += ["", "## Linked archived instruments (check each for exceptions, derogations and later versions)", "",
               "Cited by the target passages first, then cited by this instrument, then citing it. Counts are mechanical "
               "date-and-type matches, not verified links.", ""]
@@ -537,11 +651,18 @@ def render(bundle, records, title, budget=60000):
                      f"{item['citedByTarget']}, by this instrument {item['citedByInstrument']}; cites it "
                      f"{item['citesInstrument']}.")
     if len(linked) > 40:
-        lines.append(f"- … {len(linked) - 40} more")
+        lines.append(f"- {len(linked) - 40} additional instrument locators: "
+                     + ", ".join(item["source"] for item in linked[40:]))
     if not linked:
         lines.append("None found mechanically.")
     lines += ["", "## Further archived texts citing the target article (not shown)", ""]
     lines += [f"- {x['source']}: {x['units']} more passage(s)" for x in bundle["externalMore"]] or ["None."]
+    if bundle.get("omitted"):
+        lines += ["", "## Additional context omitted by collection limits", "",
+                  "Retrieve every material passage with source.passages before concluding that context is complete."]
+        for item in bundle["omitted"]:
+            lines.append(f"- Context omitted: {item['section']}: {item['source']} {item['article']} "
+                         f"({', '.join(item['passages'])}): {item['why']}.")
     if bundle["missing"]:
         lines += ["", "## Not available", ""] + [f"- {m}" for m in bundle["missing"]]
     return "\n".join(lines) + "\n"
