@@ -1,0 +1,467 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-b9a2f900f0a5786a946e9e78",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-20261221-lr7c-9e7b"
+  },
+  "baseCommit": "803935db9671f4cbf903846b1f9e10ca7c3e80f5",
+  "startedAt": "2026-12-21T17:36:27.772Z",
+  "completedAt": "2026-12-21T17:40:41.330Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-permit-decree-2014",
+      "sourceSha256": "1871f4e86935bfcf1c18ad985449e0e158e087ad6bd6c6f29a1fab156ffa5118"
+    },
+    {
+      "sourceId": "vcro-codex",
+      "sourceSha256": "ef1c1d246bbc742ccc7fc1802badf01ec60f92899287f8c6da1ce385842d87ad"
+    },
+    {
+      "sourceId": "flemish-notification-acts-decree-2010-07-16",
+      "sourceSha256": "4d3fe1ebea66823568c07efdf2d1af1fe3a1b996a360f6eecdd9b7e0527143b9"
+    },
+    {
+      "sourceId": "flemish-heritage-decree-2013",
+      "sourceSha256": "794a9a95bc7fca22fd1d866acda8e8471def3e27a2454be1c5aec0f2ec1acc71"
+    },
+    {
+      "sourceId": "flemish-soil-decree-2006",
+      "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc"
+    }
+  ],
+  "assigned": [
+    "lk-023a3e35-0ac8-4fcd-90c2-e9b693d7ca55",
+    "lk-03196a07-9781-4d3d-aa8d-6c8b854a20e4",
+    "lk-0bad2a4a-28f7-41e3-8d06-48f7b2960f87",
+    "lk-1540ffdd-bf51-4d78-8f1a-af465ebbf1c7",
+    "lk-40a94f8b-ce18-4c58-ae5f-5694ea64f799",
+    "lk-677c1046-23cf-4c04-a947-a2af4639bcd8",
+    "lk-68d2055a-8a37-4a0b-ac5a-1f6178b67443",
+    "lk-71fb303c-ed3c-44b4-9396-f747b9547572",
+    "lk-7f7d77c8-fafa-42d2-b597-47032ead75c3",
+    "lk-8cf2d647-9b84-4440-ae92-6f9cb5f57f86"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1540ffdd-bf51-4d78-8f1a-af465ebbf1c7",
+      "inputSha256": "26686aadb2663bf7e931e81725af4bc5585df2a9b75e9e21321df5c3eb710c61",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "severity": "MAJOR",
+          "resolution": "OPEN",
+          "code": "CONDITIONS",
+          "path": "/conditions/3/text",
+          "explanation": "Article 101 expressly addresses lifting a ratified cessation measure by the competent supervisor or recovery body or by a decision having force of res judicata. The structured condition and summary omit the latter route, so the end of the suspension can be misstated.",
+          "proposedCorrection": "Preserve both statutory lifting routes and the distinct two-year termination condition; do not calculate an expiry date without case-specific facts.",
+          "evidenceIds": [
+            "e4",
+            "e5"
+          ],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b2c06420749bd1db6615ee92",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f46bbba925346795895dd90",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2cf5ce0b2338df0fb7bf02f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7eabe0505115ef06a717755c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-900af9c7c772191bdd534479",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f80d129330c5a1eba447b446",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Ordinary non-blind LR7-C independent comparison against the archived statutory text. Positive current legal-force attestation is not made. Prior review exposure is known; no acceptance or remediation is asserted."
+    },
+    {
+      "propositionId": "lk-40a94f8b-ce18-4c58-ae5f-5694ea64f799",
+      "inputSha256": "120148349e11234c3a94b80abc68c7b5d6dd1a6c98b7c0cb7215b8a0d5eddfb4",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "severity": "MAJOR",
+          "resolution": "OPEN",
+          "code": "CONDITIONS",
+          "path": "/timing/0/text",
+          "explanation": "The stated one- and three-month maximum durations omit the express opening reservation for articles 32 and 46. These procedural provisions cannot be silently removed from a structured deadline.",
+          "proposedCorrection": "Preserve the without-prejudice clause for articles 32 and 46 and distinguish procedure duration from the separate two-week grid connection decision rule.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-40ba467316b91f1ae3f55dfa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ccab26c9ca572f8c5311eddd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f8cb844dcb45c07e7b62f5d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9274dbbcf961708418b994e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c9c0d4eed013ddfb5ec081b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9856e452169670efc4733eea",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Ordinary non-blind LR7-C independent comparison against the archived statutory text. Positive current legal-force attestation is not made. Prior review exposure is known; no acceptance or remediation is asserted."
+    },
+    {
+      "propositionId": "lk-677c1046-23cf-4c04-a947-a2af4639bcd8",
+      "inputSha256": "5838f242762954f3e4ee5182513916234e4fd4b9235ae5cd4a12ddfbb7fcaa9e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "severity": "MAJOR",
+          "resolution": "OPEN",
+          "code": "CONDITIONS",
+          "path": "/timing/2/text",
+          "explanation": "Article 77 §4(1) specifies a missed deadline in a definitively executable permit against which no further appeal to the Council for Permit Disputes is possible. The structured timing says only final permit and omits the explicit no-further-appeal condition.",
+          "proposedCorrection": "Retain both definitively executable status and absence of further appeal, and distinguish enforceability for the unexecuted value from release of security under §5.",
+          "evidenceIds": [
+            "e5",
+            "e6"
+          ],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-45b4f911689dbc9966624b79",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc34a601f20217a7a3181332",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-efea9edaa553b4aeee1ad8b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-490658e7c258269326a52f8c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d668a44a3a4449ea9e6ff1a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b84bde13d741e4ee219aaee",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Ordinary non-blind LR7-C independent comparison against the archived statutory text. Positive current legal-force attestation is not made. Prior review exposure is known; no acceptance or remediation is asserted."
+    },
+    {
+      "propositionId": "lk-68d2055a-8a37-4a0b-ac5a-1f6178b67443",
+      "inputSha256": "0778e67844139b0b8960367a5bfb1822e5bd4d8c1729353c69882f65ed42e2bc",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "severity": "MAJOR",
+          "resolution": "OPEN",
+          "code": "MODALITY",
+          "path": "/action/text",
+          "explanation": "The statute says that the certificate cannot lead to exemption from a permit application, not that every person obtaining a certificate must file an application. The structured action makes the latter unconditional and risks converting a non-exemption rule into an obligation even if no permit-requiring project is pursued.",
+          "proposedCorrection": "State that the certificate does not itself exempt an otherwise applicable permit obligation; only if the intended activity independently requires a permit must an application be filed.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e5"
+          ],
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-439e19c122737de7e5d6d8d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86fd43869f5740214e927539",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-beb8d2f508151fce5603d3dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30d825706d773591805c1f56",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95045fabc576110f3e8c2fa3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Ordinary non-blind LR7-C independent comparison against the archived statutory text. Positive current legal-force attestation is not made. Prior review exposure is known; no acceptance or remediation is asserted."
+    },
+    {
+      "propositionId": "lk-71fb303c-ed3c-44b4-9396-f747b9547572",
+      "inputSha256": "4f5e7dc98d5b3036653d6bd22da2fdf83d382b8ee13b2855473d042b60ca35f1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "severity": "MAJOR",
+          "resolution": "OPEN",
+          "code": "SCOPE",
+          "path": "/action/text",
+          "explanation": "The action combines the three-month and specific environmental-assessment rule in §1 with the one-month rule in §2. The artificial-structure, primary-purpose, artificial-water-surface and protected-heritage qualifications belong to §1; §2 is separately phrased around solar equipment of at most 100 kW. Do not silently attach the §1 assessment exemption or restrictions to all §2 cases.",
+          "proposedCorrection": "Represent §1 and §2 separately, including §1's express reservation for articles 32 and 46, its heritage exclusion and §2's separate silence/deemed-grant trigger.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5"
+          ],
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7453253ee3de7e8fc781b5f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a61cda6f0618bc8960c4ad2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ccab26c9ca572f8c5311eddd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f8cb844dcb45c07e7b62f5d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9274dbbcf961708418b994e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c9c0d4eed013ddfb5ec081b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9856e452169670efc4733eea",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Ordinary non-blind LR7-C independent comparison against the archived statutory text. Positive current legal-force attestation is not made. Prior review exposure is known; no acceptance or remediation is asserted."
+    },
+    {
+      "propositionId": "lk-7f7d77c8-fafa-42d2-b597-47032ead75c3",
+      "inputSha256": "dda8e7ee718a61beb9fd650607a99bea1f645345c1251bff13f4eb17a648ca6b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "severity": "MAJOR",
+          "resolution": "OPEN",
+          "code": "ACTOR",
+          "path": "/actor/text",
+          "explanation": "The cited operative article limits eligibility for notification and preserves other law. The historical explanatory report specifically names the bouwheer for checking planning conformity. Neither establishes the same undifferentiated statutory responsibility for all executing contractors or all permit-exempt acts.",
+          "proposedCorrection": "Distinguish operative notification eligibility from historical explanatory examples, and attribute any contractor-specific duty only to a separately verified operative provision.",
+          "evidenceIds": [
+            "e1",
+            "e7",
+            "e9"
+          ],
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f2",
+          "severity": "MAJOR",
+          "resolution": "OPEN",
+          "code": "EXCEPTIONS",
+          "path": "/conditions",
+          "explanation": "The full article 6 additionally excludes specified protected heritage sites, delineated riparian zones and the five-metre strip, and works before the building line or in a setback strip. These operative exclusions are not represented as exclusions in the structured proposition, which instead lists historical sectoral examples.",
+          "proposedCorrection": "Represent article 6's operative scope and exclusions distinctly from illustrative sectoral duties. Verify the current version and permit-free decree independently.",
+          "evidenceIds": [
+            "e1",
+            "e9"
+          ],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-faca9d0c88ea1099bd6b3730",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c97c9a9449c0a1db93654e31",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31d6dcff8396e224d3ce527a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-41300dd33b0b66c37da2988f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-812251d85485fa8123cca19a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23984652745fb2d09e8027ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4e2a308ddba84d3b1e4f77d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3418c190f7df04916ac1757f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df4d1f2d00425ef4cf6fb3b8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Ordinary non-blind LR7-C independent comparison against the archived statutory text. Positive current legal-force attestation is not made. Prior review exposure is known; no acceptance or remediation is asserted."
+    },
+    {
+      "propositionId": "lk-8cf2d647-9b84-4440-ae92-6f9cb5f57f86",
+      "inputSha256": "0f3b861fe2ae4322e607f0d0784602efc69f2afa5fa391a6aa930648b84db37a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "severity": "MAJOR",
+          "resolution": "OPEN",
+          "code": "SCOPE",
+          "path": "/action/text",
+          "explanation": "Article 32 §4 governs silence in the ordinary first-instance procedure. The structured action states a general refusal/not-grant outcome without limiting its scope to the applicable article 32 decision period. Article 114/7 §2 expressly establishes a distinct conditional deemed-grant mechanism for qualifying solar equipment.",
+          "proposedCorrection": "Limit the refusal rule to the applicable article 32 §4 procedure and retain its classification-list exception; separately distinguish the article 114/7 §2 deemed-grant rule without claiming either applies to every case.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9856e452169670efc4733eea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1dd1060a16d434ee26a4d8d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d1588154ee4060d3068365af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c200269f70319e1d1e85938",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72c994614513dcb9b281b3f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9a61cda6f0618bc8960c4ad2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Ordinary non-blind LR7-C independent comparison against the archived statutory text. Positive current legal-force attestation is not made. Prior review exposure is known; no acceptance or remediation is asserted."
+    }
+  ],
+  "blocked": [
+    {
+      "propositionId": "lk-023a3e35-0ac8-4fcd-90c2-e9b693d7ca55",
+      "inputSha256": "e855669622325bb6f5a5562174d5e0732fea477bc42ceffd7d3243fddfb237e8",
+      "reason": "LEGISLATIVE_CONTEXT_INCOMPLETE: Environmental Permit Decree art. 77 §6 (Codex version 1548806, from 2026-08-20), read with arts. 75 and 79: authoritative commencement/amendment and transitional coverage through 2026-12-21 has not been independently established; archived version metadata and the debtor transfer context do not establish current legal force."
+    },
+    {
+      "propositionId": "lk-03196a07-9781-4d3d-aa8d-6c8b854a20e4",
+      "inputSha256": "053d6a7539136851901eeb7dd61c7a1d4d20f5d31a99cdb612654aff12109331",
+      "reason": "LEGISLATIVE_CONTEXT_INCOMPLETE: Environmental Permit Decree art. 17 §§2–4: complete operative DABM art. 5.1.1(11°) (current version), implementing Government Decree arts. 12–14 (limited changes and designated project types), and Nature Decree art. 36ter §3 not yet inspected in full; targeted searches returned leads but no verified complete text for the last cross-reference. Commencement of the archived placeholder replacement is unverified."
+    },
+    {
+      "propositionId": "lk-0bad2a4a-28f7-41e3-8d06-48f7b2960f87",
+      "inputSha256": "cf6e0d3751137106da16019e122ca59e8504a1eae5f6ec84af2e2a0cec2ed738",
+      "reason": "LEGISLATIVE_CONTEXT_INCOMPLETE: Environmental Permit Decree art. 7 §2 (Codex version 1376578) with art. 5 and the future placeholder version 1513292: authoritative commencement/amendment and transition evidence establishing which version applies on 2026-12-21 is not established by the archived consolidation."
+    }
+  ],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 803935db9671f4cbf903846b1f9e10ca7c3e80f5",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 29.2
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 803935db9671f4cbf903846b1f9e10ca7c3e80f5",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.6
+    }
+  ],
+  "notes": "Independent ordinary LR7-C reassessment with known prior review exposure; explicit unresolved legislative context blocks three members. Seven members have actionable correction findings supported by the read texts; current legal force remains UNKNOWN. No legal approval, remediation, or runtime rule change. Current main 7902ae6280dd07f5c3c77bda397380e9e32bfe62 was inspected; the result binds the refreshed fenced bundle revision."
+}
