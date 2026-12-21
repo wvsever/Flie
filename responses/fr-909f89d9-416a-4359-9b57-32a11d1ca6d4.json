@@ -1,0 +1,46 @@
+{
+ "errors": [
+  {
+   "code": "ASSESSMENT_NOT_FRESH",
+   "message": "assessments[6]: DEPENDENCY_DIGEST_CHANGED_OR_MISSING"
+  }
+ ],
+ "execution": {
+  "completedAt": "2026-12-21T08:36:59Z",
+  "executorCommit": "25aea64338cd812174641936e4cdf7e54b52160b",
+  "requestCommit": "946d1836395f60d39608b12f20e6975fe0bd6570",
+  "runAttempt": "1",
+  "runId": "50761553382",
+  "startedAt": "2026-12-21T08:36:53Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "submit.result",
+ "requestId": "fr-909f89d9-416a-4359-9b57-32a11d1ca6d4",
+ "requestSha256": "70177c85fa697333c9b5d4baa15957c9a80d6212529d30c035878ce393bd3203",
+ "result": {
+  "blockers": [
+   {
+    "actualDigest": null,
+    "code": "DEPENDENCY_DIGEST_CHANGED_OR_MISSING",
+    "dependencyId": "lk-2df7698c-0dd5-43da-acfc-6c6ac3d4e5f6",
+    "expectedDigest": "417b51fed1baf301a37c93912440f90e00452163e0ad8148f66e6351bbbcf763",
+    "propositionId": "lk-dedd4148-b177-461e-9a75-4565f64faa8e"
+   }
+  ],
+  "expectedDependencyDigests": {
+   "lk-2df7698c-0dd5-43da-acfc-6c6ac3d4e5f6": "417b51fed1baf301a37c93912440f90e00452163e0ad8148f66e6351bbbcf763"
+  },
+  "expectedSourceDigests": {
+   "flemish-energy-decree-2009": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+   "flemish-energy-decree-2010": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+  },
+  "propositionId": "lk-dedd4148-b177-461e-9a75-4565f64faa8e",
+  "reasons": [
+   "DEPENDENCY_DIGEST_CHANGED_OR_MISSING"
+  ]
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "chatgpt-20261220-lr7c-8d29b4",
+ "status": "STALE"
+}
