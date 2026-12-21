@@ -221,6 +221,15 @@ class PreparedPoolTest(Fixture):
         self.assertEqual(first["status"], "OK", first["errors"])
         self.assertEqual(first["result"]["preparedPackages"], 2)
         self.assertEqual(first["result"]["preparedPropositions"], 20)
+        contexts = [call for call in self.tools.calls if call[0] == "legal-context.py"]
+        self.assertEqual(len(contexts), 1)
+        self.assertEqual(contexts[0].index("--output-dir") - contexts[0].index("--propositions") - 1, 20)
+        for entry in first["result"]["entries"]:
+            package = entry["package"]
+            for member in package["members"]:
+                path = remote.response_file(first["requestId"],
+                                            f"packages/{package['packageId']}/context/{member['id']}.md")
+                self.assertEqual(ex.store.read(path), f"# Legal context: {member['id']}\n".encode())
         self.assertFalse(ex.ledger_factory().load()["claims"])
         second = self.refill(ex, 2)
         self.assertEqual(second["status"], "OK", second["errors"])
@@ -240,6 +249,17 @@ class PreparedPoolTest(Fixture):
         self.assertIsNone(empty["claim"])
         self.assertEqual(empty["fallback"]["operation"], "queue.build")
         self.assertEqual(len(self.runner().ledger_factory().load()["claims"]), 2)
+
+    def test_pool_context_batch_failure_falls_back_to_package_preparation(self):
+        self.seed_more()
+        ex = self.runner()
+        with mock.patch.object(remote, "pool_context_prefetch",
+                               side_effect=remote.Refusal("FAILED", "TOOL_FAILED", "batch failed")):
+            prepared = self.refill(ex, 2)
+        self.assertEqual(prepared["status"], "OK", prepared["errors"])
+        self.assertEqual(prepared["result"]["preparedPackages"], 2)
+        self.assertEqual(len([call for call in self.tools.calls if call[0] == "legal-context.py"]), 2)
+        self.assertFalse(ex.ledger_factory().load()["claims"])
 
     def test_prepared_allocation_telemetry_distinguishes_hits_and_fallbacks(self):
         ex = self.runner()
@@ -384,6 +404,12 @@ class PreparedPoolTest(Fixture):
         rows += [claim(0), claim(15, 7200), claim(16, exclusive=False), claim(17, role="IMPROVER")]
         self.assertEqual(remote.pool_target({"claims": rows}, now), 28)
         self.assertEqual(remote.pool_target({"claims": rows + [claim(i) for i in range(20, 50)]}, now), 40)
+        demand = {"claims": [claim(0) for _ in range(22)]}
+        self.assertEqual(remote.pool_demand(demand, now), (1, 22))
+        self.assertEqual(remote.pool_target(demand, now), 33)
+        self.assertEqual(remote.pool_low_water(demand, now, 33), 22)
+        self.assertEqual(remote.pool_low_water({"claims": []}, now, 20), 10)
+        self.assertEqual(remote.pool_target({"claims": [claim(0) for _ in range(100)]}, now), 40)
 
     def test_pool_refuses_tampered_preparation_binding_without_claim(self):
         ex = self.runner()
