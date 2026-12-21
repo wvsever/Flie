@@ -1,0 +1,673 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-bb839431ae0599c364f850e3",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "gpt62-lr7c-20261220-1723"
+  },
+  "baseCommit": "6e7eb119c4a9a06009b28eb0cc5fe7e505185c35",
+  "startedAt": "2026-12-20T20:44:32Z",
+  "completedAt": "2026-12-20T20:47:32Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-gipod-decree-2014",
+      "sourceSha256": "fd37a1c0dd5abfe0fb65a182bde22304a4c313821e1c831d25aa31e7bcfc47cf"
+    },
+    {
+      "sourceId": "flemish-gipod-government-decree-2016",
+      "sourceSha256": "4c24587d0440ca9241f7a795b4b2057ebaf77973b08327ddeb0adb071c2b3c49"
+    }
+  ],
+  "assigned": [
+    "lk-45f735c6-af76-4a60-a176-79aa2fbbd574",
+    "lk-546f4fe4-b448-45c3-ada6-41668862b60f",
+    "lk-5c91b920-3b2f-4e8e-89d9-40d31676e733",
+    "lk-72c24059-7615-4b25-bf23-d6aafedfb9d7",
+    "lk-851009b9-9a36-4878-bf2f-1eefddcf8097",
+    "lk-92ef3d3d-ea53-4dc9-89df-c923224c7a00",
+    "lk-bd9ab673-f35a-4d9b-8c72-15862cc4ad9f",
+    "lk-bdd45df2-ea08-4526-b7cf-d81c1f85b14e",
+    "lk-d1fb5818-d502-4872-a729-d0bbbb8e375d",
+    "lk-e2d3f586-9f82-42cc-b9fc-51af705c78ac"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-45f735c6-af76-4a60-a176-79aa2fbbd574",
+      "inputSha256": "d26f4d64427dc82a0e3c61faa1f7c72cc703d8724faf934eba4079ec5ea24c48",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Article 3/1 establishes the listed deadlines only for applicable planned earthworks, but Article 3 expressly exempts seven types from registration, with the additional no-hindrance/no-signalling-permit conditions for exploratory trenches and demolition-plan trenches. The proposition says each earthwork and places the exceptions solely in limitations, rather than qualifying the obligation. Article 3/7 separately provides the next-working-day deadline for urgent earthworks. Category 2 explicitly excludes category 1, and category 3 excludes both; threshold equality is not a higher category. Earlier permission removes the specified fine consequence, not the underlying registration duty. Article 3/1 is from 2022 while cited enabling Articles 8 and 11 are 2026 versions.",
+          "proposedCorrection": "Bind Article 3's limited exemptions and their qualifications, Article 3/7 urgent work scope and Article 3/1 category hierarchy. Preserve the penalty-specific nature of earlier permits and bind each version's actual effective interval.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ffbc8ce116323716dfd7c969",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9124e3d03ffe1aaa5b927841",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f45ac8d16b95d36e5603d47f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-637e88b80fe6509ef83608e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6bdefe5c205b6cb1332d6ee7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a0088b205c73ffa4369029c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c07249f3d02846aeb6bb196c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-775847e36d4e8cef08f5f9f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53d6113cb56f9f3b074c4b48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45121a5109f35855d9d13502",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03e012237f82195197df33f0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic amendment and commencement instruments establishing the applicable versions of the GIPOD decree and implementing decree, including the 2026 Gigabit Infrastructure amendments and any subsequent amendments.",
+        "Current complete exemption list and applicable local/sector rules; working-day interpretation."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "d26f4d64427dc82a0e3c61faa1f7c72cc703d8724faf934eba4079ec5ea24c48",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Article 3/1 establishes the listed deadlines only for applicable planned earthworks, but Article 3 expressly exempts seven types from registration, with the additional no-hindrance/no-signalling-permit conditions for exploratory trenches and demolition-plan trenches. The proposition says each earthwork and places the exceptions solely in limitations, rather than qualifying the obligation. Article 3/7 separately provides the next-working-day deadline for urgent earthworks. Category 2 explicitly excludes category 1, and category 3 excludes both; threshold equality is not a higher category. Earlier permission removes the specified fine consequence, not the underlying registration duty. Article 3/1 is from 2022 while cited enabling Articles 8 and 11 are 2026 versions. Potential overlap with category 1 definition and other earthwork registration records; no canonical comparison completed. All assigned bundle passages and targeted prepared context were read; omitted or truncated passages and full current/historical applicability remain unverified."
+    },
+    {
+      "propositionId": "lk-546f4fe4-b448-45c3-ada6-41668862b60f",
+      "inputSha256": "087e96df1aa3dcea3b70f85337afc202063460a50428b9b1020e777d3cf67b56",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "Article 9 §1 distinguishes occupying an entire lane (including compulsory passage for pedestrians/cyclists) from occupying part of a lane, where alternating priority or temporary lights is required. The title risks applying the latter qualification to both. The conditions do not enumerate these alternatives in structured text. The independent §1/1 physical-infrastructure rule (>50 m²) is not subject to the three cumulative §1 conditions. Article 3/4 sets the four-week deadline specifically for §1, with earlier-permit penalty exception and preservation of local/sector rules; it cannot automatically be applied to §1/1. §2 adds GIA Article 6(1) information and GRB mapping.",
+          "proposedCorrection": "Express the independent §1 and §1/1 triggers, whole-lane versus part-lane alternatives, applicable Article 3/4 deadline/penalty treatment for §1, and separately verify the §1/1 exceptions and GIA scope.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1c8c431b2d38c28b946ed7bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1dcd9118e5e22edf62c2ff7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6121509de0c8de09fc835661",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb7df2ba234f5c50c9c3969c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03e012237f82195197df33f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-220effd103562ed007ae41cc",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic amendment and commencement instruments establishing the applicable versions of the GIPOD decree and implementing decree, including the 2026 Gigabit Infrastructure amendments and any subsequent amendments.",
+        "Regulation (EU) 2024/1309 Articles 2(4), 6(1) and applicable exceptions for Article 9 §1/1; complete Article 3/4 version."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "087e96df1aa3dcea3b70f85337afc202063460a50428b9b1020e777d3cf67b56",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Article 9 §1 distinguishes occupying an entire lane (including compulsory passage for pedestrians/cyclists) from occupying part of a lane, where alternating priority or temporary lights is required. The title risks applying the latter qualification to both. The conditions do not enumerate these alternatives in structured text. The independent §1/1 physical-infrastructure rule (>50 m²) is not subject to the three cumulative §1 conditions. Article 3/4 sets the four-week deadline specifically for §1, with earlier-permit penalty exception and preservation of local/sector rules; it cannot automatically be applied to §1/1. §2 adds GIA Article 6(1) information and GRB mapping. Separate general and physical infrastructure obligations; possible overlap with other registration records. All assigned bundle passages and targeted prepared context were read; omitted or truncated passages and full current/historical applicability remain unverified."
+    },
+    {
+      "propositionId": "lk-5c91b920-3b2f-4e8e-89d9-40d31676e733",
+      "inputSha256": "fd58922c87ee9566d29b95512391a8bcfbdf40a76c1ff203cc647b56e4c1e79e",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "Article 12 and implementing Article 4 §§1–2 support the municipality/designee actor, initial proposal three weeks before planned start, immediate entry when the underlying occupation becomes known too late and the five minimum data fields. Article 17 delegates commencement of Article 12; implementing Article 8 specifies 1 June 2021, while the actual cited Article 12 and Article 4 versions begin in 2022. The proposition does not establish a structured evidence-bound interval for this combined rule. Distinguish initial proposal from later modifications under Article 13.",
+          "proposedCorrection": "Preserve the core rule and add evidence-bound version intervals and commencement/transition chain; link the Article 13 modification obligation separately.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0d424b20f8ea420e5675c2cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a9564610d4a8904a9140f25",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39e4dd71f316a1404c0b9fe1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79e408298b51b6f511c1ecc7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d21383a276a182f1536792c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-83dd6c56ad4adf702ec6bb70",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e98c04c1c63addbd576945fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03e012237f82195197df33f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-220effd103562ed007ae41cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f665f22f236c0893616f7b7c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic amendment and commencement instruments establishing the applicable versions of the GIPOD decree and implementing decree, including the 2026 Gigabit Infrastructure amendments and any subsequent amendments.",
+        "Full Article 4 version chain, applicable municipality procedures and working-day context for subsequent changes."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "fd58922c87ee9566d29b95512391a8bcfbdf40a76c1ff203cc647b56e4c1e79e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Article 12 and implementing Article 4 §§1–2 support the municipality/designee actor, initial proposal three weeks before planned start, immediate entry when the underlying occupation becomes known too late and the five minimum data fields. Article 17 delegates commencement of Article 12; implementing Article 8 specifies 1 June 2021, while the actual cited Article 12 and Article 4 versions begin in 2022. The proposition does not establish a structured evidence-bound interval for this combined rule. Distinguish initial proposal from later modifications under Article 13. Distinct initial detour obligation; Article 13 is subsequent-update obligation, not established duplicate. All assigned bundle passages and targeted prepared context were read; omitted or truncated passages and full current/historical applicability remain unverified."
+    },
+    {
+      "propositionId": "lk-72c24059-7615-4b25-bf23-d6aafedfb9d7",
+      "inputSha256": "35759300a8dec1c5f32da562f2b1ad2e6a79f3d7e1c94829029e9b45953a0950",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Articles 8 §5 and 9 §3 support the common applicant filing channel and motorway exclusion, but the municipal forwarding obligation and automatic work registration are distinct consequences/actors found only in Article 9 §3. The Article 8 §1 statement that each earthwork is registered must also be qualified by Article 8 §1's express delegated exceptions and implementing Article 3. Implementing Articles 3/3 and 3/5 contain separate ordinary and annual permit data requirements; only excerpts read.",
+          "proposedCorrection": "Separate applicant filing, municipality forwarding and automatic registration; distinguish earthwork/work/annual permit data and Article 8 §1 exceptions. Do not equate electronic application with grant of a permit.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-76e0ae58501d3e2733aef2a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c8c431b2d38c28b946ed7bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1dcd9118e5e22edf62c2ff7a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6121509de0c8de09fc835661",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b6a6fbde827c082f9551d25",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e54a3660b3c021ee70e5cc25",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c07249f3d02846aeb6bb196c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-775847e36d4e8cef08f5f9f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53d6113cb56f9f3b074c4b48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffbc8ce116323716dfd7c969",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f5ea6647be7806e4b7bd2a9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic amendment and commencement instruments establishing the applicable versions of the GIPOD decree and implementing decree, including the 2026 Gigabit Infrastructure amendments and any subsequent amendments.",
+        "Complete implementing Articles 3/3 and 3/5 including transfer timing and road traffic regulation Article 78.1.1/current successor."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "35759300a8dec1c5f32da562f2b1ad2e6a79f3d7e1c94829029e9b45953a0950",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Articles 8 §5 and 9 §3 support the common applicant filing channel and motorway exclusion, but the municipal forwarding obligation and automatic work registration are distinct consequences/actors found only in Article 9 §3. The Article 8 §1 statement that each earthwork is registered must also be qualified by Article 8 §1's express delegated exceptions and implementing Article 3. Implementing Articles 3/3 and 3/5 contain separate ordinary and annual permit data requirements; only excerpts read. Overlaps general earthwork and work registration requirements but the permit process has separate legal effects. All assigned bundle passages and targeted prepared context were read; omitted or truncated passages and full current/historical applicability remain unverified."
+    },
+    {
+      "propositionId": "lk-851009b9-9a36-4878-bf2f-1eefddcf8097",
+      "inputSha256": "91c14db9b22615dc5e2c21bd263ff427c4f763502d5f5098bffa71191a81d6f1",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "Article 8 §4 creates different actions for the initiator/designee, municipality notification and the domain manager's response. The title and action translate domeinbeheerder as road manager; that may be narrower than the legal domain manager and should use the statutory role. The manager must send every answer in the context of an application through GIPOD, not necessarily every notification response. Article 3/2 §1 identifies specific minimum information for applications and answers; §2 separately covers annual permits. The proposition's source version date is not itself a filing deadline.",
+          "proposedCorrection": "Split initiator filing and domain-manager response/municipal notification rules, preserve precise application-versus-notification scope and legal actor terminology; verify complete implementing Article 3/2 and sector rules.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-355488767dbf9b59078e6cfc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-76e0ae58501d3e2733aef2a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c8c431b2d38c28b946ed7bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f45ac8d16b95d36e5603d47f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic amendment and commencement instruments establishing the applicable versions of the GIPOD decree and implementing decree, including the 2026 Gigabit Infrastructure amendments and any subsequent amendments.",
+        "Complete implementing Article 3/2 ordinary and annual permission data, transfer periods and applicable sector rules."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "91c14db9b22615dc5e2c21bd263ff427c4f763502d5f5098bffa71191a81d6f1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Article 8 §4 creates different actions for the initiator/designee, municipality notification and the domain manager's response. The title and action translate domeinbeheerder as road manager; that may be narrower than the legal domain manager and should use the statutory role. The manager must send every answer in the context of an application through GIPOD, not necessarily every notification response. Article 3/2 §1 identifies specific minimum information for applications and answers; §2 separately covers annual permits. The proposition's source version date is not itself a filing deadline. Adjacent signalling-permit filing is distinct; no corpus-wide comparison completed. All assigned bundle passages and targeted prepared context were read; omitted or truncated passages and full current/historical applicability remain unverified."
+    },
+    {
+      "propositionId": "lk-92ef3d3d-ea53-4dc9-89df-c923224c7a00",
+      "inputSha256": "f481eb27ac14af93eb00355a24693caa0a02541dfe99a8f52cd2719d296ffaa7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "Article 11 §4 confirms the two-month project request, six-month coordination meeting derogation and minimum 20/55-day periods. It also explicitly provides that no response by the deadline is negative and that a timely positive response without a linked earthwork by the linking deadline becomes negative. The proposition omits both consequences. The invitation duty is conditional on the parties' cooperation zones overlapping the earthwork zone; it does not require all invited parties to attend. The 1 June 2023 start in Article 3/8 is expressly for Article 11 §4, not Article 11/1.",
+          "proposedCorrection": "Add negative-response consequences, the overlap-based invitation criterion, receipt-based timing and positive-answer link condition. Preserve distinct 2023 commencement and 2026 version applicability.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-508e044db9705bea92bc08aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d579b744db4614b87bbfe93",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88e9e00094e7dfd85d4a4eb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45121a5109f35855d9d13502",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79e408298b51b6f511c1ecc7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d21383a276a182f1536792c4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic amendment and commencement instruments establishing the applicable versions of the GIPOD decree and implementing decree, including the 2026 Gigabit Infrastructure amendments and any subsequent amendments.",
+        "Government instrument determining project-request commencement and full cross-referenced cooperation-zone rules."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "f481eb27ac14af93eb00355a24693caa0a02541dfe99a8f52cd2719d296ffaa7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Article 11 §4 confirms the two-month project request, six-month coordination meeting derogation and minimum 20/55-day periods. It also explicitly provides that no response by the deadline is negative and that a timely positive response without a linked earthwork by the linking deadline becomes negative. The proposition omits both consequences. The invitation duty is conditional on the parties' cooperation zones overlapping the earthwork zone; it does not require all invited parties to attend. The 1 June 2023 start in Article 3/8 is expressly for Article 11 §4, not Article 11/1. Related but distinct Article 11/1 project requests and Article 11 §3 trench synergy. All assigned bundle passages and targeted prepared context were read; omitted or truncated passages and full current/historical applicability remain unverified."
+    },
+    {
+      "propositionId": "lk-bd9ab673-f35a-4d9b-8c72-15862cc4ad9f",
+      "inputSha256": "3760f70a77e94e7d23e79e3e67a7376334bb4b32498b9cf79788e20ec699f958",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Article 11/1 §1 supports the >50 m² threshold and sixty-day (not two-month) lead time. It specifies at least 20 and 55 days after the day of receipt and deems failure to link after a positive response a negative answer. The title mentions silence but structured conditions omit the negative-answer effect and link failure. Section 2 expressly removes the obligation to accept the project request when its zone covers critical national or Flemish infrastructure. The statutory text refers to work generally; do not infer limitation to GIA infrastructure or import Article 11 §4's 1 June 2023 start.",
+          "proposedCorrection": "Add §2 critical-infrastructure acceptance exception, receipt-based deadlines, overlap-based invitations and both negative-response consequences. Verify actual commencement of new Article 11/1.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-88e9e00094e7dfd85d4a4eb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c6e08ff955c74c8fffb07a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13b9fe3b0d9c112a2507b9a2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic amendment and commencement instruments establishing the applicable versions of the GIPOD decree and implementing decree, including the 2026 Gigabit Infrastructure amendments and any subsequent amendments.",
+        "Actual Article 11/1 commencement or transitional provisions and any critical-infrastructure list."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "3760f70a77e94e7d23e79e3e67a7376334bb4b32498b9cf79788e20ec699f958",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Article 11/1 §1 supports the >50 m² threshold and sixty-day (not two-month) lead time. It specifies at least 20 and 55 days after the day of receipt and deems failure to link after a positive response a negative answer. The title mentions silence but structured conditions omit the negative-answer effect and link failure. Section 2 expressly removes the obligation to accept the project request when its zone covers critical national or Flemish infrastructure. The statutory text refers to work generally; do not infer limitation to GIA infrastructure or import Article 11 §4's 1 June 2023 start. Distinct from Article 11 §4 earthwork project request; do not merge the 60-day and two-month deadlines. All assigned bundle passages and targeted prepared context were read; omitted or truncated passages and full current/historical applicability remain unverified."
+    },
+    {
+      "propositionId": "lk-bdd45df2-ea08-4526-b7cf-d81c1f85b14e",
+      "inputSha256": "fec0646e656114c6fd73576ca07d1dd94305e504c00d5ce4cd2309339dcb7c4d",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Article 3 contains many independent defined terms, while this record combines them into a single operational instruction without separate definition predicates. The urgent earthwork definition requires an unplanned opening regardless of size, immediately necessary for safety, utility/service continuity or preventing further damage. The site zone includes storage/transit and safe pedestrian/cyclist passage, and the signalling permit expressly refers to road-traffic Article 78.1.1 and can identify the work/event zone. The related relocation work, project-request, trench-synergy and annual signalling authorization definitions affect the neighboring obligations and are not represented.",
+          "proposedCorrection": "Create separately cited atomic definitions or a clearly non-executable glossary; retain full qualifying clauses and link exact definitions to the obligation records. Distinguish initiative, delegation and legal actor without inferring the executing contractor is always the initiator.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4ff74b44b45e4c0915ce7a94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99f3481021252dffe47169d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6db8908ee5b05f887ebb5b51",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c07249f3d02846aeb6bb196c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic amendment and commencement instruments establishing the applicable versions of the GIPOD decree and implementing decree, including the 2026 Gigabit Infrastructure amendments and any subsequent amendments.",
+        "Referenced road-traffic Article 78.1.1 and current successor and Regulation (EU) 2024/1309 definition context."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "fec0646e656114c6fd73576ca07d1dd94305e504c00d5ce4cd2309339dcb7c4d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Article 3 contains many independent defined terms, while this record combines them into a single operational instruction without separate definition predicates. The urgent earthwork definition requires an unplanned opening regardless of size, immediately necessary for safety, utility/service continuity or preventing further damage. The site zone includes storage/transit and safe pedestrian/cyclist passage, and the signalling permit expressly refers to road-traffic Article 78.1.1 and can identify the work/event zone. The related relocation work, project-request, trench-synergy and annual signalling authorization definitions affect the neighboring obligations and are not represented. Definitions must be distinguished from operative obligations; full semantic duplicate check not completed. All assigned bundle passages and targeted prepared context were read; omitted or truncated passages and full current/historical applicability remain unverified."
+    },
+    {
+      "propositionId": "lk-d1fb5818-d502-4872-a729-d0bbbb8e375d",
+      "inputSha256": "082951a4779bbbe4b23fc4ac024d5219b66de679e96641774658b4546e11e338",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Article 11 §3 expressly requires a category 1 common-trench request only where no relevant trench synergy OR synergy request already exists in the zone; the record's wording can omit the existing request alternative. It also deems a recipient's timely positive answer negative if no earthwork is linked within forty-five calendar days after receipt. The proposition captures silence but not this second negative-answer condition. Section 5 critical-infrastructure exception concerns acceptance, not all registration/request obligations.",
+          "proposedCorrection": "Include existing relevant synergy/request alternative, positive-response failure-to-link consequence and 45 calendar days from receipt; distinguish initiator request obligation from recipient response/link duty and §5 exception.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-637e88b80fe6509ef83608e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6bdefe5c205b6cb1332d6ee7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a0088b205c73ffa4369029c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-508e044db9705bea92bc08aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d579b744db4614b87bbfe93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88e9e00094e7dfd85d4a4eb2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c6e08ff955c74c8fffb07a2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic amendment and commencement instruments establishing the applicable versions of the GIPOD decree and implementing decree, including the 2026 Gigabit Infrastructure amendments and any subsequent amendments.",
+        "Current critical-infrastructure lists and full cross-referenced cooperation-zone and project-request rules."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "082951a4779bbbe4b23fc4ac024d5219b66de679e96641774658b4546e11e338",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Article 11 §3 expressly requires a category 1 common-trench request only where no relevant trench synergy OR synergy request already exists in the zone; the record's wording can omit the existing request alternative. It also deems a recipient's timely positive answer negative if no earthwork is linked within forty-five calendar days after receipt. The proposition captures silence but not this second negative-answer condition. Section 5 critical-infrastructure exception concerns acceptance, not all registration/request obligations. Related category definition and project-request provisions; separate by legal actor and trigger. All assigned bundle passages and targeted prepared context were read; omitted or truncated passages and full current/historical applicability remain unverified."
+    },
+    {
+      "propositionId": "lk-e2d3f586-9f82-42cc-b9fc-51af705c78ac",
+      "inputSha256": "dacd64abd2850d98d44508f579f993f1f14526556420e64f60bc0d483c51ebf4",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "Article 13 directly supports the update trigger and as-soon-as-possible/no-later-than-three-working-days from awareness deadline. Article 17 indicates the original commencement rule and special dates for several referenced articles; Article 7 registration/delegation and Article 14 responsibility for information are adjacent distinct rules. The record's sole versionStart is a 2016 publisher marker; there is no verified current applicability interval or working-day interpretation. The later 2026 versions of Articles 8–12 alter the information obligations to which Article 13 refers.",
+          "proposedCorrection": "Preserve the text of Article 13, bind verified current and historical validity and current information scope of Articles 8–12; document working-day calculation and responsible-person delegation separately.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4f3c8da72c4bc8b20e8464df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f665f22f236c0893616f7b7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db8fec3208386eec5d2b4907",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03e012237f82195197df33f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-220effd103562ed007ae41cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1dcd9118e5e22edf62c2ff7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c6e08ff955c74c8fffb07a2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic amendment and commencement instruments establishing the applicable versions of the GIPOD decree and implementing decree, including the 2026 Gigabit Infrastructure amendments and any subsequent amendments.",
+        "Authoritative working-day interpretation; complete current Articles 8–12 scope and historical amendments."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "dacd64abd2850d98d44508f579f993f1f14526556420e64f60bc0d483c51ebf4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Article 13 directly supports the update trigger and as-soon-as-possible/no-later-than-three-working-days from awareness deadline. Article 17 indicates the original commencement rule and special dates for several referenced articles; Article 7 registration/delegation and Article 14 responsibility for information are adjacent distinct rules. The record's sole versionStart is a 2016 publisher marker; there is no verified current applicability interval or working-day interpretation. The later 2026 versions of Articles 8–12 alter the information obligations to which Article 13 refers. Distinct from initial entry, registration and responsibility for accuracy; corpus-wide canonical selection incomplete. All assigned bundle passages and targeted prepared context were read; omitted or truncated passages and full current/historical applicability remain unverified."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 6e7eb119c4a9a06009b28eb0cc5fe7e505185c35",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11.5
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 6e7eb119c4a9a06009b28eb0cc5fe7e505185c35",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 3.6
+    }
+  ],
+  "notes": "Independent LR7-C GIPOD review. No prior conclusions viewed for assigned digests. Both Factory checks PASS, but semantic/legal approval withheld. Unverified version intervals, incomplete context and unresolved canonical uniqueness are explicit."
+}
