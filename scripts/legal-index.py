@@ -490,13 +490,14 @@ RUBRIC_RANGE = re.compile(
     r"^(?:Art\.?\s+)?Rubriek\s+(\d+(?:\.\d+)*)\.?(?:\s+tot\s+(\d+(?:\.\d+)*)\.?)?\s+\(vanaf ",
     re.I,
 )
+ANNEX_HEADER = re.compile(r"^\[?BIJLAGE\s+(\d+(?:\.\d+)*)\.?(?=\s+\(vanaf )", re.I)
 
 
 def rubric_position(number):
     return tuple(int(part) for part in number.rstrip(".").split("."))
 
 
-def top_level_rubric_row(match, text, bounds, previous):
+def is_rubric_row(match, text, bounds, previous):
     """Distinguish a new root rubric from a local number in the flattened table.
 
     The dated block's first and last roots, plus the previously accepted full
@@ -514,12 +515,11 @@ def top_level_rubric_row(match, text, bounds, previous):
         if position < lower:
             return False
         if position[0] > upper[0]:
-            # Some publisher range labels lag the actual classification rows
-            # (57 tot 63 also contains 64 and 65). Allow consecutive roots
-            # after a completed whole-root range, not a local list inside a
-            # range ending at a subrubric such as 3.7 or 2.3.4.1.
-            if not (len(upper) == 1 and previous is not None
-                    and previous[0] >= upper[0] and position[0] == previous[0] + 1):
+            # The archived 57 tot 63 block visibly includes roots 64 and 65.
+            # Keep those consecutive rows navigable without extrapolating
+            # that publisher label anomaly to arbitrary numbered subitems.
+            if not (lower == (57,) and upper == (63,) and position in ((64,), (65,))
+                    and previous is not None and position[0] == previous[0] + 1):
                 return False
     if not raw.endswith("."):
         # A bare integer followed only by class/flag cells is not a rubric.
@@ -528,8 +528,6 @@ def top_level_rubric_row(match, text, bounds, previous):
         if not re.search(r"[^\W\d_]{2,}", first_cell):
             return False
     return True
-ANNEX_HEADER = re.compile(r"^\[?BIJLAGE\s+(\d+(?:\.\d+)*)\.?(?=\s+\(vanaf )", re.I)
-
 
 def rubric_block_labels(source_id, blocks):
     """Return per-block (version occurrence, locator) or None, never legal force.
@@ -558,7 +556,7 @@ def rubric_block_labels(source_id, blocks):
                 current = (i, f"Bijlage {annex[1]} · vanaf {header[1] or 'unknown'} tot {header[2] or 'unspecified'}")
         elif active:
             match = RUBRIC_ROW.match(block.text)
-            if match and top_level_rubric_row(match, block.text, bounds, previous):
+            if match and is_rubric_row(match, block.text, bounds, previous):
                 number = match[1].rstrip(".")
                 previous = rubric_position(number)
                 current = (active[0], f"Bijlage 1 · Rubriek {number} · vanaf {active[1]} tot {active[2]}")
