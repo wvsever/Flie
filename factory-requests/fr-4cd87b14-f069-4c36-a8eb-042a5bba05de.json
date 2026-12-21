@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "sessionId": "chatgpt-lr7c-20261221-ctx-7a2c91",
+  "baseCommit": "803935db9671f4cbf903846b1f9e10ca7c3e80f5",
+  "createdAt": "2026-12-21T15:51:00Z",
+  "actor": {
+    "family": "GPT-6.2"
+  },
+  "requestId": "fr-4cd87b14-f069-4c36-a8eb-042a5bba05de",
+  "operation": "defects.report",
+  "parameters": {
+    "component": "bundle.review",
+    "defectKey": "same-date-instrument-identity-collision",
+    "title": "Prepared context treats distinct same-date decrees as archived copies of one instrument",
+    "expected": "Alternative versions or copies must match stable instrument identity, not merely date and article number.",
+    "actual": "The fenced refreshed context lists a different decree on the same date and its unrelated article 41 as another archived version or copy of the assigned air-quality amendment decree.",
+    "reproduction": "Read the context file ending 0ef33276-41d0-40ab-91b7-fd31debe5504.md in the cited bundle.review response. Under Other archived versions or copies, compare the source IDs and article 41 in the air-quality and industrial-emissions decrees. The latter is a different instrument with unrelated operative content.",
+    "impact": "False amendment/version associations may distort temporal and legal-force review. The underlying sources can still be distinguished by exact source ID.",
+    "evidenceRequestIds": [
+      "fr-261e249c-58ea-46d4-b0cc-a652d2c0493d"
+    ]
+  }
+}
