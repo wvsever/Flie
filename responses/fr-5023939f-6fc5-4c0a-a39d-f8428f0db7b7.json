@@ -1,0 +1,88 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-21T14:46:17Z",
+  "executorCommit": "106446e5dd04e117df2608a1028e576f55cc1e81",
+  "requestCommit": "7e2b405c8f905eb36bfbf88187d4c9dce972880a",
+  "runAttempt": "1",
+  "runId": "50825751895",
+  "startedAt": "2026-12-21T14:46:16Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "claims.status",
+ "requestId": "fr-5023939f-6fc5-4c0a-a39d-f8428f0db7b7",
+ "requestSha256": "d47720d976ebfb143de4af8d612560d833f4f40ec8b6da54018388bd36a0f685",
+ "result": {
+  "ownClaims": [
+   {
+    "attempt": 1,
+    "expiresAt": null,
+    "fence": 678,
+    "packageId": "lp-f645c81f78ccad20c2c50674",
+    "role": "REVIEWER",
+    "state": "QUEUED"
+   }
+  ],
+  "status": {
+   "expired": [],
+   "live": [
+    {
+     "expiresAt": "2026-12-21T15:43:57Z",
+     "fence": 685,
+     "packageId": "lp-f645c81f78ccad20c2c50674",
+     "role": "REVIEWER",
+     "session": "chatgpt-20261221-1017-8b2f6d",
+     "state": "CLAIMED"
+    }
+   ],
+   "stale": []
+  },
+  "summary": {
+   "attemptProjection": {
+    "distinctSessionPackageRoleDigestBindings": 581,
+    "earlierAttemptStates": {
+     "AWAITING_REVIEW": 0,
+     "BLOCKED": 0,
+     "CLAIMED": 0,
+     "COMPLETE": 0,
+     "IMPROVING": 0,
+     "QUEUED": 114,
+     "READY": 0,
+     "REVIEWING": 0,
+     "STALE": 0
+    },
+    "latestAttemptStates": {
+     "AWAITING_REVIEW": 0,
+     "BLOCKED": 1,
+     "CLAIMED": 11,
+     "COMPLETE": 246,
+     "IMPROVING": 0,
+     "QUEUED": 323,
+     "READY": 0,
+     "REVIEWING": 0,
+     "STALE": 0
+    },
+    "notice": "Latest attempt states are diagnostic, not eligible work, live leases, unique accepted propositions or legal acceptance. Use claims.status and current-digest planning for operational eligibility.",
+    "totalAttempts": 695
+   },
+   "membersBlocked": 34,
+   "membersCompleted": 2475,
+   "revision": 1040,
+   "states": {
+    "AWAITING_REVIEW": 0,
+    "BLOCKED": 1,
+    "CLAIMED": 11,
+    "COMPLETE": 246,
+    "IMPROVING": 0,
+    "QUEUED": 437,
+    "READY": 0,
+    "REVIEWING": 0,
+    "STALE": 0
+   }
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "gpt62-lr7c-20261221-1015-context",
+ "status": "OK"
+}
