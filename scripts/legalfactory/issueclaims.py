@@ -171,6 +171,13 @@ class IssueLedger:
             if pr.get("merged_at") and row.get("resolution", "COMPLETE") != "PARTIAL":
                 raise claims.ConflictError("complete fix PR is merged; investigate issue closure separately")
 
+    def check_claimable(self, issue, row, now):
+        self.open_issue(issue)
+        if row and live(row, now):
+            raise claims.ConflictError("issue already has a live exclusive claim")
+        if row:
+            self.prior_pr(row)
+
     def verify_partial_commits(self, pull_request):
         # A GitHub closing keyword in a commit message can close the issue
         # even when the PR description says Refs. Fail closed if the bounded
@@ -194,8 +201,10 @@ class IssueLedger:
         raise claims.ConflictError("partial PR commit inventory unavailable")
 
     def transition(self, operation, issue, session, rid, digest, *, fence=None, ttl=3600,
-                   pull_request=None, head_sha=None, resolution="COMPLETE", previous_head_sha=None):
+                   pull_request=None, head_sha=None, resolution="COMPLETE", previous_head_sha=None,
+                   exclude_issues=()):
         answer = None
+        requested_issue = issue
 
         def apply(data):
             nonlocal answer
@@ -205,6 +214,7 @@ class IssueLedger:
                 if previous["digest"] != digest:
                     raise claims.ConflictError("issue request ID reused with different content")
                 answer = copy.deepcopy(previous["result"])
+                issue = answer["claim"]["issue"]
                 current = data.get("issues", {}).get(str(issue))
                 answer["leaseUsable"] = bool(current and answer["claim"]["fence"] == current["fence"]
                                               and current["session"] == session and live(current, self.now()))
@@ -213,15 +223,19 @@ class IssueLedger:
                 return False, None
 
             rows = data.setdefault("issues", {})
+            now = self.now()
+            issue = requested_issue
+            if operation == "claim" and issue is None:
+                from . import issueallocation
+                issue = issueallocation.select(self, data, now, session, exclude_issues)
             key = str(issue)
             row = rows.get(key)
-            now = self.now()
             if operation == "claim":
-                self.open_issue(issue)
-                if row and live(row, now):
-                    raise claims.ConflictError("issue already has a live exclusive claim")
-                if row:
-                    self.prior_pr(row)
+                # Automatic selection already ran the same checks inside
+                # this transaction; a rejected CAS reruns the whole selection.
+                if requested_issue is not None:
+                    self.check_claimable(issue, row, now)
+                now = self.now()
                 generation = 1 if row is None else row["fence"] + 1
                 row = {"issue": issue, "session": session, "fence": generation,
                        "state": "CLAIMED", "branch": f"legal-factory/fix/issue-{issue}-{generation}",
