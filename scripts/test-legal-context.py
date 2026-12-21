@@ -382,13 +382,13 @@ class LegalContextTests(unittest.TestCase):
                 result = context.gather({sid: selected}, {sid: source},
                                         lambda _: (rows, units), {},
                                         {"outbound": limit, "versions": limit})
-                current_three = [u for u in result["target"] + result["outbound"] + result["versions"] +
-                                 result["omitted"] if context.rubric_number(u["article"]) == "3"]
+                visible = [u for section in ("target", "outbound", "versions", "neighbours", "omitted")
+                           for u in result[section]]
+                current_three = [u for u in visible if context.rubric_number(u["article"]) == "3"]
                 self.assertEqual(len(current_three), 1)
                 self.assertEqual(current_three[0]["passages"], rubrics["3"][0].passages)
                 valid_four = {tuple(u.passages) for u in rubrics["4"]}
-                candidates = [u for u in result["target"] + result["outbound"] + result["versions"] +
-                              result["omitted"] if context.rubric_number(u["article"]) == "4"]
+                candidates = [u for u in visible if context.rubric_number(u["article"]) == "4"]
                 self.assertTrue(candidates)
                 self.assertTrue(all(tuple(u["passages"]) in valid_four for u in candidates))
 
