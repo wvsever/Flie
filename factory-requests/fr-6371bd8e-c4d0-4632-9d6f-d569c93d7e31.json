@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-6371bd8e-c4d0-4632-9d6f-d569c93d7e31",
+  "sessionId": "chatgpt-20261221-ops-perf",
+  "operation": "defects.report",
+  "parameters": {
+    "component": "executor.report",
+    "defectKey": "executor-report-tool-allowlist",
+    "title": "executor.report rejects its own reporting script",
+    "expected": "A schema-valid executor.report request produces durable operational telemetry.",
+    "actual": "ERROR EXECUTOR_ERROR: ValueError: tool or argument not allowed. The handler invokes legal-factory-remote.py but Tools.SCRIPTS omits it.",
+    "reproduction": "Submit executor.report with hours=24 and sampleLimit=200 on main ea670df635c2721b9fe9378fe267843e42f856d1; inspect canonical response and Tools.run allowlist.",
+    "impact": "Remote operational diagnosis is unavailable; throughput and contention improvements cannot be measured through the documented request.",
+    "evidenceRequestIds": [
+      "fr-8c3d9371-63f5-4c70-8ba1-51f1343e67cc"
+    ]
+  },
+  "baseCommit": "ea670df635c2721b9fe9378fe267843e42f856d1",
+  "createdAt": "2026-12-21T20:51:00Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
