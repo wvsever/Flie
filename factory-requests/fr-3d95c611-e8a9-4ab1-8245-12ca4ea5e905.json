@@ -1,0 +1,2715 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-3d95c611-e8a9-4ab1-8245-12ca4ea5e905",
+  "sessionId": "chatgpt-20261220-1723-lr7c-c8e2",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 664,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-827894af6a1f5c805ce527d6",
+      "phase": "INITIAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "GPT-6.2",
+        "sessionId": "chatgpt-20261220-1723-lr7c-c8e2"
+      },
+      "baseCommit": "15ebeaf0f404ecfa44ec98e378bd26bc59c36f16",
+      "startedAt": "2026-12-21T08:14:56Z",
+      "completedAt": "2026-12-21T08:36:15Z",
+      "assigned": [
+        "lk-808a60a3-1118-45db-b903-5757fb793623",
+        "lk-a5852833-3e19-4d0c-a0b1-ef41055c94cb",
+        "lk-b62565af-c28c-4a48-b851-2e046f0a3d83",
+        "lk-b8f4f1dd-1473-4992-8a03-fc57f4b2ae97",
+        "lk-c25a0abb-bd45-4468-bd17-3a4f936ce93d",
+        "lk-c75d68a8-10fe-4a24-a585-b6a33eb1a7db",
+        "lk-cead0189-3e18-4ae5-ab52-d993d91b6655",
+        "lk-d2c9c337-58e2-459b-ae8b-0a12ba663a68",
+        "lk-dcdb6316-fba6-4206-8b72-2d640c025dd1",
+        "lk-e2a08d06-704a-489c-a69a-eaa2c50a73ce"
+      ],
+      "sourceSnapshot": [
+        {
+          "sourceId": "royal-decree-2007-12-27-gazette",
+          "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890"
+        },
+        {
+          "sourceId": "royal-decree-2007-12-27",
+          "sourceSha256": "f508aeb8c8683db04a46db78325f9caf20b9f72bf819d1c1b0432ece3521933b"
+        },
+        {
+          "sourceId": "social-security-act-1969",
+          "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882"
+        },
+        {
+          "sourceId": "recovery-code-art-54",
+          "sourceSha256": "17d7d6061461ab2afab51e06ca62679911ec45761eac405ee6385ee7b5981d5b"
+        }
+      ],
+      "items": [
+        {
+          "propositionId": "lk-808a60a3-1118-45db-b903-5757fb793623",
+          "inputSha256": "d5ba0bd72314c820d79d4de2a3e731b850187d47c2b73a0d4c7f2969719ace76",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/exceptions/0",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6",
+                "e7"
+              ],
+              "explanation": "The explanatory report accurately describes the historical policy shift but is not an operative legal provision. The retained later Act art. 30bis §3/2 and Recovery Code art. 54 §8 expressly establish stepped chain liability, so the historical abandonment cannot be carried forward. The later social withholding provision specifies 35% excluding VAT, debt cap, correct withholding on each payment and the certificate procedure for invoices at least EUR 7,143; a non-Belgian employer exception is expressly conditional. Art. 30bis §3 also extends joint liability to debts arising during performance. Historical and later rules must not be conflated.",
+              "proposedCorrection": "Retain a historical explanatory record only; bind operative statutory versions, separate social and tax rules, explicitly identify the superseding chain-liability rules and verify exceptions, amount base, procedure and current service.",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-95b9dd2baf6dec2ae331e522",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read retained original text passage; historical and successor provisions distinguished; remaining version chain bounded as recorded."
+            },
+            {
+              "passageId": "p-01fb4e9221323c1c0ea5c5c8",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read retained original text passage; historical and successor provisions distinguished; remaining version chain bounded as recorded."
+            },
+            {
+              "passageId": "p-2e81f493b150b2b7a3791242",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read retained original text passage; historical and successor provisions distinguished; remaining version chain bounded as recorded."
+            },
+            {
+              "passageId": "p-07a31f6a647d23be01194a45",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read retained original text passage; historical and successor provisions distinguished; remaining version chain bounded as recorded."
+            },
+            {
+              "passageId": "p-db38d9a6a5ee242177fc6071",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read retained original text passage; historical and successor provisions distinguished; remaining version chain bounded as recorded."
+            }
+          ],
+          "unreadSources": [
+            "Historical operative CIR/WIB 1992 and art. 30bis versions, full Recovery Code art. 55, exact amendment and application intervals, current statutory scope and service."
+          ],
+          "attestation": {
+            "propositionSha256": "d5ba0bd72314c820d79d4de2a3e731b850187d47c2b73a0d4c7f2969719ace76",
+            "policyVersion": "2.1.0",
+            "evidenceRead": false,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "dependencyDigests": {}
+        },
+        {
+          "propositionId": "lk-a5852833-3e19-4d0c-a0b1-ef41055c94cb",
+          "inputSha256": "bbb89cef20525728f4439ab17c324321690ec406914124fc84c4201af50c39e0",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/limitations",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5"
+              ],
+              "explanation": "Original bilingual text confirms spouse or one or more heirs or persons entitled in direct line continuing ceased activities, notification within fifteen days, notification treated as art. 3 registration application and deemed continued registration pending decision. Consolidated art. 6 expressly records repeal by KB 3 August 2012 art. 1 effective 1 September 2012. The record's historical scope is confined in limitations, not the action or structured temporal applicability. The notification and deeming effect are distinct.",
+              "proposedCorrection": "Bind the historical validity end and repeal passage in structured evidence; preserve exact actor, deadline and pending-decision condition, and exclude the rule from current operational use.",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-dcae1563bd84283be0609ac2",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read retained original text passage; historical and successor provisions distinguished; remaining version chain bounded as recorded."
+            },
+            {
+              "passageId": "p-f9936ac6c2a6ecebe4cc5d1d",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read retained original text passage; historical and successor provisions distinguished; remaining version chain bounded as recorded."
+            }
+          ],
+          "unreadSources": [
+            "Original commencement and intervening historical versions; original Gazette repeal instrument and visual bilingual source verification. Historical art. 3 application conditions."
+          ],
+          "attestation": {
+            "propositionSha256": "bbb89cef20525728f4439ab17c324321690ec406914124fc84c4201af50c39e0",
+            "policyVersion": "2.1.0",
+            "evidenceRead": false,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "dependencyDigests": {}
+        },
+        {
+          "propositionId": "lk-b62565af-c28c-4a48-b851-2e046f0a3d83",
+          "inputSha256": "da2878df2e3e295a6c4765cadb857c25f63bfb04267623c8a93d7a77c3a24b29",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/conditions/0",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6"
+              ],
+              "explanation": "The original operative §2 requires PC124, all gross-pay data through the penultimate elapsed quarter available via DmfA transmitted AND validated by RSZ or required direct PDOK declarations for an employer outside DmfA, and no more than EUR 70. The validation condition is absent from the proposition. Exactly EUR 70 satisfies the numerical condition. Consolidated decree §2 is removed (amendment marker 3); later Act art. 30bis §3/1 explicitly contains the substantive test including validation. The removed provision is not a current authority.",
+              "proposedCorrection": "Add the missing validation condition; preserve inclusive threshold; bind removed historical provision separately from successor statutory rule and verify exact repeal date.",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-1c4f02a717c577e3790389c5",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read retained original text passage; historical and successor provisions distinguished; remaining version chain bounded as recorded."
+            },
+            {
+              "passageId": "p-6f651bd6c8bdf5b4baa2fc55",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read retained original text passage; historical and successor provisions distinguished; remaining version chain bounded as recorded."
+            },
+            {
+              "passageId": "p-2e81f493b150b2b7a3791242",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read retained original text passage; historical and successor provisions distinguished; remaining version chain bounded as recorded."
+            },
+            {
+              "passageId": "p-07a31f6a647d23be01194a45",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read retained original text passage; historical and successor provisions distinguished; remaining version chain bounded as recorded."
+            }
+          ],
+          "unreadSources": [
+            "Original repeal act and consolidated amendment footnote 3 establishing date, subsequent versions of Act art. 30bis and applicable operational status."
+          ],
+          "attestation": {
+            "propositionSha256": "da2878df2e3e295a6c4765cadb857c25f63bfb04267623c8a93d7a77c3a24b29",
+            "policyVersion": "2.1.0",
+            "evidenceRead": false,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "dependencyDigests": {}
+        },
+        {
+          "propositionId": "lk-b8f4f1dd-1473-4992-8a03-fc57f4b2ae97",
+          "inputSha256": "4e72aed8981122bbe1b374d00b022e05ed633dc54c21fd58a6d18042411d945d",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6",
+                "e7"
+              ],
+              "explanation": "The original document list is explicitly subject to inadmissibility and comprises actor-specific requirements: proof of art. 2 §1 1°, incorporation act or coordinated statutes, names of all persons authorized to bind the legal entity, criminal-record documents for those persons and the entity, professional register copy for every applicant, employer registration and accident insurance, specified foreign applicant tax/social clearance, recognition proofs, and VAT attestation if no activated Belgian VAT number. The accessible-database exception requires counter confirmation. Missing documents are requested with a counter-set deadline. The abbreviated action is not a complete checklist. Consolidated art. 5 records repeal effective 1 September 2012.",
+              "proposedCorrection": "Separate the applicant-specific document duties, preserve inadmissibility and database confirmation, add missing requirements and link art. 5 §2; encode historical repeal and block current operational use.",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-af73a8d18ab29068a106cf27",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read retained original text passage; historical and successor provisions distinguished; remaining version chain bounded as recorded."
+            },
+            {
+              "passageId": "p-33c13974912b7010baa8df60",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read retained original text passage; historical and successor provisions distinguished; remaining version chain bounded as recorded."
+            },
+            {
+              "passageId": "p-6dbd796f4e58768db2d5db8b",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read retained original text passage; historical and successor provisions distinguished; remaining version chain bounded as recorded."
+            },
+            {
+              "passageId": "p-b04df1aafecf56af98f92134",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read retained original text passage; historical and successor provisions distinguished; remaining version chain bounded as recorded."
+            },
+            {
+              "passageId": "p-81f50f6e86ef4be7f3769694",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read retained original text passage; historical and successor provisions distinguished; remaining version chain bounded as recorded."
+            },
+            {
+              "passageId": "p-8eac12a61656e65e57edb4c5",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read retained original text passage; historical and successor provisions distinguished; remaining version chain bounded as recorded."
+            }
+          ],
+          "unreadSources": [
+            "Original commencement and intervening historical versions; original Gazette repeal instrument and visual bilingual source verification. Full art. 2 and §2 substitute declaration, historical applicability per applicant."
+          ],
+          "attestation": {
+            "propositionSha256": "4e72aed8981122bbe1b374d00b022e05ed633dc54c21fd58a6d18042411d945d",
+            "policyVersion": "2.1.0",
+            "evidenceRead": false,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "dependencyDigests": {}
+        },
+        {
+          "propositionId": "lk-c25a0abb-bd45-4468-bd17-3a4f936ce93d",
+          "inputSha256": "fd0c0ab2cf27c2ee29db9dcfd14d68cdc5991d7bbc76425802b963e06731f47b",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/limitations",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4"
+              ],
+              "explanation": "The original §3 confirms that the company, not its former sole trader, notifies the commission within fifteen days of its incorporation deed; the notice counts as a new art. 3 application, and old registration is deemed valid in the company's name until decision. The consolidated art. 6 records repeal effective 1 September 2012; original operative claims are historical and cannot be current registration obligations.",
+              "proposedCorrection": "Bind repeal and validity end, preserve exact actor and event triggering the deadline, distinguish application and deemed validity effects.",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-f551df350a6a89b7f3ed3d9a",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read retained original text passage; historical and successor provisions distinguished; remaining version chain bounded as recorded."
+            },
+            {
+              "passageId": "p-f9936ac6c2a6ecebe4cc5d1d",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read retained original text passage; historical and successor provisions distinguished; remaining version chain bounded as recorded."
+            }
+          ],
+          "unreadSources": [
+            "Original commencement and intervening historical versions; original Gazette repeal instrument and visual bilingual source verification. Historical art. 3 application conditions."
+          ],
+          "attestation": {
+            "propositionSha256": "fd0c0ab2cf27c2ee29db9dcfd14d68cdc5991d7bbc76425802b963e06731f47b",
+            "policyVersion": "2.1.0",
+            "evidenceRead": false,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "dependencyDigests": {}
+        },
+        {
+          "propositionId": "lk-c75d68a8-10fe-4a24-a585-b6a33eb1a7db",
+          "inputSha256": "14296e84e44dc99739aeb16f0d3ae6edb81bad2b67010c18494f8f41d97dfcc1",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/exceptions/0",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6",
+                "e7"
+              ],
+              "explanation": "Original §1 confirms declarations and inclusive EUR 2,500 threshold; its PC124 proviso for employers without contributions in the corresponding prior-year quarter substitutes paid art. 34bis advances for the preceding threshold. Consolidated decree §1 is removed under amendment marker 3. Later Act art. 30bis §3/1 contains the advance-payment derogation without repeating the prior-year-quarter qualification in the retained wording. Do not copy the historical qualifier into the successor rule; art. 34bis itself needs review.",
+              "proposedCorrection": "Preserve historical wording and separately bind successor provision and exact art. 34bis scope; verify repeal date and avoid automatic withholding status computation from this historical record.",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-8ab81a58ecbbef32588927c8",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read retained original text passage; historical and successor provisions distinguished; remaining version chain bounded as recorded."
+            },
+            {
+              "passageId": "p-08b87a9e9be09a817c70876d",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read retained original text passage; historical and successor provisions distinguished; remaining version chain bounded as recorded."
+            },
+            {
+              "passageId": "p-2e81f493b150b2b7a3791242",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read retained original text passage; historical and successor provisions distinguished; remaining version chain bounded as recorded."
+            },
+            {
+              "passageId": "p-07a31f6a647d23be01194a45",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read retained original text passage; historical and successor provisions distinguished; remaining version chain bounded as recorded."
+            }
+          ],
+          "unreadSources": [
+            "Original repeal act and amendment footnote 3; operative art. 34bis historical/current versions, later amendment chain and current official status."
+          ],
+          "attestation": {
+            "propositionSha256": "14296e84e44dc99739aeb16f0d3ae6edb81bad2b67010c18494f8f41d97dfcc1",
+            "policyVersion": "2.1.0",
+            "evidenceRead": false,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "dependencyDigests": {}
+        },
+        {
+          "propositionId": "lk-cead0189-3e18-4ae5-ab52-d993d91b6655",
+          "inputSha256": "53281e95383984d85ee7ccf84b55ffda54e6904f8de4425fff4ddebec01d1628",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6",
+                "e7"
+              ],
+              "explanation": "The report describes an intended future computerized process: complete application, two months extendable for specifically motivated reasons, removal hearing and one-month decision, short regularization period with one week merely an example. Operative art. 12 measures time from filing via the platform, with registered notice within initial period for extension and objective reasons; arts. 32–33 derogate during the transitional period. Consolidation explicitly repeals art. 12 and arts. 4 and 18 from 1 September 2012. Explanatory statements are not operative deadlines, and the proposed 2009 IT milestone is not proof of actual implementation.",
+              "proposedCorrection": "Retain as historical report only, separate registration and removal, cite operative procedure and transitional terms, distinguish projected start from actual event and bind repeal.",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-85bfd24048374c8d682b2f56",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read retained original text passage; historical and successor provisions distinguished; remaining version chain bounded as recorded."
+            },
+            {
+              "passageId": "p-e43ff4a625d220bc8c8acab7",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read retained original text passage; historical and successor provisions distinguished; remaining version chain bounded as recorded."
+            },
+            {
+              "passageId": "p-54d052ca5422b4329d96b204",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read retained original text passage; historical and successor provisions distinguished; remaining version chain bounded as recorded."
+            },
+            {
+              "passageId": "p-49959e7566ca8f49d9bbd226",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read retained original text passage; historical and successor provisions distinguished; remaining version chain bounded as recorded."
+            },
+            {
+              "passageId": "p-95b9dd2baf6dec2ae331e522",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read retained original text passage; historical and successor provisions distinguished; remaining version chain bounded as recorded."
+            },
+            {
+              "passageId": "p-f7fc5fdb7213aefb75d6d304",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read retained original text passage; historical and successor provisions distinguished; remaining version chain bounded as recorded."
+            },
+            {
+              "passageId": "p-630755c4783a8d3868fec2d9",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read retained original text passage; historical and successor provisions distinguished; remaining version chain bounded as recorded."
+            },
+            {
+              "passageId": "p-7c945e4f62eed0315ba621c9",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read retained original text passage; historical and successor provisions distinguished; remaining version chain bounded as recorded."
+            },
+            {
+              "passageId": "p-0a36e495a0a96c690df0e6ff",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read retained original text passage; historical and successor provisions distinguished; remaining version chain bounded as recorded."
+            },
+            {
+              "passageId": "p-209820b78b043e864cdc7609",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read retained original text passage; historical and successor provisions distinguished; remaining version chain bounded as recorded."
+            },
+            {
+              "passageId": "p-4ec1b005ec0dc766170b4a1c",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read retained original text passage; historical and successor provisions distinguished; remaining version chain bounded as recorded."
+            }
+          ],
+          "unreadSources": [
+            "Original commencement and intervening historical versions; original Gazette repeal instrument and visual bilingual source verification. Operative removal articles and actual platform activation date."
+          ],
+          "attestation": {
+            "propositionSha256": "53281e95383984d85ee7ccf84b55ffda54e6904f8de4425fff4ddebec01d1628",
+            "policyVersion": "2.1.0",
+            "evidenceRead": false,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "dependencyDigests": {}
+        },
+        {
+          "propositionId": "lk-d2c9c337-58e2-459b-ae8b-0a12ba663a68",
+          "inputSha256": "8490802e81dcba553c7d3fbae7c3361875f68c8f37d23b3b4a908a870a065df1",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MAJOR",
+              "path": "/timing/0",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4"
+              ],
+              "explanation": "Original and consolidated arts. 32–33 retain the exact event-dependent transition, direct filing through the last day of the quarter of platform activation and the two-month period starting at receipt. Art. 12 is expressly repealed from 1 September 2012. The transitional provisions are still printed in the consolidation; do not mark them formally repealed on the basis of repeal of art. 12. Actual platform activation and resulting precise last applicable day have not been independently established.",
+              "proposedCorrection": "Represent historical transition with event-dependent validity rather than an invented calendar date or formal repeal; separately verify actual platform activation and former art. 3.",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-630755c4783a8d3868fec2d9",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read retained original text passage; historical and successor provisions distinguished; remaining version chain bounded as recorded."
+            },
+            {
+              "passageId": "p-7c945e4f62eed0315ba621c9",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read retained original text passage; historical and successor provisions distinguished; remaining version chain bounded as recorded."
+            },
+            {
+              "passageId": "p-51f7cd8e1176127c7ea6cd78",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read retained original text passage; historical and successor provisions distinguished; remaining version chain bounded as recorded."
+            },
+            {
+              "passageId": "p-67125bb44052a12942a457f1",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read retained original text passage; historical and successor provisions distinguished; remaining version chain bounded as recorded."
+            },
+            {
+              "passageId": "p-0a36e495a0a96c690df0e6ff",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read retained original text passage; historical and successor provisions distinguished; remaining version chain bounded as recorded."
+            }
+          ],
+          "unreadSources": [
+            "Actual platform activation evidence, historical and later art. 3 versions, original commencement and intervening provisions."
+          ],
+          "attestation": {
+            "propositionSha256": "8490802e81dcba553c7d3fbae7c3361875f68c8f37d23b3b4a908a870a065df1",
+            "policyVersion": "2.1.0",
+            "evidenceRead": false,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "dependencyDigests": {}
+        },
+        {
+          "propositionId": "lk-dcdb6316-fba6-4206-8b72-2d640c025dd1",
+          "inputSha256": "7fafcb9efd4ad381f379f45efe7c5ca0684746bd0cdce6f42c0489c7e5899e79",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/limitations",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5"
+              ],
+              "explanation": "Original §1 confirms two months from submission through enterprise counter via central platform and one-month extension on duly motivated registered notice within initial deadline; noncompliance with art. 2 and failure to respond under art. 10 §2 are rejection grounds. Transitional art. 33 substitutes receipt date for direct filings under art. 32. Consolidated art. 12 expressly records repeal effective 1 September 2012. Historical timing and operative exception need binding outside prose limitations.",
+              "proposedCorrection": "Bind historical validity and repeal, keep different start events separate and verify referenced art. 2 and art. 10 §2; do not expose as current registration service deadline.",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-f7fc5fdb7213aefb75d6d304",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read retained original text passage; historical and successor provisions distinguished; remaining version chain bounded as recorded."
+            },
+            {
+              "passageId": "p-0a36e495a0a96c690df0e6ff",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read retained original text passage; historical and successor provisions distinguished; remaining version chain bounded as recorded."
+            },
+            {
+              "passageId": "p-630755c4783a8d3868fec2d9",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read retained original text passage; historical and successor provisions distinguished; remaining version chain bounded as recorded."
+            },
+            {
+              "passageId": "p-7c945e4f62eed0315ba621c9",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read retained original text passage; historical and successor provisions distinguished; remaining version chain bounded as recorded."
+            }
+          ],
+          "unreadSources": [
+            "Original commencement and intervening historical versions; original Gazette repeal instrument and visual bilingual source verification. Historical art. 2 and art. 10 §2 and platform activation evidence."
+          ],
+          "attestation": {
+            "propositionSha256": "7fafcb9efd4ad381f379f45efe7c5ca0684746bd0cdce6f42c0489c7e5899e79",
+            "policyVersion": "2.1.0",
+            "evidenceRead": false,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "dependencyDigests": {}
+        },
+        {
+          "propositionId": "lk-e2a08d06-704a-489c-a69a-eaa2c50a73ce",
+          "inputSha256": "a5b205964fd20a54851cceb21140e76450c4261831dd4e2d7c9037ff6e5d79a3",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MAJOR",
+              "path": "/quantities/0",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6",
+                "e7",
+                "e8",
+                "e9"
+              ],
+              "explanation": "The report says PDOK debts count from EUR 70, while original operative art. 26 §2 and later Act art. 30bis §3/1 explicitly permit no more than EUR 70; exactly EUR 70 is within the non-debtor threshold. It also omits the operative PDOK gross-wage declaration and validation requirements. The report's third-worker explanation is not reproduced in the operative art. 26 §1; art. 34bis must determine scope. Later Act §3/1 advance-payment derogation does not repeat the prior-year-quarter qualification in the retained wording. Consolidated art. 26 §§1–2 are removed; explanatory text is non-operative.",
+              "proposedCorrection": "Retain report as historical context, resolve threshold ambiguity in favor of exact operative text, separate RSZ and fund tests, bind successor statutory versions and verify art. 34bis instead of promoting explanatory wording.",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-8587f78c7a21df03d57c618d",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read retained original text passage; historical and successor provisions distinguished; remaining version chain bounded as recorded."
+            },
+            {
+              "passageId": "p-01fb4e9221323c1c0ea5c5c8",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read retained original text passage; historical and successor provisions distinguished; remaining version chain bounded as recorded."
+            },
+            {
+              "passageId": "p-8ab81a58ecbbef32588927c8",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read retained original text passage; historical and successor provisions distinguished; remaining version chain bounded as recorded."
+            },
+            {
+              "passageId": "p-1c4f02a717c577e3790389c5",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read retained original text passage; historical and successor provisions distinguished; remaining version chain bounded as recorded."
+            },
+            {
+              "passageId": "p-08b87a9e9be09a817c70876d",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read retained original text passage; historical and successor provisions distinguished; remaining version chain bounded as recorded."
+            },
+            {
+              "passageId": "p-6f651bd6c8bdf5b4baa2fc55",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read retained original text passage; historical and successor provisions distinguished; remaining version chain bounded as recorded."
+            },
+            {
+              "passageId": "p-2e81f493b150b2b7a3791242",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read retained original text passage; historical and successor provisions distinguished; remaining version chain bounded as recorded."
+            },
+            {
+              "passageId": "p-07a31f6a647d23be01194a45",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Read retained original text passage; historical and successor provisions distinguished; remaining version chain bounded as recorded."
+            }
+          ],
+          "unreadSources": [
+            "Full art. 34bis historical/current versions, repeal amendment footnote and original act, temporal chain and current official status; independent overlap check with operative records."
+          ],
+          "attestation": {
+            "propositionSha256": "a5b205964fd20a54851cceb21140e76450c4261831dd4e2d7c9037ff6e5d79a3",
+            "policyVersion": "2.1.0",
+            "evidenceRead": false,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "dependencyDigests": {}
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at 15ebeaf0f404ecfa44ec98e378bd26bc59c36f16",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 10.5
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at 15ebeaf0f404ecfa44ec98e378bd26bc59c36f16",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 4.3
+        }
+      ],
+      "notes": "Independent LR7-C reassessment of fifth exclusive package allocated through shared prepared pool. Seven known-review-exposure members; no blindness or legal approval attestation. Prepared evidence reused with targeted repeal and successor-law passages. No PASS asserted."
+    },
+    "assessments": [
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-808a60a3-1118-45db-b903-5757fb793623",
+        "propositionDigest": "d5ba0bd72314c820d79d4de2a3e731b850187d47c2b73a0d4c7f2969719ace76",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "royal-decree-2007-12-27-gazette": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+          "royal-decree-2007-12-27": "f508aeb8c8683db04a46db78325f9caf20b9f72bf819d1c1b0432ece3521933b",
+          "social-security-act-1969": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+          "recovery-code-art-54": "17d7d6061461ab2afab51e06ca62679911ec45761eac405ee6385ee7b5981d5b"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-21",
+        "reviewerSession": "chatgpt-20261220-1723-lr7c-c8e2",
+        "resultReference": "docs/legal-knowledge/review/results/lp-827894af6a1f5c805ce527d6-INITIAL_REVIEW-chatgpt-20261220-1723-lr7c-c8e2.json",
+        "resultSha256": "0875ba7f8504da607b696c3118beadb5cb805888e2af8cc0ce4643474aebe9e1",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "The explanatory report accurately describes the historical policy shift but is not an operative legal provision. The retained later Act art. 30bis §3/2 and Recovery Code art. 54 §8 expressly establish stepped chain liability, so the historical abandonment cannot be carried forward. The later social withholding provision specifies 35% excluding VAT, debt cap, correct withholding on each payment and the certificate procedure for invoices at least EUR 7,143; a non-Belgian employer exception is expressly conditional. Art. 30bis §3 also extends joint liability to debts arising during performance. Historical and later rules must not be conflated.",
+            "reviewedScope": "2007 Report to King invoice withholding and chain liability",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "p-2e81f493b150b2b7a3791242",
+              "p-07a31f6a647d23be01194a45",
+              "p-db38d9a6a5ee242177fc6071"
+            ],
+            "missingSources": [
+              "Historical operative CIR/WIB 1992 and art. 30bis versions, full Recovery Code art. 55, exact amendment and application intervals, current statutory scope and service."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Operative passages establish bounded findings, but material historical cross-references, commencement or amendment chain remain unresolved.",
+            "reviewedScope": "2007 Report to King invoice withholding and chain liability",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "p-2e81f493b150b2b7a3791242",
+              "p-07a31f6a647d23be01194a45",
+              "p-db38d9a6a5ee242177fc6071"
+            ],
+            "missingSources": [
+              "Historical operative CIR/WIB 1992 and art. 30bis versions, full Recovery Code art. 55, exact amendment and application intervals, current statutory scope and service."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Inspected exact retained evidence and specified context passages; no complete amendment and source verification asserted.",
+            "reviewedScope": "2007 Report to King invoice withholding and chain liability",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "p-2e81f493b150b2b7a3791242",
+              "p-07a31f6a647d23be01194a45",
+              "p-db38d9a6a5ee242177fc6071"
+            ],
+            "missingSources": [
+              "Historical operative CIR/WIB 1992 and art. 30bis versions, full Recovery Code art. 55, exact amendment and application intervals, current statutory scope and service."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Historical wording, repeal or successor-law facts identified, but exact validity intervals and full legal-force verification remain incomplete.",
+            "reviewedScope": "2007 Report to King invoice withholding and chain liability",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "p-2e81f493b150b2b7a3791242",
+              "p-07a31f6a647d23be01194a45",
+              "p-db38d9a6a5ee242177fc6071"
+            ],
+            "missingSources": [
+              "Historical operative CIR/WIB 1992 and art. 30bis versions, full Recovery Code art. 55, exact amendment and application intervals, current statutory scope and service."
+            ]
+          },
+          "applicability": {
+            "value": "UNKNOWN",
+            "rationale": "No complete current scenario, actor and temporal applicability assessment; do not treat as executable compliance rule.",
+            "reviewedScope": "2007 Report to King invoice withholding and chain liability",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "p-2e81f493b150b2b7a3791242",
+              "p-07a31f6a647d23be01194a45",
+              "p-db38d9a6a5ee242177fc6071"
+            ],
+            "missingSources": [
+              "Historical operative CIR/WIB 1992 and art. 30bis versions, full Recovery Code art. 55, exact amendment and application intervals, current statutory scope and service."
+            ]
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Distinct social and tax withholding, direct and chain liability, and contract/payment triggers.",
+            "reviewedScope": "2007 Report to King invoice withholding and chain liability",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "p-2e81f493b150b2b7a3791242",
+              "p-07a31f6a647d23be01194a45",
+              "p-db38d9a6a5ee242177fc6071"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No exhaustive semantic comparison with other current records; no uniqueness attestation.",
+            "reviewedScope": "2007 Report to King invoice withholding and chain liability",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "p-2e81f493b150b2b7a3791242",
+              "p-07a31f6a647d23be01194a45",
+              "p-db38d9a6a5ee242177fc6071"
+            ],
+            "missingSources": [
+              "Corpus-wide semantic equivalence and overlap analysis."
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Retain a historical explanatory record only; bind operative statutory versions, separate social and tax rules, explicitly identify the superseding chain-liability rules and verify exceptions, amount base, procedure and current service.",
+            "reviewedScope": "2007 Report to King invoice withholding and chain liability",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "p-2e81f493b150b2b7a3791242",
+              "p-07a31f6a647d23be01194a45",
+              "p-db38d9a6a5ee242177fc6071"
+            ],
+            "missingSources": [
+              "Historical operative CIR/WIB 1992 and art. 30bis versions, full Recovery Code art. 55, exact amendment and application intervals, current statutory scope and service."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Historical context for modern invoice withholding; current workflow must use operative successor rules.",
+            "reviewedScope": "2007 Report to King invoice withholding and chain liability",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "p-2e81f493b150b2b7a3791242",
+              "p-07a31f6a647d23be01194a45",
+              "p-db38d9a6a5ee242177fc6071"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "OUTDATED_LEGISLATION"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-a5852833-3e19-4d0c-a0b1-ef41055c94cb",
+        "propositionDigest": "bbb89cef20525728f4439ab17c324321690ec406914124fc84c4201af50c39e0",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "royal-decree-2007-12-27-gazette": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+          "royal-decree-2007-12-27": "f508aeb8c8683db04a46db78325f9caf20b9f72bf819d1c1b0432ece3521933b",
+          "social-security-act-1969": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+          "recovery-code-art-54": "17d7d6061461ab2afab51e06ca62679911ec45761eac405ee6385ee7b5981d5b"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-21",
+        "reviewerSession": "chatgpt-20261220-1723-lr7c-c8e2",
+        "resultReference": "docs/legal-knowledge/review/results/lp-827894af6a1f5c805ce527d6-INITIAL_REVIEW-chatgpt-20261220-1723-lr7c-c8e2.json",
+        "resultSha256": "0875ba7f8504da607b696c3118beadb5cb805888e2af8cc0ce4643474aebe9e1",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "Original bilingual text confirms spouse or one or more heirs or persons entitled in direct line continuing ceased activities, notification within fifteen days, notification treated as art. 3 registration application and deemed continued registration pending decision. Consolidated art. 6 expressly records repeal by KB 3 August 2012 art. 1 effective 1 September 2012. The record's historical scope is confined in limitations, not the action or structured temporal applicability. The notification and deeming effect are distinct.",
+            "reviewedScope": "2007 decree art. 6 §2 succession of registered contractor",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "p-f9936ac6c2a6ecebe4cc5d1d"
+            ],
+            "missingSources": [
+              "Original commencement and intervening historical versions; original Gazette repeal instrument and visual bilingual source verification. Historical art. 3 application conditions."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Operative passages establish bounded findings, but material historical cross-references, commencement or amendment chain remain unresolved.",
+            "reviewedScope": "2007 decree art. 6 §2 succession of registered contractor",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "p-f9936ac6c2a6ecebe4cc5d1d"
+            ],
+            "missingSources": [
+              "Original commencement and intervening historical versions; original Gazette repeal instrument and visual bilingual source verification. Historical art. 3 application conditions."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Inspected exact retained evidence and specified context passages; no complete amendment and source verification asserted.",
+            "reviewedScope": "2007 decree art. 6 §2 succession of registered contractor",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "p-f9936ac6c2a6ecebe4cc5d1d"
+            ],
+            "missingSources": [
+              "Original commencement and intervening historical versions; original Gazette repeal instrument and visual bilingual source verification. Historical art. 3 application conditions."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Historical wording, repeal or successor-law facts identified, but exact validity intervals and full legal-force verification remain incomplete.",
+            "reviewedScope": "2007 decree art. 6 §2 succession of registered contractor",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "p-f9936ac6c2a6ecebe4cc5d1d"
+            ],
+            "missingSources": [
+              "Original commencement and intervening historical versions; original Gazette repeal instrument and visual bilingual source verification. Historical art. 3 application conditions."
+            ]
+          },
+          "applicability": {
+            "value": "UNKNOWN",
+            "rationale": "No complete current scenario, actor and temporal applicability assessment; do not treat as executable compliance rule.",
+            "reviewedScope": "2007 decree art. 6 §2 succession of registered contractor",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "p-f9936ac6c2a6ecebe4cc5d1d"
+            ],
+            "missingSources": [
+              "Original commencement and intervening historical versions; original Gazette repeal instrument and visual bilingual source verification. Historical art. 3 application conditions."
+            ]
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Notification duty and temporary legal effect are distinct.",
+            "reviewedScope": "2007 decree art. 6 §2 succession of registered contractor",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "p-f9936ac6c2a6ecebe4cc5d1d"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No exhaustive semantic comparison with other current records; no uniqueness attestation.",
+            "reviewedScope": "2007 decree art. 6 §2 succession of registered contractor",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "p-f9936ac6c2a6ecebe4cc5d1d"
+            ],
+            "missingSources": [
+              "Corpus-wide semantic equivalence and overlap analysis."
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Bind the historical validity end and repeal passage in structured evidence; preserve exact actor, deadline and pending-decision condition, and exclude the rule from current operational use.",
+            "reviewedScope": "2007 decree art. 6 §2 succession of registered contractor",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "p-f9936ac6c2a6ecebe4cc5d1d"
+            ],
+            "missingSources": [
+              "Original commencement and intervening historical versions; original Gazette repeal instrument and visual bilingual source verification. Historical art. 3 application conditions."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Historical only; not a current registration obligation.",
+            "reviewedScope": "2007 decree art. 6 §2 succession of registered contractor",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "p-f9936ac6c2a6ecebe4cc5d1d"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "OUTDATED_LEGISLATION"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-b62565af-c28c-4a48-b851-2e046f0a3d83",
+        "propositionDigest": "da2878df2e3e295a6c4765cadb857c25f63bfb04267623c8a93d7a77c3a24b29",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "royal-decree-2007-12-27-gazette": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+          "royal-decree-2007-12-27": "f508aeb8c8683db04a46db78325f9caf20b9f72bf819d1c1b0432ece3521933b",
+          "social-security-act-1969": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+          "recovery-code-art-54": "17d7d6061461ab2afab51e06ca62679911ec45761eac405ee6385ee7b5981d5b"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-21",
+        "reviewerSession": "chatgpt-20261220-1723-lr7c-c8e2",
+        "resultReference": "docs/legal-knowledge/review/results/lp-827894af6a1f5c805ce527d6-INITIAL_REVIEW-chatgpt-20261220-1723-lr7c-c8e2.json",
+        "resultSha256": "0875ba7f8504da607b696c3118beadb5cb805888e2af8cc0ce4643474aebe9e1",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "The original operative §2 requires PC124, all gross-pay data through the penultimate elapsed quarter available via DmfA transmitted AND validated by RSZ or required direct PDOK declarations for an employer outside DmfA, and no more than EUR 70. The validation condition is absent from the proposition. Exactly EUR 70 satisfies the numerical condition. Consolidated decree §2 is removed (amendment marker 3); later Act art. 30bis §3/1 explicitly contains the substantive test including validation. The removed provision is not a current authority.",
+            "reviewedScope": "2007 decree art. 26 §2 PC124 fund debtor test",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "p-6f651bd6c8bdf5b4baa2fc55",
+              "p-2e81f493b150b2b7a3791242",
+              "p-07a31f6a647d23be01194a45"
+            ],
+            "missingSources": [
+              "Original repeal act and consolidated amendment footnote 3 establishing date, subsequent versions of Act art. 30bis and applicable operational status."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Operative passages establish bounded findings, but material historical cross-references, commencement or amendment chain remain unresolved.",
+            "reviewedScope": "2007 decree art. 26 §2 PC124 fund debtor test",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "p-6f651bd6c8bdf5b4baa2fc55",
+              "p-2e81f493b150b2b7a3791242",
+              "p-07a31f6a647d23be01194a45"
+            ],
+            "missingSources": [
+              "Original repeal act and consolidated amendment footnote 3 establishing date, subsequent versions of Act art. 30bis and applicable operational status."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Inspected exact retained evidence and specified context passages; no complete amendment and source verification asserted.",
+            "reviewedScope": "2007 decree art. 26 §2 PC124 fund debtor test",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "p-6f651bd6c8bdf5b4baa2fc55",
+              "p-2e81f493b150b2b7a3791242",
+              "p-07a31f6a647d23be01194a45"
+            ],
+            "missingSources": [
+              "Original repeal act and consolidated amendment footnote 3 establishing date, subsequent versions of Act art. 30bis and applicable operational status."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Historical wording, repeal or successor-law facts identified, but exact validity intervals and full legal-force verification remain incomplete.",
+            "reviewedScope": "2007 decree art. 26 §2 PC124 fund debtor test",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "p-6f651bd6c8bdf5b4baa2fc55",
+              "p-2e81f493b150b2b7a3791242",
+              "p-07a31f6a647d23be01194a45"
+            ],
+            "missingSources": [
+              "Original repeal act and consolidated amendment footnote 3 establishing date, subsequent versions of Act art. 30bis and applicable operational status."
+            ]
+          },
+          "applicability": {
+            "value": "UNKNOWN",
+            "rationale": "No complete current scenario, actor and temporal applicability assessment; do not treat as executable compliance rule.",
+            "reviewedScope": "2007 decree art. 26 §2 PC124 fund debtor test",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "p-6f651bd6c8bdf5b4baa2fc55",
+              "p-2e81f493b150b2b7a3791242",
+              "p-07a31f6a647d23be01194a45"
+            ],
+            "missingSources": [
+              "Original repeal act and consolidated amendment footnote 3 establishing date, subsequent versions of Act art. 30bis and applicable operational status."
+            ]
+          },
+          "atomicity": {
+            "value": "ATOMIC",
+            "rationale": "One deemed non-debtor test with cumulative conditions.",
+            "reviewedScope": "2007 decree art. 26 §2 PC124 fund debtor test",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "p-6f651bd6c8bdf5b4baa2fc55",
+              "p-2e81f493b150b2b7a3791242",
+              "p-07a31f6a647d23be01194a45"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No exhaustive semantic comparison with other current records; no uniqueness attestation.",
+            "reviewedScope": "2007 decree art. 26 §2 PC124 fund debtor test",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "p-6f651bd6c8bdf5b4baa2fc55",
+              "p-2e81f493b150b2b7a3791242",
+              "p-07a31f6a647d23be01194a45"
+            ],
+            "missingSources": [
+              "Corpus-wide semantic equivalence and overlap analysis."
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Add the missing validation condition; preserve inclusive threshold; bind removed historical provision separately from successor statutory rule and verify exact repeal date.",
+            "reviewedScope": "2007 decree art. 26 §2 PC124 fund debtor test",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "p-6f651bd6c8bdf5b4baa2fc55",
+              "p-2e81f493b150b2b7a3791242",
+              "p-07a31f6a647d23be01194a45"
+            ],
+            "missingSources": [
+              "Original repeal act and consolidated amendment footnote 3 establishing date, subsequent versions of Act art. 30bis and applicable operational status."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Historical antecedent of a relevant current debt-status check, not authority to recompute status from incomplete data.",
+            "reviewedScope": "2007 decree art. 26 §2 PC124 fund debtor test",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "p-6f651bd6c8bdf5b4baa2fc55",
+              "p-2e81f493b150b2b7a3791242",
+              "p-07a31f6a647d23be01194a45"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "OUTDATED_LEGISLATION"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-b8f4f1dd-1473-4992-8a03-fc57f4b2ae97",
+        "propositionDigest": "4e72aed8981122bbe1b374d00b022e05ed633dc54c21fd58a6d18042411d945d",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "royal-decree-2007-12-27-gazette": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+          "royal-decree-2007-12-27": "f508aeb8c8683db04a46db78325f9caf20b9f72bf819d1c1b0432ece3521933b",
+          "social-security-act-1969": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+          "recovery-code-art-54": "17d7d6061461ab2afab51e06ca62679911ec45761eac405ee6385ee7b5981d5b"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-21",
+        "reviewerSession": "chatgpt-20261220-1723-lr7c-c8e2",
+        "resultReference": "docs/legal-knowledge/review/results/lp-827894af6a1f5c805ce527d6-INITIAL_REVIEW-chatgpt-20261220-1723-lr7c-c8e2.json",
+        "resultSha256": "0875ba7f8504da607b696c3118beadb5cb805888e2af8cc0ce4643474aebe9e1",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "The original document list is explicitly subject to inadmissibility and comprises actor-specific requirements: proof of art. 2 §1 1°, incorporation act or coordinated statutes, names of all persons authorized to bind the legal entity, criminal-record documents for those persons and the entity, professional register copy for every applicant, employer registration and accident insurance, specified foreign applicant tax/social clearance, recognition proofs, and VAT attestation if no activated Belgian VAT number. The accessible-database exception requires counter confirmation. Missing documents are requested with a counter-set deadline. The abbreviated action is not a complete checklist. Consolidated art. 5 records repeal effective 1 September 2012.",
+            "reviewedScope": "2007 decree art. 5 §1 contractor registration documents",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "p-81f50f6e86ef4be7f3769694",
+              "p-8eac12a61656e65e57edb4c5"
+            ],
+            "missingSources": [
+              "Original commencement and intervening historical versions; original Gazette repeal instrument and visual bilingual source verification. Full art. 2 and §2 substitute declaration, historical applicability per applicant."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Operative passages establish bounded findings, but material historical cross-references, commencement or amendment chain remain unresolved.",
+            "reviewedScope": "2007 decree art. 5 §1 contractor registration documents",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "p-81f50f6e86ef4be7f3769694",
+              "p-8eac12a61656e65e57edb4c5"
+            ],
+            "missingSources": [
+              "Original commencement and intervening historical versions; original Gazette repeal instrument and visual bilingual source verification. Full art. 2 and §2 substitute declaration, historical applicability per applicant."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Inspected exact retained evidence and specified context passages; no complete amendment and source verification asserted.",
+            "reviewedScope": "2007 decree art. 5 §1 contractor registration documents",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "p-81f50f6e86ef4be7f3769694",
+              "p-8eac12a61656e65e57edb4c5"
+            ],
+            "missingSources": [
+              "Original commencement and intervening historical versions; original Gazette repeal instrument and visual bilingual source verification. Full art. 2 and §2 substitute declaration, historical applicability per applicant."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Historical wording, repeal or successor-law facts identified, but exact validity intervals and full legal-force verification remain incomplete.",
+            "reviewedScope": "2007 decree art. 5 §1 contractor registration documents",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "p-81f50f6e86ef4be7f3769694",
+              "p-8eac12a61656e65e57edb4c5"
+            ],
+            "missingSources": [
+              "Original commencement and intervening historical versions; original Gazette repeal instrument and visual bilingual source verification. Full art. 2 and §2 substitute declaration, historical applicability per applicant."
+            ]
+          },
+          "applicability": {
+            "value": "UNKNOWN",
+            "rationale": "No complete current scenario, actor and temporal applicability assessment; do not treat as executable compliance rule.",
+            "reviewedScope": "2007 decree art. 5 §1 contractor registration documents",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "p-81f50f6e86ef4be7f3769694",
+              "p-8eac12a61656e65e57edb4c5"
+            ],
+            "missingSources": [
+              "Original commencement and intervening historical versions; original Gazette repeal instrument and visual bilingual source verification. Full art. 2 and §2 substitute declaration, historical applicability per applicant."
+            ]
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Multiple actor-specific document obligations and procedural exception.",
+            "reviewedScope": "2007 decree art. 5 §1 contractor registration documents",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "p-81f50f6e86ef4be7f3769694",
+              "p-8eac12a61656e65e57edb4c5"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No exhaustive semantic comparison with other current records; no uniqueness attestation.",
+            "reviewedScope": "2007 decree art. 5 §1 contractor registration documents",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "p-81f50f6e86ef4be7f3769694",
+              "p-8eac12a61656e65e57edb4c5"
+            ],
+            "missingSources": [
+              "Corpus-wide semantic equivalence and overlap analysis."
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Separate the applicant-specific document duties, preserve inadmissibility and database confirmation, add missing requirements and link art. 5 §2; encode historical repeal and block current operational use.",
+            "reviewedScope": "2007 decree art. 5 §1 contractor registration documents",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "p-81f50f6e86ef4be7f3769694",
+              "p-8eac12a61656e65e57edb4c5"
+            ],
+            "missingSources": [
+              "Original commencement and intervening historical versions; original Gazette repeal instrument and visual bilingual source verification. Full art. 2 and §2 substitute declaration, historical applicability per applicant."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Historical only; no modern construction-company onboarding checklist should derive from this provision.",
+            "reviewedScope": "2007 decree art. 5 §1 contractor registration documents",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "p-81f50f6e86ef4be7f3769694",
+              "p-8eac12a61656e65e57edb4c5"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "OUTDATED_LEGISLATION"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-c25a0abb-bd45-4468-bd17-3a4f936ce93d",
+        "propositionDigest": "fd0c0ab2cf27c2ee29db9dcfd14d68cdc5991d7bbc76425802b963e06731f47b",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "royal-decree-2007-12-27-gazette": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+          "royal-decree-2007-12-27": "f508aeb8c8683db04a46db78325f9caf20b9f72bf819d1c1b0432ece3521933b",
+          "social-security-act-1969": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+          "recovery-code-art-54": "17d7d6061461ab2afab51e06ca62679911ec45761eac405ee6385ee7b5981d5b"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-21",
+        "reviewerSession": "chatgpt-20261220-1723-lr7c-c8e2",
+        "resultReference": "docs/legal-knowledge/review/results/lp-827894af6a1f5c805ce527d6-INITIAL_REVIEW-chatgpt-20261220-1723-lr7c-c8e2.json",
+        "resultSha256": "0875ba7f8504da607b696c3118beadb5cb805888e2af8cc0ce4643474aebe9e1",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "The original §3 confirms that the company, not its former sole trader, notifies the commission within fifteen days of its incorporation deed; the notice counts as a new art. 3 application, and old registration is deemed valid in the company's name until decision. The consolidated art. 6 records repeal effective 1 September 2012; original operative claims are historical and cannot be current registration obligations.",
+            "reviewedScope": "2007 decree art. 6 §3 conversion into sole-partner company",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-f9936ac6c2a6ecebe4cc5d1d"
+            ],
+            "missingSources": [
+              "Original commencement and intervening historical versions; original Gazette repeal instrument and visual bilingual source verification. Historical art. 3 application conditions."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Operative passages establish bounded findings, but material historical cross-references, commencement or amendment chain remain unresolved.",
+            "reviewedScope": "2007 decree art. 6 §3 conversion into sole-partner company",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-f9936ac6c2a6ecebe4cc5d1d"
+            ],
+            "missingSources": [
+              "Original commencement and intervening historical versions; original Gazette repeal instrument and visual bilingual source verification. Historical art. 3 application conditions."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Inspected exact retained evidence and specified context passages; no complete amendment and source verification asserted.",
+            "reviewedScope": "2007 decree art. 6 §3 conversion into sole-partner company",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-f9936ac6c2a6ecebe4cc5d1d"
+            ],
+            "missingSources": [
+              "Original commencement and intervening historical versions; original Gazette repeal instrument and visual bilingual source verification. Historical art. 3 application conditions."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Historical wording, repeal or successor-law facts identified, but exact validity intervals and full legal-force verification remain incomplete.",
+            "reviewedScope": "2007 decree art. 6 §3 conversion into sole-partner company",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-f9936ac6c2a6ecebe4cc5d1d"
+            ],
+            "missingSources": [
+              "Original commencement and intervening historical versions; original Gazette repeal instrument and visual bilingual source verification. Historical art. 3 application conditions."
+            ]
+          },
+          "applicability": {
+            "value": "UNKNOWN",
+            "rationale": "No complete current scenario, actor and temporal applicability assessment; do not treat as executable compliance rule.",
+            "reviewedScope": "2007 decree art. 6 §3 conversion into sole-partner company",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-f9936ac6c2a6ecebe4cc5d1d"
+            ],
+            "missingSources": [
+              "Original commencement and intervening historical versions; original Gazette repeal instrument and visual bilingual source verification. Historical art. 3 application conditions."
+            ]
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Notification duty and deeming effects are distinct.",
+            "reviewedScope": "2007 decree art. 6 §3 conversion into sole-partner company",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-f9936ac6c2a6ecebe4cc5d1d"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No exhaustive semantic comparison with other current records; no uniqueness attestation.",
+            "reviewedScope": "2007 decree art. 6 §3 conversion into sole-partner company",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-f9936ac6c2a6ecebe4cc5d1d"
+            ],
+            "missingSources": [
+              "Corpus-wide semantic equivalence and overlap analysis."
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Bind repeal and validity end, preserve exact actor and event triggering the deadline, distinguish application and deemed validity effects.",
+            "reviewedScope": "2007 decree art. 6 §3 conversion into sole-partner company",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-f9936ac6c2a6ecebe4cc5d1d"
+            ],
+            "missingSources": [
+              "Original commencement and intervening historical versions; original Gazette repeal instrument and visual bilingual source verification. Historical art. 3 application conditions."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Historical only; not a current company conversion checklist.",
+            "reviewedScope": "2007 decree art. 6 §3 conversion into sole-partner company",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-f9936ac6c2a6ecebe4cc5d1d"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "OUTDATED_LEGISLATION"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-c75d68a8-10fe-4a24-a585-b6a33eb1a7db",
+        "propositionDigest": "14296e84e44dc99739aeb16f0d3ae6edb81bad2b67010c18494f8f41d97dfcc1",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "royal-decree-2007-12-27-gazette": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+          "royal-decree-2007-12-27": "f508aeb8c8683db04a46db78325f9caf20b9f72bf819d1c1b0432ece3521933b",
+          "social-security-act-1969": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+          "recovery-code-art-54": "17d7d6061461ab2afab51e06ca62679911ec45761eac405ee6385ee7b5981d5b"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-21",
+        "reviewerSession": "chatgpt-20261220-1723-lr7c-c8e2",
+        "resultReference": "docs/legal-knowledge/review/results/lp-827894af6a1f5c805ce527d6-INITIAL_REVIEW-chatgpt-20261220-1723-lr7c-c8e2.json",
+        "resultSha256": "0875ba7f8504da607b696c3118beadb5cb805888e2af8cc0ce4643474aebe9e1",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "Original §1 confirms declarations and inclusive EUR 2,500 threshold; its PC124 proviso for employers without contributions in the corresponding prior-year quarter substitutes paid art. 34bis advances for the preceding threshold. Consolidated decree §1 is removed under amendment marker 3. Later Act art. 30bis §3/1 contains the advance-payment derogation without repeating the prior-year-quarter qualification in the retained wording. Do not copy the historical qualifier into the successor rule; art. 34bis itself needs review.",
+            "reviewedScope": "2007 decree art. 26 §1 RSZ non-debtor test",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "p-08b87a9e9be09a817c70876d",
+              "p-2e81f493b150b2b7a3791242",
+              "p-07a31f6a647d23be01194a45"
+            ],
+            "missingSources": [
+              "Original repeal act and amendment footnote 3; operative art. 34bis historical/current versions, later amendment chain and current official status."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Operative passages establish bounded findings, but material historical cross-references, commencement or amendment chain remain unresolved.",
+            "reviewedScope": "2007 decree art. 26 §1 RSZ non-debtor test",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "p-08b87a9e9be09a817c70876d",
+              "p-2e81f493b150b2b7a3791242",
+              "p-07a31f6a647d23be01194a45"
+            ],
+            "missingSources": [
+              "Original repeal act and amendment footnote 3; operative art. 34bis historical/current versions, later amendment chain and current official status."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Inspected exact retained evidence and specified context passages; no complete amendment and source verification asserted.",
+            "reviewedScope": "2007 decree art. 26 §1 RSZ non-debtor test",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "p-08b87a9e9be09a817c70876d",
+              "p-2e81f493b150b2b7a3791242",
+              "p-07a31f6a647d23be01194a45"
+            ],
+            "missingSources": [
+              "Original repeal act and amendment footnote 3; operative art. 34bis historical/current versions, later amendment chain and current official status."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Historical wording, repeal or successor-law facts identified, but exact validity intervals and full legal-force verification remain incomplete.",
+            "reviewedScope": "2007 decree art. 26 §1 RSZ non-debtor test",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "p-08b87a9e9be09a817c70876d",
+              "p-2e81f493b150b2b7a3791242",
+              "p-07a31f6a647d23be01194a45"
+            ],
+            "missingSources": [
+              "Original repeal act and amendment footnote 3; operative art. 34bis historical/current versions, later amendment chain and current official status."
+            ]
+          },
+          "applicability": {
+            "value": "UNKNOWN",
+            "rationale": "No complete current scenario, actor and temporal applicability assessment; do not treat as executable compliance rule.",
+            "reviewedScope": "2007 decree art. 26 §1 RSZ non-debtor test",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "p-08b87a9e9be09a817c70876d",
+              "p-2e81f493b150b2b7a3791242",
+              "p-07a31f6a647d23be01194a45"
+            ],
+            "missingSources": [
+              "Original repeal act and amendment footnote 3; operative art. 34bis historical/current versions, later amendment chain and current official status."
+            ]
+          },
+          "atomicity": {
+            "value": "ATOMIC",
+            "rationale": "One deemed non-debtor test with an alternative condition.",
+            "reviewedScope": "2007 decree art. 26 §1 RSZ non-debtor test",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "p-08b87a9e9be09a817c70876d",
+              "p-2e81f493b150b2b7a3791242",
+              "p-07a31f6a647d23be01194a45"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No exhaustive semantic comparison with other current records; no uniqueness attestation.",
+            "reviewedScope": "2007 decree art. 26 §1 RSZ non-debtor test",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "p-08b87a9e9be09a817c70876d",
+              "p-2e81f493b150b2b7a3791242",
+              "p-07a31f6a647d23be01194a45"
+            ],
+            "missingSources": [
+              "Corpus-wide semantic equivalence and overlap analysis."
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Preserve historical wording and separately bind successor provision and exact art. 34bis scope; verify repeal date and avoid automatic withholding status computation from this historical record.",
+            "reviewedScope": "2007 decree art. 26 §1 RSZ non-debtor test",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "p-08b87a9e9be09a817c70876d",
+              "p-2e81f493b150b2b7a3791242",
+              "p-07a31f6a647d23be01194a45"
+            ],
+            "missingSources": [
+              "Original repeal act and amendment footnote 3; operative art. 34bis historical/current versions, later amendment chain and current official status."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Historical antecedent to current debt-status criteria, not itself an operative trigger.",
+            "reviewedScope": "2007 decree art. 26 §1 RSZ non-debtor test",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "p-08b87a9e9be09a817c70876d",
+              "p-2e81f493b150b2b7a3791242",
+              "p-07a31f6a647d23be01194a45"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "OUTDATED_LEGISLATION"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-cead0189-3e18-4ae5-ab52-d993d91b6655",
+        "propositionDigest": "53281e95383984d85ee7ccf84b55ffda54e6904f8de4425fff4ddebec01d1628",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "royal-decree-2007-12-27-gazette": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+          "royal-decree-2007-12-27": "f508aeb8c8683db04a46db78325f9caf20b9f72bf819d1c1b0432ece3521933b",
+          "social-security-act-1969": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+          "recovery-code-art-54": "17d7d6061461ab2afab51e06ca62679911ec45761eac405ee6385ee7b5981d5b"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-21",
+        "reviewerSession": "chatgpt-20261220-1723-lr7c-c8e2",
+        "resultReference": "docs/legal-knowledge/review/results/lp-827894af6a1f5c805ce527d6-INITIAL_REVIEW-chatgpt-20261220-1723-lr7c-c8e2.json",
+        "resultSha256": "0875ba7f8504da607b696c3118beadb5cb805888e2af8cc0ce4643474aebe9e1",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "The report describes an intended future computerized process: complete application, two months extendable for specifically motivated reasons, removal hearing and one-month decision, short regularization period with one week merely an example. Operative art. 12 measures time from filing via the platform, with registered notice within initial period for extension and objective reasons; arts. 32–33 derogate during the transitional period. Consolidation explicitly repeals art. 12 and arts. 4 and 18 from 1 September 2012. Explanatory statements are not operative deadlines, and the proposed 2009 IT milestone is not proof of actual implementation.",
+            "reviewedScope": "2007 Report to King registration decision and removal procedure",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "p-f7fc5fdb7213aefb75d6d304",
+              "p-630755c4783a8d3868fec2d9",
+              "p-7c945e4f62eed0315ba621c9",
+              "p-0a36e495a0a96c690df0e6ff",
+              "p-209820b78b043e864cdc7609",
+              "p-4ec1b005ec0dc766170b4a1c"
+            ],
+            "missingSources": [
+              "Original commencement and intervening historical versions; original Gazette repeal instrument and visual bilingual source verification. Operative removal articles and actual platform activation date."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Operative passages establish bounded findings, but material historical cross-references, commencement or amendment chain remain unresolved.",
+            "reviewedScope": "2007 Report to King registration decision and removal procedure",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "p-f7fc5fdb7213aefb75d6d304",
+              "p-630755c4783a8d3868fec2d9",
+              "p-7c945e4f62eed0315ba621c9",
+              "p-0a36e495a0a96c690df0e6ff",
+              "p-209820b78b043e864cdc7609",
+              "p-4ec1b005ec0dc766170b4a1c"
+            ],
+            "missingSources": [
+              "Original commencement and intervening historical versions; original Gazette repeal instrument and visual bilingual source verification. Operative removal articles and actual platform activation date."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Inspected exact retained evidence and specified context passages; no complete amendment and source verification asserted.",
+            "reviewedScope": "2007 Report to King registration decision and removal procedure",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "p-f7fc5fdb7213aefb75d6d304",
+              "p-630755c4783a8d3868fec2d9",
+              "p-7c945e4f62eed0315ba621c9",
+              "p-0a36e495a0a96c690df0e6ff",
+              "p-209820b78b043e864cdc7609",
+              "p-4ec1b005ec0dc766170b4a1c"
+            ],
+            "missingSources": [
+              "Original commencement and intervening historical versions; original Gazette repeal instrument and visual bilingual source verification. Operative removal articles and actual platform activation date."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Historical wording, repeal or successor-law facts identified, but exact validity intervals and full legal-force verification remain incomplete.",
+            "reviewedScope": "2007 Report to King registration decision and removal procedure",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "p-f7fc5fdb7213aefb75d6d304",
+              "p-630755c4783a8d3868fec2d9",
+              "p-7c945e4f62eed0315ba621c9",
+              "p-0a36e495a0a96c690df0e6ff",
+              "p-209820b78b043e864cdc7609",
+              "p-4ec1b005ec0dc766170b4a1c"
+            ],
+            "missingSources": [
+              "Original commencement and intervening historical versions; original Gazette repeal instrument and visual bilingual source verification. Operative removal articles and actual platform activation date."
+            ]
+          },
+          "applicability": {
+            "value": "UNKNOWN",
+            "rationale": "No complete current scenario, actor and temporal applicability assessment; do not treat as executable compliance rule.",
+            "reviewedScope": "2007 Report to King registration decision and removal procedure",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "p-f7fc5fdb7213aefb75d6d304",
+              "p-630755c4783a8d3868fec2d9",
+              "p-7c945e4f62eed0315ba621c9",
+              "p-0a36e495a0a96c690df0e6ff",
+              "p-209820b78b043e864cdc7609",
+              "p-4ec1b005ec0dc766170b4a1c"
+            ],
+            "missingSources": [
+              "Original commencement and intervening historical versions; original Gazette repeal instrument and visual bilingual source verification. Operative removal articles and actual platform activation date."
+            ]
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Registration, extension, publication and removal are distinct procedures.",
+            "reviewedScope": "2007 Report to King registration decision and removal procedure",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "p-f7fc5fdb7213aefb75d6d304",
+              "p-630755c4783a8d3868fec2d9",
+              "p-7c945e4f62eed0315ba621c9",
+              "p-0a36e495a0a96c690df0e6ff",
+              "p-209820b78b043e864cdc7609",
+              "p-4ec1b005ec0dc766170b4a1c"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No exhaustive semantic comparison with other current records; no uniqueness attestation.",
+            "reviewedScope": "2007 Report to King registration decision and removal procedure",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "p-f7fc5fdb7213aefb75d6d304",
+              "p-630755c4783a8d3868fec2d9",
+              "p-7c945e4f62eed0315ba621c9",
+              "p-0a36e495a0a96c690df0e6ff",
+              "p-209820b78b043e864cdc7609",
+              "p-4ec1b005ec0dc766170b4a1c"
+            ],
+            "missingSources": [
+              "Corpus-wide semantic equivalence and overlap analysis."
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Retain as historical report only, separate registration and removal, cite operative procedure and transitional terms, distinguish projected start from actual event and bind repeal.",
+            "reviewedScope": "2007 Report to King registration decision and removal procedure",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "p-f7fc5fdb7213aefb75d6d304",
+              "p-630755c4783a8d3868fec2d9",
+              "p-7c945e4f62eed0315ba621c9",
+              "p-0a36e495a0a96c690df0e6ff",
+              "p-209820b78b043e864cdc7609",
+              "p-4ec1b005ec0dc766170b4a1c"
+            ],
+            "missingSources": [
+              "Original commencement and intervening historical versions; original Gazette repeal instrument and visual bilingual source verification. Operative removal articles and actual platform activation date."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Historical only; no present registration or removal workflow.",
+            "reviewedScope": "2007 Report to King registration decision and removal procedure",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "p-f7fc5fdb7213aefb75d6d304",
+              "p-630755c4783a8d3868fec2d9",
+              "p-7c945e4f62eed0315ba621c9",
+              "p-0a36e495a0a96c690df0e6ff",
+              "p-209820b78b043e864cdc7609",
+              "p-4ec1b005ec0dc766170b4a1c"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "OUTDATED_LEGISLATION"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-d2c9c337-58e2-459b-ae8b-0a12ba663a68",
+        "propositionDigest": "8490802e81dcba553c7d3fbae7c3361875f68c8f37d23b3b4a908a870a065df1",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "royal-decree-2007-12-27-gazette": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+          "royal-decree-2007-12-27": "f508aeb8c8683db04a46db78325f9caf20b9f72bf819d1c1b0432ece3521933b",
+          "social-security-act-1969": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+          "recovery-code-art-54": "17d7d6061461ab2afab51e06ca62679911ec45761eac405ee6385ee7b5981d5b"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-21",
+        "reviewerSession": "chatgpt-20261220-1723-lr7c-c8e2",
+        "resultReference": "docs/legal-knowledge/review/results/lp-827894af6a1f5c805ce527d6-INITIAL_REVIEW-chatgpt-20261220-1723-lr7c-c8e2.json",
+        "resultSha256": "0875ba7f8504da607b696c3118beadb5cb805888e2af8cc0ce4643474aebe9e1",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "UNVERIFIED",
+            "rationale": "Original and consolidated arts. 32–33 retain the exact event-dependent transition, direct filing through the last day of the quarter of platform activation and the two-month period starting at receipt. Art. 12 is expressly repealed from 1 September 2012. The transitional provisions are still printed in the consolidation; do not mark them formally repealed on the basis of repeal of art. 12. Actual platform activation and resulting precise last applicable day have not been independently established.",
+            "reviewedScope": "2007 decree arts. 32–33 transitional direct registration filing",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-51f7cd8e1176127c7ea6cd78",
+              "p-67125bb44052a12942a457f1",
+              "p-0a36e495a0a96c690df0e6ff"
+            ],
+            "missingSources": [
+              "Actual platform activation evidence, historical and later art. 3 versions, original commencement and intervening provisions."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Operative passages establish bounded findings, but material historical cross-references, commencement or amendment chain remain unresolved.",
+            "reviewedScope": "2007 decree arts. 32–33 transitional direct registration filing",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-51f7cd8e1176127c7ea6cd78",
+              "p-67125bb44052a12942a457f1",
+              "p-0a36e495a0a96c690df0e6ff"
+            ],
+            "missingSources": [
+              "Actual platform activation evidence, historical and later art. 3 versions, original commencement and intervening provisions."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Inspected exact retained evidence and specified context passages; no complete amendment and source verification asserted.",
+            "reviewedScope": "2007 decree arts. 32–33 transitional direct registration filing",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-51f7cd8e1176127c7ea6cd78",
+              "p-67125bb44052a12942a457f1",
+              "p-0a36e495a0a96c690df0e6ff"
+            ],
+            "missingSources": [
+              "Actual platform activation evidence, historical and later art. 3 versions, original commencement and intervening provisions."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Historical wording, repeal or successor-law facts identified, but exact validity intervals and full legal-force verification remain incomplete.",
+            "reviewedScope": "2007 decree arts. 32–33 transitional direct registration filing",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-51f7cd8e1176127c7ea6cd78",
+              "p-67125bb44052a12942a457f1",
+              "p-0a36e495a0a96c690df0e6ff"
+            ],
+            "missingSources": [
+              "Actual platform activation evidence, historical and later art. 3 versions, original commencement and intervening provisions."
+            ]
+          },
+          "applicability": {
+            "value": "UNKNOWN",
+            "rationale": "No complete current scenario, actor and temporal applicability assessment; do not treat as executable compliance rule.",
+            "reviewedScope": "2007 decree arts. 32–33 transitional direct registration filing",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-51f7cd8e1176127c7ea6cd78",
+              "p-67125bb44052a12942a457f1",
+              "p-0a36e495a0a96c690df0e6ff"
+            ],
+            "missingSources": [
+              "Actual platform activation evidence, historical and later art. 3 versions, original commencement and intervening provisions."
+            ]
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Direct submission derogation and decision-period trigger are separate effects.",
+            "reviewedScope": "2007 decree arts. 32–33 transitional direct registration filing",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-51f7cd8e1176127c7ea6cd78",
+              "p-67125bb44052a12942a457f1",
+              "p-0a36e495a0a96c690df0e6ff"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No exhaustive semantic comparison with other current records; no uniqueness attestation.",
+            "reviewedScope": "2007 decree arts. 32–33 transitional direct registration filing",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-51f7cd8e1176127c7ea6cd78",
+              "p-67125bb44052a12942a457f1",
+              "p-0a36e495a0a96c690df0e6ff"
+            ],
+            "missingSources": [
+              "Corpus-wide semantic equivalence and overlap analysis."
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Represent historical transition with event-dependent validity rather than an invented calendar date or formal repeal; separately verify actual platform activation and former art. 3.",
+            "reviewedScope": "2007 decree arts. 32–33 transitional direct registration filing",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-51f7cd8e1176127c7ea6cd78",
+              "p-67125bb44052a12942a457f1",
+              "p-0a36e495a0a96c690df0e6ff"
+            ],
+            "missingSources": [
+              "Actual platform activation evidence, historical and later art. 3 versions, original commencement and intervening provisions."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Historical transitional mechanism, not a current direct-filing route.",
+            "reviewedScope": "2007 decree arts. 32–33 transitional direct registration filing",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-51f7cd8e1176127c7ea6cd78",
+              "p-67125bb44052a12942a457f1",
+              "p-0a36e495a0a96c690df0e6ff"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_CONTEXT"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-dcdb6316-fba6-4206-8b72-2d640c025dd1",
+        "propositionDigest": "7fafcb9efd4ad381f379f45efe7c5ca0684746bd0cdce6f42c0489c7e5899e79",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "royal-decree-2007-12-27-gazette": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+          "royal-decree-2007-12-27": "f508aeb8c8683db04a46db78325f9caf20b9f72bf819d1c1b0432ece3521933b",
+          "social-security-act-1969": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+          "recovery-code-art-54": "17d7d6061461ab2afab51e06ca62679911ec45761eac405ee6385ee7b5981d5b"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-21",
+        "reviewerSession": "chatgpt-20261220-1723-lr7c-c8e2",
+        "resultReference": "docs/legal-knowledge/review/results/lp-827894af6a1f5c805ce527d6-INITIAL_REVIEW-chatgpt-20261220-1723-lr7c-c8e2.json",
+        "resultSha256": "0875ba7f8504da607b696c3118beadb5cb805888e2af8cc0ce4643474aebe9e1",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "Original §1 confirms two months from submission through enterprise counter via central platform and one-month extension on duly motivated registered notice within initial deadline; noncompliance with art. 2 and failure to respond under art. 10 §2 are rejection grounds. Transitional art. 33 substitutes receipt date for direct filings under art. 32. Consolidated art. 12 expressly records repeal effective 1 September 2012. Historical timing and operative exception need binding outside prose limitations.",
+            "reviewedScope": "2007 decree art. 12 §1 registration decision deadline",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "p-0a36e495a0a96c690df0e6ff",
+              "p-630755c4783a8d3868fec2d9",
+              "p-7c945e4f62eed0315ba621c9"
+            ],
+            "missingSources": [
+              "Original commencement and intervening historical versions; original Gazette repeal instrument and visual bilingual source verification. Historical art. 2 and art. 10 §2 and platform activation evidence."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Operative passages establish bounded findings, but material historical cross-references, commencement or amendment chain remain unresolved.",
+            "reviewedScope": "2007 decree art. 12 §1 registration decision deadline",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "p-0a36e495a0a96c690df0e6ff",
+              "p-630755c4783a8d3868fec2d9",
+              "p-7c945e4f62eed0315ba621c9"
+            ],
+            "missingSources": [
+              "Original commencement and intervening historical versions; original Gazette repeal instrument and visual bilingual source verification. Historical art. 2 and art. 10 §2 and platform activation evidence."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Inspected exact retained evidence and specified context passages; no complete amendment and source verification asserted.",
+            "reviewedScope": "2007 decree art. 12 §1 registration decision deadline",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "p-0a36e495a0a96c690df0e6ff",
+              "p-630755c4783a8d3868fec2d9",
+              "p-7c945e4f62eed0315ba621c9"
+            ],
+            "missingSources": [
+              "Original commencement and intervening historical versions; original Gazette repeal instrument and visual bilingual source verification. Historical art. 2 and art. 10 §2 and platform activation evidence."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Historical wording, repeal or successor-law facts identified, but exact validity intervals and full legal-force verification remain incomplete.",
+            "reviewedScope": "2007 decree art. 12 §1 registration decision deadline",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "p-0a36e495a0a96c690df0e6ff",
+              "p-630755c4783a8d3868fec2d9",
+              "p-7c945e4f62eed0315ba621c9"
+            ],
+            "missingSources": [
+              "Original commencement and intervening historical versions; original Gazette repeal instrument and visual bilingual source verification. Historical art. 2 and art. 10 §2 and platform activation evidence."
+            ]
+          },
+          "applicability": {
+            "value": "UNKNOWN",
+            "rationale": "No complete current scenario, actor and temporal applicability assessment; do not treat as executable compliance rule.",
+            "reviewedScope": "2007 decree art. 12 §1 registration decision deadline",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "p-0a36e495a0a96c690df0e6ff",
+              "p-630755c4783a8d3868fec2d9",
+              "p-7c945e4f62eed0315ba621c9"
+            ],
+            "missingSources": [
+              "Original commencement and intervening historical versions; original Gazette repeal instrument and visual bilingual source verification. Historical art. 2 and art. 10 §2 and platform activation evidence."
+            ]
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Decision deadline, extension procedure and grounds of rejection are distinct.",
+            "reviewedScope": "2007 decree art. 12 §1 registration decision deadline",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "p-0a36e495a0a96c690df0e6ff",
+              "p-630755c4783a8d3868fec2d9",
+              "p-7c945e4f62eed0315ba621c9"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No exhaustive semantic comparison with other current records; no uniqueness attestation.",
+            "reviewedScope": "2007 decree art. 12 §1 registration decision deadline",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "p-0a36e495a0a96c690df0e6ff",
+              "p-630755c4783a8d3868fec2d9",
+              "p-7c945e4f62eed0315ba621c9"
+            ],
+            "missingSources": [
+              "Corpus-wide semantic equivalence and overlap analysis."
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Bind historical validity and repeal, keep different start events separate and verify referenced art. 2 and art. 10 §2; do not expose as current registration service deadline.",
+            "reviewedScope": "2007 decree art. 12 §1 registration decision deadline",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "p-0a36e495a0a96c690df0e6ff",
+              "p-630755c4783a8d3868fec2d9",
+              "p-7c945e4f62eed0315ba621c9"
+            ],
+            "missingSources": [
+              "Original commencement and intervening historical versions; original Gazette repeal instrument and visual bilingual source verification. Historical art. 2 and art. 10 §2 and platform activation evidence."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Historical only.",
+            "reviewedScope": "2007 decree art. 12 §1 registration decision deadline",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "p-0a36e495a0a96c690df0e6ff",
+              "p-630755c4783a8d3868fec2d9",
+              "p-7c945e4f62eed0315ba621c9"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "OUTDATED_LEGISLATION"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-e2a08d06-704a-489c-a69a-eaa2c50a73ce",
+        "propositionDigest": "a5b205964fd20a54851cceb21140e76450c4261831dd4e2d7c9037ff6e5d79a3",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "royal-decree-2007-12-27-gazette": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+          "royal-decree-2007-12-27": "f508aeb8c8683db04a46db78325f9caf20b9f72bf819d1c1b0432ece3521933b",
+          "social-security-act-1969": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+          "recovery-code-art-54": "17d7d6061461ab2afab51e06ca62679911ec45761eac405ee6385ee7b5981d5b"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-21",
+        "reviewerSession": "chatgpt-20261220-1723-lr7c-c8e2",
+        "resultReference": "docs/legal-knowledge/review/results/lp-827894af6a1f5c805ce527d6-INITIAL_REVIEW-chatgpt-20261220-1723-lr7c-c8e2.json",
+        "resultSha256": "0875ba7f8504da607b696c3118beadb5cb805888e2af8cc0ce4643474aebe9e1",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "The report says PDOK debts count from EUR 70, while original operative art. 26 §2 and later Act art. 30bis §3/1 explicitly permit no more than EUR 70; exactly EUR 70 is within the non-debtor threshold. It also omits the operative PDOK gross-wage declaration and validation requirements. The report's third-worker explanation is not reproduced in the operative art. 26 §1; art. 34bis must determine scope. Later Act §3/1 advance-payment derogation does not repeat the prior-year-quarter qualification in the retained wording. Consolidated art. 26 §§1–2 are removed; explanatory text is non-operative.",
+            "reviewedScope": "2007 Report to King RSZ and PDOK debtor criteria",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "p-8ab81a58ecbbef32588927c8",
+              "p-1c4f02a717c577e3790389c5",
+              "p-08b87a9e9be09a817c70876d",
+              "p-6f651bd6c8bdf5b4baa2fc55",
+              "p-2e81f493b150b2b7a3791242",
+              "p-07a31f6a647d23be01194a45"
+            ],
+            "missingSources": [
+              "Full art. 34bis historical/current versions, repeal amendment footnote and original act, temporal chain and current official status; independent overlap check with operative records."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Operative passages establish bounded findings, but material historical cross-references, commencement or amendment chain remain unresolved.",
+            "reviewedScope": "2007 Report to King RSZ and PDOK debtor criteria",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "p-8ab81a58ecbbef32588927c8",
+              "p-1c4f02a717c577e3790389c5",
+              "p-08b87a9e9be09a817c70876d",
+              "p-6f651bd6c8bdf5b4baa2fc55",
+              "p-2e81f493b150b2b7a3791242",
+              "p-07a31f6a647d23be01194a45"
+            ],
+            "missingSources": [
+              "Full art. 34bis historical/current versions, repeal amendment footnote and original act, temporal chain and current official status; independent overlap check with operative records."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Inspected exact retained evidence and specified context passages; no complete amendment and source verification asserted.",
+            "reviewedScope": "2007 Report to King RSZ and PDOK debtor criteria",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "p-8ab81a58ecbbef32588927c8",
+              "p-1c4f02a717c577e3790389c5",
+              "p-08b87a9e9be09a817c70876d",
+              "p-6f651bd6c8bdf5b4baa2fc55",
+              "p-2e81f493b150b2b7a3791242",
+              "p-07a31f6a647d23be01194a45"
+            ],
+            "missingSources": [
+              "Full art. 34bis historical/current versions, repeal amendment footnote and original act, temporal chain and current official status; independent overlap check with operative records."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Historical wording, repeal or successor-law facts identified, but exact validity intervals and full legal-force verification remain incomplete.",
+            "reviewedScope": "2007 Report to King RSZ and PDOK debtor criteria",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "p-8ab81a58ecbbef32588927c8",
+              "p-1c4f02a717c577e3790389c5",
+              "p-08b87a9e9be09a817c70876d",
+              "p-6f651bd6c8bdf5b4baa2fc55",
+              "p-2e81f493b150b2b7a3791242",
+              "p-07a31f6a647d23be01194a45"
+            ],
+            "missingSources": [
+              "Full art. 34bis historical/current versions, repeal amendment footnote and original act, temporal chain and current official status; independent overlap check with operative records."
+            ]
+          },
+          "applicability": {
+            "value": "UNKNOWN",
+            "rationale": "No complete current scenario, actor and temporal applicability assessment; do not treat as executable compliance rule.",
+            "reviewedScope": "2007 Report to King RSZ and PDOK debtor criteria",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "p-8ab81a58ecbbef32588927c8",
+              "p-1c4f02a717c577e3790389c5",
+              "p-08b87a9e9be09a817c70876d",
+              "p-6f651bd6c8bdf5b4baa2fc55",
+              "p-2e81f493b150b2b7a3791242",
+              "p-07a31f6a647d23be01194a45"
+            ],
+            "missingSources": [
+              "Full art. 34bis historical/current versions, repeal amendment footnote and original act, temporal chain and current official status; independent overlap check with operative records."
+            ]
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "RSZ and fund debt criteria and advance-payment condition differ.",
+            "reviewedScope": "2007 Report to King RSZ and PDOK debtor criteria",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "p-8ab81a58ecbbef32588927c8",
+              "p-1c4f02a717c577e3790389c5",
+              "p-08b87a9e9be09a817c70876d",
+              "p-6f651bd6c8bdf5b4baa2fc55",
+              "p-2e81f493b150b2b7a3791242",
+              "p-07a31f6a647d23be01194a45"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No exhaustive semantic comparison with other current records; no uniqueness attestation.",
+            "reviewedScope": "2007 Report to King RSZ and PDOK debtor criteria",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "p-8ab81a58ecbbef32588927c8",
+              "p-1c4f02a717c577e3790389c5",
+              "p-08b87a9e9be09a817c70876d",
+              "p-6f651bd6c8bdf5b4baa2fc55",
+              "p-2e81f493b150b2b7a3791242",
+              "p-07a31f6a647d23be01194a45"
+            ],
+            "missingSources": [
+              "Corpus-wide semantic equivalence and overlap analysis."
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Retain report as historical context, resolve threshold ambiguity in favor of exact operative text, separate RSZ and fund tests, bind successor statutory versions and verify art. 34bis instead of promoting explanatory wording.",
+            "reviewedScope": "2007 Report to King RSZ and PDOK debtor criteria",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "p-8ab81a58ecbbef32588927c8",
+              "p-1c4f02a717c577e3790389c5",
+              "p-08b87a9e9be09a817c70876d",
+              "p-6f651bd6c8bdf5b4baa2fc55",
+              "p-2e81f493b150b2b7a3791242",
+              "p-07a31f6a647d23be01194a45"
+            ],
+            "missingSources": [
+              "Full art. 34bis historical/current versions, repeal amendment footnote and original act, temporal chain and current official status; independent overlap check with operative records."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Historical rationale only; current invoice workflow must rely on legally applicable status and statutory rule.",
+            "reviewedScope": "2007 Report to King RSZ and PDOK debtor criteria",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "p-8ab81a58ecbbef32588927c8",
+              "p-1c4f02a717c577e3790389c5",
+              "p-08b87a9e9be09a817c70876d",
+              "p-6f651bd6c8bdf5b4baa2fc55",
+              "p-2e81f493b150b2b7a3791242",
+              "p-07a31f6a647d23be01194a45"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_CONTEXT"
+          }
+        ]
+      }
+    ]
+  },
+  "baseCommit": "25aea64338cd812174641936e4cdf7e54b52160b",
+  "createdAt": "2026-12-21T08:36:15Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
