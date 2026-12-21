@@ -1,0 +1,1386 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-5a8b7d29-1b73-4381-a042-f31f6546c197",
+  "sessionId": "chatgpt-20261221-lr7c-ctx-b731",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 686,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-c45a6427dd1cc165052ae588",
+      "phase": "INITIAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "GPT-6.2",
+        "sessionId": "chatgpt-20261221-lr7c-ctx-b731"
+      },
+      "baseCommit": "04fa9727227dff0b8ca0c85ae6cd1044bb7bcdd0",
+      "startedAt": "2026-12-21T14:44:06Z",
+      "completedAt": "2026-12-21T15:56:05Z",
+      "assigned": [
+        "lk-22f89633-660f-4684-ac77-139c33896d7d",
+        "lk-23148df0-7bd1-44a4-8920-78446336e1f4",
+        "lk-23c27a0f-3e8b-432b-aa61-9e2e6359447e",
+        "lk-290a6499-51fa-4200-9775-9b45211ccaf0",
+        "lk-2a2ca13d-80ad-407d-9928-14c72c57f101",
+        "lk-2a600532-88b4-42c4-bcb0-160650067ecc",
+        "lk-2be12d60-bb2b-4165-bc4d-9dc1122b63ec",
+        "lk-318f3654-b53f-4e72-a4b7-08db1be633d3",
+        "lk-323308df-b344-4dbf-b49a-d8e89417c98a",
+        "lk-3252d8e5-419a-4ed0-8676-cb28c267fde8"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-22f89633-660f-4684-ac77-139c33896d7d",
+          "inputSha256": "c4dab2e1fc2034ce3326c27d24e3dd2c11eb3bbedefee72c17203489be4e965c",
+          "digestVersion": "2",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "evidenceIds": [
+                "e2",
+                "e3",
+                "e5",
+                "e7",
+                "e9"
+              ],
+              "explanation": "Restart after professional repair and permanent decommissioning are different triggers with different duties, actors and timing. Combining the flammable-liquid restart certificate with two decommissioning regimes obscures independent applicability.",
+              "proposedCorrection": "Separate or clearly distinguish the restart certification and permanent decommissioning duties by applicable tank regime; preserve the 36-month deadline and separate certification requirement.",
+              "rootCause": "COMPOUND",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "SCOPE",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "evidenceIds": [
+                "e2",
+                "e4",
+                "e8"
+              ],
+              "explanation": "The structured restart action and actor encompass both flammable and dangerous liquid tanks although the cited restart clause is specifically art. 5.6.1.3.19 section 2. The parallel dangerous-liquid restart clause is separate, and its recognised heating-oil technician exception is limited to group 2.",
+              "proposedCorrection": "Bind each restart claim to its actual provision and distinguish the heating-fuel technician eligibility by regime.",
+              "rootCause": "OVERGENERALISED",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f3",
+              "code": "CONDITIONS",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "evidenceIds": [
+                "e2",
+                "e5",
+                "e9"
+              ],
+              "explanation": "The restart certificate must unambiguously establish compliance of both tank and installation; the decommissioning certificate must identify the expert or technician and recognition number. The structured action omits these mandatory contents.",
+              "proposedCorrection": "Express the certificate's required content and issuer qualifications explicitly, retaining the minister's authority over form and minimum content.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-79d652f0e63ca83410c6a23e",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected for the bounded adverse reassessment; no new proposition authored."
+            },
+            {
+              "passageId": "p-968c4f301acbc7ed3dced8ac",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected for the bounded adverse reassessment; no new proposition authored."
+            },
+            {
+              "passageId": "p-7effc43565faaf2df9cda26a",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected for the bounded adverse reassessment; no new proposition authored."
+            },
+            {
+              "passageId": "p-c277a5d3b6437fbc31e032ca",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected for the bounded adverse reassessment; no new proposition authored."
+            },
+            {
+              "passageId": "p-46f5e9aff12824bf6d02c9a3",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected for the bounded adverse reassessment; no new proposition authored."
+            },
+            {
+              "passageId": "p-0d6efa5e2e392e4905e18222",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected for the bounded adverse reassessment; no new proposition authored."
+            },
+            {
+              "passageId": "p-d4ead5ad16b8014282764032",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected for the bounded adverse reassessment; no new proposition authored."
+            },
+            {
+              "passageId": "p-03e73f6c3f5f174fa8148992",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected for the bounded adverse reassessment; no new proposition authored."
+            },
+            {
+              "passageId": "p-599b3be0ed38b2c2bf51e60c",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected for the bounded adverse reassessment; no new proposition authored."
+            },
+            {
+              "passageId": "p-2ee4d8bf7903dc8d94b6c228",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected for the bounded adverse reassessment; no new proposition authored."
+            }
+          ],
+          "unreadSources": [
+            "Applicable VLAREMA requirements and the permit-specific conditions for the actual tank have not been independently reviewed; current Gazette amendment chain not verified."
+          ],
+          "dependencyDigests": {},
+          "notes": "Bounded adverse review, not a PASS. Prior digest-bearing commentary exposure does not establish blindness; no blind or legal-force attestation."
+        },
+        {
+          "propositionId": "lk-23148df0-7bd1-44a4-8920-78446336e1f4",
+          "inputSha256": "179c30a076c647e8d5b36782e3f26239277dd104165d308b6a3bb4dafc2a2373",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e5"
+              ],
+              "explanation": "The same original slab passage explicitly requires design and execution according to the named NBN standards (with ENV 1992 permitted for calculation), exposure class 5b durability and curing under NBN B 15-001 chapter 10.6. These mandatory elements are absent from the structured slab action and conditions.",
+              "proposedCorrection": "Bind these requirements explicitly to the original passage without asserting modern replacements for the cited standards.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions",
+              "evidenceIds": [
+                "e6",
+                "e8",
+                "e10",
+                "e11"
+              ],
+              "explanation": "The structured exceptions omit the existing-slurry-store transition in art. 5.28.2.3 section 9, which incorporates only section 2(b)-(f), and the alternative-material expert-study condition in art. 5.28.4.3 section 2(1). The latter also specifically restricts storage in catchment and protection zones. These affect the slab's scope; prose limitations alone do not establish executable applicability.",
+              "proposedCorrection": "Bind the transition, protection-zone limitation and alternative-material study to the relevant operator and storage route; preserve the distinct pre-October-2019 permission transition to October 2022.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-e9d07d7d5fcb08f12e22c0db",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected for the bounded adverse reassessment; no new proposition authored."
+            },
+            {
+              "passageId": "p-b67e08f980da06907f2109f7",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected for the bounded adverse reassessment; no new proposition authored."
+            },
+            {
+              "passageId": "p-b4ee10c1565793dd75f466db",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected for the bounded adverse reassessment; no new proposition authored."
+            },
+            {
+              "passageId": "p-c073a1522e039932ae74d02a",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected for the bounded adverse reassessment; no new proposition authored."
+            },
+            {
+              "passageId": "p-b1a32f77de84946d0b901a41",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected for the bounded adverse reassessment; no new proposition authored."
+            },
+            {
+              "passageId": "p-0edc39d8a4e5a0572b2626ee",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected for the bounded adverse reassessment; no new proposition authored."
+            },
+            {
+              "passageId": "p-36f61be4eff3980fdc4cf6d7",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected for the bounded adverse reassessment; no new proposition authored."
+            },
+            {
+              "passageId": "p-4c32d1013634ceb7fe85b07e",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected for the bounded adverse reassessment; no new proposition authored."
+            },
+            {
+              "passageId": "p-0d2870ef257f134d0818c805",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected for the bounded adverse reassessment; no new proposition authored."
+            },
+            {
+              "passageId": "p-f7180c3fbc6707095fb59794",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected for the bounded adverse reassessment; no new proposition authored."
+            },
+            {
+              "passageId": "p-20514306119e6b7f7f634f20",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected for the bounded adverse reassessment; no new proposition authored."
+            },
+            {
+              "passageId": "p-08f2b25721432773b2510f40",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected for the bounded adverse reassessment; no new proposition authored."
+            },
+            {
+              "passageId": "p-9046add945185ef6c345ae03",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected for the bounded adverse reassessment; no new proposition authored."
+            }
+          ],
+          "unreadSources": [
+            "Current status or successors of the cited NBN standards; precise treatment under art. 5.9.2.3 for excluded attached stores; authentic later amendment chain."
+          ],
+          "dependencyDigests": {},
+          "notes": "Bounded adverse review, not a PASS. Prior digest-bearing commentary exposure does not establish blindness; no blind or legal-force attestation."
+        },
+        {
+          "propositionId": "lk-23c27a0f-3e8b-432b-aa61-9e2e6359447e",
+          "inputSha256": "2fb029e62b3cb03e297cba180eefc560904300bf74e04f7dca1ff8ac2eae9bde",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/title",
+              "evidenceIds": [
+                "e6"
+              ],
+              "explanation": "The title presents the shop exclusion as unconditional for packages at most 30 litres or 30 kg. The original text explicitly excludes GHS01 products from that exclusion. The body does preserve the exception, so the defect is an overbroad title rather than absence of the exception from the entire record.",
+              "proposedCorrection": "Include the GHS01 qualification in the title or shorten the title without an unconditional exclusion.",
+              "rootCause": "OVERGENERALISED",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/limitations/0",
+              "evidenceIds": [
+                "e1",
+                "e3",
+                "e6"
+              ],
+              "explanation": "The limitation that the archive has no later consolidated version is no longer accurate. Original archived passages p-7b65af48da4eb66b8d6bf2f2 and p-ee0fe76b5c0553a5cfea86c9 from the 12 December version preserve the definition and all five exclusions. The historical date range of the cited original version must remain intact.",
+              "proposedCorrection": "Update the limitation to acknowledge and bind the archived successor wording, separately verifying any desired current temporal applicability.",
+              "rootCause": "STALE_NOTE",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-48da6d7684e6d9148a1ac489",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected for the bounded adverse reassessment; no new proposition authored."
+            },
+            {
+              "passageId": "p-2a4c5550dfc1173989d4f4f4",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected for the bounded adverse reassessment; no new proposition authored."
+            },
+            {
+              "passageId": "p-9d6ec49501613d70f7803e6a",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected for the bounded adverse reassessment; no new proposition authored."
+            },
+            {
+              "passageId": "p-e8ce2e1eb0d0e72cd9d78dae",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected for the bounded adverse reassessment; no new proposition authored."
+            },
+            {
+              "passageId": "p-7b65af48da4eb66b8d6bf2f2",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected for the bounded adverse reassessment; no new proposition authored."
+            },
+            {
+              "passageId": "p-ee0fe76b5c0553a5cfea86c9",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected for the bounded adverse reassessment; no new proposition authored."
+            }
+          ],
+          "unreadSources": [
+            "Exact 11 December intermediate article version and full later amendment/commencement chain not independently checked; rubric classification and site facts not assessed."
+          ],
+          "dependencyDigests": {},
+          "notes": "Bounded adverse review, not a PASS. Prior digest-bearing commentary exposure does not establish blindness; no blind or legal-force attestation."
+        },
+        {
+          "propositionId": "lk-290a6499-51fa-4200-9775-9b45211ccaf0",
+          "inputSha256": "c848cd01179b91b2d7e05ea40990a7ef6d4fb97c935b94841f975416e3180c23",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MAJOR",
+              "path": "/actor/text",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "explanation": "The actor is 'anyone' who constructs or uses a groundwater extraction or boring, and the title states the prohibition without the chapter's non-classified scope. Article 6.9.0.1 explicitly confines chapter 6.9 to non-classified activities. The condition field acknowledges this, but the actor/title must not generalise it to classified activities. The exact two clauses are unchanged in the archived 13 December copy.",
+              "proposedCorrection": "Make the non-classified scope explicit in title and actor/action; do not infer that classified activities are allowed, since other provisions may govern them.",
+              "rootCause": "OVERGENERALISED",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-7031adb5640329e6c78901f1",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected for the bounded adverse reassessment; no new proposition authored."
+            },
+            {
+              "passageId": "p-c67e0db8ea46bb7d9310854e",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected for the bounded adverse reassessment; no new proposition authored."
+            },
+            {
+              "passageId": "p-a9c123f096449e8f9ccf302e",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected for the bounded adverse reassessment; no new proposition authored."
+            },
+            {
+              "passageId": "p-e3b915f8b49a954309af79ea",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected for the bounded adverse reassessment; no new proposition authored."
+            },
+            {
+              "passageId": "p-3891b22d79b716bd4e93370d",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected for the bounded adverse reassessment; no new proposition authored."
+            },
+            {
+              "passageId": "p-e19cba0d7f931436365862de",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected for the bounded adverse reassessment; no new proposition authored."
+            },
+            {
+              "passageId": "p-c0ccdee3e444a34be550ad90",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected for the bounded adverse reassessment; no new proposition authored."
+            }
+          ],
+          "unreadSources": [
+            "Specific legally delineated protection-zone decision and map, classification of the concrete activity, and any separate applicable derogation or classified-activity provisions; full Gazette amendment chain not established."
+          ],
+          "dependencyDigests": {},
+          "notes": "Bounded adverse review, not a PASS. Prior digest-bearing commentary exposure does not establish blindness; no blind or legal-force attestation."
+        },
+        {
+          "propositionId": "lk-3252d8e5-419a-4ed0-8676-cb28c267fde8",
+          "inputSha256": "ded3fd19156a0a4fe29126e390469441fc92e9e2fa666d712ceee645aef2fd5c",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/conditions",
+              "evidenceIds": [
+                "e2"
+              ],
+              "explanation": "Article 5.2.1.7 section 5 expressly disapplies the above-4000-tonne sectoral standards when the permit determines otherwise. The title and structured action do not express this exception, and the conditions describe the own-treatment and covered-storage exemptions but not this separate permit derogation.",
+              "proposedCorrection": "Add the permit-specific exception to the above-4000-tonne sectoral discharge standards; distinguish it from the separator and covered-storage exemptions.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e4"
+              ],
+              "explanation": "Separator treatment, capacity-dependent discharge standards/prevention and covered storage are different obligations with different conditions and transition dates. A combined action risks applying one exception to another duty.",
+              "proposedCorrection": "Distinguish the three independently triggered duties and their separate exceptions and transitions; do not infer discharge limits from the threshold alone.",
+              "rootCause": "COMPOUND",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-0d831405a68e10b3f11cc7df",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected for the bounded adverse reassessment; no new proposition authored."
+            },
+            {
+              "passageId": "p-932f3fe31ae03908c22a466d",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected for the bounded adverse reassessment; no new proposition authored."
+            },
+            {
+              "passageId": "p-f29cdfa6390b49635705acd0",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected for the bounded adverse reassessment; no new proposition authored."
+            },
+            {
+              "passageId": "p-fe38a89c61bd96dcf5a9d92d",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Inspected for the bounded adverse reassessment; no new proposition authored."
+            }
+          ],
+          "unreadSources": [
+            "Full original annex 5.2.1.7 list located as search lead p-e7a5a0cb9799a6304d539a2e but not yet verified in full; complete annex 5.3.2(48) parameters, section 4.2.3bis and current amendment chain not independently reviewed."
+          ],
+          "dependencyDigests": {},
+          "notes": "Bounded adverse review, not a PASS. Prior digest-bearing commentary exposure does not establish blindness; no blind or legal-force attestation."
+        }
+      ],
+      "blocked": [
+        {
+          "propositionId": "lk-2a2ca13d-80ad-407d-9928-14c72c57f101",
+          "inputSha256": "24388c7463837f91eed5530dac11a5859d36ab7ee2df06d6605c0cc878d54a7a",
+          "reason": "LEGISLATIVE_CONTEXT_INCOMPLETE: verify legal force in Flanders of the Royal Decree of 21 October 1968 following the annulment of the 1992 decree (Council of State judgment 52.260 and publication/effect), and reconcile LPG separation distances with art. 5.17.3.3.3 and annex 5.17.1 table C; current article heading retrieved but not the complete operative cross-reference."
+        },
+        {
+          "propositionId": "lk-2a600532-88b4-42c4-bcb0-160650067ecc",
+          "inputSha256": "117d22c1468f96b40e7c306a9be1614840e9b422108fab18d51f6d6149aeb908",
+          "reason": "LEGISLATIVE_CONTEXT_INCOMPLETE: art. 5.53.5.2 wording confirmed in 13 December copy p-d944163c68ea552eaae295ce; still verify chapter 5.53 scope, the actual responsible notification actor and any relevant exception/interaction with arts. 5.55.1.3 and 6.9.1.1; no finding of source unavailability asserted."
+        },
+        {
+          "propositionId": "lk-2be12d60-bb2b-4165-bc4d-9dc1122b63ec",
+          "inputSha256": "2d052c0b7c294b55bc9dfee03a4957303f707824e79c38762ba5d1ad63cce071",
+          "reason": "LEGISLATIVE_CONTEXT_INCOMPLETE: verify the authentic annex 1 Toelichting version from 3 November 2026, the current successor/amendment status and the complete area-definition text (including rural residential category); previous passage mixes preceding article and annex navigation, so current annex boundary verification is needed."
+        },
+        {
+          "propositionId": "lk-318f3654-b53f-4e72-a4b7-08db1be633d3",
+          "inputSha256": "11b2d3b04d6949e2777f5caf4ea3e358c1fde07adb601c05503ffff0d9c39027",
+          "reason": "LEGISLATIVE_CONTEXT_INCOMPLETE: verify article 3.2.3.3 existing-storage transition, rubric 6.4 and 17.3 scope and the water-catchment activities decree of 27 March 1985 with its distinct restrictions; no unqualified bund-rule assessment without these material scope and transition checks."
+        },
+        {
+          "propositionId": "lk-323308df-b344-4dbf-b49a-d8e89417c98a",
+          "inputSha256": "b6b62a9faa577331cc455e8416d98bee0f440c4ba1632e99b8c39b17ed86e81a",
+          "reason": "LEGISLATIVE_CONTEXT_INCOMPLETE: full operative arts. 5.2.4.1.2 section 1, 5.2.4.1.9 and 5.2.4.1.10 (latter two search results located headings only p-eea5233f9de4db1f16f809d7 and p-d068d903097e2479e2759400), and remaining applicable acceptance criteria/derogations must be read before disposition."
+        }
+      ],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at 04fa9727227dff0b8ca0c85ae6cd1044bb7bcdd0",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 21.4
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at 04fa9727227dff0b8ca0c85ae6cd1044bb7bcdd0",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 3.6
+        }
+      ],
+      "sourceSnapshot": [
+        {
+          "sourceId": "flemish-vlarem-ii-1995",
+          "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+        },
+        {
+          "sourceId": "flemish-vlarem-ii-art-1-1-2-2026-12-12",
+          "sourceSha256": "a3684942084ca9f5879154a968075dad0494ae2bd07b3a3aa6dda87dc374727a"
+        },
+        {
+          "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+          "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+        }
+      ],
+      "notes": "Independent LR7-C reassessment; preserve previous findings and original propositions. Five bounded adverse findings sets; remaining members require material context verification. No current legal-force attestation or remediation. Review against refreshed 04fa9727 bundle; all assigned digests rechecked against 32054617. No claim that incomplete reading means the source is unavailable."
+    },
+    "assessments": [
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-22f89633-660f-4684-ac77-139c33896d7d",
+        "propositionDigest": "c4dab2e1fc2034ce3326c27d24e3dd2c11eb3bbedefee72c17203489be4e965c",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-vlarem-ii-1995": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+          "flemish-vlarem-ii-art-1-1-2-2026-12-12": "a3684942084ca9f5879154a968075dad0494ae2bd07b3a3aa6dda87dc374727a",
+          "flemish-vlarem-ii-1995-codex-2026-12-13": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-21",
+        "reviewerSession": "chatgpt-20261221-lr7c-ctx-b731",
+        "resultReference": "docs/legal-knowledge/review/results/lp-c45a6427dd1cc165052ae588-INITIAL_REVIEW-chatgpt-20261221-lr7c-ctx-b731.json",
+        "resultSha256": "41b57fffb9afdf7b9ab7d771172ebd484cbabd5bb3129412f5c98819a865026f",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "Restart after professional repair and permanent decommissioning are different triggers with different duties, actors and timing. Combining the flammable-liquid restart certificate with two decommissioning regimes obscures independent applicability.",
+            "reviewedScope": "Historical wording of VLAREM II arts. 5.6.1.3.19 sections 2-3 and 5.17.4.3.21 section 3; not a current permit or waste-law determination.",
+            "evidenceRefs": [
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e7",
+              "e8",
+              "e9"
+            ],
+            "missingSources": [
+              "Applicable VLAREMA requirements and the permit-specific conditions for the actual tank have not been independently reviewed; current Gazette amendment chain not verified."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The inspected direct clauses support the recorded adverse findings. Broader material context remains bounded, not verified complete.",
+            "reviewedScope": "Historical wording of VLAREM II arts. 5.6.1.3.19 sections 2-3 and 5.17.4.3.21 section 3; not a current permit or waste-law determination.",
+            "evidenceRefs": [
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e7",
+              "e8",
+              "e9"
+            ],
+            "missingSources": [
+              "Applicable VLAREMA requirements and the permit-specific conditions for the actual tank have not been independently reviewed; current Gazette amendment chain not verified."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Original cited passages support the specific findings; additional evidence is needed before clean acceptance.",
+            "reviewedScope": "Historical wording of VLAREM II arts. 5.6.1.3.19 sections 2-3 and 5.17.4.3.21 section 3; not a current permit or waste-law determination.",
+            "evidenceRefs": [
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e7",
+              "e8",
+              "e9"
+            ],
+            "missingSources": [
+              "Applicable VLAREMA requirements and the permit-specific conditions for the actual tank have not been independently reviewed; current Gazette amendment chain not verified."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "The archived wording and version headings were considered. Current legal force and temporal applicability were not established by this review.",
+            "reviewedScope": "Historical wording of VLAREM II arts. 5.6.1.3.19 sections 2-3 and 5.17.4.3.21 section 3; not a current permit or waste-law determination.",
+            "evidenceRefs": [
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e7",
+              "e8",
+              "e9"
+            ],
+            "missingSources": [
+              "Applicable VLAREMA requirements and the permit-specific conditions for the actual tank have not been independently reviewed; current Gazette amendment chain not verified."
+            ]
+          },
+          "applicability": {
+            "value": "UNKNOWN",
+            "rationale": "Actual actor, site, permit, classification and applicable exceptions are not established for a concrete construction scenario.",
+            "reviewedScope": "Historical wording of VLAREM II arts. 5.6.1.3.19 sections 2-3 and 5.17.4.3.21 section 3; not a current permit or waste-law determination.",
+            "evidenceRefs": [
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e7",
+              "e8",
+              "e9"
+            ],
+            "missingSources": [
+              "Applicable VLAREMA requirements and the permit-specific conditions for the actual tank have not been independently reviewed; current Gazette amendment chain not verified."
+            ]
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Distinct obligations have separate triggering facts or conditions.",
+            "reviewedScope": "Historical wording of VLAREM II arts. 5.6.1.3.19 sections 2-3 and 5.17.4.3.21 section 3; not a current permit or waste-law determination.",
+            "evidenceRefs": [
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e7",
+              "e8",
+              "e9"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No complete semantic comparison to all other corpus records was performed.",
+            "reviewedScope": "Historical wording of VLAREM II arts. 5.6.1.3.19 sections 2-3 and 5.17.4.3.21 section 3; not a current permit or waste-law determination.",
+            "evidenceRefs": [],
+            "missingSources": [
+              "Semantic duplicate and overlap review not completed."
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The recorded adverse findings identify missing qualifications or separate obligation logic.",
+            "reviewedScope": "Historical wording of VLAREM II arts. 5.6.1.3.19 sections 2-3 and 5.17.4.3.21 section 3; not a current permit or waste-law determination.",
+            "evidenceRefs": [
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e7",
+              "e8",
+              "e9"
+            ],
+            "missingSources": [
+              "Applicable VLAREMA requirements and the permit-specific conditions for the actual tank have not been independently reviewed; current Gazette amendment chain not verified."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONDITIONAL",
+            "rationale": "Tank removal, renovation and depot operation are conditionally relevant; the operator and actual classification matter.",
+            "reviewedScope": "Historical wording of VLAREM II arts. 5.6.1.3.19 sections 2-3 and 5.17.4.3.21 section 3; not a current permit or waste-law determination.",
+            "evidenceRefs": [
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e7",
+              "e8",
+              "e9"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "NON_ATOMIC"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "INCORRECT_SCOPE"
+          },
+          {
+            "findingId": "f3",
+            "subcode": "MISSING_CONDITION"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-23148df0-7bd1-44a4-8920-78446336e1f4",
+        "propositionDigest": "179c30a076c647e8d5b36782e3f26239277dd104165d308b6a3bb4dafc2a2373",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-vlarem-ii-1995": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+          "flemish-vlarem-ii-art-1-1-2-2026-12-12": "a3684942084ca9f5879154a968075dad0494ae2bd07b3a3aa6dda87dc374727a",
+          "flemish-vlarem-ii-1995-codex-2026-12-13": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-21",
+        "reviewerSession": "chatgpt-20261221-lr7c-ctx-b731",
+        "resultReference": "docs/legal-knowledge/review/results/lp-c45a6427dd1cc165052ae588-INITIAL_REVIEW-chatgpt-20261221-lr7c-ctx-b731.json",
+        "resultSha256": "41b57fffb9afdf7b9ab7d771172ebd484cbabd5bb3129412f5c98819a865026f",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "The same original slab passage explicitly requires design and execution according to the named NBN standards (with ENV 1992 permitted for calculation), exposure class 5b durability and curing under NBN B 15-001 chapter 10.6. These mandatory elements are absent from the structured slab action and conditions.",
+            "reviewedScope": "Annex 5.28 chapter I base slab and binding provisions 5.28.2.3 and 5.28.4.3 in the reviewed archived version.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e8",
+              "e10",
+              "e11"
+            ],
+            "missingSources": [
+              "Current status or successors of the cited NBN standards; precise treatment under art. 5.9.2.3 for excluded attached stores; authentic later amendment chain."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The inspected direct clauses support the recorded adverse findings. Broader material context remains bounded, not verified complete.",
+            "reviewedScope": "Annex 5.28 chapter I base slab and binding provisions 5.28.2.3 and 5.28.4.3 in the reviewed archived version.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e8",
+              "e10",
+              "e11"
+            ],
+            "missingSources": [
+              "Current status or successors of the cited NBN standards; precise treatment under art. 5.9.2.3 for excluded attached stores; authentic later amendment chain."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Original cited passages support the specific findings; additional evidence is needed before clean acceptance.",
+            "reviewedScope": "Annex 5.28 chapter I base slab and binding provisions 5.28.2.3 and 5.28.4.3 in the reviewed archived version.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e8",
+              "e10",
+              "e11"
+            ],
+            "missingSources": [
+              "Current status or successors of the cited NBN standards; precise treatment under art. 5.9.2.3 for excluded attached stores; authentic later amendment chain."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "The archived wording and version headings were considered. Current legal force and temporal applicability were not established by this review.",
+            "reviewedScope": "Annex 5.28 chapter I base slab and binding provisions 5.28.2.3 and 5.28.4.3 in the reviewed archived version.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e8",
+              "e10",
+              "e11"
+            ],
+            "missingSources": [
+              "Current status or successors of the cited NBN standards; precise treatment under art. 5.9.2.3 for excluded attached stores; authentic later amendment chain."
+            ]
+          },
+          "applicability": {
+            "value": "UNKNOWN",
+            "rationale": "Actual actor, site, permit, classification and applicable exceptions are not established for a concrete construction scenario.",
+            "reviewedScope": "Annex 5.28 chapter I base slab and binding provisions 5.28.2.3 and 5.28.4.3 in the reviewed archived version.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e8",
+              "e10",
+              "e11"
+            ],
+            "missingSources": [
+              "Current status or successors of the cited NBN standards; precise treatment under art. 5.9.2.3 for excluded attached stores; authentic later amendment chain."
+            ]
+          },
+          "atomicity": {
+            "value": "UNKNOWN",
+            "rationale": "Atomicity not concluded for the complete slab obligation.",
+            "reviewedScope": "Annex 5.28 chapter I base slab and binding provisions 5.28.2.3 and 5.28.4.3 in the reviewed archived version.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e8",
+              "e10",
+              "e11"
+            ],
+            "missingSources": [
+              "Current status or successors of the cited NBN standards; precise treatment under art. 5.9.2.3 for excluded attached stores; authentic later amendment chain."
+            ]
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No complete semantic comparison to all other corpus records was performed.",
+            "reviewedScope": "Annex 5.28 chapter I base slab and binding provisions 5.28.2.3 and 5.28.4.3 in the reviewed archived version.",
+            "evidenceRefs": [],
+            "missingSources": [
+              "Semantic duplicate and overlap review not completed."
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The recorded adverse findings identify missing qualifications or separate obligation logic.",
+            "reviewedScope": "Annex 5.28 chapter I base slab and binding provisions 5.28.2.3 and 5.28.4.3 in the reviewed archived version.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e8",
+              "e10",
+              "e11"
+            ],
+            "missingSources": [
+              "Current status or successors of the cited NBN standards; precise treatment under art. 5.9.2.3 for excluded attached stores; authentic later amendment chain."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONDITIONAL",
+            "rationale": "Conditionally relevant to design and construction of manure cellars, not a generic slab specification.",
+            "reviewedScope": "Annex 5.28 chapter I base slab and binding provisions 5.28.2.3 and 5.28.4.3 in the reviewed archived version.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e8",
+              "e10",
+              "e11"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_CONTEXT"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "MISSING_EXCEPTION"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-23c27a0f-3e8b-432b-aa61-9e2e6359447e",
+        "propositionDigest": "2fb029e62b3cb03e297cba180eefc560904300bf74e04f7dca1ff8ac2eae9bde",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-vlarem-ii-1995": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+          "flemish-vlarem-ii-art-1-1-2-2026-12-12": "a3684942084ca9f5879154a968075dad0494ae2bd07b3a3aa6dda87dc374727a",
+          "flemish-vlarem-ii-1995-codex-2026-12-13": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-21",
+        "reviewerSession": "chatgpt-20261221-lr7c-ctx-b731",
+        "resultReference": "docs/legal-knowledge/review/results/lp-c45a6427dd1cc165052ae588-INITIAL_REVIEW-chatgpt-20261221-lr7c-ctx-b731.json",
+        "resultSha256": "41b57fffb9afdf7b9ab7d771172ebd484cbabd5bb3129412f5c98819a865026f",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "The title presents the shop exclusion as unconditional for packages at most 30 litres or 30 kg. The original text explicitly excludes GHS01 products from that exclusion. The body does preserve the exception, so the defect is an overbroad title rather than absence of the exception from the entire record.",
+            "reviewedScope": "Article 1.1.2 storage definition point 8 and exceptions (a)-(e), historical 3 November-10 December 2026 wording and comparison with archived 12 December version.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "p-7b65af48da4eb66b8d6bf2f2",
+              "p-ee0fe76b5c0553a5cfea86c9"
+            ],
+            "missingSources": [
+              "Exact 11 December intermediate article version and full later amendment/commencement chain not independently checked; rubric classification and site facts not assessed."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The inspected direct clauses support the recorded adverse findings. Broader material context remains bounded, not verified complete.",
+            "reviewedScope": "Article 1.1.2 storage definition point 8 and exceptions (a)-(e), historical 3 November-10 December 2026 wording and comparison with archived 12 December version.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "p-7b65af48da4eb66b8d6bf2f2",
+              "p-ee0fe76b5c0553a5cfea86c9"
+            ],
+            "missingSources": [
+              "Exact 11 December intermediate article version and full later amendment/commencement chain not independently checked; rubric classification and site facts not assessed."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Original cited passages support the specific findings; additional evidence is needed before clean acceptance.",
+            "reviewedScope": "Article 1.1.2 storage definition point 8 and exceptions (a)-(e), historical 3 November-10 December 2026 wording and comparison with archived 12 December version.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "p-7b65af48da4eb66b8d6bf2f2",
+              "p-ee0fe76b5c0553a5cfea86c9"
+            ],
+            "missingSources": [
+              "Exact 11 December intermediate article version and full later amendment/commencement chain not independently checked; rubric classification and site facts not assessed."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "The archived wording and version headings were considered. Current legal force and temporal applicability were not established by this review.",
+            "reviewedScope": "Article 1.1.2 storage definition point 8 and exceptions (a)-(e), historical 3 November-10 December 2026 wording and comparison with archived 12 December version.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "p-7b65af48da4eb66b8d6bf2f2",
+              "p-ee0fe76b5c0553a5cfea86c9"
+            ],
+            "missingSources": [
+              "Exact 11 December intermediate article version and full later amendment/commencement chain not independently checked; rubric classification and site facts not assessed."
+            ]
+          },
+          "applicability": {
+            "value": "UNKNOWN",
+            "rationale": "Actual actor, site, permit, classification and applicable exceptions are not established for a concrete construction scenario.",
+            "reviewedScope": "Article 1.1.2 storage definition point 8 and exceptions (a)-(e), historical 3 November-10 December 2026 wording and comparison with archived 12 December version.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "p-7b65af48da4eb66b8d6bf2f2",
+              "p-ee0fe76b5c0553a5cfea86c9"
+            ],
+            "missingSources": [
+              "Exact 11 December intermediate article version and full later amendment/commencement chain not independently checked; rubric classification and site facts not assessed."
+            ]
+          },
+          "atomicity": {
+            "value": "ATOMIC",
+            "rationale": "The bounded provision expresses one definition or prohibition.",
+            "reviewedScope": "Article 1.1.2 storage definition point 8 and exceptions (a)-(e), historical 3 November-10 December 2026 wording and comparison with archived 12 December version.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "p-7b65af48da4eb66b8d6bf2f2",
+              "p-ee0fe76b5c0553a5cfea86c9"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No complete semantic comparison to all other corpus records was performed.",
+            "reviewedScope": "Article 1.1.2 storage definition point 8 and exceptions (a)-(e), historical 3 November-10 December 2026 wording and comparison with archived 12 December version.",
+            "evidenceRefs": [],
+            "missingSources": [
+              "Semantic duplicate and overlap review not completed."
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The recorded adverse findings identify missing qualifications or separate obligation logic.",
+            "reviewedScope": "Article 1.1.2 storage definition point 8 and exceptions (a)-(e), historical 3 November-10 December 2026 wording and comparison with archived 12 December version.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "p-7b65af48da4eb66b8d6bf2f2",
+              "p-ee0fe76b5c0553a5cfea86c9"
+            ],
+            "missingSources": [
+              "Exact 11 December intermediate article version and full later amendment/commencement chain not independently checked; rubric classification and site facts not assessed."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONDITIONAL",
+            "rationale": "Conditionally relevant to site and depot storage classification, including integrated generator tanks and portable containers.",
+            "reviewedScope": "Article 1.1.2 storage definition point 8 and exceptions (a)-(e), historical 3 November-10 December 2026 wording and comparison with archived 12 December version.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "p-7b65af48da4eb66b8d6bf2f2",
+              "p-ee0fe76b5c0553a5cfea86c9"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_EXCEPTION"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-290a6499-51fa-4200-9775-9b45211ccaf0",
+        "propositionDigest": "c848cd01179b91b2d7e05ea40990a7ef6d4fb97c935b94841f975416e3180c23",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-vlarem-ii-1995": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+          "flemish-vlarem-ii-art-1-1-2-2026-12-12": "a3684942084ca9f5879154a968075dad0494ae2bd07b3a3aa6dda87dc374727a",
+          "flemish-vlarem-ii-1995-codex-2026-12-13": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-21",
+        "reviewerSession": "chatgpt-20261221-lr7c-ctx-b731",
+        "resultReference": "docs/legal-knowledge/review/results/lp-c45a6427dd1cc165052ae588-INITIAL_REVIEW-chatgpt-20261221-lr7c-ctx-b731.json",
+        "resultSha256": "41b57fffb9afdf7b9ab7d771172ebd484cbabd5bb3129412f5c98819a865026f",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "The actor is 'anyone' who constructs or uses a groundwater extraction or boring, and the title states the prohibition without the chapter's non-classified scope. Article 6.9.0.1 explicitly confines chapter 6.9 to non-classified activities. The condition field acknowledges this, but the actor/title must not generalise it to classified activities. The exact two clauses are unchanged in the archived 13 December copy.",
+            "reviewedScope": "Chapter 6.9 scope and article 6.9.1.1ter prohibition, verified against 13 December archived copy; no claim about a specific well or location.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-e19cba0d7f931436365862de",
+              "p-c0ccdee3e444a34be550ad90"
+            ],
+            "missingSources": [
+              "Specific legally delineated protection-zone decision and map, classification of the concrete activity, and any separate applicable derogation or classified-activity provisions; full Gazette amendment chain not established."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The inspected direct clauses support the recorded adverse findings. Broader material context remains bounded, not verified complete.",
+            "reviewedScope": "Chapter 6.9 scope and article 6.9.1.1ter prohibition, verified against 13 December archived copy; no claim about a specific well or location.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-e19cba0d7f931436365862de",
+              "p-c0ccdee3e444a34be550ad90"
+            ],
+            "missingSources": [
+              "Specific legally delineated protection-zone decision and map, classification of the concrete activity, and any separate applicable derogation or classified-activity provisions; full Gazette amendment chain not established."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Original cited passages support the specific findings; additional evidence is needed before clean acceptance.",
+            "reviewedScope": "Chapter 6.9 scope and article 6.9.1.1ter prohibition, verified against 13 December archived copy; no claim about a specific well or location.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-e19cba0d7f931436365862de",
+              "p-c0ccdee3e444a34be550ad90"
+            ],
+            "missingSources": [
+              "Specific legally delineated protection-zone decision and map, classification of the concrete activity, and any separate applicable derogation or classified-activity provisions; full Gazette amendment chain not established."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "The archived wording and version headings were considered. Current legal force and temporal applicability were not established by this review.",
+            "reviewedScope": "Chapter 6.9 scope and article 6.9.1.1ter prohibition, verified against 13 December archived copy; no claim about a specific well or location.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-e19cba0d7f931436365862de",
+              "p-c0ccdee3e444a34be550ad90"
+            ],
+            "missingSources": [
+              "Specific legally delineated protection-zone decision and map, classification of the concrete activity, and any separate applicable derogation or classified-activity provisions; full Gazette amendment chain not established."
+            ]
+          },
+          "applicability": {
+            "value": "UNKNOWN",
+            "rationale": "Actual actor, site, permit, classification and applicable exceptions are not established for a concrete construction scenario.",
+            "reviewedScope": "Chapter 6.9 scope and article 6.9.1.1ter prohibition, verified against 13 December archived copy; no claim about a specific well or location.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-e19cba0d7f931436365862de",
+              "p-c0ccdee3e444a34be550ad90"
+            ],
+            "missingSources": [
+              "Specific legally delineated protection-zone decision and map, classification of the concrete activity, and any separate applicable derogation or classified-activity provisions; full Gazette amendment chain not established."
+            ]
+          },
+          "atomicity": {
+            "value": "ATOMIC",
+            "rationale": "The bounded provision expresses one definition or prohibition.",
+            "reviewedScope": "Chapter 6.9 scope and article 6.9.1.1ter prohibition, verified against 13 December archived copy; no claim about a specific well or location.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-e19cba0d7f931436365862de",
+              "p-c0ccdee3e444a34be550ad90"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No complete semantic comparison to all other corpus records was performed.",
+            "reviewedScope": "Chapter 6.9 scope and article 6.9.1.1ter prohibition, verified against 13 December archived copy; no claim about a specific well or location.",
+            "evidenceRefs": [],
+            "missingSources": [
+              "Semantic duplicate and overlap review not completed."
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The recorded adverse findings identify missing qualifications or separate obligation logic.",
+            "reviewedScope": "Chapter 6.9 scope and article 6.9.1.1ter prohibition, verified against 13 December archived copy; no claim about a specific well or location.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-e19cba0d7f931436365862de",
+              "p-c0ccdee3e444a34be550ad90"
+            ],
+            "missingSources": [
+              "Specific legally delineated protection-zone decision and map, classification of the concrete activity, and any separate applicable derogation or classified-activity provisions; full Gazette amendment chain not established."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONDITIONAL",
+            "rationale": "Conditionally relevant to dewatering and drilling; actual activity classification, depth and zone are essential.",
+            "reviewedScope": "Chapter 6.9 scope and article 6.9.1.1ter prohibition, verified against 13 December archived copy; no claim about a specific well or location.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "p-e19cba0d7f931436365862de",
+              "p-c0ccdee3e444a34be550ad90"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "INCORRECT_SCOPE"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-3252d8e5-419a-4ed0-8676-cb28c267fde8",
+        "propositionDigest": "ded3fd19156a0a4fe29126e390469441fc92e9e2fa666d712ceee645aef2fd5c",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-vlarem-ii-1995": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+          "flemish-vlarem-ii-art-1-1-2-2026-12-12": "a3684942084ca9f5879154a968075dad0494ae2bd07b3a3aa6dda87dc374727a",
+          "flemish-vlarem-ii-1995-codex-2026-12-13": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-21",
+        "reviewerSession": "chatgpt-20261221-lr7c-ctx-b731",
+        "resultReference": "docs/legal-knowledge/review/results/lp-c45a6427dd1cc165052ae588-INITIAL_REVIEW-chatgpt-20261221-lr7c-ctx-b731.json",
+        "resultSha256": "41b57fffb9afdf7b9ab7d771172ebd484cbabd5bb3129412f5c98819a865026f",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "Article 5.2.1.7 section 5 expressly disapplies the above-4000-tonne sectoral standards when the permit determines otherwise. The title and structured action do not express this exception, and the conditions describe the own-treatment and covered-storage exemptions but not this separate permit derogation.",
+            "reviewedScope": "Article 5.2.1.7 sections 5-6 treatment and discharge threshold; review limited to explicit provision conditions, not a complete discharge-standard checklist.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6"
+            ],
+            "missingSources": [
+              "Full original annex 5.2.1.7 list located as search lead p-e7a5a0cb9799a6304d539a2e but not yet verified in full; complete annex 5.3.2(48) parameters, section 4.2.3bis and current amendment chain not independently reviewed."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The inspected direct clauses support the recorded adverse findings. Broader material context remains bounded, not verified complete.",
+            "reviewedScope": "Article 5.2.1.7 sections 5-6 treatment and discharge threshold; review limited to explicit provision conditions, not a complete discharge-standard checklist.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6"
+            ],
+            "missingSources": [
+              "Full original annex 5.2.1.7 list located as search lead p-e7a5a0cb9799a6304d539a2e but not yet verified in full; complete annex 5.3.2(48) parameters, section 4.2.3bis and current amendment chain not independently reviewed."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Original cited passages support the specific findings; additional evidence is needed before clean acceptance.",
+            "reviewedScope": "Article 5.2.1.7 sections 5-6 treatment and discharge threshold; review limited to explicit provision conditions, not a complete discharge-standard checklist.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6"
+            ],
+            "missingSources": [
+              "Full original annex 5.2.1.7 list located as search lead p-e7a5a0cb9799a6304d539a2e but not yet verified in full; complete annex 5.3.2(48) parameters, section 4.2.3bis and current amendment chain not independently reviewed."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "The archived wording and version headings were considered. Current legal force and temporal applicability were not established by this review.",
+            "reviewedScope": "Article 5.2.1.7 sections 5-6 treatment and discharge threshold; review limited to explicit provision conditions, not a complete discharge-standard checklist.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6"
+            ],
+            "missingSources": [
+              "Full original annex 5.2.1.7 list located as search lead p-e7a5a0cb9799a6304d539a2e but not yet verified in full; complete annex 5.3.2(48) parameters, section 4.2.3bis and current amendment chain not independently reviewed."
+            ]
+          },
+          "applicability": {
+            "value": "UNKNOWN",
+            "rationale": "Actual actor, site, permit, classification and applicable exceptions are not established for a concrete construction scenario.",
+            "reviewedScope": "Article 5.2.1.7 sections 5-6 treatment and discharge threshold; review limited to explicit provision conditions, not a complete discharge-standard checklist.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6"
+            ],
+            "missingSources": [
+              "Full original annex 5.2.1.7 list located as search lead p-e7a5a0cb9799a6304d539a2e but not yet verified in full; complete annex 5.3.2(48) parameters, section 4.2.3bis and current amendment chain not independently reviewed."
+            ]
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Distinct obligations have separate triggering facts or conditions.",
+            "reviewedScope": "Article 5.2.1.7 sections 5-6 treatment and discharge threshold; review limited to explicit provision conditions, not a complete discharge-standard checklist.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No complete semantic comparison to all other corpus records was performed.",
+            "reviewedScope": "Article 5.2.1.7 sections 5-6 treatment and discharge threshold; review limited to explicit provision conditions, not a complete discharge-standard checklist.",
+            "evidenceRefs": [],
+            "missingSources": [
+              "Semantic duplicate and overlap review not completed."
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The recorded adverse findings identify missing qualifications or separate obligation logic.",
+            "reviewedScope": "Article 5.2.1.7 sections 5-6 treatment and discharge threshold; review limited to explicit provision conditions, not a complete discharge-standard checklist.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6"
+            ],
+            "missingSources": [
+              "Full original annex 5.2.1.7 list located as search lead p-e7a5a0cb9799a6304d539a2e but not yet verified in full; complete annex 5.3.2(48) parameters, section 4.2.3bis and current amendment chain not independently reviewed."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONDITIONAL",
+            "rationale": "Conditionally relevant to operators of classified waste-storage installations; not all construction sites or temporary waste piles.",
+            "reviewedScope": "Article 5.2.1.7 sections 5-6 treatment and discharge threshold; review limited to explicit provision conditions, not a complete discharge-standard checklist.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_EXCEPTION"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "NON_ATOMIC"
+          }
+        ]
+      }
+    ]
+  },
+  "baseCommit": "803935db9671f4cbf903846b1f9e10ca7c3e80f5",
+  "createdAt": "2026-12-21T15:56:05Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
