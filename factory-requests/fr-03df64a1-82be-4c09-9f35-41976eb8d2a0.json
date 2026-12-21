@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-03df64a1-82be-4c09-9f35-41976eb8d2a0",
+  "sessionId": "chatgpt-20261221-ctx-7f28d1",
+  "operation": "defects.report",
+  "parameters": {
+    "component": "bundle.context",
+    "defectKey": "annex-passages-inherit-unrelated-article",
+    "title": "VLAREM annex passages inherit unrelated article locator",
+    "expected": "Annex text has its own provision locator; context groups and target selection respect annex boundaries.",
+    "actual": "Two consecutive wastewater measurement passages (p-3e2fb30f90c3006e2632bb96 and p-0a70006077381400491dd36a) have article metadata Art. 5.32.7bis. The prepared context consequently groups them with unrelated shooting-range provisions under a single target article.",
+    "reproduction": "Read the preparedReview referenced by the allocation receipt, open its two passage files and context/lk-52a2bd62-f1d5-4e81-936a-6d323361d5db.md. Compare passage article metadata, content topic and the target group header. Both passages have the same erroneous article label.",
+    "impact": "Incorrect provision navigation, unrelated target context, inflated omission counts and risk of missing material annex context.",
+    "evidenceRequestIds": [
+      "fr-96c8a314-257f-4b79-9d6a-e2b4f8d71035"
+    ]
+  },
+  "baseCommit": "106446e5dd04e117df2608a1028e576f55cc1e81",
+  "createdAt": "2026-12-21T14:46:00Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
