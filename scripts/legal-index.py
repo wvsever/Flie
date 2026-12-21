@@ -484,13 +484,15 @@ def passages(source, blocks):
 # IDs and canonical ranges unchanged; project corrected navigation at read time.
 RUBRIC_HEADER = re.compile(r"^(?:Art\.?\s+)?Rubriek\s+", re.I)
 RUBRIC_ROW = re.compile(r"^(\d+(?:\.\d+)*\.?)\s*\|")
+ANNEX_HEADER = re.compile(r"^\[?BIJLAGE\s+(\d+(?:\.\d+)*)\.?(?=\s+\(vanaf )", re.I)
 
 
 def rubric_block_labels(source_id, blocks):
     """Return per-block (version occurrence, locator) or None, never legal force.
 
     Restrict this layout to the registered VLAREM II consolidation. Only an
-    explicit dated rubric header activates it; any other version header ends it.
+    explicit dated rubric or numbered annex header activates it; any other
+    version header ends it.
     """
     if not (source_id == "flemish-vlarem-ii-1995" or source_id.startswith("flemish-vlarem-ii-1995-")):
         return None
@@ -504,6 +506,8 @@ def rubric_block_labels(source_id, blocks):
             if header and RUBRIC_HEADER.match(block.text):
                 active = (i, header[1] or "unknown", header[2] or "unspecified")
                 current = (i, "Bijlage 1 · Versieblok " + block.text)
+            elif header and (annex := ANNEX_HEADER.match(block.text)):
+                current = (i, f"Bijlage {annex[1]} · vanaf {header[1] or 'unknown'} tot {header[2] or 'unspecified'}")
         elif active:
             match = RUBRIC_ROW.match(block.text)
             if match:
@@ -523,9 +527,17 @@ def navigation_row(row, labels):
         return row
     if None in segment:
         corrected.insert(0, "Adjacent text (inspect original boundary)")
-    return {**row, "article": " / ".join(corrected), "paragraph": "",
-            "legacyArticle": row["article"], "legacyParagraph": row["paragraph"],
-            "locatorStatus": "RUBRIC_NAVIGATION_PROJECTION", "rubricLocators": corrected}
+    rubric_locators = [label for label in corrected if label.startswith("Bijlage 1 · Rubriek ")
+                       or label.startswith("Bijlage 1 · Versieblok ")]
+    annex_locators = [label for label in corrected if re.match(r"^Bijlage \d+(?:\.\d+)* · vanaf ", label)]
+    result = {**row, "article": " / ".join(corrected), "paragraph": "",
+              "legacyArticle": row["article"], "legacyParagraph": row["paragraph"],
+              "locatorStatus": "ANNEX_NAVIGATION_PROJECTION" if annex_locators else "RUBRIC_NAVIGATION_PROJECTION"}
+    if rubric_locators:
+        result["rubricLocators"] = corrected if not annex_locators else rubric_locators
+    if annex_locators:
+        result["annexLocators"] = annex_locators
+    return result
 
 
 def md(value):
