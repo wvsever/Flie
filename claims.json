@@ -59044,9 +59044,24 @@
    "attempt": 3,
    "baseCommit": "3205461780bab2bf7f80fb2e79e6c0798892f1be",
    "claimedAt": "2026-12-21T15:47:49Z",
-   "completion": null,
+   "completion": {
+    "blocked": [
+     "lk-023a3e35-0ac8-4fcd-90c2-e9b693d7ca55",
+     "lk-03196a07-9781-4d3d-aa8d-6c8b854a20e4",
+     "lk-0bad2a4a-28f7-41e3-8d06-48f7b2960f87"
+    ],
+    "completed": [
+     "lk-1540ffdd-bf51-4d78-8f1a-af465ebbf1c7",
+     "lk-40a94f8b-ce18-4c58-ae5f-5694ea64f799",
+     "lk-677c1046-23cf-4c04-a947-a2af4639bcd8",
+     "lk-68d2055a-8a37-4a0b-ac5a-1f6178b67443",
+     "lk-71fb303c-ed3c-44b4-9396-f747b9547572",
+     "lk-7f7d77c8-fafa-42d2-b597-47032ead75c3",
+     "lk-8cf2d647-9b84-4440-ae92-6f9cb5f57f86"
+    ]
+   },
    "exclusiveLR7C": true,
-   "expiresAt": "2026-12-21T19:47:49Z",
+   "expiresAt": null,
    "fence": 702,
    "heartbeatAt": "2026-12-21T15:47:49Z",
    "history": [
@@ -59059,6 +59074,36 @@
      "requestDigest": "28ce0eb775db577ea6d35c5e282d15861b263a9228a41e02bdc70b6a78009304",
      "requestId": "fr-7816ac2d-3e5b-4c81-a942-0e65d7b3f198",
      "to": "CLAIMED"
+    },
+    {
+     "actor": "chatgpt-20261221-lr7c-9e7b",
+     "at": "2026-12-21T17:41:29Z",
+     "baseCommit": "3205461780bab2bf7f80fb2e79e6c0798892f1be",
+     "from": "CLAIMED",
+     "reason": "advanced for completion",
+     "requestDigest": "7d226a8dd8290bf6fd59b81de1950b64a1945d09f72cc56ff4829b227227f9d6",
+     "requestId": "fr-2f7b19c4-8e65-4a32-bf09-6d3c51a8e742",
+     "to": "REVIEWING"
+    },
+    {
+     "actor": "chatgpt-20261221-lr7c-9e7b",
+     "at": "2026-12-21T17:41:29Z",
+     "baseCommit": "3205461780bab2bf7f80fb2e79e6c0798892f1be",
+     "from": "REVIEWING",
+     "reason": "advanced for completion",
+     "requestDigest": "7d226a8dd8290bf6fd59b81de1950b64a1945d09f72cc56ff4829b227227f9d6",
+     "requestId": "fr-2f7b19c4-8e65-4a32-bf09-6d3c51a8e742",
+     "to": "READY"
+    },
+    {
+     "actor": "chatgpt-20261221-lr7c-9e7b",
+     "at": "2026-12-21T17:41:29Z",
+     "baseCommit": "3205461780bab2bf7f80fb2e79e6c0798892f1be",
+     "from": "READY",
+     "reason": "completed; 3 blocked",
+     "requestDigest": "7d226a8dd8290bf6fd59b81de1950b64a1945d09f72cc56ff4829b227227f9d6",
+     "requestId": "fr-2f7b19c4-8e65-4a32-bf09-6d3c51a8e742",
+     "to": "COMPLETE"
     }
    ],
    "members": [
@@ -59134,7 +59179,7 @@
    },
    "role": "REVIEWER",
    "session": "chatgpt-20261221-lr7c-9e7b",
-   "state": "CLAIMED",
+   "state": "COMPLETE",
    "ttl": 14400
   },
   {
@@ -60185,5 +60230,5 @@
  },
  "fence": 713,
  "ledgerVersion": "1.0.0",
- "revision": 1076
+ "revision": 1077
 }
