@@ -1,0 +1,528 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-cee034dcbb550e8b945794d7",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-lr7c-20261220-1725-7e4c"
+  },
+  "baseCommit": "90a437f1b5931cc7f8c0f91bcde2f1ad0fabc407",
+  "startedAt": "2026-12-21T07:43:23Z",
+  "completedAt": "2026-12-21T07:50:05Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964"
+    }
+  ],
+  "assigned": [
+    "lk-d1b3f8e6-a37b-4ce2-9d81-b6c21f3a000b",
+    "lk-d1c7a2b9-a71c-4bd3-9e82-c8d2a7f10007",
+    "lk-d1e6b9f4-e4b7-4a2d-9f31-c1b8d7a20008",
+    "lk-d7b310c9-c48a-49e1-8d72-b7c1a6e2000b",
+    "lk-de7b9f30-e16a-4db8-9ac3-d0a3b7c10004",
+    "lk-e71f2c9b-a71c-4bd3-9e82-c8d2a7f10006",
+    "lk-f1d8a3c7-a71c-4bd3-9e82-c8d2a7f10004",
+    "lk-f4c7a61d-e31c-46a9-8db7-d31a6f2c0006",
+    "lk-f8b2e61c-e31c-46a9-8db7-d31a6f2c000b",
+    "lk-fa91d5c3-a72c-4bd9-8e61-dc39a7b20005"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 90a437f1b5931cc7f8c0f91bcde2f1ad0fabc407",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 10.5
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 90a437f1b5931cc7f8c0f91bcde2f1ad0fabc407",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.4
+    }
+  ],
+  "notes": "Independent LR7-C semantic reassessment using exclusive claims.nextPrepared allocation and the original successful immutable pool preparation receipt. Receipt, index and assigned member digests matched; no additional preparation requested. No known prior review exposure listed; blindness is not independently verified. All assigned proposition records and direct cited passages examined, with material targeted contextual passages. Prepared response reports 114 omitted candidate passages: these are not asserted exhaustively reviewed. Current authentic amendment/corrigendum/implementing-act chain, complete context, sector applicability and corpus-wide uniqueness remain unresolved as specified per item. No clean PASS or restored legal validity claimed.",
+  "items": [
+    {
+      "propositionId": "lk-d1b3f8e6-a37b-4ce2-9d81-b6c21f3a000b",
+      "inputSha256": "31660bf730673128f21cf7be3bea850d60a757e0daa09cb012e8fb63f47b25cc",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The relevant text is Annex VII point 3, not Article 20 as mechanically indexed. The underlying rule is supported, but exact current annex/version and temporal chain have not been independently established.",
+          "proposedCorrection": "Bind the correct annex locator and current authoritative version; preserve aggregate rather than transaction-level rounding.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "missingSource": "Authentic current Annex VII and amendment/corrigendum chain, applicable GWP conversion and quota implementing decisions."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b7b0663cc67e7d822e70d450",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined directly cited archived legislative passage or material contextual passage; no legal record written."
+        },
+        {
+          "passageId": "p-b93db57dd2ca19dbe021020f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined directly cited archived legislative passage or material contextual passage; no legal record written."
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Annex VII point 3 provides cumulative quantities of all HFCs expressed in tonnes CO2-equivalent rounded to the nearest tonne for reference values and quotas under arts. 16–17. The source passage is mechanically labelled art. 20 although it is Annex VII: point 4 immediately follows and Annex VIII begins at block 1774. Article 17(1),(4) assigns reference-value determination and quota allocation to the Commission. The general actor wording does not establish a separate obligation for downstream installers or require rounding of individual cylinders, transactions or equipment records. No material contradiction in the bounded calculation definition identified.",
+      "unreadSources": [
+        "Authentic current Annex VII and amendment/corrigendum chain, applicable GWP conversion and quota implementing decisions."
+      ]
+    },
+    {
+      "propositionId": "lk-d1c7a2b9-a71c-4bd3-9e82-c8d2a7f10007",
+      "inputSha256": "8e170843a84b7818ac74419567545879b6d39038b2a5722ec141c0bd2fe8bac4",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Unqualified payment prerequisite omits the expressly free redistribution of unpaid quotas through 31 December 2027 to fully paying declarants under Article 17(5), followed by cancellation from 1 January 2028.",
+          "proposedCorrection": "Limit the payment prerequisite to ordinary allocation and separately represent the transitional redistribution/cancellation rules.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Base payment rule and partial-allocation permission have different conditions and consequences.",
+          "proposedCorrection": "Represent linked payment and partial-allocation rules with the portal deadline and delegated adjustments.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b93db57dd2ca19dbe021020f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined directly cited archived legislative passage or material contextual passage; no legal record written."
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Art. 17(5) first and second subparagraphs support the base EUR 3 per tonne CO2-equivalent, portal notice of amount and deadline, and partial payment resulting in corresponding partial allocation. The third subparagraph creates a materially distinct exception: until 31 December 2027 unpaid quota is redistributed free to eligible producers/importers who fully paid their maximum and filed a declaration under paragraph 3; from 1 January 2028 unpaid quota is cancelled. The following subparagraph allows emergency measures for allocation implementation problems. Paragraph 6 permits delegated inflation adjustment to amount and remaining-quota mechanism. The statement that allocation follows payment must be limited to the ordinary paid allocation and should not be read as precluding free redistribution. The current actual fee cannot be certified from the base text alone.",
+      "unreadSources": [
+        "Current delegated acts under art. 17(6), payment implementing acts, authentic version chain and actual F-gas portal notice/eligibility."
+      ]
+    },
+    {
+      "propositionId": "lk-d1e6b9f4-e4b7-4a2d-9f31-c1b8d7a20008",
+      "inputSha256": "deac7139bc2f6da5127eb26722d8172613cfc693bcd5fccbc20ca42a4fdc8d5e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The mandatory seizure/destruction provision specifically references Article 11(3), second subparagraph, point (a), not all containers treated as non-refillable under both (a) and (b). The action fails to delimit the referenced category.",
+          "proposedCorrection": "Restore the exact point (a) reference, gas scope and analytical/laboratory exclusion; distinguish other cases and the alternative measures in Article 23(12).",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Customs seizure/notification and market surveillance withdrawal/recall are obligations of different authorities.",
+          "proposedCorrection": "Separate linked authority duties.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-47831c3dfbd6377bff4ab8d6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined directly cited archived legislative passage or material contextual passage; no legal record written."
+        },
+        {
+          "passageId": "p-72af2cdf20072e9576b288ef",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined directly cited archived legislative passage or material contextual passage; no legal record written."
+        },
+        {
+          "passageId": "p-d86417ec4d5d718aa243d0c4",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined directly cited archived legislative passage or material contextual passage; no legal record written."
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Article 23(12) first subparagraph requires customs seizure/confiscation for destruction or notification of competent authorities and market surveillance withdrawal/recall. It explicitly references art. 11(3), second subparagraph, point (a): containers that cannot be refilled without adaptation. Point (b) separately includes containers that could be refilled but lack return arrangements. Article 11(3) also limits the gas scope to Annex I and Annex II section 1 and exempts analytical/laboratory uses. The general term prohibited non-refillable containers without the cross-reference can wrongly extend mandatory destruction to point (b); alternative measures in other illegal cases under art. 23(12) must not be conflated. The customs-code and market-surveillance procedural cross-references have not been independently verified.",
+      "unreadSources": [
+        "Current authentic text/corrigenda and applicable provisions of Regulation 952/2013 arts. 197–198 and Regulation 2019/1020 art. 16; container and gas classification."
+      ]
+    },
+    {
+      "propositionId": "lk-d7b310c9-c48a-49e1-8d72-b7c1a6e2000b",
+      "inputSha256": "ab36b88fb1e1c656036ac87cd0dbbf95cb6eb56ab7f8e6be93985b232d08941c",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The future report deadline is supported, but the current legal version and whether a later instrument changes the obligation have not been established.",
+          "proposedCorrection": "Verify the current authoritative text; keep the obligation distinct from any future report or Annex IV amendment.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "missingSource": "Authentic current Article 35 and amendment chain; actual report or subsequent legislative proposal if issued."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-24f362506a18881b48adb5a4",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined directly cited archived legislative passage or material contextual passage; no legal record written."
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Article 35(3) supports the 1 July 2027 deadline, stated four alternative-performance criteria, and conditional legislative proposal to Parliament and Council to amend Annex IV. It is an evaluation obligation of the Commission, not a ban or an automatic amendment. The archived wording supports the bounded proposition; no material contradiction found. A subsequent legislative proposal, amendment or published report is not established by the archived duty.",
+      "unreadSources": [
+        "Authentic current Article 35 and amendment chain; actual report or subsequent legislative proposal if issued."
+      ]
+    },
+    {
+      "propositionId": "lk-de7b9f30-e16a-4db8-9ac3-d0a3b7c10004",
+      "inputSha256": "4eda7155c490167ba2dc75fe08db8da85d2d1e9f51c3b975952517fa0f67c951",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "Article 18(2) applies to both the Article 17(3) declaration and an Article 17(4) allocation on that basis, not unqualified Article 17(4) allocations. The actor wording loses that distinction.",
+          "proposedCorrection": "Specify both eligibility events and the on-that-basis limitation; link the other Article 18 and 20 registration conditions.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Eligibility requirement and provision of documents upon request have distinct triggers.",
+          "proposedCorrection": "Separate linked eligibility and evidence-on-request requirements.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-85384a4d0134cd79db2920c0",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined directly cited archived legislative passage or material contextual passage; no legal record written."
+        },
+        {
+          "passageId": "p-b93db57dd2ca19dbe021020f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined directly cited archived legislative passage or material contextual passage; no legal record written."
+        },
+        {
+          "passageId": "p-b60938ae851225d69f19cce3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined directly cited archived legislative passage or material contextual passage; no legal record written."
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Article 18(2) supports three consecutive years preceding the allocation period of experience in chemical trading or servicing the listed equipment, with documentary evidence on Commission request. The provision makes this an eligibility condition for BOTH submitting an Article 17(3) declaration and receiving Article 17(4) quota on that basis; the proposition actor mentions only seeking allocation and may be understood as applying to all allocations. Art. 18(1),(3) additionally requires EU establishment/sole representative, physical address and common ultimate beneficial owner treatment; Art. 20(4) requires valid portal registration before declaration/allocation. Experience is not sufficient eligibility by itself.",
+      "unreadSources": [
+        "Authentic current version chain; implementing rules for registration/eligibility and documentation; applicant establishment, ownership and experience facts."
+      ]
+    },
+    {
+      "propositionId": "lk-e71f2c9b-a71c-4bd3-9e82-c8d2a7f10006",
+      "inputSha256": "cf97bdf079726c5a67725ab19af9cd81f0722f50384595bacc7b86b99e0bae95",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "The declaration permission is qualified by Article 18(2) experience eligibility and Article 20(4)(b) valid registration. A bare producer/importer actor overstates eligibility.",
+          "proposedCorrection": "Add the prerequisites or explicit dependencies on the corresponding eligibility/registration rules; retain the permissive modality and exact statutory cycle.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b93db57dd2ca19dbe021020f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined directly cited archived legislative passage or material contextual passage; no legal record written."
+        },
+        {
+          "passageId": "p-85384a4d0134cd79db2920c0",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined directly cited archived legislative passage or material contextual passage; no legal record written."
+        },
+        {
+          "passageId": "p-b60938ae851225d69f19cce3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined directly cited archived legislative passage or material contextual passage; no legal record written."
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "The dates 1 June 2024 and 1 April 2027, then at least every three years, and optional declaration via F-gas portal for Annex VIII reserve quota match Article 17(3). The expression 'may' is a permission, not an annual mandatory declaration. Article 18(2) limits declaration eligibility to producers/importers with qualifying three-year experience; Article 18(3) addresses common ultimate beneficial ownership; Article 20(4)(b) requires valid portal registration before declaration. The formal record omits these essential prerequisites. Do not infer a future declaration opening or specific portal deadline beyond the legal dates.",
+      "unreadSources": [
+        "Authentic version chain and actual portal declaration procedures; registration, experience and ownership evidence."
+      ]
+    },
+    {
+      "propositionId": "lk-f1d8a3c7-a71c-4bd3-9e82-c8d2a7f10004",
+      "inputSha256": "62b1944c535d37a19a961532d8f27cda8b67dc0f7447c8f3b5e6a73992c7435b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The formal scope is circular: 'Article 7(5) undertaking and records scope' does not identify Annex I section 1 substances for Article 16(2) exempt applications, or the actor activities. It cannot safely determine the retention trigger.",
+          "proposedCorrection": "Specify these cumulative conditions and link the first-subparagraph minimum record fields; distinguish other Article 7 retention duties.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Retention and provision on request are separate triggers.",
+          "proposedCorrection": "Separate linked retention and availability duties.",
+          "evidenceIds": ["e1"],
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-650d8dfae9dcaf59c01ba7ad",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined directly cited archived legislative passage or material contextual passage; no legal record written."
+        },
+        {
+          "passageId": "p-b74e06c07974f48e5ea039e4",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined directly cited archived legislative passage or material contextual passage; no legal record written."
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Article 7(5) second subparagraph supports at least five-year retention after production, placing on market, supply or receipt and availability to competent national authorities or Commission upon request. First subparagraph restricts actor and records to undertakings producing (including by-product), placing on market, supplying or receiving Annex I section 1 substances intended for Article 16(2) exempt uses and specifies minimum data. The existing condition merely refers back to Article 7(5), without operationalising this essential scope. The distinct Article 7(1)–(4) equipment, purchaser and sales logs do not inherit this event trigger. The authorities' confidentiality obligation is separate.",
+      "unreadSources": [
+        "Current authentic Article 7 and Article 16(2) exempt uses, applicable gas classification and any Article 7(6) implementing formats."
+      ]
+    },
+    {
+      "propositionId": "lk-f4c7a61d-e31c-46a9-8db7-d31a6f2c0006",
+      "inputSha256": "18680a78871f505fdcb86bdcea974b6257e60aa0f2b7994038be66895e836c6c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The action uses the vague 'restricts' rather than the Article 11(1) prohibition on placing covered equipment on the market from the Annex IV date.",
+          "proposedCorrection": "State exact prohibition, event and date; distinguish equipment operation, servicing and commissioning.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "Only the site-safety exception is formally represented; the general Article 11(1),(2),(5) exceptions and limited repair-parts route materially qualify the prohibition.",
+          "proposedCorrection": "Bind relevant general derogations and case-specific implementing exemptions as distinct conditions; do not imply a blanket safety or existing-equipment exemption.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-010a59e2abf22e1aefe376c8",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined directly cited archived legislative passage or material contextual passage; no legal record written."
+        },
+        {
+          "passageId": "p-72af2cdf20072e9576b288ef",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined directly cited archived legislative passage or material contextual passage; no legal record written."
+        },
+        {
+          "passageId": "p-d86417ec4d5d718aa243d0c4",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined directly cited archived legislative passage or material contextual passage; no legal record written."
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Annex IV point 7(c) in the archived table supports the ≤12 kW threshold, F-gas restriction, site safety exception and 1 January 2032 date. Article 11(1) makes placing on the market prohibited from the listed date and exempts military equipment; it permits qualifying repair/service parts without increased capacity, gas quantity or GWP. Article 11(2) provides the ecodesign lifecycle-emission exception; Article 11(5) allows specific Commission implementing exemptions up to four years on substantiated Member State authority request. These are not general rights to self-exempt. The action 'restricts' does not state the actual prohibition modality and formal exceptions omit the general Article 11 exceptions. Do not equate this future placing-on-market restriction with existing equipment use or separate commissioning rules.",
+      "unreadSources": [
+        "Authentic Annex IV and Article 11 version/corrigendum chain through 21 December 2026; applicable specific implementing exemptions and category/safety facts."
+      ]
+    },
+    {
+      "propositionId": "lk-f8b2e61c-e31c-46a9-8db7-d31a6f2c000b",
+      "inputSha256": "18d8dec33cb358202adb0f0fa9c1c9b572e26771b1bfc013c4aefa9ac9f67836",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Point 8(e) is residual within stationary self-contained AC/heat pumps excluding chillers, with distinct categories in 8(a)–(d). The formal action does not delimit this boundary sufficiently for applying the 2030 date.",
+          "proposedCorrection": "Bind the parent heading and exclusion/category decision rules, rather than assigning 2030 to all self-contained heat pumps.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Article 11(5) permits specific Commission implementing exemptions for up to four years under stated conditions. The record's otherwise detailed exception set omits that route.",
+          "proposedCorrection": "Link the separate implementing exemption mechanism and verify any actual exemption rather than presuming one.",
+          "evidenceIds": ["e4", "e5", "e6"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-010a59e2abf22e1aefe376c8",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined directly cited archived legislative passage or material contextual passage; no legal record written."
+        },
+        {
+          "passageId": "p-72af2cdf20072e9576b288ef",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined directly cited archived legislative passage or material contextual passage; no legal record written."
+        },
+        {
+          "passageId": "p-d86417ec4d5d718aa243d0c4",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined directly cited archived legislative passage or material contextual passage; no legal record written."
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "The archived Annex IV point 8(e) provides GWP ≥150 for other self-contained AC and heat pumps from 1 January 2030, with site-safety exception where GWP below 150 cannot be used and limit 750. The parent heading is stationary equipment excluding chillers; other subpoints 8(a)–(d) cover different equipment/capacity categories and earlier/later dates. The residual 'other' category is not a universal date for self-contained equipment. Article 11(1),(2) military, repair/service and lower lifecycle emission exceptions are correctly included with the stated conditions. Article 11(5) additional Commission implementing derogations are omitted; eligibility is not self-certified. The original source includes corrigendum markers; current annex and subsequent implementing exemptions remain unverified.",
+      "unreadSources": [
+        "Authentic current Annex IV/Article 11 with corrigenda and later amendments, applicable Article 11(5) implementing exemptions; stationary/category and site-safety facts."
+      ]
+    },
+    {
+      "propositionId": "lk-fa91d5c3-a72c-4bd9-8e61-dc39a7b20005",
+      "inputSha256": "9bc621938ec9d5a50d53429eb3e0601c1d793f4606b81b3323e647d1ac5c4a33",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "Article 23(10) expressly includes the declarant when the importer is unavailable, which the actor omits.",
+          "proposedCorrection": "Include the qualified declarant fallback at customs controls, not a universal declarant duty.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "The personal-effects exception in Article 22(1) applies to products and equipment, not indiscriminately to all fluorinated gas imports or exports.",
+          "proposedCorrection": "Separate temporary storage and personal effects; explicitly bind the latter to products/equipment.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Article 20(5) defines the required licence as valid F-gas Portal registration at import/export. The action omits this central operational fact despite Article 22's cross-reference.",
+          "proposedCorrection": "Link validated registration and validity at the transaction time, retaining the legal licence wording.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d69e94f822684243af53b00b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined directly cited archived legislative passage or material contextual passage; no legal record written."
+        },
+        {
+          "passageId": "p-b60938ae851225d69f19cce3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined directly cited archived legislative passage or material contextual passage; no legal record written."
+        },
+        {
+          "passageId": "p-379dcb4c6dcc4cfd904b424d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined directly cited archived legislative passage or material contextual passage; no legal record written."
+        },
+        {
+          "passageId": "p-47831c3dfbd6377bff4ab8d6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Examined directly cited archived legislative passage or material contextual passage; no legal record written."
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "The archived Article 22(1) text supports presenting a valid Commission licence for imports/exports of F-gases and products/equipment containing them, except temporary storage; paragraph does not apply to products/equipment which are personal effects. Article 20(4),(5) specifies that validated, non-suspended/non-withdrawn F-gas Portal registration valid at time of import/export constitutes the licence, not a separate unspecified document. Article 23(10) provides that during controls the importer or, if unavailable, declarant, or exporter as applicable supplies the licence. The actor and exceptions are too compressed: personal effects are expressly limited to products/equipment, and declarant fallback is omitted. Do not extend exception to bulk F-gas solely on assertion of personal use.",
+      "unreadSources": [
+        "Authentic current Article 22 corrigenda and amendment chain; Union Customs Code temporary-storage definition and applicable registration implementing measures; customs role and goods facts."
+      ]
+    }
+  ]
+}
