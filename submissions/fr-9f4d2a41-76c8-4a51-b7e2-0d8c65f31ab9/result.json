@@ -1,0 +1,603 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-c05989348044ea5c698264b5",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-20261221-lr7c-9f4d2a"
+  },
+  "baseCommit": "106446e5dd04e117df2608a1028e576f55cc1e81",
+  "startedAt": "2026-12-21T14:46:00Z",
+  "completedAt": "2026-12-21T17:00:00Z",
+  "assigned": [
+    "lk-c0a03eb5-5d3b-4fc2-983d-553026cba485",
+    "lk-c105908d-bc69-4e63-b462-f8d744b590de",
+    "lk-c25c1a67-0f33-4547-8a69-18f04a97aa41",
+    "lk-c298397c-af4b-403b-893c-45e3b019ec27",
+    "lk-c4a7a0d1-dacc-4925-92ed-e8df3afcac24",
+    "lk-c4fa447f-4bf6-4289-adaa-a61a01c827da",
+    "lk-c6609597-61d5-4679-a3d0-26f2ce7bc3ac",
+    "lk-c6d9215f-896b-4fa2-8f0d-9fe5d9aabe99",
+    "lk-c9ef36fc-3585-44d6-a13e-e9eba84d4cbd",
+    "lk-caf31c2d-6a7b-4016-8ec8-32297bebc4b7"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-c0a03eb5-5d3b-4fc2-983d-553026cba485",
+      "inputSha256": "3e639477f882c19999efb2466e22cd6565a0c2ff0638574aceccc05eac4e350b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "Excavating a tank does not establish that the contractor is the statutory operator. Certificate custody is explicitly assigned to the operator.",
+          "proposedCorrection": "Distinguish legal operator responsibility from the contractor's practical activity.",
+          "evidenceIds": [
+            "e2",
+            "e16"
+          ],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/2",
+          "explanation": "The structured corrosivity condition omits the moderately corrosive branch. If cathodic protection is initially omitted, monitoring and protection at a potential more positive than -500 mV are required. The limitation acknowledges this but not the operative condition.",
+          "proposedCorrection": "Expose the monitoring requirement and trigger, retaining study exemptions and expert oversight.",
+          "evidenceIds": [
+            "e11",
+            "e12",
+            "e13"
+          ],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7ab08eeb4a18321553821fce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60e856b825203c2499c1a6ca",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "3e639477f882c19999efb2466e22cd6565a0c2ff0638574aceccc05eac4e350b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Current force and complete Article 5.17.3.1.6 §3 and Annex 5.17.5 derogation context outstanding."
+      ],
+      "notes": "Bounded independent adverse review of archived operative text; no legal-force approval or proposition edits."
+    },
+    {
+      "propositionId": "lk-c105908d-bc69-4e63-b462-f8d744b590de",
+      "inputSha256": "4fb7f485aef54297a63a4d972a97bd9e25aa8b66560fbe512e48408c088a7d7b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Research, development and testing of new products and processes under X/Y rubrics and rubric 59 are expressly excluded from classification. The general actor and aggregation condition omit these exclusions.",
+          "proposedCorrection": "Add the stated exceptions, not a blanket research exemption.",
+          "evidenceIds": [
+            "e3",
+            "e4"
+          ],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "M2 requires applying an environmental management system. Describing it as 'own' implies a specific ownership or internal audit model not established by the legend.",
+          "proposedCorrection": "Use the precise M2 definition, distinguishing M1's express external-auditor requirement.",
+          "evidenceIds": [
+            "e7"
+          ],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c4bee0f9e7e53cc4cea14e48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37b7a3974f7eb33e52dd0c1d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "4fb7f485aef54297a63a4d972a97bd9e25aa8b66560fbe512e48408c088a7d7b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Independent verification of the explanatory annex's legal force and amending acts through 21 December outstanding."
+      ],
+      "notes": "Bounded independent adverse review of archived operative text; no legal-force approval or proposition edits."
+    },
+    {
+      "propositionId": "lk-c298397c-af4b-403b-893c-45e3b019ec27",
+      "inputSha256": "65afd8125c0d598bcae11db49089a8105ccf2511b4f61e41dbe512c4755b996d",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The newly classified rubric 6.4 and rubric 17.2/17.3 regimes and the separately triggered §7 previously permitted reclassification cohort are grouped. First examination, continuing exemption and non-tank-park construction deadlines are distinct legal consequences. Retrieved 2025 examination provisions also distinguish tank size and liquid group.",
+          "proposedCorrection": "Split by statutory cohort and consequence. Retain the already correctly recorded technical-feasibility and permit qualifications and past dates.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e10"
+          ],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0ff62a3fd331e5eebcc43b26",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-506eade7d1273ebd5b0ea34a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e168ef950382a312c910573",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f4f9d1c26069a75f657aa5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-93f969338ba0a6e5517597ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-085f82ec373050ef6fec98f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d55efc8f71bb158899e025b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e7231f6be7d459387cb735e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99410550b1163d0829f676d5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "65afd8125c0d598bcae11db49089a8105ccf2511b4f61e41dbe512c4755b996d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Current force of the historical-cohort versions and the remaining cross-referenced construction articles 5.6.1.3.6–.8 and 5.17.4.3.6–.8 not established."
+      ],
+      "notes": "Bounded independent adverse review of archived operative text; no legal-force approval or proposition edits."
+    },
+    {
+      "propositionId": "lk-c4a7a0d1-dacc-4925-92ed-e8df3afcac24",
+      "inputSha256": "d4f5e668b2ca59d6f9f58e8980e38cddd290e9f05dc46d217d6fe503c1db0a80",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/conditions/3",
+          "explanation": "The disjunctive paraphrase merges conditions for retrospective construction control with a separate clause prescribing how control is performed if a different liquid is used. Different-liquid filling alone is not independently established as permission for retrospective approval.",
+          "proposedCorrection": "Retain the original conditional structure and distinguish the different-liquid control procedure.",
+          "evidenceIds": [
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Retrospective control on changed destination and prior expert assessment of repairs have distinct triggers and outcomes. Mandatory submission for expert assessment is not mandatory new construction control.",
+          "proposedCorrection": "Separate point 2.3.1 from point 2.3.2 and preserve the already recorded 2025 scope.",
+          "evidenceIds": [
+            "e2",
+            "e5",
+            "e7",
+            "e8",
+            "e9"
+          ],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fd31c82a7a5c35d1e4e534e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b963a2e0f165614e34f7f6c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f23226341a3f3e74ef99d384",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "d4f5e668b2ca59d6f9f58e8980e38cddd290e9f05dc46d217d6fe503c1db0a80",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Pre-2025 Annex 5.17.2 text and independent current force verification outstanding."
+      ],
+      "notes": "Bounded independent adverse review of archived operative text; no legal-force approval or proposition edits."
+    },
+    {
+      "propositionId": "lk-c4fa447f-4bf6-4289-adaa-a61a01c827da",
+      "inputSha256": "14f37c1970c976c3a48da3127ebd34d1936fc924e14bd16ef9e0c54e83865c1f",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Annual delivery, document availability, information on request and upon changes, annual explanation and the committee's own advisory responsibilities have different actors and triggers.",
+          "proposedCorrection": "Split by actor and trigger, retaining the existing 1 April deadline for both report and annex availability.",
+          "evidenceIds": [
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10"
+          ],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The action omits the new-product information trigger although the title includes it; §1, 4° lists changes worsening or creating risks and additionally use or manufacture of new products.",
+          "proposedCorrection": "Align the structured action with the title and source.",
+          "evidenceIds": [
+            "e6"
+          ],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-77bb25f05e5556b37ad3644c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-92e4f4bb2c0fe93befa13ff2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c50ed17d8818122bccfaa0d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eeec1c90943cadc8ea8659ae",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "14f37c1970c976c3a48da3127ebd34d1936fc924e14bd16ef9e0c54e83865c1f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Current force and representative substitution where no committee exists require separate evidence."
+      ],
+      "notes": "Bounded independent adverse review of archived operative text; no legal-force approval or proposition edits."
+    },
+    {
+      "propositionId": "lk-c6d9215f-896b-4fa2-8f0d-9fe5d9aabe99",
+      "inputSha256": "0aed73d04ab1582c0bc904bdfc619dfe5012bdd392904d0bd789a26049e0bf19",
+      "digestVersion": "2",
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The categorical 'only build reinforced-concrete cellars' action is not reconcilable as an unconditional retrieval statement with the express competing readings in the second exception. Chapter I §4 ends with the expert-study alternative while §2 expressly restricts protection-zone cellars.",
+          "proposedCorrection": "Preserve both readings pending authoritative resolution and separate the other-fertiliser rule.",
+          "evidenceIds": [
+            "e1",
+            "e7",
+            "e8"
+          ],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Article 5.28.2.3 §9 imposes §2(b)–(f) on existing slurry stores, not §2(a) through that transitional route. This qualification is present only in limitations.",
+          "proposedCorrection": "Expose this existing-store qualification in structured scope.",
+          "evidenceIds": [
+            "e2",
+            "e4"
+          ],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2503894e3898e48b4f663c7d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4ee10c1565793dd75f466db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c073a1522e039932ae74d02a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1a32f77de84946d0b901a41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2886907eabd4cafa052d4e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9046add945185ef6c345ae03",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "0aed73d04ab1582c0bc904bdfc619dfe5012bdd392904d0bd789a26049e0bf19",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authoritative interpretation of chapter I §§2/4, livestock Article 5.9.2.3 and current legal-force evidence outstanding."
+      ],
+      "notes": "Bounded independent adverse review of archived operative text; no legal-force approval or proposition edits."
+    },
+    {
+      "propositionId": "lk-c9ef36fc-3585-44d6-a13e-e9eba84d4cbd",
+      "inputSha256": "dd35312bc8df3b2b96bad3d0390e150d2f5597339cd0a16f0b0352446cda0d1d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Article 5.6.1.1.1 §2 excludes short-term transport-related storage including transshipment, except regular short-term storage facilities at ports, quays or rail yards. The empty exception array omits the distinction.",
+          "proposedCorrection": "Represent both exclusion and counter-exception, not a blanket transport exemption.",
+          "evidenceIds": [
+            "e9",
+            "e10"
+          ],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Article 5.6.1.3.9 §3 separately requires appropriate removal of the resulting waste stream after emptying collection equipment. The structured action stops at emptying pits.",
+          "proposedCorrection": "Record appropriate removal without inventing a disposal method.",
+          "evidenceIds": [
+            "e4"
+          ],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7c1088b4d3b8eaa7979a1f8f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f55ef72404561fe9459554f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57053eb67f9c0f2d108f3151",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e393b4caebe76ba31d281581",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2fac2781995b20d44ec1be77",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c91c23bcbc4e1b8c95d727cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f6349bf9bb4aa7fb25ab0519",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b65af48da4eb66b8d6bf2f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-628a88590184136c92f453f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eebc543041c06a7aaa448dce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-979e99f35465cf5f126c90a1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-deeabd71f8da32adc8be24fc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "dd35312bc8df3b2b96bad3d0390e150d2f5597339cd0a16f0b0352446cda0d1d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Independent current force and any additional contaminated-water disposal rules outstanding; no specific disposal route concluded."
+      ],
+      "notes": "Bounded independent adverse review of archived operative text; no legal-force approval or proposition edits."
+    },
+    {
+      "propositionId": "lk-caf31c2d-6a7b-4016-8ec8-32297bebc4b7",
+      "inputSha256": "e4f987d30afaacd0db6545cb251ea6d16f08e9b67f0a9ece641a8dc143117412",
+      "digestVersion": "2",
+      "disposition": "MERGE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Independent comparison of the full Article 6.11.1 passage and the canonical candidate establishes the same prohibition, operative exceptions and jurisdiction. The candidate contains a fuller evidence inventory, including solid fossil fuel in a patio heater. The narrower record adds no independent rule.",
+          "proposedCorrection": "Retain historical rejection and consolidate only after independent validation of the canonical candidate.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5c55f993247e4c3872de6dee",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "e4f987d30afaacd0db6545cb251ea6d16f08e9b67f0a9ece641a8dc143117412",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {
+        "lk-8b3482fe-06e4-4d6e-8c2c-b8e37fe5b4ad": "569ad8077fa3a6cd58ef37200620e67bf5bd4e71756c8b13f2953fe87ed1872c"
+      },
+      "unreadSources": [
+        "Current force and separate waste legislation not established by the duplicate comparison."
+      ],
+      "notes": "Bounded independent adverse review of archived operative text; no legal-force approval or proposition edits."
+    }
+  ],
+  "blocked": [
+    {
+      "propositionId": "lk-c25c1a67-0f33-4547-8a69-18f04a97aa41",
+      "inputSha256": "5a654778c96e97615ec4fe5d5f94f8d1e0af48cbafc424ecbec7ae5faa421a75",
+      "reason": "LEGISLATIVE_CONTEXT_INCOMPLETE: Article 4.1.5.2 archived text supports the recorded duty, but independent comparison with the 13 December 2026 consolidation and amendment/commencement chain through 21 December remains outstanding; no basis read for employee representation when none of the named bodies exists."
+    },
+    {
+      "propositionId": "lk-c6609597-61d5-4679-a3d0-26f2ce7bc3ac",
+      "inputSha256": "7acefa83c76ea332d90b6f5324b54d7710bfb90fbe5fe857590b29ddf7f3fd0b",
+      "reason": "LEGISLATIVE_CONTEXT_INCOMPLETE: Article 5.53.6.5.2 pumping-test cascade has not been retrieved, and Article 2.6.2.1 of the water decree cross-refers to the former Article 5.53.6.1.1 §2. Preserve the unresolved question whether the >10 m³/h consent clause governs sewer discharge only, as the read Articles 5.53.6.1.3 §5 and 5.53.6.1/1.3 §5 indicate."
+    }
+  ],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 106446e5dd04e117df2608a1028e576f55cc1e81",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 10.2
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 106446e5dd04e117df2608a1028e576f55cc1e81",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.2
+    }
+  ],
+  "notes": "Partial LR7-C reassessment; non-blind attestation. No unqualified force determination. Previously recorded qualifications are not reported as missing. Existing legal records are unchanged."
+}
