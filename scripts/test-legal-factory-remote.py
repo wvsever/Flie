@@ -255,7 +255,8 @@ class DefectIntakeTests(unittest.TestCase):
                 row = dict(payload, number=123, state="open")
                 self.issues.append(row)
                 return row
-            self.comments.setdefault(path, []).append(payload)
+            self.comments.setdefault(path, []).append(dict(
+                payload, user={"id": 41898282, "login": "github-actions[bot]"}))
             return payload
 
     def setUp(self):
@@ -295,8 +296,56 @@ class DefectIntakeTests(unittest.TestCase):
         result = self.intake.intake(self.api, dict(self.params, existingIssueNumber=7), self.evidence)
         self.assertEqual(result["outcome"], "EVIDENCE_ADDED")
         self.assertEqual(self.api.writes[0][0], "/issues/7/comments")
+        self.assertTrue(result["aliasRecorded"])
+        # Explicit association is durable even if the original issue is renamed.
+        self.api.issues[0]["title"] = "Renamed legacy defect"
+        result = self.intake.intake(self.api, dict(self.params, distinctFrom=[7]), self.evidence)
+        self.assertEqual(result["outcome"], "ALREADY_REPORTED")
+        self.assertEqual(result["issue"]["number"], 7)
+        self.assertEqual(len(self.api.writes), 1)
+        result = self.intake.intake(self.api, self.params, [dict(self.evidence[0], requestId="fr-2")])
+        self.assertEqual(result["outcome"], "EVIDENCE_ADDED")
+        self.assertEqual(result["issue"]["number"], 7)
+
+    def test_differentiating_candidates_before_alias_allows_distinct_issue(self):
+        self.api.issues = [{"number": 7, "title": self.params["title"], "state": "open", "body": ""}]
         result = self.intake.intake(self.api, dict(self.params, distinctFrom=[7]), self.evidence)
         self.assertEqual(result["outcome"], "CREATED")
+
+    def test_root_cause_synonyms_and_overlapping_diagnostics_are_candidates(self):
+        params = dict(self.params, component="issues.submit", defectKey="dedicated-lane-no-queue-admission",
+                      title="Dedicated issue lane does not automatically admit accepted issue submissions",
+                      expected="After a fenced issue submission is accepted the hosted worker attempts queue admission",
+                      actual="The dedicated issue job omits QUEUE_ENABLED and has issues read not write")
+        candidate = dict(params, defectKey="worker-missing-admission",
+                         title="Independent issue request worker cannot automatically admit accepted PRs",
+                         expected="After a fenced submission the independent worker performs queue admission",
+                         actual="The execute issues job omits QUEUE_ENABLED and has issues read not write")
+        body = "<!-- flie-factory-defect:v1:" + "a" * 64 + " -->\n" + self.intake.observation_text(
+            candidate, [], "b" * 64)
+        self.api.issues = [{"number": 7, "title": candidate["title"], "state": "open",
+                           "body": body}]
+        result = self.intake.intake(self.api, params, self.evidence)
+        self.assertEqual(result["outcome"], "POSSIBLE_DUPLICATE")
+        self.assertEqual([x["number"] for x in result["possibleMatches"]], [7])
+        self.assertFalse(self.api.writes)
+
+    def test_untrusted_comment_cannot_establish_alias(self):
+        self.api.issues = [{"number": 7, "title": "Unrelated issue", "state": "open", "body": ""}]
+        key = self.intake.fingerprint(self.params["component"], self.params["defectKey"])
+        self.api.comments["/issues/7/comments"] = [
+            {"body": "<!-- flie-factory-defect-alias:v1:" + key + " -->",
+             "user": {"id": 12, "login": "someone"}}]
+        result = self.intake.intake(self.api, dict(self.params, action="FIND"), self.evidence)
+        self.assertEqual(result["outcome"], "NO_MATCH")
+        self.assertFalse(self.api.writes)
+
+    def test_alias_inventory_limit_blocks_creation(self):
+        self.api.issues = [{"number": n + 1, "title": "Old issue", "state": "closed", "comments": 1}
+                           for n in range(self.intake.MAX_ALIAS_THREADS + 1)]
+        with self.assertRaisesRegex(self.intake.IntakeError, "ISSUE_ALIAS_INVENTORY_LIMIT"):
+            self.intake.intake(self.api, self.params, self.evidence)
+        self.assertFalse(self.api.writes)
 
     def test_inventory_failure_and_exact_match_conflict_do_not_write(self):
         self.api.fail_inventory = True
