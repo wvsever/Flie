@@ -1,0 +1,499 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-eb329c146c75d945d59f9e40",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "gpt62-lr7c-20261220-1724-6f9c"
+  },
+  "baseCommit": "90a437f1b5931cc7f8c0f91bcde2f1ad0fabc407",
+  "startedAt": "2026-12-21T07:39:49Z",
+  "completedAt": "2026-12-21T07:48:32Z",
+  "assigned": [
+    "lk-0571b5a2-9167-42df-abbe-cd5f9f6835dc",
+    "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80003",
+    "lk-25b1f61b-ba16-4536-b91b-5ceda4f5617b",
+    "lk-261193a7-00e0-47cc-a040-54a927cfaccc",
+    "lk-5c3def68-cf3f-479f-bf39-992551d347bd",
+    "lk-5dd96c7c-4dda-4d30-9e65-dd7739a44c34",
+    "lk-5f11f32e-5436-4bbc-98ec-420ad6e4d19a",
+    "lk-6d378e8f-7fb8-4239-a9cd-3f4535d8adfa",
+    "lk-7ba3676a-9d2d-48b5-8a26-a6a8544eb2b4",
+    "lk-98f04a28-a263-43c6-9a57-8a463f6159c2"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0571b5a2-9167-42df-abbe-cd5f9f6835dc",
+      "inputSha256": "b63057aa9ff926d09cbc6e25d6ab6086b3db18bc4bc7983f77f9ad197ffc4009",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0/text",
+          "explanation": "Article 66 establishes the current work-cycle average daily wage. The exception for workers aged at least 45 at resumption after 30 June 2000 compares the current-cycle wage specifically with the wage previously used as calculation base; the stated exception does not specify that comparator. The income-guarantee exception cites article 104 §1bis, rather than article 104 generally. The third exception is supported. No official benefit calculation is established by this record.",
+          "proposedCorrection": "Specify the previously applicable calculation-base comparator and article 104 §1bis, and verify article 65 and transition scope.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bd2499c88bd94b78f54ae8fa",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Gazette and complete current amendment/transition chain of ministerial decree 26 November 1991 and linked royal decree, including the 1 March 2026 reform; no independently verified current validity interval.",
+        "Royal decree art. 104 §1bis, ministerial decree art. 65 and art. 67 calculation dependencies."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "b63057aa9ff926d09cbc6e25d6ab6086b3db18bc4bc7983f77f9ad197ffc4009",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "All cited original passages read; context and current temporal authority remain incomplete. Prior review exposure in the prepared package is not represented as blind."
+    },
+    {
+      "propositionId": "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80003",
+      "inputSha256": "3bb9a2ef2cfec65fbfe377428aadd3e946d5b58ad37bcd4fde81e62d9f7fddcd",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The direction to consult Table V is supported by Annex 5/1 point 6.1.1, and the large-scale test and pre-1 July 2022 alternatives are supported. It is not a self-contained classification. Point 6.3 allows vertical division for different heights only from a horizontal distance of 5 m from the dominating facade. Footnotes (5) and (6) separately exclude profiles/glazing and specified items where total visible area is strictly less than 5% of the relevant facade; this is distinct from the maximum 5% under point 6.4. Footnotes (1)-(4) distinguish final application and protection of components. A bare table reference cannot establish product or design compliance.",
+          "proposedCorrection": "Preserve this as a scoped navigation/reference proposition or expand into individually evidenced classification predicates; explicitly distinguish the two 5% provisions and mixed-height rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8", "e9", "e10"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0d947975155735b1b0def7a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6db266901b33ad7e4380dbc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9a8ad2f57d010c53215eb33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a78e8f2a68352b36815597f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4f002fb0ff14e78f12f87843",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1371e72711b3bb31589b2f5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic rendered Table V including footnotes, full Annex 1 definitions, applicable Annex 2/1, 3/1 or 4/1 and art. 2 permit-date scope, standards and performance criteria; current amendment chain."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "3bb9a2ef2cfec65fbfe377428aadd3e946d5b58ad37bcd4fde81e62d9f7fddcd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "All cited original passages read; context and current temporal authority remain incomplete. Prior review exposure in the prepared package is not represented as blind."
+    },
+    {
+      "propositionId": "lk-25b1f61b-ba16-4536-b91b-5ceda4f5617b",
+      "inputSha256": "ad1db7ef81132c59feb9a82bb2943b11cb00bb47ea0afbc9fb4c0f0da0347b4e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Art. VII.1-59 requires the vaccinating doctor to ask about recent vaccination before vaccination or testing, request a medical statement only if the answer is affirmative and verify no contraindications. Art. VII.1-60 requires the appropriate schedule specifically when workers were recently vaccinated or must undergo compulsory vaccinations/revaccinations against different diseases. The generalized scheduling statement omits those trigger conditions. These are medical-professional duties rather than employer or software decisions.",
+          "proposedCorrection": "Separate pre-vaccination/test inquiry and contraindication check from the conditionally triggered schedule of vaccinations/revaccinations; preserve medical confidentiality and the actor.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-46ea56786f99c24dd80e85a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf5ef35f1200c6b1839999de",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Full occupational biological-agent scope, mandatory vaccination provisions, and current authentic amendment/commencement history."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "ad1db7ef81132c59feb9a82bb2943b11cb00bb47ea0afbc9fb4c0f0da0347b4e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "All cited original passages read; context and current temporal authority remain incomplete. Prior review exposure in the prepared package is not represented as blind."
+    },
+    {
+      "propositionId": "lk-261193a7-00e0-47cc-a040-54a927cfaccc",
+      "inputSha256": "d2bed541d1367c0e4423a71c4447046e1c2718e28ccbdc559d08986c01642531",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The original 26 April 2024 commencement decision specified 1 January 2025, but the decision of 20 December 2024 replaced 2025 with 2026 with effect 31 December 2024. The later text of art. 12/4, introduced by decree of 27 June 2025 with effect 1 January 2026, adds the principal, restricts due diligence to risk sectors/activities (further amended effective 19 July 2026), and contains a private-purpose natural-person exception. Thus the isolated 2023 formulation cannot be asserted as the operative standalone version from January 2026. Moreover its statutory punishment is prescribed directly, not literally punishment as if the contractor committed the underlying offence. The direct-subcontractor written declaration also covers unauthorized self-employed activity, omitted from the action.",
+          "proposedCorrection": "Label the isolated 2023 text nonoperative as a standalone rule on the archived commencement chain; reconcile later version and implementing decree, exact data categories and risk-sector conditions. Separate direct and indirect chain and principal liability; do not infer liability from a stored declaration.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ac4635f9c9cf11d58d29efa7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c702c801b37e52b62548619",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dfcdc5f09b1e6b0f24f24440",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-84d487f67eab8f1fb546a962",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c7a94324071413467302c5e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17de30dafa592b7fe1c5fd10",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Gazette versions of 27 October 2023, 27 June 2025 and 19 June 2026 amendments and current implementation defining risk sectors/activities, data and reporting; confirm commencement and successor record."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "d2bed541d1367c0e4423a71c4447046e1c2718e28ccbdc559d08986c01642531",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "All cited original passages read; context and current temporal authority remain incomplete. Prior review exposure in the prepared package is not represented as blind."
+    },
+    {
+      "propositionId": "lk-5c3def68-cf3f-479f-bf39-992551d347bd",
+      "inputSha256": "d5aa443cad9e6d61ca321b32660d0378b570b21d9b0e4eb4128d6e2a5d7c5dc1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/2/text",
+          "explanation": "Article 92 §2 specifies the two-month period beginning the first day of the following month, three years for royal decree art. 133 §1 4° b) or d), and six months for strike/lockout. Section 5 extends the ordinary §2 first-subparagraph or §3 filing deadline by one month only if the payment institution finds it cannot file a complete dossier and gives timely identity/start-date notice. The existing formulation implies the extension may apply to all listed periods and omits the inability predicate. Section 4 separately addresses permanent impossibility.",
+          "proposedCorrection": "Restrict the one-month extension to the explicitly referenced ordinary deadline and condition of incomplete dossier; keep exceptional three-year and six-month periods distinct and resolve their exact statutory cross-reference.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4433ffbb6664d45953b28a42",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Gazette and complete current amendment/transition chain of ministerial decree 26 November 1991 and linked royal decree, including the 1 March 2026 reform; no independently verified current validity interval.",
+        "Royal decree article 133 §1 4° b) and d), article 92 §4 and 93 procedure interaction."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "d5aa443cad9e6d61ca321b32660d0378b570b21d9b0e4eb4128d6e2a5d7c5dc1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "All cited original passages read; context and current temporal authority remain incomplete. Prior review exposure in the prepared package is not represented as blind."
+    },
+    {
+      "propositionId": "lk-5dd96c7c-4dda-4d30-9e65-dd7739a44c34",
+      "inputSha256": "d578e473e8c422c36d4e00f7d0182888b396f6609a9bf4a0da81aeda63920b22",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Article 93 §2 confirms return with C51 and refiling within one month from day after return, not earlier than expiry of article 92 §2 deadline. Section 3 requires the payment institution that cannot complete the dossier to return it within the period with evidence of impossibility. Recognized temporary impossibility permits another two months, permanent impossibility entails a director decision after investigation, and late refiling arriving before the end of the fifth month following article 92 deadlines counts as timely if the director recognizes the reasons. These material exceptions are not represented in the existing structured record.",
+          "proposedCorrection": "Include timely evidence of impossibility, distinguish temporary/permanent decisions, and capture the expressly conditional late-refiling rule; verify exact rendered month wording and current legal version.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5ef66dabc9e8818e18945b72",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Gazette and complete current amendment/transition chain of ministerial decree 26 November 1991 and linked royal decree, including the 1 March 2026 reform; no independently verified current validity interval.",
+        "Original encoding/Gazette text and full article 92 deadline interaction."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "d578e473e8c422c36d4e00f7d0182888b396f6609a9bf4a0da81aeda63920b22",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "All cited original passages read; context and current temporal authority remain incomplete. Prior review exposure in the prepared package is not represented as blind."
+    },
+    {
+      "propositionId": "lk-5f11f32e-5436-4bbc-98ec-420ad6e4d19a",
+      "inputSha256": "f8900ff3fb655b65f8d809e27aeb0a7c9e882bd8c63febb6bf690175eae89300",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "The archived original wording supports the historical trainee declaration before traineeship, but its source is marked SUPERSEDED and two passages carry an incorrect Art. 140 index heading even though the text refers to art. 140 and belongs to the historical art. 139. The current consolidation explicitly marks deletion and Act of 11 November 2013 art. 4 effective 1 July 2013. Do not treat this historical provision as a present obligation. The historical electronic-only phrasing needs the adjacent fax/post fallback where electronic filing was impossible.",
+          "proposedCorrection": "Rebind historical evidence to the authentic original Gazette article 139 and direct repealing act, verify exact effective interval, preserve historical alternative filing method and exclude present compliance triggers.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cc5b7f2bbc1587a0ff64fce2",
+          "outcome": "BLOCKED",
+          "note": "Historical text read; registry marks this source superseded and claim reports unverified passage binding."
+        },
+        {
+          "passageId": "p-156fcbfeca561e666804f27b",
+          "outcome": "BLOCKED",
+          "note": "Historical text read; registry marks this source superseded and claim reports unverified passage binding."
+        },
+        {
+          "passageId": "p-aeeef0ced697c0a0d1007aa8",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic original article 139 with correct locator and version, direct Act of 11 November 2013 article 4 and historical definitions/commencement, plus current distinction from posted employee rules."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "f8900ff3fb655b65f8d809e27aeb0a7c9e882bd8c63febb6bf690175eae89300",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "All cited original passages read; context and current temporal authority remain incomplete. Prior review exposure in the prepared package is not represented as blind."
+    },
+    {
+      "propositionId": "lk-6d378e8f-7fb8-4239-a9cd-3f4535d8adfa",
+      "inputSha256": "50d02c28636fb2c414500275764dacbbe9a9e79de8377531fb7e5722ce54ae9c",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Article 70 §2 7° supports days not worked due to frost compensated by the construction subsistence-security fund, calculated as preceding working days under §2 and proved by all legal means under §3. It distinguishes article 114 §1 from §2 and the latter years-of-professional-past calculation includes division by 312, rounding and a special rule for voluntary part-time beneficiaries. The proposition is not a general frost-allowance entitlement. Whether the current PC124 special frost allowance is the statutory compensated day contemplated by §2 7° is not established by cited text.",
+          "proposedCorrection": "Bind the exact article 114 §2 benefit-duration context, current PC124 compensation instruments and day calculation; do not treat any weather stoppage or internal record as qualifying proof.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dae12658753ef3822b16ec9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3dab4a68efc9e4d5fc654a94",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Gazette and complete current amendment/transition chain of ministerial decree 26 November 1991 and linked royal decree, including the 1 March 2026 reform; no independently verified current validity interval.",
+        "Royal decree art. 114 §2, authentic PC124 5 February 2026 supplementary unemployment and special frost allowance agreements, proof of compensation equivalence."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "50d02c28636fb2c414500275764dacbbe9a9e79de8377531fb7e5722ce54ae9c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "All cited original passages read; context and current temporal authority remain incomplete. Prior review exposure in the prepared package is not represented as blind."
+    },
+    {
+      "propositionId": "lk-7ba3676a-9d2d-48b5-8a26-a6a8544eb2b4",
+      "inputSha256": "aefa2be245277c0861696a3f3cfb00fb9b1f414a1362c52b03944fb2845165c9",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Article 67 contains distinct calculation branches for fixed monthly, fixed hourly, variable wage, temporary teachers, forfaitary social-security daily wage and voluntary part-time workers. The three general formulas are textually supported, but Q and S are unresolved and the voluntary part-time exception itself has an hourly wage formula excluding both overtime pay and corresponding paid hours. Special teacher and forfaitary branches mean this cannot be a universal wage formula.",
+          "proposedCorrection": "Split formulas into mutually scoped branches; resolve Q and S and applicable article 29 overtime definition, explicitly cover or exclude special fixed-rate categories. Do not calculate official benefits from incomplete payroll context.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-873a4c4b5be6bfdd6850d57d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Gazette and complete current amendment/transition chain of ministerial decree 26 November 1991 and linked royal decree, including the 1 March 2026 reform; no independently verified current validity interval.",
+        "Binding definitions of Q/S and work cycle; Labour Act art. 29; applicability of special teacher and forfaitary wage branches."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "aefa2be245277c0861696a3f3cfb00fb9b1f414a1362c52b03944fb2845165c9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "All cited original passages read; context and current temporal authority remain incomplete. Prior review exposure in the prepared package is not represented as blind."
+    },
+    {
+      "propositionId": "lk-98f04a28-a263-43c6-9a57-8a463f6159c2",
+      "inputSha256": "fb4ddaaa3749f970640f037d3b6306a1f6170070ac280624084bb79a0bbbb744",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Article 165 §2 supports 15 February annual reporting by contracting authorities, prior-year low-value contracts, breakdown by enterprise and works/supplies/services, electronic form and strict award amount below EUR 3000 exclusion. The second paragraph expressly requires separate reporting when multiple beneficiary enterprises in a consortium cannot be allocated individual values: the number of such contracts and their aggregate value broken down by works/supplies/services. The limitation acknowledges this but the structured exception omits it. Indicator publication is performed by the federal digital procurement service, a distinct actor.",
+          "proposedCorrection": "Add the consortium non-splittable reporting route; separate buyer reporting duty from federal indicator publication; confirm low-value definition, scope and effective date.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4d33ff4369b92fe151669e06",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Act of 8 February 2023 art. 10, current article 165 and low-value scope (art. 92/other applicable procurement regime), art. 163 §2 and relevant implementing rules."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "fb4ddaaa3749f970640f037d3b6306a1f6170070ac280624084bb79a0bbbb744",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "All cited original passages read; context and current temporal authority remain incomplete. Prior review exposure in the prepared package is not represented as blind."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 90a437f1b5931cc7f8c0f91bcde2f1ad0fabc407",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 10.5
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 90a437f1b5931cc7f8c0f91bcde2f1ad0fabc407",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.4
+    }
+  ],
+  "notes": "Independent LR7-C semantic reassessment of all ten exclusively allocated members. Reused the original immutable shared prepared pool receipt; all 22 cited passages and three material supplementary passages read. Context omissions and source binding blockers explicitly retained; no legal PASS or verified temporal validity claimed."
+}
