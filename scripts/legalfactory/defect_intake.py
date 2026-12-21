@@ -269,7 +269,7 @@ def intake(api, p, evidence):
         content = observation_text(p, evidence, observation) if not observed else (
             "**Explicit duplicate association recorded; existing observation retained.**")
         if record_alias:
-            content = "<!-- flie-factory-defect-alias:v1:" + key + " -->\\n" + content
+            content = "<!-- flie-factory-defect-alias:v1:" + key + " -->\n" + content
         api.call(f"/issues/{issue['number']}/comments", {"body": content})
         return dict(result, outcome="EVIDENCE_ADDED", issue=issue, aliasRecorded=record_alias)
     created = api.call("/issues", {"title": "[Legal Factory] " + safe_text(p["title"]),
