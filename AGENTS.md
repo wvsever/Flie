@@ -33,7 +33,7 @@ Remote sessions must use supported Factory operations, batch independent request
 Follow [merge queue policy](docs/merge-queue.md) and [detailed queue instructions](docs/agent-guidance.md#merge-queue). Never merge PRs yourself or use administrator bypass.
 
 - Set `queue:ready` as soon as the PR is complete and ready for integration; do not wait for CI. Remove it to withdraw. It is not approval.
-- For issue fixes, include a visible standalone `Closes #<issue-number>` only when all acceptance criteria are addressed; otherwise use `Refs #<issue-number>` and explain remaining work. Factory-claimed issue PRs must follow `issues.submit` with the matching resolution before queue admission. Never close an unresolved issue merely because a partial fix merged.
+- For issue fixes, include a visible standalone `Closes #<issue-number>` only when all acceptance criteria are addressed; otherwise use `Refs #<issue-number>` and explain remaining work. Factory-claimed issue PRs must follow `issues.submit` with the matching resolution before queue admission. The Factory automatically adds `queue:ready` after the accepted fenced receipt; trusted queue recovery retries missing initial admission. Do not manually re-admit a withdrawn or changed-head PR. Never close an unresolved issue merely because a partial fix merged.
 - Set `queue:priority` only for intentional priority work. Do not modify worker-managed `queue:waiting`, `queue:stale` or `queue:blocked` labels.
 - Do not manually synchronize queued branches, repeatedly dispatch CI or poll unnecessarily. Fix real blockers; the queue requires successful CI for the exact head. Preserve Factory publication and history-guard safeguards.
 
