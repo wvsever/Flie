@@ -891,6 +891,56 @@ class QueueSimulation(unittest.TestCase):
             {"message": json.loads(detail)["message"] + "Review required."})))
         self.assertFalse(q.required_check_refusal(403, detail))
 
+    def test_successful_issue_merge_reconciles_immediately_before_next_sweep(self):
+        self.gh.add(1, branch="legal-factory/fix/issue-12-3")
+        with patch.object(q, "post_merge_issue_closures") as closure:
+            self.sweep()
+            closure.assert_called_once()
+            sources, enabled = closure.call_args.args
+            self.assertTrue(enabled)
+            self.assertEqual([source["number"] for source in sources], [1])
+            self.assertEqual(self.gh.merges(), [("/pulls/1/merge", "app")])
+
+    def test_failed_or_dry_run_merge_does_not_schedule_closure(self):
+        self.gh.add(1, branch="legal-factory/fix/issue-12-3", ci="failure")
+        with patch.object(q, "post_merge_issue_closures") as closure:
+            self.sweep()
+            closure.assert_not_called()
+        self.gh.add(2, branch="legal-factory/fix/issue-13-3")
+        with patch.dict(os.environ, {"QUEUE_ENABLED": "false"}), \
+                patch.object(q, "post_merge_issue_closures") as closure:
+            self.sweep()
+            closure.assert_not_called()
+
+    def test_immediate_closure_is_targeted_bounded_and_uses_only_workflow_token(self):
+        sources = [
+            {"number": 99, "head": {"ref": "legal-factory/fix/issue-12-3"}},
+            {"number": 100, "head": {"ref": "ordinary/branch"}},
+            {"number": 101, "head": {"ref": "legal-factory/fix/issue-14-1"}},
+        ]
+        with patch.object(q, "REPO", "wvsever/Flie"), \
+                patch.dict(os.environ, {"GITHUB_REF": "refs/heads/main", "GH_TOKEN": "workflow",
+                                        "OWNER_MERGE_TOKEN": "app"}), \
+                patch.object(q.subprocess, "run", return_value=Mock(returncode=0)) as run:
+            q.post_merge_issue_closures(sources, True)
+            run.assert_called_once()
+            args, kwargs = run.call_args
+            self.assertEqual(args[0][1:], ["-m", "scripts.legalfactory.issueclosure",
+                             "--pull-request", "99", "--pull-request", "101"])
+            self.assertEqual(kwargs["timeout"], q.ISSUE_CLOSURE_TIMEOUT)
+            self.assertEqual(kwargs["env"]["GH_TOKEN"], "workflow")
+            self.assertNotIn("OWNER_MERGE_TOKEN", kwargs["env"])
+            run.reset_mock()
+            q.post_merge_issue_closures(sources, False)
+            q.post_merge_issue_closures(sources[1:2], True)
+            run.assert_not_called()
+            with patch.dict(os.environ, {"GITHUB_REF": "refs/heads/untrusted"}):
+                q.post_merge_issue_closures(sources, True)
+            run.assert_not_called()
+            run.side_effect = subprocess.TimeoutExpired("closure", q.ISSUE_CLOSURE_TIMEOUT)
+            q.post_merge_issue_closures(sources, True)
+            self.assertTrue(any("Immediate issue closure deferred" in line for line in self.notices))
+
     def test_owner_pr_merges_without_approval_with_app_token(self):
         self.gh.add(1)
         self.sweep()
