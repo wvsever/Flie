@@ -2755,6 +2755,60 @@ class PendingLaneRoutingTest(Fixture):
             self.assertEqual(cli.main(["--lane", "read-only", "process", "--branch", branch]), 0)
             self.assertTrue(ex.store.exists(remote.response_path(heavy["requestId"])))
 
+    def test_executor_report_lightweight_route_preserves_pinned_tip_and_mixed_setup(self):
+        spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
+        cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
+        branch = remote.REQUEST_PREFIX + SESSION_A
+        git(self.seed, "checkout", "-b", branch, "main")
+        report = self.request("executor.report", {"hours": 1, "sampleLimit": 5})
+        heavy = self.request("packages.define", {"propositionIds": [pid(1)]})
+        def push(body):
+            write_json(self.seed / remote.REQUEST_DIR / (body["requestId"] + ".json"), body)
+            git(self.seed, "add", "-A")
+            git(self.seed, "commit", "-m", "request")
+            git(self.seed, "push", "origin", branch)
+        push(report)
+        ex = self.runner()
+        output = self.base / "report-route-output"
+        argv = ["pending", "--branch", branch, "--capabilities"]
+        with mock.patch.object(cli, "ROOT", ex.root), mock.patch.object(cli, "executor", return_value=ex), \
+                mock.patch.dict(os.environ, {"GITHUB_OUTPUT": str(output)}):
+            self.assertEqual(cli.main(argv), 0)
+            light = dict(line.split("=", 1) for line in output.read_text().splitlines())
+            self.assertEqual(light["read_only"], "1")
+            self.assertEqual(light["read_only_needs_evidence"], "0")
+            self.assertEqual(light["read_only_source_only"], "0")
+            push(heavy)
+            output.write_text("")
+            self.assertEqual(cli.main(argv), 0)
+            mixed = dict(line.split("=", 1) for line in output.read_text().splitlines())
+            self.assertEqual(mixed["read_only"], "2")
+            self.assertEqual(mixed["read_only_needs_evidence"], "1")
+            self.assertEqual(mixed["read_only_source_only"], "0")
+            self.assertNotEqual(light["request_commit"], mixed["request_commit"])
+            payload = {"requestCount": 17, "pending": 2}
+            with mock.patch.object(ex, "snapshot", side_effect=AssertionError("report loaded corpus")), \
+                    mock.patch.object(ex.tools, "run", return_value={
+                        "exitCode": 0, "stdout": json.dumps(payload), "stderr": "", "seconds": 0.0}) as run:
+                self.assertEqual(cli.main(["--lane", "read-only", "process", "--branch", branch,
+                                           "--commit", light["request_commit"]]), 0)
+                run.assert_called_once_with("legal-factory-remote.py", "--remote", ex.remote,
+                                            "--main", ex.main_ref, "report",
+                                            "--hours", "1", "--sample-limit", "5")
+            response = json.loads(ex.store.read(remote.response_path(report["requestId"])))
+            self.assertEqual(response["status"], "OK", response["errors"])
+            self.assertEqual(response["result"], payload)
+            self.assertFalse(ex.store.exists(remote.response_path(heavy["requestId"])))
+            output.write_text("")
+            self.assertEqual(cli.main(argv), 0)
+            remaining = dict(line.split("=", 1) for line in output.read_text().splitlines())
+            self.assertEqual(remaining["read_only"], "1")
+            self.assertEqual(remaining["read_only_needs_evidence"], "1")
+        self.assertFalse(remote.lightweight_read_only(b"not-json"))
+        self.assertFalse(remote.lightweight_read_only(b"null"))
+        self.assertFalse(remote.lightweight_read_only(json.dumps(heavy).encode()))
+
     def test_source_only_route_pins_tip_and_preserves_full_evidence_requirements(self):
         spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
         cli = importlib.util.module_from_spec(spec)
