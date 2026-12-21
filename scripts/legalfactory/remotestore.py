@@ -328,6 +328,53 @@ class Store:
         return b"".join(b"100644 " + h + b"\t" + path.encode() + b"\0"
                         for (path, _), h in zip(rows, hashes))
 
+    def append_receipt_tree(self, path, index_entries):
+        """Append one flat receipt by rebuilding only its directory and the root.
+
+        Unchanged subtrees and blobs keep their exact Git identities. In a
+        partial clone --missing preserves those identities without hydrating
+        unrelated content; the newly hashed receipt is already local.
+        Any unexpected directory type or collision fails closed.
+        """
+        prefix, name = path.encode().split(b"/", 1)
+
+        def entries(treeish):
+            out = self.git("ls-tree", "-z", treeish).stdout if treeish else b""
+            result = {}
+            for row in out.split(b"\0"):
+                if not row:
+                    continue
+                metadata, key = row.split(b"\t", 1)
+                if key in result:
+                    raise LedgerError("duplicate response tree entry")
+                result[key] = metadata
+            return result
+
+        def tree(rows):
+            raw = b"".join(meta + b"\t" + key + b"\0" for key, meta in rows.items())
+            oid = self.git("mktree", "--missing", "-z", input=raw,
+                           env={"GIT_NO_LAZY_FETCH": "1"}).stdout.strip()
+            if not re.fullmatch(rb"[0-9a-f]{40}|[0-9a-f]{64}", oid):
+                raise LedgerError("invalid response tree identity")
+            return oid
+
+        root = entries(self.tip)
+        previous = root.get(prefix)
+        if previous is not None and not re.fullmatch(rb"040000 tree [0-9a-f]{40}|040000 tree [0-9a-f]{64}", previous):
+            raise LedgerError("response directory is not a tree")
+        receipts = entries(previous.split()[-1].decode("ascii") if previous else None)
+        if name in receipts:
+            raise AlreadyExists(path)
+        # index_entries contains one locally hashed blob, not request-supplied
+        # object IDs. Match its full path before using the hash.
+        match = re.fullmatch(rb"100644 ([0-9a-f]{40}|[0-9a-f]{64})\t" + re.escape(path.encode()) + rb"\0",
+                             index_entries)
+        if not match:
+            raise LedgerError("invalid single receipt index entry")
+        receipts[name] = b"100644 blob " + match[1]
+        root[prefix] = b"040000 tree " + tree(receipts)
+        return tree(root).decode("ascii")
+
     def write(self, files, message, attempts=None, *, publication=None, before_push=None,
               publication_expected_head=""):
         """Add every file in one commit. A publication (branch, commit) is created or advanced
@@ -352,6 +399,9 @@ class Store:
         started = time.monotonic()
         total_bytes = sum(map(len, files.values()))
         largest_blob = max(map(len, files.values()), default=0)
+        receipt_path = next(iter(files)) if len(files) == 1 else None
+        local_tree = (not publication and before_push is None and receipt_path is not None
+                      and re.fullmatch(r"responses/[^/]+\.json", receipt_path) is not None)
 
         push_attempts = 0
         cas_rejections = 0
@@ -391,6 +441,7 @@ class Store:
                    "casRejections": cas_rejections, "fileCount": len(files),
                    "totalBytes": total_bytes, "largestBlobBytes": largest_blob,
                    "atomicPublication": bool(publication),
+                   "treeStrategy": "receipt-subtree" if local_tree else "full-index",
                    "refreshes": refreshes, "warmTipReuses": warm_tip_reuses,
                    "phaseSeconds": {k: round(v, 3) for k, v in phases.items()},
                    "wallSeconds": round(max(0, time.monotonic() - started), 3)}
@@ -408,14 +459,17 @@ class Store:
             index_entries = timed("hash", self.index_entries, files)
 
             def build_commit():
-                with tempfile.TemporaryDirectory() as temp:
-                    env = {"GIT_INDEX_FILE": str(pathlib.Path(temp) / "index")}
-                    if self.tip:
-                        self.git("read-tree", self.tip, env=env)
-                    else:
-                        self.git("read-tree", "--empty", env=env)
-                    self.git("update-index", "-z", "--index-info", input=index_entries, env=env)
-                    tree = self.git("write-tree", env=env).stdout.decode().strip()
+                if local_tree:
+                    tree = self.append_receipt_tree(receipt_path, index_entries)
+                else:
+                    with tempfile.TemporaryDirectory() as temp:
+                        env = {"GIT_INDEX_FILE": str(pathlib.Path(temp) / "index")}
+                        if self.tip:
+                            self.git("read-tree", self.tip, env=env)
+                        else:
+                            self.git("read-tree", "--empty", env=env)
+                        self.git("update-index", "-z", "--index-info", input=index_entries, env=env)
+                        tree = self.git("write-tree", env=env).stdout.decode().strip()
                 return self.git("commit-tree", tree, *(["-p", self.tip] if self.tip else []), "-m",
                                 message).stdout.decode().strip()
 
