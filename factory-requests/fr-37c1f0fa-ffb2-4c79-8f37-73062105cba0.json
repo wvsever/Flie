@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-37c1f0fa-ffb2-4c79-8f37-73062105cba0",
+  "sessionId": "gpt62-lr7c-20261221-0916-d8b7e2",
+  "operation": "defects.report",
+  "parameters": {
+    "component": "bundle.review",
+    "defectKey": "same-date-type-distinct-instrument-version-collision",
+    "title": "Distinct same-date decrees incorrectly grouped as archived versions",
+    "expected": "Version navigation distinguishes instrument identity; different instruments of the same date and type must not be presented as copies or versions of one another.",
+    "actual": "Two contexts in the same prepared review identify the industrial-emissions decree as an archived version of the separate air-quality decree dated 1 October 2026. Current legal-context.py version matching compares date and type pattern only.",
+    "reproduction": "Open the context files for the air-quality amendment article 1/42 and article 22/41/42 in the evidence request. Inspect the versions and omitted-version locators: they include the separate industrial-emissions decree with reason 'same article in another archived version or copy of this instrument'. Compare the two source identities. The same date/type-only loop is present in main scripts/legal-context.py lines 601-613.",
+    "impact": "False version links inflate candidate counts and consume preparation budgets; reviewers may mistake a distinct instrument for an amendment history. Require canonical instrument identity before version linking.",
+    "evidenceRequestIds": [
+      "fr-4a46f38c-823f-46da-a4e0-fd43833de8ba"
+    ]
+  },
+  "baseCommit": "803935db9671f4cbf903846b1f9e10ca7c3e80f5",
+  "createdAt": "2026-12-21T15:50:00Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
