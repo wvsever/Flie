@@ -194,7 +194,7 @@ class IssueLedger:
         raise claims.ConflictError("partial PR commit inventory unavailable")
 
     def transition(self, operation, issue, session, rid, digest, *, fence=None, ttl=3600,
-                   pull_request=None, head_sha=None, resolution="COMPLETE"):
+                   pull_request=None, head_sha=None, resolution="COMPLETE", previous_head_sha=None):
         answer = None
 
         def apply(data):
@@ -229,8 +229,22 @@ class IssueLedger:
                        "expiresAt": claims._stamp(now + datetime.timedelta(seconds=ttl))}
                 rows[key] = row
             else:
-                if not row or row["session"] != session or row["fence"] != fence or not live(row, now):
-                    raise claims.ConflictError("no live issue claim at this session/fence")
+                if not row or row["session"] != session or row["fence"] != fence:
+                    raise claims.ConflictError("no issue claim at this session/fence")
+                # A submitted open PR reserves the issue independently of the
+                # lease TTL. Only its original fenced owner may explicitly
+                # replace the registered head; it is not a new general lease.
+                correction = operation == "submit" and row["state"] == "SUBMITTED"
+                if correction:
+                    if (previous_head_sha is None or previous_head_sha != row.get("headSha")
+                            or head_sha == previous_head_sha
+                            or pull_request != row.get("pullRequest")
+                            or resolution != row.get("resolution", "COMPLETE")):
+                        raise claims.ConflictError("correction requires the same PR, resolution and previous registered head")
+                    if not any(entry.get("result", {}).get("claim") == row for entry in receipts.values()):
+                        raise claims.ConflictError("current submission receipt missing")
+                elif not live(row, now) or previous_head_sha is not None:
+                    raise claims.ConflictError("no live issue claim at this session/fence or unexpected previous head")
                 if operation == "renew":
                     self.open_issue(issue)
                     row["expiresAt"] = claims._stamp(now + datetime.timedelta(seconds=ttl))
@@ -247,12 +261,22 @@ class IssueLedger:
                             or pr.get("head", {}).get("sha") != head_sha):
                         raise claims.ConflictError("PR must be open on the claimed branch and expected head/base")
                     validate_resolution(pr, issue, resolution, self.repo)
+                    if correction:
+                        # Bind the replacement to a forward-only Git history
+                        # anchored at the exact previously accepted head.
+                        comparison = self.get(f"compare/{previous_head_sha}...{head_sha}", {"per_page": 1})
+                        if (comparison.get("status") != "ahead" or comparison.get("behind_by") != 0
+                                or (comparison.get("merge_base_commit") or {}).get("sha") != previous_head_sha):
+                            raise claims.ConflictError("corrected PR head must descend from the registered head")
                     if resolution == "PARTIAL":
                         self.verify_partial_commits(pull_request)
-                        # Confirm the head and body did not change during the inventory read.
+                    if correction or resolution == "PARTIAL":
+                        # Confirm the head and body did not change during the inventory/ancestry read.
                         latest = self.get(f"pulls/{pull_request}")
                         if latest != pr:
-                            raise claims.ConflictError("partial PR changed during submission; retry with current head")
+                            raise claims.ConflictError("PR changed during submission; retry with current head")
+                    if correction:
+                        row["previousHeadSha"] = previous_head_sha
                     row.update(state="SUBMITTED", pullRequest=pull_request, headSha=head_sha,
                                resolution=resolution, closureDirective=directives(issue)[resolution],
                                submittedAt=claims._stamp(now))

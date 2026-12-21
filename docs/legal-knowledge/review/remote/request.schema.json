@@ -2498,6 +2498,11 @@
                 "type": "string",
                 "pattern": "^[0-9a-f]{40}$"
               },
+              "previousHeadSha": {
+                "description": "Explicit correction of the same submitted PR: exact previously registered head.",
+                "type": "string",
+                "pattern": "^[0-9a-f]{40}$"
+              },
               "resolution": {
                 "type": "string",
                 "enum": ["COMPLETE", "PARTIAL"]

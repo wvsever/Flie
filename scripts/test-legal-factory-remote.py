@@ -6352,6 +6352,128 @@ class IndependentIssueClaimTests(unittest.TestCase):
             issue["state"] = "closed"
             self.assertEqual(ledger.status(12)["github"]["closureStatus"], "ISSUE_CLOSED")
 
+    def test_corrected_submission_requires_same_fenced_owner_and_forward_head(self):
+        from legalfactory import issueclaims, issueclosure
+        now = [datetime.datetime(2026, 12, 21, tzinfo=datetime.timezone.utc)]
+        old, new, later = "a" * 40, "b" * 40, "c" * 40
+        pr = {"number": 99, "state": "open", "head": {
+            "ref": "legal-factory/fix/issue-12-1", "repo": {"full_name": "owner/repo"}, "sha": old},
+            "base": {"ref": "main", "repo": {"full_name": "owner/repo"}}, "body": "Refs #12"}
+        messages = [{"commit": {"message": "Correct dependency regression"}}]
+        comparison = {"status": "ahead", "behind_by": 0, "merge_base_commit": {"sha": old}}
+        issue = {"state": "open"}
+
+        def get(path, query=None):
+            if path == "issues/12":
+                return copy.deepcopy(issue)
+            if path == "pulls":
+                return [{"number": 99}]
+            if path == "pulls/99":
+                return copy.deepcopy(pr)
+            if path == "pulls/99/commits":
+                return copy.deepcopy(messages)
+            if path.startswith("compare/"):
+                return copy.deepcopy(comparison)
+            self.fail(path)
+
+        with tempfile.TemporaryDirectory() as temp:
+            ledger = issueclaims.IssueLedger(claims.FileBackend(pathlib.Path(temp) / "claims.json"),
+                                             lambda: now[0], get, "owner/repo")
+            def run(op, session, rid, **kwargs):
+                return ledger.transition(op, 12, session, rid, rid, **kwargs)
+            run("claim", "agent-a", "claim", ttl=60)
+            initial = dict(fence=1, pull_request=99, head_sha=old, resolution="PARTIAL")
+            with self.assertRaises(claims.ConflictError):
+                run("submit", "agent-a", "invalid-initial", **initial, previous_head_sha=old)
+            original = run("submit", "agent-a", "original", **initial)
+            self.assertFalse(original["leaseUsable"])
+            now[0] += datetime.timedelta(seconds=61)
+            pr["head"]["sha"] = new
+            correction = dict(fence=1, pull_request=99, head_sha=new,
+                              resolution="PARTIAL", previous_head_sha=old)
+            for session, changes in (
+                    ("agent-b", {}), ("agent-a", {"fence": 2}),
+                    ("agent-a", {"pull_request": 100}),
+                    ("agent-a", {"resolution": "COMPLETE"}),
+                    ("agent-a", {"previous_head_sha": None}),
+                    ("agent-a", {"previous_head_sha": later}),
+                    ("agent-a", {"head_sha": old}),
+                    ("agent-a", {"head_sha": later})):
+                with self.subTest(session=session, changes=changes), self.assertRaises(claims.ConflictError):
+                    run("submit", session, "bad", **dict(correction, **changes))
+            with self.assertRaises(claims.ConflictError):
+                run("claim", "agent-b", "claim-other")
+            for operation in ("renew", "release"):
+                with self.assertRaises(claims.ConflictError):
+                    run(operation, "agent-a", operation, fence=1)
+            comparison["status"] = "diverged"
+            with self.assertRaises(claims.ConflictError):
+                run("submit", "agent-a", "diverged", **correction)
+            comparison["status"] = "ahead"
+            messages[0]["commit"]["message"] = "Closes #12"
+            with self.assertRaises(claims.ConflictError):
+                run("submit", "agent-a", "closing-commit", **correction)
+            messages[0]["commit"]["message"] = "Correct dependency regression"
+            result = run("submit", "agent-a", "corrected", **correction)
+            self.assertEqual(result["claim"]["headSha"], new)
+            self.assertEqual(result["claim"]["previousHeadSha"], old)
+            self.assertEqual(result["claim"]["fence"], 1)
+            self.assertEqual(result["claim"]["resolution"], "PARTIAL")
+            self.assertFalse(result["leaseUsable"])
+            self.assertTrue(run("submit", "agent-a", "corrected", **correction)["replayed"])
+            self.assertTrue(run("submit", "agent-a", "original", **initial)["replayed"])
+            data = ledger.backend.read()
+            self.assertEqual(data["issueReceipts"]["original"]["result"]["claim"]["headSha"], old)
+            self.assertEqual(list(issueclosure.submitted_rows(data)), [result["claim"]])
+            with self.assertRaises(claims.ConflictError):
+                run("submit", "agent-a", "stale-correction", **correction)
+            pr["head"]["sha"] = later
+            pr["state"] = "closed"
+            comparison["merge_base_commit"]["sha"] = new
+            with self.assertRaises(claims.ConflictError):
+                run("submit", "agent-a", "closed-correction",
+                    **dict(correction, head_sha=later, previous_head_sha=new))
+
+    def test_corrected_complete_submission_rechecks_live_head_and_closure_receipt(self):
+        from legalfactory import issueclaims, issueclosure
+        now = datetime.datetime(2026, 12, 21, tzinfo=datetime.timezone.utc)
+        old, new = "a" * 40, "b" * 40
+        pr = {"number": 99, "state": "open", "head": {
+            "ref": "legal-factory/fix/issue-12-1", "repo": {"full_name": "owner/repo"}, "sha": old},
+            "base": {"ref": "main", "repo": {"full_name": "owner/repo"}}, "body": "Closes #12"}
+        change_during_compare = [False]
+
+        def get(path, query=None):
+            if path == "issues/12":
+                return {"state": "open"}
+            if path == "pulls/99":
+                return copy.deepcopy(pr)
+            if path == f"compare/{old}...{new}":
+                if change_during_compare[0]:
+                    pr["body"] = "Closes #13"
+                return {"status": "ahead", "behind_by": 0, "merge_base_commit": {"sha": old}}
+            self.fail(path)
+
+        with tempfile.TemporaryDirectory() as temp:
+            ledger = issueclaims.IssueLedger(claims.FileBackend(pathlib.Path(temp) / "claims.json"),
+                                             lambda: now, get, "owner/repo")
+            def run(op, rid, **kwargs):
+                return ledger.transition(op, 12, "agent-a", rid, rid, **kwargs)
+            run("claim", "claim")
+            original = run("submit", "original", fence=1, pull_request=99, head_sha=old)
+            pr["head"]["sha"] = new
+            correction = dict(fence=1, pull_request=99, head_sha=new, previous_head_sha=old)
+            change_during_compare[0] = True
+            with self.assertRaises(claims.ConflictError):
+                run("submit", "racing", **correction)
+            self.assertEqual(list(issueclosure.complete_rows(ledger.backend.read())), [original["claim"]])
+            change_during_compare[0] = False
+            pr["body"] = "Closes #12"
+            corrected = run("submit", "corrected", **correction)
+            self.assertEqual(corrected["claim"]["closureDirective"], "Closes #12")
+            self.assertEqual(list(issueclosure.complete_rows(ledger.backend.read())), [corrected["claim"]])
+            self.assertEqual(ledger.status(12)["github"]["headSha"], new)
+
     def test_issue_claim_fences_replay_and_pr_recovery(self):
         import datetime
         from legalfactory import issueclaims
@@ -6677,6 +6799,23 @@ class IssueAdmissionTests(unittest.TestCase):
         self.assertEqual(self.admit(), "PREVIOUS_QUEUE_ACTIVITY")
         self.pr_events = [{"event": "commented"}] * 100
         self.assertTrue(self.admit().startswith("DEFERRED:"))
+        self.assertEqual(self.label_writes, [])
+
+    def test_corrected_receipt_preserves_existing_admission_and_withdrawal(self):
+        old = copy.deepcopy(self.row)
+        self.row.update(previousHeadSha=old["headSha"], headSha="c" * 40)
+        self.pr["head"]["sha"] = self.row["headSha"]
+        data = self.data()
+        data["issueReceipts"]["prior"] = {"digest": "b" * 64, "result": {"claim": old}}
+        self.pr_events = [{"event": "labeled", "label": {"name": "queue:ready"}}]
+        self.pr["labels"] = [{"name": "queue:ready"}]
+        self.assertEqual(self.admit(data), "ALREADY_QUEUED")
+        self.assertEqual(self.admission.attempt(old, lambda: data, self.get, self.add,
+                                               self.repo, report=self.reports.append),
+                         "RECEIPT_NOT_CURRENT")
+        self.pr["labels"] = []
+        self.pr_events.append({"event": "unlabeled", "label": {"name": "queue:ready"}})
+        self.assertEqual(self.admit(data), "PREVIOUS_QUEUE_ACTIVITY")
         self.assertEqual(self.label_writes, [])
 
     def test_unknown_write_reconciles_without_duplicate(self):
