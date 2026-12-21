@@ -1,0 +1,1166 @@
+# Blind review bundle
+
+Other reviewers' conclusions (`review`, `secondOpinions`) are removed. Do not open `docs/legal-knowledge/review/results/` or `docs/legal-knowledge/research-results/` for these IDs before your own assessment is written. Digest-bearing claims and limitations remain intact and may contain prior reviewer commentary; never attest blindness after seeing such conclusions.
+
+## Checks run by the orchestrator
+
+The orchestrator ran these corpus checks at the base commit. Copy the entries unchanged into the result's `checks` array and do not run the two checks yourself.
+
+```json
+[
+ {
+  "command": "python3 scripts/legal-review.py check --blind",
+  "result": "PASS",
+  "kind": "EVIDENCE",
+  "seconds": 8.4,
+  "detail": "run by the remote factory executor at 3205461780bab2bf7f80fb2e79e6c0798892f1be"
+ },
+ {
+  "command": "python3 scripts/legal-factory.py graph",
+  "result": "PASS",
+  "kind": "GRAPH",
+  "seconds": 3.3,
+  "detail": "run by the remote factory executor at 3205461780bab2bf7f80fb2e79e6c0798892f1be"
+ }
+]
+```
+
+## lk-26f3eedc-9c3d-4dd4-9bba-8ce15ab02b9a
+
+- inputSha256: `8a565eb1434bba39365cc8675a47c1895ccfba0da639dd1a6b9fbfe81cf603a5`
+- dependencyDigests: `{}`
+- passages: ores-gas-connection-regulation-2014/p-172fe6b82095732212ead192 (context), ores-gas-connection-regulation-2014/p-24afe0deb2d10f2ffdd56ce2 (cited), ores-gas-connection-regulation-2014/p-5123295a1a0360ac519c424f (context), ores-gas-connection-regulation-2014/p-01da4f17471b764394106792 (cited), ores-gas-connection-regulation-2014/p-58a6bc8b1d19e2083b736af4 (cited), ores-gas-connection-regulation-2014/p-c97651b46759f330a4fc97fa (context), ores-gas-connection-regulation-2014/p-1914116695af3a2bb4faed0b (context)
+
+```json
+{"schemaVersion":"1.1.0","id":"lk-26f3eedc-9c3d-4dd4-9bba-8ce15ab02b9a","kind":"prohibition","title":"ORES gas connection regulation (2014), sections III.c.1 and III.c.5: the connection must not be exposed to harmful effects or contact with metals or products that may damage it, may not be used to earth an electrical installation, and may not be embedded (made inaccessible by objects or materials that cannot be moved without damage) without the GRD's agreement and then only if effectively protected; the wall penetration may be made by the URD or owner and must be sealed water- and gas-tight by them unless the GRD offers it; outside buildings in private land up to 1 m from the wall penetration the GRD may ask the URD to lay the connection pipe to its prescriptions or a waiting sleeve; the penetration may not be used for other pipes; the owner or URD provides free of charge a suitable space for meters where the GRD's installations serve only that building","jurisdiction":"BE-WAL","regulatoryIds":["REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46","REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],"evidence":[{"id":"e1","sourceId":"ores-gas-connection-regulation-2014","passageId":"p-24afe0deb2d10f2ffdd56ce2","quote":"Le raccordement ne peut être soumis à aucun effet nuisible ni mis en contact avec un métal ou\nproduit risquant de provoquer sa détérioration. Il ne peut être utilisé pour la mise à la terre d'une\ninstallation électrique.\nLe raccordement ne peut être encastré à savoir être rendu inaccessible par des objets ou matériaux\nnon déplaçables sans être endommagés, sans l'accord du GRD et, dans ce cas, il doit être\nefficacement protégé."},{"id":"e2","sourceId":"ores-gas-connection-regulation-2014","passageId":"p-58a6bc8b1d19e2083b736af4","quote":"La percée du mur de l'immeuble peut être confiée aux soins de l’URD ou du propriétaire de l'immeuble\nselon les dispositions du R.T. GAZ, et le cas échéant les indications du GRD.\nLa percée dans le mur doit être obturée soit par l’URD soit par le propriétaire de l'immeuble, de manière\nà la rendre étanche à l’eau et au gaz, sauf dans le cas où le GRD offre cette prestation."},{"id":"e3","sourceId":"ores-gas-connection-regulation-2014","passageId":"p-58a6bc8b1d19e2083b736af4","quote":"En dehors des immeubles bâtis en domaine privé et jusqu’ y compris 1 mètre de la percée du mur, le\nGRD peut demander à l’URD la pose de la conduite de raccordement suivant les prescriptions du\nGRD ou la pose d’une gaine en attente pour placer la future conduite de raccordement.\nL'orifice de passage du branchement ne peut être utilisé pour d'autres canalisations."},{"id":"e4","sourceId":"ores-gas-connection-regulation-2014","passageId":"p-01da4f17471b764394106792","quote":"L’obligation dans le chef du propriétaire ou de l’URD de mettre à disposition pareil local ou\nemplacement est gratuite pour le GRD si les installations du GRD ne desservent que l’immeuble\nconcerné ainsi que ses annexes éventuelles."}],"actor":{"text":"The URD or building owner and, in practice, the contractor building or renovating the building for them.","evidenceIds":["e1","e2"]},"action":{"text":"Must not expose the connection to harmful effects, use it for electrical earthing, or embed it without the GRD's agreement; seals the wall penetration water- and gas-tight unless the GRD does it; does not use the penetration for other pipes.","evidenceIds":["e1","e2","e3"]},"conditions":[{"text":"Embedding is allowed only with the GRD's agreement and with effective protection.","evidenceIds":["e1"]},{"text":"The wall penetration may be entrusted to the URD or owner under the R.T. Gaz and the GRD's indications.","evidenceIds":["e2"]},{"text":"Outside built areas in private land and up to and including 1 m from the wall penetration, the GRD may ask the URD to lay the connection pipe to its prescriptions or a waiting sleeve for the future pipe.","evidenceIds":["e3"]},{"text":"Providing a room or space for meters and connection equipment is free for the GRD where its installations serve only that building and its annexes.","evidenceIds":["e4"]}],"exceptions":[{"text":"The URD or owner need not seal the wall penetration where the GRD offers that service.","evidenceIds":["e2"]}],"quantities":[{"text":"Up to and including 1 m from the wall penetration.","evidenceIds":["e3"]}],"limitations":["Source: ORES 'Règlement de raccordement au réseau de distribution gaz' for connection capacity below 250 m³(n)/h, as approved by the CWaPE management committee on 24 April 2014 (erratum 16 May 2014), archived PDF SHA-256 6dceb5d8…; Poppler text extraction. These are distribution-system-operator connection conditions approved by the Walloon regulator, not legislation; they are subordinate to the Walloon gas technical regulation (R.T. Gaz, AGW of 12 July 2007), which prevails in case of conflict.","In-force status not verified: the regulation says it may be adapted at any time with CWaPE approval and that a new version published on the ORES website replaces it; whether ORES still applies this 2014 text on 9 December 2026, and whether the 2007 R.T. Gaz has since been replaced, was not checked.","'URD' (utilisateur du réseau de distribution) is the network user whose internal installation is connected, normally the building owner or occupant; a construction company is the URD only for its own premises and otherwise acts for the URD or owner, so the duties fall on the client unless the contract transfers them.","p-01da4f17471b764394106792 is a context passage. The GRD's own technical prescriptions referred to are not archived.","For Flie: a gas-connection preparation task (sleeve, wall penetration, sealing) could be planned on a work order with the GRD's prescriptions attached by the company.","Research proposition only (PROPOSED, review null): not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."]}
+```
+
+## lk-2faff152-1a7f-4165-8de7-2af3f6c5534e
+
+- inputSha256: `dfe7098058070870180b7b281d0b4e68910beb2bc0ec4cbf91f7d372093c2153`
+- dependencyDigests: `{}`
+- passages: ores-gas-connection-regulation-2014/p-01da4f17471b764394106792 (context), ores-gas-connection-regulation-2014/p-58a6bc8b1d19e2083b736af4 (cited), ores-gas-connection-regulation-2014/p-c97651b46759f330a4fc97fa (cited), ores-gas-connection-regulation-2014/p-ff3a578d47db1e14c5b70071 (context)
+
+```json
+{"schemaVersion":"1.1.0","id":"lk-2faff152-1a7f-4165-8de7-2af3f6c5534e","kind":"obligation","title":"ORES gas connection regulation (2014), section III.c.6: before the connection is put into service the URD must conclude a supply contract with a supplier licensed in Wallonia, who registers it in the GRD's access register (move-in); subject notably to the other provisions of sections III and VIII, a connection is commissioned only after that registration; the GRD gives the access point an EAN code and an access point concerns only one URD; where several suppliers serve one access point the designation lasts at least three months","jurisdiction":"BE-WAL","regulatoryIds":["REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46","REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],"evidence":[{"id":"e1","sourceId":"ores-gas-connection-regulation-2014","passageId":"p-58a6bc8b1d19e2083b736af4","quote":"Avant la mise en service du raccordement, l’URD a l’obligation de conclure un contrat de fourniture avec\nun Fournisseur titulaire d’une licence en Région wallonne. Le Fournisseur l’enregistre informatiquement\ndans le registre d’accès du GRD (Move-in)."},{"id":"e2","sourceId":"ores-gas-connection-regulation-2014","passageId":"p-58a6bc8b1d19e2083b736af4","quote":"Sous réserve des dispositions reprises notamment sous le\nprésent article III. et sous l’article VIII, un raccordement n’est mis en service qu’après l’enregistrement\ndu Fournisseur de l’URD dans le registre d’accès tenu par le GRD."},{"id":"e3","sourceId":"ores-gas-connection-regulation-2014","passageId":"p-58a6bc8b1d19e2083b736af4","quote":"Le GRD attribue un code EAN au point d’accès. Un point d’accès ne peut concerner qu’un seul URD."},{"id":"e4","sourceId":"ores-gas-connection-regulation-2014","passageId":"p-c97651b46759f330a4fc97fa","quote":"La désignation du ou des fournisseurs doit avoir une durée minimale de 3 mois."}],"actor":{"text":"The URD of a new connection (for a new build, the client; a contractor where it needs gas on its own site connection).","evidenceIds":["e1"]},"action":{"text":"Concludes a supply contract with a supplier licensed in Wallonia before the connection is put into service; the supplier registers it in the GRD's access register.","evidenceIds":["e1","e2"]},"conditions":[{"text":"Subject notably to the other provisions of section III (for example the conformity certificate of III.c.3) and of section VIII, the connection is commissioned only after the supplier is registered in the access register held by the GRD.","evidenceIds":["e2"]},{"text":"The GRD assigns an EAN code to the access point; one access point concerns one URD only.","evidenceIds":["e3"]}],"timing":[{"text":"The supply contract must exist before commissioning; a designation of supplier(s) lasts at least three months.","evidenceIds":["e1","e4"]}],"limitations":["Source: ORES 'Règlement de raccordement au réseau de distribution gaz' for connection capacity below 250 m³(n)/h, as approved by the CWaPE management committee on 24 April 2014 (erratum 16 May 2014), archived PDF SHA-256 6dceb5d8…; Poppler text extraction. These are distribution-system-operator connection conditions approved by the Walloon regulator, not legislation; they are subordinate to the Walloon gas technical regulation (R.T. Gaz, AGW of 12 July 2007), which prevails in case of conflict.","In-force status not verified: the regulation says it may be adapted at any time with CWaPE approval and that a new version published on the ORES website replaces it; whether ORES still applies this 2014 text on 9 December 2026, and whether the 2007 R.T. Gaz has since been replaced, was not checked.","'URD' (utilisateur du réseau de distribution) is the network user whose internal installation is connected, normally the building owner or occupant; a construction company is the URD only for its own premises and otherwise acts for the URD or owner, so the duties fall on the client unless the contract transfers them.","The three-month minimum is stated in the context of several suppliers for one access point; whether it applies generally was not determined.","For Flie: a new-build handover checklist could include 'EAN and supply contract arranged by client' as company-entered status; Flie must not register supply.","Research proposition reviewed by Opus against the saved texts, not validated: not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."]}
+```
+
+## lk-4110802e-d69f-46a6-8c7e-223eb57b7be2
+
+- inputSha256: `11bcaef94969fd03e743769fc7da22bf4fda5883fbd2a564fff0188aaf8be773`
+- dependencyDigests: `{}`
+- passages: ores-gas-connection-regulation-2014/p-48d5d9316f031b5fc9717540 (context), ores-gas-connection-regulation-2014/p-30601f05a5444b8100abacbe (cited), ores-gas-connection-regulation-2014/p-3b4f7d75ce1f7df4ec20826b (cited), ores-gas-connection-regulation-2014/p-d8a7e5958731ad1f466a1df2 (cited), ores-gas-connection-regulation-2014/p-e0f4a23340793d413e2bf6c8 (context)
+
+```json
+{"schemaVersion":"1.1.0","id":"lk-4110802e-d69f-46a6-8c7e-223eb57b7be2","kind":"obligation","title":"ORES gas connection regulation (2014), section IV.k: the URD ensures easy access at any time to its installations and the connection, including the meter, for the GRD, even on a verbal request; if the GRD cannot access an installation it charges the resulting costs to the URD or owner; the URD consults the GRD and follows its advice on works or constructions in the immediate vicinity of the pipes and bears the costs of resulting connection changes; changes in or to the room containing the connection that affect its accessibility or visibility may be made only in consultation with the GRD, and the connection must always remain inspectable; if the connection becomes inaccessible for reasons attributable to the owner or URD, the GRD may interrupt access after formal notice","jurisdiction":"BE-WAL","regulatoryIds":["REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46","REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],"evidence":[{"id":"e1","sourceId":"ores-gas-connection-regulation-2014","passageId":"p-30601f05a5444b8100abacbe","quote":"L’URD s’engage à assurer l’accès aisé, à tout moment, à ses installations et au raccordement (en ce\ncompris le dispositif de comptage) au profit du GRD et de ses préposés, même sur simple demande\nverbale"},{"id":"e2","sourceId":"ores-gas-connection-regulation-2014","passageId":"p-30601f05a5444b8100abacbe","quote":"Si, pour une raison quelconque, le GRD ne peut accéder à une installation afin d’y exécuter une\nintervention, il facturera directement à l’URD ou au propriétaire de l’immeuble concerné tous les coûts\nrelatifs à la couverture du préjudice qui en découle."},{"id":"e3","sourceId":"ores-gas-connection-regulation-2014","passageId":"p-30601f05a5444b8100abacbe","quote":"l’URD est tenu de consulter le GRD et de suivre son avis au sujet de travaux\nou de construction(s) qui devraient être effectués à proximité immédiate des canalisations afin de\ntrouver une solution acceptable pour les deux Parties en ce qui concerne la sécurité et le bon"},{"id":"e4","sourceId":"ores-gas-connection-regulation-2014","passageId":"p-3b4f7d75ce1f7df4ec20826b","quote":"fonctionnement du raccordement. L’URD s’engage à supporter les coûts afférant à ces modifications\ndu raccordement."},{"id":"e5","sourceId":"ores-gas-connection-regulation-2014","passageId":"p-3b4f7d75ce1f7df4ec20826b","quote":"Si, pour des raisons imputables au propriétaire du fonds ou à l’URD, la partie du raccordement ou des\ninstallations sises sur son terrain devient inaccessible, le GRD peut, après mise en demeure du\npropriétaire ou de l’URD, interrompre l’accès."},{"id":"e6","sourceId":"ores-gas-connection-regulation-2014","passageId":"p-d8a7e5958731ad1f466a1df2","quote":"Toute modification dans ou au local dans lequel se trouve, même partiellement, le raccordement, qui\na un effet sur l’accessibilité ou la visibilité du raccordement, ne peut être exécutée qu’en concertation\navec le GRD.\nUne surveillance du raccordement doit toujours être possible."}],"actor":{"text":"The URD (and, for works, the owner or contractor acting for it).","evidenceIds":["e1","e3"]},"action":{"text":"Keeps the installations, connection and meter easily accessible to the GRD at any time; consults the GRD and follows its advice on works or constructions in the immediate vicinity of the pipes; makes changes in or to the connection room that affect its accessibility or visibility only in consultation with the GRD.","evidenceIds":["e1","e3","e4","e6"]},"conditions":[{"text":"The connection must always remain inspectable.","evidenceIds":["e6"]}],"timing":[{"text":"If the connection on the land becomes inaccessible for reasons attributable to the owner or URD, the GRD may interrupt access after formal notice.","evidenceIds":["e5"]}],"quantities":[{"text":"The URD bears the costs of connection changes resulting from works or constructions near the pipes.","evidenceIds":["e4"]},{"text":"If the GRD cannot access an installation to intervene, it charges all resulting costs to the URD or owner.","evidenceIds":["e2"]}],"limitations":["Source: ORES 'Règlement de raccordement au réseau de distribution gaz' for connection capacity below 250 m³(n)/h, as approved by the CWaPE management committee on 24 April 2014 (erratum 16 May 2014), archived PDF SHA-256 6dceb5d8…; Poppler text extraction. These are distribution-system-operator connection conditions approved by the Walloon regulator, not legislation; they are subordinate to the Walloon gas technical regulation (R.T. Gaz, AGW of 12 July 2007), which prevails in case of conflict.","In-force status not verified: the regulation says it may be adapted at any time with CWaPE approval and that a new version published on the ORES website replaces it; whether ORES still applies this 2014 text on 9 December 2026, and whether the 2007 R.T. Gaz has since been replaced, was not checked.","'URD' (utilisateur du réseau de distribution) is the network user whose internal installation is connected, normally the building owner or occupant; a construction company is the URD only for its own premises and otherwise acts for the URD or owner, so the duties fall on the client unless the contract transfers them.","Access by the GRD without notice on serious suspicion of fraud (p-d8a7e5958731ad1f466a1df2) was read and not claimed.","For Flie: interior renovation (boxing in a meter, tiling a meter room, extensions over a service pipe) could carry a reminder that the GRD must be consulted; Flie must not decide that a change affects accessibility.","Research proposition only (PROPOSED, review null): not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."]}
+```
+
+## lk-44f0ad79-23d1-47c3-bf86-bcb4ab9a50b3
+
+- inputSha256: `bec794b00e5982010bf18a9f351be149a286423929dcb05bf25e7bcc261d3f1e`
+- dependencyDigests: `{}`
+- passages: ores-gas-connection-regulation-2014/p-b6100e79692c5415cc8ad4e2 (context), ores-gas-connection-regulation-2014/p-6960a1cbd78d5d3a2991f1ec (cited), ores-gas-connection-regulation-2014/p-2b1a42446c288b18d374092c (cited), ores-gas-connection-regulation-2014/p-a8fc55b9227d923639ae1752 (context)
+
+```json
+{"schemaVersion":"1.1.0","id":"lk-44f0ad79-23d1-47c3-bf86-bcb4ab9a50b3","kind":"financial","title":"ORES gas connection regulation (2014), sections IX.a-IX.c: unless the offer provides otherwise the URD or its agent pays the full offer amount before the connection works; except where payment equals the order, the connection is put or kept into service only after full payment of the related invoices; other GRD invoices are payable within 15 days of receipt; if the URD cancels a work request it owes the GRD's internal and external costs with a minimum of 5% of the offer; invoicing is based on the offer plus any supplements; renewal of an end-of-life connection (GRD's part) is in the transport tariff unless used to reinforce or reroute at the URD's request","jurisdiction":"BE-WAL","regulatoryIds":["REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46","REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],"evidence":[{"id":"e1","sourceId":"ores-gas-connection-regulation-2014","passageId":"p-6960a1cbd78d5d3a2991f1ec","quote":"A défaut de modalités particulières prévues dans l’offre, l’URD ou son mandataire s’engage à verser\nla totalité du montant prévu dans l’offre avant réalisation des travaux de raccordement."},{"id":"e2","sourceId":"ores-gas-connection-regulation-2014","passageId":"p-6960a1cbd78d5d3a2991f1ec","quote":"Sauf lorsque le paiement du raccordement équivaut commande d’un raccordement, le raccordement"},{"id":"e3","sourceId":"ores-gas-connection-regulation-2014","passageId":"p-2b1a42446c288b18d374092c","quote":"ne pourra être mis en service ou maintenu en service qu’après le paiement intégral des factures y\nafférentes.\nToute facture du GRD autre que celle concernant le raccordement doit être payée dans les 15 jours à\ndater de la date de sa réception."},{"id":"e4","sourceId":"ores-gas-connection-regulation-2014","passageId":"p-6960a1cbd78d5d3a2991f1ec","quote":"En cas d’annulation d’une demande de travail par l’URD, celui-ci est néanmoins redevable des frais\ninternes et externes engagés par le GRD avec un minimum de 5 % du montant de l’offre."},{"id":"e5","sourceId":"ores-gas-connection-regulation-2014","passageId":"p-6960a1cbd78d5d3a2991f1ec","quote":"La facturation est établie sur base du montant de l’offre et des suppléments éventuels et est envoyée\nà l’URD ou son mandataire."},{"id":"e6","sourceId":"ores-gas-connection-regulation-2014","passageId":"p-6960a1cbd78d5d3a2991f1ec","quote":"les coûts du renouvellement d’un raccordement arrivé en fin de vie sont également compris dans le\ntarif d’acheminement - en ce qui concerne la partie dont le GRD est propriétaire - pour autant que ce\nremplacement ne soit pas prétexte à un renforcement ni à une modification du tracé de raccordement\ndemandé par l’URD. Si tel était le cas, une intervention serait facturée à l’URD."}],"actor":{"text":"The URD or its agent (mandataire), for example a contractor ordering the connection on the client's behalf.","evidenceIds":["e1"]},"action":{"text":"Pays the full offer amount before the connection works, unless the offer says otherwise.","evidenceIds":["e1"]},"conditions":[{"text":"Except where payment equals the order, the connection is put or kept in service only after full payment of the related invoices.","evidenceIds":["e2","e3"]},{"text":"Invoicing is based on the offer amount plus any supplements and is sent to the URD or its agent.","evidenceIds":["e5"]}],"exceptions":[{"text":"Renewal of an end-of-life connection (GRD-owned part) is covered by the transport tariff, unless it serves as a pretext for a reinforcement or route change requested by the URD; in that case a contribution ('une intervention') is invoiced to the URD.","evidenceIds":["e6"]}],"timing":[{"text":"Other GRD invoices are payable within 15 days of receipt.","evidenceIds":["e3"]}],"quantities":[{"text":"Cancellation of a work request: the GRD's internal and external costs, at least 5% of the offer amount (a credit note follows).","evidenceIds":["e4"]}],"limitations":["Source: ORES 'Règlement de raccordement au réseau de distribution gaz' for connection capacity below 250 m³(n)/h, as approved by the CWaPE management committee on 24 April 2014 (erratum 16 May 2014), archived PDF SHA-256 6dceb5d8…; Poppler text extraction. These are distribution-system-operator connection conditions approved by the Walloon regulator, not legislation; they are subordinate to the Walloon gas technical regulation (R.T. Gaz, AGW of 12 July 2007), which prevails in case of conflict.","In-force status not verified: the regulation says it may be adapted at any time with CWaPE approval and that a new version published on the ORES website replaces it; whether ORES still applies this 2014 text on 9 December 2026, and whether the 2007 R.T. Gaz has since been replaced, was not checked.","'URD' (utilisateur du réseau de distribution) is the network user whose internal installation is connected, normally the building owner or occupant; a construction company is the URD only for its own premises and otherwise acts for the URD or owner, so the duties fall on the client unless the contract transfers them.","Extraction: the PDF has no article numbers; from PDF page 25 on, the passages are mechanically labelled 'Art. 25quinquies § 4' because the reproduced decree articles precede them. Section references (III.c.3 etc.) are the document's own headings.","Connection tariffs are set by the regulator (the text cites CREG and an AR of 2 September 2008; since 2014 tariff powers moved to the CWaPE), so the amounts are not in this source.","For Flie: an office task 'connection offer paid' before the planned connection date could be tracked as company data; the 5% cancellation minimum is useful when a client postpones a project.","Research proposition reviewed by Opus against the saved texts, not validated: not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."]}
+```
+
+## lk-77eba064-8a55-49b9-bd5f-371e62b8cabf
+
+- inputSha256: `30db9d5faac63af35c0c69ec0cf5bfb0d33a2ba3d32788ec4c423452b0922859`
+- dependencyDigests: `{}`
+- passages: ores-gas-connection-regulation-2014/p-c5d4c5c2af0631f5aeed6dbb (context), ores-gas-connection-regulation-2014/p-d0d127b90871b35f057e8c1f (cited), ores-gas-connection-regulation-2014/p-5fda2126b1a9fa6c68cbafa4 (cited), ores-gas-connection-regulation-2014/p-172fe6b82095732212ead192 (cited), ores-gas-connection-regulation-2014/p-24afe0deb2d10f2ffdd56ce2 (context)
+
+```json
+{"schemaVersion":"1.1.0","id":"lk-77eba064-8a55-49b9-bd5f-371e62b8cabf","kind":"obligation","title":"ORES gas connection regulation (2014), section III.b: the meter is supplied, installed and owned by the GRD; in new buildings or buildings undergoing major renovation within the meaning of art. 26 § 3 of the Walloon gas decree that are occupied by several URDs, meters are individual (unless derogations under art. 26 § 3) and grouped, save exceptions; the meter room must meet legal rules, standards and prescriptions and stay dry, ventilated and unobstructed; the URD or owner keeps the seals and reports damage or anomalies to the GRD promptly; where the building is not near the public-domain boundary the GRD may, in compliance with arts. 61 § 1 and 95 § 4 of the R.T. Gaz, have the meter placed in an outside cabinet at the boundary at the URD's or owner's cost","jurisdiction":"BE-WAL","regulatoryIds":["REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46","REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],"evidence":[{"id":"e1","sourceId":"ores-gas-connection-regulation-2014","passageId":"p-d0d127b90871b35f057e8c1f","quote":"Le volume de gaz prélevé est enregistré par un dispositif de comptage, conforme aux exigences\nimposées par les directives européennes et la législation belge transposant ces directives, qui est fourni\net installé par le GRD qui en fixe les caractéristiques et en a la propriété."},{"id":"e2","sourceId":"ores-gas-connection-regulation-2014","passageId":"p-d0d127b90871b35f057e8c1f","quote":"Dans\nles immeubles neufs ou faisant l’objet de travaux de rénovation importants tels que définis par l’article\n26, §3 du décret et qui sont occupés par plusieurs URD, les dispositifs de comptage sont"},{"id":"e3","sourceId":"ores-gas-connection-regulation-2014","passageId":"p-5fda2126b1a9fa6c68cbafa4","quote":"individualisés sauf dérogations visées à l’article 26 § 3 du Décret et placés groupés, sauf exceptions.\nLe local dans lequel le dispositif de comptage est installé doit respecter les dispositions légales,\nnormes et prescriptions.\nL'endroit dans lequel le dispositif de comptage et le raccordement sont installés, doit rester sec, aéré,\nne pas être encombré de manière telle que cela rendrait l’accès aux installations dangereux ou\ndifficile."},{"id":"e4","sourceId":"ores-gas-connection-regulation-2014","passageId":"p-5fda2126b1a9fa6c68cbafa4","quote":"L’URD ou le propriétaire de l'immeuble a la garde des scellés placés sur le dispositif de comptage. Il\navise le GRD dans le plus bref délai de toutes dégradations ou anomalies qu'il constaterait."},{"id":"e5","sourceId":"ores-gas-connection-regulation-2014","passageId":"p-5fda2126b1a9fa6c68cbafa4","quote":"Si l’immeuble desservi par le branchement ne se situe pas à proximité immédiate de la limite avec le"},{"id":"e6","sourceId":"ores-gas-connection-regulation-2014","passageId":"p-172fe6b82095732212ead192","quote":"domaine public, le GRD peut, dans le respect des articles 61, §1 et 95, §4 du R.T. Gaz, faire placer\nle dispositif de comptage à la limite du domaine public, dans un abri extérieur à ériger selon des\nmodalités convenues contractuellement entre le GRD et l’URD, par les soins et selon les tarifs\napplicables du GRD à charge de l’URD ou du propriétaire de l'immeuble qui en assurera l'entretien."}],"actor":{"text":"The URD or building owner (in a new or majorly renovated multi-occupancy building, in practice the developer or builder preparing the meter room) and ORES as GRD.","evidenceIds":["e2","e4"]},"action":{"text":"Provides a meter location that is legally compliant, dry, ventilated and unobstructed; in new or majorly renovated multi-user buildings plans individual, grouped meters; keeps the meter seals and reports damage or anomalies to the GRD promptly.","evidenceIds":["e2","e3","e4"]},"conditions":[{"text":"The meter is supplied and installed by the GRD, which fixes its characteristics and owns it.","evidenceIds":["e1"]},{"text":"Individual grouped meters apply to new buildings or buildings undergoing major renovation within the meaning of art. 26 § 3 of the decree and occupied by several URDs, save derogations under that article and exceptions.","evidenceIds":["e2","e3"]}],"exceptions":[{"text":"If the building is not in the immediate vicinity of the public-domain boundary, the GRD may, in compliance with arts. 61 § 1 and 95 § 4 of the R.T. Gaz, have the meter placed at that boundary in an outside cabinet, erected under terms agreed by contract between the GRD and the URD, by the GRD at its tariffs at the expense of the URD or owner, who maintains it.","evidenceIds":["e5","e6"]}],"timing":[{"text":"Damage or anomalies to the meter are reported to the GRD as soon as possible.","evidenceIds":["e4"]}],"limitations":["Source: ORES 'Règlement de raccordement au réseau de distribution gaz' for connection capacity below 250 m³(n)/h, as approved by the CWaPE management committee on 24 April 2014 (erratum 16 May 2014), archived PDF SHA-256 6dceb5d8…; Poppler text extraction. These are distribution-system-operator connection conditions approved by the Walloon regulator, not legislation; they are subordinate to the Walloon gas technical regulation (R.T. Gaz, AGW of 12 July 2007), which prevails in case of conflict.","In-force status not verified: the regulation says it may be adapted at any time with CWaPE approval and that a new version published on the ORES website replaces it; whether ORES still applies this 2014 text on 9 December 2026, and whether the 2007 R.T. Gaz has since been replaced, was not checked.","'URD' (utilisateur du réseau de distribution) is the network user whose internal installation is connected, normally the building owner or occupant; a construction company is the URD only for its own premises and otherwise acts for the URD or owner, so the duties fall on the client unless the contract transfers them.","What counts as 'major renovation' follows art. 26 § 3 of the Walloon gas decree of 19 December 2002, which was not read; arts. 61 § 1 and 95 § 4 of the R.T. Gaz, which condition the outside cabinet, were not read either. p-172fe6b82095732212ead192 is a context passage.","For Flie: a renovation or new-build project could carry a checklist item 'meter room per GRD prescriptions' entered by the company; Flie must not certify the room.","Research proposition reviewed by Opus against the saved texts, not validated: not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."]}
+```
+
+## lk-7a6c53e0-32c7-4f47-a6c9-2d3a6fb88336
+
+- inputSha256: `efdef72c06382039f415594252f00d2152dde91080fa0174af6280d10b82baff`
+- dependencyDigests: `{}`
+- passages: klip-gigabit-decree-2026/p-e5cb1250b90df026b8b7c42e (context), klip-gigabit-decree-2026/p-6c2e4700eeceb3fa60c78fe8 (cited), klip-gigabit-decree-2026/p-94286962816dcaecb6dc3571 (context), klip-gigabit-decree-2026/p-cb4820bfce490430577c17b2 (context), klip-gigabit-decree-2026/p-2ae59d89dfe9c12d33e81543 (cited), klip-gigabit-decree-2026/p-5f9a3db7b647e54c1c042a2f (context), klip-gigabit-decree-2026-justel/p-68e40fe8727145a574c5e27e (context), klip-gigabit-decree-2026-justel/p-b8cf56478a2a57a4e7910082 (cited), klip-gigabit-decree-2026-justel/p-865059a9ee34950a3d90a619 (context), eu-gigabit-infrastructure-act-2024-1309/p-f7a2c15973eb6f728c58dfe2 (context), eu-gigabit-infrastructure-act-2024-1309/p-2a014a8e397da066df025d96 (cited), eu-gigabit-infrastructure-act-2024-1309/p-d54207350bf721a7c404980d (context), flemish-gipod-decree-2014/p-4ff74b44b45e4c0915ce7a94 (context), flemish-gipod-decree-2014/p-99f3481021252dffe47169d6 (cited), flemish-gipod-decree-2014/p-6db8908ee5b05f887ebb5b51 (cited), flemish-gipod-decree-2014/p-c07249f3d02846aeb6bb196c (context)
+
+```json
+{"schemaVersion":"1.1.0","id":"lk-7a6c53e0-32c7-4f47-a6c9-2d3a6fb88336","kind":"deadline","title":"GIPOD decree art. 11/1, § 1, first and second subparagraphs (inserted by art. 16 of the decree of 3 July 2026, Gazette 13 July 2026, in force 23 July 2026 according to Codex and Justel; implements Regulation (EU) 2024/1309, applicable from 12 November 2025): for every work (werk: a planned occupation of the public road other than for ground works or events, art. 3, 13°) larger than 50 m² the initiatiefnemer, or the person it designates, enters a project request in GIPOD at the latest sixty days before the planned start, unless a coordination meeting it organised took place at the latest six months before the planned start; the municipality, domain managers, regular transport companies and cable and pipe operators whose cooperation zone overlaps the ground-works zone are invited","jurisdiction":"BE-VLG","regulatoryIds":["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],"evidence":[{"id":"e1","sourceId":"klip-gigabit-decree-2026","passageId":"p-6c2e4700eeceb3fa60c78fe8","versionId":"1546570","versionStart":"2026-07-23","quote":"Aan hoofdstuk 5 van hetzelfde decreet, gewijzigd bij het decreet van 17 december 2021, wordt een artikel 11/1 toegevoegd, dat luidt als volgt:"},{"id":"e2","sourceId":"klip-gigabit-decree-2026","passageId":"p-6c2e4700eeceb3fa60c78fe8","versionId":"1546570","versionStart":"2026-07-23","quote":"Voor elk werk dat groter is dan 50 m2, geeft de initiatiefnemer, of de natuurlijke persoon of rechtspersoon die de initiatiefnemer heeft aangewezen, een projectaanvraag in het GIPOD in, uiterlijk zestig dagen voor de geplande start van het werk."},{"id":"e3","sourceId":"klip-gigabit-decree-2026","passageId":"p-6c2e4700eeceb3fa60c78fe8","versionId":"1546570","versionStart":"2026-07-23","quote":"Als uiterlijk zes maanden voor de geplande start van de werkzaamheden een coördinatievergadering heeft plaatsgevonden, is de initiatiefnemer vrijgesteld van de verplichting, vermeld in het eerste lid."},{"id":"e4","sourceId":"klip-gigabit-decree-2026","passageId":"p-6c2e4700eeceb3fa60c78fe8","versionId":"1546570","versionStart":"2026-07-23","quote":"De coördinatievergadering wordt georganiseerd door de initiatiefnemer met als doel werkzaamheden in de grondwerkzone op elkaar af te stemmen."},{"id":"e5","sourceId":"klip-gigabit-decree-2026","passageId":"p-6c2e4700eeceb3fa60c78fe8","versionId":"1546570","versionStart":"2026-07-23","quote":"Als de samenwerkingszone van de volgende partijen overlapt met de grondwerkzone, nodigt de initiatiefnemer al de volgende partijen uit voor de coördinatievergadering:"},{"id":"e6","sourceId":"klip-gigabit-decree-2026","passageId":"p-6c2e4700eeceb3fa60c78fe8","versionId":"1546570","versionStart":"2026-07-23","quote":"1° de gemeente in kwestie;\n2° de domeinbeheerders;\n3° de maatschappijen voor geregeld vervoer;\n4° de beheerders van kabels en leidingen."},{"id":"e7","sourceId":"klip-gigabit-decree-2026","passageId":"p-2ae59d89dfe9c12d33e81543","versionId":"1546563","versionStart":"2026-07-23","quote":"In artikel 2 van het GIPOD-decreet van 4 april 2014, gewijzigd bij het decreet van 10 november 2017, wordt het tweede lid opgeheven."},{"id":"e8","sourceId":"klip-gigabit-decree-2026-justel","passageId":"p-b8cf56478a2a57a4e7910082","quote":"Publicatie: 13 juli 2026"},{"id":"e9","sourceId":"klip-gigabit-decree-2026-justel","passageId":"p-b8cf56478a2a57a4e7910082","quote":"Inwerkingtreding : 23 juli 2026"},{"id":"e10","sourceId":"eu-gigabit-infrastructure-act-2024-1309","passageId":"p-2a014a8e397da066df025d96","quote":"2. Zij is van toepassing met ingang van 12 november 2025."},{"id":"e11","sourceId":"flemish-gipod-decree-2014","passageId":"p-99f3481021252dffe47169d6","versionId":"1546589","versionStart":"2026-07-23","quote":"7° initiatiefnemer: de natuurlijke persoon of rechtspersoon die een inname uitvoert of laat uitvoeren;"},{"id":"e12","sourceId":"flemish-gipod-decree-2014","passageId":"p-99f3481021252dffe47169d6","versionId":"1546589","versionStart":"2026-07-23","quote":"7° /0/1 inname: een activiteit waardoor voor bepaalde of onbepaalde duur een bepaalde zone van de openbare weg wordt ingenomen om grondwerken, dringende grondwerken, werken of evenementen te realiseren;"},{"id":"e13","sourceId":"flemish-gipod-decree-2014","passageId":"p-6db8908ee5b05f887ebb5b51","versionId":"1546589","versionStart":"2026-07-23","quote":"13° werk: een geplande inname, met uitzondering van een inname voor grondwerken of evenementen;"},{"id":"e14","sourceId":"flemish-gipod-decree-2014","passageId":"p-6db8908ee5b05f887ebb5b51","versionId":"1546589","versionStart":"2026-07-23","quote":"8° /2 projectaanvraag: een aanvraag van een initiatiefnemer tot samenwerking met andere initiatiefnemers, met als doel het creëren van een project om grondwerken, werken, of de combinatie van beide gecoördineerd uit te voeren;"}],"actor":{"text":"The initiatiefnemer of a work, or the natural or legal person it designated. The GIPOD decree defines the initiatiefnemer as the natural or legal person who carries out an occupation (inname) of the public road or has it carried out (art. 3, 7°).","evidenceIds":["e2","e11","e12"]},"action":{"text":"Enters a project request (projectaanvraag) in GIPOD for every work larger than 50 m²; the provision is inserted as art. 11/1 in chapter 5 of the GIPOD decree of 4 April 2014.","evidenceIds":["e1","e2","e7"]},"conditions":[{"text":"The work is larger than 50 m². In the GIPOD decree a 'werk' is a planned occupation (inname) of the public road other than an occupation for ground works or events (art. 3, 13°), and an 'inname' is an activity that takes up a zone of the public road for ground works, urgent ground works, works or events (art. 3, 7°/0/1); works that occupy no public road are outside these definitions.","evidenceIds":["e2","e12","e13"]},{"text":"A project request (projectaanvraag) is a request by an initiatiefnemer to cooperate with other initiatiefnemers, in order to create a project in which ground works, works or both are carried out in a coordinated way (art. 3, 8°/2).","evidenceIds":["e14"]}],"exceptions":[{"text":"Exempt if a coordination meeting took place at the latest six months before the planned start of the works. The initiatiefnemer organises the meeting to align works in the ground-works zone and invites the municipality, the domain managers, the regular transport companies and the cable and pipe operators whose cooperation zone overlaps the ground-works zone.","evidenceIds":["e3","e4","e5","e6"]}],"timing":[{"text":"At the latest sixty days before the planned start of the work.","evidenceIds":["e2"]},{"text":"Art. 11/1 applies from 23 July 2026: the decree, published in the Gazette on 13 July 2026, has no entry-into-force article and Justel gives 23 July 2026. The Regulation it implements applies from 12 November 2025.","evidenceIds":["e8","e9","e10"]}],"quantities":[{"text":"Threshold: work larger than 50 m²; sixty days; six months.","evidenceIds":["e2","e3"]}],"limitations":["Source: Flemish decree of 3 July 2026 implementing Regulation (EU) 2024/1309 (gigabit infrastructure), archived from Codex Vlaanderen open data (art. 16, version 1546570, dated from 23 July 2026) and, since 10 December 2026, as the Justel text (klip-gigabit-decree-2026-justel: Gazette 13 July 2026, p. 37195, numac 2026005305). The decree has no entry-into-force article (its last article, art. 23, repeals the decree of 10 November 2017); Justel gives 23 July 2026, the same date as Codex. Both dates are publisher metadata, not a provision of the decree; no source gives another date. Art. 16 inserts art. 11/1 into the GIPOD decree of 4 April 2014 ('hetzelfde decreet', identified through art. 9 of the amending decree); the consolidated GIPOD decree is archived separately (flemish-gipod-decree-2014) and was not compared for this proposition. The Justel text of art. 16 has the same wording as the Codex text quoted here.","Regulation (EU) 2024/1309 (eu-gigabit-infrastructure-act-2024-1309, read 10 December 2026) applies from 12 November 2025 (art. 19(2)), with arts. 5(6) and 11(6) from 11 May 2024, art. 17 from 15 May 2024, art. 10(1) to (3) from 12 February 2026 and arts. 4(3), 6(1), 7(2) and (3) and 12(1) to (3) from 12 May 2026 (art. 19(3)). Its art. 5 (coordination of civil works) obliges public bodies and network operators whose civil works are wholly or partly publicly funded to meet reasonable written coordination requests, made as early as possible and at least one month before the final project is submitted for a permit, and lets Member States exempt civil works of limited size (for example by value, size or duration) or linked to national critical infrastructure (art. 5(5)). Reading, not stated in the decree: the 50 m² threshold and the critical-infrastructure clause of art. 11/1 use that option. The Flemish article goes further than the Regulation by applying to every initiatiefnemer of a work larger than 50 m²; nothing in the saved texts makes that a conflict, and the Regulation's dates do not make art. 11/1 apply before 23 July 2026.","Second opinion 10 December 2026: the definitions of the consolidated GIPOD decree (flemish-gipod-decree-2014, art. 3, Codex version 1546589 from 23 July 2026) were read and are quoted above: 'initiatiefnemer' (7°), 'inname' (7°/0/1), 'werk' (13°) and 'projectaanvraag' (8°/2). On those definitions art. 11/1 concerns planned occupations of the public road other than ground works or events, not building work on private ground that occupies no public road; ground works of category 1 have their own project-request rule in art. 11, which is not part of this proposition. 'Coördinatievergadering' and 'samenwerkingszone' are not defined in art. 3 (art. 10 describes the cooperation zone). Whether a small contractor is the initiatiefnemer of a given occupation (it 'carries out or has carried out' the occupation), how the 50 m² is measured and whether an exemption list exists remain unknown (as the register REG-21d350fa also notes).","'Uiterlijk zes maanden voor de geplande start' is read as a meeting held no later than six months before the start (that is, six months or more before); a reading of 'within the last six months' is grammatically less likely but not excluded. The wording is not interpreted further here. The Justel text of 13 July 2026 has the same wording, so the ambiguity is in the published text; it is a question of reading, not a conflict between sources, and Flie shows only advisory, dated help here.","Whether a project request entered fewer than sixty days ahead is refused, or what sanction applies, is not in the passage; the GIPOD decree's administrative sanctions chapter was not read.","Research proposition only, not legal advice and not an executable rule; it does not establish that a company, site, work or person is covered, nor that anyone complies. Empty arrays do not establish the absence of conditions or exceptions."]}
+```
+
+## lk-94da6fb3-4d31-4292-a574-7fb0309b9213
+
+- inputSha256: `f2ed4dbb560cbcfb0a20f42f8368da8a76d9ae1ccd4755d1df2ea146c4cb1c42`
+- dependencyDigests: `{}`
+- passages: ores-gas-connection-regulation-2014/p-101938e5380559684cc1b6c2 (context), ores-gas-connection-regulation-2014/p-c5d4c5c2af0631f5aeed6dbb (cited), ores-gas-connection-regulation-2014/p-d0d127b90871b35f057e8c1f (cited), ores-gas-connection-regulation-2014/p-5fda2126b1a9fa6c68cbafa4 (context)
+
+```json
+{"schemaVersion":"1.1.0","id":"lk-94da6fb3-4d31-4292-a574-7fb0309b9213","kind":"obligation","title":"ORES gas connection regulation (2014), section III.a: the GRD sets the connection type from the requested flow, on the basis of the R.T. Gaz and the existing network; one installation may have only one connection; connection costs depend notably on the requested flow and are borne by the URD; the route in private land and the meter location are agreed on the GRD's proposal and, failing written detail, run straight and perpendicular to the road; the URD or holder of real rights grants the GRD the easements needed to lay and keep the connection; execution terms and lead times are given in the offer, which the GRD respects once accepted","jurisdiction":"BE-WAL","regulatoryIds":["REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46","REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],"evidence":[{"id":"e1","sourceId":"ores-gas-connection-regulation-2014","passageId":"p-c5d4c5c2af0631f5aeed6dbb","quote":"Une même installation ne peut avoir plus d’un raccordement"},{"id":"e2","sourceId":"ores-gas-connection-regulation-2014","passageId":"p-c5d4c5c2af0631f5aeed6dbb","quote":"Les frais relatifs au raccordement sont définis notamment en fonction\ndu débit de raccordement demandé et à charge de l’URD."},{"id":"e3","sourceId":"ores-gas-connection-regulation-2014","passageId":"p-c5d4c5c2af0631f5aeed6dbb","quote":"Le tracé du raccordement en domaine privé ainsi que l’emplacement du dispositif de comptage est fixé\nde commun accord sur proposition du GRD. A défaut de précision écrite il est normalement en ligne\ndroite et perpendiculaire à la voirie et devra tenir compte des exigences techniques résultant des\nstandards mis en application."},{"id":"e4","sourceId":"ores-gas-connection-regulation-2014","passageId":"p-c5d4c5c2af0631f5aeed6dbb","quote":"En ce qui concerne le tracé des installations de raccordement sis sur son terrain, l’URD ou le détenteur"},{"id":"e5","sourceId":"ores-gas-connection-regulation-2014","passageId":"p-d0d127b90871b35f057e8c1f","quote":"des droits réels concernés sur le fonds est tenu de concéder au GRD, selon des modalités convenues\nentre eux, les servitudes et/ou les droits de servitudes requis en vue d’assurer la pose et le maintien\nutile des installations concernées."},{"id":"e6","sourceId":"ores-gas-connection-regulation-2014","passageId":"p-d0d127b90871b35f057e8c1f","quote":"Les modalités d’exécution et les délais de réalisation d’un raccordement ou d’une adaptation d’un\nraccordement existant sont transmis à l’URD dans le cadre de l’offre qui lui est transmise. Pour\nl’exécution des travaux de raccordement, le GRD respectera les modalités de l’offre acceptée par\nl’URD."},{"id":"e7","sourceId":"ores-gas-connection-regulation-2014","passageId":"p-c5d4c5c2af0631f5aeed6dbb","quote":"Le GRD définit, sur base des dispositions du R.T. GAZ et des caractéristiques du réseau existant, le\ntype de raccordement en fonction du débit de raccordement demandé."},{"id":"e8","sourceId":"ores-gas-connection-regulation-2014","passageId":"p-c5d4c5c2af0631f5aeed6dbb","quote":"Le débit du raccordement est défini de commun accord entre le GRD et l’URD dans les limites du seuil\nde capacité fixé dans le R.T. Gaz."}],"actor":{"text":"The URD (or the holder of real rights in the land) requesting a new or adapted gas connection, and ORES as GRD.","evidenceIds":["e2","e4","e5"]},"action":{"text":"The URD bears the connection costs and grants the easements needed for laying and keeping the connection on its land; the route in private land and the meter location are agreed on the GRD's proposal; the GRD carries out the works under the accepted offer.","evidenceIds":["e2","e3","e4","e5","e6"]},"conditions":[{"text":"Failing written detail, the route in private land normally runs in a straight line perpendicular to the road and must respect the technical standards applied.","evidenceIds":["e3"]},{"text":"One installation may not have more than one connection.","evidenceIds":["e1"]},{"text":"The GRD sets the connection type on the basis of the R.T. Gaz and the characteristics of the existing network, according to the requested connection flow; the flow itself is agreed between the GRD and the URD within the capacity threshold of the R.T. Gaz.","evidenceIds":["e7","e8"]}],"timing":[{"text":"Execution terms and lead times of a connection or adaptation are stated in the offer; the GRD follows the accepted offer.","evidenceIds":["e6"]}],"limitations":["Source: ORES 'Règlement de raccordement au réseau de distribution gaz' for connection capacity below 250 m³(n)/h, as approved by the CWaPE management committee on 24 April 2014 (erratum 16 May 2014), archived PDF SHA-256 6dceb5d8…; Poppler text extraction. These are distribution-system-operator connection conditions approved by the Walloon regulator, not legislation; they are subordinate to the Walloon gas technical regulation (R.T. Gaz, AGW of 12 July 2007), which prevails in case of conflict.","In-force status not verified: the regulation says it may be adapted at any time with CWaPE approval and that a new version published on the ORES website replaces it; whether ORES still applies this 2014 text on 9 December 2026, and whether the 2007 R.T. Gaz has since been replaced, was not checked.","'URD' (utilisateur du réseau de distribution) is the network user whose internal installation is connected, normally the building owner or occupant; a construction company is the URD only for its own premises and otherwise acts for the URD or owner, so the duties fall on the client unless the contract transfers them.","p-c5d4c5c2af0631f5aeed6dbb is a context passage before the assigned p-d0d127b90871b35f057e8c1f.","For Flie: a site or work order could record the accepted offer reference, the agreed route and planned connection date as company data; Flie must not treat the offer's lead time as a guaranteed date (see the late-connection proposition of this batch).","Research proposition reviewed by Opus against the saved texts, not validated: not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."]}
+```
+
+## lk-ae5b90a3-8dde-4fcd-b23b-16412aac8474
+
+- inputSha256: `0219e9140bee64befd6edaaba2825f237c7325d64c4e46c8d52f0f3c4be61c53`
+- dependencyDigests: `{}`
+- passages: ores-gas-connection-regulation-2014/p-2659f5d527a56564ad27c875 (context), ores-gas-connection-regulation-2014/p-98082d1ca5e5346e73a17eb1 (cited), ores-gas-connection-regulation-2014/p-1477f30d22ccc14c50cab5a0 (cited), ores-gas-connection-regulation-2014/p-8a744600f7d05cd998042faa (context)
+
+```json
+{"schemaVersion":"1.1.0","id":"lk-ae5b90a3-8dde-4fcd-b23b-16412aac8474","kind":"obligation","title":"ORES gas connection regulation (2014), section IV.h: the GRD removes a connection on a written request by registered letter from the building owner after checking no network user still uses it; only the GRD or a contractor it mandates may remove its part; the GRD may remove or disconnect a connection at the URD's cost for safety or fraud reasons or if unused for more than one year, after warning the owner; removal costs on written request of the URD or of the owner (if no URD uses it) or after the GRD's notification when unused for over a year are borne by the owner, while on request of the URD the disconnection and restoration costs in the property are borne by the URD","jurisdiction":"BE-WAL","regulatoryIds":["REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46","REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],"evidence":[{"id":"e1","sourceId":"ores-gas-connection-regulation-2014","passageId":"p-98082d1ca5e5346e73a17eb1","quote":"Tout raccordement peut être enlevé par le GRD sur demande écrite par lettre recommandée du\npropriétaire du bien immeuble et après vérification par le GRD que plus aucun utilisateur du réseau\nde distribution n’en fasse encore usage.\nSeul le GRD ou un entrepreneur mandaté par ce dernier peut enlever la partie du raccordement et\ndes équipements qui sont sa propriété."},{"id":"e2","sourceId":"ores-gas-connection-regulation-2014","passageId":"p-98082d1ca5e5346e73a17eb1","quote":"Le GRD a le droit, pour des raisons de sécurité ou de fraude, ou si le raccordement n’a plus été utilisé\ndepuis plus d’un an, d'enlever ou de déconnecter, aux frais de l’URD, tout raccordement, après en\navoir averti le propriétaire de l'immeuble"},{"id":"e3","sourceId":"ores-gas-connection-regulation-2014","passageId":"p-1477f30d22ccc14c50cab5a0","quote":"demande écrite du propriétaire de l’immeuble concerné si aucun URD ne fait usage du raccordement,\nsoit conformément à une notification faite par le GRD au propriétaire au cas où l’URD ne fait plus\nusage du raccordement depuis plus d’un an, sont à charge du propriétaire de l’immeuble concerné."},{"id":"e4","sourceId":"ores-gas-connection-regulation-2014","passageId":"p-1477f30d22ccc14c50cab5a0","quote":"Lorsque l’enlèvement est effectué à la demande de l’URD, les frais de déconnexion d’un\nraccordement, ainsi que les frais de remise en état initial des locaux, des voies d’accès et des terrains\nsitués dans la propriété de l’URD ou du propriétaire de l’immeuble concerné après cet enlèvement\nsont à la charge de l’URD."},{"id":"e5","sourceId":"ores-gas-connection-regulation-2014","passageId":"p-98082d1ca5e5346e73a17eb1","quote":"Les frais et les coûts d’enlèvement d’un raccordement exécuté soit à la demande écrite de l’URD, à la"}],"actor":{"text":"The building owner requesting removal of a gas connection (for example before demolition), and ORES as GRD.","evidenceIds":["e1"]},"action":{"text":"Requests removal by registered letter; the GRD removes the connection after checking that no network user still uses it; only the GRD or its mandated contractor removes the GRD's part.","evidenceIds":["e1"]},"conditions":[{"text":"The GRD may remove or disconnect a connection for safety or fraud reasons, or if it has not been used for more than one year, at the URD's cost after warning the owner.","evidenceIds":["e2"]}],"timing":[{"text":"Unused for more than one year allows removal or disconnection by the GRD after warning the owner.","evidenceIds":["e2"]}],"quantities":[{"text":"Removal costs are borne by the owner of the building where the removal is carried out at the written request of the URD, at the written request of the owner (if no URD uses the connection), or following the GRD's notification to the owner when the URD has not used the connection for more than a year.","evidenceIds":["e5","e3"]},{"text":"Where the removal is carried out at the URD's request, the disconnection costs and the costs of restoring rooms, access ways and land in the property are borne by the URD.","evidenceIds":["e4"]}],"limitations":["Source: ORES 'Règlement de raccordement au réseau de distribution gaz' for connection capacity below 250 m³(n)/h, as approved by the CWaPE management committee on 24 April 2014 (erratum 16 May 2014), archived PDF SHA-256 6dceb5d8…; Poppler text extraction. These are distribution-system-operator connection conditions approved by the Walloon regulator, not legislation; they are subordinate to the Walloon gas technical regulation (R.T. Gaz, AGW of 12 July 2007), which prevails in case of conflict.","In-force status not verified: the regulation says it may be adapted at any time with CWaPE approval and that a new version published on the ORES website replaces it; whether ORES still applies this 2014 text on 9 December 2026, and whether the 2007 R.T. Gaz has since been replaced, was not checked.","'URD' (utilisateur du réseau de distribution) is the network user whose internal installation is connected, normally the building owner or occupant; a construction company is the URD only for its own premises and otherwise acts for the URD or owner, so the duties fall on the client unless the contract transfers them.","p-1477f30d22ccc14c50cab5a0 is a context passage after the assigned p-98082d1ca5e5346e73a17eb1. Lead times for removal are not stated in the quoted text.","For Flie: a demolition project could track the removal request date and GRD confirmation as company-entered data.","The text puts the removal costs on the owner also where the URD asked in writing, then puts disconnection and restoration costs on the URD when the removal is at the URD's request, and the right of the GRD to remove for safety, fraud or non-use is 'aux frais de l’URD'; section IV.b adds that these costs are borne by 'the URD or the owner as the case may be'. Who finally pays in a given case is not settled by the quoted text.","Research proposition reviewed by Opus against the saved texts, not validated: not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."]}
+```
+
+## lk-df80d045-18eb-4208-b816-cbbd10fe8a13
+
+- inputSha256: `a9cf4315d6a9679f8648cf6458e8d327b18e6c16778664b0e2ddde43c70511b1`
+- dependencyDigests: `{}`
+- passages: ores-gas-connection-regulation-2014/p-58a6bc8b1d19e2083b736af4 (context), ores-gas-connection-regulation-2014/p-c97651b46759f330a4fc97fa (cited), ores-gas-connection-regulation-2014/p-ff3a578d47db1e14c5b70071 (context), ores-gas-connection-regulation-2014/p-13cc891a98fd29f5359b73ee (context), ores-gas-connection-regulation-2014/p-388df628274d6eee5a393b92 (cited), ores-gas-connection-regulation-2014/p-949e43d6201a99e054e98adb (cited), ores-gas-connection-regulation-2014/p-a32d53d3926363ec8b9cebb5 (cited), ores-gas-connection-regulation-2014/p-cdeeb8fae935f7906e796052 (cited), ores-gas-connection-regulation-2014/p-2659f5d527a56564ad27c875 (context)
+
+```json
+{"schemaVersion":"1.1.0","id":"lk-df80d045-18eb-4208-b816-cbbd10fe8a13","kind":"prohibition","title":"ORES gas connection regulation (2014), sections IV.a, IV.b, IV.d and IV.f: unless otherwise agreed, the GRD owns the connection up to and including the meter; only the GRD maintains its part, and only the GRD or a contractor it mandates may place, modify, reinforce, move or remove it; only the GRD may operate the connection and any outside valves; the URD or owner may not move or reposition GRD equipment, must keep the connection on its land usable and not damage it or make access substantially harder; the URD or its delegate may, with all safety precautions, operate the valve in the meter set downstream of the meter unless sealed or contra-indicated; manoeuvres at the URD's request or caused by an incident in its installation are at its cost","jurisdiction":"BE-WAL","regulatoryIds":["REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46","REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],"evidence":[{"id":"e1","sourceId":"ores-gas-connection-regulation-2014","passageId":"p-c97651b46759f330a4fc97fa","quote":"Sauf dérogation contractuelle, le GRD est exclusivement propriétaire du raccordement jusqu’au et y\ncompris le dispositif de comptage."},{"id":"e2","sourceId":"ores-gas-connection-regulation-2014","passageId":"p-388df628274d6eee5a393b92","quote":"Le GRD est seul habilité à réaliser l’entretien de la partie du raccordement qui est sa propriété. Seul\nle GRD ou un entrepreneur mandaté par ce dernier, peut placer, modifier, renforcer, déplacer ou\nenlever la partie du raccordement et des équipements qui sont sa propriété."},{"id":"e3","sourceId":"ores-gas-connection-regulation-2014","passageId":"p-388df628274d6eee5a393b92","quote":"l’URD ou le propriétaire du fonds est tenu d’assurer le maintien utile des\ninstallations concernées et veille à ne pas poser ou ne pas autoriser d’acte susceptible\nd’endommager l’ouvrage de raccordement ou / d’en rendre l’accès techniquement ou\néconomiquement sensiblement plus difficile."},{"id":"e4","sourceId":"ores-gas-connection-regulation-2014","passageId":"p-949e43d6201a99e054e98adb","quote":"Seul le GRD est autorisé à effectuer des interventions et/ou manœuvres sur l’ouvrage de\nraccordement.\nLes manœuvres de connexion au réseau et d’exploitation des appareils constitutifs du raccordement\nrelèvent de la compétence exclusive du GRD. Les vannes extérieures éventuelles ne peuvent être\nmanœuvrées que par le GRD."},{"id":"e5","sourceId":"ores-gas-connection-regulation-2014","passageId":"p-a32d53d3926363ec8b9cebb5","quote":"L’URD ou la personne déléguée à cette fin par lui, peut en respectant toutes les mesures de\nprécaution requises relatives à la sécurité, actionner la vanne, située dans le dispositif de comptage\nen aval du compteur à l’exception cependant du cas où des scellés ont été posés ou en cas de\ncontre-indication émanant du GRD."},{"id":"e6","sourceId":"ores-gas-connection-regulation-2014","passageId":"p-949e43d6201a99e054e98adb","quote":"Par contre les manœuvres réalisées par le GRD à la demande de l’URD ou à la suite d’un incident\ndont l’origine se trouve dans les installations de celui-ci sont à charge de ce dernier."},{"id":"e7","sourceId":"ores-gas-connection-regulation-2014","passageId":"p-cdeeb8fae935f7906e796052","quote":"En particulier, l’’URD ou le cas échéant le propriétaire de l’immeuble concerné s’interdit tout\ndéplacement/modification de position des équipements du GRD, qu’il s’agisse du raccordement ou du\ndispositif de comptage."}],"actor":{"text":"Anyone other than the GRD or a contractor mandated by it, in particular the URD, the building owner and contractors working for them.","evidenceIds":["e2","e4","e7"]},"action":{"text":"May not place, modify, reinforce, move, remove or operate the GRD's part of the connection (up to and including the meter) or any outside valves, nor move or reposition the connection or meter; the URD or owner keeps the connection on its land usable and does not damage it or make access substantially harder.","evidenceIds":["e1","e2","e3","e4","e7"]},"conditions":[{"text":"The GRD owns the connection up to and including the meter, save contractual derogation.","evidenceIds":["e1"]}],"exceptions":[{"text":"The URD or a person it delegates may, observing all safety precautions, operate the valve in the meter set downstream of the meter, except where seals are fitted or the GRD has given a contrary instruction.","evidenceIds":["e5"]}],"quantities":[{"text":"Manoeuvres by the GRD at the URD's request or after an incident originating in the URD's installation are charged to the URD.","evidenceIds":["e6"]}],"limitations":["Source: ORES 'Règlement de raccordement au réseau de distribution gaz' for connection capacity below 250 m³(n)/h, as approved by the CWaPE management committee on 24 April 2014 (erratum 16 May 2014), archived PDF SHA-256 6dceb5d8…; Poppler text extraction. These are distribution-system-operator connection conditions approved by the Walloon regulator, not legislation; they are subordinate to the Walloon gas technical regulation (R.T. Gaz, AGW of 12 July 2007), which prevails in case of conflict.","In-force status not verified: the regulation says it may be adapted at any time with CWaPE approval and that a new version published on the ORES website replaces it; whether ORES still applies this 2014 text on 9 December 2026, and whether the 2007 R.T. Gaz has since been replaced, was not checked.","'URD' (utilisateur du réseau de distribution) is the network user whose internal installation is connected, normally the building owner or occupant; a construction company is the URD only for its own premises and otherwise acts for the URD or owner, so the duties fall on the client unless the contract transfers them.","The text calls the URD's own valve 'la vanne, située dans le dispositif de comptage en aval du compteur'; section VIII.a/VIII.b (separate proposition) also allows the URD to operate the valve directly upstream of its access point and to rearm the pressure regulator; the two descriptions were not reconciled.","For Flie: a renovation work order near a gas meter could carry a note that moving the connection or meter is a GRD job to be requested; Flie must not plan such work as the company's own.","Research proposition only (PROPOSED, review null): not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."]}
+```
+
+## lk-f4329111-8e63-4892-b9fe-26cd7cb1cd40
+
+- inputSha256: `72c49fdf6dcb0725618929a741bba3a945bd7c008ddef77261237204d14cd008`
+- dependencyDigests: `{}`
+- passages: klip-gigabit-decree-2026/p-e5cb1250b90df026b8b7c42e (context), klip-gigabit-decree-2026/p-6c2e4700eeceb3fa60c78fe8 (cited), klip-gigabit-decree-2026/p-94286962816dcaecb6dc3571 (cited), klip-gigabit-decree-2026/p-c4110a3878ad382d57dbd65b (context), klip-gigabit-decree-2026-justel/p-68e40fe8727145a574c5e27e (context), klip-gigabit-decree-2026-justel/p-b8cf56478a2a57a4e7910082 (cited), klip-gigabit-decree-2026-justel/p-865059a9ee34950a3d90a619 (context), eu-gigabit-infrastructure-act-2024-1309/p-f7a2c15973eb6f728c58dfe2 (context), eu-gigabit-infrastructure-act-2024-1309/p-2a014a8e397da066df025d96 (cited), eu-gigabit-infrastructure-act-2024-1309/p-d54207350bf721a7c404980d (context), eu-gigabit-infrastructure-act-2024-1309/p-024aa56d348552ac9fabeb30 (context), eu-gigabit-infrastructure-act-2024-1309/p-3b09cc7daff7fd3d0fc3eb3c (cited), eu-gigabit-infrastructure-act-2024-1309/p-a71f8e2f43e79d90d83ed923 (context), flemish-gipod-decree-2014/p-99f3481021252dffe47169d6 (context), flemish-gipod-decree-2014/p-6db8908ee5b05f887ebb5b51 (cited), flemish-gipod-decree-2014/p-c07249f3d02846aeb6bb196c (context)
+
+```json
+{"schemaVersion":"1.1.0","id":"lk-f4329111-8e63-4892-b9fe-26cd7cb1cd40","kind":"deadline","title":"GIPOD decree art. 11/1, § 1, third to fifth subparagraphs, and § 2 (inserted by the decree of 3 July 2026, Gazette 13 July 2026, in force 23 July 2026 according to Codex and Justel; implements Regulation (EU) 2024/1309, applicable from 12 November 2025): the initiatiefnemer who enters a project request sets a response term of at least twenty days and a term of at least fifty-five days for recipients who answered positively to couple a ground work, both counted from the day after the recipients received the request; no answer, or no coupling in time, counts as a negative answer; there is no duty to respond where the zone includes critical national or Flemish infrastructure","jurisdiction":"BE-VLG","regulatoryIds":["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],"evidence":[{"id":"e1","sourceId":"klip-gigabit-decree-2026","passageId":"p-6c2e4700eeceb3fa60c78fe8","versionId":"1546570","versionStart":"2026-07-23","quote":"De initiatiefnemer die de projectaanvraag, vermeld in het eerste lid, ingeeft in het GIPOD, bepaalt de termijn waarin de ontvangers van de projectaanvraag op de projectaanvraag moeten antwoorden."},{"id":"e2","sourceId":"klip-gigabit-decree-2026","passageId":"p-6c2e4700eeceb3fa60c78fe8","versionId":"1546570","versionStart":"2026-07-23","quote":"De termijn bedraagt minstens twintig dagen na de dag waarop de ontvangers van de projectaanvraag de projectaanvraag hebben ontvangen."},{"id":"e3","sourceId":"klip-gigabit-decree-2026","passageId":"p-6c2e4700eeceb3fa60c78fe8","versionId":"1546570","versionStart":"2026-07-23","quote":"Als de ontvanger van de projectaanvraag binnen die antwoordtermijn geen antwoord heeft verstrekt, geldt dat als een negatief antwoord van die ontvanger."},{"id":"e4","sourceId":"klip-gigabit-decree-2026","passageId":"p-6c2e4700eeceb3fa60c78fe8","versionId":"1546570","versionStart":"2026-07-23","quote":"De initiatiefnemer die de projectvraag, vermeld in het eerste lid, ingeeft in het GIPOD, bepaalt de termijn waarin de ontvangers van de projectaanvraag die een positief antwoord hebben verstrekt binnen de termijn, vermeld in het derde lid, een grondwerk moeten koppelen."},{"id":"e5","sourceId":"klip-gigabit-decree-2026","passageId":"p-6c2e4700eeceb3fa60c78fe8","versionId":"1546570","versionStart":"2026-07-23","quote":"De termijn bedraagt minstens vijfenvijftig dagen na de dag waarop de ontvangers van de projectaanvraag de projectaanvraag hebben ontvangen."},{"id":"e6","sourceId":"klip-gigabit-decree-2026","passageId":"p-6c2e4700eeceb3fa60c78fe8","versionId":"1546570","versionStart":"2026-07-23","quote":"Als de ontvangers van de projectaanvraag die een positief antwoord hebben verstrekt binnen de termijn, vermeld in het derde lid, geen grondwerk koppelen binnen de termijn, vermeld in het vierde lid, geldt dat als een negatief antwoord."},{"id":"e7","sourceId":"klip-gigabit-decree-2026","passageId":"p-94286962816dcaecb6dc3571","versionId":"1546570","versionStart":"2026-07-23","quote":"Er is geen verplichting om in te gaan op de projectaanvraag, vermeld in paragraaf 1, als de zone van de synergieaanvraag kritieke nationale of Vlaamse infrastructuur omvat."},{"id":"e8","sourceId":"klip-gigabit-decree-2026-justel","passageId":"p-b8cf56478a2a57a4e7910082","quote":"Publicatie: 13 juli 2026"},{"id":"e9","sourceId":"klip-gigabit-decree-2026-justel","passageId":"p-b8cf56478a2a57a4e7910082","quote":"Inwerkingtreding : 23 juli 2026"},{"id":"e10","sourceId":"eu-gigabit-infrastructure-act-2024-1309","passageId":"p-2a014a8e397da066df025d96","quote":"2. Zij is van toepassing met ingang van 12 november 2025."},{"id":"e11","sourceId":"eu-gigabit-infrastructure-act-2024-1309","passageId":"p-3b09cc7daff7fd3d0fc3eb3c","quote":"De lidstaten kunnen, op basis van naar behoren gerechtvaardigde en evenredige redenen, bepalen welke soorten civiele werken worden geacht van beperkte omvang te zijn, bijvoorbeeld in termen van waarde, grootte of duur, of verband houden met nationale kritieke infrastructuur, en kunnen worden vrijgesteld van de verplichting om civiele werken te coördineren op grond van lid 2."},{"id":"e12","sourceId":"flemish-gipod-decree-2014","passageId":"p-6db8908ee5b05f887ebb5b51","versionId":"1546589","versionStart":"2026-07-23","quote":"7° /1 kritieke nationale infrastructuur: de infrastructuur die als kritiek is aangeduid ter uitvoering van de wet van 1 juli 2011 betreffende de beveiliging en de bescherming van kritieke infrastructuren;"},{"id":"e13","sourceId":"flemish-gipod-decree-2014","passageId":"p-6db8908ee5b05f887ebb5b51","versionId":"1546589","versionStart":"2026-07-23","quote":"8° /2 projectaanvraag: een aanvraag van een initiatiefnemer tot samenwerking met andere initiatiefnemers, met als doel het creëren van een project om grondwerken, werken, of de combinatie van beide gecoördineerd uit te voeren;"},{"id":"e14","sourceId":"flemish-gipod-decree-2014","passageId":"p-6db8908ee5b05f887ebb5b51","versionId":"1546589","versionStart":"2026-07-23","quote":"10° synergieaanvraag: een aanvraag van een initiatiefnemer tot samenwerking met andere initiatiefnemers, met als doel het creëren van een synergie;"},{"id":"e15","sourceId":"flemish-gipod-decree-2014","passageId":"p-6db8908ee5b05f887ebb5b51","versionId":"1546589","versionStart":"2026-07-23","quote":"13° werk: een geplande inname, met uitzondering van een inname voor grondwerken of evenementen;"}],"actor":{"text":"The initiatiefnemer who enters the project request in GIPOD; the recipients of the project request.","evidenceIds":["e1","e4"]},"action":{"text":"The initiatiefnemer sets the term in which recipients must answer and the term in which recipients that answered positively must couple a ground work; recipients answer and, if positive, couple a ground work within those terms.","evidenceIds":["e1","e4"]},"conditions":[{"text":"The project request is the one of § 1, entered for a 'werk' larger than 50 m²: in the GIPOD decree a planned occupation of the public road other than for ground works or events (art. 3, 13°); a project request is a request to cooperate with other initiatiefnemers to carry out ground works, works or both in a coordinated way (art. 3, 8°/2).","evidenceIds":["e1","e13","e15"]}],"exceptions":[{"text":"There is no obligation to respond to the project request where the zone includes critical national or Flemish infrastructure. The GIPOD decree defines critical national infrastructure as the infrastructure designated as critical under the Act of 1 July 2011 on the security and protection of critical infrastructures (art. 3, 7°/1); it does not define Flemish critical infrastructure, for which the Flemish Government may draw up a list. The clause names the zone of the 'synergieaanvraag', which the decree defines separately as a request to cooperate in order to create a synergy (art. 3, 10°); it is read here as the zone of the project request. Regulation (EU) 2024/1309 lets Member States exempt civil works linked to national critical infrastructure from the coordination duty (art. 5(5)); reading: the Flemish clause uses that option.","evidenceIds":["e7","e11","e12","e14"]}],"timing":[{"text":"Response term: at least twenty days after the day on which the recipients received the project request; no answer within it counts as a negative answer.","evidenceIds":["e2","e3"]},{"text":"Coupling term: at least fifty-five days after the day on which the recipients received the project request; no coupling within it by a recipient that answered positively counts as a negative answer.","evidenceIds":["e5","e6"]},{"text":"Art. 11/1 applies from 23 July 2026: the decree, published in the Gazette on 13 July 2026, has no entry-into-force article and Justel gives 23 July 2026. The Regulation it implements applies from 12 November 2025.","evidenceIds":["e8","e9","e10"]}],"quantities":[{"text":"Minimum terms of 20 and 55 days, counted from the day after the recipients received the project request.","evidenceIds":["e2","e5"]}],"limitations":["Source: Flemish decree of 3 July 2026 implementing Regulation (EU) 2024/1309 (gigabit infrastructure), archived from Codex Vlaanderen open data (art. 16, version 1546570, dated from 23 July 2026) and, since 10 December 2026, as the Justel text (klip-gigabit-decree-2026-justel: Gazette 13 July 2026, p. 37195, numac 2026005305). The decree has no entry-into-force article (its last article, art. 23, repeals the decree of 10 November 2017); Justel gives 23 July 2026, the same date as Codex. Both dates are publisher metadata, not a provision of the decree; no source gives another date. Art. 16 inserts art. 11/1 into the GIPOD decree of 4 April 2014 ('hetzelfde decreet', identified through art. 9 of the amending decree); the consolidated GIPOD decree is archived separately (flemish-gipod-decree-2014) and was not compared for this proposition. The Justel text of art. 16 has the same wording as the Codex text quoted here.","Regulation (EU) 2024/1309 (eu-gigabit-infrastructure-act-2024-1309, read 10 December 2026) applies from 12 November 2025 (art. 19(2)), with arts. 5(6) and 11(6) from 11 May 2024, art. 17 from 15 May 2024, art. 10(1) to (3) from 12 February 2026 and arts. 4(3), 6(1), 7(2) and (3) and 12(1) to (3) from 12 May 2026 (art. 19(3)). Its art. 5 (coordination of civil works) obliges public bodies and network operators whose civil works are wholly or partly publicly funded to meet reasonable written coordination requests, made as early as possible and at least one month before the final project is submitted for a permit, and lets Member States exempt civil works of limited size (for example by value, size or duration) or linked to national critical infrastructure (art. 5(5)). Reading, not stated in the decree: the 50 m² threshold and the critical-infrastructure clause of art. 11/1 use that option. The Flemish article goes further than the Regulation by applying to every initiatiefnemer of a work larger than 50 m²; nothing in the saved texts makes that a conflict, and the Regulation's dates do not make art. 11/1 apply before 23 July 2026.","Second opinion 10 December 2026: the definitions of the consolidated GIPOD decree (flemish-gipod-decree-2014, art. 3, Codex version 1546589 from 23 July 2026) were read; 'werk' (13°), 'projectaanvraag' (8°/2), 'synergieaanvraag' (10°) and 'kritieke nationale infrastructuur' (7°/1) are quoted above, and 'initiatiefnemer' is the natural or legal person who carries out an occupation of the public road or has it carried out (7°). On those definitions art. 11/1 concerns planned occupations of the public road other than ground works or events. Who the 'recipients' of a project request are is not stated in art. 11/1 (art. 10 on cooperation zones was not read for this proposition); whether a small contractor is an initiatiefnemer or a recipient in a given case, and how the 50 m² is measured, remain unknown (as the register REG-21d350fa also notes).","The fourth subparagraph says 'projectvraag' and § 2 says 'synergieaanvraag' where the rest of the article says 'projectaanvraag'. 'Projectvraag' is not a defined term and is read as a drafting variation. 'Synergieaanvraag' is a separately defined term of the GIPOD decree (art. 3, 10°: a request to cooperate in order to create a synergy), different from 'projectaanvraag' (art. 3, 8°/2); § 2 is read here as meaning the zone of the project request of § 1, which the text does not say and which is not verified. The Justel text of 13 July 2026 has the same words, so they are the published wording, not a Codex transcription error.","'Kritieke nationale infrastructuur' is defined in art. 3, 7°/1 of the GIPOD decree by reference to the Act of 1 July 2011, which was not read for this proposition; which infrastructure is designated under it is not public knowledge in the saved texts. Flemish critical infrastructure is not defined; the Flemish Government may draw up a list, which is not archived.","Research proposition only, not legal advice and not an executable rule; it does not establish that a company, site, work or person is covered, nor that anyone complies. Empty arrays do not establish the absence of conditions or exceptions."]}
+```
+
+## Passages
+
+Each passage once. Evidence source hashes and empty fields are left out of the records above; `legal-review.py check` verifies the hashes.
+
+### ores-gas-connection-regulation-2014 p-172fe6b82095732212ead192 (cited by lk-26f3eedc-9c3d-4dd4-9bba-8ce15ab02b9a, lk-77eba064-8a55-49b9-bd5f-371e62b8cabf)
+
+```text
+er
+domaine public, le GRD peut, dans le respect des articles 61, §1 et 95, §4 du R.T. Gaz, faire placer
+le dispositif de comptage à la limite du domaine public, dans un abri extérieur à ériger selon des
+modalités convenues contractuellement entre le GRD et l’URD, par les soins et selon les tarifs
+applicables du GRD à charge de l’URD ou du propriétaire de l'immeuble qui en assurera l'entretien.
+Le GRD a toujours le droit de modifier ou de remplacer les dispositifs de comptage.
+III.c. Prescriptions techniques
+III.c.1. Dispositions légales et prescriptions techniques
+Les installations de l’URD, y compris les appareils fonctionnant au gaz, ainsi que les autres
+installations dans les environs du raccordement, ainsi que le placement et le raccordement de ces
+appareils sont soumis aux prescriptions légales et réglementaires en vigueur au moment du
+placement ou du raccordement, notamment le RGPT , le RGIE et les normes édictées ou publiées
+par l’Institut Belge de Normalisation et son successeur le Bureau de Normalisation dont les normes
+D 51-003 "Installations alimentées en gaz combustible plus léger que l'air, distribué par
+canalisations", D 51-004 "Installations alimentées en gaz combustible plus léger que l'air, distribué
+par canalisations - Installations particulières" et NBN EN 1775 "Alimentation en gaz – Tuyauteries de
+gaz pour les bâtiments – Pression maximale de service inférieure ou égale à 5 bar –
+Recommandation fonctionnelles", ainsi que les normes en matière de ventilation et de transport de
+produits inflammables tels que définis dans la norme D 51-001 et, si elles sont d’application, les
+normes B 61-001 ou B 61-002, les Avis Techniques et Prescriptions techniques publiés sur le site de
+```
+
+### ores-gas-connection-regulation-2014 p-24afe0deb2d10f2ffdd56ce2 (cited by lk-26f3eedc-9c3d-4dd4-9bba-8ce15ab02b9a, lk-77eba064-8a55-49b9-bd5f-371e62b8cabf)
+
+```text
+Synergrid ainsi que les Prescriptions du GRD et éventuellement complétés par les dispositions
+particulières du GRD résultant des relations contractuelles ou précontractuelles du cas d’espèce
+(offre…).
+Lesdites Prescriptions contiennent les exigences auxquelles doivent répondre les installations de
+l’URD. Si celles-ci sont incomplètes, l’URD est tenu de respecter le document qui remplacerait ces
+prescriptions sans que celui-ci puisse avoir d’effet rétroactif.
+La preuve du respect de ces prescriptions est apportée soit par une attestation délivrée par
+l’installateur ayant installé l’installation et dont la connaissance des prescriptions est attestée par son
+agréation CERGA, soit par un rapport d’un organisme agréé sur base de la législation fédérale pour
+les installations intérieures gaz. Les frais liés à ces rapports sont à charge de l’URD de même que les
+frais des nouveaux tests qui sont effectués après que les modifications requises ont été apportées à
+l'installation.
+Le raccordement ne peut être soumis à aucun effet nuisible ni mis en contact avec un métal ou
+produit risquant de provoquer sa détérioration. Il ne peut être utilisé pour la mise à la terre d'une
+installation électrique.
+Le raccordement ne peut être encastré à savoir être rendu inaccessible par des objets ou matériaux
+non déplaçables sans être endommagés, sans l'accord du GRD et, dans ce cas, il doit être
+efficacement protégé.
+La position de groupe de comptage doit tenir compte de la présence dans les environs d’autres
+équipements de comptage.
+```
+
+### ores-gas-connection-regulation-2014 p-5123295a1a0360ac519c424f (context by lk-26f3eedc-9c3d-4dd4-9bba-8ce15ab02b9a)
+
+```text
+III.c.2. Appareils d’utilisation
+Complémentairement à l’article précédent, la qualité et le bon fonctionnement des appareils
+d'utilisation au gaz naturel doivent être garantis par le marquage CE avec la mention prouvant
+l'adéquation à la distribution de gaz naturel en Belgique ou par la marque d'agréation AGB ou Benor.
+Les labels de qualité "HR", "HR+" et "HR TOP" apposés sur ces appareils à gaz constituent
+notamment une garantie supplémentaire de l'adéquation aux spécificités belges prévues dans le
+cadre du marquage CE et l’applicabilité du marquage CE (BE) et de la famille de gaz I2E+.
+III.c.3. Contrôle et attestation
+A l’ouverture du compteur, le GRD ou son délégué s’assure que les installations intérieures sont
+étanches à la pression de fourniture.
+Les essais de pression (essai de résistance mécanique, essai combiné de résistance mécanique et
+d’étanchéité, essai d’étanchéité) sont exécutés conformément à la législation et les normes en
+vigueur et à une pression minimale en fonction de la pression de fourniture.
+En cas de nouvelle installation intérieure ou en cas de rénovation partielle de l’installation intérieure,
+l’URD doit fournir au GRD une attestation de conformité des installations concernées au regard des
+normes en application. Cette attestation consiste en une déclaration de l’installateur à laquelle est
+joint un schéma de l’installation réalisée par ses soins. Cette attestation doit être validée par le
+rapport d’un organisme de contrôle agréé sur base de la législation fédérale à l’issue d’un contrôle
+réalisé sur les lieux. Dans l’hypothèse où elle est réalisée par un "Installateur habilité" (CERGA),
+l’installation est considérée comme étant conforme aux prescriptions et normes en application et la
+```
+
+### ores-gas-connection-regulation-2014 p-01da4f17471b764394106792 (cited by lk-26f3eedc-9c3d-4dd4-9bba-8ce15ab02b9a, lk-2faff152-1a7f-4165-8de7-2af3f6c5534e)
+
+```text
+entre la demande d’un permis nécessaire à la réalisation des adaptations susvisées jusqu’à
+l’obtention de ce permis la mise en conformité des installations n’est toujours pas réalisée. Dans le
+cas où il déciderait d’indemniser les dommages invoqués il sera subrogé dans les droits des tiers
+lésés envers l’auteur des dommages.
+III.c.5. Mise à disposition d’un espace ou local, percée du mur
+Dans le cadre des prescriptions du R.T. GAZ, le GRD a le droit de disposer d’un ou de plusieurs
+espaces/locaux ou endroits, dans l’immeuble du propriétaire ou occupé par l’URD, jugé(s) par lui
+convenable(s) pour y regrouper les dispositifs de comptage, les autres appareillages de
+raccordement et, le cas échéant, des installations de détente.
+L’étendue et l’emplacement de cet espace sont déterminés en concertation, en tenant compte de
+l’intérêt de l’URD d’obtenir le bénéfice d’un raccordement standard gratuit et dans le respect du
+règlement de raccordement.
+L’obligation dans le chef du propriétaire ou de l’URD de mettre à disposition pareil local ou
+emplacement est gratuite pour le GRD si les installations du GRD ne desservent que l’immeuble
+concerné ainsi que ses annexes éventuelles.
+Si nécessaire, et sur demande du GRD ou de l’URD,une convention particulière (mise à disposition
+gratuite, cession,bail emphytéotique, servitude(s)….) formalisera la mise à disposition d’un local ou
+d’un espace ad hoc. A la demande du GRD ou de l’URD cette convention fera l’objet d’un acte
+authentique qui devra être dressé avant l’exécution des travaux du GRD dans l’immeuble ou sur le
+terrain concerné.
+```
+
+### ores-gas-connection-regulation-2014 p-58a6bc8b1d19e2083b736af4 (cited by lk-26f3eedc-9c3d-4dd4-9bba-8ce15ab02b9a, lk-2faff152-1a7f-4165-8de7-2af3f6c5534e, lk-df80d045-18eb-4208-b816-cbbd10fe8a13)
+
+```text
+La percée du mur de l'immeuble peut être confiée aux soins de l’URD ou du propriétaire de l'immeuble
+selon les dispositions du R.T. GAZ, et le cas échéant les indications du GRD.
+La percée dans le mur doit être obturée soit par l’URD soit par le propriétaire de l'immeuble, de manière
+à la rendre étanche à l’eau et au gaz, sauf dans le cas où le GRD offre cette prestation.
+En dehors des immeubles bâtis en domaine privé et jusqu’ y compris 1 mètre de la percée du mur, le
+GRD peut demander à l’URD la pose de la conduite de raccordement suivant les prescriptions du
+GRD ou la pose d’une gaine en attente pour placer la future conduite de raccordement.
+L'orifice de passage du branchement ne peut être utilisé pour d'autres canalisations.
+III.c.6. Contrat de fourniture, code EAN
+Avant la mise en service du raccordement, l’URD a l’obligation de conclure un contrat de fourniture avec
+un Fournisseur titulaire d’une licence en Région wallonne. Le Fournisseur l’enregistre informatiquement
+dans le registre d’accès du GRD (Move-in). Sous réserve des dispositions reprises notamment sous le
+présent article III. et sous l’article VIII, un raccordement n’est mis en service qu’après l’enregistrement
+du Fournisseur de l’URD dans le registre d’accès tenu par le GRD.
+Le GRD attribue un code EAN au point d’accès. Un point d’accès ne peut concerner qu’un seul URD.
+Le GRD veille à l’existence pour chaque raccordement d’un Fournisseur et d’un affréteur. Le client
+final peut avoir pour un point d'accès plusieurs fournisseurs titulaires d'une licence de fourniture
+valable. Pour ce faire, il doit passer un contrat avec un des fournisseurs pour qu’il assume toutes les
+obligations imposées par le R.T. Gaz. La responsabilité du gestionnaire du réseau de distribution se
+limite à la mesure globale, le fournisseur principal se chargeant lui-même de répartir les
+```
+
+### ores-gas-connection-regulation-2014 p-c97651b46759f330a4fc97fa (cited by lk-26f3eedc-9c3d-4dd4-9bba-8ce15ab02b9a, lk-2faff152-1a7f-4165-8de7-2af3f6c5534e, lk-df80d045-18eb-4208-b816-cbbd10fe8a13)
+
+```text
+consommations entre les fournisseurs du point d’accès. Cette disposition n'est applicable que lorsque
+le débit est mesuré. La désignation du ou des fournisseurs doit avoir une durée minimale de 3 mois.
+III.c.7. Dispositions particulières
+L’établissement d’un réseau privé, d’une conduite directe ou la revente de gaz à un tiers ne peut avoir
+lieu qu’en respectant les conditions prévues par le Décret.
+Les conditions et modalités éventuelles y afférentes figurent sur le site internet du GRD concerné ou
+peuvent être obtenues après simple demande écrite.
+IV. DISPOSITIONS RELATIVES A L’OUVRAGE DE RACCORDEMENT
+IV.a. Contenu et propriété de l’ouvrage de raccordement
+L’ouvrage de raccordement comporte l'ensemble des installations situées entre le réseau de
+distribution existant et le Point d'accès. Il comprend la tuyauterie et ses accessoires ainsi que le cas
+échéant le système de détente. L’éventuelle cabine de détente comprend tous les appareils
+nécessaires à la détente, à la régulation, à la sécurité du poste et au comptage du gaz. Le dispositif
+de comptage fait partie de l’ouvrage de raccordement, lui-même faisant partie du réseau de
+distribution.
+Sauf dérogation contractuelle, le GRD est exclusivement propriétaire du raccordement jusqu’au et y
+compris le dispositif de comptage.
+Sans préjudice de la situation existante et sauf dérogation contractuelle, le GRD est le propriétaire de
+l’installation de détente, de régulation et de comptage.
+Tout URD qui renonce à l’utilisation de son point d’accès (déménagement, cessation d’activités,...)
+```
+
+### ores-gas-connection-regulation-2014 p-1914116695af3a2bb4faed0b (context by lk-26f3eedc-9c3d-4dd4-9bba-8ce15ab02b9a)
+
+```text
+adaptations susvisées jusqu’à l’obtention de ce permis), le GRD a le droit, après une mise en
+demeure communiquée à la CWaPE, de suspendre l’alimentation à la fin du délai prévu par cette
+mise en demeure.
+Le GRD peut exiger de l’URD qu’il prenne, à ses frais, toutes les mesures nécessaires pour éviter
+que le fonctionnement de ses installations ait des influences néfastes sur le fonctionnement du
+réseau ou envers d’autres URD. L’influence néfaste susvisée s’entend de situations qui trouvent leurs
+origines dans les installations de l’URD et qui peuvent influencer la sécurité ou la fiabilité du réseau
+de distribution et de situations susceptibles de créer un risque tant pour le bon fonctionnement du
+réseau que pour la sécurité des personnes ou des biens. A défaut, pour l’URD, de respecter les
+règles applicables endéans les délais impartis par le GRD (au maximum six mois, ce délai étant
+interrompu à partir de la demande d’un permis nécessaire à la réalisation des adaptations susvisées
+jusqu’à l’obtention de ce permis), le GRD a le droit de mettre le raccordement hors service afin de
+garantir le bon fonctionnement du réseau.
+Tout raccordement ou toute installation d’un URD qui ne serait pas conforme aux prescriptions du
+GRD et qui occasionne ainsi des dommages ou des nuisances au réseau du GRD ou à un ou
+plusieurs autre(s) URD, devra être mis en conformité par l’URD, à ses frais, dans le cadre et suivant
+les modalités prévues à l’art. IV. IV.c, IV.j. ou V.b.. Le GRD ne peut en aucun cas être tenu
+responsable des dommages causés à d’autres URD ou à des tiers durant le délai prévu à l’art. IV.c,
+IV.j. ou V.b. augmenté du délai entre la demande d’un permis nécessaire à la réalisation des
+adaptations susvisées jusqu’à l’obtention de ce permis, ou si, à l’issue de ce délai, augmenté du délai
+```
+
+### ores-gas-connection-regulation-2014 p-ff3a578d47db1e14c5b70071 (context by lk-2faff152-1a7f-4165-8de7-2af3f6c5534e, lk-df80d045-18eb-4208-b816-cbbd10fe8a13)
+
+```text
+avertit son fournisseur au plus tôt, et si possible un mois à l’avance. Ce dernier informe le GRD en
+vue de lui permettre la clôture des index et la mise hors service éventuelle du point d’accès. En cas
+de déménagement vers un autre point d’accès, le fournisseur prévient également le gestionnaire du
+réseau de distribution de la nouvelle adresse (index et mise en service du point d’accès). Un
+formulaire permettant de transcrire ces informations et d’acter un relevé d’index contradictoire est mis
+à disposition des URD par le fournisseur.
+IV.b. Entretien et maintenance
+Le GRD veille à la qualité et à la sécurité de fonctionnement des équipements du raccordement, pour
+autant que les moyens, nécessaires et proportionnés à la bonne exécution de ses missions, dont il
+doit se doter ou qui sont mis à sa disposition, ainsi que les informations qu’il reçoit, notamment de
+l’URD, du fournisseur, du GRT (Gestionnaire du réseau de transport) et d’autres GRD le lui
+permettent, et ce conformément au R.T.GAZ.
+Chacune des Parties supporte la responsabilité et les coûts et charges pour le bon fonctionnement et
+le maintien en état (entretien et réparation) des installations du raccordement qui sont leur propriété
+(ou, dans le cas de l’URD qui n’est pas propriétaire de l’immeuble, des installations dont il a la
+jouissance en accord avec le propriétaire).
+L’URD ou le propriétaire de l'immeuble veille au bon état de fonctionnement et d'entretien des
+installations en domaine privé, en ce compris la partie du raccordement qui est sa propriété ou sur
+laquelle il dispose du contrôle effectif ou d’un droit de jouissance en accord avec le propriétaire de
+l’immeuble et/ou le détenteur de droits réels.
+```
+
+### ores-gas-connection-regulation-2014 p-48d5d9316f031b5fc9717540 (context by lk-4110802e-d69f-46a6-8c7e-223eb57b7be2)
+
+```text
+savoir qui réalisera les essais) et la planification à suivre. Il avertit les Parties qui, selon lui, sont
+concernées par les essais demandés.
+Lorsque le GRD soupçonne que l’installation du raccordement ou qu’une installation de l’URD n’est
+pas conforme au présent Règlement ou au R.T. GAZ, ou lorsqu’il estime qu’un raccordement ou une
+installation de l’URD peut nuire à la sécurité, à la fiabilité ou à l’efficacité du réseau ou nuire à une
+autre partie, il peut faire procéder à des essais ou obtenir de l’URD qu’il effectue ces essais,
+moyennant une notification préalable aux Parties concernées par ces essais, excepté en cas
+d’urgence. Le GRD et l’URD se concerteront quant aux essais à effectuer, quant à la procédure et à
+la planification à suivre et quant aux moyens à y consacrer. A défaut d’accord entre ces derniers, le
+GRD décide de procéder aux essais selon ses prescriptions raisonnables et non discriminatoires. La
+notification préalable et la concertation ne sont pas d’application en cas d’urgence. En cas d’incident,
+l’URD veillera à ce que le droit d’accès du GRD puisse effectivement et immédiatement être exercé.
+Le GRD qui effectue, ou qui assiste à des essais sur les installations d’un URD, se conformera aux
+prescriptions de sécurité éventuelles de cet URD applicables aux personnes et aux biens. Avant
+l’accomplissement d’essais sur ses installations, l’URD est tenu de communiquer ses prescriptions de
+sécurité éventuellement applicables aux personnes, aux biens et aux préposés du GRD qui effectuent
+ou assistent auxdits essais. A défaut pour l’URD de communiquer lesdites prescriptions, le GRD
+utilisera ses propres prescriptions de sécurité applicables aux personnes et aux biens.
+Dans le mois qui suit les essais effectués par ou sur ordre du GRD, celui-ci transmet un rapport aux
+Parties concernées pour autant que les données contenues dans ce rapport ne soient pas
+```
+
+### ores-gas-connection-regulation-2014 p-30601f05a5444b8100abacbe (cited by lk-4110802e-d69f-46a6-8c7e-223eb57b7be2)
+
+```text
+confidentielles. Si les essais démontrent qu’une installation ne répond pas aux exigences du R.T.
+GAZ, ou ne répond pas aux exigences du présent règlement, le GRD met en demeure l’URD de
+procéder, suivant le prescrit du présent règlement, à ses frais et dans un délai de deux mois, aux
+modifications et adaptations nécessaires. Le cas échéant, si l’URD n’a pas accompli les modifications
+requises, le GRD pourra les réaliser au nom et à charge de ce dernier. Les frais des essais qui ont
+révélé l’infraction ainsi que les frais des nouveaux essais qui seront accomplis pour vérifier les
+modifications apportées à l’installation, sont à charge de l’URD. Dans les autres cas, les frais des
+essais sont supportés par la Partie qui les a demandés.
+IV.k. Accès des personnes aux installations de raccordement
+L’URD s’engage à assurer l’accès aisé, à tout moment, à ses installations et au raccordement (en ce
+compris le dispositif de comptage) au profit du GRD et de ses préposés, même sur simple demande
+verbale, afin de lui permettre d’accomplir des manœuvres d’exploitation, d’exercer son droit de
+contrôle et d’exécuter en général ses obligations.
+Si, pour une raison quelconque, le GRD ne peut accéder à une installation afin d’y exécuter une
+intervention, il facturera directement à l’URD ou au propriétaire de l’immeuble concerné tous les coûts
+relatifs à la couverture du préjudice qui en découle.
+En vue de garantir au GRD les facilités requises pour qu’il puisse intervenir efficacement sur les
+installations concernées, l’URD est tenu de consulter le GRD et de suivre son avis au sujet de travaux
+ou de construction(s) qui devraient être effectués à proximité immédiate des canalisations afin de
+trouver une solution acceptable pour les deux Parties en ce qui concerne la sécurité et le bon
+```
+
+### ores-gas-connection-regulation-2014 p-3b4f7d75ce1f7df4ec20826b (cited by lk-4110802e-d69f-46a6-8c7e-223eb57b7be2)
+
+```text
+fonctionnement du raccordement. L’URD s’engage à supporter les coûts afférant à ces modifications
+du raccordement.
+Dans le cas d’installations de raccordement comportant des cabines ou coffrets de détente se
+trouvant dans des établissements industriels, le barillet et les clefs d'accès sont mis à la disposition
+des parties suivant les prescriptions du GRD.
+Le GRD ne pourra en aucun cas être tenu responsable de l’aggravation des dommages au
+raccordement ou de l’aggravation des dommages résultant de toute défectuosité de fonctionnement,
+d’anomalie, de perturbations du raccordement (en ce compris le dispositif de comptage) qui découle
+d’une limitation de l’accès à ses installations
+Si, pour des raisons imputables au propriétaire du fonds ou à l’URD, la partie du raccordement ou des
+installations sises sur son terrain devient inaccessible, le GRD peut, après mise en demeure du
+propriétaire ou de l’URD, interrompre l’accès.
+Au cas où l’accès aux installations de l’URD est soumis à des procédures d’accès et de sécurité
+spécifiques, celles-ci doivent être préalablement communiquées au GRD. A défaut, le GRD
+appliquera ses propres prescriptions en matière de sécurité applicables aux personnes et aux biens.
+Le GRD peut, à tout moment, s’assurer du respect des dispositions légales ainsi que du respect de
+ses propres prescriptions à l’égard de ses installations auxquelles ses préposés ont accès dans le
+cadre de l’exercice de sa mission d’exploitation. Il communiquera ses remarques par écrit à l’URD.
+Même en cas d’incident, l’URD veillera à ce que le droit d’accès du GRD puisse effectivement et
+immédiatement être exercé.
+```
+
+### ores-gas-connection-regulation-2014 p-d8a7e5958731ad1f466a1df2 (cited by lk-4110802e-d69f-46a6-8c7e-223eb57b7be2)
+
+```text
+Lorsque le GRD a des raisons sérieuses de soupçonner une fraude dans le chef de l’URD, il peut
+accéder, sans notification préalable, et dans les limites de ce que la loi autorise, au raccordement et
+aux installations de l’URD concerné. Pendant la visite des installations de l’URD, ce dernier met à la
+disposition du GRD toute l’aide nécessaire pour qu’il mène à bien sa mission.
+Toute modification dans ou au local dans lequel se trouve, même partiellement, le raccordement, qui
+a un effet sur l’accessibilité ou la visibilité du raccordement, ne peut être exécutée qu’en concertation
+avec le GRD.
+Une surveillance du raccordement doit toujours être possible.
+Si, pour une raison quelconque, et sauf dans les cas prévus dans les textes légaux en vigueur, le
+GRD ne peut accéder au dispositif de comptage pour réaliser une coupure, il facturera directement à
+l’URD ou au propriétaire de l’immeuble concerné tous les coûts relatifs à la couverture du préjudice
+qui en découle y compris les montants relatifs à l’énergie prélevée indûment sur le réseau ainsi que
+de l’indemnité éventuelle qui est due en cas de dommage aux installations de comptage et/ou au
+raccordement.
+L’URD est tenu de réaliser, à ses frais, l’ensemble des travaux requis pour assurer la mise en
+conformité de ses installations au regard des exigences en matière de protection des personnes et
+des biens. En cas d’urgence ou au cas où l’URD n’aurait pas accompli les modifications requises, le
+GRD pourra exécuter les travaux de déconnexion au risque et à charge de l’URD.
+Les frais pour le GRD résultant du présent alinéa seront portés en compte à l’URD.
+V. DISPOSITIONS RELATIVES A LA MISE A DISPOSITION D’UN DEBIT VIA LES
+```
+
+### ores-gas-connection-regulation-2014 p-e0f4a23340793d413e2bf6c8 (context by lk-4110802e-d69f-46a6-8c7e-223eb57b7be2)
+
+```text
+INSTALLATIONS DE RACCORDEMENT
+V.a. Pression
+Le GRD s’engage à mettre en œuvre tous les moyens nécessaires afin de mettre à disposition d’un
+Point d’accès la pression prévue, et ce dans des conditions normales de prélèvement.
+Des variations de la pression ainsi que certaines perturbations sont inévitables dans l’état actuel de la
+technique et suivant ce qui peut être raisonnablement attendu de la part du GRD. En conséquence, le
+GRD ne peut être tenu responsable des dommages qui résulteraient de ces phénomènes, sans
+préjudice de l’application éventuelle de l’article 25 quater du Décret.
+V.b. Interruption et suspension d’accès
+- Interruption planifiée
+Le GRD a le droit pour les URD disposant d’un raccordement dont la capacité est inférieure à 25
+m³(n) par heure, d’interrompre l’accès au réseau de distribution lorsque la sécurité, la fiabilité et/ou
+l’efficacité du réseau de distribution ou du raccordement nécessitent des travaux.
+Le GRD a le droit, après concertation avec les URD concernés disposant d’un raccordement dont la
+capacité est supérieure ou égale à 25 m³(n) par heure, d’interrompre l’accès au réseau de distribution
+lorsque la sécurité, la fiabilité et/ou l’efficacité du réseau de distribution ou du raccordement
+nécessitent des travaux.
+Dans ces cas, le GRD s'efforce néanmoins de choisir le moment où les interruptions gênent le moins
+possible l'ensemble des URD et d'en limiter le nombre et la durée.
+Sauf en cas de situation d’urgence (la force majeure étant considérée comme une situation
+```
+
+### ores-gas-connection-regulation-2014 p-b6100e79692c5415cc8ad4e2 (context by lk-44f0ad79-23d1-47c3-bf86-bcb4ab9a50b3)
+
+```text
+IX. TARIFICATION, FACTURATION ET PAIEMENTS
+IX.a. Tarification
+Les tarifs d’utilisation du réseau et des services auxiliaires appliqués par les GRD sont les tarifs
+approuvés, ou le cas échéant imposés par la CREG, en application de l’A.R. du 2 septembre 2008
+relatif aux règles en matière de fixation et de contrôle du revenu total et de la marge bénéficiaire
+équitable, de la structure tarifaire générale, du solde entre les coûts et les recettes et des principes de
+base et procédures en matière de proposition et d’approbation des tarifs, du rapport et de la maîtrise
+des coûts par les gestionnaires des réseaux de distribution de gaz naturel. En vertu des articles 10 et
+suivants de cet Arrêté Royal, il s’agit des tarifs périodiques relatifs au raccordement, des tarifs pour
+l’utilisation du réseau et des tarifs pour les services auxiliaires.
+L’URD déclare avoir pris connaissance des coûts uniques et périodiques liés au raccordement, ainsi
+que des tarifs d’utilisation du réseau et des services auxiliaires.
+La Taxe sur la valeur ajoutée (T.V.A) n’est pas incluse dans les tarifs de raccordement. La T.V.A.
+s’additionne aux prix du tarif et est intégralement à charge de l’URD. L’URD est considéré avoir pris
+connaissance des Tarifs applicables.
+Lorsque des interventions et/ou des manœuvres ont lieu à la demande de l’URD ou lorsque ces
+interventions trouvent leur origine dans les installations propres à l’URD, les frais et les coûts de ces
+interventions et/ou manœuvres sont à charge de ce dernier comme coûts uniques.
+Sont totalement à charge de l’URD: les nouveaux impôts directs ou indirects ou taxes de quelque
+nature que ce soit, la T.V.A., les augmentations ou indexations d’autres taxes existantes, les
+```
+
+### ores-gas-connection-regulation-2014 p-6960a1cbd78d5d3a2991f1ec (cited by lk-44f0ad79-23d1-47c3-bf86-bcb4ab9a50b3)
+
+```text
+rétributions imposées par une instance publique compétente qui se rapportent au raccordement au
+réseau de distribution.
+Tous les coûts résultant de l’utilisation du réseau sont périodiquement portés en compte par le biais
+du contrat d’accès qui est conclu entre le Fournisseur et le GRD en vue du raccordement. De même
+les coûts du renouvellement d’un raccordement arrivé en fin de vie sont également compris dans le
+tarif d’acheminement - en ce qui concerne la partie dont le GRD est propriétaire - pour autant que ce
+remplacement ne soit pas prétexte à un renforcement ni à une modification du tracé de raccordement
+demandé par l’URD. Si tel était le cas, une intervention serait facturée à l’URD.
+En cas d’annulation d’une demande de travail par l’URD, celui-ci est néanmoins redevable des frais
+internes et externes engagés par le GRD avec un minimum de 5 % du montant de l’offre. Dès lors,
+une note de crédit sera établie en faveur de l’URD.
+IX.b. Facturation
+Les coûts d’investissement liés au raccordement ainsi que les autres coûts repris dans un tarif à
+caractère unique feront l’objet d’une facturation unique ou récurrente annuelle émanant du GRD.
+La facturation est établie sur base du montant de l’offre et des suppléments éventuels et est envoyée
+à l’URD ou son mandataire.
+IX.c. Délai et modalités de paiement
+A défaut de modalités particulières prévues dans l’offre, l’URD ou son mandataire s’engage à verser
+la totalité du montant prévu dans l’offre avant réalisation des travaux de raccordement.
+Sauf lorsque le paiement du raccordement équivaut commande d’un raccordement, le raccordement
+```
+
+### ores-gas-connection-regulation-2014 p-2b1a42446c288b18d374092c (cited by lk-44f0ad79-23d1-47c3-bf86-bcb4ab9a50b3)
+
+```text
+ne pourra être mis en service ou maintenu en service qu’après le paiement intégral des factures y
+afférentes.
+Toute facture du GRD autre que celle concernant le raccordement doit être payée dans les 15 jours à
+dater de la date de sa réception. Dans ce délai, le compte bancaire du gestionnaire du réseau doit
+être crédité en Euro.
+IX.d. Intérêts moratoires
+Dans les limites de l’applicabilité ratione personae de la loi du 2 août 2002 concernant la lutte contre
+le retard de paiement dans les transactions commerciales ,tout retard de paiement entraîne
+l'exigibilité d'intérêts de retard calculés sur la base de cette loi et conformément à l'article 5 de cette
+loi prorata temporis au nombre de jours depuis la date ultime de paiement de la facture jusqu’au
+moment où le paiement total aura été encaissé. La prise en compte d’intérêts de retard se fonde
+simplement sur le non-paiement et ne nécessite pas d’avertissement ou de mise en demeure.
+Les frais réels de recouvrement seront portés en charge du Détenteur d’accès, conformément au
+prescrit de l'article 6 de la loi du 2 août 2002 précitée, ainsi que les coûts liés à la suspension de
+l’accès au réseau (en raison du non-paiement) et d’un nouvel accès au réseau de distribution et tous
+les autres coûts résultant du défaut de paiement.
+IX.e. Retard de paiement et interruption du raccordement
+Après avoir pris un contact avec l’URD, le GRD a le droit d’interrompre le raccordement en cas de
+non-paiement des montants principaux, des intérêts ou autres coûts éventuels stipulés dans le
+présent document, 15 jours après la date d’expédition d’une mise en demeure notifiée par voie
+```
+
+### ores-gas-connection-regulation-2014 p-a8fc55b9227d923639ae1752 (context by lk-44f0ad79-23d1-47c3-bf86-bcb4ab9a50b3)
+
+```text
+recommandée à l’URD (le cachet de la poste faisant foi), sauf paiement de l’incontestablement dû par
+l’URD 5 jours ouvrables avant l’expiration du délai susvisé.
+Le GRD ne pourra être tenu responsable d’un quelconque dommage, ou d’un manque à gagner de
+l’URD, en raison de l’interruption du raccordement réalisée pour défaut de paiement.
+Les frais d’interruption et de remise en service de l’accès au réseau ainsi que tous les autres frais
+résultant du défaut de paiement sont à charge de l’URD.
+Après le paiement de tous les montants, intérêts et autres sommes dus par l’URD, les installations du
+GRD pourront à nouveau être mises en service.
+IX.f. Rectification des factures
+Si l’URD estime qu’une ou plusieurs corrections ou rectifications doivent être apportées à une facture
+en raison d’une erreur, il devra contacter le GRD avant le délai ultime de 15 jours prévu pour le
+paiement de la facture afin de la rectifier.
+Lorsqu’une erreur dans la facture est découverte après ce délai, l’URD et le GRD se concerteront
+pour parvenir à un accord quant à la rectification à réaliser. La rectification d’une facture demeure
+possible 12 mois après le délai ultime de 15 jours prévu pour le paiement de la facture à corriger.
+Passé ce délai de 12 mois, aucune rectification ne pourra être effectuée.
+X. DISPOSITIONS DIVERSES
+X.a.Cession
+Chacune des Parties peut librement céder ses droits et obligations issus du présent Règlement à une
+entreprise qui lui est liée, pour autant que cette entreprise liée reprenne, aux mêmes conditions,
+```
+
+### ores-gas-connection-regulation-2014 p-c5d4c5c2af0631f5aeed6dbb (cited by lk-77eba064-8a55-49b9-bd5f-371e62b8cabf, lk-94da6fb3-4d31-4292-a574-7fb0309b9213)
+
+```text
+le dépassement de la capacité de raccordement, le manquement aux lois du service public et aux
+dispositions légales ou réglementaires qui ont un caractère d’ordre public ou visent la sécurité
+publique.
+III. DISPOSITIONS PREALABLES AU RACCORDEMENT
+III.a. Type de raccordement
+Le GRD définit, sur base des dispositions du R.T. GAZ et des caractéristiques du réseau existant, le
+type de raccordement en fonction du débit de raccordement demandé.
+Une même installation ne peut avoir plus d’un raccordement
+Le débit du raccordement est défini de commun accord entre le GRD et l’URD dans les limites du seuil
+de capacité fixé dans le R.T. Gaz. Les frais relatifs au raccordement sont définis notamment en fonction
+du débit de raccordement demandé et à charge de l’URD.
+Le tracé du raccordement en domaine privé ainsi que l’emplacement du dispositif de comptage est fixé
+de commun accord sur proposition du GRD. A défaut de précision écrite il est normalement en ligne
+droite et perpendiculaire à la voirie et devra tenir compte des exigences techniques résultant des
+standards mis en application.
+Le reste du tracé du raccordement, les emplacements et caractéristiques de ses pièces constitutives
+sont choisis par le GRD de telle façon que la sécurité générale, la conservation, le fonctionnement
+régulier des éléments constitutifs du raccordement et des accessoires soient assurés et que les relevés
+de consommation, la surveillance, la vérification et l'entretien puissent se faire aisément.
+En ce qui concerne le tracé des installations de raccordement sis sur son terrain, l’URD ou le détenteur
+```
+
+### ores-gas-connection-regulation-2014 p-d0d127b90871b35f057e8c1f (cited by lk-77eba064-8a55-49b9-bd5f-371e62b8cabf, lk-94da6fb3-4d31-4292-a574-7fb0309b9213)
+
+```text
+des droits réels concernés sur le fonds est tenu de concéder au GRD, selon des modalités convenues
+entre eux, les servitudes et/ou les droits de servitudes requis en vue d’assurer la pose et le maintien
+utile des installations concernées.
+Les modalités d’exécution et les délais de réalisation d’un raccordement ou d’une adaptation d’un
+raccordement existant sont transmis à l’URD dans le cadre de l’offre qui lui est transmise. Pour
+l’exécution des travaux de raccordement, le GRD respectera les modalités de l’offre acceptée par
+l’URD.
+III.b. Dispositifs de comptage
+Tout point d’accès au réseau de distribution comporte un dispositif de comptage pour déterminer le
+prélèvement de gaz en ce point d’accès au réseau de distribution. Le dispositif de comptage et les
+données de comptage ont pour but de pouvoir réaliser la facturation des quantités d’énergies prélevées.
+Le volume de gaz prélevé est enregistré par un dispositif de comptage, conforme aux exigences
+imposées par les directives européennes et la législation belge transposant ces directives, qui est fourni
+et installé par le GRD qui en fixe les caractéristiques et en a la propriété.
+Le GRD ou la personne qu’il désigne est, pour le réseau de distribution où il est établi comme
+gestionnaire, le seul fondé à mettre des équipements de mesure à disposition, à les placer, à les
+étendre, à les entretenir et à les exploiter.
+L’emplacement du dispositif de comptage est fixé de commun accord sur proposition du GRD. Dans
+les immeubles neufs ou faisant l’objet de travaux de rénovation importants tels que définis par l’article
+26, §3 du décret et qui sont occupés par plusieurs URD, les dispositifs de comptage sont
+```
+
+### ores-gas-connection-regulation-2014 p-5fda2126b1a9fa6c68cbafa4 (cited by lk-77eba064-8a55-49b9-bd5f-371e62b8cabf, lk-94da6fb3-4d31-4292-a574-7fb0309b9213)
+
+```text
+individualisés sauf dérogations visées à l’article 26 § 3 du Décret et placés groupés, sauf exceptions.
+Le local dans lequel le dispositif de comptage est installé doit respecter les dispositions légales,
+normes et prescriptions.
+L'endroit dans lequel le dispositif de comptage et le raccordement sont installés, doit rester sec, aéré,
+ne pas être encombré de manière telle que cela rendrait l’accès aux installations dangereux ou
+difficile.
+L’URD veille à ce que le dispositif de comptage ne soit pas soumis à des chocs, vibrations,
+manipulations, températures extrêmes, à une humidité excessive et, en général, à tout ce qui peut lui
+porter préjudice ou occasionner des dérangements ou dégradations.
+L’URD ou le propriétaire de l'immeuble a la garde des scellés placés sur le dispositif de comptage. Il
+avise le GRD dans le plus bref délai de toutes dégradations ou anomalies qu'il constaterait.
+Tout utilisateur final raccordé au réseau du GRD a le droit d'exiger, à ses frais et selon les tarifs
+applicables du GRD, l’installation d’un dispositif de comptage individuel agréé par le GRD.
+Dans le respect de la législation en vigueur l’URD qui a reçu un compteur à budget ne pourra pas
+demander au GRD de le remplacer par un compteur normal, sauf s’il paye les frais y afférents.
+Néanmoins, dans le respect de la législation en vigueur il pourra, dans la mesure où il aura réglé sa
+dette à l’égard de son Fournisseur, demander au GRD de mettre hors service le module « compteur à
+budget » du compteur concerné. Dans le cas d’un changement d’URD, la désactivation du compteur à
+budget peut être demandée par le Fournisseur du nouvel URD.
+Si l’immeuble desservi par le branchement ne se situe pas à proximité immédiate de la limite avec le
+```
+
+### klip-gigabit-decree-2026 p-e5cb1250b90df026b8b7c42e (context by lk-7a6c53e0-32c7-4f47-a6c9-2d3a6fb88336, lk-f4329111-8e63-4892-b9fe-26cd7cb1cd40)
+
+```text
+Aan artikel 11 van hetzelfde decreet, vervangen bij het decreet van 17 december 2021, wordt een paragraaf 5 toegevoegd, die luidt als volgt:
+“§5. Er is geen verplichting om in te gaan op de sleufsynergieaanvraag, vermeld in paragraaf 3, als de zone van de sleufsynergieaanvraag kritieke nationale of Vlaamse kritieke infrastructuur omvat. De Vlaamse Regering kan een lijst van Vlaamse kritieke infrastructuur opstellen.”.
+```
+
+### klip-gigabit-decree-2026 p-6c2e4700eeceb3fa60c78fe8 (cited by lk-7a6c53e0-32c7-4f47-a6c9-2d3a6fb88336, lk-f4329111-8e63-4892-b9fe-26cd7cb1cd40)
+
+```text
+Aan hoofdstuk 5 van hetzelfde decreet, gewijzigd bij het decreet van 17 december 2021, wordt een artikel 11/1 toegevoegd, dat luidt als volgt:
+“Art. 11/1. §1. Voor elk werk dat groter is dan 50 m2, geeft de initiatiefnemer, of de natuurlijke persoon of rechtspersoon die de initiatiefnemer heeft aangewezen, een projectaanvraag in het GIPOD in, uiterlijk zestig dagen voor de geplande start van het werk.
+Als uiterlijk zes maanden voor de geplande start van de werkzaamheden een coördinatievergadering heeft plaatsgevonden, is de initiatiefnemer vrijgesteld van de verplichting, vermeld in het eerste lid. De coördinatievergadering wordt georganiseerd door de initiatiefnemer met als doel werkzaamheden in de grondwerkzone op elkaar af te stemmen. Als de samenwerkingszone van de volgende partijen overlapt met de grondwerkzone, nodigt de initiatiefnemer al de volgende partijen uit voor de coördinatievergadering:
+1° de gemeente in kwestie;
+2° de domeinbeheerders;
+3° de maatschappijen voor geregeld vervoer;
+4° de beheerders van kabels en leidingen.
+De initiatiefnemer die de projectaanvraag, vermeld in het eerste lid, ingeeft in het GIPOD, bepaalt de termijn waarin de ontvangers van de projectaanvraag op de projectaanvraag moeten antwoorden. De termijn bedraagt minstens twintig dagen na de dag waarop de ontvangers van de projectaanvraag de projectaanvraag hebben ontvangen. Als de ontvanger van de projectaanvraag binnen die antwoordtermijn geen antwoord heeft verstrekt, geldt dat als een negatief antwoord van die ontvanger.
+De initiatiefnemer die de projectvraag, vermeld in het eerste lid, ingeeft in het GIPOD, bepaalt de termijn waarin de ontvangers van de projectaanvraag die een positief antwoord hebben verstrekt binnen de termijn, vermeld in het derde lid, een grondwerk moeten koppelen. De termijn bedraagt minstens vijfenvijftig dagen na de dag waarop de ontvangers van de projectaanvraag de projectaanvraag hebben ontvangen.
+Als de ontvangers van de projectaanvraag die een positief antwoord hebben verstrekt binnen de termijn, vermeld in het derde lid, geen grondwerk koppelen binnen de termijn, vermeld in het vierde lid, geldt dat als een negatief antwoord.
+```
+
+### klip-gigabit-decree-2026 p-94286962816dcaecb6dc3571 (cited by lk-7a6c53e0-32c7-4f47-a6c9-2d3a6fb88336, lk-f4329111-8e63-4892-b9fe-26cd7cb1cd40)
+
+```text
+§2. Er is geen verplichting om in te gaan op de projectaanvraag, vermeld in paragraaf 1, als de zone van de synergieaanvraag kritieke nationale of Vlaamse infrastructuur omvat. De Vlaamse Regering kan een lijst van Vlaamse kritieke infrastructuur opstellen.”.
+```
+
+### klip-gigabit-decree-2026 p-cb4820bfce490430577c17b2 (context by lk-7a6c53e0-32c7-4f47-a6c9-2d3a6fb88336)
+
+```text
+In artikel 6.4.4 van het Onroerenderfgoeddecreet van 12 juli 2013, gewijzigd bij de decreten van 25 april 2014, 10 november 2017 en 10 juni 2022, wordt paragraaf 4 opgeheven.
+```
+
+### klip-gigabit-decree-2026 p-2ae59d89dfe9c12d33e81543 (cited by lk-7a6c53e0-32c7-4f47-a6c9-2d3a6fb88336)
+
+```text
+In artikel 2 van het GIPOD-decreet van 4 april 2014, gewijzigd bij het decreet van 10 november 2017, wordt het tweede lid opgeheven.
+```
+
+### klip-gigabit-decree-2026 p-5f9a3db7b647e54c1c042a2f (context by lk-7a6c53e0-32c7-4f47-a6c9-2d3a6fb88336)
+
+```text
+In artikel 3 van hetzelfde decreet, gewijzigd bij de decreten van 10 november 2017, 17 december 2021 en 2 december 2022, worden de volgende wijzigingen aangebracht:
+1° punt 2°/1, 2°/2, 2°/3, 3°/1 en 7°/2 worden opgeheven;
+2° in punt 5°/1 worden de woorden “voor de coördinatie van de civiele werken” vervangen door de zinsnede “, vermeld in artikel 16/4”;
+3° er wordt een punt 5°/1/1 ingevoegd, dat luidt als volgt:
+“5°/1/1 Gigabitinfrastructuurverordening: verordening (EU) 2024/1309 van het Europees Parlement en de Raad van 29 april 2024 inzake maatregelen om de kosten van de uitrol van elektronischecommunicatienetwerken met gigabitsnelheden te verlagen, tot wijziging van Verordening (EU) 2015/2120 en tot intrekking van Richtlijn 2014/61/EU (Gigabitinfrastructuurverordening);”.
+```
+
+### klip-gigabit-decree-2026-justel p-68e40fe8727145a574c5e27e (context by lk-7a6c53e0-32c7-4f47-a6c9-2d3a6fb88336, lk-f4329111-8e63-4892-b9fe-26cd7cb1cd40)
+
+```text
+NL
+FR
+DE
+Andere informatie en diensten van de overheid: www.belgium.be
+Menu
+Belgisch Staatsblad
+Bijlage van de
+Rechtspersonen
+Justel
+databank
+FAQ
+Home
+Justel databank
+Dossiernummer : 2026070301
+Naar boven
+Naar boven
+```
+
+### klip-gigabit-decree-2026-justel p-b8cf56478a2a57a4e7910082 (cited by lk-7a6c53e0-32c7-4f47-a6c9-2d3a6fb88336, lk-f4329111-8e63-4892-b9fe-26cd7cb1cd40)
+
+```text
+Titel
+2026005305
+3 JULI 2026. - Decreet tot wijziging van diverse regelingen, wat betreft de uitvoering van verordening (EU) 2024/1309 van het Europees Parlement en de Raad van 29 april 2024 inzake maatregelen om de kosten van de uitrol van elektronische communicatienetwerken met gigabitsnelheden te verlagen, tot wijziging van Verordening (EU) 2015/2120 en tot intrekking van Richtlijn 2014/61/EU (gigabitinfrastructuurverordening)
+Bron: Vlaamse Overheid
+Publicatie: 13 juli 2026
+Nummer: 2026005305
+bladzijde: 37195
+Dossiernummer: 2026-07-03/01
+Inwerkingtreding : 23 juli 2026
+Deze tekst heeft de volgende teksten gewijzigd:
+1992036312 2008201457 2013035861 2014035450 2017040792 1991021064
+```
+
+### klip-gigabit-decree-2026-justel p-865059a9ee34950a3d90a619 (context by lk-7a6c53e0-32c7-4f47-a6c9-2d3a6fb88336, lk-f4329111-8e63-4892-b9fe-26cd7cb1cd40)
+
+```text
+Inhoudstafel
+HOOFDSTUK 1. - Inleidende bepaling
+```
+
+### eu-gigabit-infrastructure-act-2024-1309 p-f7a2c15973eb6f728c58dfe2 (context by lk-7a6c53e0-32c7-4f47-a6c9-2d3a6fb88336, lk-f4329111-8e63-4892-b9fe-26cd7cb1cd40)
+
+```text
+Artikel 18
+Intrekking
+1. Richtlijn 2014/61/EU wordt met ingang van 11 mei 2024 ingetrokken.
+2. In afwijking van lid 1 van dit artikel blijven, wanneer de bepalingen van deze verordening ter vervanging van de bepalingen van Richtlijn 2014/61/EU vanaf een latere datum van toepassing zijn, de volgende overeenkomstige bepalingen van die richtlijn tot diezelfde datum van kracht, zoals hieronder uiteengezet:
+a) | artikel 4, leden 2 en 3, artikel 4, lid 4, eerste zin, artikel 6, leden 1, 2, 3 en 5, en artikel 7, leden 1 en 2, van die richtlijn blijven van kracht tot en met 12 mei 2026;
+b) | artikel 8, leden 1 tot en met 4, van die richtlijn blijft van kracht tot en met 12 februari 2026.
+3. Verwijzingen naar de ingetrokken richtlijn gelden als verwijzingen naar deze verordening en worden gelezen volgens de concordantietabel in de bijlage.
+```
+
+### eu-gigabit-infrastructure-act-2024-1309 p-2a014a8e397da066df025d96 (cited by lk-7a6c53e0-32c7-4f47-a6c9-2d3a6fb88336, lk-f4329111-8e63-4892-b9fe-26cd7cb1cd40)
+
+```text
+Artikel 19
+Inwerkingtreding en toepassing
+1. Deze verordening treedt in werking op de derde dag na die van de bekendmaking ervan in het Publicatieblad van de Europese Unie.
+2. Zij is van toepassing met ingang van 12 november 2025.
+3. In afwijking van lid 2 van dit artikel:
+a) | zijn artikel 5, lid 6, en artikel 11, lid 6, van toepassing met ingang van 11 mei 2024;
+b) | is artikel 17 van toepassing met ingang van 15 mei 2024;
+c) | is artikel 10, leden 1, 2 en 3, van toepassing met ingang van 12 februari 2026;
+d) | zijn artikel 4, lid 3, artikel 6, lid 1, artikel 7, leden 2 en 3, en artikel 12, leden 1, 2 en 3, van toepassing met ingang van 12 mei 2026.
+Deze verordening is verbindend in al haar onderdelen en is rechtstreeks toepasselijk in elke lidstaat.
+Gedaan te Brussel, 29 april 2024.
+Voor het Europees
+De voorzitter
+R. METSOLA
+Parlement Voor de Raad
+De voorzitter
+M. MICHEL
+(1) PB C 349 van 29.9.2023, blz. 116.
+(2) Standpunt van het Europees Parlement van 23 april 2024 (nog niet bekendgemaakt in het Publicatieblad) en besluit van de Raad van 29 april 2024.
+(3) Richtlijn (EU) 2018/1972 van het Europees Parlement en de Raad van 11 december 2018 tot vaststelling van het Europees wetboek voor elektronische communicatie (PB L 321 van 17.12.2018, blz. 36).
+```
+
+### eu-gigabit-infrastructure-act-2024-1309 p-d54207350bf721a7c404980d (context by lk-7a6c53e0-32c7-4f47-a6c9-2d3a6fb88336, lk-f4329111-8e63-4892-b9fe-26cd7cb1cd40)
+
+```text
+(4) Besluit (EU) 2022/2481 van het Europees Parlement en de Raad van 14 december 2022 tot vaststelling van het beleidsprogramma voor het digitale decennium tot 2030 (PB L 323 van 19.12.2022, blz. 4).
+(5) Verordening (EU) 2023/588 van het Europees Parlement en de Raad van 15 maart 2023 tot vaststelling van het programma van de Unie voor beveiligde connectiviteit voor de periode 2023-2027 (PB L 79 van 17.3.2023, blz. 1).
+(6) Richtlijn 2014/61/EU van het Europees Parlement en de Raad van 15 mei 2014 inzake maatregelen ter verlaging van de kosten van de aanleg van elektronischecommunicatienetwerken met hoge snelheid (PB L 155 van 23.5.2014, blz. 1).
+(7) Aanbeveling (EU) 2020/1307 van de Commissie van 18 september 2020 betreffende een gemeenschappelijke toolbox van de Unie om de kosten van de uitrol van netwerken met zeer hoge capaciteit te verlagen en een tijdige en investeringsvriendelijke toegang tot 5G-radiospectrum te waarborgen, ter bevordering van de connectiviteit als ondersteuning van het economisch herstel na de COVID-19-crisis in de Unie (PB L 305 van 21.9.2020, blz. 33).
+(8) Richtlijn 2002/77/EG van de Commissie van 16 september 2002 betreffende de mededinging op de markten voor elektronische-communicatienetwerken en -diensten (PB L 249 van 17.9.2002, blz. 21).
+(9) Richtlijn (EU) 2022/2555 van het Europees Parlement en de Raad van 14 december 2022 betreffende maatregelen voor een hoog gezamenlijk niveau van cyberbeveiliging in de Unie, tot wijziging van Verordening (EU) nr. 910/2014 en Richtlijn (EU) 2018/1972 en tot intrekking van Richtlijn (EU) 2016/1148 (NIS 2-richtlijn) (PB L 333 van 27.12.2022, blz. 80).
+(10) Aanbeveling (EU) 2020/2245 van de Commissie van 18 december 2020 betreffende relevante producten- en dienstenmarkten in de elektronische-communicatiesector die aan regelgeving ex ante kunnen worden onderworpen overeenkomstig Richtlijn (EU) 2018/1972 van het Europees Parlement en de Raad tot vaststelling van het Europees wetboek voor elektronische communicatie, 18.12.2020, C(2020) 8750 (PB L 439 van 29.12.2020, blz. 23).
+(11) Richtlijn 2007/2/EG van het Europees Parlement en de Raad van 14 maart 2007 tot oprichting van een infrastructuur voor ruimtelijke informatie in de Gemeenschap (Inspire) (PB L 108 van 25.4.2007, blz. 1).
+(12) Richtlijn 2010/31/EU van het Europees Parlement en de Raad van 19 mei 2010 betreffende de energieprestatie van gebouwen (PB L 153 van 18.6.2010, blz. 13).
+(13) Richtlijn 2006/123/EG van het Europees Parlement en de Raad van 12 december 2006 betreffende diensten op de interne markt (PB L 376 van 27.12.2006, blz. 36).
+(14) Verordening (EU) 2018/1724 van het Europees Parlement en de Raad van 2 oktober 2018 tot oprichting van één digitale toegangspoort voor informatie, procedures en diensten voor ondersteuning en probleemoplossing en houdende wijziging van Verordening (EU) nr. 1024/2012 (PB L 295 van 21.11.2018, blz. 1).
+(15) Artikel 3, lid 1, punt a), van Verordening (EU) 2021/1058 van het Europees Parlement en de Raad van 24 juni 2021 inzake het Europees Fonds voor regionale ontwikkeling en het Cohesiefonds (PB L 231 van 30.6.2021, blz. 60).
+(16) Artikel 8 van Verordening (EU) 2021/694 van het Europees Parlement en de Raad van 29 april 2021 tot oprichting van het programma Digitaal Europa en tot intrekking van Besluit (EU) 2015/2240 (PB L 166 van 11.5.2021, blz. 1).
+(17) Artikel 3 van Verordening (EU) 2021/241 van het Europees Parlement en de Raad van 12 februari 2021 tot instelling van de herstel- en veerkrachtfaciliteit (PB L 57 van 18.2.2021, blz. 17).
+(18) Verordening (EU) 2018/1971 van het Europees Parlement en de Raad van 11 december 2018 tot instelling van het Orgaan van Europese regulerende instanties voor elektronische communicatie (Berec) en het Bureau voor ondersteuning van Berec (Berec-Bureau), tot wijziging van Verordening (EU) 2015/2120 en tot intrekking van Verordening (EG) nr. 1211/2009 (PB L 321 van 17.12.2018, blz. 1).
+(19) Verordening (EU) 2015/2120 van het Europees Parlement en de Raad van 25 november 2015 tot vaststelling van maatregelen betreffende open-internettoegang en tot wijziging van Richtlijn 2002/22/EG inzake de universele dienst en gebruikersrechten met betrekking tot elektronische-communicatienetwerken en -diensten en Verordening (EU) nr. 531/2012 betreffende roaming op openbare mobielecommunicatienetwerken binnen de Unie (PB L 310 van 26.11.2015, blz. 1).
+(20) Verordening (EU) 2022/612 van het Europees Parlement en de Raad van 6 april 2022 betreffende roaming op openbare mobielecommunicatienetwerken binnen de Unie (PB L 115 van 13.4.2022, blz. 1).
+(21) Richtlijn (EU) 2020/2184 van het Europees Parlement en de Raad van 16 december 2020 betreffende de kwaliteit van voor menselijke consumptie bestemd water (PB L 435 van 23.12.2020, blz. 1).
+BIJLAGE
+Concordantietabel
+```
+
+### flemish-gipod-decree-2014 p-4ff74b44b45e4c0915ce7a94 (context by lk-7a6c53e0-32c7-4f47-a6c9-2d3a6fb88336)
+
+```text
+Dit decreet wordt aangehaald als: GIPOD-decreet van 4 april 2014.
+```
+
+### flemish-gipod-decree-2014 p-99f3481021252dffe47169d6 (cited by lk-7a6c53e0-32c7-4f47-a6c9-2d3a6fb88336, lk-f4329111-8e63-4892-b9fe-26cd7cb1cd40)
+
+```text
+In dit decreet wordt verstaan onder:
+1° agentschap: het privaatrechtelijk vormgegeven extern verzelfstandigd agentschap Vlaams Datanutsbedrijf, opgericht krachtens het decreet van 2 december 2022 houdende machtiging tot oprichting van het privaatrechtelijk vormgegeven extern verzelfstandigd agentschap Vlaams Datanutsbedrijf in de vorm van een naamloze vennootschap;
+2° ...
+2° /1 ...;
+2° /1/1 dringend grondwerk: een niet-geplande inname waarbij de openbare weg wordt opengebroken en die, onafhankelijk van de grootte, onmiddellijk moet worden uitgevoerd voor de veiligheid of voor de continuïteit van de nutsfunctie of dienstverlening, of om verdere schade te voorkomen;
+2° /2 ...;
+2° /3 ...;
+3° evenement: een geplande inname voor een gebeurtenis waarbij muziek, kunst, cultuur, sport, religie, wetenschap, een economische activiteit, of een combinatie daarvan centraal staat;
+3° /0/1 evenementenzone: een zone die de plaats van de geplande inname aangeeft voor de organisatie van een evenement;
+3° /1 ...;
+4° Generiek Informatieplatform Openbaar Domein, hierna GIPOD te noemen: het elektronisch informatiesysteem voor de uitwisseling van informatie over innames en geplande hinder en voor de ontsluiting voor het grote publiek over innames, geplande hinder en omleidingen;
+5° ...
+5° /1 geschillencommissie: de geschillencommissie, vermeld in artikel 16/4;
+5°/1/1 Gigabitinfrastructuurverordening: verordening (EU) 2024/1309 van het Europees Parlement en de Raad van 29 april 2024 inzake maatregelen om de kosten van de uitrol van elektronischecommunicatienetwerken met gigabitsnelheden te verlagen, tot wijziging van Verordening (EU) 2015/2120 en tot intrekking van Richtlijn 2014/61/EU (Gigabitinfrastructuurverordening);
+5° /2 grondwerk: een geplande inname waarbij de openbare weg wordt opengebroken;
+5° /3 grondwerkzone: een zone, een adres, of de x/y-coördinaten die de plaats aangeven waar de openbare weg wordt opengebroken voor de uitvoering van grondwerken;
+6° Grootschalig Referentie Bestand, hierna GRB te noemen: het databanksysteem, vermeld in artikel 2, 3°, van het decreet van 16 april 2004 houdende het Grootschalig Referentie Bestand;
+6° /1 hinder: gevolgen van een inname voor de normale mobiliteit van een bepaalde doelgroep;
+7° initiatiefnemer: de natuurlijke persoon of rechtspersoon die een inname uitvoert of laat uitvoeren;
+7° /0/1 inname: een activiteit waardoor voor bepaalde of onbepaalde duur een bepaalde zone van de openbare weg wordt ingenomen om grondwerken, dringende grondwerken, werken of evenementen te realiseren;
+```
+
+### flemish-gipod-decree-2014 p-6db8908ee5b05f887ebb5b51 (cited by lk-7a6c53e0-32c7-4f47-a6c9-2d3a6fb88336, lk-f4329111-8e63-4892-b9fe-26cd7cb1cd40)
+
+```text
+7° /0/2 jaartoelating signalisatie: een toelating op jaarbasis om signalisatie te plaatsen;
+7° /1 kritieke nationale infrastructuur: de infrastructuur die als kritiek is aangeduid ter uitvoering van de wet van 1 juli 2011 betreffende de beveiliging en de bescherming van kritieke infrastructuren;
+7° /2 ...;
+8° omleiding: een alternatieve route die de weggebruikers kunnen volgen in geval van een inname;
+8° /1 project: een groepering van geplande innames, hinder en omleidingen die gecoördineerd worden uitgevoerd;
+8° /2 projectaanvraag: een aanvraag van een initiatiefnemer tot samenwerking met andere initiatiefnemers, met als doel het creëren van een project om grondwerken, werken, of de combinatie van beide gecoördineerd uit te voeren;
+8° /3 signalisatievergunning: de vergunning van de bevoegde overheid om voor de uitvoering van grondwerken, werken of evenementen signalisatie te plaatsen, conform artikel 78.1.1 van het koninklijk besluit van 1 december 1975 houdende algemeen reglement op de politie van het wegverkeer en van het gebruik van de openbare weg. De signalisatievergunning kan in voorkomend geval ook de werfzone of evenementenzone aanduiden;
+8° /4 sleufsynergie: de registratie van een samenwerking tussen initiatiefnemers om nutswerken in dezelfde sleuf gecoördineerd uit te voeren;
+8° /5 sleufsynergieaanvraag: een aanvraag van een initiatiefnemer tot samenwerking met andere initiatiefnemers, met als doel het creëren van een sleufsynergie;
+9° synergie: de registratie van een samenwerking tussen initiatiefnemers om welbepaalde werken gecoördineerd uit te voeren;
+10° synergieaanvraag: een aanvraag van een initiatiefnemer tot samenwerking met andere initiatiefnemers, met als doel het creëren van een synergie;
+11° verplaatsingswerk: een grondwerk voor de verplaatsing of de heraanleg van nutsleidingen, dat veroorzaakt wordt door een ander grondwerk;
+12° werfzone: een zone die de plaats aangeeft van de geplande inname die nodig is voor de uitvoering van de grondwerken of werken, de stockage of doorgang van materiaal, werfvoertuigen en toestellen en de veilige doorgang van voetgangers en fietsers;
+13° werk: een geplande inname, met uitzondering van een inname voor grondwerken of evenementen;
+```
+
+### flemish-gipod-decree-2014 p-c07249f3d02846aeb6bb196c (context by lk-7a6c53e0-32c7-4f47-a6c9-2d3a6fb88336, lk-f4329111-8e63-4892-b9fe-26cd7cb1cd40)
+
+```text
+Het GIPOD is het unieke uitwisselingsplatform dat de volgende doelstellingen heeft:
+1° hinder door geplande innames op openbaar domein minimaliseren, in het bijzonder door de afstemming tussen grondwerken te faciliteren en conflicten tussen geplande innames te vermijden;
+2° een overzicht bieden van de locatie en de initiatiefnemer van de geregistreerde innames op het openbaar domein;
+3° de informatiestromen en administratieve processen die gerelateerd zijn aan innames op het openbaar domein optimaliseren en vereenvoudigen;
+4° toegang geven tot informatie in het GIPOD aan de diensten die het algemeen belang behartigen zodat ze hun dienstverlening kunnen verzekeren;
+5° het principe van unieke gegevensinzameling realiseren door data en systemen te linken.
+Naast de doelstellingen, vermeld in het eerste lid, voert het GIPOD de doelstelling, vermeld in artikel 1, lid 1, van de Gigabitinfrastructuurverordening, uit.
+```
+
+### ores-gas-connection-regulation-2014 p-101938e5380559684cc1b6c2 (context by lk-94da6fb3-4d31-4292-a574-7fb0309b9213)
+
+```text
+partiellement ou totalement sur le domaine privé qu’il a en propriété ou en jouissance.
+Le délai de préavis ne commence à courir que le premier jour du mois qui suit l’envoi du courrier
+recommandé, la date de la poste faisant foi.
+Chacune des parties peut résilier immédiatement, sans préavis ni indemnités, le contrat, par l’envoi
+d’une lettre recommandée, en cas de faute lourde ou de négligence grave de l’autre partie s’il n’a pas
+été remédié à cette situation dans un délai de 1 mois suivant une mise en demeure formelle adressée
+à la partie en défaut. Ladite mise en demeure formelle mentionnera la faute lourde ou la négligence
+qui a été commise et précisera que le contrat sera résilié à moins qu’il ne soit remédié à la faute ou
+négligence commise ou à moins que la partie mise en défaut soit de bonne foi et ait pris toutes les
+mesures utiles afin de remédier à la faute ou négligence en question dans le délai d’un mois précisé
+ci-avant. Les frais de déconnexion du réseau seront mis à charge de la partie défaillante. Le délai de
+préavis est cependant de 6 mois en cas de préavis émanant d’un URD qui utilise exclusivement pour
+son compte le branchement sis partiellement ou totalement sur le domaine privé qu’il a en propriété
+ou en jouissance, et il est de 12 mois pour l’URD qui n’utilise pas exclusivement pour son compte le
+branchement sis partiellement ou totalement sur le domaine privé qu’il a en propriété ou en
+jouissance.
+Constituent notamment des fautes lourdes : toute infraction sanctionnée pénalement (tels le vol, le
+détournement de fonds, le détournement de gaz, le manquement aux obligations d’information et de
+communication décrites dans le présent Règlement, le manquement aux obligations de
+confidentialité, le manquement aux exigences minimales de sécurité pour les personnes et les biens,
+```
+
+### ores-gas-connection-regulation-2014 p-2659f5d527a56564ad27c875 (context by lk-ae5b90a3-8dde-4fcd-b23b-16412aac8474, lk-df80d045-18eb-4208-b816-cbbd10fe8a13)
+
+```text
+du raccordement, aux frais du propriétaire de l’immeuble.
+Il incombe à l’URD ou le cas échéant au propriétaire de l'immeuble concerné d'informer
+immédiatement le GRD de toute avarie, dommage, altération ou inadaptation aux prescriptions
+légales qu'il est raisonnablement en mesure de constater. A défaut d’une telle notification par l’URD
+ou le cas échéant le propriétaire de l'immeuble concerné, ou en cas de notification tardive pour
+remédier efficacement à toute avarie, dommage, altération ou inadaptation constatée, la
+responsabilité du GRD ne peut être engagée sans préjudice des actions et constatations auxquelles
+le GRD est légalement tenu.
+Les installations de l’URD ou le cas échéant du propriétaire de l’immeuble concerné ne peuvent
+occasionner aucun dommage de quelque nature que ce soit au GRD ou à des tiers. L’URD ou le cas
+échéant le propriétaire de l’immeuble concerné est tenu de réaliser, à ses frais, l’ensemble des
+travaux requis pour assurer la mise en conformité de ses installations au regard des exigences en
+matière de protection des personnes et des biens.
+Sans préjudice des dispositions légales et/ou réglementaires en la matière, l’URD ou le cas échéant
+le propriétaire de l’immeuble concerné est tenu de se concerter avec le GRD si le réseau de
+distribution risque d’être endommagé à l’occasion de travaux qu’il envisage à proximité du
+raccordement.
+L’URD ou le cas échéant le propriétaire de l’immeuble est tenu d’informer les tiers de l’existence des
+installations de raccordement que ce soit à l’occasion de travaux ou de la modification des droits réels
+sur l’immeuble comme par exemple une cession immobilière.
+```
+
+### ores-gas-connection-regulation-2014 p-98082d1ca5e5346e73a17eb1 (cited by lk-ae5b90a3-8dde-4fcd-b23b-16412aac8474)
+
+```text
+En cas de sinistre de l'immeuble, il incombe à l’URD ou le cas échéant au propriétaire de l’immeuble
+concerné de signaler à sa compagnie d'assurance les détériorations survenues au raccordement.
+IV.g. Dommages résultant des travaux de raccordement
+Conformément à l’article 25sexies du Décret, le GRD est tenu à réparation des dommages causés
+par les travaux auxquels il a procédé lors de l'établissement ou de l'exploitation de ses installations,
+ainsi qu'à l'indemnisation des dommages causés à des tiers, soit du fait de ces travaux, soit de
+l'utilisation du fonds grevé de la servitude; les indemnités du chef des dommages causés sont
+entièrement à charge de ce gestionnaire; elles sont dues aux personnes qui subissent ces
+dommages; leur montant est déterminé soit à l'amiable, soit par les tribunaux
+IV.h. Enlèvement du raccordement
+Tout raccordement peut être enlevé par le GRD sur demande écrite par lettre recommandée du
+propriétaire du bien immeuble et après vérification par le GRD que plus aucun utilisateur du réseau
+de distribution n’en fasse encore usage.
+Seul le GRD ou un entrepreneur mandaté par ce dernier peut enlever la partie du raccordement et
+des équipements qui sont sa propriété. Avant l’enlèvement il vérifiera que plus aucun URD n’en fasse
+encore l’usage.
+Le GRD a le droit, pour des raisons de sécurité ou de fraude, ou si le raccordement n’a plus été utilisé
+depuis plus d’un an, d'enlever ou de déconnecter, aux frais de l’URD, tout raccordement, après en
+avoir averti le propriétaire de l'immeuble
+Les frais et les coûts d’enlèvement d’un raccordement exécuté soit à la demande écrite de l’URD, à la
+```
+
+### ores-gas-connection-regulation-2014 p-1477f30d22ccc14c50cab5a0 (cited by lk-ae5b90a3-8dde-4fcd-b23b-16412aac8474)
+
+```text
+demande écrite du propriétaire de l’immeuble concerné si aucun URD ne fait usage du raccordement,
+soit conformément à une notification faite par le GRD au propriétaire au cas où l’URD ne fait plus
+usage du raccordement depuis plus d’un an, sont à charge du propriétaire de l’immeuble concerné.
+Lorsque l’enlèvement est effectué à la demande de l’URD, les frais de déconnexion d’un
+raccordement, ainsi que les frais de remise en état initial des locaux, des voies d’accès et des terrains
+situés dans la propriété de l’URD ou du propriétaire de l’immeuble concerné après cet enlèvement
+sont à la charge de l’URD. Le GRD est également tenu de réaliser les travaux susvisés avec la
+prudence requise afin de limiter les risques de dégâts à concurrence de ceux strictement nécessaires
+à la réalisation des travaux.
+IV.i. Modification des caractéristiques du raccordement ou des installations intérieures
+L’URD prend contact avec le GRD avant de réaliser d’éventuelles adaptations de ses installations et
+l’informe des modifications qui peuvent avoir une influence sur le raccordement ou le cas échéant sur
+les conditions de prélèvement. A défaut de communiquer une telle information, la responsabilité du
+GRD ne pourra pas être engagée pour les défectuosités et les dommages qui ont pour origine ces
+modifications techniques.
+L’URD s'engage à informer le GRD dans les plus brefs délais de toute modification des
+caractéristiques de prélèvement ou d’injection de ses installations ou de tout autre fait pertinent.
+En cas de modification des caractéristiques de prélèvement, ou en cas de modifications imputables à
+l’URD des conditions qui prévalaient lors de la demande de raccordement, le GRD modifie le
+raccordement aux frais de l’URD afin de préserver la sécurité, les possibilités de surveillance et
+```
+
+### ores-gas-connection-regulation-2014 p-8a744600f7d05cd998042faa (context by lk-ae5b90a3-8dde-4fcd-b23b-16412aac8474)
+
+```text
+d’entretien aisé du raccordement, le fonctionnement correct des appareils et accessoires du
+raccordement et le relevé aisé des dispositifs de comptage.
+Le renouvellement de l’ensemble des équipements de raccordement en raison de modifications des
+installations de l'URD ou du propriétaire de l’immeuble est à charge de ces derniers.
+Les frais qui résultent de ces modifications, y compris le cas échéant ceux relatifs au renouvellement
+de l’ensemble des équipements, sont à charge de l’URD ou du propriétaire de l'immeuble.
+IV.j. Inspections et essais
+L’URD qui souhaite procéder à des essais sur ses installations ou faire procéder par le GRD à des
+essais sur le dispositif de comptage faisant partie de son raccordement doit obtenir l’accord préalable
+et écrit du GRD si ces essais peuvent vraisemblablement avoir une incidence non négligeable sur le
+réseau, sur le raccordement ou sur les installations d’un autre URD.
+Toute demande émanant d’un URD qui vise à procéder à des essais sur ses propres installations doit
+être motivée et mentionner les données techniques relatives aux essais demandés, leur nature, la
+procédure envisagée, la planification et les installations sur lesquelles les essais devront être
+effectués.
+Toute demande émanant d’un URD qui vise à faire procéder par le GRD à des essais sur des
+installations du raccordement doit être motivée et mentionner les données techniques relatives aux
+essais demandés ainsi que les installations sur lesquelles les essais devraient être effectués.
+Dès réception d’une telle demande, le GRD apprécie, sur la base des données qu’elle contient, son
+opportunité. Il autorise, le cas échéant, les essais demandés et approuve la procédure (e.a. quant à
+```
+
+### ores-gas-connection-regulation-2014 p-13cc891a98fd29f5359b73ee (context by lk-df80d045-18eb-4208-b816-cbbd10fe8a13)
+
+```text
+L’URD ou le propriétaire du bien concerné et/ou le détenteur de droits réels a l’obligation de prendre
+toutes les précautions nécessaires et utiles pour éviter tout dommage au raccordement en domaine
+privé et assume seul la responsabilité des accidents ou dommages pouvant survenir en raison de l’
+existence ou de l’usage des dites installations, qu’elles soient ou non en service. L’URD se porte fort
+pour le propriétaire du bien concerné et/ou le détenteur de droits réels.
+L’URD informera ainsi le propriétaire du bien concerné et/ou le détenteur de droits réels de l’existence
+et/ou du tracé d’un nouveau raccordement. Si nécessaire, il les mettra immédiatement en demeure
+de prendre les précautions nécessaires pour éviter tout dommage. L’URD veille au bon état du
+dispositif de comptage sous sa garde et à ce que celui-ci ne puisse être soumis à des influences
+extérieures pouvant provoquer des dégradations du matériel ou des altérations des mesures.
+L’URD ne peut, en aucune façon, modifier la position du dispositif de comptage de sa propre initiative.
+L’URD ou le propriétaire de l'immeuble a également la garde des scellés placés par le GRD sur le
+dispositif de comptage ou tout équipement de raccordement en général.
+Sans préjudice des dispositions régionales en matière d’indemnisation, les frais et les coûts d’une
+mise hors service, d’une remise en service ou de l’enlèvement d’un raccordement - à la demande
+écrite du propriétaire du bien concerné (si aucun URD n’en fait usage) ou après notification par le
+GRD au propriétaire (si l’URD n’en fait plus usage depuis plus d’un an) - sont à charge de l’URD ou
+du propriétaire selon les cas. Les coûts de remise en état initial des locaux, des voies d’accès et des
+terrains situés dans la propriété de l’URD (ou du propriétaire de l’immeuble) sont à charge du
+propriétaire ou de l’URD
+```
+
+### ores-gas-connection-regulation-2014 p-388df628274d6eee5a393b92 (cited by lk-df80d045-18eb-4208-b816-cbbd10fe8a13)
+
+```text
+Le propriétaire de l’immeuble ou l’URD assume seul la responsabilité des accidents ou dommages
+pouvant survenir en raison de l’existence ou de l’usage des installations intérieures du raccordement
+qui sont leur propriété (ou, dans le cas de l’URD qui n’est pas propriétaire de l’immeuble, des
+installations dont il a la jouissance en accord avec le propriétaire).
+Le GRD est seul habilité à réaliser l’entretien de la partie du raccordement qui est sa propriété. Seul
+le GRD ou un entrepreneur mandaté par ce dernier, peut placer, modifier, renforcer, déplacer ou
+enlever la partie du raccordement et des équipements qui sont sa propriété. Pour ce faire, le GRD
+agira conformément aux dispositions légales ou règlementaires en vigueur et conformément aux
+prescriptions qui lui sont propres.
+En ce qui concerne l’ouvrage de raccordement et des câbles et conduites éventuels sis sur son
+terrain et leur tracé, l’URD ou le propriétaire du fonds est tenu d’assurer le maintien utile des
+installations concernées et veille à ne pas poser ou ne pas autoriser d’acte susceptible
+d’endommager l’ouvrage de raccordement ou / d’en rendre l’accès techniquement ou
+économiquement sensiblement plus difficile.
+IV.c. Remplacement ou adaptation des installations de raccordement
+Le GRD assure le remplacement des ouvrages de raccordement qui sont sa propriété si tel
+remplacement est nécessaire pour l’exécution de ses obligations en matière d’entretien et de
+réparation de ces installations ainsi que ses obligations de service public et de métrologie.
+L’URD adaptera les installations à ses frais en vue de les rendre conformes aux prescriptions décrites
+à l’article. III.C.1.ci-dessus. A défaut pour l’URD de procéder aux adaptations requises endéans les
+```
+
+### ores-gas-connection-regulation-2014 p-949e43d6201a99e054e98adb (cited by lk-df80d045-18eb-4208-b816-cbbd10fe8a13)
+
+```text
+deux mois qui suivent sa prise de connaissance de la situation, le GRD peut, dans les quatorze (14)
+jours ouvrables qui suivent l’envoi d’une mise en demeure par voie recommandée, mettre le
+raccordement hors service. Cette mise hors service peut être accomplie immédiatement, sans délai
+préalable, lorsque la situation présente un danger pour les personnes ou les biens ou lorsque cette
+situation entraîne des perturbations au réseau de distribution.
+Le renouvellement de l’ensemble des équipements de raccordement rendu nécessaire en raison de
+modification des installations de l'URD ou du propriétaire de l’immeuble est à charge de ces derniers.
+Le renouvellement de l’ensemble des équipements de raccordement d’un URD non-résidentiel rendu
+nécessaire en raison de la vétusté de ces installations est à charge du GRD, sauf dommages causés
+par l’URD, demande d’augmentation de capacité ou modification des installations de l’URD.
+IV.d. Manœuvres
+Seul le GRD est autorisé à effectuer des interventions et/ou manœuvres sur l’ouvrage de
+raccordement.
+Les manœuvres de connexion au réseau et d’exploitation des appareils constitutifs du raccordement
+relèvent de la compétence exclusive du GRD. Les vannes extérieures éventuelles ne peuvent être
+manœuvrées que par le GRD.
+Le coût des interventions d’exploitation normales réalisées sur le réseau à l'initiative du GRD n'est
+pas facturé directement à l’URD mais fait partie du tarif d’utilisation du réseau.
+Par contre les manœuvres réalisées par le GRD à la demande de l’URD ou à la suite d’un incident
+dont l’origine se trouve dans les installations de celui-ci sont à charge de ce dernier.
+```
+
+### ores-gas-connection-regulation-2014 p-a32d53d3926363ec8b9cebb5 (cited by lk-df80d045-18eb-4208-b816-cbbd10fe8a13)
+
+```text
+L’URD ou la personne déléguée à cette fin par lui, peut en respectant toutes les mesures de
+précaution requises relatives à la sécurité, actionner la vanne, située dans le dispositif de comptage
+en aval du compteur à l’exception cependant du cas où des scellés ont été posés ou en cas de
+contre-indication émanant du GRD.
+IV.e. Travaux aux installations en exploitation
+Pendant l’exploitation des installations (à savoir le réseau et les installations des utilisateurs du
+réseau) et durant l’exécution de travaux sur les installations ou à proximité de celles-ci, le GRD et
+l’URD respecteront les dispositions légales et réglementaires en matière de protection des personnes
+et des biens.
+Le GRD qui effectue, fait effectuer ou assiste à des essais ou à des travaux sur ou dans les environs
+des installations d’un URD, se conformera aux prescriptions de sécurité éventuelles de cet URD
+applicables aux personnes et aux biens.
+Avant l’exécution de travaux ou avant l’accomplissement d’essais sur ses installations, l’URD est tenu
+de communiquer ses prescriptions de sécurité éventuellement applicables aux personnes et aux
+biens, aux préposés du GRD qui effectuent ou assistent auxdits travaux ou essais. A défaut pour
+l’URD de communiquer lesdites prescriptions en temps utile, le GRD utilisera ses propres
+prescriptions de sécurité applicables aux personnes et aux biens.
+Sans préjudice des dispositions légales et/ou règlementaires en la matière, lorsque des travaux à
+exécuter à proximité du raccordement par ou pour le compte de l’URD ou du propriétaire de
+l’immeuble, risquent d’endommager ou d’influencer le raccordement ou d’autres parties du réseau de
+```
+
+### ores-gas-connection-regulation-2014 p-cdeeb8fae935f7906e796052 (cited by lk-df80d045-18eb-4208-b816-cbbd10fe8a13)
+
+```text
+distribution l’URD ou le propriétaire de l’immeuble doit se concerter au préalable avec le GRD.
+L’URD (ou le propriétaire de l’immeuble) est tenu d’informer les tiers de l’existence des installations
+de raccordement ou du réseau que ce soit à l’occasion de travaux ou d’une modification des droits
+réels sur l’immeuble comme par exemple une cession immobilière.
+IV.f. Dommages aux installations de raccordement
+L’URD ou le GRD, assume pour la partie d’installation qui les concerne respectivement la
+responsabilité des accidents ou dommages pouvant survenir en raison de l’existence ou de l’usage
+de l’installation qui est sa propriété ou dont il a la garde jusqu’à la limite de propriété sans préjudice
+des actions et constatations auxquelles le GRD est légalement tenu.
+L’URD ou le cas échéant le propriétaire de l’immeuble concerné, gardien du raccordement, veille
+jusqu’à la limite de propriété foncière au bon fonctionnement et au bon état des installations sous sa
+garde, en ce compris la partie du raccordement qui est sous sa garde ou sur laquelle il dispose d’un
+droit de jouissance en accord avec le propriétaire de l’immeuble ou qui est sa propriété, sans
+préjudice des actions et constatations auxquelles le GRD est légalement tenu.
+En particulier, l’’URD ou le cas échéant le propriétaire de l’immeuble concerné s’interdit tout
+déplacement/modification de position des équipements du GRD, qu’il s’agisse du raccordement ou du
+dispositif de comptage.
+L’URD ou le cas échéant le propriétaire de l’immeuble concerné a l’obligation de prendre toutes les
+précautions nécessaires et utiles pour éviter tout dommage au raccordement. Le cas échéant, en
+particulier en vue de la démolition de l’immeuble, il demandera préalablement au GRD l’enlèvement
+```
+
+### klip-gigabit-decree-2026 p-c4110a3878ad382d57dbd65b (context by lk-f4329111-8e63-4892-b9fe-26cd7cb1cd40)
+
+```text
+In hoofdstuk 10 van hetzelfde decreet wordt vóór artikel 16 een opschrift ingevoegd, dat luidt als volgt:
+“Afdeling 1. Administratieve sancties”.
+```
+
+### eu-gigabit-infrastructure-act-2024-1309 p-024aa56d348552ac9fabeb30 (context by lk-f4329111-8e63-4892-b9fe-26cd7cb1cd40)
+
+```text
+Artikel 4
+Transparantie over fysieke infrastructuur
+1. Om overeenkomstig artikel 3 om toegang tot fysieke infrastructuur te kunnen verzoeken, heeft een exploitant het recht om op verzoek via een centraal informatiepunt elektronisch toegang te krijgen tot de volgende minimuminformatie over bestaande fysieke infrastructuur:
+a) | gegeorefereerde locatie en route;
+b) | type en huidig gebruik van de infrastructuur;
+c) | een contactpunt.
+Dergelijke minimuminformatie is toegankelijk , onder evenredige, niet-discriminerende en transparante voorwaarden en in ieder geval uiterlijk tien werkdagen na de datum van indiening van het verzoek om toegang tot informatie. In naar behoren gemotiveerde gevallen kan die termijn één keer worden verlengd met vijf werkdagen. Exploitanten die om toegang verzoeken, worden via een centraal informatiepunt in kennis gesteld van iedere verlenging van de termijn.
+Elke exploitant die op grond van dit artikel om toegang tot informatie verzoekt, specificeert in welk geografisch gebied hij voornemens is elementen van VHC-netwerken of bijbehorende faciliteiten uit te rollen.
+De toegang tot de minimuminformatie kan worden beperkt of geweigerd op voorwaarde dat dat noodzakelijk is met het oog op de veiligheid van bepaalde gebouwen die eigendom zijn of onder zeggenschap staan van overheidsinstanties, de veiligheid en integriteit van de netwerken, de nationale veiligheid, de veiligheid van nationale kritieke infrastructuur, de volksgezondheid of de openbare veiligheid, of om redenen van vertrouwelijkheid of handels- en bedrijfsgeheimen.
+2. Bovenop de in lid 1, eerste alinea, bedoelde minimuminformatie kunnen de lidstaten informatie over bestaande fysieke infrastructuur vragen, zoals informatie over het bezettingsniveau van de fysieke infrastructuur.
+3. Netwerkexploitanten en overheidsinstanties stellen ten minste de in lid 1 bedoelde minimuminformatie en, indien van toepassing, de in lid 2 bedoelde bijkomende informatie beschikbaar via een centraal informatiepunt en in elektronisch formaat, en elke actualisering van die informatie stellen zij onmiddellijk beschikbaar. Indien netwerkexploitanten of overheidsinstanties niet voldoen aan dit lid, kunnen de bevoegde autoriteiten verzoeken dat de ontbrekende in lid 1 bedoelde informatie binnen tien werkdagen na de datum van ontvangst van een dergelijk verzoek, in elektronische vorm beschikbaar wordt gesteld via een centraal informatiepunt, onverminderd de mogelijkheid voor de lidstaten om sancties op te leggen aan netwerkexploitanten en overheidsinstanties die eigenaar zijn van of zeggenschap hebben over fysieke infrastructuur wegens niet-naleving van die verplichting.
+4. Gedurende een zo kort mogelijke overgangsperiode van ten hoogste twaalf maanden kunnen de lidstaten gemeenten met minder dan 3 500 inwoners vrijstellen van de in lid 3 bedoelde verplichting. De lidstaten stellen een stappenplan op met termijnen voor het beschikbaar stellen van de in lid 1 bedoelde minimuminformatie via een centraal informatiepunt in elektronisch formaat. Die vrijstellingen en de stappenplannen worden via een centraal informatiepunt bekendgemaakt. Tijdens die overgangsperiode zorgen die gemeenten ervoor dat de beschikbare informatie toegankelijk is voor exploitanten.
+5. Netwerkexploitanten en overheidsinstanties voldoen op specifiek schriftelijk verzoek van een exploitant aan redelijke verzoeken om specifieke elementen van hun fysieke infrastructuur ter plaatse te inspecteren. In dergelijke verzoeken worden de betrokken elementen van de fysieke infrastructuur met het oog op de uitrol van elementen van VHC-netwerken of bijbehorende faciliteiten gespecificeerd. Verzoeken om inspecties ter plaatse van de gespecificeerde elementen van de fysieke infrastructuur worden onder evenredige, niet-discriminerende en transparante voorwaarden ingewilligd binnen één maand na de datum van ontvangst van het verzoek, met inachtneming van de in lid 1, vierde alinea, vastgestelde beperkingen. De lidstaten kunnen gedetailleerde voorschriften vaststellen met betrekking tot de administratieve aspecten van de verzoeken.
+6. De lidstaten kunnen, op basis van naar behoren gerechtvaardigde en evenredige redenen, bepalen welke nationale kritieke infrastructuur zoals gedefinieerd in het nationale recht, of welke delen daarvan, niet onderworpen is (zijn) aan de verplichtingen van de leden 1, 3 en 5.
+7. De leden 1, 3 en 5 zijn niet van toepassing indien:
+a) | de fysieke infrastructuur in technisch opzicht niet geschikt is voor de uitrol van VHC-netwerken of bijbehorende faciliteiten;
+b) | de verplichting tot het verstrekken van informatie over bepaalde bestaande soorten fysieke infrastructuur op grond van lid 1, eerste alinea, onevenredig zou zijn op basis van een door de lidstaten uitgevoerde kosten-batenanalyse en van overleg met belanghebbenden, of
+c) | de fysieke infrastructuur niet onder de toegangsverplichtingen overeenkomstig artikel 3, lid 10, valt.
+De rechtvaardiging, criteria en voorwaarden voor de toepassing van dergelijke uitzonderingen worden via een centraal informatiepunt bekendgemaakt en aan de Commissie meegedeeld.
+8. Exploitanten die op grond van dit artikel toegang tot informatie krijgen, nemen passende maatregelen om ervoor te zorgen dat de vertrouwelijkheid en handels- en bedrijfsgeheimen worden gewaarborgd. Daartoe houden zij de informatie vertrouwelijk en gebruiken zij die uitsluitend voor de uitrol van hun netwerken.
+```
+
+### eu-gigabit-infrastructure-act-2024-1309 p-3b09cc7daff7fd3d0fc3eb3c (cited by lk-f4329111-8e63-4892-b9fe-26cd7cb1cd40; excerpt; retrieve the complete passage with source.passages)
+
+```text
+[... 2877 characters before]
+diend door een onderneming die openbare elektronischecommunicatienetwerken aanbiedt of gemachtigd is die aan te bieden, en dat is gericht aan een onderneming die openbare elektronischecommunicatienetwerken aanbiedt of gemachtigd is die aan te bieden, kan als onredelijk worden beschouwd indien aan de twee volgende voorwaarden is voldaan:
+a) | het verzoek heeft betrekking op een gebied dat het voorwerp is geweest van een van de volgende zaken: i) | een prognose van het bereik van breedbandnetwerken, met inbegrip van VHC-netwerken op grond van artikel 22, lid 1, van Richtlijn (EU) 2018/1972; ii) | een uitnodiging om het voornemen kenbaar te maken om VHC-netwerken uit te rollen op grond van artikel 22, lid 3, van Richtlijn (EU) 2018/1972; iii) | een openbare raadpleging bij de toepassing van staatssteunregels van de Unie;
+b) | de verzoekende onderneming heeft geen blijk gegeven van haar voornemen om in het onder punt a) bedoelde gebied VHC-netwerken uit te rollen in een van de recentste van de in dat punt genoemde procedures voor de periode waarin het verzoek om coördinatie is ingediend.
+Indien een verzoek om coördinatie op grond van de eerste alinea als onredelijk wordt beschouwd, rolt de onderneming die openbare elektronischecommunicatienetwerken aanbiedt of gemachtigd is die aan te bieden en die de coördinatie van civiele werken weigert, fysieke infrastructuur uit met voldoende capaciteit om aan mogelijke toekomstige redelijke behoeften voor toegang door derden te voldoen.
+5. De lidstaten kunnen, op basis van naar behoren gerechtvaardigde en evenredige redenen, bepalen welke soorten civiele werken worden geacht van beperkte omvang te zijn, bijvoorbeeld in termen van waarde, grootte of duur, of verband houden met nationale kritieke infrastructuur, en kunnen worden vrijgesteld van de verplichting om civiele werken te coördineren op grond van lid 2. De rechtvaardiging, criteria en voorwaarden voor de toepassing van uitzonderingen voor dergelijke soorten civiele werken worden bekendgemaakt via een centraal informatiepunt.
+De lidstaten kunnen besluiten dat overheidsinstanties die eigenaar zijn van of zeggenschap hebben over fysieke infrastructuur en netwerkexploitanten de leden 2 en 4 niet mogen toepassen op soorten civiele werken die verband houden met nationale kritieke infrastructuur of om redenen van nationale veiligheid die op grond van de eerste alinea van dit lid door de lidstaten zijn vastgesteld.
+Overheidsinstanties die eigenaar zijn van of zeggenschap hebben over fysieke infrastructuur en netwerkexploitanten kunnen besluiten de leden 2 en 4 niet toe te passen op soorten werken waarvan de lidstaten op grond van de eerste alinea van dit lid hebben vastgesteld dat de omvang beperkt is.
+6. Uiterlijk op 12 november 2025 verstrekt Berec, na raadpleging van de belanghebbenden, de nationale instanties voor geschillenbeslechting en andere bevoegde organen of agentschappen van de Unie in de relevante sectoren, naargelang het geval, en rekening houdend met beproefde beginselen en de specifieke situatie van elke lidstaat, in nauwe samenwerking met de Commissie, richtsnoeren voor de toepassing van dit artikel, met name met betrekking tot:
+a) | de verdeling van de kosten in verband met de coördinatie van civiele werken zoals bedoeld in lid 1;
+b) | de criteria waaraan de organen voor geschillenbeslechting zich moeten houden bi
+[... 296 characters after]
+```
+
+### eu-gigabit-infrastructure-act-2024-1309 p-a71f8e2f43e79d90d83ed923 (context by lk-f4329111-8e63-4892-b9fe-26cd7cb1cd40)
+
+```text
+Artikel 6
+Transparantie over geplande civiele werken
+1. Met het oog op onderhandelingen over overeenkomsten met betrekking tot de coördinatie van civiele werken zoals bedoeld in artikel 5, stelt elke netwerkexploitant en elke overheidsinstantie die eigenaar is van of zeggenschap heeft over fysieke infrastructuur via een centraal informatiepunt de volgende minimuminformatie in elektronische vorm beschikbaar:
+a) | de gegeorefereerde locatie en het type werken;
+b) | de elementen van de betrokken fysieke infrastructuur;
+c) | de datum waarop de werken naar verwachting zullen aanvangen en de duur ervan;
+d) | de geraamde datum voor de indiening van het definitieve project bij de bevoegde autoriteiten met het oog op het verkrijgen van vergunningen, indien van toepassing;
+e) | een contactpunt.
+De netwerkexploitant en de overheidsinstantie die eigenaar is van of zeggenschap heeft over fysieke infrastructuur zorgen ervoor dat de in de eerste alinea bedoelde informatie voor geplande civiele werken in verband met zijn fysieke infrastructuur correct en actueel is en onmiddellijk beschikbaar wordt gesteld via een centraal informatiepunt, zodra de netwerkexploitant over de informatie beschikt voor zijn geplande civiele werkzaamheden in de komende zes maanden en, in ieder geval en indien een vergunning wordt beoogd, uiterlijk twee maanden voordat de vergunningsaanvraag voor het eerst bij de bevoegde autoriteiten wordt ingediend.
+Exploitanten hebben het recht om op gemotiveerd verzoek via een centraal informatiepunt toegang te krijgen tot de in de eerste alinea bedoelde minimuminformatie in elektronische vorm. In het verzoek om toegang tot informatie wordt vermeld in welk gebied de verzoekende exploitant voornemens is elementen van VHC-netwerken of bijbehorende faciliteiten uit te rollen. Binnen tien werkdagen na de datum van ontvangst van het verzoek om toegang tot informatie wordt de gevraagde informatie onder evenredige, niet-discriminerende en transparante voorwaarden beschikbaar gesteld. In naar behoren gemotiveerde gevallen kan die termijn één keer worden verlengd met vijf werkdagen. De toegang tot de minimuminformatie mag alleen worden beperkt of geweigerd indien dat noodzakelijk is met het oog op de veiligheid en integriteit van de netwerken, de nationale veiligheid, de veiligheid van kritieke infrastructuur, de volksgezondheid of de openbare veiligheid, of om redenen van vertrouwelijkheid of handels- en bedrijfsgeheimen.
+2. De lidstaten kunnen, op basis van naar behoren gerechtvaardigde en evenredige redenen, bepalen welke soorten civiele werken worden geacht van beperkte omvang te zijn, bijvoorbeeld in termen van waarde, grootte of duur, of verband houden met nationale kritieke infrastructuur, en welke noodsituaties of redenen van nationale veiligheid rechtvaardigen dat de verplichting om de minimuminformatie beschikbaar te stellen niet van toepassing is op grond van lid 1. De rechtvaardiging, criteria en voorwaarden voor de toepassing van uitzonderingen voor dergelijke soorten civiele werken worden bekendgemaakt via een centraal informatiepunt.
+De lidstaten kunnen besluiten dat overheidsinstanties die eigenaar zijn van of zeggenschap hebben over fysieke infrastructuur en netwerkexploitanten lid 1 niet mogen toepassen op soorten civiele werken die verband houden met nationale kritieke infrastructuur of om redenen van nationale veiligheid die op grond van de eerste alinea van dit lid door de lidstaten zijn vastgesteld.
+Overheidsinstanties die eigenaar zijn van of zeggenschap hebben over fysieke infrastructuur en netwerkexploitanten kunnen besluiten lid 1 niet toe te passen op informatie over soorten civiele werken die beperkt zijn in omvang en om de door de lidstaten op grond van de eerste alinea van dit lid vastgestelde noodredenen.
+```
+

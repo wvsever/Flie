@@ -1,0 +1,1503 @@
+# Shared legal context (navigation view)
+
+Read every proposition section and each referenced shared excerpt. Only exactly identical rendered quotations from the same source and passage IDs are shared. Original context files remain canonical; their line numbers are one-based. Excerpts and omissions are not proof of completeness. Retrieve full authoritative passages before deciding or attesting.
+
+---
+
+Canonical context: context/lk-4ce4b13b-258d-473d-897c-538d9ee7bb28.md
+
+# Legal context: lk-4ce4b13b-258d-473d-897c-538d9ee7bb28
+
+Mechanical reading list, not a legal conclusion. Read every part before writing a proposition. A part that is not listed may still exist: an empty section does not prove that no exception, amendment or derogation exists. Quote only from the original versions, and record what you could not read in limitations. Retrieve full passages with source.passages; use source.context or source.search for additional scope, exceptions, amendments and cross-references. Budget omissions are reading locators, not permission to skip material evidence. Annex rubric navigation may split a canonical passage across multiple locators; retrieve the unchanged original passage ID before quoting.
+
+## Target articles (whole article or marked excerpt)
+
+### flemish-energy-decree-2009 · Art. 8.2.2 · LEGISLATION
+
+Why: assigned passage, whole article. Passages: p-0646adc542ed9ee05ad71865, p-a24546719eb4616f617c6803, p-2b29d20d97477736145639b0. Existing records: lk-4ce4b13b-258d-473d-897c-538d9ee7bb28 (reference); lk-8f8b239e-6380-4b51-bd41-073244630f61 (reference).
+
+Shared excerpt S1 (canonical context/lk-4ce4b13b-258d-473d-897c-538d9ee7bb28.md:11):
+
+> §1. De Vlaamse Regering kan leningen verstrekken ter ondersteuning van investeringen in het kader van de bevordering van het rationeel energieverbruik of de woningkwaliteit, door: 1° via energiehuizen leningen aan eigenaars of aan eindafnemers te verstrekken voor de financiering van investeringen in privéwoningen die dienen als hoofdverblijfplaats, of voor de financiering van investeringen aan de gemene delen van het gebouw waartoe een privéwoning waarvan ze eigenaar zijn, behoort; 2° het rechtstreeks verstrekken van deze leningen aan eindafnemers. De Vlaamse Regering kan de modaliteiten voor de leningen bepalen evenals de procedure voor aanvraag en toekenning. De Vlaamse Regering kan voorwaarden koppelen aan het verkrijgen van een lening, zoals de opmaak van een energieprestatiecertificaat, het behalen van een minimaal energieprestatieniveau of het voldoen aan de elementaire veiligheids-, gezondheids- en woonkwaliteitsvereisten, vastgesteld met toepassing van artikel 3.1 van de Vlaamse Codex Wonen van 2021. De Vlaamse Regering kan bij het verstrekken van de leningen, vermeld in het eerste lid, gebruikmaken van de diensten van het PMV/z-Leningen. § 2. De Vlaamse Regering bepaalt de minimale voorwaarden waaraan de energiehuizen, vermeld in § 1, eerste lid, 1°, dienen te voldoen. Tussen het Vlaamse Gewest en elke energiehuis wordt een samenwerkingsovereenkomst gesloten. De Vlaamse Regering kan een tegemoetkoming geven in de personeels- en werkingskosten van de energiehuizen. § 3. ...
+
+## Other instruments: articles the target cites
+
+None found mechanically.
+
+## Same instrument: articles that refer to the target
+
+### flemish-energy-decree-2009 · Art. 8.6.1 · LEGISLATION
+
+Why: refers to art. 8.2.2 of this instrument. Passages: p-e5fa294fb752a19c9bdc6cb0.
+
+> De Vlaamse Regering kan op voorstel van de Vlaamse minister, bevoegd voor de energie, schulden die door een energiehuis ten aanzien van het Vlaamse Gewest in het kader van de uitvoering van artikel 8.2.2, artikel 8.3.1/1 of artikel van dit decreet werden gemaakt geheel of gedeeltelijk kwijtschelden. De Vlaamse Regering bepaalt de nadere regels met betrekking tot de modaliteiten en de voorwaarden waaronder deze kwijtschelding kan geschieden.
+
+### flemish-energy-decree-2009 · Art. 9.1.1 · LEGISLATION
+
+Why: refers to art. 8.2.2 of this instrument. Passages: p-d9c3f983b90c968cc3232d7d.
+
+> De Vlaamse Regering kan aan de energiehuizen de volgende taken opdragen: 1° het als kredietbemiddelaar of kredietgever verstrekken van de leningen, vermeld in de artikelen 8.2.2, 8.3.1/1 en 8.4.2 of in artikel 5.71/1 van de Vlaamse Codex Wonen van 2021; 2° het verlenen van advies over en het voeren van sensibiliserings- en communicatieacties over rationeel energiegebruik, rationeel energiebeheer, hernieuwbare energietechnologieën of de woningkwaliteit; 3° het bevorderen van de woningkwaliteit en het bevorderen van het gebruik van energiezuinige producten, technieken, systemen of hernieuwbare energietechnologieën, inclusief de begeleiding bij de uitvoering van werken en diensten bij huishoudelijke afnemers daaromtrent; 4° het verlenen van informatie aan huishoudelijke afnemers over de werking van de energiemarkt; 5° het optreden als uniek loket voor door de Vlaamse Regering door of krachtens dit decreet vastgestelde taken en opdrachten.
+
+### flemish-energy-decree-2009 · Art. 9.1.4 · LEGISLATION
+
+Why: refers to art. 8.2.2 of this instrument. Passages: p-63acf5654125526d28906da7, p-e68f5dee88768b24f2583436, p-8f33e9edb49017a8d2c32ce2, p-9cf48cdf4d190e5c6b76ea97, p-9fb54e94cb792bff29921f22. Existing records: lk-02b5a13e-f524-4f4e-a43a-522b45d09969 (reference); lk-b17a0795-2dba-4595-82a5-ab35f77c115c (deadline); lk-cec8c0bc-54ca-44aa-a7f3-066bf656f103 (obligation).
+
+> … 9, lid 2, g), van de algemene verordening gegevensbescherming. De gegevens over een handicap worden opgevraagd en verwerkt om het aantal personen ten laste te bepalen. Alleen het statuut van de persoon kan worden opgevraagd en verwerkt. Voor de verwerking van persoonsgegevens in het kader van de toekenning van een lening zijn de energiehuizen de verwerkingsverantwoordelijke, vermeld in artikel 4, 7), van de algemene verordening gegevensbescherming. De Vlaamse Regering bepaalt voor de verwerking van persoonsgegevens een bewaartermijn. De voormelde termijn is niet langer dan noodzakelijk is voor de toepassing van de regels die bij of krachtens dit artikel en artikel 8.2.2 zijn vastgesteld, of voor de toepassing van artikel 13.4.13, en is niet langer dan dertig jaar. §2. In het kader van de uitvoering van hun taak, vermeld in artikel 9.1.1, 1°, bezorgen de energiehuizen de volgende categorieën van persoonsgegevens aan het VEKA: 1° de identificatiegegevens van de kredietnemers; 2° de identificatiegegevens en het type van het gebouw of de gebouweenheid; 3° de voorwaarden en kenmerken van de energielening; 4° de energiegegevens van het gebouw; 5° het certificaatnummer van het energieprestatiecertificaat; 6° de datum van de authentieke akte van verwerving, de datum van de aangifte van nalatenschap of, bij gebrek daaraan, de datum van het aanslagbiljet van de erfbelasting dat de Vlaamse Belastingdienst heeft opgemaakt. De Vlaamse Regering bepaalt voor welk type lening die persoonsgegevens aan het VEKA moeten worden bezorgd. Voor de verwerking van persoonsgegevens in het kader van het beheer van leningen is het VEKA de verwerkingsverantwoordelijke, vermeld in artikel 4, 7), van de algemene verordening gegevensbescherming. De Vlaamse Regering kan nadere voorwaarden en modaliteiten bepalen voor de gegevensuitwisseling tussen de energiehuizen en het VEKA. §3. In het kader van de uitvoering van hun taak, vermeld in artikel 9.1.1, 1°, of om Wonen in Vlaanderen de mogelijkheid te…
+
+### flemish-energy-decree-2009 · Art. 13.4.13 · LEGISLATION
+
+Why: refers to art. 8.2.2 of this instrument. Passages: p-f95961eaf57a25587615715b, p-1ebc76bae98def117f7d8528, p-91a1be32dfa5f7f9a0dae225, p-be0799a5331a483ce36c171e, p-7bf5e41a21aa9ced25a573f7, p-c33359fc8e1b5d48c0686b1e, p-3697a1e0154b824ae878e05b. Existing records: lk-0b7217f0-81d4-4656-8ca6-4361c905c44c (deadline); lk-11d1d0ba-5602-446b-80f3-815fce998bd2 (financial).
+
+> § 1. Als het VEKA vaststelt dat niet aan de verplichtingen, vastgesteld door of krachtens artikel 8.2.2, § 1, derde lid, of artikel 8.2.3, § 2, is voldaan, maant het VEKA de kredietnemer aan om binnen een gestelde termijn de betreffende verplichtingen na te leven. Als de kredietnemer bij het verstrijken van de termijn, vermeld in het eerste lid, in gebreke blijft, legt het VEKA de kredietnemer een administratieve geldboete op van: 1° 300 euro voor een leningsbedrag tot en met 15.000 euro; 2° 600 euro voor een leningsbedrag van 15.001 tot en met 30.000 euro; 3° 900 euro voor een leningsbedrag van 30.001 euro tot en met 45.000 euro; 4° 1200 euro voor een leningsbedrag vanaf 45.001 euro. § 2. De betrokkene wordt van de beslissing tot het opleggen van de administratieve geldboete in kennis gesteld met een aangetekende brief. De met redenen omklede kennisgeving vermeldt het bedrag van de administratieve geldboete, de bepalingen die van belang zijn en de beroepsmogelijkheid. § 3. De administratieve geldboete moet worden betaald binnen zestig dagen na de kennisgeving van de definitieve beslissing. Het VEKA kan uitstel van betaling verlenen voor een door haar bepaalde termijn. § 4. De vordering tot betaling van de administratieve geldboete verjaart na verloop van vijf jaar, te rekenen vanaf de dag waarop ze is ontstaan. De verjaring wordt gestuit op de wijze en onder de voorwaarden, die bepaald zijn in artikel 2244 en volgende van het Burgerlijk Wetboek. § 5. Bij gebrek aan voldoening van de administratieve geldboete en toebehoren wordt een dwangbevel uitgevaardigd door de ambtenaar die belast is met de invordering. Dat dwangbevel wordt geviseerd en uitvoerbaar verklaard door de ambtenaar die daartoe is aangewezen door de Vlaamse Regering. § 6. Het dwangbevel wordt betekend bij gerechtsdeurwaardersexploot of met een aangetekende brief. § 7. Op het dwangbevel zijn de bepalingen van deel V van het Gerechtelijk Wetboek houdende bewarend beslag en middelen tot tenuitvoerlegging…
+
+## Other archived texts that cite the target article
+
+### flemish-energy-climate-amending-decree-2026-05-29 · unlabelled passage · LEGISLATION
+
+Why: cites art. 8.2.2 of this instrument. Passages: p-51f198dffcf852c6d484b71d.
+
+> …MEI 2026. - Besluit van de Vlaamse Regering tot wijziging van diverse bepalingen inzake energie en klimaat Rechtsgronden Dit besluit is gebaseerd op: - de bijzondere wet van 8 augustus 1980 tot hervorming der instellingen, artikel 20, gewijzigd bij de bijzondere wet van 16 juli 1993; - de wet van 28 december 1964 betreffende de bestrijding van de luchtverontreiniging, artikel 1; - het decreet van 5 april 1995 houdende algemene bepalingen inzake milieubeleid, artikel 8.2.1, § 2, ingevoegd bij het decreet van 14 februari 2014 en artikel 8.2.2, 5�, ingevoegd bij het decreet van 14 februari 2014; - het Energiedecreet van 8 mei 2009, artikel 4.1.17/5, § 3, tweede lid ingevoegd bij het decreet van 2 april 2021 en gewijzigd bij het decreet van 19 april 2024, artikel 4.1.22, eerste lid, 4� en tweede lid, gewijzigd bij de decreten van 8 juli 2011 en 19 april 2024, artikel 4.1.22/2, ingevoegd bij het decreet van 8 juli 2011, vervangen bij het decreet van 26 april 2019 en gewijzigd bij de decreten van 7 mei 2021 en 4 juni 2021, artikel 4.1.22/5, derde lid ingevoegd bij het decreet van 26 april 2019, artikel 4.3.2, 2� en 4�, artikel 7.5.1, eerste lid, het laatst gewijzigd bij het decreet van 19 april 2024, artikel 8.2.1, artikel 8.3.1, artikel 8.4.1, gewijzigd bij het decreet van 20 december 2013 artikel 8.7.1, eerste lid, gewijzigd bij het decreet van 4 juni 2021, artikel 8.8.1, ingevoegd bij het decreet van 23 december 2022 en gewijzigd bij het decreet van 10 november 2023, artikel 9.1.2, eerste lid, ingevoegd bij het decreet van 16 november 2018 en gewijzigd bij de decreten van 2 ap…
+
+## Other archived versions or copies of this instrument
+
+None found mechanically.
+
+## Same instrument: articles the target cites
+
+None found mechanically.
+
+## Scope and definition articles
+
+### flemish-energy-decree-2009 · Art. 4.8.1 · LEGISLATION
+
+Why: scope or definitions of the instrument. Passages: p-753278911c6922403e5d5178, p-6b4a0b462b3d6308d8ae2a28.
+
+Shared excerpt S3 (canonical context/lk-4ce4b13b-258d-473d-897c-538d9ee7bb28.md:65):
+
+> § 1. In dit artikel wordt verstaan onder zeggenschap: rechten, overeenkomsten of andere middelen die, afzonderlijk of samen, met inachtneming van alle feitelijke of juridische omstandigheden, het mogelijk maken een beslissende invloed uit te oefenen op de activiteiten van een onderneming, namelijk: 1° eigendoms- of gebruiksrechten op alle activa van een onderneming of delen daarvan; 2° rechten of overeenkomsten die een beslissende invloed verschaffen op de samenstelling, het stemgedrag of de besluiten van de organen van een onderneming. Een energiegemeenschap van burgers is een rechtspersoon die gebaseerd is op de open en vrijwillige deelname van zijn vennoten of leden, en die als hoofddoel heeft voordelen op ecologisch, economisch of sociaal gebied te verschaffen voor zijn vennoten, leden of de omgeving waar hij actief is, die geen winstoogmerk heeft of een winstoogmerk dat ondergeschikt is aan het hoofddoel en die de activiteiten kan ontplooien als bedoeld in artikel 4.8.4, § 1. De vennoten of leden, vermeld in het tweede lid, zijn in hun hoedanigheid van afnemer of afnemer van thermische energie elk aangesloten op een elektriciteitsdistributienet, het plaatselijk vervoernet van elektriciteit, een gesloten distributienet van elektriciteit of een warmte- of koudenet. Natuurlijke personen, lokale overheden of kleine ondernemingen die niet betrokken zijn bij grootschalige commerciële activiteiten en voor wie de energiesector niet de belangrijkste economische activiteit vormt, hebben zeggenschap over de activiteiten van de energiegemeenschap van burgers waarvan zij vennoot of lid zijn. § 2. De leden of vennoten van dezelfde energiegemeenschap van burgers sluiten elk een overeenkomst met de energiegemeenschap van burgers over hun rechten en verplichtingen. Als er binnen de energiegemeenschap van burgers aan energiedelen wordt gedaan, bevat de overeenkomst de rechten en verplichtingen van de leden of vennoten voor de verdeelsleutel in het kader van energiedelen die van toepassing is. De Vlaamse Regering kan de minimale inhoud van die overeenkomst bepalen. Elke energiegemeenschap van burgers bepaalt in haar statuten de regels rond zeggenschap van haar leden of vennoten, vermeld in paragraaf 1.
+
+### flemish-energy-decree-2009 · Art. 13.7.2 · LEGISLATION
+
+Why: scope or definitions of the instrument. Passages: p-3873e36b71ece42eec4dea5c.
+
+> Artikel 71, §3, van het kaderdecreet Vlaamse Handhaving van 14 juli 2023 is van toepassing op de krachtens dit decreet opgelegde administratieve geldboetes.
+
+### flemish-energy-decree-2009 · Art. 12.3.1 · LEGISLATION
+
+Why: scope or definitions of the instrument. Passages: p-2bdfbaa841034f5436d26e42, p-ffd5e17fccb6a2d4a2a3e87f, p-94f926abe4b314aba9204deb.
+
+Shared excerpt S13 (canonical context/lk-4ce4b13b-258d-473d-897c-538d9ee7bb28.md:77):
+
+> §0. De bepalingen van dit artikel zijn van toepassing op de openbare besturen die rechtspersoonlijkheid hebben. §1. Elk openbaar bestuur stelt de fysische kenmerken en de energiever-bruiks- en productiegegevens van de gebouwen met een bruikbare vloerop-pervlakte van minstens 250 m2 waarvan ze gebruiker, eigenaar, erfpachter of opstalhouder is publiek beschikbaar als open data die door iedereen vrij gebruikt, hergebruikt en gedeeld kunnen worden. De voormelde gegevens hebben minstens betrekking op kalenderjaar 2021 en later, en worden jaarlijks geactualiseerd tot en met minstens twee kalenderjaren terug in de tijd. De beschikbare gegevens met betrekking tot de productie, injectie, afname, verbruik van elektriciteit en aardgas worden in dat kader door de distributienetbeheerder en de beheerder van het plaatselijk vervoernet van elektriciteit ter beschikking gesteld van het openbaar bestuur. Op vraag van het openbaar bestuur worden door de distributienetbeheerder en de beheerder van het plaatselijk vervoernet van elektriciteit ook beschikbare gegevens met betrekking tot kalenderjaren 2019 en 2020 ter beschikking gesteld. Om de energieverbruiks- en productiegegevens en fysische kenmerken van de gebouwen, vermeld in het eerste lid, publiek beschikbaar te maken, worden deze data door elk openbaar bestuur tegen 31 maart 2025 en nadien jaarlijks ingevoerd in een unieke patrimonium- en energiedatabank die door de Vlaamse Regering wordt aangewezen en waarvan de Vlaamse Regering de technische voorwaarden kan bepalen. De energieverbruiks- en productiegegevens, vermeld in het eerste lid, omvatten het gemeten jaarlijkse energieverbruik in verband met verwarming, koeling, elektriciteit en warm water, voor zover deze gegevens beschikbaar zijn, en minstens: 1° de jaarwaarden per hoofdmeter van minstens: a) de afname, injectie en productie voor elektriciteit; b) de afname van gas; 2° ...; 3° ...; 4° ...; 5° de energieverbruiken van energiedragers, verdeeld op basis van de werkelijk gemeten of, in geval van bulkleveringen, zo realistisch mogelijk ingeschatte verbruiken, minstens op jaarbasis. De gegevens, vermeld in het derde lid, worden beschikbaar gesteld met betrekking tot het hele openbaar bestuur alsook per gebouw met een bruik-bare vloeroppervlakte van minstens 250 m2 van dat openbaar bestuur. Een openbaar bestuur is een gebruiker van een gebouw als het de energiefac-tuur of een doorgefactureerd energieverbruik voor dat gebouw betaalt. Als een eigenaar, erfpachter of o …[cut; read the original]
+
+## Neighbouring articles
+
+### flemish-energy-decree-2009 · Art. 13.4.2/1 · LEGISLATION
+
+Why: neighbouring article. Passages: p-03db8e089df0b72a85c6dd32, p-a81f547cec85b2756faee42a, p-c96cd18ad70f2245bfbbbdc9, p-8602650a37c0bfd62c5d6480. Existing records: lk-475150f1-969f-4aa3-ada2-b80bf0590587 (financial); lk-73373899-6b59-43b0-b146-47bf46d465cb (financial); lk-be7dc6d8-cabf-4eb6-8ca6-74a69a21df6e (financial).
+
+> §1. Wanneer het VEKA vaststelt dat de eigenaar van een productie-installatie of de natuurlijke persoon of rechtspersoon die daartoe door hem werd aangewezen in toepassing van artikel 1.1.3, 113° /2 van dit decreet informatie heeft overgemaakt die door het VEKA werd opgevraagd en die volgens de op dat moment gekende feiten niet consistent of niet in overeenstemming is met de realiteit, en die een correcte bepaling van de startdatum in de weg staat, dan kan het VEKA die eigenaar, of de natuurlijke persoon of rechtspersoon die daartoe door hem werd aangewezen, een administratieve geldboete opleggen die minimaal 100 % en maximaal 130 % bedraagt van de onterecht ontvangen steun. De onterecht ontvangen steun wordt berekend als het aantal onterecht toegekende certificaten vermenigvuldigd met de bandingdeler. Indien voor de productie-installatie waarvoor de inconsistente of foutieve gegevens, vermeld in het eerste lid, aan het VEKA werden verstrekt door het VEKA reeds een bandingfactor werd berekend, dan komt deze bandingfactor te vervallen. In voorkomend geval wordt opnieuw een bandingfactor berekend. §2. Wanneer het VEKA vaststelt dat de eigenaar van een productie-installatie of de natuurlijke persoon of rechtspersoon die daartoe door hem werd aangewezen in toepassing van artikel 7.1.1., artikel 7.1.2, 7.1.3 en 7.1/1.1 informatie heeft overgemaakt die door het VEKA werd opgevraagd en die volgens de op dat moment gekende feiten niet consistent of niet in overeenstemming is met de realiteit, en die een correcte toepassing van deze bepalingen van dit decreet in de weg staat, dan kan het VEKA die eigenaar, of de natuurlijke persoon of rechtspersoon die daartoe door hem werd aangewezen, een administratieve geldboete opleggen die minimaal 100 % en maximaal 130 % bedraagt van de onterecht ontvangen steun. De onterecht ontvangen steun wordt berekend als het aantal onterecht toegekende certificaten vermenigvuldigd met de bandingdeler. Indien voor de productie-installatie waarvoor de inconsistente of foutieve gegevens, vermeld in het eerste lid, aan het VEKA werden verstrekt door het VEKA reeds een bandingfactor werd berekend, dan komt deze bandingfactor te vervallen. In voorkomend geval wordt opnieuw een bandingfactor berekend. §3. Wanneer het VEKA vaststelt dat de eigenaar van een productie-installatie of de natuurlijke persoon of rechtspersoon die daartoe door hem werd aangewezen informatie heeft overgemaakt die door het VEKA werd opgevraagd en die volgens de op dat moment gekende feiten, niet consistent of niet in overeenstemming met de realiteit is, en die een correcte berekening van een projectspecifieke bandingfactor zoals bedoeld in artikel 7.1.4/1., § 1, tweede lid, in de weg staat, dan kan het VEKA die eigenaar, of de natuurlijke persoon of rechtspersoon die daartoe door hem werd aangewezen, een administratieve geldboete opleggen die minimaal 100 % en maximaal 130 % bedraagt van de onterecht ontvangen steun. De onterecht ontvangen steun wordt berekend  …[cut; read the original]
+
+### flemish-energy-decree-2009 · Art. 4.1.8/1 · LEGISLATION
+
+Why: neighbouring article. Passages: p-07fa902181525814c8368ecc. Existing records: lk-4f6c37ab-3c88-407a-b5f1-b590bca0a0a9 (prohibition).
+
+Shared excerpt S23 (canonical context/lk-4ce4b13b-258d-473d-897c-538d9ee7bb28.md:91):
+
+> Een netbeheerder en zijn werkmaatschappij ondernemen geen activiteiten inzake het aanbieden van commerciële energiediensten of het optreden als aggregator, deelnemer aan flexibiliteit of dienstverlener van flexibiliteit. Niettegenstaande het eerste lid kan de netbeheerder of zijn werkmaatschappij tot uiterlijk 31 december 2024 diensten aanbieden aan aandeelhouders/vennoten of op grond van een openbaredienstverplichting die door dit decreet en zijn uitvoeringsbesluiten worden opgelegd, of die voortvloeien uit de gunning van overheidsopdrachten, uitgeschreven door een andere aanbestedende overheid dan de overheden die aandeelhouder/vennoot zijn en voor zover die gunning betrekking heeft op energiediensten die rechtstreeks ten gunste komen van die aandeelhouders/vennoten. De netbeheerder of zijn werkmaatschappij kan de uitvoering van de voormelde diensten die uiterlijk op 31 december 2024 al zijn opgestart, voortzetten tot uiterlijk 31 december 2027.
+
+## Acts that amended the target text (Justel markers)
+
+None found mechanically.
+
+## Linked archived instruments (check each for exceptions, derogations and later versions)
+
+Cited by the target passages first, then cited by this instrument, then citing it. Counts are mechanical date-and-type matches, not verified links.
+
+- flemish-energy-decree-2010 (LEGISLATION): Flemish government decree of 19 November 2010 on general energy policy provisions (Energiebesluit, incl. energ. Cited by target 0, by this instrument 2; cites it 148.
+- flemish-permit-decree-2014 (LEGISLATION): Flemish decree of 25 April 2014 on the environmental permit (Codex Vlaanderen open data). Cited by target 0, by this instrument 7; cites it 4.
+- flemish-housing-code-government-decree-2021 (LEGISLATION): Besluit Vlaamse Codex Wonen van 2021, government decree of 11 September 2020 (Codex Vlaanderen open data), inc. Cited by target 0, by this instrument 0; cites it 8.
+- flemish-single-desk-premiums-decree-2022-02-04 (LEGISLATION): Flemish government decree of 4 February 2022 setting up a single desk for certain housing and energy premiums. Cited by target 0, by this instrument 0; cites it 8.
+- flemish-environmental-enforcement-government-decree-2025-05-23 (LEGISLATION): Flemish government decree of 23 May 2025 on environmental enforcement (Omgevingshandhavingsbesluit, Gazette 28. Cited by target 0, by this instrument 0; cites it 7.
+- flemish-vlarem-ii-1995 (LEGISLATION): Flemish government decree of 1 June 1995 on general and sectoral environmental provisions (VLAREM II), Codex V. Cited by target 0, by this instrument 0; cites it 7.
+- flemish-vlarem-ii-1995-codex-2026-12-10 (LEGISLATION): VLAREM II (Flemish government decree of 1 June 1995 on general and sectoral provisions on environmental hygien. Cited by target 0, by this instrument 0; cites it 7.
+- flemish-vlarem-ii-1995-codex-2026-12-13 (LEGISLATION): VLAREM II (Flemish government decree of 1 June 1995 on general and sectoral provisions on environmental hygien. Cited by target 0, by this instrument 0; cites it 7.
+- be-2017011332-gazette-article (LEGISLATION): Flemish decree of 17 February 2017 amending the Energiedecreet concerning energy performance of buildings, NUM. Cited by target 0, by this instrument 0; cites it 5.
+- brussels-renovation-premiums-annex-1-2023 (LEGISLATION): Belgian Official Gazette of 20 January 2023, edition 2, with the Brussels ministerial decree of 19 December 20. Cited by target 0, by this instrument 0; cites it 5.
+- flemish-dabm-decree-1995 (LEGISLATION): Flemish decree of 5 April 1995 containing general provisions on environmental policy (DABM, Gazette 3 June 199. Cited by target 0, by this instrument 2; cites it 3.
+- flemish-energy-climate-amending-decree-2026-05-29 (LEGISLATION): Flemish government decree of 29 May 2026 amending various provisions on energy and climate (Energiebesluit ame. Cited by target 0, by this instrument 0; cites it 5.
+- flemish-housing-codex-decree-2020-07-17 (LEGISLATION): Vlaamse Codex Wonen van 2021, decree on Flemish housing policy codified on 17 July 2020 (Codex Vlaanderen open. Cited by target 0, by this instrument 0; cites it 5.
+- flemish-energy-ministerial-decision (LEGISLATION): Flemish ministerial decree of 28 December 2018 on energy performance, certificates, contractor and installer c. Cited by target 0, by this instrument 0; cites it 4.
+- flemish-environment-clp-technical-update-decree-2014-05-16 (LEGISLATION): Flemish government decree of 16 May 2014 amending various environmental decrees to adapt them to the evolution. Cited by target 0, by this instrument 0; cites it 4.
+- flemish-environment-eu-directives-amendment-decree-2013-06-07 (LEGISLATION): Flemish government decree of 7 June 2013 amending various environmental decrees to transpose European directiv. Cited by target 0, by this instrument 0; cites it 4.
+- judicial-code-part-3-competence-1967 (LEGISLATION): Judicial Code, Part III: competence (arts. 556 to 663, incl. art. 584 on interim measures by the president), J. Cited by target 0, by this instrument 0; cites it 3.
+- be-2023047706-gazette-article (LEGISLATION): Flemish decree of 10 November 2023 amending the Energiedecreet concerning network management, energy efficienc. Cited by target 0, by this instrument 0; cites it 2.
+- federal-grid-code-royal-decree-2019-04-22-gazette (LEGISLATION): Royal decree of 22 April 2019 establishing a technical regulation for the management of the electricity transm. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-energy-premium-technical-rules-ministerial-decree-2025-06-26 (LEGISLATION): Flemish ministerial decree of 26 June 2025 on detailed rules and technical requirements of Energy Decree arts.. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-energy-premiums-ministerial-decree-2022-05-20 (LEGISLATION): Flemish ministerial decree of 20 May 2022 on rules and technical requirements for energy premiums, Gazette tex. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-energy-premiums-ministerial-decree-2022-05-20-last-version (LEGISLATION): Flemish ministerial decree of 20 May 2022 on rules and technical requirements for energy premiums, Justel arch. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-foreign-workers-government-decree-2018 (LEGISLATION): Flemish government decree of 7 December 2018 implementing the Act of 30 April 1999 on the employment of foreig. Cited by target 0, by this instrument 2; cites it 0.
+- flemish-integral-water-policy-decree-2018-codified (LEGISLATION): Flemish decree of 18 July 2003 on integral water policy, coordinated on 15 June 2018 (codified decree, ratifie. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-lez-annex-gazette-2017-05-09 (LEGISLATION): Belgian Official Gazette of 9 May 2017, first edition, whole issue (mostly other texts, chiefly the royal decr. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-natural-gas-distribution-safety-decree-2026-05-29 (LEGISLATION): Flemish government decree of 29 May 2026 on safety measures for natural gas distribution installations and wor. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-notification-acts-decree-2010-07-16 (LEGISLATION): Flemish government decree of 16 July 2010 on acts subject to notification under the Flemish Spatial Planning C. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-vlarebo-2007 (LEGISLATION): Flemish government decree of 14 December 2007 establishing VLAREBO, Codex Vlaanderen open data. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-vlarel-2010 (LEGISLATION): Flemish government decree of 19 November 2010 establishing the Flemish regulation on environmental recognition. Cited by target 0, by this instrument 2; cites it 0.
+- mvp-technical-ministerial-decree-2026 (LEGISLATION): Flemish ministerial decree of 25 February 2026 on the rules and technical requirements of the Energiebesluit a. Cited by target 0, by this instrument 0; cites it 2.
+- public-procurement-act-2016 (LEGISLATION): Public Procurement Act of 17 June 2016, Justel consolidated text. Cited by target 0, by this instrument 2; cites it 0.
+- public-procurement-award-royal-decree-2017-04-18 (LEGISLATION): Royal decree of 18 April 2017 on the award of public contracts in the classic sectors, Justel consolidated tex. Cited by target 0, by this instrument 2; cites it 0.
+- special-act-institutional-reform-1980-08-08 (LEGISLATION): Special Act of 8 August 1980 on institutional reform, Justel consolidated text (art. 6, § 1, IX). Cited by target 0, by this instrument 2; cites it 0.
+- vcro-codex (LEGISLATION): Vlaamse Codex Ruimtelijke Ordening of 15 May 2009 (VCRO), Codex Vlaanderen consolidated text. Cited by target 0, by this instrument 0; cites it 2.
+- breyne-act-1971 (LEGISLATION): Act of 9 July 1971 on house building and the sale of dwellings to be built or under construction (Breyne Act),. Cited by target 0, by this instrument 1; cites it 0.
+- constitutional-court-special-act-1989-01-06 (LEGISLATION): Special Act of 6 January 1989 on the Constitutional Court, consolidated (Justel, Dutch). Cited by target 0, by this instrument 1; cites it 0.
+- flemish-central-heating-maintenance-decree-2006-12-08 (LEGISLATION): Flemish government decree of 8 December 2006 on the maintenance and inspection of central heating appliances f. Cited by target 0, by this instrument 0; cites it 1.
+- flemish-energy-premiums-amendment-ministerial-decree-2022-06-29 (LEGISLATION): Flemish ministerial decree of 29 June 2022 amending the ministerial decrees of 20 and 23 May 2022 on energy pr. Cited by target 0, by this instrument 0; cites it 1.
+- flemish-energy-premiums-amendment-ministerial-decree-2024-04-15 (LEGISLATION): Flemish ministerial decree of 15 April 2024 amending the ministerial decree of 20 May 2022 on energy premiums. Cited by target 0, by this instrument 0; cites it 1.
+- flemish-enforcement-framework-decree-2023 (LEGISLATION): Flemish framework decree of 14 July 2023 on enforcing Flemish regulation (Kaderdecreet Vlaamse Handhaving), co. Cited by target 0, by this instrument 1; cites it 0.
+- 21 additional instrument locators: flemish-enforcement-framework-decree-2023-codex, flemish-environment-agriculture-amendment-decree-2019-05-03, flemish-environment-agriculture-amendment-decree-2019-05-03-codex, flemish-epb-ministerial-decree-2024-10-29-gazette, flemish-heritage-government-decree-2014, flemish-industrial-emissions-decree-2026-10-01, flemish-materials-decree-2011, flemish-permit-free-acts-amendment-decree-2016-07-15, flemish-permit-free-acts-decree-2010-07-16, flemish-permit-free-acts-decree-2010-07-16-codex, flemish-vlarem-ii-annex-1-rubrics-1-2-2026-11-03, flemish-vlarem-ii-annex-1-rubrics-16-18-2026-11-03, flemish-vlarem-ii-industrial-emissions-amendment-decree-2026-10-01, flemish-water-codification-implementing-amendment-decree-2019-04-26, fluvius-gas-connection-regulation-2020, fps-finance-late-payment-rate-page, late-payment-act-2002, pipelines-act-1965, pipelines-act-1965-implementing-decrees-list, wage-protection-act-1965, walloon-road-works-decree-2009
+
+## Further archived texts citing the target article (not shown)
+
+None.
+
+## Additional context omitted by collection limits
+
+Retrieve every material passage with source.passages before concluding that context is complete.
+- Context omitted: scope: flemish-energy-decree-2009 Art. 1.1.3 (p-2877c7e5bef81023f57f723d, p-32b153004d516d1908ddfeaf, p-b0eb01d70159bafe32ace7fe, p-45ebfb52dac74f3e4ba5991a, p-b55cc61a6147e3322a50e4d1, p-181f45a70d5490624441e137, p-7f17e71a628dd4f56de0e47d, p-0488577c61ea1a0f542c1836, p-07e151715ad38b7d0955e0bc, p-8170d0b1b52659f492f9a480, p-151898f73f0baf29dd0fcc02, p-33f5f7bab4c49d41e140256f, p-f172cd927ed50343734f4904, p-8ab2659d91532284df06d9d4, p-f087d6bd40bd71aa217d0238, p-1127c4881fdb0f307cc248d5, p-2e2b6ba21ddeef2df7a124d2, p-e727db38b7da261843411900, p-65fa56880ba1193199e5d133, p-ce289a8c65f644aa07002043, p-f3e3270558aba6e7250f0ec6): scope or definitions of the instrument.
+- Context omitted: scope: flemish-energy-decree-2009 Art. 7.2.1 (p-ce2ca7fa92a0a255d30c3af3, p-2e7fd005fd0a8be89556a33d): scope or definitions of the instrument.
+- Context omitted: scope: flemish-energy-decree-2009 Art. 7.2.3 (p-f50ec5abf6a45624747e74c1, p-cdd48d61bfe2075f4c76ff7d, p-3e4a379bd29868f2a8179da9): scope or definitions of the instrument.
+
+---
+
+Canonical context: context/lk-4db62a0c-58a4-4d4a-9c9b-e15a2736c1ee.md
+
+# Legal context: lk-4db62a0c-58a4-4d4a-9c9b-e15a2736c1ee
+
+Mechanical reading list, not a legal conclusion. Read every part before writing a proposition. A part that is not listed may still exist: an empty section does not prove that no exception, amendment or derogation exists. Quote only from the original versions, and record what you could not read in limitations. Retrieve full passages with source.passages; use source.context or source.search for additional scope, exceptions, amendments and cross-references. Budget omissions are reading locators, not permission to skip material evidence. Annex rubric navigation may split a canonical passage across multiple locators; retrieve the unchanged original passage ID before quoting.
+
+## Target articles (whole article or marked excerpt)
+
+### flemish-energy-decree-2009 · Art. 6.2.2 · LEGISLATION
+
+Why: assigned passage, whole article. Passages: p-112ce9ac60ff934670d8df34, p-5263c5004102ce21ba80aa26, p-a1c0bf7882c4661901941a49. Existing records: lk-0759b90a-b7b1-42ae-8efd-7cb0bcd49b10 (prohibition); lk-4db62a0c-58a4-4d4a-9c9b-e15a2736c1ee (financial).
+
+> § 1. De warmte- of koudenetbeheerder kan de toevoer van thermische energie alleen in de volgende gevallen afsluiten: 1° bij een onmiddellijke bedreiging van de veiligheid, zolang die toestand duurt; 2° bij een leegstaande woning, na het volgen van een procedure die door de Vlaamse Regering wordt bepaald; 3° bij fraude van de huishoudelijke afnemer van thermische energie, na het volgen van een procedure die door de Vlaamse Regering wordt bepaald; 4° als de huishoudelijke afnemer van thermische energie geen wanbetaler is en weigert om een leveringscontract te sluiten, na het volgen van een procedure die door de Vlaamse Regering wordt bepaald; 5° als de huishoudelijke afnemer van thermische energie weigert om aan de warmte- of koudenetbeheerder toegang te verlenen tot de ruimte waarin de warmtewisselaar en de installatie voor de registratie van geleverde thermische energie zijn opgesteld, waarover hij het eigendoms- of gebruiksrecht heeft, voor de plaatsing, de inschakeling, de controle of de meteropname van de warmtewisselaar en de installatie voor de registratie van geleverde thermische energie; 6° als de huishoudelijke afnemer van thermische energie weigert om een afbetalingsplan te sluiten of als hij het gesloten afbetalingsplan niet naleeft, onder de voorwaarden die door de Vlaamse Regering worden bepaald, en na het volgen van een procedure die door de Vlaamse Regering wordt bepaald; 7° als het leveringscontract van de huishoudelijke afnemer van thermische energie is opgezegd om een andere reden dan wanbetaling en als de huishoudelijke afnemer van thermische energie binnen een periode die door de Vlaamse Regering wordt vastgelegd, geen leveringscontract heeft gesloten, tenzij de betreffende afnemer van thermische energie kan aantonen dat hij geen leveringscontract heeft kunnen sluiten. In de gevallen, vermeld in het eerste lid, 5°, 6° en 7°, is de afsluiting pas mogelijk na een advies van de lokale adviescommissie. In de gevallen, vermeld in het eerste lid, 5°, 6° en 7°, kan de Vlaamse Regering de afsluiting van de toevoer van thermische energie in bepaalde periodes beperken of verbieden. De warmte- of koudenetbeheerder kan alleen in het voordeel van de huishoudelijke afnemer van thermische energie afwijken van het advies van de lokale adviescommissie. § 2. In het geval, vermeld in paragraaf 1, eerste lid, 1°, zijn alle kosten die verbonden zijn aan de afsluiting of heraansluiting van de huishoudelijke afnemer van thermische energie, ten laste van de warmte- of koudenetbeheerder, tenzij de warmte- of koudenetbeheerder kan aantonen dat de oorzaak van de onveiligheid toegeschreven kan worden aan de huishoudelijke afnemer van thermische energie of aan de eigenaar van de woning. In de gevallen, vermeld in paragraaf 1, eerste lid, 2°, zijn alle kosten die verbonden zijn aan de afsluiting en de heraansluiting van de woning, ten laste van de eigenaar van de woning. In de gevallen, vermeld in paragraaf 1, eerste lid, 3°, 4°, 5°, 6° en 7°, zijn alle kosten die verbonden zijn aan de afsluiting en de heraansluiting van de huishoudelijke afnemer van thermische energie, ten laste van die huishoudelijke afnemer. In afwijking van de vorige leden zijn de kosten die verbonden zijn aan de heraansluiting, altijd ten laste van de warmte- of koudenetbeheerder als blijkt dat de huishoudelijke afnemer van thermische energie ten onrechte is afgesloten. § 3. De Vlaamse Regering bepaalt de voorwaarden voor een heraansluiting en de termijnen waarin de heraansluiting van de toevoer van thermische energie wordt uitgevoerd.
+
+## Other instruments: articles the target cites
+
+None found mechanically.
+
+## Same instrument: articles that refer to the target
+
+### flemish-energy-decree-2009 · Art. 6.2.1 · LEGISLATION
+
+Why: refers to art. 6.2.2 of this instrument. Passages: p-02f7ec3708b7fbe1f0bb4249.
+
+> Behalve in de gevallen, vermeld in artikel 6.2.2, heeft iedere huishoudelijke afnemer van thermische energie via een warmte- of koudenet recht op een ononderbroken toevoer van thermische energie. De kosten voor de levering van thermische energie zijn altijd ten laste van de huishoudelijke afnemer van thermische energie.
+
+### flemish-energy-decree-2009 · Art. 5.1.2 · LEGISLATION
+
+Why: refers to art. 6.2.2 of this instrument. Passages: p-d26dc74c191f2035015c0878. Existing records: lk-b339729e-9222-453d-846b-f45a1b137bf7 (financial).
+
+> Onverminderd de bepalingen van artikel 6.1.2 kan de netbeheerder de toevoer van elektriciteit of aardgas afsluiten met het oog op een regularisatie van het net, de aansluiting of van de meetinstallatie door de netgebruiker als er energiefraude door de netgebruiker als vermeld in artikel 1.1.3, 40° /1, a), b), c), d) en g), wordt vastgesteld, na het volgen van een procedure die door de Vlaamse Regering wordt bepaald. Met behoud van de toepassing van de bepalingen van artikel 6.2.2 kan de warmte- of koudenetbeheerder de toevoer van thermische energie afsluiten met het oog op een regularisatie van de aansluiting of van de meetinstallatie door de warmte- of koudenetgebruiker als er energiefraude door de warmte- of koudenetgebruiker als vermeld in artikel 1.1.3, 40° /1, a), b), c) en d), wordt vastgesteld. De kosten die de netbeheerder en de warmte- of koudenetbeheerders heeft gemaakt om de energiefraude, vermeld in artikel 1.1.3, 40° /1, a), b), c), d) en g), ongedaan te maken, de kosten van de afsluiting, bedoeld in voorgaand lid, de regularisatie van de aansluiting of van de meetinstallatie, de heraansluiting, het onrechtmatig verkregen voordeel, de kosten voor het onrechtmatig verkregen voordeel en de interesten zijn ten laste van de betreffende netgebruiker, warmte- of koudenetgebruiker. Kosten die betrekking hebben op het niet nakomen van de meldingsplicht voor decentrale productie-installaties ≤ 10 kVA zoals vermeld in het aansluitingsreglement zijn pas ten laste van de betreffende netgebruiker vanaf het verstrijken van een termijn van drie maanden na de keuringsdatum van de installatie waarbinnen de vereiste melding niet heeft plaatsgevonden. De netbeheerder of warmte- of koudenetbeheerder of hun gemandateerde vorderen de voormelde kosten en ook het onrechtmatig verkregen voordeel en de interesten rechtstreeks in bij de netgebruiker of de warmte- of koudenetgebruiker. In afwijking van het derde lid, vordert de leverancier het onrechtmatig bekomen voordeel dat wer…
+
+### flemish-energy-decree-2009 · Art. 13.3.4 · LEGISLATION
+
+Why: refers to art. 6.2.2 of this instrument. Passages: p-25ab17a2d359ba8d5e4db6b8. Existing records: lk-e7248871-bd1f-4bc8-9d07-1ff05c5ff524 (financial).
+
+> De Vlaamse Nutsregulator legt de netbeheerder of de warmte- of koudenetbeheerder bij het niet-naleven van de termijnen voor de heraansluiting van de elektriciteits- of aardgastoevoer, voor de toevoer van thermische energie en voor de herinschakeling van de stroombegrenzer in de budgetmeter een administratieve geldboete op van 1000 euro per dag die de termijn, vermeld in artikel 6.1.2, § 3, of artikel 6.2.2, § 3, overschrijdt, tenzij de netbeheerder of de koude- of warmtenetbeheerder kan aantonen dat de oorzaak van de overschrijding van de termijn niet aan hem te wijten is.
+
+## Other archived texts that cite the target article
+
+### flemish-energy-decree-2010 · Art. 5/1.4.5 · LEGISLATION
+
+Why: derogates from, amends or limits art. 6.2.2 of this instrument. Passages: p-d5e4d526e503618fe9395048, p-3776bf4ca1a66f9d93a7e5da, p-fc304f02cb5f9365040add02, p-36de1efd8b5b281617929c96.
+
+> …I, afdeling III, van het besluit van de Vlaamse Regering van 16 september 1997 betreffende de samenstelling en de werking van de lokale adviescommissie omtrent de minimale levering van elektriciteit, gas en water en de levering van thermische energie; 3° op verzoek van de huishoudelijke afnemer van thermische energie op voorwaarde dat de huishoudelijke afnemer van thermische energie over een geldig leveringscontract beschikt voor de levering van thermische energie, met uitzondering van de afsluitingen om de redenen, vermeld in artikel 6.2.2, § 1, 1° en 3°, van het Energiedecreet van 8 mei 2009, en op voorwaarde dat de huishoudelijke afnemer geen schulden meer heeft bij de warmte- of koudeleverancier; 4° nadat de warmte- of koudenetbeheerder of de Vlaamse Nutsregulator vaststelt dat de toevoer van thermische energie onterecht is afgesloten. § 2. De heraansluiting van de toevoer van thermische energie vindt plaats binnen : 1° vijf werkdagen na de aanvraag van de huishoudelijke afnemer van thermische energie in de gevallen, vermeld in paragraaf 1, 1° en 3° ; 2° vijf werkdagen na de beslissing van de lokale adviescommissie in het geval, vermeld in paragraaf 1, 2° ; 3° 24 uur in het geval, vermeld in paragraaf 1, 4°. § 3. De kosten van de heraansluiting zijn altijd ten laste van de huishoudelijke afnemer van thermische energie die aan de oorzaak ligt van de afsluiting. § 4. De bepalingen, vermeld in paragraaf 1, 4° en paragraaf 2, 3°, zijn van overeenkomstige toepassing op niet-huishoudelijke afnemers van thermische energie.
+
+### flemish-energy-decree-2010 · Art. 5/1.4.1 · LEGISLATION
+
+Why: cites art. 6.2.2 of this instrument. Passages: p-9d23589e8b6f41349e0ad20f, p-0550d51133397765c39fc4ca, p-36b6505b6324619da915c805.
+
+> …ting van een nieuwe bewoner, niet reageert op de brief. De brief wordt geacht ontvangen te zijn op de derde werkdag na de dag van de verzending ervan. § 3. Tenzij de nieuwe bewoner, of de eigenaar in afwachting van een nieuwe bewoner, de toevoer van thermische energie heeft laten afsluiten door middel van verzegeling, mag de warmte- of koudenetbeheerder, op verzoek van de warmte- of koudeleverancier, in de volgende gevallen overgaan tot de afsluiting door middel van verzegeling van de toevoer van thermische energie, vermeld in artikel 6.2.2, § 1, 4°, van het Energiedecreet van 8 mei 2009: 1° als de eigenaar binnen dertig kalenderdagen geen leveringscontract voor de levering van thermische energie heeft gesloten dat met onmiddellijke ingang start; 2° als de eigenaar niet gereageerd heeft op de brief, vermeld in paragraaf 2.
+
+### flemish-energy-decree-2010 · Art. 5/1.4.3 · LEGISLATION
+
+Why: cites art. 6.2.2 of this instrument. Passages: p-85d9f40639a96384cfbcf527, p-363a72158b75a4b3d66e1747.
+
+> …en aangestelde ter plaatste om nogmaals te verifiëren of er al dan niet een vermoeden van bewoning is. De minister kan nadere regels vastleggen om te bepalen of er al dan niet een vermoeden van bewoning is en voor de vorm en de inhoud van de brief, vermeld in het tweede lid. § 2. Tenzij de eigenaar de toevoer van thermische energie heeft laten afsluiten door middel van verzegeling, mag de warmte- of koudenetbeheerder alleen overgaan tot de afsluiting door middel van verzegeling van de toevoer van thermische energie, vermeld in artikel 6.2.2, § 1, 2°, van het Energiedecreet van 8 mei 2009 als: 1° de eigenaar bevestigt dat een aangesloten wooneenheid of residentieel gebouw leegstaat, en als hij binnen dertig kalenderdagen geen leveringscontract voor de levering van thermische energie heeft gesloten dat met onmiddellijke ingang start; 2° de eigenaar niet gereageerd heeft op de brief, vermeld in paragraaf 1, tweede lid, en als de controle, vermeld in paragraaf 1, vierde lid, heeft plaatsgevonden en het vermoeden van leegstand heeft bevestigd.
+
+### flemish-energy-decree-2010 · Art. 5/1.6.1 · LEGISLATION
+
+Why: cites art. 6.2.2 of this instrument. Passages: p-0d37e490c40ba8087fb25da6, p-7eb75b67b5ca38cb6265be8f.
+
+> …t is opgezegd in het kader van wanbetaling; i) het aantal huishoudelijke afnemers van thermische energie van wie de opzegging van het leveringscontract is geannuleerd; j) het aantal huishoudelijke afnemers van thermische energie van wie de opzeg van het leveringscontract in het kader van wanbetaling is geannuleerd; k) het aantal dossiers dat is doorgestuurd naar de lokale adviescommissie, opgesplitst in beschermde en niet-beschermde afnemers en telkens opgesplitst volgens de reden waarom het dossier is doorgestuurd, vermeld in artikel 6.2.2, § 1, 5°, 6° en 7°, van het Energiedecreet van 8 mei 2009; l) het aantal dossiers dat behandeld is op de lokale adviescommissie, opgesplitst in beschermde en niet-beschermde afnemers en telkens opgesplitst volgens de reden van de behandeling, vermeld in artikel 6.2.2, § 1, 5°, 6° en 7°, van het Energiedecreet van 8 mei 2009; m) het aantal huishoudelijke afnemers van thermische energie waarvoor een dossier tot afsluiting is behandeld op de lokale adviescommissie en dat aanwezig of vertegenwoordigd was; n) het aantal beslissingen van de lokale adviescommissie, opgesplitst in beschermde en niet-beschermde afnemers en telkens opgesplitst per soort beslissing : 1) positief advies; 2) negatief advies; 3) voorwaardelijk advies; o) het aantal zittingen van de lokale adviescommissie en het aantal behandelde dossiers gedurende het voorbije kalenderjaar, opgesplitst per gemeente; 2° door de warmte- of koudenetbeheerder, telkens opgesplitst per gemeente en in beschermde en niet-beschermde afnemers van thermische energie: a) het aantal afsluitingen v…
+
+### flemish-energy-decree-2010 · Art. 5/1.4.4 · LEGISLATION
+
+Why: cites art. 6.2.2 of this instrument. Passages: p-dd7fe7c7b0b83aa05278fe40.
+
+> Bij de huishoudelijke afnemer van thermische energie kan in de gevallen, vermeld in artikel 6.2.2, § 1, 5°, 6°, en 7°, van het Energiedecreet van 8 mei 2009, de toevoer van thermische energie niet worden afgesloten tijdens de periode van 1 december tot 1 april. De minister kan die periode afhankelijk van de weersomstandigheden verlengen.
+
+## Other archived versions or copies of this instrument
+
+None found mechanically.
+
+## Same instrument: articles the target cites
+
+None found mechanically.
+
+## Scope and definition articles
+
+### flemish-energy-decree-2009 · Art. 4.8.1 · LEGISLATION
+
+Why: scope or definitions of the instrument. Passages: p-753278911c6922403e5d5178, p-6b4a0b462b3d6308d8ae2a28.
+
+Read identical shared excerpt S3 above (canonical context/lk-4ce4b13b-258d-473d-897c-538d9ee7bb28.md:65).
+
+### flemish-energy-decree-2009 · Art. 13.7.2 · LEGISLATION
+
+Why: scope or definitions of the instrument. Passages: p-3873e36b71ece42eec4dea5c.
+
+> Artikel 71, §3, van het kaderdecreet Vlaamse Handhaving van 14 juli 2023 is van toepassing op de krachtens dit decreet opgelegde administratieve geldboetes.
+
+### flemish-energy-decree-2009 · Art. 12.3.1 · LEGISLATION
+
+Why: scope or definitions of the instrument. Passages: p-2bdfbaa841034f5436d26e42, p-ffd5e17fccb6a2d4a2a3e87f, p-94f926abe4b314aba9204deb.
+
+Read identical shared excerpt S13 above (canonical context/lk-4ce4b13b-258d-473d-897c-538d9ee7bb28.md:77).
+
+## Neighbouring articles
+
+### flemish-energy-decree-2009 · Art. 6.2.3 · LEGISLATION
+
+Why: neighbouring article. Passages: p-476e4d241d6cd3413883abb7.
+
+> Alle kosten die verbonden zijn aan de opzegging van het leveringscontract van een wanbetaler door een warmte- of koudeleverancier, zijn ten laste van de warmte- of koudeleverancier.
+
+## Acts that amended the target text (Justel markers)
+
+None found mechanically.
+
+## Linked archived instruments (check each for exceptions, derogations and later versions)
+
+Cited by the target passages first, then cited by this instrument, then citing it. Counts are mechanical date-and-type matches, not verified links.
+
+- flemish-energy-decree-2010 (LEGISLATION): Flemish government decree of 19 November 2010 on general energy policy provisions (Energiebesluit, incl. energ. Cited by target 0, by this instrument 2; cites it 148.
+- flemish-permit-decree-2014 (LEGISLATION): Flemish decree of 25 April 2014 on the environmental permit (Codex Vlaanderen open data). Cited by target 0, by this instrument 7; cites it 4.
+- flemish-housing-code-government-decree-2021 (LEGISLATION): Besluit Vlaamse Codex Wonen van 2021, government decree of 11 September 2020 (Codex Vlaanderen open data), inc. Cited by target 0, by this instrument 0; cites it 8.
+- flemish-single-desk-premiums-decree-2022-02-04 (LEGISLATION): Flemish government decree of 4 February 2022 setting up a single desk for certain housing and energy premiums. Cited by target 0, by this instrument 0; cites it 8.
+- flemish-environmental-enforcement-government-decree-2025-05-23 (LEGISLATION): Flemish government decree of 23 May 2025 on environmental enforcement (Omgevingshandhavingsbesluit, Gazette 28. Cited by target 0, by this instrument 0; cites it 7.
+- flemish-vlarem-ii-1995 (LEGISLATION): Flemish government decree of 1 June 1995 on general and sectoral environmental provisions (VLAREM II), Codex V. Cited by target 0, by this instrument 0; cites it 7.
+- flemish-vlarem-ii-1995-codex-2026-12-10 (LEGISLATION): VLAREM II (Flemish government decree of 1 June 1995 on general and sectoral provisions on environmental hygien. Cited by target 0, by this instrument 0; cites it 7.
+- flemish-vlarem-ii-1995-codex-2026-12-13 (LEGISLATION): VLAREM II (Flemish government decree of 1 June 1995 on general and sectoral provisions on environmental hygien. Cited by target 0, by this instrument 0; cites it 7.
+- be-2017011332-gazette-article (LEGISLATION): Flemish decree of 17 February 2017 amending the Energiedecreet concerning energy performance of buildings, NUM. Cited by target 0, by this instrument 0; cites it 5.
+- brussels-renovation-premiums-annex-1-2023 (LEGISLATION): Belgian Official Gazette of 20 January 2023, edition 2, with the Brussels ministerial decree of 19 December 20. Cited by target 0, by this instrument 0; cites it 5.
+- flemish-dabm-decree-1995 (LEGISLATION): Flemish decree of 5 April 1995 containing general provisions on environmental policy (DABM, Gazette 3 June 199. Cited by target 0, by this instrument 2; cites it 3.
+- flemish-energy-climate-amending-decree-2026-05-29 (LEGISLATION): Flemish government decree of 29 May 2026 amending various provisions on energy and climate (Energiebesluit ame. Cited by target 0, by this instrument 0; cites it 5.
+- flemish-housing-codex-decree-2020-07-17 (LEGISLATION): Vlaamse Codex Wonen van 2021, decree on Flemish housing policy codified on 17 July 2020 (Codex Vlaanderen open. Cited by target 0, by this instrument 0; cites it 5.
+- flemish-energy-ministerial-decision (LEGISLATION): Flemish ministerial decree of 28 December 2018 on energy performance, certificates, contractor and installer c. Cited by target 0, by this instrument 0; cites it 4.
+- flemish-environment-clp-technical-update-decree-2014-05-16 (LEGISLATION): Flemish government decree of 16 May 2014 amending various environmental decrees to adapt them to the evolution. Cited by target 0, by this instrument 0; cites it 4.
+- flemish-environment-eu-directives-amendment-decree-2013-06-07 (LEGISLATION): Flemish government decree of 7 June 2013 amending various environmental decrees to transpose European directiv. Cited by target 0, by this instrument 0; cites it 4.
+- judicial-code-part-3-competence-1967 (LEGISLATION): Judicial Code, Part III: competence (arts. 556 to 663, incl. art. 584 on interim measures by the president), J. Cited by target 0, by this instrument 0; cites it 3.
+- be-2023047706-gazette-article (LEGISLATION): Flemish decree of 10 November 2023 amending the Energiedecreet concerning network management, energy efficienc. Cited by target 0, by this instrument 0; cites it 2.
+- federal-grid-code-royal-decree-2019-04-22-gazette (LEGISLATION): Royal decree of 22 April 2019 establishing a technical regulation for the management of the electricity transm. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-energy-premium-technical-rules-ministerial-decree-2025-06-26 (LEGISLATION): Flemish ministerial decree of 26 June 2025 on detailed rules and technical requirements of Energy Decree arts.. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-energy-premiums-ministerial-decree-2022-05-20 (LEGISLATION): Flemish ministerial decree of 20 May 2022 on rules and technical requirements for energy premiums, Gazette tex. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-energy-premiums-ministerial-decree-2022-05-20-last-version (LEGISLATION): Flemish ministerial decree of 20 May 2022 on rules and technical requirements for energy premiums, Justel arch. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-foreign-workers-government-decree-2018 (LEGISLATION): Flemish government decree of 7 December 2018 implementing the Act of 30 April 1999 on the employment of foreig. Cited by target 0, by this instrument 2; cites it 0.
+- flemish-integral-water-policy-decree-2018-codified (LEGISLATION): Flemish decree of 18 July 2003 on integral water policy, coordinated on 15 June 2018 (codified decree, ratifie. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-lez-annex-gazette-2017-05-09 (LEGISLATION): Belgian Official Gazette of 9 May 2017, first edition, whole issue (mostly other texts, chiefly the royal decr. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-natural-gas-distribution-safety-decree-2026-05-29 (LEGISLATION): Flemish government decree of 29 May 2026 on safety measures for natural gas distribution installations and wor. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-notification-acts-decree-2010-07-16 (LEGISLATION): Flemish government decree of 16 July 2010 on acts subject to notification under the Flemish Spatial Planning C. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-vlarebo-2007 (LEGISLATION): Flemish government decree of 14 December 2007 establishing VLAREBO, Codex Vlaanderen open data. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-vlarel-2010 (LEGISLATION): Flemish government decree of 19 November 2010 establishing the Flemish regulation on environmental recognition. Cited by target 0, by this instrument 2; cites it 0.
+- mvp-technical-ministerial-decree-2026 (LEGISLATION): Flemish ministerial decree of 25 February 2026 on the rules and technical requirements of the Energiebesluit a. Cited by target 0, by this instrument 0; cites it 2.
+- public-procurement-act-2016 (LEGISLATION): Public Procurement Act of 17 June 2016, Justel consolidated text. Cited by target 0, by this instrument 2; cites it 0.
+- public-procurement-award-royal-decree-2017-04-18 (LEGISLATION): Royal decree of 18 April 2017 on the award of public contracts in the classic sectors, Justel consolidated tex. Cited by target 0, by this instrument 2; cites it 0.
+- special-act-institutional-reform-1980-08-08 (LEGISLATION): Special Act of 8 August 1980 on institutional reform, Justel consolidated text (art. 6, § 1, IX). Cited by target 0, by this instrument 2; cites it 0.
+- vcro-codex (LEGISLATION): Vlaamse Codex Ruimtelijke Ordening of 15 May 2009 (VCRO), Codex Vlaanderen consolidated text. Cited by target 0, by this instrument 0; cites it 2.
+- breyne-act-1971 (LEGISLATION): Act of 9 July 1971 on house building and the sale of dwellings to be built or under construction (Breyne Act),. Cited by target 0, by this instrument 1; cites it 0.
+- constitutional-court-special-act-1989-01-06 (LEGISLATION): Special Act of 6 January 1989 on the Constitutional Court, consolidated (Justel, Dutch). Cited by target 0, by this instrument 1; cites it 0.
+- flemish-central-heating-maintenance-decree-2006-12-08 (LEGISLATION): Flemish government decree of 8 December 2006 on the maintenance and inspection of central heating appliances f. Cited by target 0, by this instrument 0; cites it 1.
+- flemish-energy-premiums-amendment-ministerial-decree-2022-06-29 (LEGISLATION): Flemish ministerial decree of 29 June 2022 amending the ministerial decrees of 20 and 23 May 2022 on energy pr. Cited by target 0, by this instrument 0; cites it 1.
+- flemish-energy-premiums-amendment-ministerial-decree-2024-04-15 (LEGISLATION): Flemish ministerial decree of 15 April 2024 amending the ministerial decree of 20 May 2022 on energy premiums. Cited by target 0, by this instrument 0; cites it 1.
+- flemish-enforcement-framework-decree-2023 (LEGISLATION): Flemish framework decree of 14 July 2023 on enforcing Flemish regulation (Kaderdecreet Vlaamse Handhaving), co. Cited by target 0, by this instrument 1; cites it 0.
+- 21 additional instrument locators: flemish-enforcement-framework-decree-2023-codex, flemish-environment-agriculture-amendment-decree-2019-05-03, flemish-environment-agriculture-amendment-decree-2019-05-03-codex, flemish-epb-ministerial-decree-2024-10-29-gazette, flemish-heritage-government-decree-2014, flemish-industrial-emissions-decree-2026-10-01, flemish-materials-decree-2011, flemish-permit-free-acts-amendment-decree-2016-07-15, flemish-permit-free-acts-decree-2010-07-16, flemish-permit-free-acts-decree-2010-07-16-codex, flemish-vlarem-ii-annex-1-rubrics-1-2-2026-11-03, flemish-vlarem-ii-annex-1-rubrics-16-18-2026-11-03, flemish-vlarem-ii-industrial-emissions-amendment-decree-2026-10-01, flemish-water-codification-implementing-amendment-decree-2019-04-26, fluvius-gas-connection-regulation-2020, fps-finance-late-payment-rate-page, late-payment-act-2002, pipelines-act-1965, pipelines-act-1965-implementing-decrees-list, wage-protection-act-1965, walloon-road-works-decree-2009
+
+## Further archived texts citing the target article (not shown)
+
+None.
+
+## Additional context omitted by collection limits
+
+Retrieve every material passage with source.passages before concluding that context is complete.
+- Context omitted: scope: flemish-energy-decree-2009 Art. 1.1.3 (p-2877c7e5bef81023f57f723d, p-32b153004d516d1908ddfeaf, p-b0eb01d70159bafe32ace7fe, p-45ebfb52dac74f3e4ba5991a, p-b55cc61a6147e3322a50e4d1, p-181f45a70d5490624441e137, p-7f17e71a628dd4f56de0e47d, p-0488577c61ea1a0f542c1836, p-07e151715ad38b7d0955e0bc, p-8170d0b1b52659f492f9a480, p-151898f73f0baf29dd0fcc02, p-33f5f7bab4c49d41e140256f, p-f172cd927ed50343734f4904, p-8ab2659d91532284df06d9d4, p-f087d6bd40bd71aa217d0238, p-1127c4881fdb0f307cc248d5, p-2e2b6ba21ddeef2df7a124d2, p-e727db38b7da261843411900, p-65fa56880ba1193199e5d133, p-ce289a8c65f644aa07002043, p-f3e3270558aba6e7250f0ec6): scope or definitions of the instrument.
+- Context omitted: scope: flemish-energy-decree-2009 Art. 7.2.1 (p-ce2ca7fa92a0a255d30c3af3, p-2e7fd005fd0a8be89556a33d): scope or definitions of the instrument.
+- Context omitted: scope: flemish-energy-decree-2009 Art. 7.2.3 (p-f50ec5abf6a45624747e74c1, p-cdd48d61bfe2075f4c76ff7d, p-3e4a379bd29868f2a8179da9): scope or definitions of the instrument.
+
+---
+
+Canonical context: context/lk-4e675b1d-8572-4dd7-8fd3-af64a7d7a924.md
+
+# Legal context: lk-4e675b1d-8572-4dd7-8fd3-af64a7d7a924
+
+Mechanical reading list, not a legal conclusion. Read every part before writing a proposition. A part that is not listed may still exist: an empty section does not prove that no exception, amendment or derogation exists. Quote only from the original versions, and record what you could not read in limitations. Retrieve full passages with source.passages; use source.context or source.search for additional scope, exceptions, amendments and cross-references. Budget omissions are reading locators, not permission to skip material evidence. Annex rubric navigation may split a canonical passage across multiple locators; retrieve the unchanged original passage ID before quoting.
+
+## Target articles (whole article or marked excerpt)
+
+### flemish-energy-decree-2009 · Art. 11.1/1.3 · LEGISLATION
+
+Why: assigned passage, whole article. Passages: p-ee8bcc74ff7873c4df4fdd11. Existing records: lk-4e675b1d-8572-4dd7-8fd3-af64a7d7a924 (prohibition); lk-c842127b-68c0-49d5-850c-4cd7da99f0f3 (prohibition).
+
+> Het is verboden om een stookolieketel te plaatsen in zowel residentiële als niet-residentiële gebouwen waarvoor de omgevingsvergunning voor stedenbouwkundige handelingen met betrekking tot nieuwbouw of de ingrijpende energetische renovatie wordt aangevraagd vanaf 1 januari 2022. Met behoud van de toepassing van het eerste lid mag bij bestaande residentiële gebouwen en bij niet-residentiële gebouwen vanaf 1 januari 2022 alleen nog een stookolieketel of een ketellichaam worden vervangen door een andere stookolieketel of een ander ketellichaam, of een andere verwarmingstechnologie dan een stookolieketel worden vervangen door een stookolieketel, als er ter hoogte van het gebouw geen aardgasnet in de straat beschikbaar is of als het gebouw niet door een onderboring op de aardgasleiding aan de overkant van de straat kan worden aangesloten.
+
+## Other instruments: articles the target cites
+
+None found mechanically.
+
+## Same instrument: articles that refer to the target
+
+None found mechanically.
+
+## Other archived texts that cite the target article
+
+None found mechanically.
+
+## Other archived versions or copies of this instrument
+
+None found mechanically.
+
+## Same instrument: articles the target cites
+
+None found mechanically.
+
+## Scope and definition articles
+
+### flemish-energy-decree-2009 · Art. 4.8.1 · LEGISLATION
+
+Why: scope or definitions of the instrument. Passages: p-753278911c6922403e5d5178, p-6b4a0b462b3d6308d8ae2a28.
+
+Read identical shared excerpt S3 above (canonical context/lk-4ce4b13b-258d-473d-897c-538d9ee7bb28.md:65).
+
+### flemish-energy-decree-2009 · Art. 13.7.2 · LEGISLATION
+
+Why: scope or definitions of the instrument. Passages: p-3873e36b71ece42eec4dea5c.
+
+> Artikel 71, §3, van het kaderdecreet Vlaamse Handhaving van 14 juli 2023 is van toepassing op de krachtens dit decreet opgelegde administratieve geldboetes.
+
+### flemish-energy-decree-2009 · Art. 12.3.1 · LEGISLATION
+
+Why: scope or definitions of the instrument. Passages: p-2bdfbaa841034f5436d26e42, p-ffd5e17fccb6a2d4a2a3e87f, p-94f926abe4b314aba9204deb.
+
+Read identical shared excerpt S13 above (canonical context/lk-4ce4b13b-258d-473d-897c-538d9ee7bb28.md:77).
+
+## Neighbouring articles
+
+### flemish-energy-decree-2009 · Art. 8.8.1 · LEGISLATION
+
+Why: neighbouring article. Passages: p-e193d2346025027068b11802. Existing records: lk-f099b4ae-6a9c-4211-97ae-f624fc15968e (reference).
+
+> De Vlaamse Regering kan voor de toekenning van tegemoetkomingen als vermeld in deze titel of groenestroomcertificaten en warmte-krachtcertificaten als vermeld in titel VII, persoonsgegevens van natuurlijke personen opvragen die verband houden met de voorwaarden die de Vlaamse Regering krachtens dit decreet vaststelt en die noodzakelijk zijn om de tegemoetkoming of certificaten toe te kennen aan de aanvrager. Met behoud van de toepassing van artikel 12.6.1, §3, omvat dit minstens identiteitsgegevens van de aanvrager, adresgegevens, het rekeningnummer waarop de premie wordt uitbetaald en andere gegevens die noodzakelijk zijn om aan de inhoudelijke voorwaarden te voldoen. De Vlaamse Regering kan de medewerking van de diensten van de Vlaamse overheid, van de distributienetbeheerder of zijn werkmaatschappij of van de energiehuizen opleggen voor taken krachtens dit decreet voor de verwerking van de persoonsgegevens, vermeld in het eerste lid. De dienst die de Vlaamse Regering aanwijst, gebruikt het uniek loket, vermeld in artikel 12.6.1, tenzij het anders bepaald is door de Vlaamse Regering. De persoonsgegevens worden verwerkt conform artikel 12.4.1 en 12.6.1.
+
+### flemish-energy-decree-2009 · Art. 13.4.6 · LEGISLATION
+
+Why: neighbouring article. Passages: p-fb6a1a2525d03ee23247fc14, p-29b0d3c668ddc8c562597b08, p-3a5dd6497585204cfd8687e7. Existing records: lk-6a6add14-4ec8-489f-b15b-e15a72669f26 (deadline); lk-b9ab44fa-4a51-4b0d-9790-adfd8ae4279a (financial).
+
+> §1. Als uit de EPB-aangifte blijkt dat de EPB-eisen vermeld in artikel 11.1.1, § 1, niet werden gerespecteerd, legt het VEKA, tot vijf jaar na de indiening van de EPB-aangifte, de aangifteplichtige een administratieve geldboete op van : 1° 60 euro per afwijking van 1 W/K op het vlak van de thermische isolatie van de constructie-elementen en het K-peil, zoals bepaald in 1.1.1 en 1.1.2 van de bijlage bij dit decreet; 2° 24 eurocent per afwijking van 1 MJ/jaar op het vlak van de globale energetische prestatie, zoals bepaald in 1.2 van de bijlage bij dit decreet; 3° 48 eurocent per 1000 Kh en per m3 afwijking op het vlak van het risico op oververhitting, zoals bepaald in 1.3 van de bijlage bij dit decreet; 4° 4 euro per afwijking van 1 m3/h op het vlak van de ventilatievoorzieningen, zoals bepaald in 1.4 van de bijlage bij dit decreet; 5° 86 eurocent per afwijking van 1 kWh/jaar op het vlak van de netto-energiebehoefte voor verwarming, zoals bepaald in punt 1.5 van de bijlage, die bij dit decreet is gevoegd; 6° 100 euro per afwijking van 1 m2 op het systeemrendement van ketels op gasvormige en vloeibare brandstof, bepaald op de wijze, vermeld in punt 1.7.1 van de bijlage bij dit decreet; 7° 15 euro per afwijking van 1 m2 op het systeemrendement van elektrische bodem/water warmtepompen, elektrische water/water warmtepompen, elektrische lucht/water warmtepompen en elektrische lucht/lucht warmtepompen, bepaald op de wijze, vermeld in punt 1.7.2 van de bijlage bij dit decreet; 8° 1,75 euro per afwijking van 1 W op het maximaal toegestaan vermogen voor directe elektrische verwarming, bepaald op de wijze, vermeld in punt 1.7.3 van de bijlage bij dit decreet; 9° 75 cent per afwijking van 1 W op het maximaal toegestaan vermogen voor elektrische warmwaterproductietoestellen, bepaald op de wijze, vermeld in punt 1.7.4 van de bijlage bij dit decreet; 10° 30 euro per afwijking van 1 m2.K/W op de isolatie van circulatieleidingen en combilussen, bepaald op de wijze, vermeld in punt 1.7.5 van de bijlage bij dit decreet; 11° 14 euro per afwijking van 1 m2 op het systeemrendement van ijswaterinstallaties, bepaald op de wijze, vermeld in punt 1.7.6 van de bijlage bij dit decreet; 12° 30 eurocent per afwijking van 1 %.m2 op het warmteterugwinrendement van centrale ventilatiesystemen, bepaald op de wijze, vermeld in punt 1.7.7, 1°, van de bijlage bij dit decreet; 13° 22 euro per afwijking van 1 m2 op de systeemfactor van centrale mechanische ventilatiesystemen, bepaald op de wijze, vermeld in punt 1.7.7, 2°, van de bijlage bij dit decreet; 14° 1,75 euro per afwijking van 1 W op het maximaal equivalente specifiek geïnstalleerd vermogen van verlichtingssystemen, bepaald op de wijze, vermeld in punt 1.7.8 van de bijlage bij dit decreet; 15° 2,5 euro per afwijking van 1 m2 op de eis betreffende de energieverbruiksmeters, bepaald op de wijze, vermeld in punt 1.7.9 van de bijlage bij dit decreet; 16° 100 euro per afwijking van 1 m2 op de systeemfactor van systemen van externe …[cut; read the original]
+
+## Acts that amended the target text (Justel markers)
+
+None found mechanically.
+
+## Linked archived instruments (check each for exceptions, derogations and later versions)
+
+Cited by the target passages first, then cited by this instrument, then citing it. Counts are mechanical date-and-type matches, not verified links.
+
+- flemish-energy-decree-2010 (LEGISLATION): Flemish government decree of 19 November 2010 on general energy policy provisions (Energiebesluit, incl. energ. Cited by target 0, by this instrument 2; cites it 148.
+- flemish-permit-decree-2014 (LEGISLATION): Flemish decree of 25 April 2014 on the environmental permit (Codex Vlaanderen open data). Cited by target 0, by this instrument 7; cites it 4.
+- flemish-housing-code-government-decree-2021 (LEGISLATION): Besluit Vlaamse Codex Wonen van 2021, government decree of 11 September 2020 (Codex Vlaanderen open data), inc. Cited by target 0, by this instrument 0; cites it 8.
+- flemish-single-desk-premiums-decree-2022-02-04 (LEGISLATION): Flemish government decree of 4 February 2022 setting up a single desk for certain housing and energy premiums. Cited by target 0, by this instrument 0; cites it 8.
+- flemish-environmental-enforcement-government-decree-2025-05-23 (LEGISLATION): Flemish government decree of 23 May 2025 on environmental enforcement (Omgevingshandhavingsbesluit, Gazette 28. Cited by target 0, by this instrument 0; cites it 7.
+- flemish-vlarem-ii-1995 (LEGISLATION): Flemish government decree of 1 June 1995 on general and sectoral environmental provisions (VLAREM II), Codex V. Cited by target 0, by this instrument 0; cites it 7.
+- flemish-vlarem-ii-1995-codex-2026-12-10 (LEGISLATION): VLAREM II (Flemish government decree of 1 June 1995 on general and sectoral provisions on environmental hygien. Cited by target 0, by this instrument 0; cites it 7.
+- flemish-vlarem-ii-1995-codex-2026-12-13 (LEGISLATION): VLAREM II (Flemish government decree of 1 June 1995 on general and sectoral provisions on environmental hygien. Cited by target 0, by this instrument 0; cites it 7.
+- be-2017011332-gazette-article (LEGISLATION): Flemish decree of 17 February 2017 amending the Energiedecreet concerning energy performance of buildings, NUM. Cited by target 0, by this instrument 0; cites it 5.
+- brussels-renovation-premiums-annex-1-2023 (LEGISLATION): Belgian Official Gazette of 20 January 2023, edition 2, with the Brussels ministerial decree of 19 December 20. Cited by target 0, by this instrument 0; cites it 5.
+- flemish-dabm-decree-1995 (LEGISLATION): Flemish decree of 5 April 1995 containing general provisions on environmental policy (DABM, Gazette 3 June 199. Cited by target 0, by this instrument 2; cites it 3.
+- flemish-energy-climate-amending-decree-2026-05-29 (LEGISLATION): Flemish government decree of 29 May 2026 amending various provisions on energy and climate (Energiebesluit ame. Cited by target 0, by this instrument 0; cites it 5.
+- flemish-housing-codex-decree-2020-07-17 (LEGISLATION): Vlaamse Codex Wonen van 2021, decree on Flemish housing policy codified on 17 July 2020 (Codex Vlaanderen open. Cited by target 0, by this instrument 0; cites it 5.
+- flemish-energy-ministerial-decision (LEGISLATION): Flemish ministerial decree of 28 December 2018 on energy performance, certificates, contractor and installer c. Cited by target 0, by this instrument 0; cites it 4.
+- flemish-environment-clp-technical-update-decree-2014-05-16 (LEGISLATION): Flemish government decree of 16 May 2014 amending various environmental decrees to adapt them to the evolution. Cited by target 0, by this instrument 0; cites it 4.
+- flemish-environment-eu-directives-amendment-decree-2013-06-07 (LEGISLATION): Flemish government decree of 7 June 2013 amending various environmental decrees to transpose European directiv. Cited by target 0, by this instrument 0; cites it 4.
+- judicial-code-part-3-competence-1967 (LEGISLATION): Judicial Code, Part III: competence (arts. 556 to 663, incl. art. 584 on interim measures by the president), J. Cited by target 0, by this instrument 0; cites it 3.
+- be-2023047706-gazette-article (LEGISLATION): Flemish decree of 10 November 2023 amending the Energiedecreet concerning network management, energy efficienc. Cited by target 0, by this instrument 0; cites it 2.
+- federal-grid-code-royal-decree-2019-04-22-gazette (LEGISLATION): Royal decree of 22 April 2019 establishing a technical regulation for the management of the electricity transm. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-energy-premium-technical-rules-ministerial-decree-2025-06-26 (LEGISLATION): Flemish ministerial decree of 26 June 2025 on detailed rules and technical requirements of Energy Decree arts.. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-energy-premiums-ministerial-decree-2022-05-20 (LEGISLATION): Flemish ministerial decree of 20 May 2022 on rules and technical requirements for energy premiums, Gazette tex. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-energy-premiums-ministerial-decree-2022-05-20-last-version (LEGISLATION): Flemish ministerial decree of 20 May 2022 on rules and technical requirements for energy premiums, Justel arch. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-foreign-workers-government-decree-2018 (LEGISLATION): Flemish government decree of 7 December 2018 implementing the Act of 30 April 1999 on the employment of foreig. Cited by target 0, by this instrument 2; cites it 0.
+- flemish-integral-water-policy-decree-2018-codified (LEGISLATION): Flemish decree of 18 July 2003 on integral water policy, coordinated on 15 June 2018 (codified decree, ratifie. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-lez-annex-gazette-2017-05-09 (LEGISLATION): Belgian Official Gazette of 9 May 2017, first edition, whole issue (mostly other texts, chiefly the royal decr. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-natural-gas-distribution-safety-decree-2026-05-29 (LEGISLATION): Flemish government decree of 29 May 2026 on safety measures for natural gas distribution installations and wor. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-notification-acts-decree-2010-07-16 (LEGISLATION): Flemish government decree of 16 July 2010 on acts subject to notification under the Flemish Spatial Planning C. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-vlarebo-2007 (LEGISLATION): Flemish government decree of 14 December 2007 establishing VLAREBO, Codex Vlaanderen open data. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-vlarel-2010 (LEGISLATION): Flemish government decree of 19 November 2010 establishing the Flemish regulation on environmental recognition. Cited by target 0, by this instrument 2; cites it 0.
+- mvp-technical-ministerial-decree-2026 (LEGISLATION): Flemish ministerial decree of 25 February 2026 on the rules and technical requirements of the Energiebesluit a. Cited by target 0, by this instrument 0; cites it 2.
+- public-procurement-act-2016 (LEGISLATION): Public Procurement Act of 17 June 2016, Justel consolidated text. Cited by target 0, by this instrument 2; cites it 0.
+- public-procurement-award-royal-decree-2017-04-18 (LEGISLATION): Royal decree of 18 April 2017 on the award of public contracts in the classic sectors, Justel consolidated tex. Cited by target 0, by this instrument 2; cites it 0.
+- special-act-institutional-reform-1980-08-08 (LEGISLATION): Special Act of 8 August 1980 on institutional reform, Justel consolidated text (art. 6, § 1, IX). Cited by target 0, by this instrument 2; cites it 0.
+- vcro-codex (LEGISLATION): Vlaamse Codex Ruimtelijke Ordening of 15 May 2009 (VCRO), Codex Vlaanderen consolidated text. Cited by target 0, by this instrument 0; cites it 2.
+- breyne-act-1971 (LEGISLATION): Act of 9 July 1971 on house building and the sale of dwellings to be built or under construction (Breyne Act),. Cited by target 0, by this instrument 1; cites it 0.
+- constitutional-court-special-act-1989-01-06 (LEGISLATION): Special Act of 6 January 1989 on the Constitutional Court, consolidated (Justel, Dutch). Cited by target 0, by this instrument 1; cites it 0.
+- flemish-central-heating-maintenance-decree-2006-12-08 (LEGISLATION): Flemish government decree of 8 December 2006 on the maintenance and inspection of central heating appliances f. Cited by target 0, by this instrument 0; cites it 1.
+- flemish-energy-premiums-amendment-ministerial-decree-2022-06-29 (LEGISLATION): Flemish ministerial decree of 29 June 2022 amending the ministerial decrees of 20 and 23 May 2022 on energy pr. Cited by target 0, by this instrument 0; cites it 1.
+- flemish-energy-premiums-amendment-ministerial-decree-2024-04-15 (LEGISLATION): Flemish ministerial decree of 15 April 2024 amending the ministerial decree of 20 May 2022 on energy premiums. Cited by target 0, by this instrument 0; cites it 1.
+- flemish-enforcement-framework-decree-2023 (LEGISLATION): Flemish framework decree of 14 July 2023 on enforcing Flemish regulation (Kaderdecreet Vlaamse Handhaving), co. Cited by target 0, by this instrument 1; cites it 0.
+- 21 additional instrument locators: flemish-enforcement-framework-decree-2023-codex, flemish-environment-agriculture-amendment-decree-2019-05-03, flemish-environment-agriculture-amendment-decree-2019-05-03-codex, flemish-epb-ministerial-decree-2024-10-29-gazette, flemish-heritage-government-decree-2014, flemish-industrial-emissions-decree-2026-10-01, flemish-materials-decree-2011, flemish-permit-free-acts-amendment-decree-2016-07-15, flemish-permit-free-acts-decree-2010-07-16, flemish-permit-free-acts-decree-2010-07-16-codex, flemish-vlarem-ii-annex-1-rubrics-1-2-2026-11-03, flemish-vlarem-ii-annex-1-rubrics-16-18-2026-11-03, flemish-vlarem-ii-industrial-emissions-amendment-decree-2026-10-01, flemish-water-codification-implementing-amendment-decree-2019-04-26, fluvius-gas-connection-regulation-2020, fps-finance-late-payment-rate-page, late-payment-act-2002, pipelines-act-1965, pipelines-act-1965-implementing-decrees-list, wage-protection-act-1965, walloon-road-works-decree-2009
+
+## Further archived texts citing the target article (not shown)
+
+None.
+
+## Additional context omitted by collection limits
+
+Retrieve every material passage with source.passages before concluding that context is complete.
+- Context omitted: scope: flemish-energy-decree-2009 Art. 1.1.3 (p-2877c7e5bef81023f57f723d, p-32b153004d516d1908ddfeaf, p-b0eb01d70159bafe32ace7fe, p-45ebfb52dac74f3e4ba5991a, p-b55cc61a6147e3322a50e4d1, p-181f45a70d5490624441e137, p-7f17e71a628dd4f56de0e47d, p-0488577c61ea1a0f542c1836, p-07e151715ad38b7d0955e0bc, p-8170d0b1b52659f492f9a480, p-151898f73f0baf29dd0fcc02, p-33f5f7bab4c49d41e140256f, p-f172cd927ed50343734f4904, p-8ab2659d91532284df06d9d4, p-f087d6bd40bd71aa217d0238, p-1127c4881fdb0f307cc248d5, p-2e2b6ba21ddeef2df7a124d2, p-e727db38b7da261843411900, p-65fa56880ba1193199e5d133, p-ce289a8c65f644aa07002043, p-f3e3270558aba6e7250f0ec6): scope or definitions of the instrument.
+- Context omitted: scope: flemish-energy-decree-2009 Art. 7.2.1 (p-ce2ca7fa92a0a255d30c3af3, p-2e7fd005fd0a8be89556a33d): scope or definitions of the instrument.
+- Context omitted: scope: flemish-energy-decree-2009 Art. 7.2.3 (p-f50ec5abf6a45624747e74c1, p-cdd48d61bfe2075f4c76ff7d, p-3e4a379bd29868f2a8179da9): scope or definitions of the instrument.
+
+---
+
+Canonical context: context/lk-4ea5f702-452a-4a0b-b15a-ff5723322e09.md
+
+# Legal context: lk-4ea5f702-452a-4a0b-b15a-ff5723322e09
+
+Mechanical reading list, not a legal conclusion. Read every part before writing a proposition. A part that is not listed may still exist: an empty section does not prove that no exception, amendment or derogation exists. Quote only from the original versions, and record what you could not read in limitations. Retrieve full passages with source.passages; use source.context or source.search for additional scope, exceptions, amendments and cross-references. Budget omissions are reading locators, not permission to skip material evidence. Annex rubric navigation may split a canonical passage across multiple locators; retrieve the unchanged original passage ID before quoting.
+
+## Target articles (whole article or marked excerpt)
+
+### flemish-energy-decree-2009 · Art. 14.2.3 · LEGISLATION
+
+Why: assigned passage, whole article. Passages: p-f68f775fc1403a16980687f1, p-09acae613b1fe848935666e4. Existing records: lk-3f556a4d-beb3-4f4f-b794-3591cb58c9b2 (reference); lk-4ea5f702-452a-4a0b-b15a-ff5723322e09 (deadline).
+
+> § 1. De Vlaamse Regering kan nadere regels bepalen betreffende de procedure en de modaliteiten voor de vordering van de heffing door de toegangshouder, de betaling van de geïnde bedragen aan het Energiefonds en de invordering. Ze bepaalt welke informatie aan de Vlaamse Belastingdienst moet worden meegedeeld en de inlichtingen die nodig zijn voor de controle en de invordering van de heffing. § 2. In afwijking van artikel 14.2.2, dienen de eerste doorstortingen door de toegangshouders op de rekening van het Vlaamse Gewest van alle door hen conform artikel 14.2.2, § 1, voor het heffingsjaar 2018 reeds geïnde heffingen pas tegen uiterlijk 30 juli 2018 te geschieden.
+
+## Other instruments: articles the target cites
+
+None found mechanically.
+
+## Same instrument: articles that refer to the target
+
+None found mechanically.
+
+## Other archived texts that cite the target article
+
+### flemish-energy-climate-amending-decree-2026-05-29 · Art. 54 · LEGISLATION
+
+Why: cites art. 14.2.3 of this instrument. Passages: p-84a5338a822df6cbd2d30510.
+
+> …mer, ... 10 de volgende rij ingevoegd tennishal, padelhal, petanquehal 10 ". HOOFDSTUK 4. - Wijzigingen van het besluit van de Vlaamse Regering van 3 juli 2015 tot aanduiding van de bevoegde controle-ambtenaren, vermeld in artikel 13.1.6, eerste lid, van het Energiedecreet van 8 mei 2009, tot vaststelling van de verplichte gegevens die de toegangshouders moeten overmaken, vermeld in artikel 14.2.2, § 2, tweede lid, van het Energiedecreet van 8 mei 2009 en tot bepaling van het uitstel van doorstorting van de heffing, vermeld in artikel 14.2.3 van het Energiedecreet van 8 mei 2009 bij de heffing op de afnamepunten van elektriciteit
+
+### flemish-energy-climate-amending-decree-2026-05-29 · Art. 55 · LEGISLATION
+
+Why: cites art. 14.2.3 of this instrument. Passages: p-804290b84830ee2627559de5.
+
+> Art. 55. In artikel 1, van het besluit van de Vlaamse Regering van 3 juli 2015 tot aanduiding van de bevoegde controle-ambtenaren, vermeld in artikel 13.1.6, eerste lid, van het Energiedecreet van 8 mei 2009, tot vaststelling van de verplichte gegevens die de toegangshouders moeten overmaken, vermeld in artikel 14.2.2, § 2, tweede lid, van het Energiedecreet van 8 mei 2009 en tot bepaling van het uitstel van doorstorting van de heffing, vermeld in artikel 14.2.3 van het Energiedecreet van 8 mei 2009 bij de heffing op de afnamepunten van elektriciteit, gewijzigd bij het besluit van de Vlaamse Regering van 1 juni 2018, worden de volgende wijzigingen aangebracht: 1� aan het eerste lid, 4�, wordt de zinsnede ", per tarief, vermeld in artikel 14.1.2 van het Energiedecreet van 8 mei 2009" toegevoegd; 2� aan het tweede lid wordt de zinsnede ", door middel van een formulier dat de Vlaamse Belastingdienst ter beschikking stelt" toegevoegd. HOOFDSTUK 5. - Wijzigingen van het besluit van de Vlaamse Regering van 7 juni 2024 over het vervoer van koolstofdioxide via pijpleidingen in het Vlaamse Gewest
+
+## Other archived versions or copies of this instrument
+
+None found mechanically.
+
+## Same instrument: articles the target cites
+
+### flemish-energy-decree-2009 · Art. 14.2.2 · LEGISLATION
+
+Why: article cited by the target (art. 14.2.2). Passages: p-7dde096b6596b4ea2102265b, p-dfe2f351bd4dd0d3d8658448, p-ad8261f934ec6cc278ea44e9. Existing records: lk-3d057073-1418-4cb0-9969-c4b6552b126e (financial); lk-70b63e86-41a2-4f20-a2d8-d6be8a12c47e (obligation); lk-e7b59cfb-1247-4cfb-a284-e466f9b9ba0b (obligation).
+
+> § 1. De heffing, vermeld in hoofdstuk I, wordt voor rekening van het Vlaamse Gewest geïnd door de toegangshouder van het afnamepunt via diens afrekeningsfacturen en slotfacturen. Indien er gedurende een bepaalde kalendermaand voor een afnamepunt echter meerdere achtereenvolgende toegangshouders in het toegangsregister zijn opgenomen, dan wordt de heffing voor die maand pro rata temporis door elk van die toegangshouders aangerekend en geïnd. De factuur die naar de afnemer wordt verstuurd, vermeldt de precieze vergoeding die de afnemer verschuldigd is en geldt als verzoek tot betaling van de verschuldigde heffing. De betalingstermijn bedraagt ten minste vijftien dagen en begint te lopen op de verzendingsdatum van het verzoek tot betaling. § 1/1. Voor het toepassen van het tarief, vermeld in artikel 14.1.2, eerste lid, 1°, brengt elke elektriciteitsdistributienetbeheerder tegen uiterlijk de vijftiende dag van elke maand en dit voor het eerst uiterlijk op 15 april 2018 iedere toegangshouder op de hoogte van het feit of er op het adres van de afnamepunten waarvoor die toegangshouder als dusdanig in het toegangsregister van die elektriciteitsdistributienetbeheerder staat geregistreerd op de eerste dag van de vorige maand minstens één natuurlijke persoon was gedomicilieerd. In afwijking van eerste lid brengt elke elektriciteitsdistributienetbeheerder voor het toepassen van het tarief, vermeld in artikel 14.1.2, eerste lid, 1°, vanaf 1 januari 2019 tegen uiterlijk de eerste dag van elke maand iedere toegangshouder op de hoogte van het feit of er op het adres van de afnamepunten waarvoor die toegangshouder als dusdanig in het toegangsregister van die elektriciteitsdistributienetbeheerder staat geregistreerd op de eerste dag van de vorige maand minstens één natuurlijke persoon was gedomicilieerd. De elektriciteitsdistributienetbeheerder doet voor de taak, vermeld in het eerste lid, een beroep op de gegevens uit een authentieke gegevensbron als vermeld in artikel 2, 2°, van het decreet van 18 juli 2008 betreffende het elektronische bestuurlijke gegevensverkeer. Hieronder wordt minstens verstaan de Kruispuntdatabank van de Sociale Zekerheid en het Rijksregister. De elektriciteitsdistributienetbeheerders bekomen van het Rijksregister voor die afnamepunten de NAW-gegevens, te weten naam, adres en woonplaats, en het rijksregisternummer en kunnen die gebruiken bij de volgende periodieke koppelingen met het Rijksregister. De Vlaamse Regering kan nadere regels bepalen met b …[cut; read the original]
+
+## Scope and definition articles
+
+### flemish-energy-decree-2009 · Art. 4.8.1 · LEGISLATION
+
+Why: scope or definitions of the instrument. Passages: p-753278911c6922403e5d5178, p-6b4a0b462b3d6308d8ae2a28.
+
+Read identical shared excerpt S3 above (canonical context/lk-4ce4b13b-258d-473d-897c-538d9ee7bb28.md:65).
+
+### flemish-energy-decree-2009 · Art. 13.7.2 · LEGISLATION
+
+Why: scope or definitions of the instrument. Passages: p-3873e36b71ece42eec4dea5c.
+
+> Artikel 71, §3, van het kaderdecreet Vlaamse Handhaving van 14 juli 2023 is van toepassing op de krachtens dit decreet opgelegde administratieve geldboetes.
+
+### flemish-energy-decree-2009 · Art. 12.3.1 · LEGISLATION
+
+Why: scope or definitions of the instrument. Passages: p-2bdfbaa841034f5436d26e42, p-ffd5e17fccb6a2d4a2a3e87f, p-94f926abe4b314aba9204deb.
+
+Read identical shared excerpt S13 above (canonical context/lk-4ce4b13b-258d-473d-897c-538d9ee7bb28.md:77).
+
+## Neighbouring articles
+
+### flemish-energy-decree-2009 · Art. 14.1.3/1 · LEGISLATION
+
+Why: neighbouring article. Passages: p-d5c82ed5fd442602084840ce. Existing records: lk-154f787d-2b46-4c3a-a0b5-c3057dc6751b (financial).
+
+> Het tarief, vermeld in artikel 14.1.2, 1°, van dit decreet, wordt verminderd tot 0,00 euro als residentiële afnemer, vermeld in artikel 14.1.1, § 2, een beschermde afnemer is als vermeld in artikel 1.1.1, § 2, 7°, van het Energiebesluit van 19 november 2010. Deze vermindering wordt toegepast pro rata temporis voor de periode dat de afnemer of het afnamepunt tot de categorieën, vermeld in het eerste lid, behoort.
+
+### flemish-energy-decree-2009 · Art. 14.2.1 · LEGISLATION
+
+Why: neighbouring article. Passages: p-a0a378f649789ea8c6e6b1e8.
+
+> ...
+
+## Acts that amended the target text (Justel markers)
+
+None found mechanically.
+
+## Linked archived instruments (check each for exceptions, derogations and later versions)
+
+Cited by the target passages first, then cited by this instrument, then citing it. Counts are mechanical date-and-type matches, not verified links.
+
+- flemish-energy-decree-2010 (LEGISLATION): Flemish government decree of 19 November 2010 on general energy policy provisions (Energiebesluit, incl. energ. Cited by target 0, by this instrument 2; cites it 148.
+- flemish-permit-decree-2014 (LEGISLATION): Flemish decree of 25 April 2014 on the environmental permit (Codex Vlaanderen open data). Cited by target 0, by this instrument 7; cites it 4.
+- flemish-housing-code-government-decree-2021 (LEGISLATION): Besluit Vlaamse Codex Wonen van 2021, government decree of 11 September 2020 (Codex Vlaanderen open data), inc. Cited by target 0, by this instrument 0; cites it 8.
+- flemish-single-desk-premiums-decree-2022-02-04 (LEGISLATION): Flemish government decree of 4 February 2022 setting up a single desk for certain housing and energy premiums. Cited by target 0, by this instrument 0; cites it 8.
+- flemish-environmental-enforcement-government-decree-2025-05-23 (LEGISLATION): Flemish government decree of 23 May 2025 on environmental enforcement (Omgevingshandhavingsbesluit, Gazette 28. Cited by target 0, by this instrument 0; cites it 7.
+- flemish-vlarem-ii-1995 (LEGISLATION): Flemish government decree of 1 June 1995 on general and sectoral environmental provisions (VLAREM II), Codex V. Cited by target 0, by this instrument 0; cites it 7.
+- flemish-vlarem-ii-1995-codex-2026-12-10 (LEGISLATION): VLAREM II (Flemish government decree of 1 June 1995 on general and sectoral provisions on environmental hygien. Cited by target 0, by this instrument 0; cites it 7.
+- flemish-vlarem-ii-1995-codex-2026-12-13 (LEGISLATION): VLAREM II (Flemish government decree of 1 June 1995 on general and sectoral provisions on environmental hygien. Cited by target 0, by this instrument 0; cites it 7.
+- be-2017011332-gazette-article (LEGISLATION): Flemish decree of 17 February 2017 amending the Energiedecreet concerning energy performance of buildings, NUM. Cited by target 0, by this instrument 0; cites it 5.
+- brussels-renovation-premiums-annex-1-2023 (LEGISLATION): Belgian Official Gazette of 20 January 2023, edition 2, with the Brussels ministerial decree of 19 December 20. Cited by target 0, by this instrument 0; cites it 5.
+- flemish-dabm-decree-1995 (LEGISLATION): Flemish decree of 5 April 1995 containing general provisions on environmental policy (DABM, Gazette 3 June 199. Cited by target 0, by this instrument 2; cites it 3.
+- flemish-energy-climate-amending-decree-2026-05-29 (LEGISLATION): Flemish government decree of 29 May 2026 amending various provisions on energy and climate (Energiebesluit ame. Cited by target 0, by this instrument 0; cites it 5.
+- flemish-housing-codex-decree-2020-07-17 (LEGISLATION): Vlaamse Codex Wonen van 2021, decree on Flemish housing policy codified on 17 July 2020 (Codex Vlaanderen open. Cited by target 0, by this instrument 0; cites it 5.
+- flemish-energy-ministerial-decision (LEGISLATION): Flemish ministerial decree of 28 December 2018 on energy performance, certificates, contractor and installer c. Cited by target 0, by this instrument 0; cites it 4.
+- flemish-environment-clp-technical-update-decree-2014-05-16 (LEGISLATION): Flemish government decree of 16 May 2014 amending various environmental decrees to adapt them to the evolution. Cited by target 0, by this instrument 0; cites it 4.
+- flemish-environment-eu-directives-amendment-decree-2013-06-07 (LEGISLATION): Flemish government decree of 7 June 2013 amending various environmental decrees to transpose European directiv. Cited by target 0, by this instrument 0; cites it 4.
+- judicial-code-part-3-competence-1967 (LEGISLATION): Judicial Code, Part III: competence (arts. 556 to 663, incl. art. 584 on interim measures by the president), J. Cited by target 0, by this instrument 0; cites it 3.
+- be-2023047706-gazette-article (LEGISLATION): Flemish decree of 10 November 2023 amending the Energiedecreet concerning network management, energy efficienc. Cited by target 0, by this instrument 0; cites it 2.
+- federal-grid-code-royal-decree-2019-04-22-gazette (LEGISLATION): Royal decree of 22 April 2019 establishing a technical regulation for the management of the electricity transm. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-energy-premium-technical-rules-ministerial-decree-2025-06-26 (LEGISLATION): Flemish ministerial decree of 26 June 2025 on detailed rules and technical requirements of Energy Decree arts.. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-energy-premiums-ministerial-decree-2022-05-20 (LEGISLATION): Flemish ministerial decree of 20 May 2022 on rules and technical requirements for energy premiums, Gazette tex. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-energy-premiums-ministerial-decree-2022-05-20-last-version (LEGISLATION): Flemish ministerial decree of 20 May 2022 on rules and technical requirements for energy premiums, Justel arch. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-foreign-workers-government-decree-2018 (LEGISLATION): Flemish government decree of 7 December 2018 implementing the Act of 30 April 1999 on the employment of foreig. Cited by target 0, by this instrument 2; cites it 0.
+- flemish-integral-water-policy-decree-2018-codified (LEGISLATION): Flemish decree of 18 July 2003 on integral water policy, coordinated on 15 June 2018 (codified decree, ratifie. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-lez-annex-gazette-2017-05-09 (LEGISLATION): Belgian Official Gazette of 9 May 2017, first edition, whole issue (mostly other texts, chiefly the royal decr. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-natural-gas-distribution-safety-decree-2026-05-29 (LEGISLATION): Flemish government decree of 29 May 2026 on safety measures for natural gas distribution installations and wor. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-notification-acts-decree-2010-07-16 (LEGISLATION): Flemish government decree of 16 July 2010 on acts subject to notification under the Flemish Spatial Planning C. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-vlarebo-2007 (LEGISLATION): Flemish government decree of 14 December 2007 establishing VLAREBO, Codex Vlaanderen open data. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-vlarel-2010 (LEGISLATION): Flemish government decree of 19 November 2010 establishing the Flemish regulation on environmental recognition. Cited by target 0, by this instrument 2; cites it 0.
+- mvp-technical-ministerial-decree-2026 (LEGISLATION): Flemish ministerial decree of 25 February 2026 on the rules and technical requirements of the Energiebesluit a. Cited by target 0, by this instrument 0; cites it 2.
+- public-procurement-act-2016 (LEGISLATION): Public Procurement Act of 17 June 2016, Justel consolidated text. Cited by target 0, by this instrument 2; cites it 0.
+- public-procurement-award-royal-decree-2017-04-18 (LEGISLATION): Royal decree of 18 April 2017 on the award of public contracts in the classic sectors, Justel consolidated tex. Cited by target 0, by this instrument 2; cites it 0.
+- special-act-institutional-reform-1980-08-08 (LEGISLATION): Special Act of 8 August 1980 on institutional reform, Justel consolidated text (art. 6, § 1, IX). Cited by target 0, by this instrument 2; cites it 0.
+- vcro-codex (LEGISLATION): Vlaamse Codex Ruimtelijke Ordening of 15 May 2009 (VCRO), Codex Vlaanderen consolidated text. Cited by target 0, by this instrument 0; cites it 2.
+- breyne-act-1971 (LEGISLATION): Act of 9 July 1971 on house building and the sale of dwellings to be built or under construction (Breyne Act),. Cited by target 0, by this instrument 1; cites it 0.
+- constitutional-court-special-act-1989-01-06 (LEGISLATION): Special Act of 6 January 1989 on the Constitutional Court, consolidated (Justel, Dutch). Cited by target 0, by this instrument 1; cites it 0.
+- flemish-central-heating-maintenance-decree-2006-12-08 (LEGISLATION): Flemish government decree of 8 December 2006 on the maintenance and inspection of central heating appliances f. Cited by target 0, by this instrument 0; cites it 1.
+- flemish-energy-premiums-amendment-ministerial-decree-2022-06-29 (LEGISLATION): Flemish ministerial decree of 29 June 2022 amending the ministerial decrees of 20 and 23 May 2022 on energy pr. Cited by target 0, by this instrument 0; cites it 1.
+- flemish-energy-premiums-amendment-ministerial-decree-2024-04-15 (LEGISLATION): Flemish ministerial decree of 15 April 2024 amending the ministerial decree of 20 May 2022 on energy premiums. Cited by target 0, by this instrument 0; cites it 1.
+- flemish-enforcement-framework-decree-2023 (LEGISLATION): Flemish framework decree of 14 July 2023 on enforcing Flemish regulation (Kaderdecreet Vlaamse Handhaving), co. Cited by target 0, by this instrument 1; cites it 0.
+- 21 additional instrument locators: flemish-enforcement-framework-decree-2023-codex, flemish-environment-agriculture-amendment-decree-2019-05-03, flemish-environment-agriculture-amendment-decree-2019-05-03-codex, flemish-epb-ministerial-decree-2024-10-29-gazette, flemish-heritage-government-decree-2014, flemish-industrial-emissions-decree-2026-10-01, flemish-materials-decree-2011, flemish-permit-free-acts-amendment-decree-2016-07-15, flemish-permit-free-acts-decree-2010-07-16, flemish-permit-free-acts-decree-2010-07-16-codex, flemish-vlarem-ii-annex-1-rubrics-1-2-2026-11-03, flemish-vlarem-ii-annex-1-rubrics-16-18-2026-11-03, flemish-vlarem-ii-industrial-emissions-amendment-decree-2026-10-01, flemish-water-codification-implementing-amendment-decree-2019-04-26, fluvius-gas-connection-regulation-2020, fps-finance-late-payment-rate-page, late-payment-act-2002, pipelines-act-1965, pipelines-act-1965-implementing-decrees-list, wage-protection-act-1965, walloon-road-works-decree-2009
+
+## Further archived texts citing the target article (not shown)
+
+None.
+
+## Additional context omitted by collection limits
+
+Retrieve every material passage with source.passages before concluding that context is complete.
+- Context omitted: scope: flemish-energy-decree-2009 Art. 1.1.3 (p-2877c7e5bef81023f57f723d, p-32b153004d516d1908ddfeaf, p-b0eb01d70159bafe32ace7fe, p-45ebfb52dac74f3e4ba5991a, p-b55cc61a6147e3322a50e4d1, p-181f45a70d5490624441e137, p-7f17e71a628dd4f56de0e47d, p-0488577c61ea1a0f542c1836, p-07e151715ad38b7d0955e0bc, p-8170d0b1b52659f492f9a480, p-151898f73f0baf29dd0fcc02, p-33f5f7bab4c49d41e140256f, p-f172cd927ed50343734f4904, p-8ab2659d91532284df06d9d4, p-f087d6bd40bd71aa217d0238, p-1127c4881fdb0f307cc248d5, p-2e2b6ba21ddeef2df7a124d2, p-e727db38b7da261843411900, p-65fa56880ba1193199e5d133, p-ce289a8c65f644aa07002043, p-f3e3270558aba6e7250f0ec6): scope or definitions of the instrument.
+- Context omitted: scope: flemish-energy-decree-2009 Art. 7.2.1 (p-ce2ca7fa92a0a255d30c3af3, p-2e7fd005fd0a8be89556a33d): scope or definitions of the instrument.
+- Context omitted: scope: flemish-energy-decree-2009 Art. 7.2.3 (p-f50ec5abf6a45624747e74c1, p-cdd48d61bfe2075f4c76ff7d, p-3e4a379bd29868f2a8179da9): scope or definitions of the instrument.
+
+---
+
+Canonical context: context/lk-4ec02145-37f6-4e98-b314-e0fbd685a999.md
+
+# Legal context: lk-4ec02145-37f6-4e98-b314-e0fbd685a999
+
+Mechanical reading list, not a legal conclusion. Read every part before writing a proposition. A part that is not listed may still exist: an empty section does not prove that no exception, amendment or derogation exists. Quote only from the original versions, and record what you could not read in limitations. Retrieve full passages with source.passages; use source.context or source.search for additional scope, exceptions, amendments and cross-references. Budget omissions are reading locators, not permission to skip material evidence. Annex rubric navigation may split a canonical passage across multiple locators; retrieve the unchanged original passage ID before quoting.
+
+## Target articles (whole article or marked excerpt)
+
+### flemish-energy-decree-2009 · Art. deel 1 · LEGISLATION
+
+Why: assigned passage, whole article. Passages: p-e87bc297833f92af433a859a, p-b5f68aff93354ee2e9f6b619, p-359f385f40dd028264388649, p-e1bc26c3e56e703d85518654, p-7153d2f9e444baefce59eefe, p-050491e89b7a12b7403fd199, p-a675b43202fc21aef1fd830c, p-e71d67af0d5aa4b4d52104bb, p-1d5a7db94426f6be2a769d04, p-038f77b021a70c7b45a68ea0. Existing records: lk-3501f74a-a678-4631-9af7-6079f299a940 (reference); lk-4ec02145-37f6-4e98-b314-e0fbd685a999 (reference); lk-60e6d09b-9478-4269-a4fa-f5815f5f00a9 (reference); lk-81fca9fa-cd51-47f3-8701-f517d298266f (reference); lk-adc048e3-1d0f-43ee-8da2-3b1bdb303c99 (reference).
+
+> Bepaling van de administratieve geldboeten 1. Administratieve geldboeten voor de aangifteplichtige 1.1. Afwijking bij niet-conformiteit met de EPB-eisen op het vlak van de thermische isolatie 1.1.1. Afwijking op het vlak van de thermische isolatie van de constructie-elementen Als de in de EPB-aangifte opgegeven warmtedoorgangscoëfficiënt van een constructie-element de maximaal toegestane waarde overschrijdt, rekening houdend met eventueel van toepassing zijnde uitzonderingsregels, bedraagt de overeenkomstige afwijking voor dat constructie-element, uitgedrukt in W/K: (Uaangifte – Ueis)Aaangifte Waarin: Uaangifte de in de EPB-aangifte vermelde waarde van de warmtedoorgangscoëfficiënt van het betreffende constructie-element, in W/m2K; Ueis de maximaal toegestande waarde van de warmtedoorgangscoëfficiënt van het betreffende constructie-element, in W/m2K; Aaangifte de in de EPB-aangifte vermelde oppervlakte van het betreffende constructie-element, uitgedrukt in m2 Als de in de EPB-aangifte opgegeven warmteweerstand van een constructie-element kleiner is dan de minimaal toegestane waarde, rekening houdend met eventueel van toepassing zijnde uitzonderingsregels, bedraagt de overeenkomstige afwijking voor dat constructie-element, uitgedrukt in W/K: (1/Raangifte – 1/Reis)Aaangifte Waarin: Raangifte de in de EPB-aangifte vermelde waarde van de warmteweerstand van het betreffende constructie-element, in m2K/W; Reis de minimaal toegestane waarde van de warmteweerstand van het betreffende constructie-element, in m2K/W; Aaangifte de in de EPB-aangifte vermelde oppervlakte van het betreffende constructie-element, uitgedrukt in m2. In afwijking van het eerste lid wordt voor een gebouw dat meerdere EPB-eenheden en gemeenschappelijke delen bevat, de boete van een constructie-element dat behoort tot een gemeenschappelijk deel gelijk verdeeld over de verschillende EPB-eenheden. 1.1.2 Afwijking op het vlak van de globale thermische isolatie (K-peil) Als in de EPB-aangifte wordt opgegeven dat niet voldaan is aan een of meer eisen i.v.m het K-peil, wordt voor elke overschrijding de overeenkomstige afwijking op het vlak van thermische isolatie, uitgedrukt in W/K, als volgt bepaald: 0.01(Kaangifte-Keis)AT,aangifte Waarin: Kaangifte de in de EPB-aangifte vermelde waarde van het K-peil; Keis de maximaal toegestane waarde van het K-peil voor de betreffende bestemming; At, aangifte de in de EPB-aangifte vermelde warmteverliesoppervlakte die hoort bij het betreffende K-peil, in m2 In afwijking van het eerste lid wordt voor een gebouw dat meerdere EPB-eenheden bevat, (met uitzondering van « aangrenzende onverwarmde ruimten » en « gemeenschappelijke delen ») de boete verdeeld pro rata van het aandeel van de warmteverliesoppervlakte van elk EPB-eenheid in de warmteverliesoppervlakte van het totale K-peilvolume exclusief « gemeenschappelijke delen ». De som van alle effectieve individuele boeten is dan gelijk aan de totale boete berekend voor het geheel. Voor elke overschrijding van het K-peil wordt de overeenkomstige afwijking op het vlak van thermische isolatie voor elk EPB-eenheid dat deel uitmaakt van hetzelfde K-peilvolume, uitgedrukt in W/K, als volgt bepaald : 0.01(Kaangifte - Keis)AT, aangifte*AT,EPB-eenheid / (AT,aangifte - AT,GD) waarin : Kaangifte de in de EPB-aangifte vermelde waarde van het K-peil; Keis de maximaal toegestane waarde van het K-peil voor het betreffende K-peilvolume; AT, aangifte de in de EPB-aangifte vermelde warmteverliesoppervlakte van het betreffende K-peilvolume, in m2; AT,EPB-eenheid de in de EPB-aangifte vermelde warmteverliesoppervlakte van het betreffende EPB-eenheid, in m2; AT,GD de in de EPB-aangifte vermelde warmteverliesoppervlakte van de « gemeenschappelijke delen » binnen het betreffende K-peilvolume, in m2;"; 1.2. Afwijking bij niet-conformiteit met de EPB-eisen op het vlak van de globale energetische prestatie Als in de EPB-aangifte wordt opgegeven dat niet voldaan is aan één of meerdere eisen i.v.m het E-peil, dan wordt voor elk de overeenkomstige afwijking op het vlak van de globale energetische prestatie, uitgedrukt in MJ/jaar, als volgt bepaald: Ekarakteristiek jaarlijks primair energieverbruik, aangifte – Ekarakteristiek jaarlijks primair energieverbruik, eis Waarin: Ekarakteristiek jaarlijks primair energieverbruik, aangifte de in de EPB-aangifte vermelde waarde van het karakteristiek jaarlijks primair energieverbruik, in MJ/jaar; Ekarakteristiek jaarlijks primair energieverbruik, eis de maximaal toegestane waarde van het karakteristiek jaarlijks primair energieverbruik voor de betreffende bestemming, in MJ/jaar. 1.3. Afwijking bij niet-conformiteit met de EPB-eisen op het vlak van het risico op oververhitting Als in de EPB-aangifte wordt opgegeven dat niet voldaan is aan een of meer eisen i.v.m het risico op oververhitting, wordt voor elk de overeenkomstige afwijking op het vlak van het risico op oververhitting, uitgedrukt in Khm3, als volgt bepaald: (Ioververhitting,aangifte – Ioververhitting,eis) Vvaststelling waarin: Ioververhitting,aangifte de in de EPB-aangifte vermelde waarde van de indicator voor oververhitting, in Kh; Ioververhitting,eis de maximaal toegestane waarde van de indicator voor oververhitting, in Kh; Vvaststelling het bij controle vastgestelde volume van het gebouwdeel waarvoor de evaluatie van het risico op oververhitting gebeurd is, in m3. 1.4. Afwijking bij niet-conformiteit met de EPB-eisen op het vlak van ventilatie 1.4.1. Toevoervoorzieningen Als in de EPB-aangifte wordt opgegeven dat het totale toevoerdebiet in een ruimte kleiner is dan de minimumwaarde zoals die op basis van de EPB-eis voor die ruimte is bepaald in de EPB-aangifte, wordt de overeenkomstige afwijking voor de toevoer in die ruimte, uitgedrukt in m3/h, als volgt bepaald: Vtoevoer, min, aangifte – Vtoevoer, aangifte Waarin: Vtoevoer, min, aangifte het opgelegde minimale toevoerdebiet voor die ruimte zoals dat op basis van de EPB-eis voor die ruimte is bepaald in de EPB-aangifte, in m3/h; Vtoevoer, aangifte het in de EPB-aangifte opgegeven totale toevoerdebiet in die ruimte, bepaald zoals hieronder nader vastgelegd, in m3/h; Bij de bepaling van het totale toevoerdebiet in een ruimte gelden de volgende regels: ° Er wordt gesommeerd over alle luchttoevoervoorzieningen in die ruimte °Als het toevoerdebiet met buitenlucht gerealiseerd moet worden, wordt er echter alleen gesommeerd over de toevoervoorzieningen die buitenlucht binnen brengen ° Als de regelkarakteristieken van een regelbare toevoeropening niet voldoen aan de gestelde eisen, dan wordt het toevoerdebiet gelijkgesteld aan nul voor die opening. ° Het debiet van regelbare doorstroomopeningen wordt niet meegerekend. ° Het debiet van een spleet onder een deur, in m3/h, wordt gegeven door: 3600 . Aspleet, aangifte voor een drukverschil van 2 Pa 8000 . Aspleet, aangifte voor een drukverschil van 10 Pa Waarin: Aspleet, aangifte de in de EPB-aangifte opgegeven sectie van de deurspleet, in m2. ° Als in een ruimte met residentiële bestemming er verplichte afvoer rechtstreeks naar buiten is, dan worden voor de bepaling van het toevoerdebiet alleen de doorstroomopeningen (inclusief spleten van binnendeuren) beschouwd. Als de verticale scheidingsconstructies van de ruimte echter alleen grenzen aan een garage, een gemeenschappelijke gang of trappenhuis, een huisvuilkoker of verzamelruimte voor huisvuil, een liftkoker, een stookplaats, een gasmeterruimte of een brandstofopslagplaats, dan worden voor de bepaling van het toevoerdebiet ook andere toevoeropeningen beschouwd. 1.4.2. Afvoervoorzieningen Als in de EPB-aangifte wordt opgegeven dat het totale afvoerdebiet in een ruimte kleiner is dan de minimumwaarde zoals die op basis van de EPB-eis voor die ruimte is bepaald in de EPB-aangifte, wordt de overeenkomstige afwijking voor de afvoer in die ruimte, uitgedrukt in m3/h, als volgt bepaald: Vafvoer, min, aangifte – Vafvoer, aangifte Waarin: Vafvoer, min, aangifte het opgelegde minimale afvoerdebiet voor die ruimte zoals dat op basis van de EPB-eis voor die ruimte is bepaald in de EPB-aangifte, in m3/h; Vafvoer, aangifte het in de EPB-aangifte opgegeven totale afvoerdebiet in die ruimte, bepaald zoals hieronder nader vastgelegd, in m3/h. Bij de bepaling van het totale afvoerdebiet in een ruimte gelden de volgende regels: ° Er wordt gesommeerd over alle luchtafvoervoorzieningen in die ruimte; ° Als er afvoer rechtstreeks naar buiten gerealiseerd moet worden, wordt er echter alleen gesommeerd over de afvoervoorzieningen die de lucht rechtstreeks naar buiten lozen. ° Voor het debiet van een regelbare afvoeropening en bijbehorend afvoerkanaal geldt: - Als de regelkarakteristieken van de regelbare afvoeropening niet voldoen aan de gestelde eisen, dan wordt het afvoerdebiet gelijk gesteld aan nul. - Zoniet dient het minimum genomen te worden van volgende debieten: ° enerzijds het in de EPB-aangifte opgegeven nominale debiet van de regelbare afvoeropening ° anderzijds het debiet van het bijbehorende afvoerkanaal, berekend als 3600 . Aafvoerkanaal, aangifte Met Aafvoerkanaal, aangifte de in de EPB-aangifte opgegeven sectie van het afvoerkanaal, in m2. ° Het debiet van regelbare doorstroomopeningen wordt niet meegerekend. ° Het debiet van een spleet onder een deur, in m3/h, wordt gegeven door: 3600 . Aspleet, aangifte voor een drukverschil van 2 Pa 8000 . Aspleet, aangifte voor een drukverschil van 10 Pa Waarin Aspleet, aangifte de in de EPB-aangifte opgegeven sectie van de deurspleet, in m2. ° In een ruimte met residentiële bestemming waar verplichte toevoer van buitenlucht is en in een woonkamer of analoge ruimte, worden voor de bepaling van het afvoerdebiet alleen de doorstroomopeningen (inclusief spleten van binnendeuren) beschouwd. Als de verticale scheidingsconstructies van de ruimte echter alleen grenzen aan een garage, een gemeenschappelijke gang of trappenhuis, een huisvuilkoker of verzamelruimte voor huisvuil, een liftkoker, een stookplaats, een gasmeterruimte of een brandstofopslagplaats, dan worden voor de bepaling van het afvoerdebiet ook andere afvoeropeningen beschouwd. 1.5. Afwijkingen bij niet-conformiteit met de EPB-eisen op het vlak van de netto-energiebehoefte voor verwarming Als in de EPB-aangifte opgegeven is dat niet voldaan is aan de eis betreffende de netto-energiebehoefte voor verwarming, dan wordt de overeenkomstige afwijking op het vlak van de netto-energiebehoefte voor verwarming, uitgedrukt in kWh/jaar, als volgt bepaald : (Q heat net spec, aangifte- Q heat net spec, eis)Af,gross waarin : (Q heat net spec, aangifte- Q heat net spec, eis)Af,gross waarin : Q heat net spec, aangifte- de in de EPB-aangifte vermelde waarde van de netto-energiebehoefte voor verwarming per eenheid brutovloeroppervlakte, in kWh/m2.jaar; Q heat net spec, eis de maximaal toegestane waarde van de netto-energiebehoefte voor verwarming per eenheid brutovloeroppervlakte, in kWh/ m2.jaar; Af,gross de in de EPB-aangifte vermelde brutovloeroppervlakte in m2;"; 1.6. ... 1.7. Afwijkingen bij niet-conformiteit met de EPB-eisen op het vlak van de eisen voor technische installaties 1.7.1. Ketels op gasvormige en vloeibare brandstof Als in de EPB-aangifte gerapporteerd is dat niet voldaan is aan de eis betreffende het minimale systeemrendement, wordt de overeenkomstige afwijking op het vlak van het systeemrendement, uitgedrukt in m2, op de volgende wijze bepaald: (ηsys,eis - ηsys,aangifte ). Asys,heat,net,aangifte) waarbij: 1° ηsys,eis: de minimaal vereiste waarde van het systeemrendement, (-); 2° ηsys,aangifte: de waarde van het systeemrendement die in de EPB-aangifte vermeld is, (-); 3° Asys,heat,net,aangifte: de netto vloeroppervlakte die in de EPB-aangifte vermeld is en die bediend wordt door de verwarmingsinstallatie, in m2. Dit is de som van de vloeroppervlakte, uitgedrukt in m2, van alle ruimtes waarin minstens één warmteafgifte-element of inblaasmond van warme lucht aangesloten is op de verwarmingsinstallatie in kwestie. 1.7.2. Elektr …[cut; read the original]
+
+## Other instruments: articles the target cites
+
+None found mechanically.
+
+## Same instrument: articles that refer to the target
+
+None found mechanically.
+
+## Other archived texts that cite the target article
+
+None found mechanically.
+
+## Other archived versions or copies of this instrument
+
+None found mechanically.
+
+## Same instrument: articles the target cites
+
+None found mechanically.
+
+## Scope and definition articles
+
+### flemish-energy-decree-2009 · Art. 4.8.1 · LEGISLATION
+
+Why: scope or definitions of the instrument. Passages: p-753278911c6922403e5d5178, p-6b4a0b462b3d6308d8ae2a28.
+
+Read identical shared excerpt S3 above (canonical context/lk-4ce4b13b-258d-473d-897c-538d9ee7bb28.md:65).
+
+### flemish-energy-decree-2009 · Art. 13.7.2 · LEGISLATION
+
+Why: scope or definitions of the instrument. Passages: p-3873e36b71ece42eec4dea5c.
+
+> Artikel 71, §3, van het kaderdecreet Vlaamse Handhaving van 14 juli 2023 is van toepassing op de krachtens dit decreet opgelegde administratieve geldboetes.
+
+### flemish-energy-decree-2009 · Art. 12.3.1 · LEGISLATION
+
+Why: scope or definitions of the instrument. Passages: p-2bdfbaa841034f5436d26e42, p-ffd5e17fccb6a2d4a2a3e87f, p-94f926abe4b314aba9204deb.
+
+Read identical shared excerpt S13 above (canonical context/lk-4ce4b13b-258d-473d-897c-538d9ee7bb28.md:77).
+
+## Neighbouring articles
+
+### flemish-energy-decree-2009 · Art. 15.3.5/24 · LEGISLATION
+
+Why: neighbouring article. Passages: p-dfeb62cf8896024d4cdb35d9.
+
+> Aan netgebruikers die uiterlijk voor 1 januari 2025 een aansluiting bij de aardgasdistributienetbeheerder aanvragen voor een aansluitbare of niet-aansluitbare woning of wooneenheid als bedoeld in artikel 4.1.13 is de begrenzing van de aansluitingsprijs tot 250 euro, vermeld in artikel 4.1.13, enkel van toepassing als de netgebruiker die aansluiting binnen zes maanden na plaatsing van de aansluiting daadwerkelijk in gebruik neemt.
+
+### flemish-energy-decree-2009 · Art. deel 2 · LEGISLATION
+
+Why: neighbouring article. Passages: p-2b6fd0d3ae6c2299b1d87e95, p-e2a362024e5a3027fd87faa6, p-ecb578f928c47ecd5f837215, p-ec2e7e92ddaafb741e8fe41c, p-d084547c0ac56381162fe3ad, p-fe6395be419e2e5ca84d71dd, p-b4a8bb3e5ae5dfc767266746, p-7ecbc311dff2acef744bc8b3, p-70a0ec0b71898a9d5297a943, p-27a644f55a03dc047ab48af8, p-53ef370658e8681c41bc845a, p-791d3810c9b2ef9d3faff237, p-967fd5c5400304fc6fc6e85a, p-f9cbe443d9dacc3d90df09df. Existing records: lk-294a2dcf-b8c9-44f0-81d0-77d24e5787ae (reference); lk-42f9a694-b225-4a23-a74e-fd06fcb02bfb (reference); lk-7eaa04e3-ff32-4232-9946-605172e05bd7 (reference); lk-a268f6a4-6dd8-40e6-a327-b5ced2e4a95c (reference); lk-b93525b3-a0bc-44a7-891a-c26d8455f3c1 (reference).
+
+> 2 Administratieve geldboeten voor de verslaggever 2.1 Afwijking door niet correct te rapporteren op het vlak van thermische isolatie 2.1.1 Afwijking door niet correct te rapporteren op het vlak van de thermische isolatie van constructie-elementen Als bij controle de vastgestelde waarde van de warmtedoorgangscoëfficiënt van een of meer constructie-elementen groter blijkt dan in de EPB-aangifte is vermeld, wordt voor elke overschrijding de afwijking op het vlak van thermische isolatie, uitgedrukt in W/K, als volgt bepaald: (Uvaststelling - Uaangifte)Avaststelling Waarin: Uvaststelling de bij controle vastgestelde waarde van de warmtedoorgangscoëfficiënt, in W/m2K; Uaangifte de in de EPB-aangifte vermelde waarde van de warmtedoorgangscoëfficiënt van het betreffende constructie-element, in W/m2K; Avaststelling de bij controle vastgestelde oppervlakte van het betreffende constructie-element, in m2. Als bij controle de vastgestelde waarde van de warmteweerstand van een of meer constructie-elementen kleiner blijkt dan in de EPB-aangifte is vermeld, wordt voor elk dergelijk constructie-element de afwijking op het vlak van thermische isolatie, uitgedrukt in W/K, als volgt bepaald: (1/Rvaststelling - 1/Raangifte)Aaangifte Waarin: Rvaststelling de bij controle vastgestelde waarde van de warmteweerstand van het betreffende constructie-element, in m2K/W; Raangifte de in de EPB-aangifte vermelde waarde van de warmteweerstand van het betreffende constructie-element, in m2K/W; Aaangifte de in de EPB-aangifte vermelde oppervlakte van het betreffende constructie-element, uitgedrukt in m2. 2.1.2 Afwijking door niet correct te rapporteren op het vlak van de globale thermische isolatie (K-peil) Als bij controle de vastgestelde waarde van het K-peil voor een of meer bestemmingen groter blijkt dan in de EPB-aangifte is vermeld, wordt voor elke overschrijding de afwijking op het vlak van thermische isolatie, uitgedrukt in W/K, als volgt bepaald: 0.01(Kvaststelling - Kaangifte)AT, vaststelling Waarin: Kvaststelling de bij controle vastgestelde waarde van het K-peil; Kaangifte de in de EPB-aangifte vermelde waarde van het K-peil; AT, vaststelling de bij controle vastgestelde waarde van de warmteverliesoppervlakte van de betreffende bestemming, in m2. In afwijking van het eerste lid wordt voor een gebouw dat meerdere EPB-eenheden bevat, (met uitzondering van « aangrenzende onverwarmde ruimten » en de « gemeenschappelijke delen ») de boete verdeeld pro rata van het aandeel van de warmteverliesoppervlakte elk EPB-eenheid in de warmteverliesoppervlakte van het totale K-peilvolume exclusief « gemeenschappelijke delen ». De som van alle effectieve individuele boeten is dan gelijk aan de totale boete berekend voor het geheel. Voor elke overschrijding van het K-peil wordt de overeenkomstige afwijking op het vlak van thermische isolatie voor elk EPB-eenheid dat deel uitmaakt van hetzelfde K- peilvolume, uitgedrukt in W/K, als volgt bepaald : 0.01(Kvaststelling - Kaangifte)AT, vast …[cut; read the original]
+
+## Acts that amended the target text (Justel markers)
+
+None found mechanically.
+
+## Linked archived instruments (check each for exceptions, derogations and later versions)
+
+Cited by the target passages first, then cited by this instrument, then citing it. Counts are mechanical date-and-type matches, not verified links.
+
+- flemish-energy-decree-2010 (LEGISLATION): Flemish government decree of 19 November 2010 on general energy policy provisions (Energiebesluit, incl. energ. Cited by target 0, by this instrument 2; cites it 148.
+- flemish-permit-decree-2014 (LEGISLATION): Flemish decree of 25 April 2014 on the environmental permit (Codex Vlaanderen open data). Cited by target 0, by this instrument 7; cites it 4.
+- flemish-housing-code-government-decree-2021 (LEGISLATION): Besluit Vlaamse Codex Wonen van 2021, government decree of 11 September 2020 (Codex Vlaanderen open data), inc. Cited by target 0, by this instrument 0; cites it 8.
+- flemish-single-desk-premiums-decree-2022-02-04 (LEGISLATION): Flemish government decree of 4 February 2022 setting up a single desk for certain housing and energy premiums. Cited by target 0, by this instrument 0; cites it 8.
+- flemish-environmental-enforcement-government-decree-2025-05-23 (LEGISLATION): Flemish government decree of 23 May 2025 on environmental enforcement (Omgevingshandhavingsbesluit, Gazette 28. Cited by target 0, by this instrument 0; cites it 7.
+- flemish-vlarem-ii-1995 (LEGISLATION): Flemish government decree of 1 June 1995 on general and sectoral environmental provisions (VLAREM II), Codex V. Cited by target 0, by this instrument 0; cites it 7.
+- flemish-vlarem-ii-1995-codex-2026-12-10 (LEGISLATION): VLAREM II (Flemish government decree of 1 June 1995 on general and sectoral provisions on environmental hygien. Cited by target 0, by this instrument 0; cites it 7.
+- flemish-vlarem-ii-1995-codex-2026-12-13 (LEGISLATION): VLAREM II (Flemish government decree of 1 June 1995 on general and sectoral provisions on environmental hygien. Cited by target 0, by this instrument 0; cites it 7.
+- be-2017011332-gazette-article (LEGISLATION): Flemish decree of 17 February 2017 amending the Energiedecreet concerning energy performance of buildings, NUM. Cited by target 0, by this instrument 0; cites it 5.
+- brussels-renovation-premiums-annex-1-2023 (LEGISLATION): Belgian Official Gazette of 20 January 2023, edition 2, with the Brussels ministerial decree of 19 December 20. Cited by target 0, by this instrument 0; cites it 5.
+- flemish-dabm-decree-1995 (LEGISLATION): Flemish decree of 5 April 1995 containing general provisions on environmental policy (DABM, Gazette 3 June 199. Cited by target 0, by this instrument 2; cites it 3.
+- flemish-energy-climate-amending-decree-2026-05-29 (LEGISLATION): Flemish government decree of 29 May 2026 amending various provisions on energy and climate (Energiebesluit ame. Cited by target 0, by this instrument 0; cites it 5.
+- flemish-housing-codex-decree-2020-07-17 (LEGISLATION): Vlaamse Codex Wonen van 2021, decree on Flemish housing policy codified on 17 July 2020 (Codex Vlaanderen open. Cited by target 0, by this instrument 0; cites it 5.
+- flemish-energy-ministerial-decision (LEGISLATION): Flemish ministerial decree of 28 December 2018 on energy performance, certificates, contractor and installer c. Cited by target 0, by this instrument 0; cites it 4.
+- flemish-environment-clp-technical-update-decree-2014-05-16 (LEGISLATION): Flemish government decree of 16 May 2014 amending various environmental decrees to adapt them to the evolution. Cited by target 0, by this instrument 0; cites it 4.
+- flemish-environment-eu-directives-amendment-decree-2013-06-07 (LEGISLATION): Flemish government decree of 7 June 2013 amending various environmental decrees to transpose European directiv. Cited by target 0, by this instrument 0; cites it 4.
+- judicial-code-part-3-competence-1967 (LEGISLATION): Judicial Code, Part III: competence (arts. 556 to 663, incl. art. 584 on interim measures by the president), J. Cited by target 0, by this instrument 0; cites it 3.
+- be-2023047706-gazette-article (LEGISLATION): Flemish decree of 10 November 2023 amending the Energiedecreet concerning network management, energy efficienc. Cited by target 0, by this instrument 0; cites it 2.
+- federal-grid-code-royal-decree-2019-04-22-gazette (LEGISLATION): Royal decree of 22 April 2019 establishing a technical regulation for the management of the electricity transm. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-energy-premium-technical-rules-ministerial-decree-2025-06-26 (LEGISLATION): Flemish ministerial decree of 26 June 2025 on detailed rules and technical requirements of Energy Decree arts.. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-energy-premiums-ministerial-decree-2022-05-20 (LEGISLATION): Flemish ministerial decree of 20 May 2022 on rules and technical requirements for energy premiums, Gazette tex. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-energy-premiums-ministerial-decree-2022-05-20-last-version (LEGISLATION): Flemish ministerial decree of 20 May 2022 on rules and technical requirements for energy premiums, Justel arch. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-foreign-workers-government-decree-2018 (LEGISLATION): Flemish government decree of 7 December 2018 implementing the Act of 30 April 1999 on the employment of foreig. Cited by target 0, by this instrument 2; cites it 0.
+- flemish-integral-water-policy-decree-2018-codified (LEGISLATION): Flemish decree of 18 July 2003 on integral water policy, coordinated on 15 June 2018 (codified decree, ratifie. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-lez-annex-gazette-2017-05-09 (LEGISLATION): Belgian Official Gazette of 9 May 2017, first edition, whole issue (mostly other texts, chiefly the royal decr. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-natural-gas-distribution-safety-decree-2026-05-29 (LEGISLATION): Flemish government decree of 29 May 2026 on safety measures for natural gas distribution installations and wor. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-notification-acts-decree-2010-07-16 (LEGISLATION): Flemish government decree of 16 July 2010 on acts subject to notification under the Flemish Spatial Planning C. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-vlarebo-2007 (LEGISLATION): Flemish government decree of 14 December 2007 establishing VLAREBO, Codex Vlaanderen open data. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-vlarel-2010 (LEGISLATION): Flemish government decree of 19 November 2010 establishing the Flemish regulation on environmental recognition. Cited by target 0, by this instrument 2; cites it 0.
+- mvp-technical-ministerial-decree-2026 (LEGISLATION): Flemish ministerial decree of 25 February 2026 on the rules and technical requirements of the Energiebesluit a. Cited by target 0, by this instrument 0; cites it 2.
+- public-procurement-act-2016 (LEGISLATION): Public Procurement Act of 17 June 2016, Justel consolidated text. Cited by target 0, by this instrument 2; cites it 0.
+- public-procurement-award-royal-decree-2017-04-18 (LEGISLATION): Royal decree of 18 April 2017 on the award of public contracts in the classic sectors, Justel consolidated tex. Cited by target 0, by this instrument 2; cites it 0.
+- special-act-institutional-reform-1980-08-08 (LEGISLATION): Special Act of 8 August 1980 on institutional reform, Justel consolidated text (art. 6, § 1, IX). Cited by target 0, by this instrument 2; cites it 0.
+- vcro-codex (LEGISLATION): Vlaamse Codex Ruimtelijke Ordening of 15 May 2009 (VCRO), Codex Vlaanderen consolidated text. Cited by target 0, by this instrument 0; cites it 2.
+- breyne-act-1971 (LEGISLATION): Act of 9 July 1971 on house building and the sale of dwellings to be built or under construction (Breyne Act),. Cited by target 0, by this instrument 1; cites it 0.
+- constitutional-court-special-act-1989-01-06 (LEGISLATION): Special Act of 6 January 1989 on the Constitutional Court, consolidated (Justel, Dutch). Cited by target 0, by this instrument 1; cites it 0.
+- flemish-central-heating-maintenance-decree-2006-12-08 (LEGISLATION): Flemish government decree of 8 December 2006 on the maintenance and inspection of central heating appliances f. Cited by target 0, by this instrument 0; cites it 1.
+- flemish-energy-premiums-amendment-ministerial-decree-2022-06-29 (LEGISLATION): Flemish ministerial decree of 29 June 2022 amending the ministerial decrees of 20 and 23 May 2022 on energy pr. Cited by target 0, by this instrument 0; cites it 1.
+- flemish-energy-premiums-amendment-ministerial-decree-2024-04-15 (LEGISLATION): Flemish ministerial decree of 15 April 2024 amending the ministerial decree of 20 May 2022 on energy premiums. Cited by target 0, by this instrument 0; cites it 1.
+- flemish-enforcement-framework-decree-2023 (LEGISLATION): Flemish framework decree of 14 July 2023 on enforcing Flemish regulation (Kaderdecreet Vlaamse Handhaving), co. Cited by target 0, by this instrument 1; cites it 0.
+- 21 additional instrument locators: flemish-enforcement-framework-decree-2023-codex, flemish-environment-agriculture-amendment-decree-2019-05-03, flemish-environment-agriculture-amendment-decree-2019-05-03-codex, flemish-epb-ministerial-decree-2024-10-29-gazette, flemish-heritage-government-decree-2014, flemish-industrial-emissions-decree-2026-10-01, flemish-materials-decree-2011, flemish-permit-free-acts-amendment-decree-2016-07-15, flemish-permit-free-acts-decree-2010-07-16, flemish-permit-free-acts-decree-2010-07-16-codex, flemish-vlarem-ii-annex-1-rubrics-1-2-2026-11-03, flemish-vlarem-ii-annex-1-rubrics-16-18-2026-11-03, flemish-vlarem-ii-industrial-emissions-amendment-decree-2026-10-01, flemish-water-codification-implementing-amendment-decree-2019-04-26, fluvius-gas-connection-regulation-2020, fps-finance-late-payment-rate-page, late-payment-act-2002, pipelines-act-1965, pipelines-act-1965-implementing-decrees-list, wage-protection-act-1965, walloon-road-works-decree-2009
+
+## Further archived texts citing the target article (not shown)
+
+None.
+
+## Additional context omitted by collection limits
+
+Retrieve every material passage with source.passages before concluding that context is complete.
+- Context omitted: scope: flemish-energy-decree-2009 Art. 1.1.3 (p-2877c7e5bef81023f57f723d, p-32b153004d516d1908ddfeaf, p-b0eb01d70159bafe32ace7fe, p-45ebfb52dac74f3e4ba5991a, p-b55cc61a6147e3322a50e4d1, p-181f45a70d5490624441e137, p-7f17e71a628dd4f56de0e47d, p-0488577c61ea1a0f542c1836, p-07e151715ad38b7d0955e0bc, p-8170d0b1b52659f492f9a480, p-151898f73f0baf29dd0fcc02, p-33f5f7bab4c49d41e140256f, p-f172cd927ed50343734f4904, p-8ab2659d91532284df06d9d4, p-f087d6bd40bd71aa217d0238, p-1127c4881fdb0f307cc248d5, p-2e2b6ba21ddeef2df7a124d2, p-e727db38b7da261843411900, p-65fa56880ba1193199e5d133, p-ce289a8c65f644aa07002043, p-f3e3270558aba6e7250f0ec6): scope or definitions of the instrument.
+- Context omitted: scope: flemish-energy-decree-2009 Art. 7.2.1 (p-ce2ca7fa92a0a255d30c3af3, p-2e7fd005fd0a8be89556a33d): scope or definitions of the instrument.
+- Context omitted: scope: flemish-energy-decree-2009 Art. 7.2.3 (p-f50ec5abf6a45624747e74c1, p-cdd48d61bfe2075f4c76ff7d, p-3e4a379bd29868f2a8179da9): scope or definitions of the instrument.
+
+---
+
+Canonical context: context/lk-4f6c37ab-3c88-407a-b5f1-b590bca0a0a9.md
+
+# Legal context: lk-4f6c37ab-3c88-407a-b5f1-b590bca0a0a9
+
+Mechanical reading list, not a legal conclusion. Read every part before writing a proposition. A part that is not listed may still exist: an empty section does not prove that no exception, amendment or derogation exists. Quote only from the original versions, and record what you could not read in limitations. Retrieve full passages with source.passages; use source.context or source.search for additional scope, exceptions, amendments and cross-references. Budget omissions are reading locators, not permission to skip material evidence. Annex rubric navigation may split a canonical passage across multiple locators; retrieve the unchanged original passage ID before quoting.
+
+## Target articles (whole article or marked excerpt)
+
+### flemish-energy-decree-2009 · Art. 4.1.8/1 · LEGISLATION
+
+Why: assigned passage, whole article. Passages: p-07fa902181525814c8368ecc. Existing records: lk-4f6c37ab-3c88-407a-b5f1-b590bca0a0a9 (prohibition).
+
+Read identical shared excerpt S23 above (canonical context/lk-4ce4b13b-258d-473d-897c-538d9ee7bb28.md:91).
+
+## Other instruments: articles the target cites
+
+None found mechanically.
+
+## Same instrument: articles that refer to the target
+
+### flemish-energy-decree-2009 · Art. 14/1.1.1 · LEGISLATION
+
+Why: derogates from or limits art. 4.1.8/1 of this instrument. Passages: p-e369fce7f9dc173e60a4808b, p-14c6e3d9ff649aeca3c50e1b, p-e8e8ad12db72c133fe4a08f4. Existing records: lk-1ce016eb-f9e2-4c6a-9f4b-5fa353ca4d1f (reference).
+
+> … andere toepassing dan de door of krachtens die bepalingen vastgelegde regels. Indien het een afwijking betreft van de door of krachtens titel IV vastgestelde bepalingen, dan wint de Vlaamse Regering hierbij het advies in van de Vlaamse Nutsregulator. De Vlaamse Regering kan categorieën van regelluwe zones bepalen. De Vlaamse Regering stelt de voorwaarden vast waaronder dan binnen een dergelijke regelluwe zone voor een bepaald doel wordt opgetreden en bepaalt van welke bepalingen mag worden afgeweken. De Vlaamse Regering kan voor de toepassing in die zones echter geen bepalingen aannemen of afwijkingen toestaan die strijdig zijn met artikel 4.1.7 tot en met artikel 4.1.8/1, of met de verplichtingen van Europese richtlijnen, verordeningen en besluiten. § 2. De Vlaamse Regering legt de voorwaarden vast waaraan een project moet voldoen om in aanmerking te komen voor de erkenning als regelluwe zone. De Vlaamse Regering legt de procedure en de voorwaarden voor de aanvraag en voor de erkenning als regelluwe zone vast. De Vlaamse Regering legt de voorwaarden voor de schorsing of intrekking van de erkenning als regelluwe zone vast. § 3. Voor zover er door dit decreet niet van wordt afgeweken zijn de bepalingen van artikel III.119 tot en met III.122 van het Bestuursdecreet van overeenkomstige toepassing.
+
+### flemish-energy-decree-2009 · Art. 15.3.4 · LEGISLATION
+
+Why: refers to art. 4.1.8/1 of this instrument. Passages: p-9cf7c27407ac959b449ec1cb. Existing records: lk-cb95beb0-e74b-4917-bfb7-d8d53a418926 (exception).
+
+> Met behoud van de toepassing van artikel 4.1.8/1, tweede lid, en bij gebrek aan een beslissing van de Vlaamse Regering als vermeld in artikel 4.1.8/6, derde lid, kunnen de distributienetbeheerders en hun werkmaatschappij in afwijking van artikel 4.1.8/6, tweede en derde lid, nog andere activiteiten dan die, vermeld in artikel 4.1.8/6, eerste lid, verrichten tot en met 31 december 2024, op voorwaarde dat die activiteiten op het moment van de inwerkingtreding van deze bepaling al effectief worden uitgevoerd.
+
+### flemish-energy-decree-2009 · Art. 4.1.5 · LEGISLATION
+
+Why: refers to art. 4.1.8/1 of this instrument. Passages: p-fa215434f7a22546548cb14f. Existing records: lk-03c73054-b254-4a14-9f52-0586554de9b8 (obligation).
+
+> …p van die termijn. De Vlaamse Regering bepaalt, na advies van de Vlaamse Nutsregulator, de nadere voorwaarden waaraan de distributienetbeheerder en de werkmaatschappij waarop ze een beroep wil doen, moeten voldoen. Die voorwaarden hebben in ieder geval betrekking op de voorwaarden, vermeld in artikel 4.1.4, § 2, en de (mede)zeggenschap van de distributienetbeheerder over de werkmaatschappij. De Vlaamse Nutsregulator geeft haar toestemming, zoals vermeld in het eerste lid, als zij van mening is dat de werkmaatschappij voldoet aan de voorwaarden die opgelegd zijn ter uitvoering van het vorige lid en aan de voorwaarden, vermeld in de artikelen 4.1.7 tot en met artikel 4.1.8/1. De Vlaamse Regering bepaalt de termijn waarbinnen de toestemming van de Vlaamse Nutsregulator moet worden gevraagd en de procedure voor het onderzoek en het verlenen van de toestemming. De Vlaamse Nutsregulator kan haar toestemming, vermeld in het eerste lid, intrekken wanneer zij van oordeel is dat niet langer voldaan is aan de voorwaarden ter uitvoering van het derde lid of aan de voorwaarden, vermeld in artikel 4.1.7 tot en met 4.1.8/1.
+
+## Other archived texts that cite the target article
+
+### flemish-energy-decree-2010 · Art. 12.3.4 · LEGISLATION
+
+Why: cites art. 4.1.8/1 of this instrument. Passages: p-d9c53cbccebb173cf83853ed.
+
+> Ter uitvoering van artikel 4.1.8/1, tweede lid, van het Energiedecreet van 8 mei 2009 kunnen de elektriciteitsdistributienetbeheerders de organisatorische ondersteuning bij de uitvoering van de energiebesparende investeringen die uit het energiezorgsysteem voortkomen, vermeld in artikel 6.4.1/7, 3°, c) van dit besluit, in de lezing voorafgaand aan de opheffing ervan bij het besluit van de Vlaamse Regering van 3 mei 2024, nog voortzetten tot uiterlijk 31 december 2027 op voorwaarde dat die activiteiten voor dat lokale bestuur in kwestie uiterlijk op 31 december 2024 al werden opgestart.
+
+## Other archived versions or copies of this instrument
+
+None found mechanically.
+
+## Same instrument: articles the target cites
+
+None found mechanically.
+
+## Scope and definition articles
+
+### flemish-energy-decree-2009 · Art. 4.8.1 · LEGISLATION
+
+Why: scope or definitions of the instrument. Passages: p-753278911c6922403e5d5178, p-6b4a0b462b3d6308d8ae2a28.
+
+Read identical shared excerpt S3 above (canonical context/lk-4ce4b13b-258d-473d-897c-538d9ee7bb28.md:65).
+
+### flemish-energy-decree-2009 · Art. 13.7.2 · LEGISLATION
+
+Why: scope or definitions of the instrument. Passages: p-3873e36b71ece42eec4dea5c.
+
+> Artikel 71, §3, van het kaderdecreet Vlaamse Handhaving van 14 juli 2023 is van toepassing op de krachtens dit decreet opgelegde administratieve geldboetes.
+
+### flemish-energy-decree-2009 · Art. 12.3.1 · LEGISLATION
+
+Why: scope or definitions of the instrument. Passages: p-2bdfbaa841034f5436d26e42, p-ffd5e17fccb6a2d4a2a3e87f, p-94f926abe4b314aba9204deb.
+
+Read identical shared excerpt S13 above (canonical context/lk-4ce4b13b-258d-473d-897c-538d9ee7bb28.md:77).
+
+## Neighbouring articles
+
+### flemish-energy-decree-2009 · Art. 8.2.2 · LEGISLATION
+
+Why: neighbouring article. Passages: p-0646adc542ed9ee05ad71865, p-a24546719eb4616f617c6803, p-2b29d20d97477736145639b0. Existing records: lk-4ce4b13b-258d-473d-897c-538d9ee7bb28 (reference); lk-8f8b239e-6380-4b51-bd41-073244630f61 (reference).
+
+Read identical shared excerpt S1 above (canonical context/lk-4ce4b13b-258d-473d-897c-538d9ee7bb28.md:11).
+
+## Acts that amended the target text (Justel markers)
+
+None found mechanically.
+
+## Linked archived instruments (check each for exceptions, derogations and later versions)
+
+Cited by the target passages first, then cited by this instrument, then citing it. Counts are mechanical date-and-type matches, not verified links.
+
+- flemish-energy-decree-2010 (LEGISLATION): Flemish government decree of 19 November 2010 on general energy policy provisions (Energiebesluit, incl. energ. Cited by target 0, by this instrument 2; cites it 148.
+- flemish-permit-decree-2014 (LEGISLATION): Flemish decree of 25 April 2014 on the environmental permit (Codex Vlaanderen open data). Cited by target 0, by this instrument 7; cites it 4.
+- flemish-housing-code-government-decree-2021 (LEGISLATION): Besluit Vlaamse Codex Wonen van 2021, government decree of 11 September 2020 (Codex Vlaanderen open data), inc. Cited by target 0, by this instrument 0; cites it 8.
+- flemish-single-desk-premiums-decree-2022-02-04 (LEGISLATION): Flemish government decree of 4 February 2022 setting up a single desk for certain housing and energy premiums. Cited by target 0, by this instrument 0; cites it 8.
+- flemish-environmental-enforcement-government-decree-2025-05-23 (LEGISLATION): Flemish government decree of 23 May 2025 on environmental enforcement (Omgevingshandhavingsbesluit, Gazette 28. Cited by target 0, by this instrument 0; cites it 7.
+- flemish-vlarem-ii-1995 (LEGISLATION): Flemish government decree of 1 June 1995 on general and sectoral environmental provisions (VLAREM II), Codex V. Cited by target 0, by this instrument 0; cites it 7.
+- flemish-vlarem-ii-1995-codex-2026-12-10 (LEGISLATION): VLAREM II (Flemish government decree of 1 June 1995 on general and sectoral provisions on environmental hygien. Cited by target 0, by this instrument 0; cites it 7.
+- flemish-vlarem-ii-1995-codex-2026-12-13 (LEGISLATION): VLAREM II (Flemish government decree of 1 June 1995 on general and sectoral provisions on environmental hygien. Cited by target 0, by this instrument 0; cites it 7.
+- be-2017011332-gazette-article (LEGISLATION): Flemish decree of 17 February 2017 amending the Energiedecreet concerning energy performance of buildings, NUM. Cited by target 0, by this instrument 0; cites it 5.
+- brussels-renovation-premiums-annex-1-2023 (LEGISLATION): Belgian Official Gazette of 20 January 2023, edition 2, with the Brussels ministerial decree of 19 December 20. Cited by target 0, by this instrument 0; cites it 5.
+- flemish-dabm-decree-1995 (LEGISLATION): Flemish decree of 5 April 1995 containing general provisions on environmental policy (DABM, Gazette 3 June 199. Cited by target 0, by this instrument 2; cites it 3.
+- flemish-energy-climate-amending-decree-2026-05-29 (LEGISLATION): Flemish government decree of 29 May 2026 amending various provisions on energy and climate (Energiebesluit ame. Cited by target 0, by this instrument 0; cites it 5.
+- flemish-housing-codex-decree-2020-07-17 (LEGISLATION): Vlaamse Codex Wonen van 2021, decree on Flemish housing policy codified on 17 July 2020 (Codex Vlaanderen open. Cited by target 0, by this instrument 0; cites it 5.
+- flemish-energy-ministerial-decision (LEGISLATION): Flemish ministerial decree of 28 December 2018 on energy performance, certificates, contractor and installer c. Cited by target 0, by this instrument 0; cites it 4.
+- flemish-environment-clp-technical-update-decree-2014-05-16 (LEGISLATION): Flemish government decree of 16 May 2014 amending various environmental decrees to adapt them to the evolution. Cited by target 0, by this instrument 0; cites it 4.
+- flemish-environment-eu-directives-amendment-decree-2013-06-07 (LEGISLATION): Flemish government decree of 7 June 2013 amending various environmental decrees to transpose European directiv. Cited by target 0, by this instrument 0; cites it 4.
+- judicial-code-part-3-competence-1967 (LEGISLATION): Judicial Code, Part III: competence (arts. 556 to 663, incl. art. 584 on interim measures by the president), J. Cited by target 0, by this instrument 0; cites it 3.
+- be-2023047706-gazette-article (LEGISLATION): Flemish decree of 10 November 2023 amending the Energiedecreet concerning network management, energy efficienc. Cited by target 0, by this instrument 0; cites it 2.
+- federal-grid-code-royal-decree-2019-04-22-gazette (LEGISLATION): Royal decree of 22 April 2019 establishing a technical regulation for the management of the electricity transm. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-energy-premium-technical-rules-ministerial-decree-2025-06-26 (LEGISLATION): Flemish ministerial decree of 26 June 2025 on detailed rules and technical requirements of Energy Decree arts.. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-energy-premiums-ministerial-decree-2022-05-20 (LEGISLATION): Flemish ministerial decree of 20 May 2022 on rules and technical requirements for energy premiums, Gazette tex. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-energy-premiums-ministerial-decree-2022-05-20-last-version (LEGISLATION): Flemish ministerial decree of 20 May 2022 on rules and technical requirements for energy premiums, Justel arch. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-foreign-workers-government-decree-2018 (LEGISLATION): Flemish government decree of 7 December 2018 implementing the Act of 30 April 1999 on the employment of foreig. Cited by target 0, by this instrument 2; cites it 0.
+- flemish-integral-water-policy-decree-2018-codified (LEGISLATION): Flemish decree of 18 July 2003 on integral water policy, coordinated on 15 June 2018 (codified decree, ratifie. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-lez-annex-gazette-2017-05-09 (LEGISLATION): Belgian Official Gazette of 9 May 2017, first edition, whole issue (mostly other texts, chiefly the royal decr. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-natural-gas-distribution-safety-decree-2026-05-29 (LEGISLATION): Flemish government decree of 29 May 2026 on safety measures for natural gas distribution installations and wor. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-notification-acts-decree-2010-07-16 (LEGISLATION): Flemish government decree of 16 July 2010 on acts subject to notification under the Flemish Spatial Planning C. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-vlarebo-2007 (LEGISLATION): Flemish government decree of 14 December 2007 establishing VLAREBO, Codex Vlaanderen open data. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-vlarel-2010 (LEGISLATION): Flemish government decree of 19 November 2010 establishing the Flemish regulation on environmental recognition. Cited by target 0, by this instrument 2; cites it 0.
+- mvp-technical-ministerial-decree-2026 (LEGISLATION): Flemish ministerial decree of 25 February 2026 on the rules and technical requirements of the Energiebesluit a. Cited by target 0, by this instrument 0; cites it 2.
+- public-procurement-act-2016 (LEGISLATION): Public Procurement Act of 17 June 2016, Justel consolidated text. Cited by target 0, by this instrument 2; cites it 0.
+- public-procurement-award-royal-decree-2017-04-18 (LEGISLATION): Royal decree of 18 April 2017 on the award of public contracts in the classic sectors, Justel consolidated tex. Cited by target 0, by this instrument 2; cites it 0.
+- special-act-institutional-reform-1980-08-08 (LEGISLATION): Special Act of 8 August 1980 on institutional reform, Justel consolidated text (art. 6, § 1, IX). Cited by target 0, by this instrument 2; cites it 0.
+- vcro-codex (LEGISLATION): Vlaamse Codex Ruimtelijke Ordening of 15 May 2009 (VCRO), Codex Vlaanderen consolidated text. Cited by target 0, by this instrument 0; cites it 2.
+- breyne-act-1971 (LEGISLATION): Act of 9 July 1971 on house building and the sale of dwellings to be built or under construction (Breyne Act),. Cited by target 0, by this instrument 1; cites it 0.
+- constitutional-court-special-act-1989-01-06 (LEGISLATION): Special Act of 6 January 1989 on the Constitutional Court, consolidated (Justel, Dutch). Cited by target 0, by this instrument 1; cites it 0.
+- flemish-central-heating-maintenance-decree-2006-12-08 (LEGISLATION): Flemish government decree of 8 December 2006 on the maintenance and inspection of central heating appliances f. Cited by target 0, by this instrument 0; cites it 1.
+- flemish-energy-premiums-amendment-ministerial-decree-2022-06-29 (LEGISLATION): Flemish ministerial decree of 29 June 2022 amending the ministerial decrees of 20 and 23 May 2022 on energy pr. Cited by target 0, by this instrument 0; cites it 1.
+- flemish-energy-premiums-amendment-ministerial-decree-2024-04-15 (LEGISLATION): Flemish ministerial decree of 15 April 2024 amending the ministerial decree of 20 May 2022 on energy premiums. Cited by target 0, by this instrument 0; cites it 1.
+- flemish-enforcement-framework-decree-2023 (LEGISLATION): Flemish framework decree of 14 July 2023 on enforcing Flemish regulation (Kaderdecreet Vlaamse Handhaving), co. Cited by target 0, by this instrument 1; cites it 0.
+- 21 additional instrument locators: flemish-enforcement-framework-decree-2023-codex, flemish-environment-agriculture-amendment-decree-2019-05-03, flemish-environment-agriculture-amendment-decree-2019-05-03-codex, flemish-epb-ministerial-decree-2024-10-29-gazette, flemish-heritage-government-decree-2014, flemish-industrial-emissions-decree-2026-10-01, flemish-materials-decree-2011, flemish-permit-free-acts-amendment-decree-2016-07-15, flemish-permit-free-acts-decree-2010-07-16, flemish-permit-free-acts-decree-2010-07-16-codex, flemish-vlarem-ii-annex-1-rubrics-1-2-2026-11-03, flemish-vlarem-ii-annex-1-rubrics-16-18-2026-11-03, flemish-vlarem-ii-industrial-emissions-amendment-decree-2026-10-01, flemish-water-codification-implementing-amendment-decree-2019-04-26, fluvius-gas-connection-regulation-2020, fps-finance-late-payment-rate-page, late-payment-act-2002, pipelines-act-1965, pipelines-act-1965-implementing-decrees-list, wage-protection-act-1965, walloon-road-works-decree-2009
+
+## Further archived texts citing the target article (not shown)
+
+None.
+
+## Additional context omitted by collection limits
+
+Retrieve every material passage with source.passages before concluding that context is complete.
+- Context omitted: scope: flemish-energy-decree-2009 Art. 1.1.3 (p-2877c7e5bef81023f57f723d, p-32b153004d516d1908ddfeaf, p-b0eb01d70159bafe32ace7fe, p-45ebfb52dac74f3e4ba5991a, p-b55cc61a6147e3322a50e4d1, p-181f45a70d5490624441e137, p-7f17e71a628dd4f56de0e47d, p-0488577c61ea1a0f542c1836, p-07e151715ad38b7d0955e0bc, p-8170d0b1b52659f492f9a480, p-151898f73f0baf29dd0fcc02, p-33f5f7bab4c49d41e140256f, p-f172cd927ed50343734f4904, p-8ab2659d91532284df06d9d4, p-f087d6bd40bd71aa217d0238, p-1127c4881fdb0f307cc248d5, p-2e2b6ba21ddeef2df7a124d2, p-e727db38b7da261843411900, p-65fa56880ba1193199e5d133, p-ce289a8c65f644aa07002043, p-f3e3270558aba6e7250f0ec6): scope or definitions of the instrument.
+- Context omitted: scope: flemish-energy-decree-2009 Art. 7.2.1 (p-ce2ca7fa92a0a255d30c3af3, p-2e7fd005fd0a8be89556a33d): scope or definitions of the instrument.
+- Context omitted: scope: flemish-energy-decree-2009 Art. 7.2.3 (p-f50ec5abf6a45624747e74c1, p-cdd48d61bfe2075f4c76ff7d, p-3e4a379bd29868f2a8179da9): scope or definitions of the instrument.
+
+---
+
+Canonical context: context/lk-5047a878-bea0-4798-b485-61fed7cef489.md
+
+# Legal context: lk-5047a878-bea0-4798-b485-61fed7cef489
+
+Mechanical reading list, not a legal conclusion. Read every part before writing a proposition. A part that is not listed may still exist: an empty section does not prove that no exception, amendment or derogation exists. Quote only from the original versions, and record what you could not read in limitations. Retrieve full passages with source.passages; use source.context or source.search for additional scope, exceptions, amendments and cross-references. Budget omissions are reading locators, not permission to skip material evidence. Annex rubric navigation may split a canonical passage across multiple locators; retrieve the unchanged original passage ID before quoting.
+
+## Target articles (whole article or marked excerpt)
+
+### flemish-energy-decree-2009 · Art. 8.7.2 · LEGISLATION
+
+Why: assigned passage, whole article. Passages: p-1d66bafffb7190909ca0425c, p-ae08539b4afa946bf68373d8. Existing records: lk-5047a878-bea0-4798-b485-61fed7cef489 (financial); lk-6a1e4409-3493-43c5-ab67-1885ac60d5f8 (financial).
+
+> § 1. De tegemoetkomingen die ter uitvoering van deze titel worden toegekend aan natuurlijke personen, niet-commerciële instellingen en publiekrechtelijke rechtspersonen, kunnen maximaal 100 % van de in aanmerking komende kosten bedragen. § 2. De tegemoetkomingen die ter uitvoering van deze titel worden toegekend aan kleine of middelgrote ondernemingen, kunnen maximaal 50 % van de in aanmerking komende kosten bedragen. Als de onderneming een grote onderneming is, kunnen die tegemoetkomingen maximaal 40 % van de in aanmerking komende kosten bedragen. De Vlaamse Regering past die maximumpercentages aan overeenkomstig de percentages die opgenomen zijn in de Europese kaderregeling inzake staatssteun ten behoeve van het milieu. Alleen de extra investeringen die noodzakelijk zijn voor het verwezenlijken van de milieudoeleinden worden in aanmerking genomen, exclusief de voordelen van een eventuele capaciteitsverhoging, de kostenbesparingen gedurende de eerste vijf jaar van de gebruiksduur van de investeringen en de extra bijproducten gedurende diezelfde periode. Gestrande kosten komen niet in aanmerking.
+
+## Other instruments: articles the target cites
+
+None found mechanically.
+
+## Same instrument: articles that refer to the target
+
+### flemish-energy-decree-2009 · Art. 8.7.4 · LEGISLATION
+
+Why: refers to art. 8.7.2 of this instrument. Passages: p-9f124988ab0396b28cfffa2f.
+
+> De Vlaamse Regering beperkt de tegemoetkomingen in elk individueel geval dusdanig dat de cumulatie van de tegemoetkomingen die ter uitvoering van deze titel worden gegeven, met de overheidssteun die op grond van andere regelgevingen wordt toegekend, de maximale tegemoetkomingspercentages in artikel 8.7.2 niet overschrijdt.
+
+## Other archived texts that cite the target article
+
+### flemish-energy-decree-2010 · Art. 7.1.1 · LEGISLATION
+
+Why: derogates from, amends or limits art. 8.7.2 of this instrument. Passages: p-a1227713a1370f5d9372cfe3, p-0adcc1c07d759bae56b9c51c, p-a1aa2e84f527437f3e7728db, p-f160816f90d0a736ae0cac30.
+
+> §1. Overeenkomstig artikel 8.7.2, §2, derde lid van het Energiedecreet van 8 mei 2009 worden de maximumpercentages voor tegemoetkomingen aan ondernemingen, vermeld in artikel 8.7.2, §2, van het voormelde decreet aangepast aan de Europese kaderregeling voor staatssteun ten behoeve van het milieu. §2. In afwijking van artikel 8.7.2, § 2, eerste en tweede lid van het Energiedecreet van 8 mei 2009, kunnen de tegemoetkomingen voor de verbetering van de energie- en milieuprestaties van gebouwen die ter uitvoering van titel VIII van het voormelde decreet worden toegekend maximaal 30% van de in aanmerking komende kosten bedragen. In afwijking van het eerste lid bedraagt de steunintensiteit ten hoogste 25% als de investering bestaat in de installatie of vervanging van maar één type onderdeel van een gebouw als vermeld in artikel 2, punt 9, van richtlijn 2010/31/EU. In afwijking van het eerste en tweede lid kan de steunintensiteit niet meer bedragen dan 15% van de in aanmerking komende kosten als de investering bestaat in de installatie of vervanging van maar één type onderdeel van een gebouw als vermeld in artikel 2, punt 9, van richtlijn 2010/31/EU, en niet meer dan 20% in alle andere gevallen, als de steun wordt verleend voor investeringen in gebouwen om te voldoen aan minimumnormen voor energieprestaties die als Unienormen zoals vermeld in punt 4.2.4.2 van de Europese Richtsnoeren staatssteun ten behoeve van klimaat, milieubescherming en energie 2022 (2022/C 80/01) kwalificeren, en de steun wordt verleend minder dan achttien maanden voor de inwerkingtreding van die Unienormen. Vo…
+
+## Other archived versions or copies of this instrument
+
+None found mechanically.
+
+## Same instrument: articles the target cites
+
+None found mechanically.
+
+## Scope and definition articles
+
+### flemish-energy-decree-2009 · Art. 4.8.1 · LEGISLATION
+
+Why: scope or definitions of the instrument. Passages: p-753278911c6922403e5d5178, p-6b4a0b462b3d6308d8ae2a28.
+
+Read identical shared excerpt S3 above (canonical context/lk-4ce4b13b-258d-473d-897c-538d9ee7bb28.md:65).
+
+### flemish-energy-decree-2009 · Art. 13.7.2 · LEGISLATION
+
+Why: scope or definitions of the instrument. Passages: p-3873e36b71ece42eec4dea5c.
+
+> Artikel 71, §3, van het kaderdecreet Vlaamse Handhaving van 14 juli 2023 is van toepassing op de krachtens dit decreet opgelegde administratieve geldboetes.
+
+### flemish-energy-decree-2009 · Art. 12.3.1 · LEGISLATION
+
+Why: scope or definitions of the instrument. Passages: p-2bdfbaa841034f5436d26e42, p-ffd5e17fccb6a2d4a2a3e87f, p-94f926abe4b314aba9204deb.
+
+Read identical shared excerpt S13 above (canonical context/lk-4ce4b13b-258d-473d-897c-538d9ee7bb28.md:77).
+
+## Neighbouring articles
+
+### flemish-energy-decree-2009 · Art. 6.1.1 · LEGISLATION
+
+Why: neighbouring article. Passages: p-294f421eeadaef2f1c814406. Existing records: lk-3565b1c6-40ce-4054-bf63-3d5a46741e75 (reference).
+
+> Behoudens de gevallen, vermeld in artikel 6.1.2, heeft iedere huishoudelijke afnemer recht op een ononderbroken toevoer van elektriciteit en aardgas. De kosten voor de levering van elektriciteit en aardgas komen steeds ten laste van de huishoudelijke afnemer.
+
+### flemish-energy-decree-2009 · Art. 14.1.4 · LEGISLATION
+
+Why: neighbouring article. Passages: p-2810816b518b890a08cd77e2. Existing records: lk-5adfac94-4fe9-4ad8-bc0d-1741d9e40cf1 (financial).
+
+> Internationale organisaties en Europese instellingen die op basis van een zetelakkoord of een verdrag in België van belastingen op hun officieel gebruik zijn vrijgesteld, en die in de loop van het heffingsjaar volgens het toegangsregister titularis waren van een afnamepunt als vermeld in artikel 14.1.1, worden vrijgesteld van de heffing, vermeld in deze titel. De organisaties en instellingen, vermeld in het eerste lid, kunnen bij de toegangshouder van het afnamepunt de terugbetaling vragen van de bij hen, conform artikel 14.2.2, § 1, door de toegangshouder van het afnamepunt geïnde bedragen. Indien die toegangshouder dat bedrag op basis van de procedure, vermeld in artikel 14.2.2, § 2, al ten gunste van het Energiefonds heeft doorgestort, dan wordt het verschil door hem in mindering gebracht van het bedrag van de heffing dat de toegangshouder op de volgende vervaldatum moet storten. De Vlaamse Regering kan nadere regels vastleggen met betrekking tot de procedure voor de teruggave of verrekening, vermeld in het tweede lid.
+
+## Acts that amended the target text (Justel markers)
+
+None found mechanically.
+
+## Linked archived instruments (check each for exceptions, derogations and later versions)
+
+Cited by the target passages first, then cited by this instrument, then citing it. Counts are mechanical date-and-type matches, not verified links.
+
+- flemish-energy-decree-2010 (LEGISLATION): Flemish government decree of 19 November 2010 on general energy policy provisions (Energiebesluit, incl. energ. Cited by target 0, by this instrument 2; cites it 148.
+- flemish-permit-decree-2014 (LEGISLATION): Flemish decree of 25 April 2014 on the environmental permit (Codex Vlaanderen open data). Cited by target 0, by this instrument 7; cites it 4.
+- flemish-housing-code-government-decree-2021 (LEGISLATION): Besluit Vlaamse Codex Wonen van 2021, government decree of 11 September 2020 (Codex Vlaanderen open data), inc. Cited by target 0, by this instrument 0; cites it 8.
+- flemish-single-desk-premiums-decree-2022-02-04 (LEGISLATION): Flemish government decree of 4 February 2022 setting up a single desk for certain housing and energy premiums. Cited by target 0, by this instrument 0; cites it 8.
+- flemish-environmental-enforcement-government-decree-2025-05-23 (LEGISLATION): Flemish government decree of 23 May 2025 on environmental enforcement (Omgevingshandhavingsbesluit, Gazette 28. Cited by target 0, by this instrument 0; cites it 7.
+- flemish-vlarem-ii-1995 (LEGISLATION): Flemish government decree of 1 June 1995 on general and sectoral environmental provisions (VLAREM II), Codex V. Cited by target 0, by this instrument 0; cites it 7.
+- flemish-vlarem-ii-1995-codex-2026-12-10 (LEGISLATION): VLAREM II (Flemish government decree of 1 June 1995 on general and sectoral provisions on environmental hygien. Cited by target 0, by this instrument 0; cites it 7.
+- flemish-vlarem-ii-1995-codex-2026-12-13 (LEGISLATION): VLAREM II (Flemish government decree of 1 June 1995 on general and sectoral provisions on environmental hygien. Cited by target 0, by this instrument 0; cites it 7.
+- be-2017011332-gazette-article (LEGISLATION): Flemish decree of 17 February 2017 amending the Energiedecreet concerning energy performance of buildings, NUM. Cited by target 0, by this instrument 0; cites it 5.
+- brussels-renovation-premiums-annex-1-2023 (LEGISLATION): Belgian Official Gazette of 20 January 2023, edition 2, with the Brussels ministerial decree of 19 December 20. Cited by target 0, by this instrument 0; cites it 5.
+- flemish-dabm-decree-1995 (LEGISLATION): Flemish decree of 5 April 1995 containing general provisions on environmental policy (DABM, Gazette 3 June 199. Cited by target 0, by this instrument 2; cites it 3.
+- flemish-energy-climate-amending-decree-2026-05-29 (LEGISLATION): Flemish government decree of 29 May 2026 amending various provisions on energy and climate (Energiebesluit ame. Cited by target 0, by this instrument 0; cites it 5.
+- flemish-housing-codex-decree-2020-07-17 (LEGISLATION): Vlaamse Codex Wonen van 2021, decree on Flemish housing policy codified on 17 July 2020 (Codex Vlaanderen open. Cited by target 0, by this instrument 0; cites it 5.
+- flemish-energy-ministerial-decision (LEGISLATION): Flemish ministerial decree of 28 December 2018 on energy performance, certificates, contractor and installer c. Cited by target 0, by this instrument 0; cites it 4.
+- flemish-environment-clp-technical-update-decree-2014-05-16 (LEGISLATION): Flemish government decree of 16 May 2014 amending various environmental decrees to adapt them to the evolution. Cited by target 0, by this instrument 0; cites it 4.
+- flemish-environment-eu-directives-amendment-decree-2013-06-07 (LEGISLATION): Flemish government decree of 7 June 2013 amending various environmental decrees to transpose European directiv. Cited by target 0, by this instrument 0; cites it 4.
+- judicial-code-part-3-competence-1967 (LEGISLATION): Judicial Code, Part III: competence (arts. 556 to 663, incl. art. 584 on interim measures by the president), J. Cited by target 0, by this instrument 0; cites it 3.
+- be-2023047706-gazette-article (LEGISLATION): Flemish decree of 10 November 2023 amending the Energiedecreet concerning network management, energy efficienc. Cited by target 0, by this instrument 0; cites it 2.
+- federal-grid-code-royal-decree-2019-04-22-gazette (LEGISLATION): Royal decree of 22 April 2019 establishing a technical regulation for the management of the electricity transm. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-energy-premium-technical-rules-ministerial-decree-2025-06-26 (LEGISLATION): Flemish ministerial decree of 26 June 2025 on detailed rules and technical requirements of Energy Decree arts.. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-energy-premiums-ministerial-decree-2022-05-20 (LEGISLATION): Flemish ministerial decree of 20 May 2022 on rules and technical requirements for energy premiums, Gazette tex. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-energy-premiums-ministerial-decree-2022-05-20-last-version (LEGISLATION): Flemish ministerial decree of 20 May 2022 on rules and technical requirements for energy premiums, Justel arch. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-foreign-workers-government-decree-2018 (LEGISLATION): Flemish government decree of 7 December 2018 implementing the Act of 30 April 1999 on the employment of foreig. Cited by target 0, by this instrument 2; cites it 0.
+- flemish-integral-water-policy-decree-2018-codified (LEGISLATION): Flemish decree of 18 July 2003 on integral water policy, coordinated on 15 June 2018 (codified decree, ratifie. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-lez-annex-gazette-2017-05-09 (LEGISLATION): Belgian Official Gazette of 9 May 2017, first edition, whole issue (mostly other texts, chiefly the royal decr. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-natural-gas-distribution-safety-decree-2026-05-29 (LEGISLATION): Flemish government decree of 29 May 2026 on safety measures for natural gas distribution installations and wor. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-notification-acts-decree-2010-07-16 (LEGISLATION): Flemish government decree of 16 July 2010 on acts subject to notification under the Flemish Spatial Planning C. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-vlarebo-2007 (LEGISLATION): Flemish government decree of 14 December 2007 establishing VLAREBO, Codex Vlaanderen open data. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-vlarel-2010 (LEGISLATION): Flemish government decree of 19 November 2010 establishing the Flemish regulation on environmental recognition. Cited by target 0, by this instrument 2; cites it 0.
+- mvp-technical-ministerial-decree-2026 (LEGISLATION): Flemish ministerial decree of 25 February 2026 on the rules and technical requirements of the Energiebesluit a. Cited by target 0, by this instrument 0; cites it 2.
+- public-procurement-act-2016 (LEGISLATION): Public Procurement Act of 17 June 2016, Justel consolidated text. Cited by target 0, by this instrument 2; cites it 0.
+- public-procurement-award-royal-decree-2017-04-18 (LEGISLATION): Royal decree of 18 April 2017 on the award of public contracts in the classic sectors, Justel consolidated tex. Cited by target 0, by this instrument 2; cites it 0.
+- special-act-institutional-reform-1980-08-08 (LEGISLATION): Special Act of 8 August 1980 on institutional reform, Justel consolidated text (art. 6, § 1, IX). Cited by target 0, by this instrument 2; cites it 0.
+- vcro-codex (LEGISLATION): Vlaamse Codex Ruimtelijke Ordening of 15 May 2009 (VCRO), Codex Vlaanderen consolidated text. Cited by target 0, by this instrument 0; cites it 2.
+- breyne-act-1971 (LEGISLATION): Act of 9 July 1971 on house building and the sale of dwellings to be built or under construction (Breyne Act),. Cited by target 0, by this instrument 1; cites it 0.
+- constitutional-court-special-act-1989-01-06 (LEGISLATION): Special Act of 6 January 1989 on the Constitutional Court, consolidated (Justel, Dutch). Cited by target 0, by this instrument 1; cites it 0.
+- flemish-central-heating-maintenance-decree-2006-12-08 (LEGISLATION): Flemish government decree of 8 December 2006 on the maintenance and inspection of central heating appliances f. Cited by target 0, by this instrument 0; cites it 1.
+- flemish-energy-premiums-amendment-ministerial-decree-2022-06-29 (LEGISLATION): Flemish ministerial decree of 29 June 2022 amending the ministerial decrees of 20 and 23 May 2022 on energy pr. Cited by target 0, by this instrument 0; cites it 1.
+- flemish-energy-premiums-amendment-ministerial-decree-2024-04-15 (LEGISLATION): Flemish ministerial decree of 15 April 2024 amending the ministerial decree of 20 May 2022 on energy premiums. Cited by target 0, by this instrument 0; cites it 1.
+- flemish-enforcement-framework-decree-2023 (LEGISLATION): Flemish framework decree of 14 July 2023 on enforcing Flemish regulation (Kaderdecreet Vlaamse Handhaving), co. Cited by target 0, by this instrument 1; cites it 0.
+- 21 additional instrument locators: flemish-enforcement-framework-decree-2023-codex, flemish-environment-agriculture-amendment-decree-2019-05-03, flemish-environment-agriculture-amendment-decree-2019-05-03-codex, flemish-epb-ministerial-decree-2024-10-29-gazette, flemish-heritage-government-decree-2014, flemish-industrial-emissions-decree-2026-10-01, flemish-materials-decree-2011, flemish-permit-free-acts-amendment-decree-2016-07-15, flemish-permit-free-acts-decree-2010-07-16, flemish-permit-free-acts-decree-2010-07-16-codex, flemish-vlarem-ii-annex-1-rubrics-1-2-2026-11-03, flemish-vlarem-ii-annex-1-rubrics-16-18-2026-11-03, flemish-vlarem-ii-industrial-emissions-amendment-decree-2026-10-01, flemish-water-codification-implementing-amendment-decree-2019-04-26, fluvius-gas-connection-regulation-2020, fps-finance-late-payment-rate-page, late-payment-act-2002, pipelines-act-1965, pipelines-act-1965-implementing-decrees-list, wage-protection-act-1965, walloon-road-works-decree-2009
+
+## Further archived texts citing the target article (not shown)
+
+None.
+
+## Additional context omitted by collection limits
+
+Retrieve every material passage with source.passages before concluding that context is complete.
+- Context omitted: scope: flemish-energy-decree-2009 Art. 1.1.3 (p-2877c7e5bef81023f57f723d, p-32b153004d516d1908ddfeaf, p-b0eb01d70159bafe32ace7fe, p-45ebfb52dac74f3e4ba5991a, p-b55cc61a6147e3322a50e4d1, p-181f45a70d5490624441e137, p-7f17e71a628dd4f56de0e47d, p-0488577c61ea1a0f542c1836, p-07e151715ad38b7d0955e0bc, p-8170d0b1b52659f492f9a480, p-151898f73f0baf29dd0fcc02, p-33f5f7bab4c49d41e140256f, p-f172cd927ed50343734f4904, p-8ab2659d91532284df06d9d4, p-f087d6bd40bd71aa217d0238, p-1127c4881fdb0f307cc248d5, p-2e2b6ba21ddeef2df7a124d2, p-e727db38b7da261843411900, p-65fa56880ba1193199e5d133, p-ce289a8c65f644aa07002043, p-f3e3270558aba6e7250f0ec6): scope or definitions of the instrument.
+- Context omitted: scope: flemish-energy-decree-2009 Art. 7.2.1 (p-ce2ca7fa92a0a255d30c3af3, p-2e7fd005fd0a8be89556a33d): scope or definitions of the instrument.
+- Context omitted: scope: flemish-energy-decree-2009 Art. 7.2.3 (p-f50ec5abf6a45624747e74c1, p-cdd48d61bfe2075f4c76ff7d, p-3e4a379bd29868f2a8179da9): scope or definitions of the instrument.
+
+---
+
+Canonical context: context/lk-506486a8-3757-4e2d-a33a-309684af5a0e.md
+
+# Legal context: lk-506486a8-3757-4e2d-a33a-309684af5a0e
+
+Mechanical reading list, not a legal conclusion. Read every part before writing a proposition. A part that is not listed may still exist: an empty section does not prove that no exception, amendment or derogation exists. Quote only from the original versions, and record what you could not read in limitations. Retrieve full passages with source.passages; use source.context or source.search for additional scope, exceptions, amendments and cross-references. Budget omissions are reading locators, not permission to skip material evidence. Annex rubric navigation may split a canonical passage across multiple locators; retrieve the unchanged original passage ID before quoting.
+
+## Target articles (whole article or marked excerpt)
+
+### flemish-energy-decree-2009 · Art. 4.1.17/15 · LEGISLATION
+
+Why: assigned passage, whole article. Passages: p-5a93c19e2a925878ee5db97d. Existing records: lk-506486a8-3757-4e2d-a33a-309684af5a0e (obligation); lk-e272709e-41bc-41cc-92d5-a7d4b8ff6a8e (deadline).
+
+> Wanneer uit de netstudies naar aanleiding van een aansluitingsaanvraag of aanvraag voor de verhoging van de capaciteit van een bestaande aansluiting zou blijken dat de aanvraag zich bevindt binnen een congestiegebied en de elektriciteitsdistributienetbeheerder of beheerder van het plaatselijk vervoernet van elektriciteit daarbij voornemens is om de aansluitingsaanvraag te weigeren, bieden de elektriciteitsdistributienetbeheerders of de beheerder van het plaatselijk vervoernet van elektriciteit een flexibele aansluitingsovereenkomst aan de netgebruiker, de gebruiker aangesloten op het plaatselijk vervoernet van elektriciteit of aanvrager van een aansluiting op het net aan. Een flexibele aansluitingsovereenkomst moet door de elektriciteitsdistributienetbeheerder en de beheerder van het plaatselijk vervoernet van elektriciteit niet aangeboden worden als die netbeheerders afdoende gemotiveerd, op basis van transparante, objectieve, niet-discriminerende en cijfermatige criteria, aantonen dat een aansluiting binnen een congestiegebied niet economisch efficiënt is. De Vlaamse Nutsregulator bepaalt voor die gemotiveerde weigeringsbeslissing nadere regels in de toepasselijke technische reglementen. In geval van een weigering van de aansluitingsaanvraag delen de elektriciteitsdistributienetbeheerder en de beheerder van het plaatselijk vervoernet van elektriciteit hun gemotiveerde weigeringsbeslissing, vermeld in het eerste lid, onmiddellijk en integraal mee aan de netgebruiker, de gebruiker aangesloten op het plaatselijk vervoernet van elektriciteit of de aanvrager van de aansluiting op het net, met daarbij een uitdrukkelijke verwijzing naar de Vlaamse Nutsregulator als beroepsinstantie bij een geweigerde aansluiting. De netgebruiker, de gebruiker aangesloten op het plaatselijk vervoernet van elektriciteit of de aanvrager van de aansluiting op het net, dienen een beroep in bij de Vlaamse Nutsregulator binnen twee maanden na de kennisgeving van de weigering. Daarna beslist de Vlaamse Nutsregulator binnen een redelijke termijn over de gegrondheid van het beroep.
+
+## Other instruments: articles the target cites
+
+None found mechanically.
+
+## Same instrument: articles that refer to the target
+
+None found mechanically.
+
+## Other archived texts that cite the target article
+
+None found mechanically.
+
+## Other archived versions or copies of this instrument
+
+None found mechanically.
+
+## Same instrument: articles the target cites
+
+None found mechanically.
+
+## Scope and definition articles
+
+### flemish-energy-decree-2009 · Art. 4.8.1 · LEGISLATION
+
+Why: scope or definitions of the instrument. Passages: p-753278911c6922403e5d5178, p-6b4a0b462b3d6308d8ae2a28.
+
+Read identical shared excerpt S3 above (canonical context/lk-4ce4b13b-258d-473d-897c-538d9ee7bb28.md:65).
+
+### flemish-energy-decree-2009 · Art. 13.7.2 · LEGISLATION
+
+Why: scope or definitions of the instrument. Passages: p-3873e36b71ece42eec4dea5c.
+
+> Artikel 71, §3, van het kaderdecreet Vlaamse Handhaving van 14 juli 2023 is van toepassing op de krachtens dit decreet opgelegde administratieve geldboetes.
+
+### flemish-energy-decree-2009 · Art. 12.3.1 · LEGISLATION
+
+Why: scope or definitions of the instrument. Passages: p-2bdfbaa841034f5436d26e42, p-ffd5e17fccb6a2d4a2a3e87f, p-94f926abe4b314aba9204deb.
+
+Read identical shared excerpt S13 above (canonical context/lk-4ce4b13b-258d-473d-897c-538d9ee7bb28.md:77).
+
+## Neighbouring articles
+
+### flemish-energy-decree-2009 · Art. 4.1.17/14 · LEGISLATION
+
+Why: neighbouring article. Passages: p-1ce77bc5216ff563c042c3d2, p-70668accfc93f68ba212726a. Existing records: lk-1d5040a0-75a7-45dc-8baf-03506da2fc2a (financial).
+
+> §1. De netgebruikers en de gebruikers aangesloten op het plaatselijk vervoernet van elektriciteit met wie een flexibele aansluitingsovereenkomst is gesloten, ontvangen een kostenreflectieve en transparante compensatie voor de gemoduleerde volumes in de volgende gevallen, vermeld in het contract van de flexibele aansluitingsovereenkomst: 1° de ingeschatte looptijd van de flexibele aansluitingsovereenkomst is overschreden; 2° de modulatievolumes per relevante periode en de eventueel van toepassing zijnde relevante tijdsblokken, die vastgelegd zijn in de flexibele aansluitingsovereenkomst, zijn overschreden; 3° bij afname bij verbruiksinstallaties met telecontrole wanneer het flexibel vermogen en de eventueel van toepassing zijnde relevante tijdsblokken, die vastgelegd zijn in de flexibele aansluitingsovereenkomst, zijn overschreden. In afwijking van het eerste lid, punt 1°, ontvangen netgebruikers en de gebruikers aangesloten op het plaatselijk vervoernet van elektriciteit geen compensatie, als de overschrijding van de ingeschatte looptijd de verantwoordelijkheid is van de netgebruikers en de gebruikers aangesloten op het plaatselijk vervoernet van elektriciteit. De Vlaamse Nutsregulator kan de nadere regels bepalen waarbij de overschrijding van de ingeschatte looptijd de verantwoordelijkheid is van de netgebruikers en de gebruikers aangesloten op het plaatselijk vervoernet van elektriciteit in de toepasselijke technische reglementen. De elektriciteitsdistributienetbeheerder of de beheerder van het plaatselijk vervoernet van elektriciteit, respectievelijk van het distributienet of het plaatselijk vervoernet van elektriciteit waarop de aansluiting zich bevindt en de flexibele aansluitingsovereenkomst wordt afgesloten, vergoedt de modulaties ten gevolge van de toepassing van een flexibele aansluitingsovereenkomst, conform het overleg en de samenwerking, vermeld in artikel 4.1.6, §1, 19°. De Vlaamse Nutsregulator bepaalt de berekeningswijzen voor die compensatie voor modulaties, vermeld in het eerste lid, bij flexibele aansluitingsovereenkomsten. §2. De Vlaamse Nutsregulator legt de elektriciteitsdistributienettarieven vast voor zowel de vaste als de flexibele injectie- en afnamecapaciteit bij flexibele aansluitingsovereenkomsten.
+
+### flemish-energy-decree-2009 · Art. 4.1.17/16 · LEGISLATION
+
+Why: neighbouring article. Passages: p-a6b9417b13c6cae4db403344, p-9b00f56c20269135b12acdab.
+
+> §1. In netgebieden op het elektriciteitsdistributienet en het plaatselijk vervoernet van elektriciteit waar de Vlaamse Nutsregulator van mening is dat de netinvestering niet de meest efficiënte oplossing is, kunnen de elektriciteitsdistributienetbeheerders en de beheerder van het plaatselijk vervoernet van elektriciteit een permanente flexibele aansluitingsovereenkomst aanbieden. Die permanente flexibele aansluitingsovereenkomsten zijn ook mogelijk voor elektriciteitsopslagfaciliteiten. De Vlaamse Nutsregulator legt de voorwaarden en procedures voor de toepassing van een permanente flexibele aansluitingsovereenkomst vast in de toepasselijke technische reglementen. Als een permanente flexibele aansluitingsovereenkomst is toegekend, volgens de voorwaarden en de procedure die de Vlaamse Nutsregulator heeft vastgelegd, evalueren de elektriciteitsdistributienetbeheerders en de beheerder van het plaatselijk vervoernet van elektriciteit tussentijds of een permanente flexibele aansluitingsovereenkomst de meeste efficiënte oplossing is. De Vlaamse Nutsregulator kan nadere regels bepalen voor deze evaluatie in de toepasselijke technische reglementen. §2. De netgebruikers en gebruikers aangesloten op het plaatselijk vervoernet van elektriciteit met wie een permanente flexibele aansluitingsovereenkomst is gesloten, ontvangen een transparante compensatie. De netbeheerder van het netelement waarvoor de permanente flexibele aansluitingsovereenkomst een alternatief vormt voor een netinvestering, compenseert de beperking in toegang ten gevolge van de toepassing van de permanente flexibele aansluitingsovereenkomst. De Vlaamse Nutsregulator bepaalt de berekeningswijzen en de toepassingsvoorwaarden voor die compensatie, vermeld in het eerste lid.
+
+## Acts that amended the target text (Justel markers)
+
+None found mechanically.
+
+## Linked archived instruments (check each for exceptions, derogations and later versions)
+
+Cited by the target passages first, then cited by this instrument, then citing it. Counts are mechanical date-and-type matches, not verified links.
+
+- flemish-energy-decree-2010 (LEGISLATION): Flemish government decree of 19 November 2010 on general energy policy provisions (Energiebesluit, incl. energ. Cited by target 0, by this instrument 2; cites it 148.
+- flemish-permit-decree-2014 (LEGISLATION): Flemish decree of 25 April 2014 on the environmental permit (Codex Vlaanderen open data). Cited by target 0, by this instrument 7; cites it 4.
+- flemish-housing-code-government-decree-2021 (LEGISLATION): Besluit Vlaamse Codex Wonen van 2021, government decree of 11 September 2020 (Codex Vlaanderen open data), inc. Cited by target 0, by this instrument 0; cites it 8.
+- flemish-single-desk-premiums-decree-2022-02-04 (LEGISLATION): Flemish government decree of 4 February 2022 setting up a single desk for certain housing and energy premiums. Cited by target 0, by this instrument 0; cites it 8.
+- flemish-environmental-enforcement-government-decree-2025-05-23 (LEGISLATION): Flemish government decree of 23 May 2025 on environmental enforcement (Omgevingshandhavingsbesluit, Gazette 28. Cited by target 0, by this instrument 0; cites it 7.
+- flemish-vlarem-ii-1995 (LEGISLATION): Flemish government decree of 1 June 1995 on general and sectoral environmental provisions (VLAREM II), Codex V. Cited by target 0, by this instrument 0; cites it 7.
+- flemish-vlarem-ii-1995-codex-2026-12-10 (LEGISLATION): VLAREM II (Flemish government decree of 1 June 1995 on general and sectoral provisions on environmental hygien. Cited by target 0, by this instrument 0; cites it 7.
+- flemish-vlarem-ii-1995-codex-2026-12-13 (LEGISLATION): VLAREM II (Flemish government decree of 1 June 1995 on general and sectoral provisions on environmental hygien. Cited by target 0, by this instrument 0; cites it 7.
+- be-2017011332-gazette-article (LEGISLATION): Flemish decree of 17 February 2017 amending the Energiedecreet concerning energy performance of buildings, NUM. Cited by target 0, by this instrument 0; cites it 5.
+- brussels-renovation-premiums-annex-1-2023 (LEGISLATION): Belgian Official Gazette of 20 January 2023, edition 2, with the Brussels ministerial decree of 19 December 20. Cited by target 0, by this instrument 0; cites it 5.
+- flemish-dabm-decree-1995 (LEGISLATION): Flemish decree of 5 April 1995 containing general provisions on environmental policy (DABM, Gazette 3 June 199. Cited by target 0, by this instrument 2; cites it 3.
+- flemish-energy-climate-amending-decree-2026-05-29 (LEGISLATION): Flemish government decree of 29 May 2026 amending various provisions on energy and climate (Energiebesluit ame. Cited by target 0, by this instrument 0; cites it 5.
+- flemish-housing-codex-decree-2020-07-17 (LEGISLATION): Vlaamse Codex Wonen van 2021, decree on Flemish housing policy codified on 17 July 2020 (Codex Vlaanderen open. Cited by target 0, by this instrument 0; cites it 5.
+- flemish-energy-ministerial-decision (LEGISLATION): Flemish ministerial decree of 28 December 2018 on energy performance, certificates, contractor and installer c. Cited by target 0, by this instrument 0; cites it 4.
+- flemish-environment-clp-technical-update-decree-2014-05-16 (LEGISLATION): Flemish government decree of 16 May 2014 amending various environmental decrees to adapt them to the evolution. Cited by target 0, by this instrument 0; cites it 4.
+- flemish-environment-eu-directives-amendment-decree-2013-06-07 (LEGISLATION): Flemish government decree of 7 June 2013 amending various environmental decrees to transpose European directiv. Cited by target 0, by this instrument 0; cites it 4.
+- judicial-code-part-3-competence-1967 (LEGISLATION): Judicial Code, Part III: competence (arts. 556 to 663, incl. art. 584 on interim measures by the president), J. Cited by target 0, by this instrument 0; cites it 3.
+- be-2023047706-gazette-article (LEGISLATION): Flemish decree of 10 November 2023 amending the Energiedecreet concerning network management, energy efficienc. Cited by target 0, by this instrument 0; cites it 2.
+- federal-grid-code-royal-decree-2019-04-22-gazette (LEGISLATION): Royal decree of 22 April 2019 establishing a technical regulation for the management of the electricity transm. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-energy-premium-technical-rules-ministerial-decree-2025-06-26 (LEGISLATION): Flemish ministerial decree of 26 June 2025 on detailed rules and technical requirements of Energy Decree arts.. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-energy-premiums-ministerial-decree-2022-05-20 (LEGISLATION): Flemish ministerial decree of 20 May 2022 on rules and technical requirements for energy premiums, Gazette tex. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-energy-premiums-ministerial-decree-2022-05-20-last-version (LEGISLATION): Flemish ministerial decree of 20 May 2022 on rules and technical requirements for energy premiums, Justel arch. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-foreign-workers-government-decree-2018 (LEGISLATION): Flemish government decree of 7 December 2018 implementing the Act of 30 April 1999 on the employment of foreig. Cited by target 0, by this instrument 2; cites it 0.
+- flemish-integral-water-policy-decree-2018-codified (LEGISLATION): Flemish decree of 18 July 2003 on integral water policy, coordinated on 15 June 2018 (codified decree, ratifie. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-lez-annex-gazette-2017-05-09 (LEGISLATION): Belgian Official Gazette of 9 May 2017, first edition, whole issue (mostly other texts, chiefly the royal decr. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-natural-gas-distribution-safety-decree-2026-05-29 (LEGISLATION): Flemish government decree of 29 May 2026 on safety measures for natural gas distribution installations and wor. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-notification-acts-decree-2010-07-16 (LEGISLATION): Flemish government decree of 16 July 2010 on acts subject to notification under the Flemish Spatial Planning C. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-vlarebo-2007 (LEGISLATION): Flemish government decree of 14 December 2007 establishing VLAREBO, Codex Vlaanderen open data. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-vlarel-2010 (LEGISLATION): Flemish government decree of 19 November 2010 establishing the Flemish regulation on environmental recognition. Cited by target 0, by this instrument 2; cites it 0.
+- mvp-technical-ministerial-decree-2026 (LEGISLATION): Flemish ministerial decree of 25 February 2026 on the rules and technical requirements of the Energiebesluit a. Cited by target 0, by this instrument 0; cites it 2.
+- public-procurement-act-2016 (LEGISLATION): Public Procurement Act of 17 June 2016, Justel consolidated text. Cited by target 0, by this instrument 2; cites it 0.
+- public-procurement-award-royal-decree-2017-04-18 (LEGISLATION): Royal decree of 18 April 2017 on the award of public contracts in the classic sectors, Justel consolidated tex. Cited by target 0, by this instrument 2; cites it 0.
+- special-act-institutional-reform-1980-08-08 (LEGISLATION): Special Act of 8 August 1980 on institutional reform, Justel consolidated text (art. 6, § 1, IX). Cited by target 0, by this instrument 2; cites it 0.
+- vcro-codex (LEGISLATION): Vlaamse Codex Ruimtelijke Ordening of 15 May 2009 (VCRO), Codex Vlaanderen consolidated text. Cited by target 0, by this instrument 0; cites it 2.
+- breyne-act-1971 (LEGISLATION): Act of 9 July 1971 on house building and the sale of dwellings to be built or under construction (Breyne Act),. Cited by target 0, by this instrument 1; cites it 0.
+- constitutional-court-special-act-1989-01-06 (LEGISLATION): Special Act of 6 January 1989 on the Constitutional Court, consolidated (Justel, Dutch). Cited by target 0, by this instrument 1; cites it 0.
+- flemish-central-heating-maintenance-decree-2006-12-08 (LEGISLATION): Flemish government decree of 8 December 2006 on the maintenance and inspection of central heating appliances f. Cited by target 0, by this instrument 0; cites it 1.
+- flemish-energy-premiums-amendment-ministerial-decree-2022-06-29 (LEGISLATION): Flemish ministerial decree of 29 June 2022 amending the ministerial decrees of 20 and 23 May 2022 on energy pr. Cited by target 0, by this instrument 0; cites it 1.
+- flemish-energy-premiums-amendment-ministerial-decree-2024-04-15 (LEGISLATION): Flemish ministerial decree of 15 April 2024 amending the ministerial decree of 20 May 2022 on energy premiums. Cited by target 0, by this instrument 0; cites it 1.
+- flemish-enforcement-framework-decree-2023 (LEGISLATION): Flemish framework decree of 14 July 2023 on enforcing Flemish regulation (Kaderdecreet Vlaamse Handhaving), co. Cited by target 0, by this instrument 1; cites it 0.
+- 21 additional instrument locators: flemish-enforcement-framework-decree-2023-codex, flemish-environment-agriculture-amendment-decree-2019-05-03, flemish-environment-agriculture-amendment-decree-2019-05-03-codex, flemish-epb-ministerial-decree-2024-10-29-gazette, flemish-heritage-government-decree-2014, flemish-industrial-emissions-decree-2026-10-01, flemish-materials-decree-2011, flemish-permit-free-acts-amendment-decree-2016-07-15, flemish-permit-free-acts-decree-2010-07-16, flemish-permit-free-acts-decree-2010-07-16-codex, flemish-vlarem-ii-annex-1-rubrics-1-2-2026-11-03, flemish-vlarem-ii-annex-1-rubrics-16-18-2026-11-03, flemish-vlarem-ii-industrial-emissions-amendment-decree-2026-10-01, flemish-water-codification-implementing-amendment-decree-2019-04-26, fluvius-gas-connection-regulation-2020, fps-finance-late-payment-rate-page, late-payment-act-2002, pipelines-act-1965, pipelines-act-1965-implementing-decrees-list, wage-protection-act-1965, walloon-road-works-decree-2009
+
+## Further archived texts citing the target article (not shown)
+
+None.
+
+## Additional context omitted by collection limits
+
+Retrieve every material passage with source.passages before concluding that context is complete.
+- Context omitted: scope: flemish-energy-decree-2009 Art. 1.1.3 (p-2877c7e5bef81023f57f723d, p-32b153004d516d1908ddfeaf, p-b0eb01d70159bafe32ace7fe, p-45ebfb52dac74f3e4ba5991a, p-b55cc61a6147e3322a50e4d1, p-181f45a70d5490624441e137, p-7f17e71a628dd4f56de0e47d, p-0488577c61ea1a0f542c1836, p-07e151715ad38b7d0955e0bc, p-8170d0b1b52659f492f9a480, p-151898f73f0baf29dd0fcc02, p-33f5f7bab4c49d41e140256f, p-f172cd927ed50343734f4904, p-8ab2659d91532284df06d9d4, p-f087d6bd40bd71aa217d0238, p-1127c4881fdb0f307cc248d5, p-2e2b6ba21ddeef2df7a124d2, p-e727db38b7da261843411900, p-65fa56880ba1193199e5d133, p-ce289a8c65f644aa07002043, p-f3e3270558aba6e7250f0ec6): scope or definitions of the instrument.
+- Context omitted: scope: flemish-energy-decree-2009 Art. 7.2.1 (p-ce2ca7fa92a0a255d30c3af3, p-2e7fd005fd0a8be89556a33d): scope or definitions of the instrument.
+- Context omitted: scope: flemish-energy-decree-2009 Art. 7.2.3 (p-f50ec5abf6a45624747e74c1, p-cdd48d61bfe2075f4c76ff7d, p-3e4a379bd29868f2a8179da9): scope or definitions of the instrument.
+
+---
+
+Canonical context: context/lk-51ab1ef0-d3d7-4e89-9009-8ed7661a753a.md
+
+# Legal context: lk-51ab1ef0-d3d7-4e89-9009-8ed7661a753a
+
+Mechanical reading list, not a legal conclusion. Read every part before writing a proposition. A part that is not listed may still exist: an empty section does not prove that no exception, amendment or derogation exists. Quote only from the original versions, and record what you could not read in limitations. Retrieve full passages with source.passages; use source.context or source.search for additional scope, exceptions, amendments and cross-references. Budget omissions are reading locators, not permission to skip material evidence. Annex rubric navigation may split a canonical passage across multiple locators; retrieve the unchanged original passage ID before quoting.
+
+## Target articles (whole article or marked excerpt)
+
+### flemish-energy-decree-2009 · Art. 4.5.1 · LEGISLATION
+
+Why: assigned passage, whole article. Passages: p-6013fb08782c53bab94bd319, p-3438f2c8ae1829df234f740a, p-61e16781b0dd0f7eda93262e. Existing records: lk-51ab1ef0-d3d7-4e89-9009-8ed7661a753a (obligation); lk-51db0f17-2309-465c-884e-bc68af2c4c67 (deadline).
+
+Shared excerpt S25 (canonical context/lk-51ab1ef0-d3d7-4e89-9009-8ed7661a753a.md:11):
+
+> § 1. De aanleg en het beheer van een directe lijn of een directe leiding die de grenzen van de eigen site niet overschrijdt om elektriciteit of aardgas te leveren, is altijd toegelaten. De beheerder van de directe lijn of directe leiding, vermeld in het eerste lid, meldt elektronisch binnen de dertig dagen volgende op de ingebruikname dat die directe lijn of directe leiding in gebruik werd genomen en de ligging ervan: 1° aan de Vlaamse Nutsregulator wanneer het eilandwerking betreft. De Vlaamse Nutsregulator stelt daarvoor een meldingsformulier ter beschikking op zijn website; 2° aan de netbeheerder op wiens net de afnemer van die directe lijn is aangesloten. De netbeheerder stelt daarvoor een meldingsformulier ter beschikking op zijn website. De netbeheerder stelt de ontvangen gegevens op eerste vraag ter beschikking aan de Vlaamse Nutsregulator. § 2. De aanleg en het beheer van een directe lijn of een directe leiding die de grenzen van de eigen site overschrijdt om elektriciteit of aardgas te leveren, is alleen toegestaan na een voorafgaande toelating van de Vlaamse Nutsregulator. De Vlaamse Nutsregulator stelt daarvoor een aanvraagformulier ter beschikking op zijn website. De Vlaamse Regering kan voorwaarden vastleggen waaraan een directe lijn of directe leiding die de grenzen van de eigen site overschrijdt moet voldoen om te worden toegelaten. De Vlaamse Nutsregulator beslist over de toelating binnen een termijn van zestig dagen nadat hij een aanvraag heeft ontvangen. De Vlaamse Nutsregulator wint in het kader van een aanvraag tot het verkrijgen van de toelating het advies in van de netbeheerder in wiens geografisch gebied de directe lijn of directe leiding gelegen is. Deze adviestermijn bedraagt vijftien dagen. De Vlaamse Nutsregulator kan een aanvraag als vermeld in het eerste lid alleen weigeren in een van de hierna volgende gevallen: 1° de installaties die achter verschillende toegangspunten liggen worden met elkaar verbonden; 2° de rechten van afnemers worden niet gewaarborgd; 3° er is niet voldaan aan de voorwaarden, vermeld in het eerste lid, die de Vlaamse Regering vastgesteld heeft; 4° de veiligheid van het net van de netbeheerder in wiens geografisch gebied de directe lijn of directe leiding is gelegen, komt aantoonbaar in het gedrang. Onverminderd het derde lid houdt de Vlaamse Nutsregulator bij het beoordelen van een aanvraag als vermeld in het eerste lid met betrekking tot bestaande productie-installaties die voor 1 januari 2019 reeds zijn aangesloten op een net en die vanaf 1 januari 2019 hun aansluiting willen wijzigen om een directe lijn of directe leiding aan te leggen, bijkomend rekening met de risico's inzake inefficiëntie en de impact op de distributienettarieven. De Vlaamse Nutsregulator brengt de aanvrager van de toelating en de netbeheerder in wiens geografisch gebied de directe lijn of directe leiding gelegen is, op de hoogte van zijn beslissing. De Vlaamse Nutsregulator publiceert op zijn website een actuele lijst van de directe lijnen en de directe leidingen, waarvoor conform deze paragraaf een toelating is verleend, alsook van de beheerders van die directe lijnen en directe leidingen. De beslissing tot toelating van een directe lijn of een directe leiding die de grenzen van de eigen site overschrijdt, vervalt, bij gebrek aan indienststelling, van rechtswege vijf jaar na datum van de beslissing tot toelating. De Vlaamse Nutsregulator heft de beslissing op tot toelating van een directe lijn of een directe leiding die de grenzen van de eigen site overschrijdt, in de volgende gevallen: 1° in een van de gevallen, vermeld in het derde lid; 2° als de directe lijn of directe leiding de grenzen van de eigen site niet meer overschrijdt; 3° bij buitendienststelling van de directe lijn of directe leiding. In afwijking van het eerste lid is een directe lijn of directe leiding die voorheen is toegelaten, maar waarvan de beslissing tot toelating conform het achtste lid, 2°, is opgeheven, en die, zonder enige andere wijziging te hebben ondergaan, opnieuw de grenzen van de eigen site overschrijdt, van rechtswege toegelaten. § 3. Als de aanleg van een directe lijn of een directe leiding de eigen site overschrijdt en als het openbaar domein of een gemeenteweg daarbij wordt doorkruist, zijn de procedure en de voorwaarden, vermeld in artikel 4.1.27 en artikel 4.1.28, van overeenkomstige toepassing. De beheerder van de directe lijn of de directe leiding kan de procedure pas starten als hij de toelating van de Vlaamse Nutsregulator, vermeld in paragraaf 2, gekregen heeft.
+
+## Other instruments: articles the target cites
+
+None found mechanically.
+
+## Same instrument: articles that refer to the target
+
+### flemish-energy-decree-2009 · Art. 15.3.5/7 · LEGISLATION
+
+Why: derogates from or limits art. 4.5.1 of this instrument. Passages: p-74bb3e2d66fbee3a79abea19. Existing records: lk-6ec2968b-65c2-48f0-aae2-1219cef529b5 (deadline).
+
+Shared excerpt S27 (canonical context/lk-51ab1ef0-d3d7-4e89-9009-8ed7661a753a.md:23):
+
+> In afwijking van artikel 4.5.1, §2, zevende lid, vervalt de beslissing tot toelating van een directe lijn of een directe leiding die op grond van artikel 4.5.1, §2, is verleend voor de datum van de inwerkingtreding van dit artikel, vijf jaar na de datum van de inwerkingtreding van dit artikel, bij gebrek aan indienststelling van de directe lijn of directe leiding.
+
+### flemish-energy-decree-2009 · Art. 14.3.1 · LEGISLATION
+
+Why: refers to art. 4.5.1 of this instrument. Passages: p-3e2b0a82b11f536af92c9474.
+
+Shared excerpt S29 (canonical context/lk-51ab1ef0-d3d7-4e89-9009-8ed7661a753a.md:29):
+
+> Er wordt een heffing ingesteld op de exploitatie van een toegelaten directe lijn die de grenzen van de eigen site overschrijdt, vermeld in artikel 4.5.1, § 2, en die gelegen is in het Vlaamse Gewest. De heffing wordt berekend op een hoeveelheid elektrische stroom uitgedrukt in megawattuur, die gelijk is aan de hoeveelheid stroom die jaarlijks in de directe lijn wordt geïnjecteerd. De beheerder van de directe lijn, vermeld in het eerste lid, die voor de toepassing van dit hoofdstuk de heffingsplichtige is, is de heffing verschuldigd.
+
+### flemish-energy-decree-2009 · Art. 14.3.4 · LEGISLATION
+
+Why: refers to art. 4.5.1 of this instrument. Passages: p-33aa0f1a8e0abe7401267136.
+
+Shared excerpt S31 (canonical context/lk-51ab1ef0-d3d7-4e89-9009-8ed7661a753a.md:35):
+
+> De elektriciteitsdistributienetbeheerder in wiens geografisch gebied de directe lijn, vermeld in artikel 14.3.1, gelegen is, meet de elektriciteit die op jaarbasis in de directe lijn geïnjecteerd wordt. De Vlaamse Regering kan nadere regels bepalen aangaande hoe die elektriciteit wordt gemeten. De elektriciteitsdistributienetbeheerder, vermeld in het eerste lid, zorgt ervoor dat voor een nieuwe toegelaten directe lijn als vermeld in artikel 4.5.1, § 2, in gebruik wordt genomen, ze wordt uitgerust met een meter die toelaat de elektriciteit die in de directe lijn geïnjecteerd wordt te meten als vermeld in dit hoofdstuk. De Vlaamse Nutsregulator bezorgt de elektriciteitsdistributienetbeheerders de nodige informatie om die installatie mogelijk te maken. De kost van deze meter en de plaatsing ervan is ten laste van de beheerder van de directe lijn. De elektriciteitsdistributienetbeheerders, vermeld in het eerste lid, melden voor 1 februari van het jaar dat volgt op het heffingsjaar aan de Vlaamse Belastingdienst voor elke directe lijn die in hun gebied ligt als vermeld in artikel 14.3.1, de hoeveelheid elektriciteit die gedurende het vorige kalenderjaar in die lijn werd geïnjecteerd.
+
+## Other archived texts that cite the target article
+
+None found mechanically.
+
+## Other archived versions or copies of this instrument
+
+None found mechanically.
+
+## Same instrument: articles the target cites
+
+### flemish-energy-decree-2009 · Art. 4.1.27 · LEGISLATION
+
+Why: article cited by the target (art. 4.1.27). Passages: p-f19bbe04f3a608980dd66e0b, p-087d19dd62d67cb0224086aa, p-1dd889999a5643fed6bf7dd0. Existing records: lk-1f24c4e7-c06c-4c1a-aa1c-f20b20238f63 (obligation); lk-a57ad1e6-aa53-46f2-ade9-900a45b7f4d0 (deadline).
+
+Shared excerpt S33 (canonical context/lk-51ab1ef0-d3d7-4e89-9009-8ed7661a753a.md:51):
+
+> § 1. De netbeheerder heeft het recht het openbaar domein en de gemeentewegen te gebruiken voor de aanleg en het onderhoud van aardgasleidingen en elektrische lijnen boven of onder het openbaar domein, de gemeentewegen, en de bijbehorende uitrustingen, als hij over een voorafgaandelijke domeintoelating van de domeinbeheerder beschikt. Daarbij gelden de voorwaarden die de domeinbeheerder nuttig acht bij de verlening van de domeintoelating. In afwijking van het eerste lid en onverminderd de bepalingen van artikel 4.1.28 hebben de netbeheerders, waarvan de gemeenten enerzijds geheel of gedeeltelijk en anderzijds rechtstreeks of onrechtstreeks aandeelhouder zijn, het recht om op het openbaar domein en de gemeentewegen die beheerd worden door een van hun deelnemende gemeenten, distributienetten aan te leggen, te onderhouden en uit te baten. § 2. In afwijking van de procedure, vermeld in paragraaf 1, wordt, als voor de geplande werkzaamheden, vermeld in paragraaf 1, zowel een domeintoelating als een omgevingsvergunning voor stedenbouwkundige handelingen nodig is, de aanvraag tot het verkrijgen van een domeintoelating samengevoegd met de aanvraag tot het verkrijgen van een omgevingsvergunning voor stedenbouwkundige handelingen. Beide aanvragen worden samen ingediend bij het vergunningverlenende bestuursorgaan. Het vergunningverlenende bestuursorgaan verzoekt binnen tien dagen na de ontvangst van de aanvraag elke domeinbeheerder van de gemeentewegen of elke domeinbeheerder op het openbaar domein van wie het geplande traject loopt of de werkzaamheden gepland zijn om een domeintoelating, als vermeld in paragraaf 1, te verlenen of af te wijzen. De door het verzoek gevatte domeinbeheerders brengen hun beslissing ter kennis van het vergunningverlenende bestuursorgaan, rekening houdend met volgende regelingen : 1° indien de vergunningsaanvraag onderworpen is aan een openbaar onderzoek, voorzien in het decreet van 25 april 2014 betreffende de omgevingsvergunning, wordt de beslissing ter kennis gebracht aan het vergunningverlenende bestuursorgaan binnen een termijn van dertig dagen, die ingaat de dag na deze waarop het openbaar onderzoek werd afgesloten; 2° in alle andere gevallen, wordt de beslissing ter kennis gebracht binnen een termijn van dertig dagen, ingaand de dag na deze van de ontvangst van het verzoek. Deze termijn kan door de domeinbeheerder eenmalig gemotiveerd worden verlengd met vijftien dagen. Als de domeinbeheerder binnen de termijn, vermeld in het tweede  …[cut; read the original]
+
+### flemish-energy-decree-2009 · Art. 4.1.27 · LEGISLATION
+
+Why: article cited by the target (art. 4.1.27). Passages: p-711d380f250d829a75ec072f, p-6157f12d726a598a2c11fe76, p-df71b20754eb2e520006560e.
+
+Shared excerpt S35 (canonical context/lk-51ab1ef0-d3d7-4e89-9009-8ed7661a753a.md:57):
+
+> § 1. De netbeheerder heeft het recht het openbaar domein en de gemeentewegen te gebruiken voor de aanleg en het onderhoud van aardgasleidingen en elektrische lijnen boven of onder het openbaar domein, de gemeentewegen, en de bijbehorende uitrustingen, als hij over een voorafgaandelijke domeintoelating van de domeinbeheerder beschikt. Daarbij gelden de voorwaarden die de domeinbeheerder nuttig acht bij de verlening van de domeintoelating. In afwijking van het eerste lid en onverminderd de bepalingen van artikel 4.1.28 hebben de netbeheerders, waarvan de gemeenten enerzijds geheel of gedeeltelijk en anderzijds rechtstreeks of onrechtstreeks aandeelhouder zijn, het recht om op het openbaar domein en de gemeentewegen die beheerd worden door een van hun deelnemende gemeenten, distributienetten aan te leggen, te onderhouden en uit te baten. § 2. In afwijking van de procedure, vermeld in paragraaf 1, wordt, als voor de geplande werkzaamheden, vermeld in paragraaf 1, zowel een domeintoelating als een omgevingsvergunning voor stedenbouwkundige handelingen nodig is, de aanvraag tot het verkrijgen van een domeintoelating samengevoegd met de aanvraag tot het verkrijgen van een omgevingsvergunning voor stedenbouwkundige handelingen. Beide aanvragen worden samen ingediend bij het vergunningverlenende bestuursorgaan. Het vergunningverlenende bestuursorgaan verzoekt binnen tien dagen na de ontvangst van de aanvraag elke domeinbeheerder van de gemeentewegen of elke domeinbeheerder op het openbaar domein van wie het geplande traject loopt of de werkzaamheden gepland zijn om een domeintoelating, als vermeld in paragraaf 1, te verlenen of af te wijzen. De door het verzoek gevatte domeinbeheerders brengen hun beslissing ter kennis van het vergunningverlenende bestuursorgaan, rekening houdend met volgende regelingen : 1° indien de vergunningsaanvraag onderworpen is aan een openbaar onderzoek, voorzien in het decreet van 25 april 2014 betreffende de omgevingsvergunning, wordt de beslissing ter kennis gebracht aan het vergunningverlenende bestuursorgaan binnen een termijn van dertig dagen, die ingaat de dag na deze waarop het openbaar onderzoek werd afgesloten; 2° in alle andere gevallen, wordt de beslissing ter kennis gebracht binnen een termijn van dertig dagen, ingaand de dag na deze van de ontvangst van het verzoek. Deze termijn kan door de domeinbeheerder eenmalig gemotiveerd worden verlengd met vijftien dagen. Als de domeinbeheerder binnen de termijn, vermeld in het tweede  …[cut; read the original]
+
+### flemish-energy-decree-2009 · Art. 4.1.28 · LEGISLATION
+
+Why: article cited by the target (art. 4.1.28). Passages: p-d01180e745d10faaaea83535.
+
+Shared excerpt S37 (canonical context/lk-51ab1ef0-d3d7-4e89-9009-8ed7661a753a.md:63):
+
+> De domeinbeheerder kan om redenen van algemeen belang op elk moment voorwaarden van de domeintoelating toevoegen of aanpassen of de netbeheerder verplichten de ondergrondse lijnen of leidingen, de bovengrondse lijnen en de steunen die geplaatst zijn op het openbaar domein of de gemeentewegen weg te nemen, te verplaatsen of aan te passen. De betrokken netbeheerder geeft daar uitvoering aan binnen een redelijke termijn na de ontvangst van het verzoek daartoe. De kosten voor het wegnemen, verplaatsen of aanpassen zijn ten laste van de betrokken netbeheerder.
+
+## Scope and definition articles
+
+### flemish-energy-decree-2009 · Art. 4.8.1 · LEGISLATION
+
+Why: scope or definitions of the instrument. Passages: p-753278911c6922403e5d5178, p-6b4a0b462b3d6308d8ae2a28.
+
+Read identical shared excerpt S3 above (canonical context/lk-4ce4b13b-258d-473d-897c-538d9ee7bb28.md:65).
+
+### flemish-energy-decree-2009 · Art. 13.7.2 · LEGISLATION
+
+Why: scope or definitions of the instrument. Passages: p-3873e36b71ece42eec4dea5c.
+
+> Artikel 71, §3, van het kaderdecreet Vlaamse Handhaving van 14 juli 2023 is van toepassing op de krachtens dit decreet opgelegde administratieve geldboetes.
+
+### flemish-energy-decree-2009 · Art. 12.3.1 · LEGISLATION
+
+Why: scope or definitions of the instrument. Passages: p-2bdfbaa841034f5436d26e42, p-ffd5e17fccb6a2d4a2a3e87f, p-94f926abe4b314aba9204deb.
+
+Read identical shared excerpt S13 above (canonical context/lk-4ce4b13b-258d-473d-897c-538d9ee7bb28.md:77).
+
+## Neighbouring articles
+
+### flemish-energy-decree-2009 · Art. 4.4.4 · LEGISLATION
+
+Why: neighbouring article. Passages: p-dc88555836c15db2327c9721.
+
+Shared excerpt S39 (canonical context/lk-51ab1ef0-d3d7-4e89-9009-8ed7661a753a.md:91):
+
+> De volgende persoonsgegevens of categorieën van persoonsgegevens kunnen opgevraagd en verwerkt worden in het kader van het gebruik en het beheer van het vergelijkingsinstrument, vermeld in artikel 4.4.3: 1° het energietype; 2° de adres- en contactgegevens; 3° de gegevens over de aansluiting en de meter; 4° de meetgegevens; 5° de gegevens over aanwezige decentrale productie-installaties; 6° de contractvoorkeuren; 7° de huidige leveringsvoorwaarden; 8° het profiel, vermeld in het derde lid; 9° de identificatiegegevens, vermeld in het vierde lid. Na de toestemming van de betrokkene, conform artikel 4, 11), van de algemene verordening gegevensbescherming, kan de Vlaamse Nutsregulator de persoonsgegevens, vermeld in het eerste lid, 1° tot en met 5°, automatisch laten verwerken via een koppeling met de databanken van de distributienetbeheerder of zijn werkmaatschappij. Via die koppeling verleent de netbeheerder of zijn werkmaatschappij de Vlaamse Nutsregulator toegang tot de gegevens, vermeld in het eerste lid, 1° tot en met 5°, waartoe de betrokkene toegang heeft in zijn databanken. Na de toestemming van de betrokkene, conform artikel 4, 11), van de algemene verordening gegevensbescherming, kunnen de persoonsgegevens, vermeld in het eerste lid, in een profiel worden bijgehouden met het oog op het gebruik en het beheer van het vergelijkingsinstrument, vermeld in het eerste lid. Het profiel wordt maximaal bewaard voor een periode van vijf jaar nadat de betrokkene daarvoor zijn toestemming heeft verleend. Voor de unieke identificatie van de betrokkene kan het ondernemingsnummer, het rijksregisternummer of het vreemdelingennummer opgevraagd en verwerkt worden in het kader van: 1° de automatische verwerking van de gegevens, vermeld in het tweede lid; 2° de aanmaak en het beheer van het profiel, vermeld in het derde lid. De Vlaamse Nutsregulator kan de verwerkte gegevens en de resultaten van de uitgevoerde vergelijkingen gedurende twaalf maanden na de uitvoering van de vergelijking geanonimiseerd bewaren met het oog op het gebruik voor monitoring, evaluatie en onderzoek. Voor de verwerkingen van persoonsgegevens in het kader van het gebruik en het beheer van het vergelijkingsinstrument, vermeld in artikel 4.4.3, is de Vlaamse Nutsregulator de verwerkingsverantwoordelijke, vermeld in artikel 4, 7), van de algemene verordening gegevensbescherming. De Vlaamse Nutsregulator neemt passende maatregelen opdat de betrokkene overeenkomstig artikel 12 van de algemene verordening gegevensbescherming in een beknopte, transparante, begrijpelijke en gemakkelijk toegankelijke vorm en in duidelijke en eenvoudige taal toegang heeft tot de noodzakelijke informatie en communicatie in verband met de verwerking van zijn persoonsgegevens.
+
+### flemish-energy-decree-2009 · Art. 4.5.2 · LEGISLATION
+
+Why: neighbouring article. Passages: p-2b15b0e374b863d0270205c6.
+
+Shared excerpt S41 (canonical context/lk-51ab1ef0-d3d7-4e89-9009-8ed7661a753a.md:97):
+
+> De taken van de beheerder van een directe lijn of leiding omvatten onder meer : 1° het beheer en het onderhoud van de directe lijn of leiding; 2° het verstrekken van de nodige meetgegevens en andere gegevens aan de producent, de afnemer en de Vlaamse Nutsregulator; 3° het verstrekken van de nodige inlichtingen aan de beheerder van het net waarop de directe lijn of leiding is aangesloten om een veilige en efficiënte uitbating en ontwikkeling van dat net te waarborgen; 4° het informeren van de Vlaamse Nutsregulator over de datum van indienststelling en buitendienststelling van een directe lijn of leiding die de grenzen van de eigen site overschrijdt binnen dertig dagen na de indienststelling, respectievelijk buitendienststelling ervan; 5° het informeren van de Vlaamse Nutsregulator, binnen dertig dagen, over: a) elke wijziging aan de eigendom of het beheer van de directe lijn of leiding die de grenzen van de eigen site overschrijdt; b) elke wijziging aan de eigendom of het beheer van de kadastrale percelen waarop de directe lijn of leiding ligt; c) elke wijziging van de aangesloten afnemers op de directe lijn of leiding die de grenzen van de eigen site overschrijdt; d) elke wijziging in de verbinding met het net.
+
+## Acts that amended the target text (Justel markers)
+
+None found mechanically.
+
+## Linked archived instruments (check each for exceptions, derogations and later versions)
+
+Cited by the target passages first, then cited by this instrument, then citing it. Counts are mechanical date-and-type matches, not verified links.
+
+- flemish-energy-decree-2010 (LEGISLATION): Flemish government decree of 19 November 2010 on general energy policy provisions (Energiebesluit, incl. energ. Cited by target 0, by this instrument 2; cites it 148.
+- flemish-permit-decree-2014 (LEGISLATION): Flemish decree of 25 April 2014 on the environmental permit (Codex Vlaanderen open data). Cited by target 0, by this instrument 7; cites it 4.
+- flemish-housing-code-government-decree-2021 (LEGISLATION): Besluit Vlaamse Codex Wonen van 2021, government decree of 11 September 2020 (Codex Vlaanderen open data), inc. Cited by target 0, by this instrument 0; cites it 8.
+- flemish-single-desk-premiums-decree-2022-02-04 (LEGISLATION): Flemish government decree of 4 February 2022 setting up a single desk for certain housing and energy premiums. Cited by target 0, by this instrument 0; cites it 8.
+- flemish-environmental-enforcement-government-decree-2025-05-23 (LEGISLATION): Flemish government decree of 23 May 2025 on environmental enforcement (Omgevingshandhavingsbesluit, Gazette 28. Cited by target 0, by this instrument 0; cites it 7.
+- flemish-vlarem-ii-1995 (LEGISLATION): Flemish government decree of 1 June 1995 on general and sectoral environmental provisions (VLAREM II), Codex V. Cited by target 0, by this instrument 0; cites it 7.
+- flemish-vlarem-ii-1995-codex-2026-12-10 (LEGISLATION): VLAREM II (Flemish government decree of 1 June 1995 on general and sectoral provisions on environmental hygien. Cited by target 0, by this instrument 0; cites it 7.
+- flemish-vlarem-ii-1995-codex-2026-12-13 (LEGISLATION): VLAREM II (Flemish government decree of 1 June 1995 on general and sectoral provisions on environmental hygien. Cited by target 0, by this instrument 0; cites it 7.
+- be-2017011332-gazette-article (LEGISLATION): Flemish decree of 17 February 2017 amending the Energiedecreet concerning energy performance of buildings, NUM. Cited by target 0, by this instrument 0; cites it 5.
+- brussels-renovation-premiums-annex-1-2023 (LEGISLATION): Belgian Official Gazette of 20 January 2023, edition 2, with the Brussels ministerial decree of 19 December 20. Cited by target 0, by this instrument 0; cites it 5.
+- flemish-dabm-decree-1995 (LEGISLATION): Flemish decree of 5 April 1995 containing general provisions on environmental policy (DABM, Gazette 3 June 199. Cited by target 0, by this instrument 2; cites it 3.
+- flemish-energy-climate-amending-decree-2026-05-29 (LEGISLATION): Flemish government decree of 29 May 2026 amending various provisions on energy and climate (Energiebesluit ame. Cited by target 0, by this instrument 0; cites it 5.
+- flemish-housing-codex-decree-2020-07-17 (LEGISLATION): Vlaamse Codex Wonen van 2021, decree on Flemish housing policy codified on 17 July 2020 (Codex Vlaanderen open. Cited by target 0, by this instrument 0; cites it 5.
+- flemish-energy-ministerial-decision (LEGISLATION): Flemish ministerial decree of 28 December 2018 on energy performance, certificates, contractor and installer c. Cited by target 0, by this instrument 0; cites it 4.
+- flemish-environment-clp-technical-update-decree-2014-05-16 (LEGISLATION): Flemish government decree of 16 May 2014 amending various environmental decrees to adapt them to the evolution. Cited by target 0, by this instrument 0; cites it 4.
+- flemish-environment-eu-directives-amendment-decree-2013-06-07 (LEGISLATION): Flemish government decree of 7 June 2013 amending various environmental decrees to transpose European directiv. Cited by target 0, by this instrument 0; cites it 4.
+- judicial-code-part-3-competence-1967 (LEGISLATION): Judicial Code, Part III: competence (arts. 556 to 663, incl. art. 584 on interim measures by the president), J. Cited by target 0, by this instrument 0; cites it 3.
+- be-2023047706-gazette-article (LEGISLATION): Flemish decree of 10 November 2023 amending the Energiedecreet concerning network management, energy efficienc. Cited by target 0, by this instrument 0; cites it 2.
+- federal-grid-code-royal-decree-2019-04-22-gazette (LEGISLATION): Royal decree of 22 April 2019 establishing a technical regulation for the management of the electricity transm. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-energy-premium-technical-rules-ministerial-decree-2025-06-26 (LEGISLATION): Flemish ministerial decree of 26 June 2025 on detailed rules and technical requirements of Energy Decree arts.. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-energy-premiums-ministerial-decree-2022-05-20 (LEGISLATION): Flemish ministerial decree of 20 May 2022 on rules and technical requirements for energy premiums, Gazette tex. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-energy-premiums-ministerial-decree-2022-05-20-last-version (LEGISLATION): Flemish ministerial decree of 20 May 2022 on rules and technical requirements for energy premiums, Justel arch. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-foreign-workers-government-decree-2018 (LEGISLATION): Flemish government decree of 7 December 2018 implementing the Act of 30 April 1999 on the employment of foreig. Cited by target 0, by this instrument 2; cites it 0.
+- flemish-integral-water-policy-decree-2018-codified (LEGISLATION): Flemish decree of 18 July 2003 on integral water policy, coordinated on 15 June 2018 (codified decree, ratifie. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-lez-annex-gazette-2017-05-09 (LEGISLATION): Belgian Official Gazette of 9 May 2017, first edition, whole issue (mostly other texts, chiefly the royal decr. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-natural-gas-distribution-safety-decree-2026-05-29 (LEGISLATION): Flemish government decree of 29 May 2026 on safety measures for natural gas distribution installations and wor. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-notification-acts-decree-2010-07-16 (LEGISLATION): Flemish government decree of 16 July 2010 on acts subject to notification under the Flemish Spatial Planning C. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-vlarebo-2007 (LEGISLATION): Flemish government decree of 14 December 2007 establishing VLAREBO, Codex Vlaanderen open data. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-vlarel-2010 (LEGISLATION): Flemish government decree of 19 November 2010 establishing the Flemish regulation on environmental recognition. Cited by target 0, by this instrument 2; cites it 0.
+- mvp-technical-ministerial-decree-2026 (LEGISLATION): Flemish ministerial decree of 25 February 2026 on the rules and technical requirements of the Energiebesluit a. Cited by target 0, by this instrument 0; cites it 2.
+- public-procurement-act-2016 (LEGISLATION): Public Procurement Act of 17 June 2016, Justel consolidated text. Cited by target 0, by this instrument 2; cites it 0.
+- public-procurement-award-royal-decree-2017-04-18 (LEGISLATION): Royal decree of 18 April 2017 on the award of public contracts in the classic sectors, Justel consolidated tex. Cited by target 0, by this instrument 2; cites it 0.
+- special-act-institutional-reform-1980-08-08 (LEGISLATION): Special Act of 8 August 1980 on institutional reform, Justel consolidated text (art. 6, § 1, IX). Cited by target 0, by this instrument 2; cites it 0.
+- vcro-codex (LEGISLATION): Vlaamse Codex Ruimtelijke Ordening of 15 May 2009 (VCRO), Codex Vlaanderen consolidated text. Cited by target 0, by this instrument 0; cites it 2.
+- breyne-act-1971 (LEGISLATION): Act of 9 July 1971 on house building and the sale of dwellings to be built or under construction (Breyne Act),. Cited by target 0, by this instrument 1; cites it 0.
+- constitutional-court-special-act-1989-01-06 (LEGISLATION): Special Act of 6 January 1989 on the Constitutional Court, consolidated (Justel, Dutch). Cited by target 0, by this instrument 1; cites it 0.
+- flemish-central-heating-maintenance-decree-2006-12-08 (LEGISLATION): Flemish government decree of 8 December 2006 on the maintenance and inspection of central heating appliances f. Cited by target 0, by this instrument 0; cites it 1.
+- flemish-energy-premiums-amendment-ministerial-decree-2022-06-29 (LEGISLATION): Flemish ministerial decree of 29 June 2022 amending the ministerial decrees of 20 and 23 May 2022 on energy pr. Cited by target 0, by this instrument 0; cites it 1.
+- flemish-energy-premiums-amendment-ministerial-decree-2024-04-15 (LEGISLATION): Flemish ministerial decree of 15 April 2024 amending the ministerial decree of 20 May 2022 on energy premiums. Cited by target 0, by this instrument 0; cites it 1.
+- flemish-enforcement-framework-decree-2023 (LEGISLATION): Flemish framework decree of 14 July 2023 on enforcing Flemish regulation (Kaderdecreet Vlaamse Handhaving), co. Cited by target 0, by this instrument 1; cites it 0.
+- 21 additional instrument locators: flemish-enforcement-framework-decree-2023-codex, flemish-environment-agriculture-amendment-decree-2019-05-03, flemish-environment-agriculture-amendment-decree-2019-05-03-codex, flemish-epb-ministerial-decree-2024-10-29-gazette, flemish-heritage-government-decree-2014, flemish-industrial-emissions-decree-2026-10-01, flemish-materials-decree-2011, flemish-permit-free-acts-amendment-decree-2016-07-15, flemish-permit-free-acts-decree-2010-07-16, flemish-permit-free-acts-decree-2010-07-16-codex, flemish-vlarem-ii-annex-1-rubrics-1-2-2026-11-03, flemish-vlarem-ii-annex-1-rubrics-16-18-2026-11-03, flemish-vlarem-ii-industrial-emissions-amendment-decree-2026-10-01, flemish-water-codification-implementing-amendment-decree-2019-04-26, fluvius-gas-connection-regulation-2020, fps-finance-late-payment-rate-page, late-payment-act-2002, pipelines-act-1965, pipelines-act-1965-implementing-decrees-list, wage-protection-act-1965, walloon-road-works-decree-2009
+
+## Further archived texts citing the target article (not shown)
+
+None.
+
+## Additional context omitted by collection limits
+
+Retrieve every material passage with source.passages before concluding that context is complete.
+- Context omitted: scope: flemish-energy-decree-2009 Art. 1.1.3 (p-2877c7e5bef81023f57f723d, p-32b153004d516d1908ddfeaf, p-b0eb01d70159bafe32ace7fe, p-45ebfb52dac74f3e4ba5991a, p-b55cc61a6147e3322a50e4d1, p-181f45a70d5490624441e137, p-7f17e71a628dd4f56de0e47d, p-0488577c61ea1a0f542c1836, p-07e151715ad38b7d0955e0bc, p-8170d0b1b52659f492f9a480, p-151898f73f0baf29dd0fcc02, p-33f5f7bab4c49d41e140256f, p-f172cd927ed50343734f4904, p-8ab2659d91532284df06d9d4, p-f087d6bd40bd71aa217d0238, p-1127c4881fdb0f307cc248d5, p-2e2b6ba21ddeef2df7a124d2, p-e727db38b7da261843411900, p-65fa56880ba1193199e5d133, p-ce289a8c65f644aa07002043, p-f3e3270558aba6e7250f0ec6): scope or definitions of the instrument.
+- Context omitted: scope: flemish-energy-decree-2009 Art. 7.2.1 (p-ce2ca7fa92a0a255d30c3af3, p-2e7fd005fd0a8be89556a33d): scope or definitions of the instrument.
+- Context omitted: scope: flemish-energy-decree-2009 Art. 7.2.3 (p-f50ec5abf6a45624747e74c1, p-cdd48d61bfe2075f4c76ff7d, p-3e4a379bd29868f2a8179da9): scope or definitions of the instrument.
+
+---
+
+Canonical context: context/lk-51db0f17-2309-465c-884e-bc68af2c4c67.md
+
+# Legal context: lk-51db0f17-2309-465c-884e-bc68af2c4c67
+
+Mechanical reading list, not a legal conclusion. Read every part before writing a proposition. A part that is not listed may still exist: an empty section does not prove that no exception, amendment or derogation exists. Quote only from the original versions, and record what you could not read in limitations. Retrieve full passages with source.passages; use source.context or source.search for additional scope, exceptions, amendments and cross-references. Budget omissions are reading locators, not permission to skip material evidence. Annex rubric navigation may split a canonical passage across multiple locators; retrieve the unchanged original passage ID before quoting.
+
+## Target articles (whole article or marked excerpt)
+
+### flemish-energy-decree-2009 · Art. 4.5.1 · LEGISLATION
+
+Why: assigned passage, whole article. Passages: p-6013fb08782c53bab94bd319, p-3438f2c8ae1829df234f740a, p-61e16781b0dd0f7eda93262e. Existing records: lk-51ab1ef0-d3d7-4e89-9009-8ed7661a753a (obligation); lk-51db0f17-2309-465c-884e-bc68af2c4c67 (deadline).
+
+Read identical shared excerpt S25 above (canonical context/lk-51ab1ef0-d3d7-4e89-9009-8ed7661a753a.md:11).
+
+## Other instruments: articles the target cites
+
+None found mechanically.
+
+## Same instrument: articles that refer to the target
+
+### flemish-energy-decree-2009 · Art. 15.3.5/7 · LEGISLATION
+
+Why: derogates from or limits art. 4.5.1 of this instrument. Passages: p-74bb3e2d66fbee3a79abea19. Existing records: lk-6ec2968b-65c2-48f0-aae2-1219cef529b5 (deadline).
+
+Read identical shared excerpt S27 above (canonical context/lk-51ab1ef0-d3d7-4e89-9009-8ed7661a753a.md:23).
+
+### flemish-energy-decree-2009 · Art. 14.3.1 · LEGISLATION
+
+Why: refers to art. 4.5.1 of this instrument. Passages: p-3e2b0a82b11f536af92c9474.
+
+Read identical shared excerpt S29 above (canonical context/lk-51ab1ef0-d3d7-4e89-9009-8ed7661a753a.md:29).
+
+### flemish-energy-decree-2009 · Art. 14.3.4 · LEGISLATION
+
+Why: refers to art. 4.5.1 of this instrument. Passages: p-33aa0f1a8e0abe7401267136.
+
+Read identical shared excerpt S31 above (canonical context/lk-51ab1ef0-d3d7-4e89-9009-8ed7661a753a.md:35).
+
+## Other archived texts that cite the target article
+
+None found mechanically.
+
+## Other archived versions or copies of this instrument
+
+None found mechanically.
+
+## Same instrument: articles the target cites
+
+### flemish-energy-decree-2009 · Art. 4.1.27 · LEGISLATION
+
+Why: article cited by the target (art. 4.1.27). Passages: p-f19bbe04f3a608980dd66e0b, p-087d19dd62d67cb0224086aa, p-1dd889999a5643fed6bf7dd0. Existing records: lk-1f24c4e7-c06c-4c1a-aa1c-f20b20238f63 (obligation); lk-a57ad1e6-aa53-46f2-ade9-900a45b7f4d0 (deadline).
+
+Read identical shared excerpt S33 above (canonical context/lk-51ab1ef0-d3d7-4e89-9009-8ed7661a753a.md:51).
+
+### flemish-energy-decree-2009 · Art. 4.1.27 · LEGISLATION
+
+Why: article cited by the target (art. 4.1.27). Passages: p-711d380f250d829a75ec072f, p-6157f12d726a598a2c11fe76, p-df71b20754eb2e520006560e.
+
+Read identical shared excerpt S35 above (canonical context/lk-51ab1ef0-d3d7-4e89-9009-8ed7661a753a.md:57).
+
+### flemish-energy-decree-2009 · Art. 4.1.28 · LEGISLATION
+
+Why: article cited by the target (art. 4.1.28). Passages: p-d01180e745d10faaaea83535.
+
+Read identical shared excerpt S37 above (canonical context/lk-51ab1ef0-d3d7-4e89-9009-8ed7661a753a.md:63).
+
+## Scope and definition articles
+
+### flemish-energy-decree-2009 · Art. 4.8.1 · LEGISLATION
+
+Why: scope or definitions of the instrument. Passages: p-753278911c6922403e5d5178, p-6b4a0b462b3d6308d8ae2a28.
+
+Read identical shared excerpt S3 above (canonical context/lk-4ce4b13b-258d-473d-897c-538d9ee7bb28.md:65).
+
+### flemish-energy-decree-2009 · Art. 13.7.2 · LEGISLATION
+
+Why: scope or definitions of the instrument. Passages: p-3873e36b71ece42eec4dea5c.
+
+> Artikel 71, §3, van het kaderdecreet Vlaamse Handhaving van 14 juli 2023 is van toepassing op de krachtens dit decreet opgelegde administratieve geldboetes.
+
+### flemish-energy-decree-2009 · Art. 12.3.1 · LEGISLATION
+
+Why: scope or definitions of the instrument. Passages: p-2bdfbaa841034f5436d26e42, p-ffd5e17fccb6a2d4a2a3e87f, p-94f926abe4b314aba9204deb.
+
+Read identical shared excerpt S13 above (canonical context/lk-4ce4b13b-258d-473d-897c-538d9ee7bb28.md:77).
+
+## Neighbouring articles
+
+### flemish-energy-decree-2009 · Art. 4.4.4 · LEGISLATION
+
+Why: neighbouring article. Passages: p-dc88555836c15db2327c9721.
+
+Read identical shared excerpt S39 above (canonical context/lk-51ab1ef0-d3d7-4e89-9009-8ed7661a753a.md:91).
+
+### flemish-energy-decree-2009 · Art. 4.5.2 · LEGISLATION
+
+Why: neighbouring article. Passages: p-2b15b0e374b863d0270205c6.
+
+Read identical shared excerpt S41 above (canonical context/lk-51ab1ef0-d3d7-4e89-9009-8ed7661a753a.md:97).
+
+## Acts that amended the target text (Justel markers)
+
+None found mechanically.
+
+## Linked archived instruments (check each for exceptions, derogations and later versions)
+
+Cited by the target passages first, then cited by this instrument, then citing it. Counts are mechanical date-and-type matches, not verified links.
+
+- flemish-energy-decree-2010 (LEGISLATION): Flemish government decree of 19 November 2010 on general energy policy provisions (Energiebesluit, incl. energ. Cited by target 0, by this instrument 2; cites it 148.
+- flemish-permit-decree-2014 (LEGISLATION): Flemish decree of 25 April 2014 on the environmental permit (Codex Vlaanderen open data). Cited by target 0, by this instrument 7; cites it 4.
+- flemish-housing-code-government-decree-2021 (LEGISLATION): Besluit Vlaamse Codex Wonen van 2021, government decree of 11 September 2020 (Codex Vlaanderen open data), inc. Cited by target 0, by this instrument 0; cites it 8.
+- flemish-single-desk-premiums-decree-2022-02-04 (LEGISLATION): Flemish government decree of 4 February 2022 setting up a single desk for certain housing and energy premiums. Cited by target 0, by this instrument 0; cites it 8.
+- flemish-environmental-enforcement-government-decree-2025-05-23 (LEGISLATION): Flemish government decree of 23 May 2025 on environmental enforcement (Omgevingshandhavingsbesluit, Gazette 28. Cited by target 0, by this instrument 0; cites it 7.
+- flemish-vlarem-ii-1995 (LEGISLATION): Flemish government decree of 1 June 1995 on general and sectoral environmental provisions (VLAREM II), Codex V. Cited by target 0, by this instrument 0; cites it 7.
+- flemish-vlarem-ii-1995-codex-2026-12-10 (LEGISLATION): VLAREM II (Flemish government decree of 1 June 1995 on general and sectoral provisions on environmental hygien. Cited by target 0, by this instrument 0; cites it 7.
+- flemish-vlarem-ii-1995-codex-2026-12-13 (LEGISLATION): VLAREM II (Flemish government decree of 1 June 1995 on general and sectoral provisions on environmental hygien. Cited by target 0, by this instrument 0; cites it 7.
+- be-2017011332-gazette-article (LEGISLATION): Flemish decree of 17 February 2017 amending the Energiedecreet concerning energy performance of buildings, NUM. Cited by target 0, by this instrument 0; cites it 5.
+- brussels-renovation-premiums-annex-1-2023 (LEGISLATION): Belgian Official Gazette of 20 January 2023, edition 2, with the Brussels ministerial decree of 19 December 20. Cited by target 0, by this instrument 0; cites it 5.
+- flemish-dabm-decree-1995 (LEGISLATION): Flemish decree of 5 April 1995 containing general provisions on environmental policy (DABM, Gazette 3 June 199. Cited by target 0, by this instrument 2; cites it 3.
+- flemish-energy-climate-amending-decree-2026-05-29 (LEGISLATION): Flemish government decree of 29 May 2026 amending various provisions on energy and climate (Energiebesluit ame. Cited by target 0, by this instrument 0; cites it 5.
+- flemish-housing-codex-decree-2020-07-17 (LEGISLATION): Vlaamse Codex Wonen van 2021, decree on Flemish housing policy codified on 17 July 2020 (Codex Vlaanderen open. Cited by target 0, by this instrument 0; cites it 5.
+- flemish-energy-ministerial-decision (LEGISLATION): Flemish ministerial decree of 28 December 2018 on energy performance, certificates, contractor and installer c. Cited by target 0, by this instrument 0; cites it 4.
+- flemish-environment-clp-technical-update-decree-2014-05-16 (LEGISLATION): Flemish government decree of 16 May 2014 amending various environmental decrees to adapt them to the evolution. Cited by target 0, by this instrument 0; cites it 4.
+- flemish-environment-eu-directives-amendment-decree-2013-06-07 (LEGISLATION): Flemish government decree of 7 June 2013 amending various environmental decrees to transpose European directiv. Cited by target 0, by this instrument 0; cites it 4.
+- judicial-code-part-3-competence-1967 (LEGISLATION): Judicial Code, Part III: competence (arts. 556 to 663, incl. art. 584 on interim measures by the president), J. Cited by target 0, by this instrument 0; cites it 3.
+- be-2023047706-gazette-article (LEGISLATION): Flemish decree of 10 November 2023 amending the Energiedecreet concerning network management, energy efficienc. Cited by target 0, by this instrument 0; cites it 2.
+- federal-grid-code-royal-decree-2019-04-22-gazette (LEGISLATION): Royal decree of 22 April 2019 establishing a technical regulation for the management of the electricity transm. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-energy-premium-technical-rules-ministerial-decree-2025-06-26 (LEGISLATION): Flemish ministerial decree of 26 June 2025 on detailed rules and technical requirements of Energy Decree arts.. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-energy-premiums-ministerial-decree-2022-05-20 (LEGISLATION): Flemish ministerial decree of 20 May 2022 on rules and technical requirements for energy premiums, Gazette tex. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-energy-premiums-ministerial-decree-2022-05-20-last-version (LEGISLATION): Flemish ministerial decree of 20 May 2022 on rules and technical requirements for energy premiums, Justel arch. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-foreign-workers-government-decree-2018 (LEGISLATION): Flemish government decree of 7 December 2018 implementing the Act of 30 April 1999 on the employment of foreig. Cited by target 0, by this instrument 2; cites it 0.
+- flemish-integral-water-policy-decree-2018-codified (LEGISLATION): Flemish decree of 18 July 2003 on integral water policy, coordinated on 15 June 2018 (codified decree, ratifie. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-lez-annex-gazette-2017-05-09 (LEGISLATION): Belgian Official Gazette of 9 May 2017, first edition, whole issue (mostly other texts, chiefly the royal decr. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-natural-gas-distribution-safety-decree-2026-05-29 (LEGISLATION): Flemish government decree of 29 May 2026 on safety measures for natural gas distribution installations and wor. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-notification-acts-decree-2010-07-16 (LEGISLATION): Flemish government decree of 16 July 2010 on acts subject to notification under the Flemish Spatial Planning C. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-vlarebo-2007 (LEGISLATION): Flemish government decree of 14 December 2007 establishing VLAREBO, Codex Vlaanderen open data. Cited by target 0, by this instrument 0; cites it 2.
+- flemish-vlarel-2010 (LEGISLATION): Flemish government decree of 19 November 2010 establishing the Flemish regulation on environmental recognition. Cited by target 0, by this instrument 2; cites it 0.
+- mvp-technical-ministerial-decree-2026 (LEGISLATION): Flemish ministerial decree of 25 February 2026 on the rules and technical requirements of the Energiebesluit a. Cited by target 0, by this instrument 0; cites it 2.
+- public-procurement-act-2016 (LEGISLATION): Public Procurement Act of 17 June 2016, Justel consolidated text. Cited by target 0, by this instrument 2; cites it 0.
+- public-procurement-award-royal-decree-2017-04-18 (LEGISLATION): Royal decree of 18 April 2017 on the award of public contracts in the classic sectors, Justel consolidated tex. Cited by target 0, by this instrument 2; cites it 0.
+- special-act-institutional-reform-1980-08-08 (LEGISLATION): Special Act of 8 August 1980 on institutional reform, Justel consolidated text (art. 6, § 1, IX). Cited by target 0, by this instrument 2; cites it 0.
+- vcro-codex (LEGISLATION): Vlaamse Codex Ruimtelijke Ordening of 15 May 2009 (VCRO), Codex Vlaanderen consolidated text. Cited by target 0, by this instrument 0; cites it 2.
+- breyne-act-1971 (LEGISLATION): Act of 9 July 1971 on house building and the sale of dwellings to be built or under construction (Breyne Act),. Cited by target 0, by this instrument 1; cites it 0.
+- constitutional-court-special-act-1989-01-06 (LEGISLATION): Special Act of 6 January 1989 on the Constitutional Court, consolidated (Justel, Dutch). Cited by target 0, by this instrument 1; cites it 0.
+- flemish-central-heating-maintenance-decree-2006-12-08 (LEGISLATION): Flemish government decree of 8 December 2006 on the maintenance and inspection of central heating appliances f. Cited by target 0, by this instrument 0; cites it 1.
+- flemish-energy-premiums-amendment-ministerial-decree-2022-06-29 (LEGISLATION): Flemish ministerial decree of 29 June 2022 amending the ministerial decrees of 20 and 23 May 2022 on energy pr. Cited by target 0, by this instrument 0; cites it 1.
+- flemish-energy-premiums-amendment-ministerial-decree-2024-04-15 (LEGISLATION): Flemish ministerial decree of 15 April 2024 amending the ministerial decree of 20 May 2022 on energy premiums. Cited by target 0, by this instrument 0; cites it 1.
+- flemish-enforcement-framework-decree-2023 (LEGISLATION): Flemish framework decree of 14 July 2023 on enforcing Flemish regulation (Kaderdecreet Vlaamse Handhaving), co. Cited by target 0, by this instrument 1; cites it 0.
+- 21 additional instrument locators: flemish-enforcement-framework-decree-2023-codex, flemish-environment-agriculture-amendment-decree-2019-05-03, flemish-environment-agriculture-amendment-decree-2019-05-03-codex, flemish-epb-ministerial-decree-2024-10-29-gazette, flemish-heritage-government-decree-2014, flemish-industrial-emissions-decree-2026-10-01, flemish-materials-decree-2011, flemish-permit-free-acts-amendment-decree-2016-07-15, flemish-permit-free-acts-decree-2010-07-16, flemish-permit-free-acts-decree-2010-07-16-codex, flemish-vlarem-ii-annex-1-rubrics-1-2-2026-11-03, flemish-vlarem-ii-annex-1-rubrics-16-18-2026-11-03, flemish-vlarem-ii-industrial-emissions-amendment-decree-2026-10-01, flemish-water-codification-implementing-amendment-decree-2019-04-26, fluvius-gas-connection-regulation-2020, fps-finance-late-payment-rate-page, late-payment-act-2002, pipelines-act-1965, pipelines-act-1965-implementing-decrees-list, wage-protection-act-1965, walloon-road-works-decree-2009
+
+## Further archived texts citing the target article (not shown)
+
+None.
+
+## Additional context omitted by collection limits
+
+Retrieve every material passage with source.passages before concluding that context is complete.
+- Context omitted: scope: flemish-energy-decree-2009 Art. 1.1.3 (p-2877c7e5bef81023f57f723d, p-32b153004d516d1908ddfeaf, p-b0eb01d70159bafe32ace7fe, p-45ebfb52dac74f3e4ba5991a, p-b55cc61a6147e3322a50e4d1, p-181f45a70d5490624441e137, p-7f17e71a628dd4f56de0e47d, p-0488577c61ea1a0f542c1836, p-07e151715ad38b7d0955e0bc, p-8170d0b1b52659f492f9a480, p-151898f73f0baf29dd0fcc02, p-33f5f7bab4c49d41e140256f, p-f172cd927ed50343734f4904, p-8ab2659d91532284df06d9d4, p-f087d6bd40bd71aa217d0238, p-1127c4881fdb0f307cc248d5, p-2e2b6ba21ddeef2df7a124d2, p-e727db38b7da261843411900, p-65fa56880ba1193199e5d133, p-ce289a8c65f644aa07002043, p-f3e3270558aba6e7250f0ec6): scope or definitions of the instrument.
+- Context omitted: scope: flemish-energy-decree-2009 Art. 7.2.1 (p-ce2ca7fa92a0a255d30c3af3, p-2e7fd005fd0a8be89556a33d): scope or definitions of the instrument.
+- Context omitted: scope: flemish-energy-decree-2009 Art. 7.2.3 (p-f50ec5abf6a45624747e74c1, p-cdd48d61bfe2075f4c76ff7d, p-3e4a379bd29868f2a8179da9): scope or definitions of the instrument.
