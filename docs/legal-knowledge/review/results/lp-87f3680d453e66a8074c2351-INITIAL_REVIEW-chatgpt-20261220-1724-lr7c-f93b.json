@@ -1,0 +1,669 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-87f3680d453e66a8074c2351",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-20261220-1724-lr7c-f93b"
+  },
+  "baseCommit": "3cea9c7005869b12f5ac3ab230ad4199c40640b5",
+  "startedAt": "2026-12-20T19:22:02Z",
+  "completedAt": "2026-12-20T20:21:24Z",
+  "assigned": [
+    "lk-d1b3f8e6-a37b-4ce2-9d81-b6c21f3a000b",
+    "lk-d1c7a2b9-a71c-4bd3-9e82-c8d2a7f10007",
+    "lk-d1e6b9f4-e4b7-4a2d-9f31-c1b8d7a20008",
+    "lk-d7b310c9-c48a-49e1-8d72-b7c1a6e2000b",
+    "lk-de7b9f30-e16a-4db8-9ac3-d0a3b7c10004",
+    "lk-e71f2c9b-a71c-4bd3-9e82-c8d2a7f10006",
+    "lk-f1d8a3c7-a71c-4bd3-9e82-c8d2a7f10004",
+    "lk-f4c7a61d-e31c-46a9-8db7-d31a6f2c0006",
+    "lk-f8b2e61c-e31c-46a9-8db7-d31a6f2c000b",
+    "lk-fa91d5c3-a72c-4bd9-8e61-dc39a7b20005"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-d1b3f8e6-a37b-4ce2-9d81-b6c21f3a000b",
+      "inputSha256": "31660bf730673128f21cf7be3bea850d60a757e0daa09cb012e8fb63f47b25cc",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The archived formula is supported, but the latest version and its exact relationship with the operative quota regime have not been independently established. Preserve the Annex VII locator and keep rounding limited to quota/reference-value calculations.",
+          "missingSource": "Complete current Annex VII version and post-snapshot amendment/corrigendum history, applicable quota calculation implementing acts",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Resolve the specified material context or source-version gap before promotion.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-49eaf6a2b7f0111a93f8a450",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b7b0663cc67e7d822e70d450",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-237e611b9d463dc96980cbf6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e618dbead0a7d42b62a6950f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f6681088731e18249f2fa385",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Complete current Annex VII version and post-snapshot amendment/corrigendum history, applicable quota calculation implementing acts"
+      ],
+      "attestation": {
+        "propositionSha256": "31660bf730673128f21cf7be3bea850d60a757e0daa09cb012e8fb63f47b25cc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "dependencyDigests": {},
+      "notes": "Annex VII point 3 specifies cumulative amounts of all HFCs expressed in tonnes CO2-equivalent rounded to the nearest tonne. Article 3 defines CO2-equivalent as mass in metric tonnes multiplied by GWP. This is a calculation of reference values and quotas, not a general requirement to round every F-gas inventory or individual gas quantity. The annex passage is incorrectly indexed as Article 20 by the mechanical passage metadata; the text and adjacent Annex VIII heading identify the actual provision. Article 38 provides entry into force on the twentieth day after Official Journal publication; archived Article 36 identifies publication on 20 February 2024, yielding 11 March 2024. Article 38 separately phases Article 20(2)-(3) and Article 23(5) from 3 March 2025. The current amendment chain and any actual individual derogations remain unverified; no temporal approval is claimed."
+    },
+    {
+      "propositionId": "lk-d1c7a2b9-a71c-4bd3-9e82-c8d2a7f10007",
+      "inputSha256": "8e170843a84b7818ac74419567545879b6d39038b2a5722ec141c0bd2fe8bac4",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The instruction to check delegated adjustments is a verification limitation rather than an operator eligibility condition. Model portal-notified payment deadline and distinguish the temporary free redistribution mechanism from paid allocation; do not assume the EUR 3 rate is unchanged without checking subsequent acts.",
+          "missingSource": "Post-snapshot delegated acts under Article 17(6), payment implementing rules and current portal notices",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Resolve the specified material context or source-version gap before promotion.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-65d6b850107ef57f44327a77",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b93db57dd2ca19dbe021020f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b6e5b0e8e5e0f709e197b295",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85384a4d0134cd79db2920c0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b60938ae851225d69f19cce3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-379dcb4c6dcc4cfd904b424d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e618dbead0a7d42b62a6950f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f6681088731e18249f2fa385",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Post-snapshot delegated acts under Article 17(6), payment implementing rules and current portal notices"
+      ],
+      "attestation": {
+        "propositionSha256": "8e170843a84b7818ac74419567545879b6d39038b2a5722ec141c0bd2fe8bac4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "dependencyDigests": {},
+      "notes": "Article 17(5) sets the archived amount at EUR 3 per tonne CO2-equivalent and permits payment for part of the maximum offered allocation within the deadline. The portal communicates both amount and deadline. Through 31 December 2027 unpaid quota is redistributed free of charge only to full-paying eligible declarants; from 1 January 2028 it is abolished. The Commission may withhold or add quota as emergency measures, and Article 17(6) allows inflation adjustments by delegated act. Article 38 provides entry into force on the twentieth day after Official Journal publication; archived Article 36 identifies publication on 20 February 2024, yielding 11 March 2024. Article 38 separately phases Article 20(2)-(3) and Article 23(5) from 3 March 2025. The current amendment chain and any actual individual derogations remain unverified; no temporal approval is claimed."
+    },
+    {
+      "propositionId": "lk-d1e6b9f4-e4b7-4a2d-9f31-c1b8d7a20008",
+      "inputSha256": "deac7139bc2f6da5127eb26722d8172613cfc693bcd5fccbc20ca42a4fdc8d5e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Do not generalise mandatory destruction to every Article 11(3) container category or every non-compliant shipment. Preserve the explicit point (a) reference, analytical/laboratory exclusion, and distinction between customs and market surveillance actors.",
+          "missingSource": "Full current versions of Union Customs Code Articles 197 and 198 and Regulation 2019/1020 Article 16; subsequent amendments",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Resolve the specified material context or source-version gap before promotion.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b108ad28af82be5833c0044f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47831c3dfbd6377bff4ab8d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-497598a68edaaeee9122ed45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72af2cdf20072e9576b288ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d86417ec4d5d718aa243d0c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e618dbead0a7d42b62a6950f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f6681088731e18249f2fa385",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full current versions of Union Customs Code Articles 197 and 198 and Regulation 2019/1020 Article 16; subsequent amendments"
+      ],
+      "attestation": {
+        "propositionSha256": "deac7139bc2f6da5127eb26722d8172613cfc693bcd5fccbc20ca42a4fdc8d5e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "dependencyDigests": {},
+      "notes": "Article 23(12) assigns seizure/confiscation for destruction or notification to customs, and withdrawal/recall to market surveillance. The customs provision specifically references Article 11(3), second subparagraph point (a): containers that cannot be refilled without modification. Article 11(3) excludes analytical or laboratory applications and separately defines containers refillable without an arrangement for return. Other illegal trade cases have a separate alternative-measures provision. Article 38 provides entry into force on the twentieth day after Official Journal publication; archived Article 36 identifies publication on 20 February 2024, yielding 11 March 2024. Article 38 separately phases Article 20(2)-(3) and Article 23(5) from 3 March 2025. The current amendment chain and any actual individual derogations remain unverified; no temporal approval is claimed."
+    },
+    {
+      "propositionId": "lk-d7b310c9-c48a-49e1-8d72-b7c1a6e2000b",
+      "inputSha256": "ab36b88fb1e1c656036ac87cd0dbbf95cb6eb56ab7f8e6be93985b232d08941c",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The date and Commission duty are textually supported. Current status and any later legislative change remain unverified, so do not treat the anticipated review as an operative industry prohibition.",
+          "missingSource": "Current amendment/corrigendum history for Article 35(3) and any subsequently published report or legislative proposal",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Resolve the specified material context or source-version gap before promotion.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8da1d7181094c6dd2181294e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24f362506a18881b48adb5a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ccf55a58a5e716666c23d7e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e618dbead0a7d42b62a6950f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f6681088731e18249f2fa385",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Current amendment/corrigendum history for Article 35(3) and any subsequently published report or legislative proposal"
+      ],
+      "attestation": {
+        "propositionSha256": "ab36b88fb1e1c656036ac87cd0dbbf95cb6eb56ab7f8e6be93985b232d08941c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "dependencyDigests": {},
+      "notes": "The archived provision requires the Commission to publish by 1 July 2027 a report assessing cost-effective, technically feasible, energy-efficient and reliable alternatives, and, if appropriate, submit a legislative proposal to Parliament and Council to amend Annex IV. It does not itself impose a new equipment ban or amend Annex IV. The conditional proposal and report are supported by the same provision. Article 38 provides entry into force on the twentieth day after Official Journal publication; archived Article 36 identifies publication on 20 February 2024, yielding 11 March 2024. Article 38 separately phases Article 20(2)-(3) and Article 23(5) from 3 March 2025. The current amendment chain and any actual individual derogations remain unverified; no temporal approval is claimed."
+    },
+    {
+      "propositionId": "lk-de7b9f30-e16a-4db8-9ac3-d0a3b7c10004",
+      "inputSha256": "4eda7155c490167ba2dc75fe08db8da85d2d1e9f51c3b975952517fa0f67c951",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "The actor 'seeking Article 17(4) allocation' is overbroad: Article 18(2) concerns reserve declaration under Article 17(3) and allocation based on that declaration, not every reference-value-based allocation. Preserve the distinction and cross-reference the separate Article 18(1) and (3) conditions.",
+          "missingSource": "Current F-gas registration implementing rules, post-snapshot amendment history and precise interaction with reference-value-based allocation",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Resolve the specified material context or source-version gap before promotion.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b6e5b0e8e5e0f709e197b295",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85384a4d0134cd79db2920c0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d02b3ed320151f62d82ea898",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b93db57dd2ca19dbe021020f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b60938ae851225d69f19cce3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-379dcb4c6dcc4cfd904b424d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e618dbead0a7d42b62a6950f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f6681088731e18249f2fa385",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Current F-gas registration implementing rules, post-snapshot amendment history and precise interaction with reference-value-based allocation"
+      ],
+      "attestation": {
+        "propositionSha256": "4eda7155c490167ba2dc75fe08db8da85d2d1e9f51c3b975952517fa0f67c951",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "dependencyDigests": {},
+      "notes": "Article 18(2) requires three consecutive years of experience before the allocation period in chemical trading or servicing refrigeration, air-conditioning, fire-protection equipment or heat pumps and evidence on request. The provision limits this condition to Article 17(3) declaration and Article 17(4) allocation on that basis. Article 18(1) establishes EU establishment or EU-established sole representative; Article 18(3) adds physical address and ultimate-beneficial-owner aggregation rules. Article 38 provides entry into force on the twentieth day after Official Journal publication; archived Article 36 identifies publication on 20 February 2024, yielding 11 March 2024. Article 38 separately phases Article 20(2)-(3) and Article 23(5) from 3 March 2025. The current amendment chain and any actual individual derogations remain unverified; no temporal approval is claimed."
+    },
+    {
+      "propositionId": "lk-e71f2c9b-a71c-4bd3-9e82-c8d2a7f10006",
+      "inputSha256": "cf97bdf079726c5a67725ab19af9cd81f0722f50384595bacc7b86b99e0bae95",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Explicitly link Article 18 eligibility and valid Article 20(4) portal registration. Do not model this optional opportunity as a mandatory declaration deadline or infer later exact dates beyond the statutory cycle.",
+          "missingSource": "Current Article 17(3) amendment history and official portal arrangements for future declaration windows",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Resolve the specified material context or source-version gap before promotion.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-65d6b850107ef57f44327a77",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b93db57dd2ca19dbe021020f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b6e5b0e8e5e0f709e197b295",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85384a4d0134cd79db2920c0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b60938ae851225d69f19cce3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-379dcb4c6dcc4cfd904b424d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e618dbead0a7d42b62a6950f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f6681088731e18249f2fa385",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Current Article 17(3) amendment history and official portal arrangements for future declaration windows"
+      ],
+      "attestation": {
+        "propositionSha256": "cf97bdf079726c5a67725ab19af9cd81f0722f50384595bacc7b86b99e0bae95",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "dependencyDigests": {},
+      "notes": "The text allows a declaration via F-gas portal by 1 June 2024, 1 April 2027 and subsequently at least every three years. It is an opportunity, not a mandatory filing duty for all producers/importers. Article 18(2) requires three years of qualifying experience for declaration; Article 20(4)(b) requires valid portal registration before filing. Article 38 provides entry into force on the twentieth day after Official Journal publication; archived Article 36 identifies publication on 20 February 2024, yielding 11 March 2024. Article 38 separately phases Article 20(2)-(3) and Article 23(5) from 3 March 2025. The current amendment chain and any actual individual derogations remain unverified; no temporal approval is claimed."
+    },
+    {
+      "propositionId": "lk-f1d8a3c7-a71c-4bd3-9e82-c8d2a7f10004",
+      "inputSha256": "62b1944c535d37a19a961532d8f27cda8b67dc0f7447c8f3b5e6a73992c7435b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "The circular actor reference 'undertakings covered by Article 7(5)' is not operationally sufficient. Specify the Annex I Section 1 substance and exempt-application predicates and link the first-subparagraph record content; do not apply this retention trigger to every F-gas service log.",
+          "missingSource": "Full Article 16(2) exemption list, current Article 7(6) record-format implementing measures and amendment history",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Resolve the specified material context or source-version gap before promotion.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b74e06c07974f48e5ea039e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-650d8dfae9dcaf59c01ba7ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc213f520dbafc20b312bb1a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aedb66dee82941a2b87665ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e618dbead0a7d42b62a6950f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f6681088731e18249f2fa385",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full Article 16(2) exemption list, current Article 7(6) record-format implementing measures and amendment history"
+      ],
+      "attestation": {
+        "propositionSha256": "62b1944c535d37a19a961532d8f27cda8b67dc0f7447c8f3b5e6a73992c7435b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "dependencyDigests": {},
+      "notes": "The retention paragraph is accurate in isolation: at least five years after production, placing on market, supply or receipt, available on request to Member State competent authorities or Commission. Article 7(5) first paragraph restricts undertakings to those producing (including by-product), placing on market, supplying or receiving Annex I Section 1 substances destined for Article 16(2) exempt applications. Records include substance identity, quantities, suppliers/recipients, actual use and stocks. Other paragraphs have different retention triggers and actors. Article 38 provides entry into force on the twentieth day after Official Journal publication; archived Article 36 identifies publication on 20 February 2024, yielding 11 March 2024. Article 38 separately phases Article 20(2)-(3) and Article 23(5) from 3 March 2025. The current amendment chain and any actual individual derogations remain unverified; no temporal approval is claimed."
+    },
+    {
+      "propositionId": "lk-f4c7a61d-e31c-46a9-8db7-d31a6f2c0006",
+      "inputSha256": "18680a78871f505fdcb86bdcea974b6257e60aa0f2b7994038be66895e836c6c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "The generic instruction to assess other Article 11 derogations does not encode the general military, ecodesign and time-limited implementing exceptions. Explicitly connect the dated Annex IV rule to Article 11(1), preserve the distinct 2027 restriction and do not activate the 2032 ban now.",
+          "missingSource": "Latest consolidated Annex IV and Article 11 version, any Article 11(5) implementing exemptions and ecodesign measures for the specific equipment",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Resolve the specified material context or source-version gap before promotion.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e8c5f27562e6df05f06534a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-010a59e2abf22e1aefe376c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-751c2ba6c5c0a785af812f11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72af2cdf20072e9576b288ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d86417ec4d5d718aa243d0c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e618dbead0a7d42b62a6950f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f6681088731e18249f2fa385",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Latest consolidated Annex IV and Article 11 version, any Article 11(5) implementing exemptions and ecodesign measures for the specific equipment"
+      ],
+      "attestation": {
+        "propositionSha256": "18680a78871f505fdcb86bdcea974b6257e60aa0f2b7994038be66895e836c6c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "dependencyDigests": {},
+      "notes": "Annex IV point 7(c) states the full F-gas restriction from 1 January 2032 for chillers up to and including 12 kW, except where necessary for safety requirements at site. The point 7 heading covers equipment containing or relying on the gases. Point 7(b) separately sets a 150 GWP restriction from 1 January 2027. Article 11(1), (2) and (5) establish the operative placing-on-market prohibition, military exclusion, existing-equipment repair-parts conditions, ecodesign exception and time-limited Commission implementing derogations. Article 38 provides entry into force on the twentieth day after Official Journal publication; archived Article 36 identifies publication on 20 February 2024, yielding 11 March 2024. Article 38 separately phases Article 20(2)-(3) and Article 23(5) from 3 March 2025. The current amendment chain and any actual individual derogations remain unverified; no temporal approval is claimed."
+    },
+    {
+      "propositionId": "lk-f8b2e61c-e31c-46a9-8db7-d31a6f2c000b",
+      "inputSha256": "18d8dec33cb358202adb0f0fa9c1c9b572e26771b1bfc013c4aefa9ac9f67836",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Preserve the residual stationary category (exclude chillers and distinguish earlier point 8 categories) and explicitly link Article 11(5) possible granted time-limited derogations. The GWP 750 safety limit is not an unlimited exemption and the 2030 scheduled prohibition is not currently applicable.",
+          "missingSource": "Latest consolidated Annex IV and Article 11 text, actual implementing derogations under Article 11(5), applicable ecodesign and equipment classification evidence",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Resolve the specified material context or source-version gap before promotion.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e8c5f27562e6df05f06534a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-010a59e2abf22e1aefe376c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-751c2ba6c5c0a785af812f11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-914440b6dda2ae9adfd58536",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72af2cdf20072e9576b288ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d86417ec4d5d718aa243d0c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e618dbead0a7d42b62a6950f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f6681088731e18249f2fa385",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Latest consolidated Annex IV and Article 11 text, actual implementing derogations under Article 11(5), applicable ecodesign and equipment classification evidence"
+      ],
+      "attestation": {
+        "propositionSha256": "18d8dec33cb358202adb0f0fa9c1c9b572e26771b1bfc013c4aefa9ac9f67836",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "dependencyDigests": {},
+      "notes": "The archived point 8(e) applies from 1 January 2030 to other self-contained air-conditioning equipment and heat pumps containing F-gases with GWP 150 or higher, with a GWP limit of 750 where site safety precludes gas below 150. It sits within the stationary heading excluding chillers, following distinct categories at <=12 kW and >12 to <=50 kW. Article 11(1) and (2) support the military, qualifying repair-parts and ecodesign exceptions recorded. Article 11(5) additionally permits specific temporary implementing derogations for up to four years; the granted exemption, not the power alone, matters. Article 38 provides entry into force on the twentieth day after Official Journal publication; archived Article 36 identifies publication on 20 February 2024, yielding 11 March 2024. Article 38 separately phases Article 20(2)-(3) and Article 23(5) from 3 March 2025. The current amendment chain and any actual individual derogations remain unverified; no temporal approval is claimed."
+    },
+    {
+      "propositionId": "lk-fa91d5c3-a72c-4bd9-8e61-dc39a7b20005",
+      "inputSha256": "9bc621938ec9d5a50d53429eb3e0601c1d793f4606b81b3323e647d1ac5c4a33",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Explicitly identify valid Commission-validated F-gas portal registration at import or export as the Article 22 licence. Bound the personal-effects exception to products/equipment and distinguish separate quota and export prohibition obligations.",
+          "missingSource": "Current Article 20 registration implementing rules, exact customs temporary-storage definition under Union Customs Code Article 5(17) and amendment history",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Resolve the specified material context or source-version gap before promotion.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2071a4eeb35607c0ab541495",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d69e94f822684243af53b00b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0296d85f93483ea16f598fb3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b60938ae851225d69f19cce3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-379dcb4c6dcc4cfd904b424d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e618dbead0a7d42b62a6950f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f6681088731e18249f2fa385",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Current Article 20 registration implementing rules, exact customs temporary-storage definition under Union Customs Code Article 5(17) and amendment history"
+      ],
+      "attestation": {
+        "propositionSha256": "9bc621938ec9d5a50d53429eb3e0601c1d793f4606b81b3323e647d1ac5c4a33",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "dependencyDigests": {},
+      "notes": "Article 22(1) requires a valid Commission-issued licence for import/export of F-gases and products/equipment containing them, except temporary storage and personal effects that are products/equipment. Article 20(4) states portal registration is valid only when validated by the Commission and not suspended or withdrawn; Article 20(5) explicitly makes valid registration at import/export the required licence. Article 23 sets customs declarant/importer/exporter and supporting information roles. This does not imply a separate shipment licence. Article 38 provides entry into force on the twentieth day after Official Journal publication; archived Article 36 identifies publication on 20 February 2024, yielding 11 March 2024. Article 38 separately phases Article 20(2)-(3) and Article 23(5) from 3 March 2025. The current amendment chain and any actual individual derogations remain unverified; no temporal approval is claimed."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 3cea9c7005869b12f5ac3ab230ad4199c40640b5",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11.5
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 3cea9c7005869b12f5ac3ab230ad4199c40640b5",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.8
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964"
+    }
+  ],
+  "notes": "Independent LR7-C review of ten exact fenced P2 digests. All assigned records and cited passages examined, selected prepared context and Article 38 search result used; no other review conclusions inspected. Current amendment history and unexamined cross-references explicitly remain gaps. No PASS or current applicability promotion."
+}
