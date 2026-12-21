@@ -90,6 +90,45 @@ class LegalContextTests(unittest.TestCase):
         marked = "tekst <W 2023-12-22/06, art. 92, 007; Inwerkingtreding : 01-01-2024> en <W 20-07-1978, art. 1>"
         self.assertEqual(context.amendment_dates(marked), {"2023-12-22", "1978-07-20"})
 
+    def test_amendment_identity_requires_exact_dossier_and_preserves_marker(self):
+        marker = "<W 2016-12-01/13, art. 2,4°, 016; Inwerkingtreding : 16-12-2016>"
+        second = "<W 2016-12-01/14, art. 3>"
+        parsed = context.amendment_markers(marker + " " + second)
+        self.assertEqual([x["dossier"] for x in parsed], ["2016-12-01/13", "2016-12-01/14"])
+        self.assertEqual(parsed[0]["marker"], marker)
+        self.assertEqual(context.amendment_dates("<ingevoegd bij KB 2006-07-01/62, art. 1>"), {"2006-07-01"})
+        exact = {"id": "exact", "title": "Federal Act of 1 December 2016 on example work",
+                 "authority": "LEGISLATION", "status": "VERIFIED", "file": "exact.html",
+                 "url": "https://www.ejustice.just.fgov.be/cgi_loi/article.pl?cn_search=2016120113&view_numac=2016120113nl"}
+        regional = {**exact, "id": "regional", "title": "Brussels decree of 1 December 2016 on waste"}
+        other = {**exact, "id": "other", "url": exact["url"].replace("2016120113", "2016120114")}
+        listed = {**exact, "id": "list", "url": exact["url"] + "&arrexec=1"}
+        unknown = {**exact, "id": "unknown", "status": "UNVERIFIED"}
+        candidates = {s["id"]: s for s in (exact, regional, other, listed, unknown)}
+        sid = ACT["id"]
+        _, units = unit_rows(sid, [("Art. 5", "Art. 5. Example. " + marker)])
+        bundle = context.gather({sid: units[0].passages}, {sid: ACT, **candidates},
+                                lambda source: ([], units) if source == sid else ([], []), {})
+        item = bundle["amendedBy"][0]
+        self.assertEqual(item["identityStatus"], "EXACT")
+        self.assertEqual(item["archived"], ["exact"])
+        self.assertEqual(item["dateCandidates"], ["list", "other", "regional", "unknown"])
+        rendered = context.render(bundle, {}, "test")
+        self.assertIn(marker, rendered)
+        self.assertIn("Unverified date-only candidates", rendered)
+        self.assertNotIn("archived as regional", rendered)
+        for ids, status in [(["regional"], "UNVERIFIED"), ([], "MISSING"),
+                            (["exact", "copy"], "AMBIGUOUS")]:
+            result = context.resolve_amendment(parsed[0], "Art. 5", ids,
+                                               {**candidates, "copy": {**exact, "id": "copy"}})
+            self.assertEqual(result["identityStatus"], status)
+            self.assertEqual(result["archived"], [])
+        self.assertEqual(context.resolve_amendment(parsed[1], "Art. 5", ["exact"], candidates)
+                         ["identityStatus"], "UNVERIFIED")
+        legacy = context.amendment_markers("<W 20-07-1978, art. 1>")[0]
+        self.assertIsNone(legacy["dossier"])
+        self.assertEqual(legacy["date"], "1978-07-20")
+
     def test_own_dates_and_type_words(self):
         self.assertEqual(context.own_dates(ACT), {"1990-05-03"})
         self.assertEqual(context.own_dates({"id": "programme-act-2023-12-22", "title": "Programme Act"}), {"2023-12-22"})
@@ -132,6 +171,55 @@ class LegalContextTests(unittest.TestCase):
         for passage in entry["passages"]:
             self.assertIn(passage, rendered)
         self.assertIn("retrieve all listed passages with source.passages", rendered)
+
+    def test_all_assigned_articles_are_reserved_before_supporting_context(self):
+        guide = "example-guidance"
+        act = "example-act-1990"
+        targets = {guide: ARCHIVE[guide][0].passages, act: ARCHIVE[act][2].passages[:1]}
+        bundle = context.gather(targets, SOURCES, load, mentions())
+        self.assertEqual({(e["source"], e["article"]) for e in bundle["target"]},
+                         {(guide, ""), (act, "Art. 5")})
+        self.assertEqual(len(next(e for e in bundle["target"] if e["source"] == act)["passages"]), 2)
+        self.assertNotIn(act, {e["source"] for e in bundle["cited"]})
+        self.assertEqual(bundle, context.gather(dict(reversed(list(targets.items()))),
+                                                SOURCES, load, mentions()))
+
+    def test_collection_limits_preserve_retrieval_locators(self):
+        sid = "example-act-1990"
+        target = ARCHIVE[sid][2].passages[:1]
+        bundle = context.gather({sid: target}, SOURCES, load, mentions(),
+                                limits={"inbound": 0, "outbound": 0, "scope": 0,
+                                        "external": 0, "versions": 0, "neighbours": 0})
+        omitted = bundle["omitted"]
+        self.assertTrue({"inbound", "outbound", "scope", "external", "versions"}
+                        <= {entry["section"] for entry in omitted})
+        rendered = context.render(bundle, {}, "test", budget=1)
+        self.assertIn("Additional context omitted by collection limits", rendered)
+        for entry in omitted:
+            self.assertTrue(entry["passages"])
+            for passage in entry["passages"]:
+                self.assertIn(passage, rendered)
+        self.assertFalse(any("text" in entry for entry in omitted))
+
+    def test_omitted_context_already_shown_elsewhere_is_not_reported(self):
+        sid = "example-act-1990"
+        bundle = context.gather({sid: ARCHIVE[sid][2].passages}, SOURCES, load, mentions(),
+                                limits={"inbound": 0})
+        neighbour = ARCHIVE[sid][3].passages
+        self.assertTrue(any(e["passages"] == neighbour for e in bundle["neighbours"]))
+        self.assertFalse(any(e["passages"] == neighbour for e in bundle["omitted"]))
+
+    def test_unresolved_internal_and_external_references_are_reported(self):
+        sid = "example-act-1990"
+        rows, units = unit_rows(sid, [
+            ("Art. 5", "Art. 5. Zie artikel 99. Artikel 12 van de wet van 1 januari 1980 is van toepassing."),
+        ])
+        bundle = context.gather({sid: units[0].passages}, SOURCES,
+                                lambda source: (rows, units) if source == sid else ([], []), {})
+        self.assertIn(f"{sid}: cited art. 99 not resolved in the extracted text", bundle["missing"])
+        self.assertIn(f"{sid}: cited art. 12 of instrument dated 1980-01-01 not resolved",
+                      bundle["missing"])
+        self.assertIn("## Not available", context.render(bundle, {}, "test"))
 
     def test_guidance_target_gets_the_binding_article_it_cites(self):
         target = ARCHIVE["example-guidance"][0].passages
