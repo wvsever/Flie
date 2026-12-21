@@ -161,6 +161,61 @@ class LegalContextTests(unittest.TestCase):
         self.assertIn("an empty section does not prove", rendered)
         self.assertIn("### example-royal-decree-2001 · Art. 1 · LEGISLATION", rendered)
 
+    def test_vlarem_rubrics_keep_evidence_ids_and_do_not_inherit_body_article(self):
+        sid = "flemish-vlarem-ii-1995"
+        source = {"id": sid, "title": "Flemish government decree of 1 June 1995",
+                  "authority": "LEGISLATION", "status": "VERIFIED", "sha256": "a" * 64}
+        lines = [
+            "INHOUDSTAFEL", "ARTIKELEN", "Art. 5.59.1.2. (vanaf 2020-01-01)",
+            "§3. Unrelated body article.",
+            "Art. Rubriek 19 tot 20.5. (vanaf 2026-11-03)",
+            "19. | hout; uitzondering voor eigenlijke bouw- of sloopwerken",
+            "19.5. | droogovens",
+            "19.6. | opslagplaatsen van hout, met uitzondering van rubriek 48",
+            "1° | in industriegebied", "a) | 40 m3", "b) | 200 m3",
+            "Art. Rubriek 21 tot 29.5.10. (vanaf 2026-11-03)",
+            "29. | metaal", "29.5. | bewerking van metaal", "29.5.3. | thermisch behandelen",
+            "29.5.4. | stralen, uitgezonderd het stralen van een gebouw",
+            "1° | a) | 5 kW", "3° | b) | 500 kW",
+            "Art. Rubriek 48 tot 49. (vanaf 2026-10-01)",
+            "48. | opslagplaatsen met bijzondere voorwaarden",
+            "BIJLAGE 2. (vanaf 2026-12-01)", "Andere bijlage",
+            "Art. 60. (vanaf 2026-12-01)", "§ 1. Ordinary article."
+        ]
+        # Insert continuation rows so the canonical 20-block ranges cross rubric
+        # boundaries, as in the actual extraction. Never recalculate their IDs.
+        lines[10:10] = [f"b) | continuation {i}" for i in range(22)]
+        blocks = [context.legal_index.Block(s, f"text line {i+1}", line=i+1) for i, s in enumerate(lines)]
+        context.legal_index.codex_text_dates(blocks)
+        rows = context.legal_index.passages(source, blocks)
+        ids = [row["id"] for row in rows]
+        labels = context.legal_index.rubric_block_labels(sid, blocks)
+        units = context.projected_context_units(sid, rows, blocks, labels)
+        rubrics = {context.rubric_number(u.article): u for u in units if context.rubric_number(u.article)}
+        self.assertIn("19.6", rubrics)
+        self.assertIn("29.5.4", rubrics)
+        self.assertIn("continuation 21", rubrics["19.6"].text)
+        self.assertIn("2026-11-03", rubrics["29.5.4"].article)
+        self.assertNotIn("Unrelated body article", rubrics["19.6"].text)
+        self.assertNotIn("Andere bijlage", rubrics["48"].text)
+        self.assertEqual(ids, [row["id"] for row in context.legal_index.passages(source, blocks)])
+        self.assertEqual(set(ids), {pid for u in units for pid in u.passages})
+        relevant = next(r for r in rows if r["id"] in rubrics["19.6"].passages)
+        corrected = context.legal_index.navigation_row(relevant, labels)
+        self.assertEqual(corrected["id"], relevant["id"])
+        self.assertEqual(corrected["paragraph"], "")
+        self.assertIn("Rubriek 19.6", corrected["article"])
+        self.assertIsNone(context.legal_index.rubric_block_labels("example-act", blocks))
+        bundle = context.gather({sid: rubrics["19.6"].passages + rubrics["29.5.4"].passages},
+                                {sid: source}, lambda _: (rows, units), {})
+        targets = {context.rubric_number(u["article"]) for u in bundle["target"]}
+        self.assertTrue({"19.6", "29.5.4"} <= targets)
+        references = {context.rubric_number(u["article"]) for u in bundle["outbound"] + bundle["target"]}
+        self.assertTrue({"19", "29.5", "48"} <= references)
+        self.assertFalse(any("Art. 5.59.1.2" in u["article"] and
+                             "opslagplaatsen van hout" in u["text"] for u in bundle["target"]))
+        self.assertIn("uitgezonderd het stralen van een gebouw", context.render(bundle, {}, "test"))
+
     def test_budget_omissions_keep_every_passage_locator(self):
         target = ARCHIVE["example-act-1990"][2].passages[:1]
         bundle = context.gather({"example-act-1990": target}, SOURCES, load, mentions())
