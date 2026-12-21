@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0.0",
+  "sessionId": "chatgpt-20261221-rubric-fix-1645",
+  "baseCommit": "7902ae6280dd07f5c3c77bda397380e9e32bfe62",
+  "createdAt": "2026-12-21T17:32:45Z",
+  "actor": {
+    "family": "GPT-6.2"
+  },
+  "requestId": "fr-86694c42-0e61-4d81-936f-0d13eeb4dbcc",
+  "operation": "defects.report",
+  "parameters": {
+    "component": "merge-queue",
+    "defectKey": "complete-closure-after-trusted-head-sync",
+    "title": "Registered COMPLETE fix remains open after trusted main synchronization",
+    "expected": "A trusted queue synchronization of a registered issue PR should preserve verifiable registration provenance, or explicitly identify the required re-registration before merging. Do not waive exact-head verification.",
+    "actual": "PR 1074 merged after a GitHub Actions bot merged main into the registered fix branch. issues.status returns COMPLETE_MERGED_ISSUE_OPEN for issue 1064; the registered head and merged PR head differ. Existing exact-head closure reconciliation cannot establish closure.",
+    "reproduction": "Compare the accepted issues.submit receipt and issues.status response for issue 1064, then inspect PR 1074 head 30720ce8ec5112a36bb8f6dbf1cfb7da0dfae02a and its two parents, including the registered head acfd735c854b12b13117029e6cf65aec3f6b56e8. The head is a bot-created merge of main, not a new independent fix commit.",
+    "impact": "Completed fixes stay open and cannot be reallocated normally. Preserve fencing, exact-head CI and conservative closure; reconcile trusted synchronization provenance without manually closing the issue.",
+    "evidenceRequestIds": [
+      "fr-9ec4357d-41c5-48a5-b020-c8b627de175a",
+      "fr-61d051c8-9888-4efb-9703-02e4d24c06a9"
+    ]
+  }
+}
