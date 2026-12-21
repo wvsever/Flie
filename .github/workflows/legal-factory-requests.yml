@@ -223,7 +223,7 @@ jobs:
     permissions:
       contents: write
       issues: write # guarded exact-head admission after durable issue submission
-      pull-requests: read
+      pull-requests: write # PR label endpoint, same scope as trusted queue recovery
     steps:
       - name: Check out trusted main
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -262,7 +262,7 @@ jobs:
     permissions:
       contents: write
       issues: write # bounded defect intake, serialized with other Factory mutations
-      pull-requests: read
+      pull-requests: write # PR label endpoint, same scope as trusted queue recovery
     env:
       GH_TOKEN: ${{ github.token }}
       QUEUE_ENABLED: ${{ vars.FLIE_MERGE_QUEUE_ENABLED }}
