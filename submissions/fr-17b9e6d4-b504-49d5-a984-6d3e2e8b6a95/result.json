@@ -1,0 +1,393 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ab291572587da4d883f22114",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "gpt62-lr7c-20261221-1016-f83a"
+  },
+  "baseCommit": "7902ae6280dd07f5c3c77bda397380e9e32bfe62",
+  "startedAt": "2026-12-21T14:56:51Z",
+  "completedAt": "2026-12-21T17:31:00Z",
+  "assigned": [
+    "lk-53ed54ba-a855-4bab-b649-4d18bd02e4e1",
+    "lk-5dc39719-ed92-4826-8c79-07ef5a2af5be",
+    "lk-627fccb9-9c46-487e-8f09-aaa1f2c4a3ae",
+    "lk-89effb03-01e7-44c5-9167-cf3384414aba",
+    "lk-9f68b883-ac5f-45bc-a651-3445bfce228a",
+    "lk-a61e4260-4afb-43fd-b8e6-35510bd54f18",
+    "lk-afe97b6e-d1f3-4724-a480-ec54832658d4",
+    "lk-cff880fb-f82a-4b48-87a5-9a310bee1322",
+    "lk-e149fae0-dfb5-4fb0-a36a-11114437801f",
+    "lk-e88587a9-72c0-482c-874b-44b3f34ced26"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-627fccb9-9c46-487e-8f09-aaa1f2c4a3ae",
+      "inputSha256": "bd6be6d1cf2e4b7b42041e8039a6f8c3204bab974a37cc5f305a5205664bf1d6",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "The listed diplomas agree with article 5.59, but the actor's restriction to a subsidized social housing operation understates the scope of corresponding application. Arts. 5.47/2, 5.47/7 and 5.56/1 extend the infrastructure subsidy chapter (except art. 5.60) to specified conventional-rental, private-initiator and student-unit projects. Art. 7.25 contains a conditional service-flat extension. Do not equate this with a general professional licence.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Retain role-specific qualifications; expressly distinguish the core subsidy context and corresponding applications, subject to their own conditions and transitions.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-33037eb7e98dd3e659a510e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed7347ae72dc041804c1e6bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7446c4be6e7b7ad5b0bc890d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7731fa3cbdd914a7b3553ee6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6bbf728ff78e2b94fb730f48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fc849216374cf855264b7340",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d9f7807b9cda2d408b1d275a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf79c7cf8272e74c435370ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e875729b22852a187745001",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "bd6be6d1cf2e4b7b42041e8039a6f8c3204bab974a37cc5f305a5205664bf1d6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "unreadSources": [
+        "Independent amendment and commencement verification for art. 5.59 and corresponding applications through the assessment date; current activation of the conditional art. 7.25 scheme is not established."
+      ],
+      "notes": "Independently established adverse findings against the archived primary passages. Current force, complete statutory applicability and unrestricted correctness are not attested."
+    },
+    {
+      "propositionId": "lk-9f68b883-ac5f-45bc-a651-3445bfce228a",
+      "inputSha256": "29f1dba3cdfa7b30a2c40f8422b04b969908ea8ceefd1e1e6fa9f092035e5e3f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "The initiator restriction to subsidized social housing is too narrow relative to art. 2.33/1, 8°, which also identifies social-character projects, conventional rental and nonresidential projects. Actual application depends on the relevant chapter and procedural conditions.",
+          "evidenceIds": [
+            "e1",
+            "e3"
+          ],
+          "proposedCorrection": "Use the applicable statutory project and initiator definitions, not an unconditional social-housing-only label.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Article 2.33/12 §2 second subparagraph 2° separately permits the agency, on request, to allow a plenary meeting once condition 1° alone is fulfilled. The record lists exemption from the meeting but omits this distinct relaxation of the timing condition.",
+          "evidenceIds": [
+            "e3",
+            "e4"
+          ],
+          "proposedCorrection": "Add the discretionary early-meeting permission separately from the meeting exemption; retain the cumulative default conditions.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ba135d4dbbe8bc90ace3274b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2eee69a1c90161c4f7d106f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efb1e4a64fc48c1938a5a2a7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7f9e343034c0b1156635627",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd05b0dc1b52af88d87c3158",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c2d15151205b53e7faca3bb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c767f97585f46e23d35ffa44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fc849216374cf855264b7340",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-588606a4d69474bed4708b48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d818e3fd3b1a73b3a81ee0c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e875729b22852a187745001",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "29f1dba3cdfa7b30a2c40f8422b04b969908ea8ceefd1e1e6fa9f092035e5e3f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "unreadSources": [
+        "Independent verification of amendment/commencement history and transitional application of the planning regime through the assessment date, including old art. 2.33/1 and 2.33/11 under art. 7.51/9."
+      ],
+      "notes": "Independently established adverse findings against the archived primary passages. Current force, complete statutory applicability and unrestricted correctness are not attested."
+    },
+    {
+      "propositionId": "lk-afe97b6e-d1f3-4724-a480-ec54832658d4",
+      "inputSha256": "f2ca911b1e6e03920d8af0b80a489e9f5e05bd9ac899c4413bf544173c81beda",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/0/text",
+          "explanation": "The professional requester definition covers beroepsactiviteiten OF taken van publiek belang. The condition makes professional activity the only basis, excluding the statutory public-interest alternative. Actual registration remains necessary; the implementing decree sets verification and registration mechanics.",
+          "evidenceIds": [
+            "e3",
+            "e4"
+          ],
+          "proposedCorrection": "Include both professional activities and public-interest tasks in the alternative; preserve Flemish territorial scope, execution/planning alternatives and registration requirement.",
+          "rootCause": "MISREAD_TEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8105e1bfaad8b11b7cb77240",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4881cfa253f3131ac8804144",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-415aba9ff5a57ab4ffd11e93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-67c73109b64df86c1246f1e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-255259dd9be7d18c7da91e6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db2c6617ca82838676bcd6f1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "f2ca911b1e6e03920d8af0b80a489e9f5e05bd9ac899c4413bf544173c81beda",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "unreadSources": [
+        "Independent evidence of current force and any amendments after the 23 July 2026 text version."
+      ],
+      "notes": "Independently established adverse findings against the archived primary passages. Current force, complete statutory applicability and unrestricted correctness are not attested."
+    },
+    {
+      "propositionId": "lk-e149fae0-dfb5-4fb0-a36a-11114437801f",
+      "inputSha256": "dad78f9471c0719c9e7b028e0b8eed9ecc4c1e3d64c414f9ebdef8c5d7907947",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Article 20 empowers the Flemish Government, for justified reasons, to exempt an individual KLB or a category from one or more obligations in chapter III and arts. 10–11. The deadline proposition only records sector-regulation qualifications and omits the explicit exemption power. The power is not an automatic exemption; individual grants must be verified.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "proposedCorrection": "Add the art. 20 discretionary exemption and make application conditional on the verified absence or scope of a granted exemption.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-91f58ef46d9d39fa5e9f7f4e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e91a40d2cfe55facf4eb1bd2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ddaa445cab5e1340daf998f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3e3dfce23da20693e4abcfc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8105e1bfaad8b11b7cb77240",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-415aba9ff5a57ab4ffd11e93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c035b2eb31f8c8316c204b5f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3aada5f1f55ce876ebe96f4b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b6e1bfa32f16f65d670a8517",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-910004a70e3d89a20504bd55",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df4fb3cbcb3c414b4815379d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "dad78f9471c0719c9e7b028e0b8eed9ecc4c1e3d64c414f9ebdef8c5d7907947",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "unreadSources": [
+        "Independent current force evidence for arts. 11 and 20, and applicable individual/category exemption decisions and sector terms for a concrete scenario."
+      ],
+      "notes": "Independently established adverse findings against the archived primary passages. Current force, complete statutory applicability and unrestricted correctness are not attested."
+    }
+  ],
+  "blocked": [
+    {
+      "propositionId": "lk-53ed54ba-a855-4bab-b649-4d18bd02e4e1",
+      "inputSha256": "f716c7c4fe9ce8f5c6fe5e9a7593096a2222ff20200b967fc10889428c66cdfc",
+      "reason": "LEGISLATIVE_CONTEXT_INCOMPLETE: Criminal Code arts. 36 and 38 ninth paragraphs and level 1 general sentencing provisions in the applicable 2026 version were not located by the targeted source search; current commencement and transitional operation must be verified, including the enforcement framework context."
+    },
+    {
+      "propositionId": "lk-5dc39719-ed92-4826-8c79-07ef5a2af5be",
+      "inputSha256": "5f42ff4a7b8abfdd2dd140d8136757a14824ba043ad57fee6faad5595631682d",
+      "reason": "LEGISLATIVE_CONTEXT_INCOMPLETE: Specific legal effect of the 1 February 2026 commencement preceding 5 February publication, including transitional treatment of requests in the intervening period and any later ministerial tariff adjustments, remains unresolved."
+    },
+    {
+      "propositionId": "lk-89effb03-01e7-44c5-9167-cf3384414aba",
+      "inputSha256": "d02ba4288e4dcc8060ce8b36459a1124b54c3a3a271e07294dfd4d5624f8e16e",
+      "reason": "LEGISLATIVE_CONTEXT_INCOMPLETE: Current force and relevant transition/sector-rule interaction of KLIP art. 11 §2 and the separate art. 17 offence; the 2026 amendment confirms penalty replacement but does not independently establish the full historical offence and applicability chain."
+    },
+    {
+      "propositionId": "lk-a61e4260-4afb-43fd-b8e6-35510bd54f18",
+      "inputSha256": "39022003f8e8a4cc312faa383dda766d3015aaed3ab6a0cc4810fe958ba31e50",
+      "reason": "LEGISLATIVE_CONTEXT_INCOMPLETE: Applicable ministerial norms implementing art. 5.84, eligibility under Flemish Housing Code art. 5.55 and current commencement/transition evidence for the 10 October 2026 renovation-only scheme remain unavailable in material part."
+    },
+    {
+      "propositionId": "lk-cff880fb-f82a-4b48-87a5-9a310bee1322",
+      "inputSha256": "1f41df4ec23ee6642652d4ec18305513037d7f0c78df2a181b3450d37b94e182",
+      "reason": "LEGISLATIVE_CONTEXT_INCOMPLETE: Current amendment and applicability chain for KLIP art. 8 and sector-regulation obligations under art. 2 §2, particularly the federal pipeline consultation rules, remain unverified. The archived wording alone does not establish current applicability."
+    },
+    {
+      "propositionId": "lk-e88587a9-72c0-482c-874b-44b3f34ced26",
+      "inputSha256": "84336cd555cc67761139a6a680592000f09636d74b1a4238a9a6680b589e6b69",
+      "reason": "LEGISLATIVE_CONTEXT_INCOMPLETE: Authoritative resolution of art. 5.49's rebuilding threshold ambiguity and identity of the cross-referenced 17 February 2021 VLAREMA instrument versus retrieved 17 February 2012 VLAREMA, plus 10 October 2026 transition and current force, remains incomplete."
+    }
+  ],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 10.3,
+      "detail": "run by the remote factory executor at 106446e5dd04e117df2608a1028e576f55cc1e81"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.2,
+      "detail": "run by the remote factory executor at 106446e5dd04e117df2608a1028e576f55cc1e81"
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-klip-government-decree-2009",
+      "sourceSha256": "c0250e067d4f441ca4dadb26ba06cef78aa18104ae79ac52aabbad68ef8bd3d0"
+    }
+  ],
+  "notes": "Partial LR7-C reassessment after targeted context recovery. Four reviewed members have established material defects; six members are blocked with precise missing evidence. The checks are copied from the original immutable preparation, not represented as a new run at the request base. No PASS or temporal attestation is asserted."
+}
