@@ -65,7 +65,7 @@ def read_ledger(get):
     return data
 
 
-def complete_rows(data):
+def submitted_rows(data):
     """Require the current fenced row to equal a durable accepted submission receipt."""
     receipts = data.get("issueReceipts", {})
     accepted = set()
@@ -78,14 +78,19 @@ def complete_rows(data):
         if not isinstance(row, dict):
             continue
         issue, fence, pr = (row.get(k) for k in ("issue", "fence", "pullRequest"))
-        if (row.get("state") == "SUBMITTED" and row.get("resolution") == "COMPLETE"
+        resolution = row.get("resolution")
+        if (row.get("state") == "SUBMITTED" and resolution in ("COMPLETE", "PARTIAL")
                 and positive(issue) and positive(fence) and positive(pr)
-                and key == str(issue) and row.get("closureDirective") == f"Closes #{issue}"
+                and key == str(issue) and row.get("closureDirective") == issueclaims.directives(issue)[resolution]
                 and row.get("branch") == f"legal-factory/fix/issue-{issue}-{fence}"
                 and isinstance(row.get("session"), str) and row["session"]
                 and valid_sha(row.get("headSha"))
                 and json.dumps(row, sort_keys=True) in accepted):
             yield row
+
+
+def complete_rows(data):
+    return (row for row in submitted_rows(data) if row["resolution"] == "COMPLETE")
 
 
 def reopened_or_closed_since_merge(get, issue, merged_at):
