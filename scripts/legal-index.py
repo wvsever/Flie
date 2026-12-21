@@ -490,7 +490,11 @@ RUBRIC_RANGE = re.compile(
     r"^(?:Art\.?\s+)?Rubriek\s+(\d+(?:\.\d+)*)\.?(?:\s+tot\s+(\d+(?:\.\d+)*)\.?)?\s+\(vanaf ",
     re.I,
 )
-ANNEX_HEADER = re.compile(r"^\[?BIJLAGE\s+(\d+(?:\.\d+)*)\.?(?=\s+\(vanaf )", re.I)
+ANNEX_HEADER = re.compile(
+    r"^\[?BIJLAGE\s+(\d+(?:\.\d+)*)\.?(?:\s+(\d+°))?(?=\s+\(vanaf )", re.I)
+ANNEX_EXPLANATION_HEADER = re.compile(r"^Art\.?\s+Toelichting\s+\(vanaf ", re.I)
+ANNEX_CLASSIFICATION_TITLE = re.compile(r"^BIJLAGE\s+1\.?\s+INDELINGSLIJST\s*$", re.I)
+ANNEX_LOCATOR = re.compile(r"^Bijlage (\d+(?:\.\d+)*(?: \d+°| Toelichting)?) · vanaf ")
 
 
 def rubric_position(number):
@@ -553,7 +557,12 @@ def rubric_block_labels(source_id, blocks):
                     bounds = (rubric_position(declared[1]), rubric_position(declared[2] or declared[1]))
                 current = (i, "Bijlage 1 · Versieblok " + block.text)
             elif header and (annex := ANNEX_HEADER.match(block.text)):
-                current = (i, f"Bijlage {annex[1]} · vanaf {header[1] or 'unknown'} tot {header[2] or 'unspecified'}")
+                number = annex[1] + (f" {annex[2]}" if annex[2] else "")
+                current = (i, f"Bijlage {number} · vanaf {header[1] or 'unknown'} tot {header[2] or 'unspecified'}")
+            elif (header and ANNEX_EXPLANATION_HEADER.match(block.text)
+                  and i + 1 < len(blocks)
+                  and ANNEX_CLASSIFICATION_TITLE.fullmatch(blocks[i + 1].text)):
+                current = (i, f"Bijlage 1 Toelichting · vanaf {header[1] or 'unknown'} tot {header[2] or 'unspecified'}")
         elif active:
             match = RUBRIC_ROW.match(block.text)
             if match and is_rubric_row(match, block.text, bounds, previous):
@@ -576,7 +585,7 @@ def navigation_row(row, labels):
         corrected.insert(0, "Adjacent text (inspect original boundary)")
     rubric_locators = [label for label in corrected if label.startswith("Bijlage 1 · Rubriek ")
                        or label.startswith("Bijlage 1 · Versieblok ")]
-    annex_locators = [label for label in corrected if re.match(r"^Bijlage \d+(?:\.\d+)* · vanaf ", label)]
+    annex_locators = [label for label in corrected if ANNEX_LOCATOR.match(label)]
     result = {**row, "article": " / ".join(corrected), "paragraph": "",
               "legacyArticle": row["article"], "legacyParagraph": row["paragraph"],
               "locatorStatus": "ANNEX_NAVIGATION_PROJECTION" if annex_locators else "RUBRIC_NAVIGATION_PROJECTION"}
