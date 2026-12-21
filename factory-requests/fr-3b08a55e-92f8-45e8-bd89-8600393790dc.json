@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-3b08a55e-92f8-45e8-bd89-8600393790dc",
+  "sessionId": "chatgpt-lr7d-recovery-20261221-1958",
+  "operation": "defects.report",
+  "parameters": {
+    "component": "issues.status",
+    "defectKey": "complete-issue-closure-delayed-until-queue-worker-exits",
+    "title": "COMPLETE issue closure delayed until continuous merge-queue worker exits",
+    "expected": "Reconcile verified COMPLETE registrations promptly after protected merge without waiting for unrelated queue reservations or CI.",
+    "actual": "Independent reproduction: PR #1115 merged at 20:48:31 UTC, issue #309 remained open at the 20:59:24 status receipt and closed automatically at 21:07:35 UTC (1144 seconds after merge).",
+    "reproduction": "Inspect the linked issues.submit and before/after issues.status receipts, GitHub PR #1115 and issue #309, and trusted queue run 50894526992 job 157099027080, which recorded #309 PR #1115 fence 2: CLOSED after the continuous reconcile step. The signed branch synchronization did not prevent successful reconciliation.",
+    "impact": "Adds a second independently observed closure delay to #1128; automatic closure eventually worked, but issue completion metrics were delayed by 19 minutes 4 seconds.",
+    "evidenceRequestIds": [
+      "fr-5a2a832c-47d1-4f82-9a7f-d50d9ac3a320",
+      "fr-7ca38b81-b238-47af-992e-560ff08c55c9",
+      "fr-3c83dca2-bd1f-44cc-b07a-2efc97a8a7f4"
+    ],
+    "existingIssueNumber": 1128,
+    "action": "REPORT"
+  },
+  "baseCommit": "5f5aa551425acc9b8b6a5f1333bd45677fea8f46",
+  "createdAt": "2026-12-21T21:27:30Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
