@@ -795,7 +795,12 @@ class WorkflowTest(unittest.TestCase):
             self.assertEqual(step["if"], setup_condition)
         self.assertNotIn("Report durable request health", [step.get("name") for step in steps])
         report = jobs["report"]
-        self.assertEqual(report["needs"], ["execute", "recover-read-only"])
+        self.assertEqual(report["needs"], ["execute", "execute-issues", "recover-read-only"])
+        issue_writer = jobs["execute-issues"]
+        self.assertNotEqual(report["concurrency"]["group"], issue_writer["concurrency"]["group"])
+        self.assertNotEqual(writer["concurrency"]["group"], issue_writer["concurrency"]["group"])
+        self.assertNotIn("report", issue_writer["needs"])
+        self.assertEqual(issue_writer["steps"][0]["with"]["sparse-checkout"], "scripts")
         self.assertEqual(report["permissions"], {"contents": "read", "pull-requests": "read", "actions": "read"})
         self.assertNotEqual(report["concurrency"]["group"], writer["concurrency"]["group"])
         self.assertNotIn("report", jobs["publish"]["needs"])
