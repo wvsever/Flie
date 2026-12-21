@@ -338,6 +338,24 @@ class Ledger:
                     raise ConflictError("source recheck overlaps an active claim")
                 if any(c["packageId"] == package["packageId"] and c["state"] == "COMPLETE" for c in data["claims"]):
                     raise ConflictError("source recheck package already completed")
+            # Enforce LR7-D exclusivity in the atomic ledger, not just against
+            # the earlier planner snapshot. Ordinary reviewers may not overlap a
+            # finding-bound improvement until it completes or is released.
+            if any(c.get("findingTargets") and overlap(c) for c in live):
+                raise ConflictError("overlapping finding-bound remediation claim is active")
+            if scope.startswith("remediation:") or "findingTargets" in package:
+                targets = package.get("findingTargets") or []
+                members = {m["id"]: m.get("digest", m.get("sha256")) for m in package["members"]}
+                if (role != "IMPROVER" or not targets or
+                        {t.get("propositionId") for t in targets} != ids or
+                        any(t.get("inputDigest") != members[t["propositionId"]] for t in targets)):
+                    raise ConflictError("remediation requires finding targets for every exact IMPROVER member")
+                if any(overlap(c) for c in live):
+                    raise ConflictError("finding-bound remediation overlaps an active claim")
+                member_digests = set(members.items())
+                if any(c["state"] == "BLOCKED" and member_digests &
+                       {(m["id"], m["digest"]) for m in c["members"]} for c in data["claims"]):
+                    raise ConflictError("finding-bound remediation overlaps a blocked current revision")
             if role == "IMPROVER":
                 for c in live:
                     if c["role"] == "IMPROVER" and ids & {m["id"] for m in c["members"]}:
