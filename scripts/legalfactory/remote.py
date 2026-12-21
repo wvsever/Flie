@@ -310,7 +310,8 @@ def validate_request(raw, file_name, branch_session):
 class Tools:
     """Runs the repository's own Python scripts with a checked argument list; never a shell."""
 
-    SCRIPTS = {"legal-context.py", "legal-review-package.py", "legal-index.py", "legal-review.py", "legal-factory.py"}
+    SCRIPTS = {"legal-context.py", "legal-review-package.py", "legal-index.py", "legal-review.py", "legal-factory.py",
+               "legal-factory-remote.py"}
 
     def __init__(self, root, timeout=1500):
         self.root, self.timeout = pathlib.Path(root), timeout
@@ -318,6 +319,12 @@ class Tools:
     def run(self, script, *args, cwd=None):
         if script not in self.SCRIPTS or any(not isinstance(a, str) or "\0" in a for a in args):
             raise ValueError("tool or argument not allowed")
+        # The remote CLI also exposes mutation commands. Only its fixed,
+        # read-only report invocation belongs in the executor tool runner.
+        if script == "legal-factory-remote.py" and (len(args) != 9 or
+                args[0] != "--remote" or args[2] != "--main" or args[4] != "report" or
+                args[5] != "--hours" or args[7] != "--sample-limit"):
+            raise ValueError("remote tool invocation must be a read-only report")
         base = pathlib.Path(cwd or self.root)
         started = time.monotonic()
         done = subprocess.run([sys.executable, str(base / "scripts" / script), *args], cwd=base, capture_output=True,
