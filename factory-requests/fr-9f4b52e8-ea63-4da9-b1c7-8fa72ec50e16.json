@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-9f4b52e8-ea63-4da9-b1c7-8fa72ec50e16",
+  "sessionId": "chatgpt-20261221-ops-perf",
+  "operation": "defects.report",
+  "parameters": {
+    "component": "workflow",
+    "defectKey": "executor-report-unnecessary-corpus-setup",
+    "title": "Metadata-only executor report triggers full evidence setup",
+    "expected": "The executor report uses the lightweight read-only setup; mixed requests still materialize the required corpus and preserve exact-tip validation.",
+    "actual": "Hosted run 50895929605 job 157103939222 selected full corpus, then PDF and cache setup from 20:50:09 to 20:50:36 UTC before executor.report; its handler only reads Git metadata, immutable request/response bytes and the claim ledger. LIGHTWEIGHT_READ_ONLY omits executor.report.",
+    "reproduction": "Submit an executor.report request alone. Inspect the read-only capability preflight and hosted job setup logs. Independently inspect health_report and context_telemetry; no archive/evidence reads are required. The report allowlist failure is tracked separately in issue 1122 and must be fixed before a successful live replay.",
+    "impact": "Approximately 27 seconds of avoidable setup observed for a metadata-only request, plus unnecessary cache maintenance and contention for hosted runners. Distinct from the reporting script allowlist failure.",
+    "evidenceRequestIds": [
+      "fr-8c3d9371-63f5-4c70-8ba1-51f1343e67cc"
+    ],
+    "distinctFrom": [
+      1122
+    ]
+  },
+  "baseCommit": "e852f169e489b248a8df7d515560eb01b773a7c3",
+  "createdAt": "2026-12-21T21:11:40.289Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
