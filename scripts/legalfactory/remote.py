@@ -4437,7 +4437,7 @@ def op_issue(ex, request, given):
                         headSha=pattern(re.compile(r"[0-9a-f]{40}"), "a commit SHA"))
     p = params(given, required, optional)
     ledger = issueclaims.IssueLedger(
-        claims.GitBackend(ex.root, branch="legal-factory/issue-claims"), ex.now,
+        claims.GitBackend(ex.root, ex.remote, branch="legal-factory/issue-claims"), ex.now,
         base=ex.main_ref.removeprefix("refs/heads/"))
     if operation == "status":
         return ledger.status(p["issue"]), {}
