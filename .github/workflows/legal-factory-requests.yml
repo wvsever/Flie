@@ -9,11 +9,12 @@
 # ruleset stops request branches from changing .github/ (owner action in ADR 0060).
 # Separate from application CI: request branches do not run ci.yml, and this workflow does not run on pull requests.
 #
-# Two lanes (ADR 0060 amendment of 13 December 2026):
+# Independent execution lanes (ADR 0060 amendment):
 # - read-only: validation, bundles, sources, queue views and metrics. One run per request branch at a time, branches in
 #   parallel, so a session's validation never waits behind another session's publication. Only the pushed branch is
 #   answered; responses are write-once, so a race with another run stores one answer.
-# - serialized: claims and submissions, one writer over all request branches.
+# - serialized: legal claims and submissions, one writer over all request branches.
+# - issue: independent GitHub issue operations over the dedicated fenced issue ledger.
 # - publication: publication preparation/sync in a separate writer group. Accepted submissions are immutable.
 #   Publication writers still serialize with each other to protect duplicate markers and interrupted replay.
 # A short read-only router classifies the pushed branch, then admits the read-only and serialized jobs independently.
@@ -42,6 +43,12 @@ on:
 permissions:
   contents: read
 
+# Old request-branch workflow definitions omit this flag and retain their
+# original serialized fallback. The dedicated ledger CAS and immutable
+# request receipts also protect overlapping legacy/new workers during rollout.
+env:
+  FACTORY_DEDICATED_ISSUE_LANE: 'true'
+
 jobs:
   route:
     name: Classify legal factory requests
@@ -58,6 +65,7 @@ jobs:
     outputs:
       read_only: ${{ steps.pending.outcome == 'success' && steps.pending.outputs.read_only || 'unknown' }}
       serialized: ${{ steps.pending.outcome == 'success' && steps.pending.outputs.serialized || 'unknown' }}
+      issue: ${{ steps.pending.outcome == 'success' && steps.pending.outputs.issue || 'unknown' }}
       publication: ${{ steps.pending.outcome == 'success' && steps.pending.outputs.publication || 'unknown' }}
     steps:
       - name: Check out main, not the request branch
@@ -196,6 +204,39 @@ jobs:
             .cache/legal-context
             .cache/legal-index
           key: legal-factory-${{ hashFiles('scripts/legal-review.py', 'scripts/legal-index.py', 'scripts/legal-context.py', 'docs/legal-knowledge/generated/sources.jsonl') }}-${{ steps.fingerprint.outputs.hash }}
+
+  execute-issues:
+    name: Answer independent issue requests
+    needs: route
+    if: >-
+      always() && !cancelled() &&
+      (github.event_name != 'workflow_dispatch' || (github.ref == 'refs/heads/main' && inputs.mode != 'publication' && inputs.mode != 'bulk')) &&
+      (github.event_name != 'push' || (github.event.deleted != true &&
+      (needs.route.result != 'success' || needs.route.outputs.issue != '0')))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    concurrency:
+      # Independent of the legal claim/submission writer; a replacement sweeps
+      # every durable request branch, not just its triggering session.
+      group: legal-factory-issue-requests
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      issues: read
+      pull-requests: read
+    steps:
+      - name: Check out trusted main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
+          sparse-checkout: scripts
+      - name: Sweep issue requests without legal corpus or claim ledger
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MAIN_BRANCH: ${{ github.event.repository.default_branch }}
+          REQUEST_BRANCH: ${{ github.ref_name }}
+        run: python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane issue sweep --adaptive --first "$REQUEST_BRANCH" --drain-passes 3
 
   execute:
     name: Answer legal factory requests
@@ -567,7 +608,7 @@ jobs:
 
   report:
     name: Report durable request health
-    needs: [execute, recover-read-only]
+    needs: [execute, execute-issues, recover-read-only]
     # Advisory reporting does not hold the exclusive claim writer or delay publication.
     if: always() && !cancelled() && github.ref == 'refs/heads/main' && github.event_name != 'push' && (github.event_name != 'workflow_dispatch' || inputs.mode == 'recovery')
     runs-on: ubuntu-24.04
