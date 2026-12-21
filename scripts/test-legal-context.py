@@ -176,7 +176,7 @@ class LegalContextTests(unittest.TestCase):
                    for sid in sources}
         for target, counterpart in (("air-codex", "air"), ("air", "air-codex"),
                                     ("other-codex", "industrial"), ("industrial", "other-codex")):
-            for selected in ([1, 42], [22, 41, 42]):
+            for selected in ([1, 42], [22, 41, 42], [41, 42]):  # exact #1070 selection
                 pids = [archive[target][0][articles.index(n)]["id"] for n in selected]
                 for limit in (0, 1, 6):
                     with self.subTest(target=target, selected=selected, limit=limit):
