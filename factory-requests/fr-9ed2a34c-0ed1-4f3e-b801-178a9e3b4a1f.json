@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.0.0",
+  "sessionId": "chatgpt-20261221-lr7c-1016-f9c2",
+  "baseCommit": "106446e5dd04e117df2608a1028e576f55cc1e81",
+  "createdAt": "2026-12-21T14:45:00Z",
+  "actor": {
+    "family": "GPT-6.2"
+  },
+  "requestId": "fr-9ed2a34c-0ed1-4f3e-b801-178a9e3b4a1f",
+  "operation": "defects.report",
+  "parameters": {
+    "action": "REPORT",
+    "component": "bundle.review",
+    "defectKey": "prepared-claim-context-refresh-package-not-found",
+    "title": "Cannot refresh an exclusively claimed prepared review package after main update",
+    "expected": "A reviewer with a live exclusive prepared claim can refresh legislative context against updated main using the retained package binding, without duplicating allocation or abandoning the claim.",
+    "actual": "At executor 386e6cfb, bundle.review with the package and live fence returned PACKAGE_NOT_FOUND in the default queue. Retrying with the original successful queue.preparePool receipt returned PACKAGE_NOT_FOUND in that receipt's files, despite its result listing the exact package. All ten proposition digests matched. Current main recurrence is not yet verified.",
+    "reproduction": "Allocate with claims.nextPrepared; update main while the lease is live; call bundle.review with the package, fence, prepared=true and includeChecks=true. Retry with queueRequestId set to the allocation's preparedReview.requestId. Compare the receipt membership and validate.digests response.",
+    "impact": "Prevents refreshed context preparation for an existing exclusive claim after a Factory update; risks wasted leases and repeated allocation. No legal conclusions are asserted.",
+    "evidenceRequestIds": [
+      "fr-7b09d4e5-5c3a-42e8-9d62-f11b8d3c7a04",
+      "fr-8511fb3e-b9bc-4bc4-a120-aef895629823",
+      "fr-41433da9-f69a-45fb-9d2b-c7a29fe41a8b",
+      "fr-62861d8e-1a44-46f8-b17a-28ad386c4257"
+    ]
+  }
+}
