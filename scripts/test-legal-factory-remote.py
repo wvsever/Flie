@@ -6639,6 +6639,23 @@ class IssueAdmissionTests(unittest.TestCase):
         self.assertTrue(self.admit().startswith("DEFERRED:"))
         self.assertEqual(self.label_writes, [])
 
+    def test_corrected_receipt_preserves_existing_admission_and_withdrawal(self):
+        old = copy.deepcopy(self.row)
+        self.row.update(previousHeadSha=old["headSha"], headSha="c" * 40)
+        self.pr["head"]["sha"] = self.row["headSha"]
+        data = self.data()
+        data["issueReceipts"]["prior"] = {"digest": "b" * 64, "result": {"claim": old}}
+        self.pr_events = [{"event": "labeled", "label": {"name": "queue:ready"}}]
+        self.pr["labels"] = [{"name": "queue:ready"}]
+        self.assertEqual(self.admit(data), "ALREADY_QUEUED")
+        self.assertEqual(self.admission.attempt(old, lambda: data, self.get, self.add,
+                                               self.repo, report=self.reports.append),
+                         "RECEIPT_NOT_CURRENT")
+        self.pr["labels"] = []
+        self.pr_events.append({"event": "unlabeled", "label": {"name": "queue:ready"}})
+        self.assertEqual(self.admit(data), "PREVIOUS_QUEUE_ACTIVITY")
+        self.assertEqual(self.label_writes, [])
+
     def test_unknown_write_reconciles_without_duplicate(self):
         def ambiguous(number):
             self.add(number)
