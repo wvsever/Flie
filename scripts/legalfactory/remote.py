@@ -348,6 +348,7 @@ class Executor:
         self._snapshot_fn = snapshot
         self._snapshots = {}
         self._member_digests = {}
+        self._active_rejected_members = set()
         self._prepared_review_checks = None
         self._remediation_reports = improvement.RunReports()
         self._staged_cache = {}
@@ -573,7 +574,20 @@ class Executor:
             if record["id"] != pid:
                 raise claims.LedgerError(f"misnamed proposition file for {pid}; cannot bind its digest")
             self._member_digests[pid] = review.proposition_digest(record)
+            if ((record.get("review") or {}).get("decision") == "REJECTED"
+                    and (record.get("lifecycle") or {}).get("state", "ACTIVE") == "ACTIVE"):
+                self._active_rejected_members.add(pid)
         return {i: self._member_digests[i] for i in ids}
+
+    def active_rejected_members(self, ids):
+        """Read formal decisions on this pinned checkout, independently of semantic digests."""
+        ids = list(ids)
+        if self._snapshot_fn is not None or False in self._snapshots:
+            records = self.snapshot(False)["records"]
+            return sorted(i for i in ids if records.get(i, {}).get("status") == "REJECTED"
+                          and records[i]["lifecycle"] == "ACTIVE")
+        self.member_digests(ids)
+        return sorted(set(ids) & self._active_rejected_members)
 
     def member_base_commit(self):
         if self._snapshot_fn is not None or False in self._snapshots:
@@ -1557,6 +1571,12 @@ def op_claim(ex, request, given):
     if changed:
         raise Refusal("STALE", "PACKAGE_STALE", f"{len(changed)} member digest(s) changed since the package was built; "
                                                 f"rebuild the queue", {"changed": changed})
+    if p["role"] == "IMPROVER" and not package.get("scope", "").startswith("remediation:"):
+        rejected = ex.active_rejected_members(m["id"] for m in package["members"])
+        if rejected:
+            raise Refusal("CONFLICT", "REMEDIATION_CLAIM_REQUIRED",
+                          "active rejected records require a finding-bound remediation.plan package",
+                          {"propositionIds": rejected})
     if package.get("scope", "").startswith("adversarial:"):
         if p["role"] != "REVIEWER":
             raise invalid("adversarial packages require independent REVIEWER claims")
@@ -2659,6 +2679,15 @@ def op_submit_result(ex, request, given):
     if stale:
         raise Refusal("STALE", "DIGEST_CHANGED", f"{len(stale)} record(s) were read at a digest that is not current",
                       {"stale": stale})
+    # The formal decision is not part of the semantic digest. A legacy or
+    # previously valid ordinary claim cannot edit a record now formally rejected.
+    # Preserve the claim/history; the holder can release it or report blocked work.
+    if phase == "IMPROVEMENT" and not claim.get("findingTargets"):
+        rejected = ex.active_rejected_members(i["propositionId"] for i in result["items"])
+        if rejected:
+            raise Refusal("CONFLICT", "REMEDIATION_CLAIM_REQUIRED",
+                          "active rejected records require a finding-bound remediation claim",
+                          {"propositionIds": rejected})
     if result["protocolVersion"] != "1.0.0" or result.get("sourceSnapshot"):
         from . import quality
         passages = (ex.assessment_context(snap)[3] if p.get("assessments")
