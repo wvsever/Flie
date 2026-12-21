@@ -529,6 +529,70 @@ class PreparedPoolTest(Fixture):
         self.assertEqual(replay["result"]["preparedReview"], response["result"]["preparedReview"])
         self.assertEqual(len(self.runner().ledger_factory().load()["claims"]), 1)
 
+    def test_live_pool_claim_refreshes_context_after_main_changes(self):
+        old = self.runner()
+        prepared = self.refill(old)
+        self.assertEqual(prepared["status"], "OK", prepared["errors"])
+        allocated = self.ok(self.runner(), "claims.nextPrepared", {})["result"]
+        claim = allocated["claim"]
+        self.assertTrue(allocated["leaseUsable"])
+        # A non-application change invalidates reuse of the old preparation,
+        # but must not erase the existing fenced package membership.
+        (self.seed / "unrelated.md").write_text("new main\n")
+        git(self.seed, "add", "-A")
+        git(self.seed, "commit", "-m", "advance main")
+        git(self.seed, "push", "origin", "main")
+        fresh = self.runner()
+        self.assertFalse(remote.pool_compatible(fresh, old.head(), fresh.head()))
+        parameters = {"packageId": claim["packageId"], "fence": claim["fence"],
+                      "prepared": True, "includeChecks": True}
+        before = fresh.ledger_factory().load()
+        for selection in ({}, {"queueRequestId": allocated["preparedReview"]["requestId"]}):
+            with mock.patch.object(fresh, "find_package",
+                                   side_effect=AssertionError("ordinary queue lookup")):
+                response = self.ok(fresh, "bundle.review", parameters | selection)
+            self.assertEqual(response["result"]["members"], claim["members"])
+            self.assertEqual(response["result"]["preparation"]["baseCommit"], fresh.head())
+            self.assertEqual(response["result"]["preparation"]["packageId"], claim["packageId"])
+            self.assertTrue(any(f["path"].endswith("review-bundle.md") for f in response["files"]))
+        self.assertEqual(fresh.ledger_factory().load(), before)
+        wrong_queue = self.send(fresh, self.request("bundle.review", parameters | {
+            "queueRequestId": "fr-" + str(uuid.uuid4())}))
+        self.assertEqual(wrong_queue["errors"][0]["code"], "PREPARED_POOL_NOT_BOUND")
+        wrong_fence = self.send(fresh, self.request("bundle.review", parameters | {
+            "fence": claim["fence"] + 1}))
+        self.assertEqual(wrong_fence["errors"][0]["code"], "STALE_FENCE")
+        other_session = self.send(fresh, self.request("bundle.review", parameters, SESSION_B))
+        self.assertEqual(other_session["errors"][0]["code"], "NO_LIVE_CLAIM")
+        self.clock.advance(3601)
+        expired = self.send(fresh, self.request("bundle.review", parameters))
+        self.assertEqual(expired["errors"][0]["code"], "LEASE_EXPIRED")
+
+    def test_live_pool_claim_refresh_rejects_changed_member_digest(self):
+        old = self.runner()
+        prepared = self.refill(old)
+        self.assertEqual(prepared["status"], "OK", prepared["errors"])
+        allocated = self.ok(self.runner(), "claims.nextPrepared", {})["result"]
+        self.assertTrue(allocated["leaseUsable"])
+        claim = allocated["claim"]
+        member = claim["members"][0]
+        path = self.seed / queue.PROP_DIR / f"{member['id']}.json"
+        changed = json.loads(path.read_text())
+        changed["title"] += " changed"
+        write_json(path, changed)
+        git(self.seed, "add", "-A")
+        git(self.seed, "commit", "-m", "change claimed proposition")
+        git(self.seed, "push", "origin", "main")
+        fresh = self.runner()
+        response = self.send(fresh, self.request("bundle.review", {
+            "packageId": claim["packageId"], "fence": claim["fence"], "prepared": True}))
+        self.assertEqual(response["status"], "STALE")
+        self.assertEqual(response["errors"][0]["code"], "PACKAGE_STALE")
+        self.assertEqual(response["files"], [])
+        self.assertEqual(fresh.require_live_claim({"sessionId": SESSION_A},
+                                                 claim["packageId"], claim["fence"])["members"],
+                         claim["members"])
+
     def test_pool_is_pinned_to_current_main_and_cannot_be_filled_by_agent(self):
         ex = self.runner()
         forbidden = self.send(ex, self.request("queue.preparePool", {}, SESSION_A, baseCommit=ex.head()))
