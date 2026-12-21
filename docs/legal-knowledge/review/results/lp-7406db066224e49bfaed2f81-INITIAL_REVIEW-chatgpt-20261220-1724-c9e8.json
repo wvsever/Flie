@@ -1,0 +1,848 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-7406db066224e49bfaed2f81",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-20261220-1724-c9e8"
+  },
+  "baseCommit": "3526d2b00a6b17e81e0b5ac2b198c3df0c1aa064",
+  "startedAt": "2026-12-20T21:16:40Z",
+  "completedAt": "2026-12-20T22:10:40Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-environmental-enforcement-government-decree-2025-05-23",
+      "sourceSha256": "243711fd0d4249eca37cbc0b92cd8afdc6ceb13cf16da4cbf45776c67178a87b"
+    },
+    {
+      "sourceId": "flemish-enforcement-framework-decree-2023",
+      "sourceSha256": "75117e5f78e18cd79c1e0546c0ca3778b58eb4a9fffffed7dda73dff95a3cf8e"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+    }
+  ],
+  "assigned": [
+    "lk-1f5ade70-6d9e-46a5-a50e-dd95b3ecf9d5",
+    "lk-27ec93fb-9008-4aeb-9b90-730c892299f0",
+    "lk-32b7c52c-c59e-4f59-8800-471756cac39b",
+    "lk-534f0f60-a344-4248-a1ce-965bc1ec622c",
+    "lk-58110c8a-7e2a-4691-9e5c-4619a233c91c",
+    "lk-73f76e0c-e2f7-4865-bf49-bc99fbbb66fb",
+    "lk-7822fcd6-6d80-4f87-a320-30860391c93d",
+    "lk-9236a9be-0aee-4a11-bfcf-5517816ea5ce",
+    "lk-fe8a217b-4f6c-4e21-b7d9-08ac35e1f692",
+    "lk-ff94d783-341c-4a56-aed6-c931f6aac2b0"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1f5ade70-6d9e-46a5-a50e-dd95b3ecf9d5",
+      "inputSha256": "44256fa892e013225e4b29d09c09203c204c3b1fd24fedd05c9528a9e7867fe1",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "Special field wardens cannot be treated as generally appointed municipal/local supervisors; art. 6(5) restricts appointing authority, territory, remit and eligibility.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Framework art. 8(4) requires oath, defined appointment scope, reasonable necessity, neutrality and proportionality. Article 6(3) also allows restriction to supervisors without judicial police status.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Separate appointment/definition, remit limitation and class 1 powers/derogation into distinct predicates.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The archived consolidated decree includes multiple versions; authentic current cross-reference and amendment verification remains open.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "missingSource": "Authentic current DABM and classification list; appointment decisions, field warden conditions, art. 15/18 powers and complete amendment history."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7cbe20897bfbece1a8e09a80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-548a34ad5d3120a2ee3a649a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cbfc212d3baa59eb8e754aae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1698f167eae7aac6f3de50cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32192f1329247c675410b099",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36cb6dd20526b411b2997663",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5697dd90daa248ab6ef390c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-125774abeb7cfdeca1bb28ee",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic current DABM and classification list; appointment decisions, field warden conditions, art. 15/18 powers and complete amendment history.",
+        "Advisory duplicate search returned zero pairs but skipped one bucket; exhaustive semantic uniqueness not established."
+      ],
+      "notes": "The eleven Flemish entities, four remit packages and class 1 limitation with sensory observation and necessary inspection/entry are supported. Article 6(5) specifically requires appointment of a special field warden by the head of ANB on proposal of the appointing party, prior agreement, restricted environmental management remit and territory, and continuing eligibility conditions. Framework art. 8(2) lists potential appointees, not all automatically authorised; art. 8(4) requires oath and appointment scope.",
+      "attestation": {
+        "propositionSha256": "44256fa892e013225e4b29d09c09203c204c3b1fd24fedd05c9528a9e7867fe1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-27ec93fb-9008-4aeb-9b90-730c892299f0",
+      "inputSha256": "2a77f5fec1b5fa709fb6c2716342d713a3943a7a9af31c1623a59c819e841341",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/1/text",
+          "explanation": "Article 9(2) also permits an accepted method when none exists and alternative performers where no recognised person exists; the hierarchy is not exhaustive.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Annex 2 art. 19 requires signed and dated report, with co-signature of the other supervisor or summoned witness. The recipient is the person against whom results may be used or their representative, not automatically the operator.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Separate measurement authority, operator calibration cost, report deadline and method selection.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current operative annex and authentic amendment chain not fully verified.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "missingSource": "Authentic annex version and subsequent amendments, parent art. 15(3), applicable technical standards and sector/municipal measurement rules."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-860fb2936e9bbed7f7bc840b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f887a08741e058994cab5f96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3ca0b3d3928636b26013834",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54e23e96ac45b8b2f670fc55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cac19e0f9dde2d1f02fc4dbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c958bd1e1682107331b47aa3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de6241b9042ddc585700e848",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec957f8218bf12426b6c4866",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d3d0b442baafc410ee58c78",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic annex version and subsequent amendments, parent art. 15(3), applicable technical standards and sector/municipal measurement rules.",
+        "Advisory duplicate search returned zero pairs but skipped one bucket; exhaustive semantic uniqueness not established."
+      ],
+      "notes": "Noise, vibration and light measurement, time/operating conditions, use of imposed operator equipment, calibration at operator expense after invitation and report within five working days are supported. Article 9(2) sets hierarchy and reasoned deviation b-e, additionally allows accepted method if no reference method exists and accredited laboratory or accepted person if no recognised performer exists. Report must be signed and dated with co-signature when applicable.",
+      "attestation": {
+        "propositionSha256": "2a77f5fec1b5fa709fb6c2716342d713a3943a7a9af31c1623a59c819e841341",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-32b7c52c-c59e-4f59-8800-471756cac39b",
+      "inputSha256": "9503f43cd9dbcc9b756cb0e0cfd1ed4678fab545b9bb63399959918a573fb14e",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Four distinct listed obligations involve different regulated actors and triggers; do not aggregate into one compliance test.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Art. 7.1.3 expressly preserves chapter exceptions; art. 7.3.1.2(2) excludes household-comparable waste collected by/on behalf of municipalities and requires separate totals per establishment as applicable.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "July 2026 annex metadata is not complete verification of current VLAREMA and enforcement amendments.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "missingSource": "Full current original VLAREMA articles, registration exemptions and self-carriage scope, selection and reporting conditions, DABM infringement framework and authentic annex version."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3f4ff264ea5735b07ab2361b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f3ee4ef34cf42ca67fcc971",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Full current original VLAREMA articles, registration exemptions and self-carriage scope, selection and reporting conditions, DABM infringement framework and authentic annex version.",
+        "Advisory duplicate search returned zero pairs but skipped one bucket; exhaustive semantic uniqueness not established."
+      ],
+      "notes": "Full prepared annex passages identify the listed noncompliance as infringement, including simple request data duties subject to chapter exceptions, selected waste producers' prior-year report and registered data changes. Targeted archive search identifies art. 6.1.2.4 as transporter and 6.1.3.4 as collector/dealer/broker, but the complete original articles were not independently read. Annex lists distinct duties and is not an exhaustive construction-waste sanction schedule.",
+      "attestation": {
+        "propositionSha256": "9503f43cd9dbcc9b756cb0e0cfd1ed4678fab545b9bb63399959918a573fb14e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-534f0f60-a344-4248-a1ce-965bc1ec622c",
+      "inputSha256": "83806f2fe4a19d531e16f7ce1e4537afc86b2d44443508bfd0a9983e2a7da42a",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Sealing applies to parts not analysed on site, not every sample part. Distinguish identical portions from packaging and sealing requirements.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/timing/0/text",
+          "explanation": "Art. 15 fallback report recipient, art. 16 prompt notice and art. 17 first-working-day laboratory dispatch (unless method differs) are material distinct process obligations.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Separate sampling power, holder assistance, sealing, counter-sample handover/retention, report and counter-analysis costs.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Annex 2 art. 10 lacks a dated heading in this archive; current authentic version and cross-reference chain remain unverified.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "missingSource": "Current authentic annex version, parent art. 15 powers, reference methods and full sector-specific conditions; consequences of conflicting analysis."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1d3d0b442baafc410ee58c78",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a48d70146be15a7b570940cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ee0f4fce9fa07dc93b99da2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a76738b88a463dcc94c341c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea13ec8377b75eb48ea50225",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f1096434b59c22782126fd0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7bb821597235b53bf7a8604f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-93531ce05d954ecdca8e11c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43804843b9d2660f1d93e816",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12b99dd91338f2149f5856d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec957f8218bf12426b6c4866",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-988e756e91fd3d5334b9e807",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e9e886c55c7b24a4d99201ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dfd63570157a069ab8ac1de5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Current authentic annex version, parent art. 15 powers, reference methods and full sector-specific conditions; consequences of conflicting analysis.",
+        "Advisory duplicate search returned zero pairs but skipped one bucket; exhaustive semantic uniqueness not established."
+      ],
+      "notes": "Two identical sample parts normally; single parts permitted for air, fertilisers and deceased animals. Article 13(1) sealing is expressly limited to parts not analysed on site. Article 15 has fallback recipient if person against whom evidence is invoked or representative is unknown. Article 16 ten working days starts following sampling day, with timely notice; article 17 dispatch to lab by first working day unless method provides otherwise. Counter-analysis at relevant person/operator cost by recognised laboratory.",
+      "attestation": {
+        "propositionSha256": "83806f2fe4a19d531e16f7ce1e4537afc86b2d44443508bfd0a9983e2a7da42a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-58110c8a-7e2a-4691-9e5c-4619a233c91c",
+      "inputSha256": "1eb20661831b48aaa32aeaa3f79a99917505b2556b50065c95edeb61d4ebefb0",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing/1/text",
+          "explanation": "90-day period is suspended from specified Flemish Restoration Council advice request until advice or expiry; extension requires timely notification within initial 90 days.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Admissibility requires identification, signature, mandate unless lawyer/trainee, subject/arguments, copy unless register and inventory as applicable; seven-day regularisation mechanism.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Separate offender appeal time bar and filing requirements from ministerial decision period, suspension and lapse.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Full current framework and applicable transitional rules remain unverified.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "missingSource": "Complete current framework arts. 52, 98, 102/2, timing/notification rules and transitional law; authentic amendment history."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c761ede7bd4616f2e73087bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14e01bf6b56e7d02f3cf6193",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11ce53f04c9226d4540ca20d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5086fa5552281050bb9fa48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-125774abeb7cfdeca1bb28ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-819b763c1ff82934c55f0c70",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d98b1883b38203f0524dcd2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Complete current framework arts. 52, 98, 102/2, timing/notification rules and transitional law; authentic amendment history.",
+        "Advisory duplicate search returned zero pairs but skipped one bucket; exhaustive semantic uniqueness not established."
+      ],
+      "notes": "20-day appeal period and exceptions to suspensive effect supported. Art. 14(1) requires identification, signature, mandate unless lawyer/trainee, reasons, decision copy except register, and applicable inventory; seven-day regularisation possible. Art. 14(5) extension notice must be sent within initial 90 days; 90-day period suspended during advice on spatial-planning public damage. Failure to decide or notify extension timely causes lapse. Distinguish appeal against final administrative decision.",
+      "attestation": {
+        "propositionSha256": "1eb20661831b48aaa32aeaa3f79a99917505b2556b50065c95edeb61d4ebefb0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-73f76e0c-e2f7-4865-bf49-bc99fbbb66fb",
+      "inputSha256": "104ceaf943caf435131a3d3b65bd71b1e487544eb8d5d58937877bbda8e9183e",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Article 96 expressly requires plausible violation and harm, plausible mitigation, prior-request overview, and consistency with judicial/administrative decisions; direct harm exception for qualifying authorities/legal persons.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions/0/text",
+          "explanation": "Mixed environmental and planning breaches must be identified, with joint decision; wrong authority forwards request and qualifying regional priority may be referred. Signature by counsel requires mandate unless lawyer/trainee.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Requester filing/admissibility duties are separate from authority routing, decision notification and repeat-request restriction.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current standing, authority and transitional cross-references are not fully established.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "missingSource": "Current DABM art. 16.1.3, statutory environmental action standing requirements, current framework amendment and transitional chain."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1ecc46eabb83423188ee081a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b4639623f3c5c5728cfb6ed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce6793b8698d91cad06208b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a04b348dab61a45307585196",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Current DABM art. 16.1.3, statutory environmental action standing requirements, current framework amendment and transitional chain.",
+        "Advisory duplicate search returned zero pairs but skipped one bucket; exhaustive semantic uniqueness not established."
+      ],
+      "notes": "Secure dispatch, designated authorities, 60-day notification and no duplicate pending request supported. Article 13(1) also directs forwarding by incompetent recipients, permits regional referral of qualifying spatial priorities and requires combined violation notice plus joint authority decision. Parent art. 96 requires plausible violation and harm, plausible ending/limiting harm, prior request list, and consistency with prior judicial/administrative decisions; qualifying authority or legal person need not show direct harm. Signature by counsel requires mandate unless lawyer/trainee.",
+      "attestation": {
+        "propositionSha256": "104ceaf943caf435131a3d3b65bd71b1e487544eb8d5d58937877bbda8e9183e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-7822fcd6-6d80-4f87-a320-30860391c93d",
+      "inputSha256": "400f28c55d765052463dab8a3e25dce38310434549f428af1ecaf12e728018f8",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/timing/0/text",
+          "explanation": "Free transfer or destruction is authorised if sale is not possible; disposal is not an unqualified choice among three options.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Art. 17(3) requires reasonable efforts to identify the right holder and notify them timely of intended transfer or destruction; limitation alone does not model this duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Separate custody report, cost-based withholding, sale/disposal authority and notice/time constraints.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current parent authority and temporal provisions remain incompletely verified.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "missingSource": "Complete current Framework art. 71(1)-(2), DABM and planning restoration authority cross-references, authentic amendment and transition chain."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-50262597b9939577d1552427",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1cda132b27b724c7d918d11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-76aea3365bdd8ad7183fccf9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Complete current Framework art. 71(1)-(2), DABM and planning restoration authority cross-references, authentic amendment and transition chain.",
+        "Advisory duplicate search returned zero pairs but skipped one bucket; exhaustive semantic uniqueness not established."
+      ],
+      "notes": "Custody report and return/cost rules supported; where no right holder is a liable offender or specified rights holder, only storage costs. Ninety-day period runs from removal, early disposal if disproportionate costs. Transfer without payment/destruction is conditional on sale not possible; reasonable efforts to identify and notify right holder timely before intended transfer or destruction. Fourteen-day minimum after copy except dangerous or perishable substances.",
+      "attestation": {
+        "propositionSha256": "400f28c55d765052463dab8a3e25dce38310434549f428af1ecaf12e728018f8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-9236a9be-0aee-4a11-bfcf-5517816ea5ce",
+      "inputSha256": "cb37965a1a19d99f260a31716eafe82aa7b05d79e21ee018e380f1b77e0328a4",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Commencement of several instruments and repeal of three separate decrees are independent temporal predicates.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Verify authentic publication, amendment and transitional effects, particularly pre-1 April 2026 facts; no retrospective repeal inference.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "missingSource": "Authentic Gazette publication and commencement record, complete 26 April 2024 implementing decree and transitional framework, later corrections and amendments."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4c9897f575ba170c8670cff4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12346bfad00a80e84e5d5947",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Gazette publication and commencement record, complete 26 April 2024 implementing decree and transitional framework, later corrections and amendments.",
+        "Advisory duplicate search returned zero pairs but skipped one bucket; exhaustive semantic uniqueness not established."
+      ],
+      "notes": "Article 25 fixes 1 April 2026 for listed provisions and decree except art. 18 day after publication (archived heading 29 July 2025). Art. 20 expressly repeals six instruments, including the three cited. Proposition is a partial summary rather than exhaustive repeal list. Historic facts may have transitional regimes; no blanket retrospective replacement.",
+      "attestation": {
+        "propositionSha256": "cb37965a1a19d99f260a31716eafe82aa7b05d79e21ee018e380f1b77e0328a4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-fe8a217b-4f6c-4e21-b7d9-08ac35e1f692",
+      "inputSha256": "d773cbb1b0d085f36f9e339f44c3b1a8a49566cdd85909d94d7b4ed77f0fe3cb",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "Tie applicant to art. 6.4.2(1)-(2) qualifying installation, access point, meter and former compensation rather than generic energy subsidy.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Verify historical effective interval and any later amendment, extension or reopening; do not present as a current entitlement.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "missingSource": "Authentic historical amendment/commencement history and any successor, extension or transitional reopening; parent Energy Decree and judgment."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0594c8c73e1e78cbcd78d7f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-399cfd02e9f07ed9acdaea90",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-867211b9b699b7721d8e0776",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c984186de090aaf02f135bdb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic historical amendment/commencement history and any successor, extension or transitional reopening; parent Energy Decree and judgment.",
+        "Advisory duplicate search returned zero pairs but skipped one bucket; exhaustive semantic uniqueness not established."
+      ],
+      "notes": "Archived article 6.4.2(3) requires online application before 1 January 2023 on pain of inadmissibility. Section 1 ties compensation to repeated distribution tariff charge after annulment of compensation regime and installations <=10 kVA. Section 2 requires specified access point, commissioning dates, injection, former compensation and qualifying meter; section 3 lists minimum documents and section 4 additional data. The historical deadline itself is supported; not an open 2026 application.",
+      "attestation": {
+        "propositionSha256": "d773cbb1b0d085f36f9e339f44c3b1a8a49566cdd85909d94d7b4ed77f0fe3cb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-ff94d783-341c-4a56-aed6-c931f6aac2b0",
+      "inputSha256": "31a42b778aa3dfb3d13882d5ac7e01549a748d6c7931ceb025fc91268385c0f4",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "Explicitly include same access point and gross electricity consumption strictly greater than 1 GWh per calendar year from 2021; only request for data necessary for monitoring chapter obligations.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current applicability and later amendments need authoritative confirmation; separate article 6.7.7 public-building threshold.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "missingSource": "Current authentic versions and amendment chain, chapter 6.7 definitions and monitoring scope, project access-point consumption/ownership data."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3e8c750b8a27bbf7adc7bf86",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50e8d67d7e72e0df5501297c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Current authentic versions and amendment chain, chapter 6.7 definitions and monitoring scope, project access-point consumption/ownership data.",
+        "Advisory duplicate search returned zero pairs but skipped one bucket; exhaustive semantic uniqueness not established."
+      ],
+      "notes": "Article 6.7.2 requires requested data within 60 days after day of receipt for owners, emphyteutic lessees, superficies holders or electricity customers of buildings on same access point with gross consumption >1 GWh per calendar year from 2021. Article 6.7.7 is separate public-organisation rule (>250 MWh from 2021; at least 100 MWh from 2026). Do not apply public threshold to general art. 6.7.2. Search returned no successor for art. 6.7.2 in this archive; not proof of current force.",
+      "attestation": {
+        "propositionSha256": "31a42b778aa3dfb3d13882d5ac7e01549a748d6c7931ceb025fc91268385c0f4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 3526d2b00a6b17e81e0b5ac2b198c3df0c1aa064",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 12
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 3526d2b00a6b17e81e0b5ac2b198c3df0c1aa064",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.9
+    }
+  ],
+  "notes": "Independent bounded review of ten P2 records using exact original prepared bundle, material original passages and fresh evidence validation. Eight records carry prior-review exposure; no blind attestation made. Source searches identify further cross-references but complete original VLAREMA and temporal sources remain unread. No legal approval or remediation asserted."
+}

@@ -1,0 +1,608 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-56d3a282bf202e3d0b56e948",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "gpt62-lr7c-20261220-1723"
+  },
+  "baseCommit": "90a437f1b5931cc7f8c0f91bcde2f1ad0fabc407",
+  "startedAt": "2026-12-21T07:27:35Z",
+  "completedAt": "2026-12-21T07:44:59Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "dimona-royal-decree-2002",
+      "sourceSha256": "7b950dff82590704bae073bbfae4770631a6301f09cb1d09d88a36f169acee32"
+    },
+    {
+      "sourceId": "constructiv-statutes-cao-2016",
+      "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550"
+    },
+    {
+      "sourceId": "joint-subcommittees-royal-decree-1985-03-13",
+      "sourceSha256": "49e9e34c1cb87be19d4053b673a01cad7703de2b5b7902f694c2afd755442bfa"
+    },
+    {
+      "sourceId": "annual-holidays-laws-1971",
+      "sourceSha256": "16d8c6ac45f740b82f15429242d5fd4d09de9db794723da6edd24301e2b3ecd8"
+    }
+  ],
+  "assigned": [
+    "lk-1533ed81-cab7-43d6-82eb-049ba1443ba9",
+    "lk-2f15a43f-0660-4662-bfea-4ee397ed377e",
+    "lk-31d17ac8-f21a-472d-bb0b-6c8bdc745701",
+    "lk-36f92498-94d3-444c-9f92-1e626db6be3a",
+    "lk-6f01be40-3fd2-43b2-96db-1c0e479338fe",
+    "lk-aba498d3-c549-4a5c-9fc8-56987418936c",
+    "lk-cdcd3e17-fdfd-4558-aa35-e09a8505863f",
+    "lk-e5aed98e-4f96-49e4-9354-4e46b978a8b4",
+    "lk-e9f947f6-be8b-4ffa-862c-ca024bb3f6f8",
+    "lk-efebddf2-3795-4da6-b062-6448ca7171e1"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1533ed81-cab7-43d6-82eb-049ba1443ba9",
+      "inputSha256": "7c76acae8c04c0a1708c108ac5aa26a0723423a25c690f01e07452e70851655c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Article 5bis §1 defines occasional workers by the cited social security provisions; §2 requires start and end data in the specified sectors. §3 specifically concerns Article 31ter workers and temporary-work employers whose user belongs to the hotel sector, and requires that user's enterprise number and joint committee. Those actor/user conditions and identifiers are omitted. Day block six hours or more is supported; §4 requires a decree deliberated in the Council of Ministers, rather than unrestricted discretion.",
+          "proposedCorrection": "Separate §§2 and 3 and explicitly bind occasional-worker definitions, hotel-user condition, user identifiers, six-hour day-block and Council of Ministers delegation. Do not apply ordinary PC124 hours by analogy.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9da2fa795c9dced0061bb348",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-05e73db9aed7743d13a7601d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64104650f21c35c487e74712",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Current authentic Dimona royal decree and amendment chain after 31 March 2022; current RSZ instructions and declaration contract where applicable.",
+        "Social security Act Article 2/4 and RD 28 November 1969 Articles 8bis and 31ter; current eligible sectors."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "7c76acae8c04c0a1708c108ac5aa26a0723423a25c690f01e07452e70851655c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Prepared pool material reused; all assigned records and bundle passages examined. Selected shared context read, not full omitted context or authentic visual layout. No prior review conclusions consulted deliberately; verified blindness is not asserted. Article 5bis §1 defines occasional workers by the cited social security provisions; §2 requires start and end data in the specified sectors. §3 specifically concerns Article 31ter workers and temporary-work employers whose user belongs to the hotel sector, and requires that user's enterprise number and joint committee. Those actor/user conditions and identifiers are omitted. Day block six hours or more is supported; §4 requires a decree deliberated in the Council of Ministers, rather than unrestricted discretion."
+    },
+    {
+      "propositionId": "lk-2f15a43f-0660-4662-bfea-4ee397ed377e",
+      "inputSha256": "2c1815f1953ad79d3bdc0099d96bdcd76e9eca99ebc5690f7b9ce713092dd08e",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Annex 1 Article 1 indeed lists agreement 95393/CO/124 on application procedures and 95394/CO/124 on training premium with the 12 June 2014 amendment 123031/CO/124. The record is a historical reference, not a live training entitlement. Complete redirection under the parent agreement and legal status of the 2009–2013 schemes after the 2016 integration and subsequent statutes are not independently established.",
+          "proposedCorrection": "Retain as a bounded historical list with correct annex item numbers and distinct agreement identifiers; verify redirection and later binding/amendment chain, without inferring present training benefits.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4f97826d90cc980fe9736584",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf3a333f478ab3e670d1f455",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7fce8fa962995d157d515b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de0686ceaa621cda1c48d079",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic 2016 CAO layout and full applicability/extension chain, including Constructiv statutes CAO of 19 March 2026 and any subsequent amendments; generally binding decree or other applicable binding basis.",
+        "Full parent CAO redirection clause and status of the listed 2009 agreements and amendments."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "2c1815f1953ad79d3bdc0099d96bdcd76e9eca99ebc5690f7b9ce713092dd08e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Prepared pool material reused; all assigned records and bundle passages examined. Selected shared context read, not full omitted context or authentic visual layout. No prior review conclusions consulted deliberately; verified blindness is not asserted. Annex 1 Article 1 indeed lists agreement 95393/CO/124 on application procedures and 95394/CO/124 on training premium with the 12 June 2014 amendment 123031/CO/124. The record is a historical reference, not a live training entitlement. Complete redirection under the parent agreement and legal status of the 2009–2013 schemes after the 2016 integration and subsequent statutes are not independently established."
+    },
+    {
+      "propositionId": "lk-31d17ac8-f21a-472d-bb0b-6c8bdc745701",
+      "inputSha256": "b6460d05841ba632a074df75e8cff035a6b592e4a1f9445977e5439b835819fd",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Article 9septies §§1–2 and 2007 amendment footnote support the two past deadlines and ONSS actor, with recipients both ministers and National Labour Council. The report also identifies anomalous flows and possible employer-worker arrangements. No recurring employer reporting obligation follows. The archived deadline dates have passed; full historical legal interval and authentic amendment chain are not established.",
+          "proposedCorrection": "Maintain the two historical reporting events and report scope as institutional context; verify historical source versions and do not turn either into an employer reminder.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-36cadf589131f2f9fab1d2ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-416033577be867e70ff52c00",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df488782640fee1bf1dbb84f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Current authentic Dimona royal decree and amendment chain after 31 March 2022; current RSZ instructions and declaration contract where applicable.",
+        "Authentic 30 April 2007 amendment and historical effective interval."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "b6460d05841ba632a074df75e8cff035a6b592e4a1f9445977e5439b835819fd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Prepared pool material reused; all assigned records and bundle passages examined. Selected shared context read, not full omitted context or authentic visual layout. No prior review conclusions consulted deliberately; verified blindness is not asserted. Article 9septies §§1–2 and 2007 amendment footnote support the two past deadlines and ONSS actor, with recipients both ministers and National Labour Council. The report also identifies anomalous flows and possible employer-worker arrangements. No recurring employer reporting obligation follows. The archived deadline dates have passed; full historical legal interval and authentic amendment chain are not established."
+    },
+    {
+      "propositionId": "lk-36f92498-94d3-444c-9f92-1e626db6be3a",
+      "inputSha256": "587990fca1cb71d29499851fcdb69390ef474240cf00e5effc8bacd94117bd5d",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Article 41 bilingual extract supports appointment and powers of liquidators and destination of assets after debts, close to the fund's purposes. These are acts of the joint committee on voluntary dissolution, not duties of construction employers. No dissolution event is asserted. Current operation of the clause and binding authority are not established by the deposited 2016 text alone.",
+          "proposedCorrection": "Keep as narrowly bounded institutional reference and verify current statutes and governing dissolution law.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fca9f44f3a344438a892b3de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c0921929a886304fea38237",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic 2016 CAO layout and full applicability/extension chain, including Constructiv statutes CAO of 19 March 2026 and any subsequent amendments; generally binding decree or other applicable binding basis.",
+        "Applicable subsistence-fund dissolution legislation."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "587990fca1cb71d29499851fcdb69390ef474240cf00e5effc8bacd94117bd5d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Prepared pool material reused; all assigned records and bundle passages examined. Selected shared context read, not full omitted context or authentic visual layout. No prior review conclusions consulted deliberately; verified blindness is not asserted. Article 41 bilingual extract supports appointment and powers of liquidators and destination of assets after debts, close to the fund's purposes. These are acts of the joint committee on voluntary dissolution, not duties of construction employers. No dissolution event is asserted. Current operation of the clause and binding authority are not established by the deposited 2016 text alone."
+    },
+    {
+      "propositionId": "lk-6f01be40-3fd2-43b2-96db-1c0e479338fe",
+      "inputSha256": "7239b705640475c56776769c6315a72ebd00e588915fcf0e9a037d5c08fd80fc",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Article 19 §§1–4 contains separate board accountability, six-month annual report, general policy and internal regulation duties; Article 20 §5 is a distinct board-meeting proxy rule, not a condition of the reporting deadline. Article 20 §6 unanimity governs approval; §§19(5–6) allow delegation/special powers. The passage index labels part of Article 19 as Article 18, so use visible bilingual headings rather than index alone.",
+          "proposedCorrection": "Split annual reporting, board powers, internal regulation approval and proxy into separately bounded propositions; correct article locator, preserve reserved powers and unanimity. Keep governance outside employer task generation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2999446db74927468ba49ef2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a62d7939690b0942b74c087a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bc241575d9fb22fe64f77c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0840674d6d8bc128d2805534",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8cfaf4d326b64a8ab2249be1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ae7f7f5f33cf77491354c470",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f35ca299bec949dfb44e811c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-516f81b37479cb85a29547f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4e760f84d31eee6fec111c8f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8712b4af1e41b5d595271098",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic 2016 CAO layout and full applicability/extension chain, including Constructiv statutes CAO of 19 March 2026 and any subsequent amendments; generally binding decree or other applicable binding basis.",
+        "Accurate article-level extraction and current board governance provisions."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "7239b705640475c56776769c6315a72ebd00e588915fcf0e9a037d5c08fd80fc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Prepared pool material reused; all assigned records and bundle passages examined. Selected shared context read, not full omitted context or authentic visual layout. No prior review conclusions consulted deliberately; verified blindness is not asserted. Article 19 §§1–4 contains separate board accountability, six-month annual report, general policy and internal regulation duties; Article 20 §5 is a distinct board-meeting proxy rule, not a condition of the reporting deadline. Article 20 §6 unanimity governs approval; §§19(5–6) allow delegation/special powers. The passage index labels part of Article 19 as Article 18, so use visible bilingual headings rather than index alone."
+    },
+    {
+      "propositionId": "lk-aba498d3-c549-4a5c-9fc8-56987418936c",
+      "inputSha256": "8c2cf63d7a2011001206c17bdcd14e80da1af8589d1874d863d463432a179a9d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Article 11 and Article 4 §3(3) refer to legal provisions on holiday-pay financing, not a standalone entitlement. Prepared context for the coordinated 28 June 1971 laws Article 65 §2 states that the King may decide on nonapplication of the 10.27% contribution for employers liable to the construction fund when the fund contribution covers specified holiday pay; the fund then pays the competent institution the amount actually collected. This is a conditional statutory mechanism, not proof it is currently implemented. The source description should distinguish coordinated laws from an independently established implementing decree.",
+          "proposedCorrection": "Bind Article 65 §2 as context, distinguish the fund payment from employer/worker benefit and verify the actual implementing decision and current rate before any payroll rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4fe161cb23f125011cd3ef8b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b748051207962f862a5d7edf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e570f880d89cfb7acc5468ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7ef5072fb66553f3f0b209e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07bbb4237d6e59c0e094eba1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-316692654d636892dbb41bb8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-236b7dc551bd03967a8ef356",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic 2016 CAO layout and full applicability/extension chain, including Constructiv statutes CAO of 19 March 2026 and any subsequent amendments; generally binding decree or other applicable binding basis.",
+        "Applicable royal decision implementing Article 65 §2 and current statutory contribution/holiday-pay arrangements."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "8c2cf63d7a2011001206c17bdcd14e80da1af8589d1874d863d463432a179a9d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Prepared pool material reused; all assigned records and bundle passages examined. Selected shared context read, not full omitted context or authentic visual layout. No prior review conclusions consulted deliberately; verified blindness is not asserted. Article 11 and Article 4 §3(3) refer to legal provisions on holiday-pay financing, not a standalone entitlement. Prepared context for the coordinated 28 June 1971 laws Article 65 §2 states that the King may decide on nonapplication of the 10.27% contribution for employers liable to the construction fund when the fund contribution covers specified holiday pay; the fund then pays the competent institution the amount actually collected. This is a conditional statutory mechanism, not proof it is currently implemented. The source description should distinguish coordinated laws from an independently established implementing decree."
+    },
+    {
+      "propositionId": "lk-cdcd3e17-fdfd-4558-aa35-e09a8505863f",
+      "inputSha256": "b95dc64e8ef47b5f3a2b45b42b7a83b8d5c189f2628e784e852590ac32c41fc5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Article 9quinquies explicitly enumerates Article 5bis §2(2), §3 first paragraph (1), Article 6(6)(2) and Article 7/1 second paragraph. The broad phrase 'under an hour-based Dimona' can wrongly encompass other hourly declarations. The prepared Article 7/1 context identifies orally concluded fixed-duration flexi-job contracts for daily times, and Article 9ter separately covers earlier endings. Eight hours from initially declared end and 08:00 next calendar day for ends between 20 and 24 hours are supported in the archive.",
+          "proposedCorrection": "Restrict exact declaration types and triggering event, preserve original end time as anchor, distinguish early-ending correction and cancellation, and verify current instructions and legal scope before employer automation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-23ee406f7dfdf156c4475a1a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3279475c267de8638d7e6b0b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36cadf589131f2f9fab1d2ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb209e0e3006eae1a6e01b1e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8efb5544403bf2965410e7ab",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Current authentic Dimona royal decree and amendment chain after 31 March 2022; current RSZ instructions and declaration contract where applicable.",
+        "Current scope of flexi-jobs, occasional work and temporary work; boundary-time interpretation."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "b95dc64e8ef47b5f3a2b45b42b7a83b8d5c189f2628e784e852590ac32c41fc5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Prepared pool material reused; all assigned records and bundle passages examined. Selected shared context read, not full omitted context or authentic visual layout. No prior review conclusions consulted deliberately; verified blindness is not asserted. Article 9quinquies explicitly enumerates Article 5bis §2(2), §3 first paragraph (1), Article 6(6)(2) and Article 7/1 second paragraph. The broad phrase 'under an hour-based Dimona' can wrongly encompass other hourly declarations. The prepared Article 7/1 context identifies orally concluded fixed-duration flexi-job contracts for daily times, and Article 9ter separately covers earlier endings. Eight hours from initially declared end and 08:00 next calendar day for ends between 20 and 24 hours are supported in the archive."
+    },
+    {
+      "propositionId": "lk-e5aed98e-4f96-49e4-9354-4e46b978a8b4",
+      "inputSha256": "6949911e062ee6327893ea2fa12a0ac69e50acda82fb79a62441567d88dfd266",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Article 3 of the 1985 decree says agreements concluded in Article 1 subcommittees do not require parent committee approval. It does not settle whether or when the agreements bind a particular employer. Article 1 context includes electricians installation/distribution and exclusions including PC124; its full scope and later amendments were not established. The adjacent Article 2 includes an anomalous publisher commencement date, underscoring need for authentic sources.",
+          "proposedCorrection": "Preserve as a bounded institutional rule and verify current subcommittee creation/scope and binding provisions under the 1968 CAO Act; no automated committee assignment.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6ed01121a9eb340ab3b83468",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-246b381e39651e662f3c8490",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e291e932b6dd5fbb5179260",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic 1985 decree and full amendment/commencement chain after 2012; complete Article 1 and Act of 5 December 1968 Articles 26 and 32."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "6949911e062ee6327893ea2fa12a0ac69e50acda82fb79a62441567d88dfd266",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Prepared pool material reused; all assigned records and bundle passages examined. Selected shared context read, not full omitted context or authentic visual layout. No prior review conclusions consulted deliberately; verified blindness is not asserted. Article 3 of the 1985 decree says agreements concluded in Article 1 subcommittees do not require parent committee approval. It does not settle whether or when the agreements bind a particular employer. Article 1 context includes electricians installation/distribution and exclusions including PC124; its full scope and later amendments were not established. The adjacent Article 2 includes an anomalous publisher commencement date, underscoring need for authentic sources."
+    },
+    {
+      "propositionId": "lk-e9f947f6-be8b-4ffa-862c-ca024bb3f6f8",
+      "inputSha256": "adc76c8070bfd511533c7058fe71cb3541019ccf07c437151b6bd4f8918065a6",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Article 10 applies to institutions referred to in Articles 7 §1, 8 and 9, not exclusively payment bodies. Article 7 §1 permits the joint committee to entrust all or part of administrative organization of Article 4 §§1–2 missions to expressly designated institutions; Articles 8 and 9 specify recognized unemployment and signatory-created payment bodies. Title narrows the statutory actor to benefit-paying bodies despite broader action text. Liability for sums advanced and accountability for use are distinct from employer contribution duties.",
+          "proposedCorrection": "Align title and actor with all expressly designated Article 7 §1, 8 and 9 institutions; retain payment examples as examples and verify designation/current applicability.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-562b5fb13e36a170cb07beaa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fe161cb23f125011cd3ef8b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b748051207962f862a5d7edf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e396c3d1bcd76f7754f055d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eaf5f49bd1f56fee7c7cc262",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3feef190a339c9627bbaf205",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c46a72c1524296c596166c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a099c09077e60a8f8d49db6b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic 2016 CAO layout and full applicability/extension chain, including Constructiv statutes CAO of 19 March 2026 and any subsequent amendments; generally binding decree or other applicable binding basis.",
+        "Current designating agreements and full Article 9 mandate conditions."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "adc76c8070bfd511533c7058fe71cb3541019ccf07c437151b6bd4f8918065a6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Prepared pool material reused; all assigned records and bundle passages examined. Selected shared context read, not full omitted context or authentic visual layout. No prior review conclusions consulted deliberately; verified blindness is not asserted. Article 10 applies to institutions referred to in Articles 7 §1, 8 and 9, not exclusively payment bodies. Article 7 §1 permits the joint committee to entrust all or part of administrative organization of Article 4 §§1–2 missions to expressly designated institutions; Articles 8 and 9 specify recognized unemployment and signatory-created payment bodies. Title narrows the statutory actor to benefit-paying bodies despite broader action text. Liability for sums advanced and accountability for use are distinct from employer contribution duties."
+    },
+    {
+      "propositionId": "lk-efebddf2-3795-4da6-b062-6448ca7171e1",
+      "inputSha256": "80a67ad1da6fedeebbbb828d61b7332a3cadc9f5b2909be592bd792324f89bcb",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Article 18 §7 explicitly provides the exceptional initial 3-year-3-month designation at entry into force, derogating from ordinary §§3,5,6 three-year rules. Article 18 §1 independently sets fourteen directors. The initial designation is historical, not an ordinary recurring appointment term; the exact parent agreement entry-into-force clause and later succession/renewal chain have not been independently established from complete primary evidence.",
+          "proposedCorrection": "Bind the parent CAO entry clause and one-off historical appointment interval; separate ordinary terms/board composition and avoid generating current governance or employer deadlines.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2604ffbd347a3f34a0b33579",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2999446db74927468ba49ef2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a62d7939690b0942b74c087a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9fae18837c3cb3a03d24bbc8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ea974cb5eb3b2662720c497",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c380c12b5a573c4d7dd541d1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic 2016 CAO layout and full applicability/extension chain, including Constructiv statutes CAO of 19 March 2026 and any subsequent amendments; generally binding decree or other applicable binding basis.",
+        "Exact parent commencement clause and any later appointment transition provisions."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "80a67ad1da6fedeebbbb828d61b7332a3cadc9f5b2909be592bd792324f89bcb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Prepared pool material reused; all assigned records and bundle passages examined. Selected shared context read, not full omitted context or authentic visual layout. No prior review conclusions consulted deliberately; verified blindness is not asserted. Article 18 §7 explicitly provides the exceptional initial 3-year-3-month designation at entry into force, derogating from ordinary §§3,5,6 three-year rules. Article 18 §1 independently sets fourteen directors. The initial designation is historical, not an ordinary recurring appointment term; the exact parent agreement entry-into-force clause and later succession/renewal chain have not been independently established from complete primary evidence."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 90a437f1b5931cc7f8c0f91bcde2f1ad0fabc407",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 10.5
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 90a437f1b5931cc7f8c0f91bcde2f1ad0fabc407",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.4
+    }
+  ],
+  "notes": "Independent LR7-C review reusing immutable prepared pool receipt. Legal approval withheld: complete contextual/temporal verification, original visual layout and corpus uniqueness remain unestablished. Distinguish operative employer requirements from historical and institutional references."
+}
