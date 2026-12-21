@@ -235,6 +235,88 @@ class ContextTelemetryTests(unittest.TestCase):
         self.assertIn("CONTEXT_INCOMPLETE", diag["states"])
 
 
+class DefectIntakeTests(unittest.TestCase):
+    class API:
+        def __init__(self):
+            self.issues = []
+            self.comments = {}
+            self.writes = []
+            self.fail_inventory = False
+
+        def pages(self, path, query):
+            from legalfactory import defect_intake
+            if self.fail_inventory:
+                raise defect_intake.IntakeError("ISSUE_INVENTORY_LIMIT")
+            yield from self.issues if path == "/issues" else self.comments.get(path, [])
+
+        def call(self, path, payload):
+            self.writes.append((path, payload))
+            if path == "/issues":
+                row = dict(payload, number=123, state="open")
+                self.issues.append(row)
+                return row
+            self.comments.setdefault(path, []).append(payload)
+            return payload
+
+    def setUp(self):
+        from legalfactory import defect_intake
+        self.intake = defect_intake
+        self.api = self.API()
+        self.params = {"component": "bundle.review", "defectKey": "target-article-omitted",
+                       "title": "Target article omitted from review context",
+                       "expected": "Assigned article present", "actual": "Assigned article missing",
+                       "reproduction": "Request prepared bundle", "impact": "Review delayed"}
+        self.evidence = [{"requestId": "fr-1", "operation": "bundle.review",
+                          "status": "OK", "executorCommit": "a" * 40}]
+
+    def test_create_deduplicate_and_append_distinct_observation(self):
+        created = self.intake.intake(self.api, self.params, self.evidence)
+        self.assertEqual(created["outcome"], "CREATED")
+        self.assertEqual(created["issue"]["number"], 123)
+        self.assertEqual(len(self.api.writes), 1)
+        self.assertEqual(self.intake.intake(self.api, self.params, self.evidence)["outcome"], "ALREADY_REPORTED")
+        self.api.issues[0]["state"] = "closed"
+        next_evidence = [dict(self.evidence[0], requestId="fr-2")]
+        result = self.intake.intake(self.api, self.params, next_evidence)
+        self.assertEqual(result["outcome"], "EVIDENCE_ADDED")
+        self.assertEqual(result["issue"]["state"], "closed")
+        self.assertEqual(self.intake.intake(self.api, self.params, next_evidence)["outcome"], "ALREADY_REPORTED")
+        self.assertEqual(len(self.api.writes), 2)
+        self.assertFalse(result["legalApproval"])
+
+    def test_possible_duplicates_require_explicit_resolution_and_ignore_pull_requests(self):
+        self.api.issues = [{"number": 7, "title": self.params["title"], "state": "open", "body": ""},
+                           {"number": 8, "title": self.params["title"], "state": "open", "pull_request": {}}]
+        found = self.intake.intake(self.api, dict(self.params, action="FIND"), self.evidence)
+        self.assertEqual(found["outcome"], "FOUND")
+        self.assertEqual([x["number"] for x in found["possibleMatches"]], [7])
+        self.assertEqual(self.intake.intake(self.api, self.params, self.evidence)["outcome"], "POSSIBLE_DUPLICATE")
+        self.assertFalse(self.api.writes)
+        result = self.intake.intake(self.api, dict(self.params, existingIssueNumber=7), self.evidence)
+        self.assertEqual(result["outcome"], "EVIDENCE_ADDED")
+        self.assertEqual(self.api.writes[0][0], "/issues/7/comments")
+        result = self.intake.intake(self.api, dict(self.params, distinctFrom=[7]), self.evidence)
+        self.assertEqual(result["outcome"], "CREATED")
+
+    def test_inventory_failure_and_exact_match_conflict_do_not_write(self):
+        self.api.fail_inventory = True
+        with self.assertRaises(self.intake.IntakeError):
+            self.intake.intake(self.api, self.params, self.evidence)
+        self.assertFalse(self.api.writes)
+        self.api.fail_inventory = False
+        self.intake.intake(self.api, self.params, self.evidence)
+        result = self.intake.intake(self.api, dict(self.params, existingIssueNumber=7), self.evidence)
+        self.assertEqual(result["outcome"], "EXACT_MATCH_REQUIRED")
+        self.assertEqual(len(self.api.writes), 1)
+
+    def test_untrusted_markup_is_neutralized(self):
+        safe = self.intake.safe_text("@everyone <!-- marker --> [link](x) `code`")
+        self.assertNotIn("@everyone", safe)
+        self.assertNotIn("<!--", safe)
+        self.assertNotIn("[link]", safe)
+        self.assertNotIn("`", safe)
+
+
 class Fixture(unittest.TestCase):
     def setUp(self):
         self.dir = tempfile.TemporaryDirectory()
@@ -3003,6 +3085,35 @@ class RequestValidationTest(Fixture):
         self.assertIn(".github/evil.yml", cli.branch_problem("HEAD", "origin/main"))
         self.assertEqual([p for _, p, _ in cli.requests_at("HEAD")],
                          [f"{remote.REQUEST_DIR}/{body['requestId']}.json"])
+
+    def test_defect_reporting_binds_own_request_at_pinned_commit_and_is_serialized(self):
+        ex = self.runner()
+        prior = self.request("bundle.review", {"propositionIds": [pid(1)]})
+        path = ex.root / remote.REQUEST_DIR / (prior["requestId"] + ".json")
+        write_json(path, prior)
+        git(ex.root, "add", "-A")
+        git(ex.root, "commit", "-m", "synthetic request evidence")
+        commit = ex.head()
+        report = self.request("defects.report", {
+            "component": "bundle.review", "defectKey": "target-context-omitted",
+            "title": "Target context omitted", "expected": "Target present", "actual": "Target missing",
+            "reproduction": "Prepare a bundle", "impact": "Review blocked",
+            "evidenceRequestIds": [prior["requestId"]]})
+        raw = json.dumps(report).encode()
+        self.assertEqual(remote.lane_of(raw), "serialized")
+        with mock.patch.dict(os.environ, {"GITHUB_ACTIONS": "true", "FACTORY_ISSUE_TOKEN": "synthetic"}), \
+                mock.patch.object(remote.defect_intake, "GitHub"), \
+                mock.patch.object(remote.defect_intake, "intake", return_value={"outcome": "CREATED"}) as intake:
+            response, _ = ex.process(raw, report["requestId"] + ".json", SESSION_A, commit)
+            self.assertEqual(response["status"], "OK", response["errors"])
+            self.assertEqual(intake.call_args.args[2][0]["status"], "RESPONSE_NOT_OBSERVED")
+            changed = dict(report, sessionId=SESSION_B)
+            bad, _ = ex.process(json.dumps(changed).encode(), report["requestId"] + ".json", SESSION_B, commit)
+            self.assertEqual(bad["status"], "INVALID")
+            self.assertEqual(intake.call_count, 1)
+            bad, _ = ex.process(raw, report["requestId"] + ".json", SESSION_A, "a" * 40)
+            self.assertEqual(bad["status"], "INVALID")
+            self.assertEqual(intake.call_count, 1)
 
     def test_documented_schema_matches_the_allowlist(self):
         schema = json.loads((HERE.parent / "docs/legal-knowledge/review/remote/request.schema.json").read_text())
