@@ -2808,6 +2808,15 @@ class PendingLaneRoutingTest(Fixture):
         self.assertFalse(remote.lightweight_read_only(b"not-json"))
         self.assertFalse(remote.lightweight_read_only(b"null"))
         self.assertFalse(remote.lightweight_read_only(json.dumps(heavy).encode()))
+        # Keep the optimized route explicitly read-only, including default
+        # report parameters; the capability is not execution authorization.
+        for parameters in ({}, {"hours": 168, "sampleLimit": 200}):
+            raw = json.dumps(self.request("executor.report", parameters)).encode()
+            self.assertTrue(remote.lightweight_read_only(raw))
+            self.assertEqual(remote.lane_of(raw), "read-only")
+            self.assertFalse(cli.source_only_read(raw))
+        self.assertFalse(remote.lightweight_read_only(
+            json.dumps({"operation": "executor.report", "padding": "x" * remote.MAX_REQUEST_BYTES}).encode()))
 
     def test_source_only_route_pins_tip_and_preserves_full_evidence_requirements(self):
         spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
