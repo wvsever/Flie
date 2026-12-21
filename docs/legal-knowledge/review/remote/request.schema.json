@@ -2497,6 +2497,10 @@
               "headSha": {
                 "type": "string",
                 "pattern": "^[0-9a-f]{40}$"
+              },
+              "resolution": {
+                "type": "string",
+                "enum": ["COMPLETE", "PARTIAL"]
               }
             },
             "required": ["issue", "fence", "pullRequest", "headSha"]
