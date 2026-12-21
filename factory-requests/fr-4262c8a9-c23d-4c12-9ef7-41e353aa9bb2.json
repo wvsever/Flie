@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-4262c8a9-c23d-4c12-9ef7-41e353aa9bb2",
+  "sessionId": "chatgpt-20261221-1016-f7d2",
+  "operation": "defects.report",
+  "parameters": {
+    "component": "bundle.context",
+    "defectKey": "annex-boundary-rubric-context-leak",
+    "title": "Annex boundary navigation contaminates context with unrelated rubric and article",
+    "expected": "Navigation and context grouping stop at the next annex heading, preserve original passage IDs, and distinguish adjacent text from the correct annex locator.",
+    "actual": "A prepared context groups a passage containing Annex 3.3 under Annex 1 rubric 65 and legacy Article 5.59.1.2; the latter group also aggregates unrelated subsequent annexes as a whole article. The passage metadata identifies only adjacent text and rubric 65, not the Annex 3.3 section.",
+    "reproduction": "Open the prepared-review receipt referenced by the evidence request. Inspect passage p-33cbefc39387747fd40c7c27, original lines 48668–48677, and the corresponding context for the first assigned member. Compare the explicit successive annex headers with the rubricLocators and the Target articles sections. The error is visible in both the generated passage metadata and context grouping.",
+    "impact": "Inflates review context with unrelated provisions and can misdirect legislative navigation and cross-reference verification. Original bytes remain readable; targeted review can continue.",
+    "evidenceRequestIds": [
+      "fr-d28d7726-4b56-4d81-9ce9-5f74a3e01771"
+    ]
+  },
+  "baseCommit": "d0b65b1d25498089b9670a1a98c29195162573c5",
+  "createdAt": "2026-12-21T14:46:00Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
