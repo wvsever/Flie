@@ -3411,7 +3411,7 @@ class AssessmentTest(Fixture):
                 "dimensions": dims, "productRelevance": {"construction": dim},
                 "findingSubcodes": [{"findingId": "f1", "subcode": "OUTSIDE_PRODUCT_SCOPE"}]}
 
-    def test_lr7c_queue_suppresses_complete_same_day_staged_reassessment(self):
+    def test_lr7c_queue_suppresses_accepted_reassessment_across_sessions_and_days(self):
         ex = self.runner()
         parameters = {"scope": "all", "size": 1, "maxSize": 10, "includeRejected": True}
         original = self.ok(ex, "queue.build", parameters)
@@ -3432,6 +3432,8 @@ class AssessmentTest(Fixture):
         self.assertEqual({call.kwargs["purpose"] for call in hydrate.call_args_list},
                          {"lr7c-markers", "lr7c-receipts", "lr7c-assessments"})
         self.assertEqual(updated["result"]["allocation"]["sameDayReassessmentsExcluded"], 1)
+        self.assertEqual(updated["result"]["allocation"]["acceptedReassessmentsExcluded"], 1)
+        self.clock.advance(24 * 3600)
         fresh = self.runner()
         fresh._snapshot_fn = None
         wanted = {pid(1)}
@@ -3439,11 +3441,79 @@ class AssessmentTest(Fixture):
             covered = remote.staged_lr7c_coverage(fresh, None, wanted, digests=fresh.member_digests(wanted))
             self.assertEqual(covered, wanted)
             projection.assert_called_once_with(False)
-        retry = self.send(ex, self.request("claims.claim", {"packageId": package["packageId"],
-                          "queueRequestId": original["requestId"], "role": "REVIEWER"}))
+        fresh = self.runner()
+        updated = self.ok(fresh, "queue.build", parameters)
+        counts = updated["result"]["allocation"]
+        self.assertEqual(counts["sameDayReassessmentsExcluded"], 0)
+        self.assertEqual(counts["historicalReassessmentsExcluded"], 1)
+        self.assertEqual(counts["acceptedReassessmentsExcluded"], 1)
+        self.assertNotIn(pid(1), {m["id"] for k in fresh.stored_json(updated["requestId"], "queue.json")["packages"]
+                                  for m in k["members"]})
+        retry = self.send(fresh, self.request("claims.claim", {"packageId": package["packageId"],
+                             "queueRequestId": original["requestId"], "role": "REVIEWER"}))
         self.assertEqual(retry["errors"][0]["code"], "LR7C_ALREADY_REASSESSED")
         # Intentional independent follow-up is still available.
-        self.claim(ex, [1], session=SESSION_A)
+        self.claim(fresh, [1], session=SESSION_A)
+
+    def test_lr7c_prepared_pool_rechecks_historical_coverage_and_refills_around_it(self):
+        ex = self.runner()
+        old, fence = self.claim(ex, [1], session=SESSION_B)
+        review = self.review(old)
+        dims = {k: {"value": value, "rationale": "Synthetic unresolved dimension",
+                    "reviewedScope": "Synthetic facts", "evidenceRefs": ["e1"], "missingSources": []}
+                for k, value in quality.UNKNOWN.items()}
+        assessment = dict(self.assessment(review, **dims), lifecycleStage="REASSESSMENT")
+        submitted = self.ok(ex, "submit.result", {"fence": fence, "result": review,
+                            "assessments": [assessment]}, SESSION_B)
+        self.ok(ex, "claims.complete", {"packageId": old["packageId"], "fence": fence,
+                    "submissionRequestId": submitted["requestId"]}, SESSION_B)
+        self.clock.advance(24 * 3600)
+        fresh = self.runner()
+
+        def refill(runner):
+            self.clock.advance(1)
+            return self.send(runner, self.request("queue.preparePool", {"target": 20},
+                             remote.PREPARED_POOL_SESSION, baseCommit=runner.head()))
+
+        # Simulate a current-day manifest prepared by the earlier allocation
+        # implementation, before historical coverage was enforced.
+        with mock.patch.object(remote, "staged_lr7c_coverage", return_value=set()):
+            old_pool = refill(fresh)
+        self.assertEqual(old_pool["status"], "OK", old_pool["errors"])
+        self.assertIn(pid(1), {m["id"] for e in old_pool["result"]["entries"]
+                               for m in e["package"]["members"]})
+        available = remote.pool_available(fresh, old_pool["result"], fresh.ledger_factory().load())
+        self.assertNotIn(pid(1), {m["id"] for e in available for m in e["package"]["members"]})
+        # The acquisition path must not trust the stale manifest.
+        allocated = self.ok(self.runner(), "claims.nextPrepared", {})["result"]
+        if allocated["claim"]:
+            self.assertNotIn(pid(1), {m["id"] for m in allocated["claim"]["members"]})
+        else:
+            self.assertEqual(allocated["poolStatus"], "POOL_EMPTY")
+        new_pool = refill(self.runner())
+        self.assertEqual(new_pool["status"], "OK", new_pool["errors"])
+        self.assertNotIn(pid(1), {m["id"] for e in new_pool["result"]["entries"]
+                                  for m in e["package"]["members"]})
+
+    def test_lr7c_historical_coverage_refreshes_store_and_reopens_on_source_drift(self):
+        observer = self.runner()
+        observer.store.refresh()
+        ex = self.runner()
+        package, fence = self.claim(ex, [1], session=SESSION_B)
+        review = self.review(package)
+        dims = {k: {"value": value, "rationale": "Synthetic unresolved dimension",
+                    "reviewedScope": "Synthetic facts", "evidenceRefs": ["e1"], "missingSources": []}
+                for k, value in quality.UNKNOWN.items()}
+        assessment = dict(self.assessment(review, **dims), lifecycleStage="REASSESSMENT")
+        submitted = self.ok(ex, "submit.result", {"fence": fence, "result": review,
+                            "assessments": [assessment]}, SESSION_B)
+        self.ok(ex, "claims.complete", {"packageId": package["packageId"], "fence": fence,
+                    "submissionRequestId": submitted["requestId"]}, SESSION_B)
+        self.clock.advance(24 * 3600)
+        self.assertEqual(remote.staged_lr7c_coverage(observer, observer.snapshot(False), {pid(1)}), {pid(1)})
+        self.change_source_digest()
+        changed = self.runner()
+        self.assertEqual(remote.staged_lr7c_coverage(changed, changed.snapshot(False), {pid(1)}), set())
 
     def test_pinned_assessment_context_reuses_static_inputs_and_keeps_stale_refusal(self):
         ex = self.runner()
