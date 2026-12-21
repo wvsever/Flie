@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-424f17f2-cf50-4339-a967-034e91822730",
+  "sessionId": "gpt62-lr7c-20261221-0916-d8f3",
+  "operation": "defects.report",
+  "parameters": {
+    "action": "REPORT",
+    "component": "bundle.review",
+    "defectKey": "unrelated-instruments-matched-as-archived-versions",
+    "title": "Legislative context groups unrelated same-date instruments as archived versions",
+    "expected": "The archived-version or copy section should match stable instrument identity, not merely a shared date, jurisdiction or article number.",
+    "actual": "The fenced bundle.review response places a separate energy/climate amending decree under archived versions/copies of a natural-gas distribution safety decree. Incorrect classification occurs in multiple generated context files.",
+    "reproduction": "Inspect context/lk-4026f46c-f4e8-401d-91f0-3dea31141c48.md and context/lk-3815d626-9f17-492c-8b30-f806dd52f618.md from the cited bundle.review response. Compare the source IDs flemish-natural-gas-distribution-safety-decree-2026-05-29 and flemish-energy-climate-amending-decree-2026-05-29 in the section Other archived versions or copies of this instrument. False version matches occur for articles 3, 7 and 40.",
+    "impact": "False amendment/version leads consume review budgets and risk incorrect temporal and source-identity conclusions. Reviewers must manually exclude these unrelated locators.",
+    "evidenceRequestIds": [
+      "fr-9dc1f47b-0e61-4bd0-89a5-62c93da173be"
+    ]
+  },
+  "baseCommit": "803935db9671f4cbf903846b1f9e10ca7c3e80f5",
+  "createdAt": "2026-12-21T16:00:00Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
