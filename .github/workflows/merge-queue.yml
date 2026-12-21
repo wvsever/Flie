@@ -45,6 +45,13 @@ jobs:
           private-key: ${{ secrets.FLIE_OWNER_MERGE_APP_PRIVATE_KEY }}
           permission-contents: write
         # The App bypasses only the separate review ruleset, never strict CI.
+      - name: Recover registered issue PR queue admission
+        continue-on-error: true
+        timeout-minutes: 2
+        env:
+          GH_TOKEN: ${{ github.token }}
+          QUEUE_ENABLED: ${{ vars.FLIE_MERGE_QUEUE_ENABLED }}
+        run: python3 -m scripts.legalfactory.issueadmission
       - name: Reconcile durable PR queue
         timeout-minutes: 26
         id: reconcile
