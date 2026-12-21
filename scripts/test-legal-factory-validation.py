@@ -801,7 +801,22 @@ class WorkflowTest(unittest.TestCase):
         self.assertNotEqual(writer["concurrency"]["group"], issue_writer["concurrency"]["group"])
         self.assertNotIn("report", issue_writer["needs"])
         self.assertEqual(issue_writer["steps"][0]["with"]["sparse-checkout"], "scripts")
-        self.assertEqual(report["permissions"], {"contents": "read", "pull-requests": "read", "actions": "read"})
+        # The independent issue lane must be able to perform the same
+        # guarded admission as the serialized writer after a durable receipt.
+        self.assertEqual(issue_writer["permissions"], {
+            "contents": "write", "issues": "write", "pull-requests": "write"})
+        self.assertEqual(writer["permissions"]["pull-requests"], "write")
+        issue_sweep = next(s for s in issue_writer["steps"] if "--lane issue sweep" in s.get("run", ""))
+        self.assertEqual(issue_sweep["env"]["GH_TOKEN"], "${{ github.token }}")
+        self.assertEqual(issue_sweep["env"]["QUEUE_ENABLED"], writer["env"]["QUEUE_ENABLED"])
+        self.assertEqual(issue_sweep["env"]["QUEUE_ENABLED"], "${{ vars.FLIE_MERGE_QUEUE_ENABLED }}")
+        self.assertEqual(report["permissions"], {"contents": "read", "pull-requests": "read", "actions": "read", "issues": "read"})
+        issue_health = next(s for s in report["steps"] if s.get("name") == "Report issue lifecycle and follow-up candidates")
+        self.assertIn("scripts.legalfactory.issuehealth", issue_health["run"])
+        self.assertTrue(issue_health["continue-on-error"])
+        self.assertIn("factory-issue-health.json", issue_health["run"])
+        upload = next(s for s in report["steps"] if s.get("with", {}).get("name") == "factory-operational-health")
+        self.assertIn("factory-issue-health.json", upload["with"]["path"])
         self.assertNotEqual(report["concurrency"]["group"], writer["concurrency"]["group"])
         self.assertNotIn("report", jobs["publish"]["needs"])
         self.assertEqual(report["steps"][0]["with"]["sparse-checkout"], "scripts")

@@ -11,13 +11,15 @@ name: Flie merge queue wake-up
 # main, which re-reads the whole durable queue itself. Fork PRs are skipped (their token is read-only).
 # Labels written by the queue (workflow token) start no workflow. A successful trusted-main reviewed-import
 # publication also wakes a live queued import without depending on a bot label event or held PR CI.
+# Factory completion and exact issue-fix CI also wake eligible accepted issue submissions,
+# including initially unlabelled PRs. Only trusted main may perform admission or closure.
 on:
   pull_request:
     types: [labeled, unlabeled, ready_for_review, converted_to_draft, reopened, synchronize]
   pull_request_review:
     types: [submitted, dismissed]
   workflow_run:
-    workflows: [CI, Reviewed legal source import publication]
+    workflows: [CI, Reviewed legal source import publication, Legal factory requests]
     types: [completed]
 
 permissions: {}
@@ -26,7 +28,7 @@ jobs:
   wake:
     if: >-
       (github.event_name == 'workflow_run' && github.event.workflow_run.head_repository.full_name == github.repository &&
-        (github.event.workflow_run.name == 'CI' ||
+        (github.event.workflow_run.name == 'CI' || github.event.workflow_run.name == 'Legal factory requests' ||
           (github.event.workflow_run.name == 'Reviewed legal source import publication' &&
             github.event.workflow_run.head_branch == 'main' &&
             github.event.workflow_run.conclusion == 'success'))) ||
@@ -52,7 +54,9 @@ jobs:
     timeout-minutes: 2
     permissions:
       actions: write
+      contents: read # advisory durable issue-submission lookup only
       pull-requests: read
+      issues: read # detect deliberate withdrawal before requesting recovery
     steps:
       - name: Dispatch a merge-queue sweep on main
         env:
@@ -64,6 +68,38 @@ jobs:
           CI_HEAD: ${{ github.event.workflow_run.head_sha }}
         run: |
           set -euo pipefail
+          # Advisory read only: match a same-repo open fix PR against an exact
+          # current accepted submission. The trusted worker independently
+          # revalidates the receipt, issue, head, directives and label history.
+          # A failed read requests one coalesced sweep, never direct mutation.
+          factory_members() {
+            local candidates ledger verified number branch sha ready previous
+            candidates=$(gh api --paginate "repos/${GITHUB_REPOSITORY}/pulls?state=open&base=main&per_page=100" --jq '.[] | select(.draft == false and .head.repo.full_name == .base.repo.full_name and (.head.ref | test("^legal-factory/fix/issue-[1-9][0-9]*-[1-9][0-9]*$")) and (any(.labels[]; .name == "queue:blocked") | not)) | [.number, .head.ref, .head.sha, any(.labels[]; .name == "queue:ready")] | @tsv') || return 1
+            if [[ -z "$candidates" ]]; then return 0; fi
+            ledger=$(gh api -H 'Accept: application/vnd.github.raw+json' "repos/${GITHUB_REPOSITORY}/contents/claims.json?ref=legal-factory%2Fissue-claims") || return 1
+            verified=$(jq -r --arg candidates "$candidates" '
+              if (.issues | type) != "object" or (.issueReceipts | type) != "object" then
+                error("invalid issue ledger")
+              else . end
+              | [.issueReceipts[] | select((.digest | type) == "string") | .result.claim | select(type == "object")] as $receipts
+              | [.issues | to_entries[] | .key as $key | .value
+                 | select(.state == "SUBMITTED" and (.resolution == "COMPLETE" or .resolution == "PARTIAL")
+                          and (.issue | tostring) == $key and .branch == "legal-factory/fix/issue-\(.issue)-\(.fence)")
+                 | select(. as $row | any($receipts[]; . == $row))] as $rows
+              | ($candidates | split("\n")[] | split("\t")) as $candidate
+              | select(($candidate | length) == 4 and ($candidate[0] | test("^[1-9][0-9]*$"))
+                       and ($candidate[2] | test("^[0-9a-f]{40}$")))
+              | $rows[] | select(.pullRequest == ($candidate[0] | tonumber) and .branch == $candidate[1] and .headSha == $candidate[2])
+              | $candidate | @tsv' <<<"$ledger") || return 1
+            while IFS=$'\t' read -r number branch sha ready; do
+              [[ -n "$number" ]] || continue
+              if [[ "$ready" != true ]]; then
+                previous=$(gh api --paginate "repos/${GITHUB_REPOSITORY}/issues/$number/events?per_page=100" --jq '.[] | select((.event == "labeled" or .event == "unlabeled") and .label.name == "queue:ready") | .id') || return 1
+                [[ -z "$previous" ]] || continue
+              fi
+              printf '%s\t%s\n' "$branch" "$sha"
+            done <<<"$verified"
+          }
           # Never trust a stale cached event: read queue membership from GitHub.
           # An unrelated CI completion must not start a worker when there is no work.
           if [[ "$EVENT" == workflow_run && "${COMPLETED_WORKFLOW:-}" == 'Reviewed legal source import publication' ]]; then
@@ -86,8 +122,30 @@ jobs:
                 exit 0
               fi
             fi
+          elif [[ "$EVENT" == workflow_run && "${COMPLETED_WORKFLOW:-}" == 'Legal factory requests' ]]; then
+            # A Factory bot label emits no PR workflow event. The durable
+            # submission may also be newer than completed source CI, or a
+            # receipt may survive a failed executor run. Inspect live bindings
+            # on every Factory completion; do not require a ready label.
+            if members=$(factory_members) && [[ -z "$members" ]]; then
+              echo "No live registered issue fix needing a queue sweep."
+              exit 0
+            fi
           elif [[ "$EVENT" == workflow_run ]]; then
             if members=$(gh api --paginate "repos/${GITHUB_REPOSITORY}/pulls?state=open&base=main&per_page=100" --jq '.[] | select((.draft == false and any(.labels[]; .name == "queue:ready")) or (.head.ref | startswith("merge-queue/group/"))) | [.head.ref, .head.sha] | @tsv'); then
+              # CI on an unlabelled native fix can start recovery even
+              # when the ordinary queue is empty. Exact current bindings
+              # exclude stale CI. Factory completion covers the reverse race.
+              if [[ "$CI_BRANCH" =~ ^legal-factory/fix/issue-[1-9][0-9]*-[1-9][0-9]*$ ]]; then
+                if issue_members=$(factory_members); then
+                  if [[ -n "$issue_members" ]]; then
+                    if [[ -n "$members" ]]; then members+=$'\n'; fi
+                    members+="$issue_members"
+                  fi
+                else
+                  members="incomplete"
+                fi
+              fi
               if [[ -z "$members" ]]; then
                 echo "No queued PR or integration group."
                 exit 0
