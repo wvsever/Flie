@@ -5804,5 +5804,56 @@ class RemoteRepairTests(unittest.TestCase):
         self.assertIn("repair.verify", remote.READ_ONLY)
 
 
+
+class IndependentIssueClaimTests(unittest.TestCase):
+    def test_issue_claim_fences_replay_and_pr_recovery(self):
+        import datetime
+        from legalfactory import issueclaims
+        now = [datetime.datetime(2026, 12, 21, tzinfo=datetime.timezone.utc)]
+        prs = []
+        pr = {"state": "open", "head": {"ref": "legal-factory/fix/issue-12-2",
+              "repo": {"full_name": "owner/repo"}, "sha": "a" * 40},
+              "base": {"ref": "main", "repo": {"full_name": "owner/repo"}}, "body": "Fixes #12"}
+
+        def get(path, query=None):
+            if path == "issues/12":
+                return {"state": "open"}
+            if path == "pulls":
+                return prs
+            if path == "pulls/99":
+                return pr
+            self.fail(path)
+
+        with tempfile.TemporaryDirectory() as temp:
+            ledger = issueclaims.IssueLedger(claims.FileBackend(pathlib.Path(temp) / "claims.json"),
+                                             lambda: now[0], get, "owner/repo")
+            def run(op, session, rid, **kwargs):
+                return ledger.transition(op, 12, session, rid, rid, **kwargs)
+
+            first = run("claim", "agent-a", "one", ttl=60)
+            self.assertEqual(first["claim"]["fence"], 1)
+            self.assertTrue(run("claim", "agent-a", "one", ttl=60)["replayed"])
+            with self.assertRaises(claims.ConflictError):
+                run("claim", "agent-b", "two")
+            now[0] += datetime.timedelta(seconds=61)
+            self.assertFalse(run("claim", "agent-a", "one")["leaseUsable"])
+            prs.append({"number": 98})
+            with self.assertRaises(claims.ConflictError):
+                run("claim", "agent-b", "two")
+            prs.clear()
+            second = run("claim", "agent-b", "two")
+            self.assertEqual(second["claim"]["fence"], 2)
+            with self.assertRaises(claims.ConflictError):
+                run("renew", "agent-a", "three", fence=1)
+            with self.assertRaises(claims.ConflictError):
+                run("submit", "agent-b", "four", fence=2, pull_request=99, head_sha="b" * 40)
+            submitted = run("submit", "agent-b", "five", fence=2, pull_request=99, head_sha="a" * 40)
+            self.assertEqual(submitted["claim"]["state"], "SUBMITTED")
+            with self.assertRaises(claims.ConflictError):
+                run("claim", "agent-c", "six")
+            pr["state"] = "closed"
+            self.assertEqual(run("claim", "agent-c", "six")["claim"]["fence"], 3)
+
+
 if __name__ == "__main__":
     unittest.main()
