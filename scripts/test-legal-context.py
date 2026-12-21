@@ -576,6 +576,23 @@ class LegalContextTests(unittest.TestCase):
                              for u in bundle["versions"]))
         self.assertFalse(any(u["article"] == "Art. 5.32.7bis"
                              for u in bundle["target"] + bundle["versions"]))
+        # The original report came from source.search as well as context.
+        # Exercise the actual retrieval entry points against the same archive.
+        with mock.patch.object(context.legal_index, "manifest", return_value=[source]), \
+                mock.patch.object(context.legal_index, "load_source",
+                                  return_value=(blocks, None, "VERIFIED")):
+            stdout = io.StringIO()
+            with contextlib.redirect_stdout(stdout):
+                context.legal_index.search(context.ROOT, "bijlage 4.2.5.1", sid, 50)
+            results = {r["id"]: r for r in map(json.loads, stdout.getvalue().splitlines())}
+            found = results[boundary["id"]]
+            self.assertEqual(found["annexLocators"], projected["annexLocators"])
+            self.assertEqual(found["article"], projected["article"])
+            retrieved = context.legal_index.render_passages(context.ROOT, sid, [boundary["id"]])
+        metadata, *original = retrieved[boundary["id"]].splitlines()
+        self.assertEqual(json.loads(metadata), projected)
+        self.assertEqual(original, [f"{block.where}: {block.text}"
+                                    for block in blocks[boundary["firstBlock"] - 1:boundary["lastBlock"]]])
         self.assertIsNone(context.legal_index.rubric_block_labels("example-act", blocks))
 
     def test_vlarem_bare_annex_section_and_vos_note_end_previous_context(self):
