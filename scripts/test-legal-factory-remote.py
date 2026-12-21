@@ -6337,5 +6337,85 @@ class IssueClosureReconciliationTests(unittest.TestCase):
         self.assertEqual(self.writes, [12])
 
 
+class IssueAdmissionTests(unittest.TestCase):
+    data = IssueClosureReconciliationTests.data
+
+    def setUp(self):
+        IssueClosureReconciliationTests.setUp(self)
+        from legalfactory import issueadmission
+        self.admission = issueadmission
+        self.pr.update(state="open", merged=False, merged_at=None, draft=False,
+                       labels=[], updated_at="2026-12-21T12:00:00Z")
+        self.label_writes = []
+        self.pr_events = []
+
+    def get(self, path, query=None):
+        if path == "issues/99/events":
+            return copy.deepcopy(self.pr_events)
+        if path == "pulls":
+            return [{"number": 99}]
+        return IssueClosureReconciliationTests.get(self, path, query)
+
+    def add(self, number):
+        self.label_writes.append(number)
+        self.pr["labels"].append({"name": "queue:ready"})
+        return copy.deepcopy(self.pr["labels"])
+
+    def admit(self, data=None, enabled=True, add=None):
+        return self.admission.attempt(self.row, lambda: self.data() if data is None else data,
+                                      self.get, add or self.add, self.repo, enabled, self.reports.append)
+
+    def test_initial_admission_for_both_resolutions_and_idempotency(self):
+        for resolution, directive in (("COMPLETE", "Closes #12"), ("PARTIAL", "Refs #12")):
+            with self.subTest(resolution=resolution):
+                self.row.update(resolution=resolution, closureDirective=directive)
+                self.pr.update(body=directive, labels=[])
+                self.assertEqual(self.admit(enabled=False), "WOULD_ADMIT")
+                self.assertEqual(self.admit(), "ADMITTED")
+                self.assertEqual(self.admit(), "ALREADY_QUEUED")
+        self.assertEqual(self.label_writes, [99, 99])
+
+    def test_no_admission_without_current_exact_receipt(self):
+        data = self.data()
+        data["issueReceipts"] = {}
+        self.assertEqual(self.admit(data), "RECEIPT_NOT_CURRENT")
+        data = self.data()
+        data["issueReceipts"]["receipt"]["result"]["claim"]["fence"] = 2
+        self.assertEqual(self.admit(data), "RECEIPT_NOT_CURRENT")
+        self.assertEqual(self.label_writes, [])
+
+    def test_changed_binding_draft_blocked_resolution_and_withdrawal(self):
+        for key, value, reason in (
+                ("head", dict(self.pr["head"], sha="c" * 40), "PR_BINDING_CHANGED_OR_NOT_READY"),
+                ("base", dict(self.pr["base"], ref="other"), "PR_BINDING_CHANGED_OR_NOT_READY"),
+                ("draft", True, "PR_BINDING_CHANGED_OR_NOT_READY"),
+                ("labels", [{"name": "queue:blocked"}], "BLOCKED"),
+                ("body", "Refs #12", "RESOLUTION_CHANGED")):
+            with self.subTest(key=key):
+                old = self.pr[key]
+                self.pr[key] = value
+                self.assertEqual(self.admit(), reason)
+                self.pr[key] = old
+        self.pr_events = [{"event": "unlabeled", "label": {"name": "queue:ready"}}]
+        self.assertEqual(self.admit(), "PREVIOUS_QUEUE_ACTIVITY")
+        self.pr_events = [{"event": "commented"}] * 100
+        self.assertTrue(self.admit().startswith("DEFERRED:"))
+        self.assertEqual(self.label_writes, [])
+
+    def test_unknown_write_reconciles_without_duplicate(self):
+        def ambiguous(number):
+            self.add(number)
+            raise claims.LedgerError("unknown label outcome")
+        self.assertTrue(self.admit(add=ambiguous).startswith("DEFERRED:"))
+        self.assertEqual(self.admission.reconcile(self.data, self.get, self.add, self.repo,
+                                                   report=self.reports.append), 0)
+        self.assertEqual(self.label_writes, [99])
+
+    def test_recovery_admits_registered_open_pr(self):
+        self.assertEqual(self.admission.reconcile(self.data, self.get, self.add, self.repo,
+                                                   report=self.reports.append), 0)
+        self.assertEqual(self.label_writes, [99])
+
+
 if __name__ == "__main__":
     unittest.main()
