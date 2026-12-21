@@ -51918,6 +51918,94 @@
    "session": "chatgpt-20261220-1731-8c4f",
    "state": "CLAIMED",
    "ttl": 14400
+  },
+  {
+   "attempt": 1,
+   "baseCommit": "90a437f1b5931cc7f8c0f91bcde2f1ad0fabc407",
+   "claimedAt": "2026-12-21T07:23:40Z",
+   "completion": null,
+   "exclusiveLR7C": true,
+   "expiresAt": "2026-12-21T11:23:40Z",
+   "fence": 642,
+   "heartbeatAt": "2026-12-21T07:23:40Z",
+   "history": [
+    {
+     "actor": "chatgpt-lr7c-20261220-1725-e7b3",
+     "at": "2026-12-21T07:23:40Z",
+     "baseCommit": "90a437f1b5931cc7f8c0f91bcde2f1ad0fabc407",
+     "from": "QUEUED",
+     "reason": "claimed as REVIEWER",
+     "requestDigest": "5b9ac781adbacf90ef40f62bee203201658ff4d22ffa660a194c00b5168b2b6e",
+     "requestId": "fr-3e8cb717-dde1-4604-9c4a-9c2c3024fb44",
+     "to": "CLAIMED"
+    }
+   ],
+   "members": [
+    {
+     "digest": "324911b605c13449fa378b89b0f0149be4f75c91a062b7de9b39b1be098748dd",
+     "id": "lk-12652118-1aff-4fa8-9e1b-4f04c856b794"
+    },
+    {
+     "digest": "76782858eed15df428bcd0c849be567472038815858f5f30e594145ffdafb080",
+     "id": "lk-222ce3e8-f84f-4828-a605-1d25d3ba313a"
+    },
+    {
+     "digest": "22abc83be341c3225d01cc0586d5b5b85aef021b2afb14a0e01206866035c6b9",
+     "id": "lk-46be29fb-7c0d-4b2d-90c6-2ec66fd7f912"
+    },
+    {
+     "digest": "97f46d71400295ca941cf4ae2cc076240fe7d1af5be25109326dd7793a2a0d5e",
+     "id": "lk-4eb3cba7-761a-4a2d-a955-ec9241decc84"
+    },
+    {
+     "digest": "df436fabee5f28087948a1b19d7edbe5c15716557eba7b867a1d2c32b8a2308e",
+     "id": "lk-a30cfe96-08d6-4b57-97de-5f3bfb5c0c02"
+    },
+    {
+     "digest": "1b6faa2fb3309a28167e5cfba9825c597a0c0d70f65f236e1d52df749a549e81",
+     "id": "lk-d58cbd8b-f61f-4f49-8240-fd66ff6b9d29"
+    },
+    {
+     "digest": "28a36a420816f8d6573dca3baffdf10c5fcf01260884d8af058d86b48a593ac0",
+     "id": "lk-d8f14ba0-6748-48a0-bc0d-83084afa2366"
+    },
+    {
+     "digest": "f98ff1f3f21b1a3849a3bcf132bf9544e483ae1c6142a106ae47ee240e7fe814",
+     "id": "lk-e50ef0a4-f890-4ad1-9203-0b23a7e5f669"
+    },
+    {
+     "digest": "1846cef4c0cf7e831cd54b3b85b994b0d0300e202d516721a15eba973c60ab48",
+     "id": "lk-e75bc5b6-2f5a-4a77-a347-4b9cf92911b7"
+    },
+    {
+     "digest": "8b11c971c3018d8d259d53adbb6609310b15eff0030dbd9e44910f07b8cdfc39",
+     "id": "lk-ff882596-407a-477e-9f85-2c5ba683ca3f"
+    }
+   ],
+   "packageId": "lp-306effbd6de9d7a92f9afd9a",
+   "preparedPool": {
+    "baseCommit": "90a437f1b5931cc7f8c0f91bcde2f1ad0fabc407",
+    "bundleBytes": 160349,
+    "bundlePath": "responses/fr-9e64588d-6302-4617-81a5-008618976bae/packages/lp-306effbd6de9d7a92f9afd9a/review-bundle.md",
+    "bundleSha256": "28b323ed3384a80a66d8cc89f46d6f252805964053dacf0dc45aa80757220fa6",
+    "contextPrefix": "responses/fr-9e64588d-6302-4617-81a5-008618976bae/packages/lp-306effbd6de9d7a92f9afd9a/context/",
+    "indexPath": "responses/fr-9e64588d-6302-4617-81a5-008618976bae/packages/lp-306effbd6de9d7a92f9afd9a/review-bundle-index.json",
+    "knownReviewExposure": [
+     "lk-ff882596-407a-477e-9f85-2c5ba683ca3f"
+    ],
+    "packageId": "lp-306effbd6de9d7a92f9afd9a",
+    "passagePrefix": "responses/fr-9e64588d-6302-4617-81a5-008618976bae/packages/lp-306effbd6de9d7a92f9afd9a/passages/",
+    "requestId": "fr-9e64588d-6302-4617-81a5-008618976bae",
+    "reviewPath": "responses/fr-9e64588d-6302-4617-81a5-008618976bae/packages/lp-306effbd6de9d7a92f9afd9a/review.json",
+    "states": [
+     "INDEPENDENCE_BLOCKED",
+     "CONTEXT_INCOMPLETE"
+    ]
+   },
+   "role": "REVIEWER",
+   "session": "chatgpt-lr7c-20261220-1725-e7b3",
+   "state": "CLAIMED",
+   "ttl": 14400
   }
  ],
  "expireReceipts": {
@@ -51927,7 +52015,7 @@
    "revision": 441
   }
  },
- "fence": 641,
+ "fence": 642,
  "ledgerVersion": "1.0.0",
- "revision": 955
+ "revision": 956
 }
