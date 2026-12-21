@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-99a2ce71-4f20-4bdb-b44a-29c2e58d3f16",
+  "sessionId": "gpt62-lr7c-20261221-1016-f83a",
+  "operation": "defects.report",
+  "parameters": {
+    "component": "source.dependencies",
+    "defectKey": "external-instrument-article-reference-resolved-as-self",
+    "title": "Explicit cross-instrument provision references resolve to the citing instrument",
+    "expected": "A named external instrument should be resolved as the target of its article reference, or remain unresolved if source identity cannot be verified; do not resolve it as self.",
+    "actual": "The dependency response assigns targetKey=self and RESOLVED_SOURCE to explicit external-instrument references, including two high-confidence edges that select an unrelated article in the citing instrument. A second example misroutes two references to an external criminal code.",
+    "reproduction": "Run source.dependencies for the KLIP decree and 2017 fee decree. Inspect fee-decree article 3/1 references to article 5 of the KLIP decree (edges sd-04ee085e2441e2bb4dab5ef5 and sd-1d02a5cd49721922a3586ea1), and the KLIP decree article 17 references to articles 36 and 38 of the Criminal Code. All four are resolved to the citing instrument.",
+    "impact": "False source resolution directs legal reviewers to incorrect context and can hide material cross-instrument exceptions. It also creates misleading missing-provision diagnostics.",
+    "evidenceRequestIds": [
+      "fr-60745419-b54d-40bc-a51b-836e08ff0b95"
+    ]
+  },
+  "baseCommit": "803935db9671f4cbf903846b1f9e10ca7c3e80f5",
+  "createdAt": "2026-12-21T15:55:58Z",
+  "actor": {
+    "family": "GPT-6.2"
+  },
+  "note": "Report reproducible technical dependency resolution defect; no legal conclusions or source excerpts in issue."
+}
