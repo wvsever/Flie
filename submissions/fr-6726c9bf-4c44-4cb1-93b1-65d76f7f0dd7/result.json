@@ -1,0 +1,580 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-4ed30fcd2b3e823d76ef636f",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-20261220-1725-6d3e"
+  },
+  "baseCommit": "15ebeaf0f404ecfa44ec98e378bd26bc59c36f16",
+  "startedAt": "2026-12-21T08:22:10Z",
+  "completedAt": "2026-12-21T08:44:10.728Z",
+  "assigned": [
+    "lk-06218a2e-561e-4367-90d1-eaa3bea54e14",
+    "lk-0fa615ac-b931-41b9-b05d-739c8d964992",
+    "lk-14ea229e-f46e-4fc5-8ece-59fbf8d93da6",
+    "lk-1504c132-0357-48b4-8c6e-71e64caa71ff",
+    "lk-35488c74-2378-4eae-9a19-005db7a84e9d",
+    "lk-496a52dd-7769-4342-b1b8-a9477777d260",
+    "lk-67828a13-eab7-4b39-b465-256614a2f86c",
+    "lk-6d7a8b33-640b-4b31-bcc4-da16813df858",
+    "lk-72d84f2d-b507-409a-8ee5-9ab447146a3e",
+    "lk-e9081024-305b-422d-8f49-63dfcd29dfc4"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-06218a2e-561e-4367-90d1-eaa3bea54e14",
+      "inputSha256": "8eb3a16538195212f2f653ffe655f76d9fea27179e4baa2e5c87bb7784ea20f5",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Art. 7.12.1 §1 supports the budget cap and natural-person restriction, but the action's 'reserved funds' omits the alternative general expenditure budget source. §2 expressly restricts the cohort to permits granted by 31 December 2025 and not annulled, or refused by that date and later granted on appeal. This is not a generally open 2026 premium.",
+          "proposedCorrection": "Distinguish general budget and minister-reserved Energy Fund after Government decision; explicitly link the permit cohort and eligibility prerequisites rather than suggesting current entitlement.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "missingSource": "Dated art. 7.12.1 §§1–5, authentic closure/transition provisions, budget availability and applicable VAT eligibility."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-17e0c2d9acb10bbe01e5f33c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e498a78de06da55cc2898827",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-822ee0052485dd0dd0de5ec4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Dated art. 7.12.1 §§1–5, authentic closure/transition provisions, budget availability and applicable VAT eligibility.",
+        "Remaining material context and current legal-force/commencement/transition chain not fully verified."
+      ],
+      "attestation": {
+        "propositionSha256": "8eb3a16538195212f2f653ffe655f76d9fea27179e4baa2e5c87bb7784ea20f5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Assigned cited and adjacent bundle passages inspected; selected prepared cross-reference context inspected. No clean PASS or current-law assertion; remaining omitted and linked material context requires verification."
+    },
+    {
+      "propositionId": "lk-0fa615ac-b931-41b9-b05d-739c8d964992",
+      "inputSha256": "1cdc795063e73966f6f8725d297dd45247672574b74e198743dfe0a197d782b1",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "The cited sentence of art. 7.9.2/0/16 supports the 36-month limit from loan signing, not from grant, initial invoice, project start or application. The adjacent 36-month residence proof clock starts instead from loan award. Disbursement is subject to invoice timing or specified co-ownership funding calls; maximum three tranches are in adjacent context. The deadline is narrow and textually supported, but no linked contract cohort/operative version or deadline interpretation is established.",
+          "proposedCorrection": "Keep this deadline as a distinct signing-based rule; bind dated loan scheme and link separate residence and disbursement requirements without merging their clocks.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "missingSource": "Authentic dated art. 7.9.2/0/16, loan cohort and commencement/amendment provisions; associated disbursement and residence rules."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9618b334e0927385f9876041",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e12647bdc7177f90a6d9ee10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-865aea62023f1ea43f94911e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic dated art. 7.9.2/0/16, loan cohort and commencement/amendment provisions; associated disbursement and residence rules.",
+        "Remaining material context and current legal-force/commencement/transition chain not fully verified."
+      ],
+      "attestation": {
+        "propositionSha256": "1cdc795063e73966f6f8725d297dd45247672574b74e198743dfe0a197d782b1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Assigned cited and adjacent bundle passages inspected; selected prepared cross-reference context inspected. No clean PASS or current-law assertion; remaining omitted and linked material context requires verification."
+    },
+    {
+      "propositionId": "lk-14ea229e-f46e-4fc5-8ece-59fbf8d93da6",
+      "inputSha256": "19e4d31160e4ec909bab2fcb66c92359c9af839e6177ec6df3b7aec914e9a2e0",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Art. 12.3.37 expressly takes the later of 1 July 2026 and five years from last successfully completed exam for type A experts recognised before 1 January 2025. However the cited art. 8.1.1/3 obligation itself was not in the prepared cross-reference context. The deadline cannot establish what must be done or whether recognition continues absent fulfillment.",
+          "proposedCorrection": "Link the exact operative art. 8.1.1/3 requirement and recognition/exam history, preserve the later-of operator and pre-2025 cohort, verify the transition's legal force.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "missingSource": "Art. 8.1.1/3 and dated art. 12.3.37, authentic amending and commencement instruments and recognition/exam records."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e1e5ed09961e0f565f1d0601",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6464a968e1d11ec1cb144d6f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7128b396886d6d38b55f8c1a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Art. 8.1.1/3 and dated art. 12.3.37, authentic amending and commencement instruments and recognition/exam records.",
+        "Remaining material context and current legal-force/commencement/transition chain not fully verified."
+      ],
+      "attestation": {
+        "propositionSha256": "19e4d31160e4ec909bab2fcb66c92359c9af839e6177ec6df3b7aec914e9a2e0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Assigned cited and adjacent bundle passages inspected; selected prepared cross-reference context inspected. No clean PASS or current-law assertion; remaining omitted and linked material context requires verification."
+    },
+    {
+      "propositionId": "lk-1504c132-0357-48b4-8c6e-71e64caa71ff",
+      "inputSha256": "628d59af913861936ad37fdc6355ef44c960768a50677c1bd242e1a22a013c60",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Art. 7.12.1 §4 supports a three-month registration period from planning permit grant on pain of inadmissibility. This must be linked to §2's closed permit cohort including refusals by 31 December 2025 later granted on appeal. Registration must contain identity/contact, receipt, account, declarations and permit evidence, and specified E24/asbestos documentation. A registration deadline alone does not establish a valid filing or eligibility.",
+          "proposedCorrection": "Keep deadline separate from eligibility and required dossier contents; use actual qualifying permit grant including appeal and verify applicable VAT/E-level/asbestos requirements and closure.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "missingSource": "Dated art. 7.12.1 §§2–5, authentic transition provisions, applicable federal VAT rules and applicant/project facts."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e87c6e77df430501ab97b023",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-392321e7d6a1387349e0ccac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9125c5f996f99e1a7d9b42e0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Dated art. 7.12.1 §§2–5, authentic transition provisions, applicable federal VAT rules and applicant/project facts.",
+        "Remaining material context and current legal-force/commencement/transition chain not fully verified."
+      ],
+      "attestation": {
+        "propositionSha256": "628d59af913861936ad37fdc6355ef44c960768a50677c1bd242e1a22a013c60",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Assigned cited and adjacent bundle passages inspected; selected prepared cross-reference context inspected. No clean PASS or current-law assertion; remaining omitted and linked material context requires verification."
+    },
+    {
+      "propositionId": "lk-35488c74-2378-4eae-9a19-005db7a84e9d",
+      "inputSha256": "d1525c313c8519ad5d75a0f54799daee04d5323da5e8f2339c364535eda77b0c",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The cited passage requires electricity suppliers to provide necessary supporting documents annually before 31 March for checking information supplied in the preceding calendar year. The record's 'described control' does not state that period or fuel-mix/origin context; the cited surrounding regulator power and reference sources are not a defined evidence list. No rule for electricity consumers is established.",
+          "proposedCorrection": "Identify the preceding-calendar-year supplier origin information control and link the operative fuel-mix reporting requirements and regulator instructions; retain strictly before 31 March.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "missingSource": "Dated supplier origin/fuel-mix provisions, Energiedecreet art. 7.4.1 and applicable regulator evidence requirements."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ecea49b5cc9b53f24ad5b36e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60b6e0d8fb531270c0963807",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f40700ee1f3ee4005aa690a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Dated supplier origin/fuel-mix provisions, Energiedecreet art. 7.4.1 and applicable regulator evidence requirements.",
+        "Remaining material context and current legal-force/commencement/transition chain not fully verified."
+      ],
+      "attestation": {
+        "propositionSha256": "d1525c313c8519ad5d75a0f54799daee04d5323da5e8f2339c364535eda77b0c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Assigned cited and adjacent bundle passages inspected; selected prepared cross-reference context inspected. No clean PASS or current-law assertion; remaining omitted and linked material context requires verification."
+    },
+    {
+      "propositionId": "lk-496a52dd-7769-4342-b1b8-a9477777d260",
+      "inputSha256": "4dd4f1fcc8866f3148c226058d0a711fdbf234e9bcaf9198eac0bef50d7a7dcd",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Art. 3.1.55 limits this acknowledgement to requests under Energiedecreet art. 4.1.22/2 first paragraph points 1 and 7 (new build/major renovation and user request); the prepared cross-reference includes low-voltage connection <56 kVA. The acknowledgement also communicates boiler inspection and associated conditional restart cost. It is not the separate 30-working-day installation deadline from sending the acknowledgement, which has connection/meter-location exceptions.",
+          "proposedCorrection": "Preserve exact request categories and applicable connection scope, distinguish acknowledgement content and separate installation deadline, verify operative dated enabling provision.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "missingSource": "Energiedecreet 2009 art. 4.1.22/2, Energiebesluit 3.1.55, boiler inspection decree art. 8 and authentic dated amendments."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a154499f549e6c2870b58841",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-161b068f659f8e363058334a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f78711fa54d11d9932de49f0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Energiedecreet 2009 art. 4.1.22/2, Energiebesluit 3.1.55, boiler inspection decree art. 8 and authentic dated amendments.",
+        "Remaining material context and current legal-force/commencement/transition chain not fully verified."
+      ],
+      "attestation": {
+        "propositionSha256": "4dd4f1fcc8866f3148c226058d0a711fdbf234e9bcaf9198eac0bef50d7a7dcd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Assigned cited and adjacent bundle passages inspected; selected prepared cross-reference context inspected. No clean PASS or current-law assertion; remaining omitted and linked material context requires verification."
+    },
+    {
+      "propositionId": "lk-67828a13-eab7-4b39-b465-256614a2f86c",
+      "inputSha256": "70324b1621edb5ed46e12aab2534741c01f9882552bfa8e189787c0ddb869f84",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Art. 7.9.2/0/12 establishes a 300-month ceiling for the defined renovation-loan scheme, not all renovation finance. The same article enumerates eligible investments and distinct building-date conditions, PV certification/AC power conditions and co-ownership derogation, plus existing-loan restrictions. The loan is a product rather than a regulated actor. No universal entitlement to a 300-month term follows.",
+          "proposedCorrection": "Keep maximum maturity as a bounded scheme parameter, link applicable borrower categories and investment eligibility, identify lender/loan agreement scope and verify any derogating duration rules.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "missingSource": "Dated arts. 7.9.2/0/8–16 and Housing Code referenced provisions, authentic scheme amendments/transition and actual agreement."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b3b72802621e5c71832fbe30",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8964b8e3f7dc529049cf371",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f207a6a863ab948fe1dcd86f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Dated arts. 7.9.2/0/8–16 and Housing Code referenced provisions, authentic scheme amendments/transition and actual agreement.",
+        "Remaining material context and current legal-force/commencement/transition chain not fully verified."
+      ],
+      "attestation": {
+        "propositionSha256": "70324b1621edb5ed46e12aab2534741c01f9882552bfa8e189787c0ddb869f84",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Assigned cited and adjacent bundle passages inspected; selected prepared cross-reference context inspected. No clean PASS or current-law assertion; remaining omitted and linked material context requires verification."
+    },
+    {
+      "propositionId": "lk-6d7a8b33-640b-4b31-bcc4-da16813df858",
+      "inputSha256": "e3c296ce87ed73277fc68c96ed1404bd6472dac7acaae56278ef9ba7817ee526",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Art. 5/1.5.2 imposes the minimum two-year reading interval on thermal network operators in the household-consumer service context; adjacent sentences impose access for household customer or owner where the operator has use/ownership of meter and staff identify themselves. The record does not delimit household context or cross-check separately applicable non-household rules. Do not infer universal meter access rights from this reading interval.",
+          "proposedCorrection": "Bind household service context and exact scope, distinguish operator reading duty from separate conditional access duty and verify non-household applicability separately.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "missingSource": "Current art. 5/1.5.2, chapter scope, thermal network definitions and non-household technical rules, authentic dated amendments."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-36de1efd8b5b281617929c96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-beaff46fb0b47f01eb5207c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d37e490c40ba8087fb25da6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Current art. 5/1.5.2, chapter scope, thermal network definitions and non-household technical rules, authentic dated amendments.",
+        "Remaining material context and current legal-force/commencement/transition chain not fully verified."
+      ],
+      "attestation": {
+        "propositionSha256": "e3c296ce87ed73277fc68c96ed1404bd6472dac7acaae56278ef9ba7817ee526",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Assigned cited and adjacent bundle passages inspected; selected prepared cross-reference context inspected. No clean PASS or current-law assertion; remaining omitted and linked material context requires verification."
+    },
+    {
+      "propositionId": "lk-72d84f2d-b507-409a-8ee5-9ab447146a3e",
+      "inputSha256": "3f9a5ca7989a94645a43fbc4728b6c751d43398816faa5d6fbff9e2b3a3fd4a3",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "Art. 8.3.1 §3 supports cumulative >=60% overall and >=50% on every minister-defined component, for candidate or suspended experts. The component definition is delegated; §2 bars participation without proof of identity, §4 separately regulates type A retakes/training and type D six-month waiting period. The narrow pass threshold is not proof of recognition or unrestricted exam eligibility.",
+          "proposedCorrection": "Explicitly link minister-defined components and separate participation/retake and recognition conditions. Keep thresholds conjunctive and inclusive.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "missingSource": "Dated art. 8.3.1 §§2–4, art. 8.1.1, applicable ministerial exam rules and authentic amendments."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-402d364cd9b7121135c1a265",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2457e84f5e27b1c705fd324d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f5a705706bd2e8e714b6f3c7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Dated art. 8.3.1 §§2–4, art. 8.1.1, applicable ministerial exam rules and authentic amendments.",
+        "Remaining material context and current legal-force/commencement/transition chain not fully verified."
+      ],
+      "attestation": {
+        "propositionSha256": "3f9a5ca7989a94645a43fbc4728b6c751d43398816faa5d6fbff9e2b3a3fd4a3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Assigned cited and adjacent bundle passages inspected; selected prepared cross-reference context inspected. No clean PASS or current-law assertion; remaining omitted and linked material context requires verification."
+    },
+    {
+      "propositionId": "lk-e9081024-305b-422d-8f49-63dfcd29dfc4",
+      "inputSha256": "307e06a96723be5446dd6b5c754d2c528c246e47542149804ee1a2cc2003b9ba",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "DABM arts. 2.2.1 and 2.2.4 distinguish the Government's norm-setting power/duty, limit values (force majeure caveat), guide values and regulatory measures assigned to authorities upon actual or threatened exceedance. Art. 5.4.3 §2 separately requires consideration of applicable standards in general and sectoral environmental conditions, alongside other criteria. Title IX's dated air-quality definition is a further distinct rule. The title combines different actors and normative effects; e1 is only an article heading, not evidence for the Government's substantive duty. Ambient air standards are not workplace exposure limits or direct operator emission ceilings.",
+          "proposedCorrection": "Split norm-setting, limit/guide-value effects, exceedance response, condition-setting and Title IX definition; cite substantive text of art. 2.2.1, link operative VLAREM II/permit obligations and independently verify Title IX commencement.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7"
+          ],
+          "missingSource": "Authentic DABM arts. 2.2.1,2.2.4,5.4.3,9.1.1–2 and 2026 amending act/commencement, implementing VLAREM II provisions and site permit."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-593fc883191df73eb8fa9e73",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69a8b96153aa5dc7845964b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c99aa98c897ba16c4f53659",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bae0fcdf3ef16f734e8ffc04",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-81dafd99be0255975f368b79",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e68143a872cbf8ec79cb7720",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac6710df1f9fa32ae0dc6373",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eed67b181b85fb55d2ad2501",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-67be1341ee3d5706939f1636",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a49a2d9e5741f0b96f72a60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-962389b581952e79fff3a6cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38040630e4c3320c10889f11",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic DABM arts. 2.2.1,2.2.4,5.4.3,9.1.1–2 and 2026 amending act/commencement, implementing VLAREM II provisions and site permit.",
+        "Remaining material context and current legal-force/commencement/transition chain not fully verified."
+      ],
+      "attestation": {
+        "propositionSha256": "307e06a96723be5446dd6b5c754d2c528c246e47542149804ee1a2cc2003b9ba",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Assigned cited and adjacent bundle passages inspected; selected prepared cross-reference context inspected. No clean PASS or current-law assertion; remaining omitted and linked material context requires verification."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 15ebeaf0f404ecfa44ec98e378bd26bc59c36f16",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 10.5
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 15ebeaf0f404ecfa44ec98e378bd26bc59c36f16",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.3
+    }
+  ],
+  "notes": "Independent LR7-C semantic reassessment reusing immutable proactive preparation receipt and digest-bound cited bundle. Ten records, all assigned bundle passages and targeted prepared context inspected, not exhaustive. One member has known review exposure; no blindness or temporal approval attested. All material findings OPEN. No external corroboration claimed."
+}
