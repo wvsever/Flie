@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-f18e7a42-5c36-4b91-82de-69a0f4c8b531",
+  "sessionId": "chatgpt-20261221-lr7c-9e7b",
+  "operation": "defects.report",
+  "parameters": {
+    "component": "claims.nextPrepared",
+    "defectKey": "non-classification-annex-locator-inherits-preceding-article",
+    "title": "Non-classification annex context inherits preceding article locator",
+    "expected": "Annex headings and numbered annex sections form independent provision locators; context retrieves the assigned annex and its actual cross-references.",
+    "actual": "Prepared context treats several successive annexes as Art. 6.5.7.2. Subsequent source.passages independently reproduces the incorrect article metadata for full passages from annex 5.17.7.",
+    "reproduction": "Open the immutable preparedReview context of the evidence allocation, then compare the target locator with the annex heading in the evidence source.passages response. The article metadata is Art. 6.5.7.2 even on a passage wholly within annex 5.17.7.",
+    "impact": "Misbound context expands reading scope and may obscure actual annex dependencies and transitions; precise annex targeting is unreliable.",
+    "evidenceRequestIds": [
+      "fr-8c37e4b2-7f6a-4a5b-9d02-e813c5a79f41",
+      "fr-6ca0e215-4b8d-4ed1-8c9a-29f0e5b7d413"
+    ]
+  },
+  "baseCommit": "4e227d1364426773ead7d021b10d462eb86d1bd1",
+  "createdAt": "2026-12-21T15:16:37.709Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
