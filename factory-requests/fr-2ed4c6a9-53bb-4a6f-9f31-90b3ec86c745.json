@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-2ed4c6a9-53bb-4a6f-9f31-90b3ec86c745",
+  "sessionId": "chatgpt-20261221-lr7c-9e7b",
+  "operation": "defects.report",
+  "parameters": {
+    "component": "bundle.review",
+    "defectKey": "non-classification-annex-locator-inherits-preceding-article",
+    "title": "Non-classification annex context inherits preceding article locator",
+    "expected": "Annex headings and numbered annex sections form independent provision locators; context retrieves the assigned annex and its actual cross-references.",
+    "actual": "The immutable prepared context for an assigned annex passage labels the target Art. 6.5.7.2 and treats several successive annexes as one article; the same mislocator is shown for an archived copy. The bundle contains a separate BIJLAGE 5.17.7 heading.",
+    "reproduction": "Read the preparedReview reference in the evidence request. Open its context file for the assigned record whose target is annex 5.17.7. Compare the target heading and its whole-article passage list to the separate annex heading in review-bundle.md lines 399–423. The context heading remains the preceding article and the target includes unrelated annex material.",
+    "impact": "Misbound context expands reading scope and may obscure actual annex dependencies and transitions; precise annex targeting is unreliable.",
+    "evidenceRequestIds": [
+      "fr-8c37e4b2-7f6a-4a5b-9d02-e813c5a79f41"
+    ]
+  },
+  "baseCommit": "d0b65b1d25498089b9670a1a98c29195162573c5",
+  "createdAt": "2026-12-21T14:46:30Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
