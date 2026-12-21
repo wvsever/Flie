@@ -479,6 +479,55 @@ def passages(source, blocks):
     return rows
 
 
+# Classification rubrics in the plain-text VLAREM II Codex consolidation
+# have explicit dated headers but no ordinary article number. Keep passage
+# IDs and canonical ranges unchanged; project corrected navigation at read time.
+RUBRIC_HEADER = re.compile(r"^(?:Art\.?\s+)?Rubriek\s+", re.I)
+RUBRIC_ROW = re.compile(r"^(\d+(?:\.\d+)*\.?)\s*\|")
+
+
+def rubric_block_labels(source_id, blocks):
+    """Return per-block (version occurrence, locator) or None, never legal force.
+
+    Restrict this layout to the registered VLAREM II consolidation. Only an
+    explicit dated rubric header activates it; any other version header ends it.
+    """
+    if not (source_id == "flemish-vlarem-ii-1995" or source_id.startswith("flemish-vlarem-ii-1995-")):
+        return None
+    labels = []
+    active = None
+    current = None
+    for i, block in enumerate(blocks):
+        header = CODEX_HEADER.fullmatch(block.text)
+        if header or block.text in CODEX_BODY:
+            active = current = None
+            if header and RUBRIC_HEADER.match(block.text):
+                active = (i, header[1] or "unknown", header[2] or "unspecified")
+                current = (i, "Bijlage 1 · Versieblok " + block.text)
+        elif active:
+            match = RUBRIC_ROW.match(block.text)
+            if match:
+                number = match[1].rstrip(".")
+                current = (active[0], f"Bijlage 1 · Rubriek {number} · vanaf {active[1]} tot {active[2]}")
+        labels.append(current)
+    return labels if any(labels) else None
+
+
+def navigation_row(row, labels):
+    """Correct a displayed locator without changing its digest-bound passage ID."""
+    if labels is None:
+        return row
+    segment = labels[row["firstBlock"] - 1:row["lastBlock"]]
+    corrected = list(dict.fromkeys(label[1] for label in segment if label is not None))
+    if not corrected:
+        return row
+    if None in segment:
+        corrected.insert(0, "Adjacent text (inspect original boundary)")
+    return {**row, "article": " / ".join(corrected), "paragraph": "",
+            "legacyArticle": row["article"], "legacyParagraph": row["paragraph"],
+            "locatorStatus": "RUBRIC_NAVIGATION_PROJECTION", "rubricLocators": corrected}
+
+
 def md(value):
     value = clean(str(value))
     for char, replacement in [("&", "&amp;"), ("<", "&lt;"), (">", "&gt;"),
@@ -744,7 +793,9 @@ def search(root, query, source_id, limit):
         if source_id and source["id"] != source_id:
             continue
         blocks, _, _ = load_source(root, source)
-        for row in passages(source, blocks):
+        labels = rubric_block_labels(source["id"], blocks)
+        for canonical in passages(source, blocks):
+            row = navigation_row(canonical, labels)
             segment = blocks[row["firstBlock"] - 1:row["lastBlock"]]
             text = " ".join(block.text for block in segment)
             if all(term in (row["article"] + " " + row["paragraph"] + " " + text).casefold() for term in terms):
@@ -772,8 +823,10 @@ def render_passages(root, source_id, passage_ids):
             continue
         blocks, _, _ = load_source(root, source)
         found = {}
-        for row in passages(source, blocks):
-            if row["id"] in wanted:
+        labels = rubric_block_labels(source_id, blocks)
+        for canonical in passages(source, blocks):
+            if canonical["id"] in wanted:
+                row = navigation_row(canonical, labels)
                 lines = [jsonline(row)]
                 lines.extend(f"{block.where}: {block.text}"
                              for block in blocks[row["firstBlock"] - 1:row["lastBlock"]])
