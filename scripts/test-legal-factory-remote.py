@@ -6621,6 +6621,55 @@ class IndependentIssueClaimTests(unittest.TestCase):
             result = ledger.transition("claim", None, "agent-b", "two", "two")
             self.assertEqual(result["claim"]["issue"], 4)
 
+    def test_automatic_issue_claim_prioritizes_accepted_partial_and_respects_registered_prs(self):
+        from legalfactory import issueclaims
+        now = datetime.datetime(2026, 12, 21, tzinfo=datetime.timezone.utc)
+        items = [{"number": n, "state": "open", "created_at": "2026-12-20T00:00:00Z",
+                  "labels": [{"name": "bug"}], "comments": 0} for n in (1, 2, 3, 4)]
+        prs = {}
+
+        def get(path, query=None):
+            if path == "issues":
+                return copy.deepcopy(items)
+            if path == "pulls":
+                result = [p for p in prs.values() if p["state"] == "open"]
+                if query and "head" in query:
+                    result = [p for p in result if "owner:" + p["head"]["ref"] == query["head"]]
+                return copy.deepcopy(result)
+            if path.startswith("issues/"):
+                return copy.deepcopy(items[int(path.split("/")[1]) - 1])
+            if path.endswith("/commits"):
+                return [{"commit": {"message": "Implement independent regression fix"}}]
+            if path.startswith("pulls/"):
+                return copy.deepcopy(prs[int(path.split("/")[1])])
+            self.fail(path)
+
+        with tempfile.TemporaryDirectory() as temp:
+            ledger = issueclaims.IssueLedger(claims.FileBackend(pathlib.Path(temp) / "claims.json"),
+                                             lambda: now, get, "owner/repo")
+            for number, resolution, merged in ((1, "COMPLETE", True), (2, "PARTIAL", True),
+                                               (3, "COMPLETE", False)):
+                session = f"agent-{number}"
+                claim = ledger.transition("claim", number, session, f"claim-{number}", f"claim-{number}")
+                pr_number = number + 100
+                prs[pr_number] = {"number": pr_number, "state": "open", "merged": False,
+                                  "merged_at": None, "labels": [],
+                                  "head": {"ref": claim["claim"]["branch"],
+                                           "repo": {"full_name": "owner/repo"}, "sha": "a" * 40},
+                                  "base": {"ref": "main", "repo": {"full_name": "owner/repo"}},
+                                  "body": issueclaims.directives(number)[resolution]}
+                ledger.transition("submit", number, session, f"submit-{number}", f"submit-{number}",
+                                  fence=1, pull_request=pr_number, head_sha="a" * 40, resolution=resolution)
+                if merged:
+                    prs[pr_number].update(state="closed", merged=True, merged_at="2026-12-21T00:00:00Z")
+
+            first = ledger.transition("claim", None, "agent-a", "one", "one")
+            self.assertEqual((first["claim"]["issue"], first["claim"]["fence"]), (2, 2))
+            second = ledger.transition("claim", None, "agent-b", "two", "two")
+            self.assertEqual(second["claim"]["issue"], 4)
+            with self.assertRaises(claims.ConflictError):
+                ledger.transition("claim", None, "agent-c", "three", "three")
+
     def test_issue_claim_fences_replay_and_pr_recovery(self):
         import datetime
         from legalfactory import issueclaims
