@@ -4536,6 +4536,7 @@ def op_issue(ex, request, given):
         required.update(pullRequest=integer(1, 2147483647),
                         headSha=pattern(re.compile(r"[0-9a-f]{40}"), "a commit SHA"))
         optional["resolution"] = pattern(re.compile(r"(?:COMPLETE|PARTIAL)"), "COMPLETE or PARTIAL")
+        optional["previousHeadSha"] = pattern(re.compile(r"[0-9a-f]{40}"), "a commit SHA")
     p = params(given, required, optional)
     ledger = issueclaims.IssueLedger(
         claims.GitBackend(ex.root, ex.remote, branch="legal-factory/issue-claims"), ex.now,
@@ -4545,7 +4546,8 @@ def op_issue(ex, request, given):
     result = ledger.transition(operation, p["issue"], request["sessionId"], request["requestId"],
                                sha256(dumps(request)), fence=p.get("fence"), ttl=p.get("ttl", 3600),
                                pull_request=p.get("pullRequest"), head_sha=p.get("headSha"),
-                               resolution=p.get("resolution", "COMPLETE"))
+                               resolution=p.get("resolution", "COMPLETE"),
+                               previous_head_sha=p.get("previousHeadSha"))
     if operation == "submit" and ledger.base == "main":
         issueadmission.after_submit(result["claim"], ledger.backend.read)
     return result, {}
