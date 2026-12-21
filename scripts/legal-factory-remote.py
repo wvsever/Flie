@@ -633,7 +633,7 @@ def prioritize_independent_claims(ex, visits, active, known_pending, global_rows
     return ordered, promotions, bypassed
 
 
-LEASE_ONLY_OPERATIONS = frozenset({"claims.renew", "claims.release", "claims.expire"})
+LEASE_ONLY_OPERATIONS = frozenset({"issues.claim", "issues.renew", "issues.release", "issues.submit", "issues.status", "claims.renew", "claims.release", "claims.expire"})
 
 
 def lease_only_request(raw):
