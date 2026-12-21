@@ -1,0 +1,2921 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-3cd1e390-02a6-42cb-94d2-629771d2d5a1",
+  "sessionId": "chatgpt-20261220-1731-b8d7",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 645,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-d61a804916e80942845378f7",
+      "phase": "INITIAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "GPT-6.2",
+        "sessionId": "chatgpt-20261220-1731-b8d7"
+      },
+      "baseCommit": "90a437f1b5931cc7f8c0f91bcde2f1ad0fabc407",
+      "startedAt": "2026-12-21T07:45:02Z",
+      "completedAt": "2026-12-21T08:00:41.779Z",
+      "assigned": [
+        "lk-12a93317-035f-45da-97e2-b21706992adc",
+        "lk-3286fe95-48b3-4249-875d-1d57c923554d",
+        "lk-5b9b6b27-4d96-4ce9-b91d-a28bca6e3583",
+        "lk-631d9121-aeec-4d2e-9507-653e896cea07",
+        "lk-7d67a560-96d0-4bf9-847d-2d2765587650",
+        "lk-95436492-a47d-419d-b285-34ff51bfdea3",
+        "lk-a3b1430c-2c21-443d-b9a3-b04f7846c1ed",
+        "lk-a625e791-c6c6-407b-9579-a9d77fd49399",
+        "lk-ad6c7175-a808-43e7-b654-1a6c4ad37849",
+        "lk-f4e279fe-342b-4816-aafc-c77bb1d1d32a"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-12a93317-035f-45da-97e2-b21706992adc",
+          "inputSha256": "2bc9410c8c121db9ce7ffcd001b566a6447979a05cde068ee0e67e295f288a04",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "Annual examination organisation, registration certificate and success certificate are independent obligations with different events and conditions, despite common Institute actor.",
+              "proposedCorrection": "Split the obligations and link the distinct triggers and outputs.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e5"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "COVERAGE",
+              "severity": "MAJOR",
+              "path": "/conditions",
+              "explanation": "Article 3 §1 admission routes are only in limitations; certificate issuance should not imply universal exam admission.",
+              "proposedCorrection": "Link the admission rule and distinguish registration from permission to sit and licence award.",
+              "evidenceIds": [
+                "e2",
+                "e6"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f3",
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/limitations",
+              "explanation": "Current applicability is not independently verified through the assessment date.",
+              "proposedCorrection": "Verify amendment and commencement history.",
+              "evidenceIds": [
+                "e7",
+                "e8"
+              ],
+              "resolution": "OPEN",
+              "missingSource": "Authentic Gazette enactment/amendment/commencement and relevant transitional instruments through 2026-12-21; archived publisher version metadata alone does not establish a complete effective interval"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-b8cdc3ef80e723c1b20dc955",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ac447c49f46d5cd9ecf1655d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f6c5c56b5ad0e87c27fb7992",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b0460f71c1d11f072990569d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c8be8a7016bceef5f11026e2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3728ec2b5358a99326993861",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-db9afd23bcf9039e29eff470",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0f8ef8b8f8f1efb1529573a1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9bd8e2752f934a4d4d173f0c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-40450270baa224038ede532b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c69e80e0b357dccf5427faa9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-88df21327b582f3c6df7a416",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Applicable ministerial certificate form and federal licence type/eligibility provisions",
+            "Authentic Gazette enactment/amendment/commencement and relevant transitional instruments through 2026-12-21; archived publisher version metadata alone does not establish a complete effective interval"
+          ],
+          "attestation": {
+            "propositionSha256": "2bc9410c8c121db9ce7ffcd001b566a6447979a05cde068ee0e67e295f288a04",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": true
+          },
+          "dependencyDigests": {},
+          "notes": "Both authentic-language Gazette extracts and the archived Justel text confirm annual minimum per licence type, ten working days from request for registration and twenty working days from examination for success certificate on at least 70%. Article 3 §1 limits exam admission to eligible natural persons; minister sets certificate content/form. The admission routes are first attempt without corresponding initial training or valid certificate for same type. The three Institute duties have distinct triggers and outputs. A registration certificate is not a licence or an entitlement to participate regardless of admission."
+        },
+        {
+          "propositionId": "lk-3286fe95-48b3-4249-875d-1d57c923554d",
+          "inputSha256": "1ffafca19bdb8633fb5af3c64e19a4f4e042774d32105570df28429e8eefc883",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MAJOR",
+              "path": "/conditions",
+              "explanation": "Art 15 §3(e),(f) also prescribe non-taxable price and return breakdown/period totals, §4 daily totals per establishment and rate; paper carryforward and cash-register exception are omitted.",
+              "proposedCorrection": "Split and bind exact statutory book types, mandatory particulars and exceptions.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e5"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "Distinct bookkeeping forms, supporting evidence, invoice entries and daily receipts rules are bundled.",
+              "proposedCorrection": "Split by book type and trigger.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e6",
+                "e10"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f3",
+              "code": "TIME",
+              "severity": "MAJOR",
+              "path": "/quantities/0",
+              "explanation": "The 500 EUR amendment is dated explicitly by the footnote to 10 January 2026, but the operative condition gives only the amendment date.",
+              "proposedCorrection": "Use effective date, not signing date, and verify any later changes.",
+              "evidenceIds": [
+                "e6",
+                "e8"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-14927676543e80804e3e7051",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6737430bf320608acbe5bc5b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-fcf29c92ca91b2f2e2b0fe6c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0d8f8e40e8e126ddab7493e7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-df74c2e043eb546b29bc2102",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9f631e7e630a8f337d9768e5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-fd84332dfad42fd30e11b317",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-35f808d90113ec6067d56a1d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-224d83d3a509d91fbc955463",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Current Art 14 scope, electronic bookkeeping requirements and authoritative post-amendment history",
+            "Authentic Gazette enactment/amendment/commencement and relevant transitional instruments through 2026-12-21; archived publisher version metadata alone does not establish a complete effective interval"
+          ],
+          "attestation": {
+            "propositionSha256": "1ffafca19bdb8633fb5af3c64e19a4f4e042774d32105570df28429e8eefc883",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "dependencyDigests": {},
+          "notes": "The supporting documents, paper-entry correction rule, invoice particulars, >500 EUR including VAT per usual commercial unit, and global-entry exception are supported. Consolidated amendment footnote explicitly dates Article 2 to 10 January 2026. Non-taxable transaction price and return breakdown/period totals under §3(e),(f) and daily totals per establishment/rate under §4 are omitted; 'per rate' is where necessary. Article 15 §1 covers paper/electronic identification, §2 electronic cash tickets in specified cases and paper-page total carryforward. §4 separate entry applies to goods, not generic services; minister may permit rate aggregation with adjusted allocation method. The report to King explains rather than creates law. Prior commentary embedded in digest-bearing record; non-blind substantive review."
+        },
+        {
+          "propositionId": "lk-5b9b6b27-4d96-4ce9-b91d-a28bca6e3583",
+          "inputSha256": "7742dc857ff92dbdf3bbad209d6e577d73174f59582f64e86aee3525b3110789",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EVIDENCE",
+              "severity": "MAJOR",
+              "path": "/evidence",
+              "explanation": "Four evidence bindings are unverified and source is expressly SECONDARY; targeted exact-phrase search found no independent primary source.",
+              "proposedCorrection": "Acquire and bind authentic Article 27 and amending text, retaining unverified status until verified.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4"
+              ],
+              "resolution": "OPEN",
+              "missingSource": "Authentic Belgian Gazette RD 29 June 2015 Art 2 and amendments"
+            },
+            {
+              "id": "f2",
+              "code": "CONDITIONS",
+              "severity": "MAJOR",
+              "path": "/conditions",
+              "explanation": "Secondary §1(b) requires continuing ownership for free availability and §4 requires auditable records and necessary guarantees; operative conditions omit both.",
+              "proposedCorrection": "Add these necessary predicates and distinguish the rescue-unit route, subject to primary confirmation.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e4"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-8cce1d4eb68be70179bd92b9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d4d2c8992ed4877d3f4f1a9e",
+              "outcome": "BLOCKED"
+            },
+            {
+              "passageId": "p-2cee66137e5ca52693218e00",
+              "outcome": "BLOCKED"
+            },
+            {
+              "passageId": "p-05ba3d8551e74c232a8fca81",
+              "outcome": "BLOCKED"
+            },
+            {
+              "passageId": "p-97e3a0868546138bf82bb59a",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Gazette RD 29 June 2015 Art 2 replacing RD 7 Art 27, current consolidated legislation, relevant Commission decision and §§5–7",
+            "Authentic Gazette enactment/amendment/commencement and relevant transitional instruments through 2026-12-21; archived publisher version metadata alone does not establish a complete effective interval"
+          ],
+          "attestation": {
+            "propositionSha256": "7742dc857ff92dbdf3bbad209d6e577d73174f59582f64e86aee3525b3110789",
+            "policyVersion": "2.1.0",
+            "evidenceRead": false,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "dependencyDigests": {},
+          "notes": "Unofficial French text supports relief for approved bodies, the reconstruction exclusion, and Commission decision; however free availability requires continued ownership by the body, rescue units have a separate route and §4 requires auditable records and sufficient guarantees. All four cited evidence bindings are PASSAGE_UNVERIFIED; the targeted search yielded only the same SECONDARY source. Primary Article 27 replacement of 29 June 2015, subsequent amendments, relevant EU Commission decision and §§5–7 controls on loans/transfers/loss of conditions are not verified. Suspension pending decision is conditional on undertaking to pay if relief denied. Prior commentary embedded in digest-bearing record; non-blind substantive review."
+        },
+        {
+          "propositionId": "lk-631d9121-aeec-4d2e-9507-653e896cea07",
+          "inputSha256": "ab5a72b8faf4ec62c93e01ef60e6c23fe889c92d54a5e623be8654b583557391",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "Original Annex 11 proves historical insertion only; current classification under the successor enforcement regime remains unverified.",
+              "proposedCorrection": "Verify successor list and transition; label historical insertion separately.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e5"
+              ],
+              "resolution": "OPEN",
+              "missingSource": "2025 enforcement decree and operative infringement list"
+            },
+            {
+              "id": "f2",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "Enforcement authority framework and multiple underlying infringement classifications are distinct legal claims.",
+              "proposedCorrection": "Separate enforcement cross-reference from individual operative infringement definitions.",
+              "evidenceIds": [
+                "e1",
+                "e3",
+                "e4"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-1f4fd8383f69e5caead85efd",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1e03ca8c1abbf1919ae5aab1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1020ee5bc78e63a4e05c73a1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-21bd34ffd848242345771a15",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0ae2b8e0962989afd5062595",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-80346f13bf1ce086400c9e79",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-13888ca241ecc63a13fc4b9b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0fc42a4dd171f2650d31fd86",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b9822e81cd3467c3e96dd8c3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e9b632f7c44936b7caf39f8e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e00d196c29741582874d3a6e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-83cc2f4d52fb3f634ae36861",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d952434149ff1c8eae488079",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic 23 May 2025 enforcement implementing decree, repeal/transition of 2008 decree and successor infringement list, current DABM Title XVI and VLAREL Art 34/49",
+            "Authentic Gazette enactment/amendment/commencement and relevant transitional instruments through 2026-12-21; archived publisher version metadata alone does not establish a complete effective interval"
+          ],
+          "attestation": {
+            "propositionSha256": "ab5a72b8faf4ec62c93e01ef60e6c23fe889c92d54a5e623be8654b583557391",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "dependencyDigests": {},
+          "notes": "Archived Art 58 refers to DABM title XVI chapters III, IV, VII; Art 86 inserts Annex XXII in the 2008 enforcement decree and Annex 11 includes signatures and laboratory-recognition reporting. The list is original 2011 language, not evidence that it is the currently operative infringement list; targeted search for the 23 May 2025 replacement returned no hits. Current 2025 enforcement decree, repeals, transition and latest Art 34/49 wording remain unverified. Laboratory result comparability is a further distinct Annex duty. Authorities enforce; recognised persons perform underlying obligations. Prior commentary embedded in digest-bearing record; non-blind substantive review."
+        },
+        {
+          "propositionId": "lk-7d67a560-96d0-4bf9-847d-2d2765587650",
+          "inputSha256": "dd58f1ece48fb50bcbab3433714349d5e286683b77a2385e9269745cdf38d231",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MAJOR",
+              "path": "/title",
+              "explanation": "Title cites §§1/1,2/1,3,4 but soil remediation trigger is §3/1; future successor changes coordinator scope.",
+              "proposedCorrection": "Correct paragraph and split date-specific successor; verify current Art 6.",
+              "evidenceIds": [
+                "e3",
+                "e5",
+                "e6"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "Lab subdomain, continuing-training and soil signing-authority triggers concern different actors, events and exceptions.",
+              "proposedCorrection": "Split into three linked lapse rules, with separate 2027 coverage.",
+              "evidenceIds": [
+                "e2",
+                "e3",
+                "e5"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f3",
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/timing",
+              "explanation": "Archived version metadata and successor text are read, but authentic amendments and currently applicable Art 6 category text are not independently verified.",
+              "proposedCorrection": "Bind legal effective intervals and applicable category definitions.",
+              "evidenceIds": [
+                "e1",
+                "e3"
+              ],
+              "resolution": "OPEN",
+              "missingSource": "Authentic Gazette enactment/amendment/commencement and relevant transitional instruments through 2026-12-21; archived publisher version metadata alone does not establish a complete effective interval"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-838bfd55a70c736453870119",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-703c7f8145ff1a2b35f861e6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a2f55c5bc4aae5cbaf3e09c5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4c0e5a6f5f41863bec3dea4a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-74af18caec36e0f8648a9ff1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-90bb5697c77a526a3d608f02",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f6c6164ef053fcbf5348a2cc",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-79cff4229780f473ec515fbb",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5e66257c3c50671a5a39ea76",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-40af349db8ce4902ccd16f5e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-92c93f871f810ae9ca235d5a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ee65ef8e6b5eb45aab9672b2",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic 1 Oct 2026 amending decree and commencement, current Art 6 category mapping after 10 Dec 2026, Art 53/4 and training hours",
+            "Authentic Gazette enactment/amendment/commencement and relevant transitional instruments through 2026-12-21; archived publisher version metadata alone does not establish a complete effective interval"
+          ],
+          "attestation": {
+            "propositionSha256": "dd58f1ece48fb50bcbab3433714349d5e286683b77a2385e9269745cdf38d231",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "dependencyDigests": {},
+          "notes": "The three lapse triggers are supported in archived 2025–2026 wording. Soil remediation signing-authority trigger is §3/1, not §3. Future 2027 §2/1 removes environmental coordinator while the two historical re-recognition paragraphs remain after §2/2; lab and soil rules remain. The attached Art 6 excerpt ends 10 Dec 2026 and does not establish the full actor mapping at review date. Two-year training lapse has a competent-division force-majeure decision and new period; remaining hours needed for re-recognition. §3/1 ninety-day rule has no such force-majeure exception in §3. Notification under §4 follows lapse; no separate decision for lapse itself. Prior commentary embedded in digest-bearing record; non-blind substantive review."
+        },
+        {
+          "propositionId": "lk-95436492-a47d-419d-b285-34ff51bfdea3",
+          "inputSha256": "00d2b203dd8ed3ffe684480436bf0f68af27075a4029b3a6be24b4dec041a0c4",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/title",
+              "explanation": "Minimum activity duration is eligibility requirement distinct from certificate issue duty and participant exception.",
+              "proposedCorrection": "Separate activity recognition condition and certificate issue rule.",
+              "evidenceIds": [
+                "e1",
+                "e3",
+                "e4"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "TIME",
+              "severity": "MAJOR",
+              "path": "/timing",
+              "explanation": "Art 19 retrospective recognition exception changed issuance deadline trigger for qualifying historical activities; not recorded.",
+              "proposedCorrection": "Scope ordinary deadline to non-transitional cases; document historical exception separately.",
+              "evidenceIds": [
+                "e4",
+                "e10",
+                "e11"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f3",
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/limitations",
+              "explanation": "Archived bilingual wording is confirmed, but later amendments and any corrigendum are unverified.",
+              "proposedCorrection": "Verify current text and correction history.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN",
+              "missingSource": "Authentic Gazette enactment/amendment/commencement and relevant transitional instruments through 2026-12-21; archived publisher version metadata alone does not establish a complete effective interval"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-50006472d4a0b7825e6fbcf0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c09771de859b43a1d18bf4c3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-905cd498eaf74c25dfce5462",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-43211bad58fa1485541da46b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3774d72b41d857155048db51",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-722f4645b7e18f86b191fe31",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-37651a82e6e8ad0bc2c77f99",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c8be8a7016bceef5f11026e2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3728ec2b5358a99326993861",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-db9afd23bcf9039e29eff470",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0f8ef8b8f8f1efb1529573a1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9bd8e2752f934a4d4d173f0c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-40450270baa224038ede532b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-75afc7f5ea0733a8392447ae",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7b942d8ef2f499bf175b2c02",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic corrigendum if any for Dutch duration wording; current recognition procedure and ministerial certificate form",
+            "Authentic Gazette enactment/amendment/commencement and relevant transitional instruments through 2026-12-21; archived publisher version metadata alone does not establish a complete effective interval"
+          ],
+          "attestation": {
+            "propositionSha256": "00d2b203dd8ed3ffe684480436bf0f68af27075a4029b3a6be24b4dec041a0c4",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": true
+          },
+          "dependencyDigests": {},
+          "notes": "French minimum three hours is explicit, Dutch contains '3 duur'; both support full attendance and twenty working days after training. Article 9 §2 prohibits double certification of initial module. Article 19 historically shifted the issuance clock to notification of recognition for approved retrospective applications through 2018; omitted from temporal scope. Activity must be recognised for same licence type, meet other Art 8 conditions and ministerial form. Art 9 §3 separate Brussels-law knowledge certificate; historical Art 19 exception is not current ordinary issuance rule."
+        },
+        {
+          "propositionId": "lk-a3b1430c-2c21-443d-b9a3-b04f7846c1ed",
+          "inputSha256": "66928376722181da17426c55d7fc39ec59158e00a7c48ba135ee9c7f46c037c0",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MAJOR",
+              "path": "/actor/text",
+              "explanation": "Art 3(9) also deems public-space managers professional users; Art 3(13) includes private contractors doing such work for public services.",
+              "proposedCorrection": "Explicitly include deemed public-space category and plant protection product restriction.",
+              "evidenceIds": [
+                "e9",
+                "e10"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "Knowledge, exam route, failed-candidate retraining, basic training durations, renewal training counts and enforcement are distinct legal claims.",
+              "proposedCorrection": "Split by lifecycle event and actor while linking shared definition.",
+              "evidenceIds": [
+                "e1",
+                "e4",
+                "e6",
+                "e7",
+                "e8",
+                "e13"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f3",
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/limitations",
+              "explanation": "Authentic amendments and federal/Brussels implementing rules not completely verified.",
+              "proposedCorrection": "Verify legal version coverage and P2s route; retain territorial ambiguity.",
+              "evidenceIds": [
+                "e11",
+                "e12"
+              ],
+              "resolution": "OPEN",
+              "missingSource": "Authentic Gazette enactment/amendment/commencement and relevant transitional instruments through 2026-12-21; archived publisher version metadata alone does not establish a complete effective interval"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-fcf60ad5f67b7a31a5c4e123",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b81bd6728fdef4afde4ea0b3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9406d15d23043023038ec0c3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-29747dbceda005b4fced097f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-74b40278815c609a3ff994c2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-acaa02186817accef6ca22f7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-94f415f804cd415240b43158",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bf2dd94b6642619e7a4bf07d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0a1f19539edb0305a8de14f4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9df7df5c1615dade78606365",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0f8ef8b8f8f1efb1529573a1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9bd8e2752f934a4d4d173f0c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-40450270baa224038ede532b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c8be8a7016bceef5f11026e2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3728ec2b5358a99326993861",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-db9afd23bcf9039e29eff470",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3774fafcbc0b9839e628f5ac",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2e55146f8688f0cda92cdeec",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-424575264146dd2b902e9266",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Federal RD 19 March 2013 current P2s route and Art 31 diplomas, Annex II, current regional enforcement Art 31 and implementing instruments",
+            "Authentic Gazette enactment/amendment/commencement and relevant transitional instruments through 2026-12-21; archived publisher version metadata alone does not establish a complete effective interval"
+          ],
+          "attestation": {
+            "propositionSha256": "66928376722181da17426c55d7fc39ec59158e00a7c48ba135ee9c7f46c037c0",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "dependencyDigests": {},
+          "notes": "Knowledge obligation, exam/diploma routes, training counts and enforcement are supported. Art 3(9) expressly deems public-space managers professional users, including private persons/entities acting for public services under Art 3(13); missing from scope. P2s excepted from exam route, not from knowledge duty; federal award is distinct. Art 2 limits ordinance to plant protection products, not all biocides; Annex II topics, federal RD 19 March 2013 type/renewal, Brussels environmental enforcement Art 31 and public-space prohibition are material context. Different actors/triggers across initial access, retake, renewal and enforcement. Prior commentary embedded in digest-bearing record; non-blind substantive review."
+        },
+        {
+          "propositionId": "lk-a625e791-c6c6-407b-9579-a9d77fd49399",
+          "inputSha256": "f54bd15e3c7537d7e6af105f3f264aedd7d1043e5f8827f74d227d958386d20b",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MAJOR",
+              "path": "/conditions",
+              "explanation": "§2 inventory filing is a necessary precondition; §1 capital goods require unexpired Art 48 §2 period. Neither is operative.",
+              "proposedCorrection": "Add exact inventory particulars and filing condition and capital-goods adjustment period.",
+              "evidenceIds": [
+                "e2",
+                "e3"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "COVERAGE",
+              "severity": "MAJOR",
+              "path": "/timing",
+              "explanation": "§3 carryforward and prohibition on ordonnancement/payment equivalents during first eleven monthly/three quarterly returns is missing.",
+              "proposedCorrection": "Separate historic carryforward and final 2019 return from refund availability.",
+              "evidenceIds": [
+                "e4",
+                "e5"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f3",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "Eligibility for different goods, inventory, adjustment calculation and return mechanics are separate claims.",
+              "proposedCorrection": "Split historical eligibility and procedural obligations.",
+              "evidenceIds": [
+                "e2",
+                "e3",
+                "e4"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-392b49c77b42e956c50feb21",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-de2d5b6548d8408aeefc9434",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bfc8a05ec8e3e1c104e6bf5f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-efd438a3e1d9b1405cd8b5fd",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-45f75a697a916dd686ccc6e6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c47642cb974816a28d4d756e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-fb248562aa689b69141f5ab2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3580d28231d604597bce8926",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic RD 12 May 2019 Art 6, historical VAT Code Art 44/48 and ministerial regularisation modalities",
+            "Authentic Gazette enactment/amendment/commencement and relevant transitional instruments through 2026-12-21; archived publisher version metadata alone does not establish a complete effective interval"
+          ],
+          "attestation": {
+            "propositionSha256": "f54bd15e3c7537d7e6af105f3f264aedd7d1043e5f8827f74d227d958386d20b",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "dependencyDigests": {},
+          "notes": "Historical cutoff and reduction/box 71 supported; §2 expressly makes regularisation conditional on filing two-copy detailed inventory with competent VAT service. §1(2),(3) require unexpired Art 48 §2 adjustment period; §3 prohibits payment-equivalent operations for first eleven monthly/three quarterly returns. These material restrictions omitted. Unused non-capital goods/services subsequently used for qualifying rental, capital goods subject to rental or used for it, Art 45–49 and Art 3 rules, ministerial modalities; exact historical Gazette and VAT Code references not independently verified. Prior commentary embedded in digest-bearing record; non-blind substantive review."
+        },
+        {
+          "propositionId": "lk-ad6c7175-a808-43e7-b654-1a6c4ad37849",
+          "inputSha256": "746756303dfc46bcfad67a5424941acb6ea55e48346021abb55f0f5ae6378261",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "Three separate VAT debtor rules under §§1–3 are combined, each with different actors and triggers.",
+              "proposedCorrection": "Split historical joint liability, valuation and foreign-service rules.",
+              "evidenceIds": [
+                "e1",
+                "e4",
+                "e5"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "SCOPE",
+              "severity": "MAJOR",
+              "path": "/conditions",
+              "explanation": "The operative scope lacks invoice duty under Arts 50/52, Art 59 §2 inadequate valuation basis, and Art 21 §3 7 deemed-location predicate; release is proportional.",
+              "proposedCorrection": "State each exact trigger and proportionate relief, retaining historical-only designation.",
+              "evidenceIds": [
+                "e1",
+                "e3",
+                "e4",
+                "e5"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-4b6bc511c2674667e1628ab6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2fb2125737c8db6ba3b6075f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f472cdf9aad9d7dcca40b304",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c2ca8ad68f1afd1350e766b5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b37a8ae52a92b6d48ac3a7f7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bb38ce2692132d9bb30299fa",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Laws 8 Aug 1980, 22 Dec 1989, 28 Dec 1992 and historical Arts 21,50,52,59",
+            "Authentic Gazette enactment/amendment/commencement and relevant transitional instruments through 2026-12-21; archived publisher version metadata alone does not establish a complete effective interval"
+          ],
+          "attestation": {
+            "propositionSha256": "746756303dfc46bcfad67a5424941acb6ea55e48346021abb55f0f5ae6378261",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "dependencyDigests": {},
+          "notes": "Historical three paragraphs and replacement from 1993 supported by administrative consolidation. §1 applies to invoice required under Arts 50/52 or implementing rules; relief proportional to proved payment. §2 applies when Art 59 §2 valuation can be requested and inadequate basis found; §3 concerns Art 21 §3 7 services deemed in Belgium, not any foreign service. Historical cross-referenced legal texts and enactments establishing period not verified; §3 King sets payment modalities. Distinct debtor rules not current VAT liability and no analogy to Art 51bis established. Prior commentary embedded in digest-bearing record; non-blind substantive review."
+        },
+        {
+          "propositionId": "lk-f4e279fe-342b-4816-aafc-c77bb1d1d32a",
+          "inputSha256": "c6bf5650f3de852282acb5e84c755f4702ef11742eccfd7c5809e274afb95a86",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MAJOR",
+              "path": "/timing/0",
+              "explanation": "Both authentic language extracts substantiate irreconciled deadline-unit discrepancy; no authoritative resolution retrieved.",
+              "proposedCorrection": "Preserve both readings and prohibit automated deadline until competent interpretation/corrigendum is established.",
+              "evidenceIds": [
+                "e5",
+                "e6",
+                "e9",
+                "e10"
+              ],
+              "resolution": "OPEN",
+              "missingSource": "Authentic corrigendum or competent interpretation of Art 7"
+            },
+            {
+              "id": "f2",
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/limitations",
+              "explanation": "Current applicability and corrigendum history remain unverified.",
+              "proposedCorrection": "Verify authoritative amendments and preserve bounded uncertainty.",
+              "evidenceIds": [
+                "e11",
+                "e12"
+              ],
+              "resolution": "OPEN",
+              "missingSource": "Authentic Gazette enactment/amendment/commencement and relevant transitional instruments through 2026-12-21; archived publisher version metadata alone does not establish a complete effective interval"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-31293cb56a0fcef6f956d237",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a6ab8d4e1896a9e6a5f322a3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-50006472d4a0b7825e6fbcf0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c8be8a7016bceef5f11026e2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3728ec2b5358a99326993861",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-db9afd23bcf9039e29eff470",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0f8ef8b8f8f1efb1529573a1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9bd8e2752f934a4d4d173f0c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-40450270baa224038ede532b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8eb81eccb9cea10ef83fe3c7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c69e80e0b357dccf5427faa9",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic corrigendum or competent interpretation of bilingual 20-day discrepancy, current ministerial form and recognition provisions",
+            "Authentic Gazette enactment/amendment/commencement and relevant transitional instruments through 2026-12-21; archived publisher version metadata alone does not establish a complete effective interval"
+          ],
+          "attestation": {
+            "propositionSha256": "c6bf5650f3de852282acb5e84c755f4702ef11742eccfd7c5809e274afb95a86",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": true
+          },
+          "dependencyDigests": {},
+          "notes": "The bilingual Gazette confirms attendance thresholds, three years from issue and two attempts; genuine Dutch 20 days vs French 20 working days discrepancy, Dutch archived Justel repeats 20 days. Existing record explicitly preserves both. No authoritative corrigendum or interpretation verified. Article 3 §1 links access to valid same-type certificate. Recognition is same licence type and minister sets form/content. Annex II B(4) requires repeated attendance checks. Certificate validity is not licence validity; retake rule of ordinance Art 14 and Art 3 admission must be read together."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at 90a437f1b5931cc7f8c0f91bcde2f1ad0fabc407",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 10.5
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at 90a437f1b5931cc7f8c0f91bcde2f1ad0fabc407",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 4.4
+        }
+      ],
+      "sourceSnapshot": [],
+      "notes": "LR7-C substantive reassessment using shared immutable prepared bundle and targeted source requests. No PASS. Secondary-source VAT evidence blockers retained explicitly as INCOMPLETE; no legal force or completeness claimed."
+    },
+    "assessments": [
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-12a93317-035f-45da-97e2-b21706992adc",
+        "propositionDigest": "2bc9410c8c121db9ce7ffcd001b566a6447979a05cde068ee0e67e295f288a04",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-lez-annex-gazette-2017-05-09": "2788a896316a0dfb1416a0db083ada8cf61c15adf5080d52a10419cc19b2fc53",
+          "brussels-phytolicence-training-decree-2017-03-31": "7aefafd78a51f7c08fdc6587316edffe953f004e4f39daf3ba52317037939d8a"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-21",
+        "reviewerSession": "chatgpt-20261220-1731-b8d7",
+        "resultReference": "docs/legal-knowledge/review/results/lp-d61a804916e80942845378f7-INITIAL_REVIEW-chatgpt-20261220-1731-b8d7.json",
+        "resultSha256": "f94164ac9c1d1f60ffc7900d9aeb8e6fb64ee0e0f185c450daf2a1353c96755a",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "Both authentic-language Gazette extracts and the archived Justel text confirm annual minimum per licence type, ten working days from request for registration and twenty working days from examination for success certificate on at least 70%. Article 3 §1 limits exam admission to eligible natural persons; minister sets certificate content/form.",
+            "reviewedScope": "Brussels decree 31 March 2017 arts. 3–4, 20; Gazette 9 May 2017",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e5",
+              "p-c69e80e0b357dccf5427faa9",
+              "p-88df21327b582f3c6df7a416"
+            ],
+            "missingSources": [
+              "Applicable ministerial certificate form and federal licence type/eligibility provisions",
+              "Authentic Gazette enactment/amendment/commencement and relevant transitional instruments through 2026-12-21; archived publisher version metadata alone does not establish a complete effective interval"
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The admission routes are first attempt without corresponding initial training or valid certificate for same type. The three Institute duties have distinct triggers and outputs. A registration certificate is not a licence or an entitlement to participate regardless of admission.",
+            "reviewedScope": "Brussels decree 31 March 2017 arts. 3–4, 20; Gazette 9 May 2017",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e5",
+              "p-c69e80e0b357dccf5427faa9",
+              "p-88df21327b582f3c6df7a416"
+            ],
+            "missingSources": [
+              "Applicable ministerial certificate form and federal licence type/eligibility provisions",
+              "Authentic Gazette enactment/amendment/commencement and relevant transitional instruments through 2026-12-21; archived publisher version metadata alone does not establish a complete effective interval"
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Cited legislative text and listed additional passages inspected; authentic amendment history and material context remain incomplete.",
+            "reviewedScope": "Brussels decree 31 March 2017 arts. 3–4, 20; Gazette 9 May 2017",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e5",
+              "p-c69e80e0b357dccf5427faa9",
+              "p-88df21327b582f3c6df7a416"
+            ],
+            "missingSources": [
+              "Applicable ministerial certificate form and federal licence type/eligibility provisions",
+              "Authentic Gazette enactment/amendment/commencement and relevant transitional instruments through 2026-12-21; archived publisher version metadata alone does not establish a complete effective interval"
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "The archived wording and date metadata do not establish an independently verified legal applicability interval. ",
+            "reviewedScope": "Brussels decree 31 March 2017 arts. 3–4, 20; Gazette 9 May 2017",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e5",
+              "p-c69e80e0b357dccf5427faa9",
+              "p-88df21327b582f3c6df7a416"
+            ],
+            "missingSources": [
+              "Authentic Gazette enactment/amendment/commencement and relevant transitional instruments through 2026-12-21; archived publisher version metadata alone does not establish a complete effective interval"
+            ]
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "Natural person applying to take the relevant Brussels basic examination under Art 3 §1; Institute's registration and success-certificate administration. No complete applicability attestation.",
+            "reviewedScope": "Brussels decree 31 March 2017 arts. 3–4, 20; Gazette 9 May 2017",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e5",
+              "p-c69e80e0b357dccf5427faa9",
+              "p-88df21327b582f3c6df7a416"
+            ],
+            "missingSources": [
+              "Applicable ministerial certificate form and federal licence type/eligibility provisions",
+              "Authentic Gazette enactment/amendment/commencement and relevant transitional instruments through 2026-12-21; archived publisher version metadata alone does not establish a complete effective interval"
+            ],
+            "scenario": {
+              "actor": "Brussels Institute for Environmental Management",
+              "jurisdiction": "BE-BRU",
+              "facts": [
+                "Natural person applying to take the relevant Brussels basic examination under Art 3 §1; Institute's registration and success-certificate administration."
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Different obligations or triggers are bundled. Distinguish registration, examination organisation, success certification and federal licence award; apply admission predicates only to exam access.",
+            "reviewedScope": "Brussels decree 31 March 2017 arts. 3–4, 20; Gazette 9 May 2017",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e5",
+              "p-c69e80e0b357dccf5427faa9",
+              "p-88df21327b582f3c6df7a416"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No complete semantic comparison of the current corpus was performed.",
+            "reviewedScope": "Brussels decree 31 March 2017 arts. 3–4, 20; Gazette 9 May 2017",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e5",
+              "p-c69e80e0b357dccf5427faa9",
+              "p-88df21327b582f3c6df7a416"
+            ],
+            "missingSources": [
+              "Full current-corpus semantic comparison including equivalent and overlapping records"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Distinguish registration, examination organisation, success certification and federal licence award; apply admission predicates only to exam access.",
+            "reviewedScope": "Brussels decree 31 March 2017 arts. 3–4, 20; Gazette 9 May 2017",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e5",
+              "p-c69e80e0b357dccf5427faa9",
+              "p-88df21327b582f3c6df7a416"
+            ],
+            "missingSources": [
+              "Applicable ministerial certificate form and federal licence type/eligibility provisions",
+              "Authentic Gazette enactment/amendment/commencement and relevant transitional instruments through 2026-12-21; archived publisher version metadata alone does not establish a complete effective interval"
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "INDIRECT",
+            "rationale": "Training evidence and licence preparation for landscaping/field-service workers; deadlines are Institute duties, not contractor duties.",
+            "reviewedScope": "Brussels decree 31 March 2017 arts. 3–4, 20; Gazette 9 May 2017",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e5",
+              "p-c69e80e0b357dccf5427faa9",
+              "p-88df21327b582f3c6df7a416"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": []
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-3286fe95-48b3-4249-875d-1d57c923554d",
+        "propositionDigest": "1ffafca19bdb8633fb5af3c64e19a4f4e042774d32105570df28429e8eefc883",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "vat-royal-decree-1-1992": "d267135958110ccdce60ce8586404a88c221cb15c97d7902dfa4ec49aa8e8474",
+          "vat-royal-decree-2025-12-17": "84a7a2415e449d50a6e6f20f241c1b895b1ae617258fc4355fdd87e2f6806f32"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-21",
+        "reviewerSession": "chatgpt-20261220-1731-b8d7",
+        "resultReference": "docs/legal-knowledge/review/results/lp-d61a804916e80942845378f7-INITIAL_REVIEW-chatgpt-20261220-1731-b8d7.json",
+        "resultSha256": "f94164ac9c1d1f60ffc7900d9aeb8e6fb64ee0e0f185c450daf2a1353c96755a",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "The supporting documents, paper-entry correction rule, invoice particulars, >500 EUR including VAT per usual commercial unit, and global-entry exception are supported. Consolidated amendment footnote explicitly dates Article 2 to 10 January 2026. Non-taxable transaction price and return breakdown/period totals under §3(e),(f) and daily totals per establishment/rate under §4 are omitted; 'per rate' is where necessary.",
+            "reviewedScope": "VAT RD 1 of 29 Dec 1992 Art 15 §§1–4, amending RD 17 Dec 2025 Art 2",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e5",
+              "e8",
+              "e10",
+              "p-fcf29c92ca91b2f2e2b0fe6c"
+            ],
+            "missingSources": [
+              "Current Art 14 scope, electronic bookkeeping requirements and authoritative post-amendment history",
+              "Authentic Gazette enactment/amendment/commencement and relevant transitional instruments through 2026-12-21; archived publisher version metadata alone does not establish a complete effective interval"
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Article 15 §1 covers paper/electronic identification, §2 electronic cash tickets in specified cases and paper-page total carryforward. §4 separate entry applies to goods, not generic services; minister may permit rate aggregation with adjusted allocation method. The report to King explains rather than creates law.",
+            "reviewedScope": "VAT RD 1 of 29 Dec 1992 Art 15 §§1–4, amending RD 17 Dec 2025 Art 2",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e5",
+              "e8",
+              "e10",
+              "p-fcf29c92ca91b2f2e2b0fe6c"
+            ],
+            "missingSources": [
+              "Current Art 14 scope, electronic bookkeeping requirements and authoritative post-amendment history",
+              "Authentic Gazette enactment/amendment/commencement and relevant transitional instruments through 2026-12-21; archived publisher version metadata alone does not establish a complete effective interval"
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Cited legislative text and listed additional passages inspected; authentic amendment history and material context remain incomplete.",
+            "reviewedScope": "VAT RD 1 of 29 Dec 1992 Art 15 §§1–4, amending RD 17 Dec 2025 Art 2",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e5",
+              "e8",
+              "e10",
+              "p-fcf29c92ca91b2f2e2b0fe6c"
+            ],
+            "missingSources": [
+              "Current Art 14 scope, electronic bookkeeping requirements and authoritative post-amendment history",
+              "Authentic Gazette enactment/amendment/commencement and relevant transitional instruments through 2026-12-21; archived publisher version metadata alone does not establish a complete effective interval"
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "The archived wording and date metadata do not establish an independently verified legal applicability interval. ",
+            "reviewedScope": "VAT RD 1 of 29 Dec 1992 Art 15 §§1–4, amending RD 17 Dec 2025 Art 2",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e5",
+              "e8",
+              "e10",
+              "p-fcf29c92ca91b2f2e2b0fe6c"
+            ],
+            "missingSources": [
+              "Authentic Gazette enactment/amendment/commencement and relevant transitional instruments through 2026-12-21; archived publisher version metadata alone does not establish a complete effective interval"
+            ]
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "Construction business keeping applicable VAT books, including a daily receipts book where required; goods sale and dated supporting documents. No complete applicability attestation.",
+            "reviewedScope": "VAT RD 1 of 29 Dec 1992 Art 15 §§1–4, amending RD 17 Dec 2025 Art 2",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e5",
+              "e8",
+              "e10",
+              "p-fcf29c92ca91b2f2e2b0fe6c"
+            ],
+            "missingSources": [
+              "Current Art 14 scope, electronic bookkeeping requirements and authoritative post-amendment history",
+              "Authentic Gazette enactment/amendment/commencement and relevant transitional instruments through 2026-12-21; archived publisher version metadata alone does not establish a complete effective interval"
+            ],
+            "scenario": {
+              "actor": "Taxable person required to maintain the specified Art 14 VAT books",
+              "jurisdiction": "BE",
+              "facts": [
+                "Construction business keeping applicable VAT books, including a daily receipts book where required; goods sale and dated supporting documents."
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Different obligations or triggers are bundled. Distinguish paper book and electronic requirements, invoice book and daily receipts, per-unit threshold and strict greater-than test; date the 250/500 transition.",
+            "reviewedScope": "VAT RD 1 of 29 Dec 1992 Art 15 §§1–4, amending RD 17 Dec 2025 Art 2",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e5",
+              "e8",
+              "e10",
+              "p-fcf29c92ca91b2f2e2b0fe6c"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No complete semantic comparison of the current corpus was performed.",
+            "reviewedScope": "VAT RD 1 of 29 Dec 1992 Art 15 §§1–4, amending RD 17 Dec 2025 Art 2",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e5",
+              "e8",
+              "e10",
+              "p-fcf29c92ca91b2f2e2b0fe6c"
+            ],
+            "missingSources": [
+              "Full current-corpus semantic comparison including equivalent and overlapping records"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Distinguish paper book and electronic requirements, invoice book and daily receipts, per-unit threshold and strict greater-than test; date the 250/500 transition.",
+            "reviewedScope": "VAT RD 1 of 29 Dec 1992 Art 15 §§1–4, amending RD 17 Dec 2025 Art 2",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e5",
+              "e8",
+              "e10",
+              "p-fcf29c92ca91b2f2e2b0fe6c"
+            ],
+            "missingSources": [
+              "Current Art 14 scope, electronic bookkeeping requirements and authoritative post-amendment history",
+              "Authentic Gazette enactment/amendment/commencement and relevant transitional instruments through 2026-12-21; archived publisher version metadata alone does not establish a complete effective interval"
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "DIRECT",
+            "rationale": "Relevant to accounting exports and evidence integrity; Flie timeline is not a statutory VAT book and cannot attest compliance.",
+            "reviewedScope": "VAT RD 1 of 29 Dec 1992 Art 15 §§1–4, amending RD 17 Dec 2025 Art 2",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e5",
+              "e8",
+              "e10",
+              "p-fcf29c92ca91b2f2e2b0fe6c"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": []
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-5b9b6b27-4d96-4ce9-b91d-a28bca6e3583",
+        "propositionDigest": "7742dc857ff92dbdf3bbad209d6e577d73174f59582f64e86aee3525b3110789",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "vat-royal-decrees-fisconet-collection-2026-02": "823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-21",
+        "reviewerSession": "chatgpt-20261220-1731-b8d7",
+        "resultReference": "docs/legal-knowledge/review/results/lp-d61a804916e80942845378f7-INITIAL_REVIEW-chatgpt-20261220-1731-b8d7.json",
+        "resultSha256": "f94164ac9c1d1f60ffc7900d9aeb8e6fb64ee0e0f185c450daf2a1353c96755a",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "UNVERIFIED",
+            "rationale": "Unofficial French text supports relief for approved bodies, the reconstruction exclusion, and Commission decision; however free availability requires continued ownership by the body, rescue units have a separate route and §4 requires auditable records and sufficient guarantees. All four cited evidence bindings are PASSAGE_UNVERIFIED; the targeted search yielded only the same SECONDARY source.",
+            "reviewedScope": "VAT RD 7 Art 27 §§1–4, unofficial FisconetPlus collection",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-97e3a0868546138bf82bb59a"
+            ],
+            "missingSources": [
+              "Authentic Belgian Gazette RD 29 June 2015 Art 2 replacing RD 7 Art 27, current consolidated legislation, relevant Commission decision and §§5–7",
+              "Authentic Gazette enactment/amendment/commencement and relevant transitional instruments through 2026-12-21; archived publisher version metadata alone does not establish a complete effective interval"
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Primary Article 27 replacement of 29 June 2015, subsequent amendments, relevant EU Commission decision and §§5–7 controls on loans/transfers/loss of conditions are not verified. Suspension pending decision is conditional on undertaking to pay if relief denied.",
+            "reviewedScope": "VAT RD 7 Art 27 §§1–4, unofficial FisconetPlus collection",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-97e3a0868546138bf82bb59a"
+            ],
+            "missingSources": [
+              "Authentic Belgian Gazette RD 29 June 2015 Art 2 replacing RD 7 Art 27, current consolidated legislation, relevant Commission decision and §§5–7",
+              "Authentic Gazette enactment/amendment/commencement and relevant transitional instruments through 2026-12-21; archived publisher version metadata alone does not establish a complete effective interval"
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Secondary text read, all four claim evidence bindings unverified; no primary source retrieved.",
+            "reviewedScope": "VAT RD 7 Art 27 §§1–4, unofficial FisconetPlus collection",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-97e3a0868546138bf82bb59a"
+            ],
+            "missingSources": [
+              "Authentic Belgian Gazette RD 29 June 2015 Art 2 replacing RD 7 Art 27, current consolidated legislation, relevant Commission decision and §§5–7",
+              "Authentic Gazette enactment/amendment/commencement and relevant transitional instruments through 2026-12-21; archived publisher version metadata alone does not establish a complete effective interval"
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "The archived wording and date metadata do not establish an independently verified legal applicability interval. ",
+            "reviewedScope": "VAT RD 7 Art 27 §§1–4, unofficial FisconetPlus collection",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-97e3a0868546138bf82bb59a"
+            ],
+            "missingSources": [
+              "Authentic Gazette enactment/amendment/commencement and relevant transitional instruments through 2026-12-21; archived publisher version metadata alone does not establish a complete effective interval"
+            ]
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "Qualifying disaster-relief imports for EU disaster victims; reconstruction materials excluded in secondary wording, subject to primary verification. No complete applicability attestation.",
+            "reviewedScope": "VAT RD 7 Art 27 §§1–4, unofficial FisconetPlus collection",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-97e3a0868546138bf82bb59a"
+            ],
+            "missingSources": [
+              "Authentic Belgian Gazette RD 29 June 2015 Art 2 replacing RD 7 Art 27, current consolidated legislation, relevant Commission decision and §§5–7",
+              "Authentic Gazette enactment/amendment/commencement and relevant transitional instruments through 2026-12-21; archived publisher version metadata alone does not establish a complete effective interval"
+            ],
+            "scenario": {
+              "actor": "Approved public or charitable/philanthropic importing body",
+              "jurisdiction": "BE",
+              "facts": [
+                "Qualifying disaster-relief imports for EU disaster victims; reconstruction materials excluded in secondary wording, subject to primary verification."
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "ATOMIC",
+            "rationale": "Narrow claim concerns a single certificate issuance or relief mechanism with related conditions.",
+            "reviewedScope": "VAT RD 7 Art 27 §§1–4, unofficial FisconetPlus collection",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-97e3a0868546138bf82bb59a"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No complete semantic comparison of the current corpus was performed.",
+            "reviewedScope": "VAT RD 7 Art 27 §§1–4, unofficial FisconetPlus collection",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-97e3a0868546138bf82bb59a"
+            ],
+            "missingSources": [
+              "Full current-corpus semantic comparison including equivalent and overlapping records"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Exemption is not a generic construction material relief; distinguish approved body, distribution vs availability retaining ownership, rescue-unit case, reconstruction exclusion and Commission decision.",
+            "reviewedScope": "VAT RD 7 Art 27 §§1–4, unofficial FisconetPlus collection",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-97e3a0868546138bf82bb59a"
+            ],
+            "missingSources": [
+              "Authentic Belgian Gazette RD 29 June 2015 Art 2 replacing RD 7 Art 27, current consolidated legislation, relevant Commission decision and §§5–7",
+              "Authentic Gazette enactment/amendment/commencement and relevant transitional instruments through 2026-12-21; archived publisher version metadata alone does not establish a complete effective interval"
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Only narrow import/disaster-relief background; no basis to offer exemption to rebuilding contractors.",
+            "reviewedScope": "VAT RD 7 Art 27 §§1–4, unofficial FisconetPlus collection",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "p-97e3a0868546138bf82bb59a"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": []
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-631d9121-aeec-4d2e-9507-653e896cea07",
+        "propositionDigest": "ab5a72b8faf4ec62c93e01ef60e6c23fe889c92d54a5e623be8654b583557391",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-vlarel-2010": "a93b4ad34e576417b70404ecc6c267af58a070f3c5ab278c72c2b28a518bb27f"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-21",
+        "reviewerSession": "chatgpt-20261220-1731-b8d7",
+        "resultReference": "docs/legal-knowledge/review/results/lp-d61a804916e80942845378f7-INITIAL_REVIEW-chatgpt-20261220-1731-b8d7.json",
+        "resultSha256": "f94164ac9c1d1f60ffc7900d9aeb8e6fb64ee0e0f185c450daf2a1353c96755a",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "UNVERIFIED",
+            "rationale": "Archived Art 58 refers to DABM title XVI chapters III, IV, VII; Art 86 inserts Annex XXII in the 2008 enforcement decree and Annex 11 includes signatures and laboratory-recognition reporting. The list is original 2011 language, not evidence that it is the currently operative infringement list; targeted search for the 23 May 2025 replacement returned no hits.",
+            "reviewedScope": "VLAREL Art 58, 86 and Annex 11 (2011 historical amendment)",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ],
+            "missingSources": [
+              "Authentic 23 May 2025 enforcement implementing decree, repeal/transition of 2008 decree and successor infringement list, current DABM Title XVI and VLAREL Art 34/49",
+              "Authentic Gazette enactment/amendment/commencement and relevant transitional instruments through 2026-12-21; archived publisher version metadata alone does not establish a complete effective interval"
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Current 2025 enforcement decree, repeals, transition and latest Art 34/49 wording remain unverified. Laboratory result comparability is a further distinct Annex duty. Authorities enforce; recognised persons perform underlying obligations.",
+            "reviewedScope": "VLAREL Art 58, 86 and Annex 11 (2011 historical amendment)",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ],
+            "missingSources": [
+              "Authentic 23 May 2025 enforcement implementing decree, repeal/transition of 2008 decree and successor infringement list, current DABM Title XVI and VLAREL Art 34/49",
+              "Authentic Gazette enactment/amendment/commencement and relevant transitional instruments through 2026-12-21; archived publisher version metadata alone does not establish a complete effective interval"
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Cited legislative text and listed additional passages inspected; authentic amendment history and material context remain incomplete.",
+            "reviewedScope": "VLAREL Art 58, 86 and Annex 11 (2011 historical amendment)",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ],
+            "missingSources": [
+              "Authentic 23 May 2025 enforcement implementing decree, repeal/transition of 2008 decree and successor infringement list, current DABM Title XVI and VLAREL Art 34/49",
+              "Authentic Gazette enactment/amendment/commencement and relevant transitional instruments through 2026-12-21; archived publisher version metadata alone does not establish a complete effective interval"
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "The archived wording and date metadata do not establish an independently verified legal applicability interval. ",
+            "reviewedScope": "VLAREL Art 58, 86 and Annex 11 (2011 historical amendment)",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ],
+            "missingSources": [
+              "Authentic Gazette enactment/amendment/commencement and relevant transitional instruments through 2026-12-21; archived publisher version metadata alone does not establish a complete effective interval"
+            ]
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "Flemish construction project engaging a recognised environmental expert or laboratory; assess report evidence without determining offence. No complete applicability attestation.",
+            "reviewedScope": "VLAREL Art 58, 86 and Annex 11 (2011 historical amendment)",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ],
+            "missingSources": [
+              "Authentic 23 May 2025 enforcement implementing decree, repeal/transition of 2008 decree and successor infringement list, current DABM Title XVI and VLAREL Art 34/49",
+              "Authentic Gazette enactment/amendment/commencement and relevant transitional instruments through 2026-12-21; archived publisher version metadata alone does not establish a complete effective interval"
+            ],
+            "scenario": {
+              "actor": "Environmental enforcement authorities and recognised VLAREL persons/laboratories",
+              "jurisdiction": "BE-VLG",
+              "facts": [
+                "Flemish construction project engaging a recognised environmental expert or laboratory; assess report evidence without determining offence."
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Different obligations or triggers are bundled. Separate historical insertion and enforcement cross-reference from current operative infringement classification. Do not equate omission with offence absent valid list and applicability.",
+            "reviewedScope": "VLAREL Art 58, 86 and Annex 11 (2011 historical amendment)",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No complete semantic comparison of the current corpus was performed.",
+            "reviewedScope": "VLAREL Art 58, 86 and Annex 11 (2011 historical amendment)",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ],
+            "missingSources": [
+              "Full current-corpus semantic comparison including equivalent and overlapping records"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Separate historical insertion and enforcement cross-reference from current operative infringement classification. Do not equate omission with offence absent valid list and applicability.",
+            "reviewedScope": "VLAREL Art 58, 86 and Annex 11 (2011 historical amendment)",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ],
+            "missingSources": [
+              "Authentic 23 May 2025 enforcement implementing decree, repeal/transition of 2008 decree and successor infringement list, current DABM Title XVI and VLAREL Art 34/49",
+              "Authentic Gazette enactment/amendment/commencement and relevant transitional instruments through 2026-12-21; archived publisher version metadata alone does not establish a complete effective interval"
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "INDIRECT",
+            "rationale": "May support documentation and expert due diligence, not contractor criminal/administrative compliance determination.",
+            "reviewedScope": "VLAREL Art 58, 86 and Annex 11 (2011 historical amendment)",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": []
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-7d67a560-96d0-4bf9-847d-2d2765587650",
+        "propositionDigest": "dd58f1ece48fb50bcbab3433714349d5e286683b77a2385e9269745cdf38d231",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-vlarel-2010": "a93b4ad34e576417b70404ecc6c267af58a070f3c5ab278c72c2b28a518bb27f"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-21",
+        "reviewerSession": "chatgpt-20261220-1731-b8d7",
+        "resultReference": "docs/legal-knowledge/review/results/lp-d61a804916e80942845378f7-INITIAL_REVIEW-chatgpt-20261220-1731-b8d7.json",
+        "resultSha256": "f94164ac9c1d1f60ffc7900d9aeb8e6fb64ee0e0f185c450daf2a1353c96755a",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "The three lapse triggers are supported in archived 2025–2026 wording. Soil remediation signing-authority trigger is §3/1, not §3. Future 2027 §2/1 removes environmental coordinator while the two historical re-recognition paragraphs remain after §2/2; lab and soil rules remain. The attached Art 6 excerpt ends 10 Dec 2026 and does not establish the full actor mapping at review date.",
+            "reviewedScope": "VLAREL Art 55 §§1/1, 2/1, 3, 3/1, 4 archived 2025–2026 and 2027 successor",
+            "evidenceRefs": [
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "p-40af349db8ce4902ccd16f5e",
+              "p-92c93f871f810ae9ca235d5a"
+            ],
+            "missingSources": [
+              "Authentic 1 Oct 2026 amending decree and commencement, current Art 6 category mapping after 10 Dec 2026, Art 53/4 and training hours",
+              "Authentic Gazette enactment/amendment/commencement and relevant transitional instruments through 2026-12-21; archived publisher version metadata alone does not establish a complete effective interval"
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Two-year training lapse has a competent-division force-majeure decision and new period; remaining hours needed for re-recognition. §3/1 ninety-day rule has no such force-majeure exception in §3. Notification under §4 follows lapse; no separate decision for lapse itself.",
+            "reviewedScope": "VLAREL Art 55 §§1/1, 2/1, 3, 3/1, 4 archived 2025–2026 and 2027 successor",
+            "evidenceRefs": [
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "p-40af349db8ce4902ccd16f5e",
+              "p-92c93f871f810ae9ca235d5a"
+            ],
+            "missingSources": [
+              "Authentic 1 Oct 2026 amending decree and commencement, current Art 6 category mapping after 10 Dec 2026, Art 53/4 and training hours",
+              "Authentic Gazette enactment/amendment/commencement and relevant transitional instruments through 2026-12-21; archived publisher version metadata alone does not establish a complete effective interval"
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Cited legislative text and listed additional passages inspected; authentic amendment history and material context remain incomplete.",
+            "reviewedScope": "VLAREL Art 55 §§1/1, 2/1, 3, 3/1, 4 archived 2025–2026 and 2027 successor",
+            "evidenceRefs": [
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "p-40af349db8ce4902ccd16f5e",
+              "p-92c93f871f810ae9ca235d5a"
+            ],
+            "missingSources": [
+              "Authentic 1 Oct 2026 amending decree and commencement, current Art 6 category mapping after 10 Dec 2026, Art 53/4 and training hours",
+              "Authentic Gazette enactment/amendment/commencement and relevant transitional instruments through 2026-12-21; archived publisher version metadata alone does not establish a complete effective interval"
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "The archived wording and date metadata do not establish an independently verified legal applicability interval. ",
+            "reviewedScope": "VLAREL Art 55 §§1/1, 2/1, 3, 3/1, 4 archived 2025–2026 and 2027 successor",
+            "evidenceRefs": [
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "p-40af349db8ce4902ccd16f5e",
+              "p-92c93f871f810ae9ca235d5a"
+            ],
+            "missingSources": [
+              "Authentic Gazette enactment/amendment/commencement and relevant transitional instruments through 2026-12-21; archived publisher version metadata alone does not establish a complete effective interval"
+            ]
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "Recognition holder in the specified category, with date-specific category, training hours or individual signing-authority staffing facts. No complete applicability attestation.",
+            "reviewedScope": "VLAREL Art 55 §§1/1, 2/1, 3, 3/1, 4 archived 2025–2026 and 2027 successor",
+            "evidenceRefs": [
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "p-40af349db8ce4902ccd16f5e",
+              "p-92c93f871f810ae9ca235d5a"
+            ],
+            "missingSources": [
+              "Authentic 1 Oct 2026 amending decree and commencement, current Art 6 category mapping after 10 Dec 2026, Art 53/4 and training hours",
+              "Authentic Gazette enactment/amendment/commencement and relevant transitional instruments through 2026-12-21; archived publisher version metadata alone does not establish a complete effective interval"
+            ],
+            "scenario": {
+              "actor": "Recognised environmental laboratory/expert, coordinator or soil remediation expert",
+              "jurisdiction": "BE-VLG",
+              "facts": [
+                "Recognition holder in the specified category, with date-specific category, training hours or individual signing-authority staffing facts."
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Different obligations or triggers are bundled. Separate three distinct lapse triggers and exceptions; time-slice the coordinator change, do not propagate force majeure to soil or lab triggers.",
+            "reviewedScope": "VLAREL Art 55 §§1/1, 2/1, 3, 3/1, 4 archived 2025–2026 and 2027 successor",
+            "evidenceRefs": [
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "p-40af349db8ce4902ccd16f5e",
+              "p-92c93f871f810ae9ca235d5a"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No complete semantic comparison of the current corpus was performed.",
+            "reviewedScope": "VLAREL Art 55 §§1/1, 2/1, 3, 3/1, 4 archived 2025–2026 and 2027 successor",
+            "evidenceRefs": [
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "p-40af349db8ce4902ccd16f5e",
+              "p-92c93f871f810ae9ca235d5a"
+            ],
+            "missingSources": [
+              "Full current-corpus semantic comparison including equivalent and overlapping records"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Separate three distinct lapse triggers and exceptions; time-slice the coordinator change, do not propagate force majeure to soil or lab triggers.",
+            "reviewedScope": "VLAREL Art 55 §§1/1, 2/1, 3, 3/1, 4 archived 2025–2026 and 2027 successor",
+            "evidenceRefs": [
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "p-40af349db8ce4902ccd16f5e",
+              "p-92c93f871f810ae9ca235d5a"
+            ],
+            "missingSources": [
+              "Authentic 1 Oct 2026 amending decree and commencement, current Art 6 category mapping after 10 Dec 2026, Art 53/4 and training hours",
+              "Authentic Gazette enactment/amendment/commencement and relevant transitional instruments through 2026-12-21; archived publisher version metadata alone does not establish a complete effective interval"
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONDITIONAL",
+            "rationale": "Credential evidence for specialist construction firms or subcontractors; not a universal contractor obligation.",
+            "reviewedScope": "VLAREL Art 55 §§1/1, 2/1, 3, 3/1, 4 archived 2025–2026 and 2027 successor",
+            "evidenceRefs": [
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "p-40af349db8ce4902ccd16f5e",
+              "p-92c93f871f810ae9ca235d5a"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": []
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-95436492-a47d-419d-b285-34ff51bfdea3",
+        "propositionDigest": "00d2b203dd8ed3ffe684480436bf0f68af27075a4029b3a6be24b4dec041a0c4",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-lez-annex-gazette-2017-05-09": "2788a896316a0dfb1416a0db083ada8cf61c15adf5080d52a10419cc19b2fc53",
+          "brussels-phytolicence-training-decree-2017-03-31": "7aefafd78a51f7c08fdc6587316edffe953f004e4f39daf3ba52317037939d8a"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-21",
+        "reviewerSession": "chatgpt-20261220-1731-b8d7",
+        "resultReference": "docs/legal-knowledge/review/results/lp-d61a804916e80942845378f7-INITIAL_REVIEW-chatgpt-20261220-1731-b8d7.json",
+        "resultSha256": "f94164ac9c1d1f60ffc7900d9aeb8e6fb64ee0e0f185c450daf2a1353c96755a",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "French minimum three hours is explicit, Dutch contains '3 duur'; both support full attendance and twenty working days after training. Article 9 §2 prohibits double certification of initial module. Article 19 historically shifted the issuance clock to notification of recognition for approved retrospective applications through 2018; omitted from temporal scope.",
+            "reviewedScope": "Brussels decree 31 March 2017 Arts 8, 9, 19, 20; bilingual Gazette",
+            "evidenceRefs": [
+              "e1",
+              "e3",
+              "e4",
+              "e6",
+              "e9",
+              "p-0f8ef8b8f8f1efb1529573a1",
+              "p-7b942d8ef2f499bf175b2c02"
+            ],
+            "missingSources": [
+              "Authentic corrigendum if any for Dutch duration wording; current recognition procedure and ministerial certificate form",
+              "Authentic Gazette enactment/amendment/commencement and relevant transitional instruments through 2026-12-21; archived publisher version metadata alone does not establish a complete effective interval"
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Activity must be recognised for same licence type, meet other Art 8 conditions and ministerial form. Art 9 §3 separate Brussels-law knowledge certificate; historical Art 19 exception is not current ordinary issuance rule.",
+            "reviewedScope": "Brussels decree 31 March 2017 Arts 8, 9, 19, 20; bilingual Gazette",
+            "evidenceRefs": [
+              "e1",
+              "e3",
+              "e4",
+              "e6",
+              "e9",
+              "p-0f8ef8b8f8f1efb1529573a1",
+              "p-7b942d8ef2f499bf175b2c02"
+            ],
+            "missingSources": [
+              "Authentic corrigendum if any for Dutch duration wording; current recognition procedure and ministerial certificate form",
+              "Authentic Gazette enactment/amendment/commencement and relevant transitional instruments through 2026-12-21; archived publisher version metadata alone does not establish a complete effective interval"
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Cited legislative text and listed additional passages inspected; authentic amendment history and material context remain incomplete.",
+            "reviewedScope": "Brussels decree 31 March 2017 Arts 8, 9, 19, 20; bilingual Gazette",
+            "evidenceRefs": [
+              "e1",
+              "e3",
+              "e4",
+              "e6",
+              "e9",
+              "p-0f8ef8b8f8f1efb1529573a1",
+              "p-7b942d8ef2f499bf175b2c02"
+            ],
+            "missingSources": [
+              "Authentic corrigendum if any for Dutch duration wording; current recognition procedure and ministerial certificate form",
+              "Authentic Gazette enactment/amendment/commencement and relevant transitional instruments through 2026-12-21; archived publisher version metadata alone does not establish a complete effective interval"
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "The archived wording and date metadata do not establish an independently verified legal applicability interval. ",
+            "reviewedScope": "Brussels decree 31 March 2017 Arts 8, 9, 19, 20; bilingual Gazette",
+            "evidenceRefs": [
+              "e1",
+              "e3",
+              "e4",
+              "e6",
+              "e9",
+              "p-0f8ef8b8f8f1efb1529573a1",
+              "p-7b942d8ef2f499bf175b2c02"
+            ],
+            "missingSources": [
+              "Authentic Gazette enactment/amendment/commencement and relevant transitional instruments through 2026-12-21; archived publisher version metadata alone does not establish a complete effective interval"
+            ]
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "Participant attends all of a recognised activity for same licence type and did not follow it as part of initial training. No complete applicability attestation.",
+            "reviewedScope": "Brussels decree 31 March 2017 Arts 8, 9, 19, 20; bilingual Gazette",
+            "evidenceRefs": [
+              "e1",
+              "e3",
+              "e4",
+              "e6",
+              "e9",
+              "p-0f8ef8b8f8f1efb1529573a1",
+              "p-7b942d8ef2f499bf175b2c02"
+            ],
+            "missingSources": [
+              "Authentic corrigendum if any for Dutch duration wording; current recognition procedure and ministerial certificate form",
+              "Authentic Gazette enactment/amendment/commencement and relevant transitional instruments through 2026-12-21; archived publisher version metadata alone does not establish a complete effective interval"
+            ],
+            "scenario": {
+              "actor": "Training body offering recognised Brussels continuing training",
+              "jurisdiction": "BE-BRU",
+              "facts": [
+                "Participant attends all of a recognised activity for same licence type and did not follow it as part of initial training."
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Different obligations or triggers are bundled. Separate activity eligibility from certificate issuance and recognise initial-module exclusion; preserve bilingual textual anomaly and historical timing exception.",
+            "reviewedScope": "Brussels decree 31 March 2017 Arts 8, 9, 19, 20; bilingual Gazette",
+            "evidenceRefs": [
+              "e1",
+              "e3",
+              "e4",
+              "e6",
+              "e9",
+              "p-0f8ef8b8f8f1efb1529573a1",
+              "p-7b942d8ef2f499bf175b2c02"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No complete semantic comparison of the current corpus was performed.",
+            "reviewedScope": "Brussels decree 31 March 2017 Arts 8, 9, 19, 20; bilingual Gazette",
+            "evidenceRefs": [
+              "e1",
+              "e3",
+              "e4",
+              "e6",
+              "e9",
+              "p-0f8ef8b8f8f1efb1529573a1",
+              "p-7b942d8ef2f499bf175b2c02"
+            ],
+            "missingSources": [
+              "Full current-corpus semantic comparison including equivalent and overlapping records"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Separate activity eligibility from certificate issuance and recognise initial-module exclusion; preserve bilingual textual anomaly and historical timing exception.",
+            "reviewedScope": "Brussels decree 31 March 2017 Arts 8, 9, 19, 20; bilingual Gazette",
+            "evidenceRefs": [
+              "e1",
+              "e3",
+              "e4",
+              "e6",
+              "e9",
+              "p-0f8ef8b8f8f1efb1529573a1",
+              "p-7b942d8ef2f499bf175b2c02"
+            ],
+            "missingSources": [
+              "Authentic corrigendum if any for Dutch duration wording; current recognition procedure and ministerial certificate form",
+              "Authentic Gazette enactment/amendment/commencement and relevant transitional instruments through 2026-12-21; archived publisher version metadata alone does not establish a complete effective interval"
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "INDIRECT",
+            "rationale": "Training evidence for covered field-service workers; course-provider obligations not imposed on construction firm.",
+            "reviewedScope": "Brussels decree 31 March 2017 Arts 8, 9, 19, 20; bilingual Gazette",
+            "evidenceRefs": [
+              "e1",
+              "e3",
+              "e4",
+              "e6",
+              "e9",
+              "p-0f8ef8b8f8f1efb1529573a1",
+              "p-7b942d8ef2f499bf175b2c02"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": []
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-a3b1430c-2c21-443d-b9a3-b04f7846c1ed",
+        "propositionDigest": "66928376722181da17426c55d7fc39ec59158e00a7c48ba135ee9c7f46c037c0",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "brussels-pesticides-ordinance-2013-06-20": "1ec05cabf3b4af950d93ccdc25b00e776f7eeb48bb448ea70ae8bff09ae3200f",
+          "brussels-phytolicence-training-decree-2017-03-31": "7aefafd78a51f7c08fdc6587316edffe953f004e4f39daf3ba52317037939d8a"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-21",
+        "reviewerSession": "chatgpt-20261220-1731-b8d7",
+        "resultReference": "docs/legal-knowledge/review/results/lp-d61a804916e80942845378f7-INITIAL_REVIEW-chatgpt-20261220-1731-b8d7.json",
+        "resultSha256": "f94164ac9c1d1f60ffc7900d9aeb8e6fb64ee0e0f185c450daf2a1353c96755a",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "Knowledge obligation, exam/diploma routes, training counts and enforcement are supported. Art 3(9) expressly deems public-space managers professional users, including private persons/entities acting for public services under Art 3(13); missing from scope. P2s excepted from exam route, not from knowledge duty; federal award is distinct.",
+            "reviewedScope": "Brussels pesticide ordinance Arts 2,3,13–16,22; 2017 implementing decree Art 20",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e4",
+              "e7",
+              "e8",
+              "e9",
+              "e13",
+              "p-0a1f19539edb0305a8de14f4"
+            ],
+            "missingSources": [
+              "Federal RD 19 March 2013 current P2s route and Art 31 diplomas, Annex II, current regional enforcement Art 31 and implementing instruments",
+              "Authentic Gazette enactment/amendment/commencement and relevant transitional instruments through 2026-12-21; archived publisher version metadata alone does not establish a complete effective interval"
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Art 2 limits ordinance to plant protection products, not all biocides; Annex II topics, federal RD 19 March 2013 type/renewal, Brussels environmental enforcement Art 31 and public-space prohibition are material context. Different actors/triggers across initial access, retake, renewal and enforcement.",
+            "reviewedScope": "Brussels pesticide ordinance Arts 2,3,13–16,22; 2017 implementing decree Art 20",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e4",
+              "e7",
+              "e8",
+              "e9",
+              "e13",
+              "p-0a1f19539edb0305a8de14f4"
+            ],
+            "missingSources": [
+              "Federal RD 19 March 2013 current P2s route and Art 31 diplomas, Annex II, current regional enforcement Art 31 and implementing instruments",
+              "Authentic Gazette enactment/amendment/commencement and relevant transitional instruments through 2026-12-21; archived publisher version metadata alone does not establish a complete effective interval"
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Cited legislative text and listed additional passages inspected; authentic amendment history and material context remain incomplete.",
+            "reviewedScope": "Brussels pesticide ordinance Arts 2,3,13–16,22; 2017 implementing decree Art 20",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e4",
+              "e7",
+              "e8",
+              "e9",
+              "e13",
+              "p-0a1f19539edb0305a8de14f4"
+            ],
+            "missingSources": [
+              "Federal RD 19 March 2013 current P2s route and Art 31 diplomas, Annex II, current regional enforcement Art 31 and implementing instruments",
+              "Authentic Gazette enactment/amendment/commencement and relevant transitional instruments through 2026-12-21; archived publisher version metadata alone does not establish a complete effective interval"
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "The archived wording and date metadata do not establish an independently verified legal applicability interval. ",
+            "reviewedScope": "Brussels pesticide ordinance Arts 2,3,13–16,22; 2017 implementing decree Art 20",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e4",
+              "e7",
+              "e8",
+              "e9",
+              "e13",
+              "p-0a1f19539edb0305a8de14f4"
+            ],
+            "missingSources": [
+              "Authentic Gazette enactment/amendment/commencement and relevant transitional instruments through 2026-12-21; archived publisher version metadata alone does not establish a complete effective interval"
+            ]
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "Construction/landscape or public-space maintenance firm with covered plant-protection product activities or deemed public-space management; federal licence type verified separately. No complete applicability attestation.",
+            "reviewedScope": "Brussels pesticide ordinance Arts 2,3,13–16,22; 2017 implementing decree Art 20",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e4",
+              "e7",
+              "e8",
+              "e9",
+              "e13",
+              "p-0a1f19539edb0305a8de14f4"
+            ],
+            "missingSources": [
+              "Federal RD 19 March 2013 current P2s route and Art 31 diplomas, Annex II, current regional enforcement Art 31 and implementing instruments",
+              "Authentic Gazette enactment/amendment/commencement and relevant transitional instruments through 2026-12-21; archived publisher version metadata alone does not establish a complete effective interval"
+            ],
+            "scenario": {
+              "actor": "Professional users, distributors and advisers working or established in Brussels",
+              "jurisdiction": "BE-BRU",
+              "facts": [
+                "Construction/landscape or public-space maintenance firm with covered plant-protection product activities or deemed public-space management; federal licence type verified separately."
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Different obligations or triggers are bundled. Do not interpret exam pass as licence issuance or all contractors as professional users; public-space deemed category and territory are independent predicates.",
+            "reviewedScope": "Brussels pesticide ordinance Arts 2,3,13–16,22; 2017 implementing decree Art 20",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e4",
+              "e7",
+              "e8",
+              "e9",
+              "e13",
+              "p-0a1f19539edb0305a8de14f4"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No complete semantic comparison of the current corpus was performed.",
+            "reviewedScope": "Brussels pesticide ordinance Arts 2,3,13–16,22; 2017 implementing decree Art 20",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e4",
+              "e7",
+              "e8",
+              "e9",
+              "e13",
+              "p-0a1f19539edb0305a8de14f4"
+            ],
+            "missingSources": [
+              "Full current-corpus semantic comparison including equivalent and overlapping records"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Do not interpret exam pass as licence issuance or all contractors as professional users; public-space deemed category and territory are independent predicates.",
+            "reviewedScope": "Brussels pesticide ordinance Arts 2,3,13–16,22; 2017 implementing decree Art 20",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e4",
+              "e7",
+              "e8",
+              "e9",
+              "e13",
+              "p-0a1f19539edb0305a8de14f4"
+            ],
+            "missingSources": [
+              "Federal RD 19 March 2013 current P2s route and Art 31 diplomas, Annex II, current regional enforcement Art 31 and implementing instruments",
+              "Authentic Gazette enactment/amendment/commencement and relevant transitional instruments through 2026-12-21; archived publisher version metadata alone does not establish a complete effective interval"
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONDITIONAL",
+            "rationale": "Credential and training-document management for covered landscaping/public-space work, not universal pesticide authorisation.",
+            "reviewedScope": "Brussels pesticide ordinance Arts 2,3,13–16,22; 2017 implementing decree Art 20",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e4",
+              "e7",
+              "e8",
+              "e9",
+              "e13",
+              "p-0a1f19539edb0305a8de14f4"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": []
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-a625e791-c6c6-407b-9579-a9d77fd49399",
+        "propositionDigest": "f54bd15e3c7537d7e6af105f3f264aedd7d1043e5f8827f74d227d958386d20b",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "vat-royal-decree-3": "e85d2574e6bee428d0c2bde19741e67635ef79b6f95c1895c791b4260f60edeb"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-21",
+        "reviewerSession": "chatgpt-20261220-1731-b8d7",
+        "resultReference": "docs/legal-knowledge/review/results/lp-d61a804916e80942845378f7-INITIAL_REVIEW-chatgpt-20261220-1731-b8d7.json",
+        "resultSha256": "f94164ac9c1d1f60ffc7900d9aeb8e6fb64ee0e0f185c450daf2a1353c96755a",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "Historical cutoff and reduction/box 71 supported; §2 expressly makes regularisation conditional on filing two-copy detailed inventory with competent VAT service. §1(2),(3) require unexpired Art 48 §2 adjustment period; §3 prohibits payment-equivalent operations for first eleven monthly/three quarterly returns. These material restrictions omitted.",
+            "reviewedScope": "VAT RD 3 Art 21ter historical 2019 transition",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "p-efd438a3e1d9b1405cd8b5fd"
+            ],
+            "missingSources": [
+              "Authentic RD 12 May 2019 Art 6, historical VAT Code Art 44/48 and ministerial regularisation modalities",
+              "Authentic Gazette enactment/amendment/commencement and relevant transitional instruments through 2026-12-21; archived publisher version metadata alone does not establish a complete effective interval"
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Unused non-capital goods/services subsequently used for qualifying rental, capital goods subject to rental or used for it, Art 45–49 and Art 3 rules, ministerial modalities; exact historical Gazette and VAT Code references not independently verified.",
+            "reviewedScope": "VAT RD 3 Art 21ter historical 2019 transition",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "p-efd438a3e1d9b1405cd8b5fd"
+            ],
+            "missingSources": [
+              "Authentic RD 12 May 2019 Art 6, historical VAT Code Art 44/48 and ministerial regularisation modalities",
+              "Authentic Gazette enactment/amendment/commencement and relevant transitional instruments through 2026-12-21; archived publisher version metadata alone does not establish a complete effective interval"
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Cited legislative text and listed additional passages inspected; authentic amendment history and material context remain incomplete.",
+            "reviewedScope": "VAT RD 3 Art 21ter historical 2019 transition",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "p-efd438a3e1d9b1405cd8b5fd"
+            ],
+            "missingSources": [
+              "Authentic RD 12 May 2019 Art 6, historical VAT Code Art 44/48 and ministerial regularisation modalities",
+              "Authentic Gazette enactment/amendment/commencement and relevant transitional instruments through 2026-12-21; archived publisher version metadata alone does not establish a complete effective interval"
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "The archived wording and date metadata do not establish an independently verified legal applicability interval. Historical only, no present-day operation inferred.",
+            "reviewedScope": "VAT RD 3 Art 21ter historical 2019 transition",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "p-efd438a3e1d9b1405cd8b5fd"
+            ],
+            "missingSources": [
+              "Authentic Gazette enactment/amendment/commencement and relevant transitional instruments through 2026-12-21; archived publisher version metadata alone does not establish a complete effective interval"
+            ]
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "Historical 2019 regularisation of pre-2019 input tax with unused goods or qualifying capital goods and timely inventory. No complete applicability attestation.",
+            "reviewedScope": "VAT RD 3 Art 21ter historical 2019 transition",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "p-efd438a3e1d9b1405cd8b5fd"
+            ],
+            "missingSources": [
+              "Authentic RD 12 May 2019 Art 6, historical VAT Code Art 44/48 and ministerial regularisation modalities",
+              "Authentic Gazette enactment/amendment/commencement and relevant transitional instruments through 2026-12-21; archived publisher version metadata alone does not establish a complete effective interval"
+            ],
+            "scenario": {
+              "actor": "Taxable landlord opting for VAT on qualifying building letting",
+              "jurisdiction": "BE",
+              "facts": [
+                "Historical 2019 regularisation of pre-2019 input tax with unused goods or qualifying capital goods and timely inventory."
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Different obligations or triggers are bundled. Historic tax chargeability and qualifying rental not sufficient; inventory and adjustment period required. Distinguish unused goods from capital goods, carry-forward and no interim refund.",
+            "reviewedScope": "VAT RD 3 Art 21ter historical 2019 transition",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "p-efd438a3e1d9b1405cd8b5fd"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No complete semantic comparison of the current corpus was performed.",
+            "reviewedScope": "VAT RD 3 Art 21ter historical 2019 transition",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "p-efd438a3e1d9b1405cd8b5fd"
+            ],
+            "missingSources": [
+              "Full current-corpus semantic comparison including equivalent and overlapping records"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Historic tax chargeability and qualifying rental not sufficient; inventory and adjustment period required. Distinguish unused goods from capital goods, carry-forward and no interim refund.",
+            "reviewedScope": "VAT RD 3 Art 21ter historical 2019 transition",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "p-efd438a3e1d9b1405cd8b5fd"
+            ],
+            "missingSources": [
+              "Authentic RD 12 May 2019 Art 6, historical VAT Code Art 44/48 and ministerial regularisation modalities",
+              "Authentic Gazette enactment/amendment/commencement and relevant transitional instruments through 2026-12-21; archived publisher version metadata alone does not establish a complete effective interval"
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Historical accounting record background only; no new-operation workflow or automatic deduction.",
+            "reviewedScope": "VAT RD 3 Art 21ter historical 2019 transition",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "p-efd438a3e1d9b1405cd8b5fd"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": []
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-ad6c7175-a808-43e7-b654-1a6c4ad37849",
+        "propositionDigest": "746756303dfc46bcfad67a5424941acb6ea55e48346021abb55f0f5ae6378261",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "vat-code-art-53": "d3bb99169e27bb267cb8dd60fedd6afd375596fe1d2c0adf54b6ab2ce44952ca"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-21",
+        "reviewerSession": "chatgpt-20261220-1731-b8d7",
+        "resultReference": "docs/legal-knowledge/review/results/lp-d61a804916e80942845378f7-INITIAL_REVIEW-chatgpt-20261220-1731-b8d7.json",
+        "resultSha256": "f94164ac9c1d1f60ffc7900d9aeb8e6fb64ee0e0f185c450daf2a1353c96755a",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "Historical three paragraphs and replacement from 1993 supported by administrative consolidation. §1 applies to invoice required under Arts 50/52 or implementing rules; relief proportional to proved payment. §2 applies when Art 59 §2 valuation can be requested and inadequate basis found; §3 concerns Art 21 §3 7 services deemed in Belgium, not any foreign service.",
+            "reviewedScope": "VAT Code Art 53 historical 1990–1992 FisconetPlus text and 1993 replacement",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e7",
+              "e8"
+            ],
+            "missingSources": [
+              "Authentic Laws 8 Aug 1980, 22 Dec 1989, 28 Dec 1992 and historical Arts 21,50,52,59",
+              "Authentic Gazette enactment/amendment/commencement and relevant transitional instruments through 2026-12-21; archived publisher version metadata alone does not establish a complete effective interval"
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Historical cross-referenced legal texts and enactments establishing period not verified; §3 King sets payment modalities. Distinct debtor rules not current VAT liability and no analogy to Art 51bis established.",
+            "reviewedScope": "VAT Code Art 53 historical 1990–1992 FisconetPlus text and 1993 replacement",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e7",
+              "e8"
+            ],
+            "missingSources": [
+              "Authentic Laws 8 Aug 1980, 22 Dec 1989, 28 Dec 1992 and historical Arts 21,50,52,59",
+              "Authentic Gazette enactment/amendment/commencement and relevant transitional instruments through 2026-12-21; archived publisher version metadata alone does not establish a complete effective interval"
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Cited legislative text and listed additional passages inspected; authentic amendment history and material context remain incomplete.",
+            "reviewedScope": "VAT Code Art 53 historical 1990–1992 FisconetPlus text and 1993 replacement",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e7",
+              "e8"
+            ],
+            "missingSources": [
+              "Authentic Laws 8 Aug 1980, 22 Dec 1989, 28 Dec 1992 and historical Arts 21,50,52,59",
+              "Authentic Gazette enactment/amendment/commencement and relevant transitional instruments through 2026-12-21; archived publisher version metadata alone does not establish a complete effective interval"
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "The archived wording and date metadata do not establish an independently verified legal applicability interval. Historical only, no present-day operation inferred.",
+            "reviewedScope": "VAT Code Art 53 historical 1990–1992 FisconetPlus text and 1993 replacement",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e7",
+              "e8"
+            ],
+            "missingSources": [
+              "Authentic Gazette enactment/amendment/commencement and relevant transitional instruments through 2026-12-21; archived publisher version metadata alone does not establish a complete effective interval"
+            ]
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "Historical transactions 1990–1992 subject to then-operative VAT Code; no present-day legal application inferred. No complete applicability attestation.",
+            "reviewedScope": "VAT Code Art 53 historical 1990–1992 FisconetPlus text and 1993 replacement",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e7",
+              "e8"
+            ],
+            "missingSources": [
+              "Authentic Laws 8 Aug 1980, 22 Dec 1989, 28 Dec 1992 and historical Arts 21,50,52,59",
+              "Authentic Gazette enactment/amendment/commencement and relevant transitional instruments through 2026-12-21; archived publisher version metadata alone does not establish a complete effective interval"
+            ],
+            "scenario": {
+              "actor": "Historical VAT customer, person subject to valuation, or recipient of specified foreign service",
+              "jurisdiction": "BE",
+              "facts": [
+                "Historical transactions 1990–1992 subject to then-operative VAT Code; no present-day legal application inferred."
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Different obligations or triggers are bundled. Three distinct debtor rules, proportional release and exceptions, limited to historical scope; do not infer current reverse charge or liability.",
+            "reviewedScope": "VAT Code Art 53 historical 1990–1992 FisconetPlus text and 1993 replacement",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e7",
+              "e8"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No complete semantic comparison of the current corpus was performed.",
+            "reviewedScope": "VAT Code Art 53 historical 1990–1992 FisconetPlus text and 1993 replacement",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e7",
+              "e8"
+            ],
+            "missingSources": [
+              "Full current-corpus semantic comparison including equivalent and overlapping records"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Three distinct debtor rules, proportional release and exceptions, limited to historical scope; do not infer current reverse charge or liability.",
+            "reviewedScope": "VAT Code Art 53 historical 1990–1992 FisconetPlus text and 1993 replacement",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e7",
+              "e8"
+            ],
+            "missingSources": [
+              "Authentic Laws 8 Aug 1980, 22 Dec 1989, 28 Dec 1992 and historical Arts 21,50,52,59",
+              "Authentic Gazette enactment/amendment/commencement and relevant transitional instruments through 2026-12-21; archived publisher version metadata alone does not establish a complete effective interval"
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Historical research only, no current construction administrative rule.",
+            "reviewedScope": "VAT Code Art 53 historical 1990–1992 FisconetPlus text and 1993 replacement",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e7",
+              "e8"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": []
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-f4e279fe-342b-4816-aafc-c77bb1d1d32a",
+        "propositionDigest": "c6bf5650f3de852282acb5e84c755f4702ef11742eccfd7c5809e274afb95a86",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-lez-annex-gazette-2017-05-09": "2788a896316a0dfb1416a0db083ada8cf61c15adf5080d52a10419cc19b2fc53",
+          "brussels-phytolicence-training-decree-2017-03-31": "7aefafd78a51f7c08fdc6587316edffe953f004e4f39daf3ba52317037939d8a"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-21",
+        "reviewerSession": "chatgpt-20261220-1731-b8d7",
+        "resultReference": "docs/legal-knowledge/review/results/lp-d61a804916e80942845378f7-INITIAL_REVIEW-chatgpt-20261220-1731-b8d7.json",
+        "resultSha256": "f94164ac9c1d1f60ffc7900d9aeb8e6fb64ee0e0f185c450daf2a1353c96755a",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "UNVERIFIED",
+            "rationale": "The bilingual Gazette confirms attendance thresholds, three years from issue and two attempts; genuine Dutch 20 days vs French 20 working days discrepancy, Dutch archived Justel repeats 20 days. Existing record explicitly preserves both. No authoritative corrigendum or interpretation verified. Article 3 §1 links access to valid same-type certificate.",
+            "reviewedScope": "Brussels decree 31 March 2017 Art 7 and Art 3 §1, bilingual Gazette",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e5",
+              "e7",
+              "e9",
+              "e10",
+              "p-8eb81eccb9cea10ef83fe3c7"
+            ],
+            "missingSources": [
+              "Authentic corrigendum or competent interpretation of bilingual 20-day discrepancy, current ministerial form and recognition provisions",
+              "Authentic Gazette enactment/amendment/commencement and relevant transitional instruments through 2026-12-21; archived publisher version metadata alone does not establish a complete effective interval"
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Recognition is same licence type and minister sets form/content. Annex II B(4) requires repeated attendance checks. Certificate validity is not licence validity; retake rule of ordinance Art 14 and Art 3 admission must be read together.",
+            "reviewedScope": "Brussels decree 31 March 2017 Art 7 and Art 3 §1, bilingual Gazette",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e5",
+              "e7",
+              "e9",
+              "e10",
+              "p-8eb81eccb9cea10ef83fe3c7"
+            ],
+            "missingSources": [
+              "Authentic corrigendum or competent interpretation of bilingual 20-day discrepancy, current ministerial form and recognition provisions",
+              "Authentic Gazette enactment/amendment/commencement and relevant transitional instruments through 2026-12-21; archived publisher version metadata alone does not establish a complete effective interval"
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Cited legislative text and listed additional passages inspected; authentic amendment history and material context remain incomplete.",
+            "reviewedScope": "Brussels decree 31 March 2017 Art 7 and Art 3 §1, bilingual Gazette",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e5",
+              "e7",
+              "e9",
+              "e10",
+              "p-8eb81eccb9cea10ef83fe3c7"
+            ],
+            "missingSources": [
+              "Authentic corrigendum or competent interpretation of bilingual 20-day discrepancy, current ministerial form and recognition provisions",
+              "Authentic Gazette enactment/amendment/commencement and relevant transitional instruments through 2026-12-21; archived publisher version metadata alone does not establish a complete effective interval"
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "The archived wording and date metadata do not establish an independently verified legal applicability interval. ",
+            "reviewedScope": "Brussels decree 31 March 2017 Art 7 and Art 3 §1, bilingual Gazette",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e5",
+              "e7",
+              "e9",
+              "e10",
+              "p-8eb81eccb9cea10ef83fe3c7"
+            ],
+            "missingSources": [
+              "Authentic Gazette enactment/amendment/commencement and relevant transitional instruments through 2026-12-21; archived publisher version metadata alone does not establish a complete effective interval"
+            ]
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "Participant in recognised initial training for P1/NP or P2/P3; attendance threshold and certificate issuance, with unresolved deadline unit. No complete applicability attestation.",
+            "reviewedScope": "Brussels decree 31 March 2017 Art 7 and Art 3 §1, bilingual Gazette",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e5",
+              "e7",
+              "e9",
+              "e10",
+              "p-8eb81eccb9cea10ef83fe3c7"
+            ],
+            "missingSources": [
+              "Authentic corrigendum or competent interpretation of bilingual 20-day discrepancy, current ministerial form and recognition provisions",
+              "Authentic Gazette enactment/amendment/commencement and relevant transitional instruments through 2026-12-21; archived publisher version metadata alone does not establish a complete effective interval"
+            ],
+            "scenario": {
+              "actor": "Recognised initial-training body and participants",
+              "jurisdiction": "BE-BRU",
+              "facts": [
+                "Participant in recognised initial training for P1/NP or P2/P3; attendance threshold and certificate issuance, with unresolved deadline unit."
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "ATOMIC",
+            "rationale": "Narrow claim concerns a single certificate issuance or relief mechanism with related conditions.",
+            "reviewedScope": "Brussels decree 31 March 2017 Art 7 and Art 3 §1, bilingual Gazette",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e5",
+              "e7",
+              "e9",
+              "e10",
+              "p-8eb81eccb9cea10ef83fe3c7"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No complete semantic comparison of the current corpus was performed.",
+            "reviewedScope": "Brussels decree 31 March 2017 Art 7 and Art 3 §1, bilingual Gazette",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e5",
+              "e7",
+              "e9",
+              "e10",
+              "p-8eb81eccb9cea10ef83fe3c7"
+            ],
+            "missingSources": [
+              "Full current-corpus semantic comparison including equivalent and overlapping records"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Do not compute a binding deadline from conflicting language versions; distinguish certificate validity/attempts from licence award and renewal.",
+            "reviewedScope": "Brussels decree 31 March 2017 Art 7 and Art 3 §1, bilingual Gazette",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e5",
+              "e7",
+              "e9",
+              "e10",
+              "p-8eb81eccb9cea10ef83fe3c7"
+            ],
+            "missingSources": [
+              "Authentic corrigendum or competent interpretation of bilingual 20-day discrepancy, current ministerial form and recognition provisions",
+              "Authentic Gazette enactment/amendment/commencement and relevant transitional instruments through 2026-12-21; archived publisher version metadata alone does not establish a complete effective interval"
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "INDIRECT",
+            "rationale": "Credential evidence tracking only; no provider deadline determination or worker licence verification.",
+            "reviewedScope": "Brussels decree 31 March 2017 Art 7 and Art 3 §1, bilingual Gazette",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e5",
+              "e7",
+              "e9",
+              "e10",
+              "p-8eb81eccb9cea10ef83fe3c7"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": []
+      }
+    ]
+  },
+  "baseCommit": "15ebeaf0f404ecfa44ec98e378bd26bc59c36f16",
+  "createdAt": "2026-12-21T08:18:33.184Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
