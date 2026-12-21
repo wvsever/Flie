@@ -15,7 +15,7 @@ import urllib.request
 from . import claims, defect_intake
 
 
-def github_get(path, query=None):
+def github_request(path, query=None, *, patch=None):
     repo = os.environ.get("GITHUB_REPOSITORY", "")
     token = os.environ.get("GH_TOKEN")
     if not token or not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repo):
@@ -23,7 +23,9 @@ def github_get(path, query=None):
     url = f"https://api.github.com/repos/{repo}/{path}"
     if query:
         url += "?" + urllib.parse.urlencode(query)
-    req = urllib.request.Request(url, headers={
+    req = urllib.request.Request(url, data=None if patch is None else json.dumps(patch).encode(),
+                                 method="GET" if patch is None else "PATCH", headers={
+        "Content-Type": "application/json",
         "Authorization": "Bearer " + token, "Accept": "application/vnd.github+json",
         "X-GitHub-Api-Version": "2022-11-28",
     })
@@ -36,11 +38,83 @@ def github_get(path, query=None):
     except (OSError, ValueError) as error:
         if isinstance(error, urllib.error.HTTPError) and error.code == 404:
             raise claims.ConflictError("GitHub issue or pull request not found") from None
-        raise claims.LedgerError("GitHub issue read failed; retry original request") from None
+        raise claims.LedgerError("GitHub issue read failed; retry original request" if patch is None
+                                 else "GitHub issue closure outcome unknown; reconcile later") from None
+
+
+def github_get(path, query=None):
+    return github_request(path, query)
+
+
+def github_close(issue):
+    if type(issue) is not int or issue < 1:
+        raise ValueError("invalid issue number")
+    return github_request(f"issues/{issue}", patch={"state": "closed", "state_reason": "completed"})
 
 
 def live(row, now):
     return row["state"] == "CLAIMED" and claims._parse(row["expiresAt"]) > now
+
+
+# GitHub supports these closing keywords in PR descriptions and commit
+# messages. Match conservatively, including qualified cross-repo references.
+CLOSING = re.compile(r"\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)\s*:?\s+"
+                     r"(?:(?P<repo>[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+))?#(?P<number>[1-9]\d*)\b", re.I)
+CLOSING_URL = re.compile(r"\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)\s*:?\s+"
+                         r"https?://github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/issues/[1-9]\d*\b", re.I)
+
+
+def directives(issue):
+    return {"COMPLETE": f"Closes #{issue}", "PARTIAL": f"Refs #{issue}"}
+
+
+def standalone_lines(body):
+    """Only accept visible, unindented standalone directives.
+
+    Ignore fenced examples, HTML comments and indented code. This is a
+    deliberately narrow contract, not an implementation of GitHub Markdown.
+    """
+    fence = None
+    comment = False
+    for line in body.splitlines():
+        if comment:
+            if "-->" in line:
+                comment = False
+            continue
+        if "<!--" in line:
+            comment = "-->" not in line.split("<!--", 1)[1]
+            continue
+        marker = re.match(r"^ {0,3}(\x60{3,}|~{3,})", line)
+        if marker:
+            chars = marker[1]
+            if fence is None:
+                fence = chars
+            elif chars[0] == fence[0] and len(chars) >= len(fence) and not line[marker.end():].strip():
+                fence = None
+            continue
+        if fence is None and line and not line[0].isspace():
+            yield line.rstrip()
+
+
+def validate_resolution(pr, issue, resolution, repo):
+    body = pr.get("body") or ""
+    title = pr.get("title") or ""
+    closing = list(CLOSING.finditer(title + "\n" + body))
+    if resolution == "PARTIAL":
+        if closing or CLOSING_URL.search(title + "\n" + body):
+            raise claims.ConflictError("partial fix must not use a GitHub closing keyword; use Refs #issue")
+        if not any(re.fullmatch(rf"Refs #{issue}", line, re.I) for line in standalone_lines(body)):
+            raise claims.ConflictError(f"partial fix requires a standalone Refs #{issue} line")
+    elif resolution == "COMPLETE":
+        if not any(re.fullmatch(rf"(?:Closes|Fixes|Resolves) #{issue}", line, re.I)
+                   for line in standalone_lines(body)):
+            raise claims.ConflictError(f"complete fix requires a standalone Closes #{issue} line")
+        if CLOSING_URL.search(title + "\n" + body) or any(
+                int(m["number"]) != issue or (m["repo"] and m["repo"].lower() != repo.lower())
+                for m in closing):
+            raise claims.ConflictError("fix PR must not close unrelated issues")
+    else:
+        raise ValueError("unknown issue resolution")
 
 
 class IssueLedger:
@@ -52,7 +126,28 @@ class IssueLedger:
     def status(self, issue):
         data = self.backend.read()
         row = copy.deepcopy(data.get("issues", {}).get(str(issue)))
-        return {"claim": row, "leaseUsable": bool(row and live(row, self.now()))}
+        result = {"claim": row, "leaseUsable": bool(row and live(row, self.now())),
+                  "pullRequestDirectives": directives(issue)}
+        if row and row.get("state") == "SUBMITTED":
+            info = self.get(f"issues/{issue}")
+            pr = self.get(f"pulls/{row['pullRequest']}")
+            resolution = row.get("resolution", "COMPLETE")
+            issue_state = info.get("state")
+            if pr.get("merged_at"):
+                if issue_state == "closed":
+                    closure = "ISSUE_CLOSED"
+                elif resolution == "PARTIAL":
+                    closure = "PARTIAL_MERGED_ISSUE_OPEN"
+                else:
+                    closure = "COMPLETE_MERGED_ISSUE_OPEN"
+            elif pr.get("state") == "open":
+                closure = "AWAITING_MERGE"
+            else:
+                closure = "PR_CLOSED_UNMERGED"
+            result.update(github={"issueState": issue_state, "pullRequestState": pr.get("state"),
+                                  "mergedAt": pr.get("merged_at"), "headSha": (pr.get("head") or {}).get("sha"),
+                                  "resolution": resolution, "closureStatus": closure})
+        return result
 
     def open_issue(self, issue):
         info = self.get(f"issues/{issue}")
@@ -68,11 +163,38 @@ class IssueLedger:
             raise claims.ConflictError("existing open fix PR; resume it or close it before reclaiming")
         if row.get("pullRequest"):
             pr = self.get(f"pulls/{row['pullRequest']}")
-            if pr.get("state") == "open" or pr.get("merged_at"):
-                raise claims.ConflictError("existing fix PR is open or merged")
+            if pr.get("state") == "open":
+                raise claims.ConflictError("existing fix PR is open")
+            # A deliberately partial merged fix leaves work on the issue.
+            # open_issue() has already confirmed it is still open on claim.
+            # Never silently reallocate a complete or legacy merged fix.
+            if pr.get("merged_at") and row.get("resolution", "COMPLETE") != "PARTIAL":
+                raise claims.ConflictError("complete fix PR is merged; investigate issue closure separately")
+
+    def verify_partial_commits(self, pull_request):
+        # A GitHub closing keyword in a commit message can close the issue
+        # even when the PR description says Refs. Fail closed if the bounded
+        # PR commit inventory cannot be established (GitHub caps it at 250).
+        total = 0
+        for page in range(1, 4):
+            commits = self.get(f"pulls/{pull_request}/commits", {"per_page": 100, "page": page})
+            if not isinstance(commits, list) or not commits and page == 1:
+                raise claims.ConflictError("partial PR commit inventory unavailable")
+            total += len(commits)
+            for entry in commits:
+                message = (entry.get("commit") or {}).get("message")
+                if not isinstance(message, str):
+                    raise claims.ConflictError("partial PR commit message unavailable")
+                if CLOSING.search(message) or CLOSING_URL.search(message):
+                    raise claims.ConflictError("partial PR commit contains a GitHub closing keyword")
+            if total >= 250:
+                raise claims.ConflictError("partial PR commit inventory exceeds verified limit")
+            if len(commits) < 100:
+                return
+        raise claims.ConflictError("partial PR commit inventory unavailable")
 
     def transition(self, operation, issue, session, rid, digest, *, fence=None, ttl=3600,
-                   pull_request=None, head_sha=None):
+                   pull_request=None, head_sha=None, resolution="COMPLETE"):
         answer = None
 
         def apply(data):
@@ -87,6 +209,7 @@ class IssueLedger:
                 answer["leaseUsable"] = bool(current and answer["claim"]["fence"] == current["fence"]
                                               and current["session"] == session and live(current, self.now()))
                 answer["replayed"] = True
+                answer.setdefault("pullRequestDirectives", directives(issue))
                 return False, None
 
             rows = data.setdefault("issues", {})
@@ -121,15 +244,23 @@ class IssueLedger:
                             or (pr.get("head", {}).get("repo") or {}).get("full_name", "").lower() != self.repo.lower()
                             or pr.get("base", {}).get("ref") != self.base
                             or (pr.get("base", {}).get("repo") or {}).get("full_name", "").lower() != self.repo.lower()
-                            or pr.get("head", {}).get("sha") != head_sha
-                            or not re.search(rf"(?im)^\s*(?:fixes|closes|resolves)\s+#{issue}\s*$", pr.get("body") or "")):
-                        raise claims.ConflictError("PR must be open, on the claimed branch and expected head/base, with Fixes #issue")
+                            or pr.get("head", {}).get("sha") != head_sha):
+                        raise claims.ConflictError("PR must be open on the claimed branch and expected head/base")
+                    validate_resolution(pr, issue, resolution, self.repo)
+                    if resolution == "PARTIAL":
+                        self.verify_partial_commits(pull_request)
+                        # Confirm the head and body did not change during the inventory read.
+                        latest = self.get(f"pulls/{pull_request}")
+                        if latest != pr:
+                            raise claims.ConflictError("partial PR changed during submission; retry with current head")
                     row.update(state="SUBMITTED", pullRequest=pull_request, headSha=head_sha,
+                               resolution=resolution, closureDirective=directives(issue)[resolution],
                                submittedAt=claims._stamp(now))
                 else:
                     raise ValueError("unknown issue transition")
             data["revision"] += 1
-            answer = {"claim": copy.deepcopy(row), "leaseUsable": live(row, now), "replayed": False}
+            answer = {"claim": copy.deepcopy(row), "leaseUsable": live(row, now), "replayed": False,
+                      "pullRequestDirectives": directives(issue)}
             receipts[rid] = {"digest": digest, "result": copy.deepcopy(answer)}
             return True, None
 
