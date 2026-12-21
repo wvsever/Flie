@@ -5925,6 +5925,148 @@ class BatchedPersistenceTest(Fixture):
         self.assertEqual(git(self.origin, "rev-parse", store.branch), first)
         self.assertFalse(self.runner().store.exists("responses/third.json"))
 
+    def test_lost_atomic_publication_ack_with_concurrent_response_append(self):
+        from legalfactory.remotestore import AlreadyExists
+        store, competitor = self.runner().store, self.runner().store
+        path = "responses/adversarial-publication.json"
+        payload = "responses/adversarial-publication/manifest.json"
+        publication_branch = "legal-factory/publish/adversarial-fixture"
+        published_head = git(store.repo, "rev-parse", "HEAD")
+        store.write({"responses/adversarial-seed.json": b"seed"}, "fixture seed")
+        real_git = store.git
+        pushes = []
+
+        def lost_ack(*args, **kwargs):
+            result = real_git(*args, **kwargs)
+            if args[0] == "push":
+                pushes.append(args)
+                self.assertEqual(result.returncode, 0)
+                competitor.write({"responses/adversarial-other.json": b"independent"},
+                                 "independent fixture writer")
+                return subprocess.CompletedProcess(args, 1, b"", b"connection reset")
+            return result
+
+        with mock.patch.object(store, "git", side_effect=lost_ack):
+            with self.assertRaises(AlreadyExists):
+                store.write({path: b"receipt", payload: b"manifest"}, "fixture publication",
+                            publication=(publication_branch, published_head))
+        self.assertEqual(len(pushes), 1)
+        fresh = self.runner().store
+        self.assertEqual(fresh.read(path), b"receipt")
+        self.assertEqual(fresh.read(payload), b"manifest")
+        self.assertEqual(fresh.read("responses/adversarial-other.json"), b"independent")
+        self.assertEqual(git(self.origin, "rev-parse", publication_branch), published_head)
+        response_head = git(self.origin, "rev-parse", store.branch)
+        with self.assertRaises(AlreadyExists):
+            fresh.write({path: b"receipt", payload: b"manifest"}, "fixture replay",
+                        publication=(publication_branch, published_head))
+        self.assertEqual(git(self.origin, "rev-parse", store.branch), response_head)
+        self.assertEqual(git(self.origin, "rev-parse", publication_branch), published_head)
+
+    def test_atomic_publication_guard_rechecked_after_response_contention(self):
+        store, competitor = self.runner().store, self.runner().store
+        store.write({"responses/adversarial-seed.json": b"seed"}, "fixture seed")
+        path = "responses/adversarial-guarded.json"
+        branch = "legal-factory/publish/adversarial-guarded-fixture"
+        published_head = git(store.repo, "rev-parse", "HEAD")
+        real_git = store.git
+        pushes, guards = [], []
+
+        def guard():
+            guards.append(True)
+            if len(guards) > 1:
+                raise claims.LedgerError("fixture authorization expired")
+
+        def contend(*args, **kwargs):
+            if args[0] == "push":
+                pushes.append(args)
+                competitor.write({"responses/adversarial-winner.json": b"winner"},
+                                 "concurrent fixture writer")
+                return subprocess.CompletedProcess(args, 1, b"", b"rejected: fetch first")
+            return real_git(*args, **kwargs)
+
+        with mock.patch.object(store, "git", side_effect=contend):
+            with self.assertRaisesRegex(claims.LedgerError, "fixture authorization expired"):
+                store.write({path: b"receipt"}, "fixture atomic publication",
+                            publication=(branch, published_head), before_push=guard)
+        self.assertEqual(len(pushes), 1)
+        self.assertEqual(len(guards), 2)
+        fresh = self.runner().store
+        self.assertFalse(fresh.exists(path))
+        self.assertEqual(fresh.read("responses/adversarial-winner.json"), b"winner")
+        self.assertFalse(store.git("ls-remote", "--heads", store.remote,
+                                   "refs/heads/" + branch).stdout)
+
+    def test_guarded_full_index_rejects_file_directory_collisions_without_losing_work(self):
+        store = self.runner().store
+        store.write({"responses/adversarial-occupied": b"immutable",
+                     "responses/adversarial-directory/child": b"child"}, "fixture seed")
+        baseline = git(self.origin, "rev-parse", store.branch)
+        for files in ({"responses/adversarial-occupied/child": b"replacement"},
+                      {"responses/adversarial-directory": b"replacement"},
+                      {"responses/adversarial-new": b"file",
+                       "responses/adversarial-new/child": b"child"}):
+            from legalfactory.remotestore import AlreadyExists
+            with self.assertRaises((AlreadyExists, claims.LedgerError)):
+                store.write({**files, "responses/adversarial-unrelated.json": b"new"},
+                            "fixture collision", before_push=lambda: None)
+            self.assertEqual(git(self.origin, "rev-parse", store.branch), baseline)
+        fresh = self.runner().store
+        self.assertEqual(fresh.read("responses/adversarial-occupied"), b"immutable")
+        self.assertEqual(fresh.read("responses/adversarial-directory/child"), b"child")
+        self.assertFalse(fresh.exists("responses/adversarial-unrelated.json"))
+
+    def test_full_index_collision_on_cas_retry_cannot_publish_or_lose_winner(self):
+        from legalfactory.remotestore import AlreadyExists
+        store, competitor = self.runner().store, self.runner().store
+        store.write({"responses/adversarial-seed.json": b"seed"}, "fixture seed")
+        branch = "legal-factory/publish/adversarial-collision-fixture"
+        published_head = git(store.repo, "rev-parse", "HEAD")
+        path = "responses/adversarial-race/child"
+        receipt = "responses/adversarial-collision.json"
+        real_git = store.git
+        pushes = []
+
+        def contend(*args, **kwargs):
+            if args[0] == "push":
+                pushes.append(args)
+                self.assertEqual(len(pushes), 1)
+                competitor.write({"responses/adversarial-race": b"winner"},
+                                 "concurrent immutable response")
+                return subprocess.CompletedProcess(args, 1, b"", b"rejected: fetch first")
+            return real_git(*args, **kwargs)
+
+        with mock.patch.object(store, "git", side_effect=contend):
+            with self.assertRaises((AlreadyExists, claims.LedgerError)):
+                store.write({path: b"loser", receipt: b"receipt"}, "fixture collision",
+                            publication=(branch, published_head))
+        self.assertEqual(len(pushes), 1)
+        fresh = self.runner().store
+        self.assertEqual(fresh.read("responses/adversarial-race"), b"winner")
+        self.assertFalse(fresh.exists(path))
+        self.assertFalse(fresh.exists(receipt))
+        self.assertFalse(store.git("ls-remote", "--heads", store.remote,
+                                   "refs/heads/" + branch).stdout)
+
+    def test_full_index_root_and_large_batch_preserve_exact_append(self):
+        from legalfactory.remotestore import AlreadyExists
+        store = self.runner().store
+        guard = mock.Mock()
+        store.write({"responses/adversarial-root.json": b"root"}, "fixture root",
+                    before_push=guard)
+        guard.assert_called_once_with()
+        baseline = git(self.origin, "rev-parse", store.branch)
+        large = {f"responses/adversarial-bulk-{i}/child": b"payload" for i in range(34)}
+        with self.assertRaises((AlreadyExists, claims.LedgerError)):
+            store.write({**large, "responses/adversarial-root.json/child": b"collision"},
+                        "fixture large collision")
+        self.assertEqual(git(self.origin, "rev-parse", store.branch), baseline)
+        store.write(large, "fixture large append")
+        fresh = self.runner().store
+        self.assertEqual(fresh.read("responses/adversarial-root.json"), b"root")
+        for path, data in large.items():
+            self.assertEqual(fresh.read(path), data)
+
     def test_persistence_measurement_counts_clean_push_and_existing_path(self):
         import contextlib
         import io

@@ -502,8 +502,30 @@ class Store:
                             self.git("read-tree", "--empty", env=env)
                         self.git("update-index", "-z", "--index-info", input=index_entries, env=env)
                         tree = self.git("write-tree", env=env).stdout.decode().strip()
-                return self.git("commit-tree", tree, *(["-p", self.tip] if self.tip else []), "-m",
-                                message).stdout.decode().strip()
+                commit = self.git("commit-tree", tree, *(["-p", self.tip] if self.tip else []), "-m",
+                                  message).stdout.decode().strip()
+                if not local_tree:
+                    # update-index may silently replace a file with a directory,
+                    # replace a directory with a file, or discard a conflicting
+                    # entry from this batch. Verify the actual candidate delta
+                    # against its exact parent before any guard or ref update.
+                    # This tree-only check also covers the initial root commit.
+                    raw = self.git("diff-tree", "--root", "--no-commit-id", "--no-renames",
+                                   "--name-status", "-r", "-z", commit).stdout
+                    fields = raw[:-1].split(b"\0") if raw else []
+                    if (raw and not raw.endswith(b"\0")) or len(fields) % 2:
+                        raise LedgerError("invalid response candidate tree delta")
+                    expected = {path.encode() for path in files}
+                    added = set()
+                    for status, path in zip(fields[::2], fields[1::2]):
+                        if status != b"A":
+                            raise AlreadyExists(path.decode())
+                        if path not in expected or path in added:
+                            raise LedgerError("unexpected response candidate tree addition")
+                        added.add(path)
+                    if expected != added:
+                        raise AlreadyExists(min(expected - added).decode())
+                return commit
 
             for attempt in range(attempts):
                 self.last_attempts = attempt + 1
