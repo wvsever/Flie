@@ -1,0 +1,1069 @@
+{
+  "schemaVersion": "1.0.0",
+  "sessionId": "chatgpt-20261221-lr7c-c8f172",
+  "baseCommit": "f018742d9827f1c409771a5a481f81af9c939966",
+  "createdAt": "2026-12-21T15:19:25Z",
+  "actor": {
+    "family": "GPT-6.2"
+  },
+  "requestId": "fr-e308a45c-e9d1-4f82-9a7d-6d3fc9da8e51",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 694,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-6925ea73c8ca4eec05cd6c33",
+      "phase": "INITIAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "GPT-6.2",
+        "sessionId": "chatgpt-20261221-lr7c-c8f172"
+      },
+      "baseCommit": "106446e5dd04e117df2608a1028e576f55cc1e81",
+      "startedAt": "2026-12-21T14:59:24Z",
+      "completedAt": "2026-12-21T15:19:25Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "flemish-vlarem-ii-1995",
+          "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+        }
+      ],
+      "assigned": [
+        "lk-ddee66b7-4a51-492c-a506-62c2b523b05f",
+        "lk-e04c5bbd-a55b-40e6-868b-4396e89cf4ee",
+        "lk-e0d29f2e-73d6-46f7-a981-6d4c35100d1a",
+        "lk-e3229298-5344-4f2b-acdf-0ff466ed524d",
+        "lk-e4f5b18a-6b0f-467b-bdd8-a75b78f63d09",
+        "lk-e6206e3f-adda-464a-9e9d-2ab0fa1ded1c",
+        "lk-e6905fb2-d89c-4a1a-b4aa-d77281c0dc05",
+        "lk-e84218fd-1ad5-4e0c-b849-c68abbac078a",
+        "lk-ea14b4b9-0162-4c74-a709-bd91fa48dd35",
+        "lk-ec132c39-59c2-410e-bc3a-f689f38f26f4"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-ddee66b7-4a51-492c-a506-62c2b523b05f",
+          "inputSha256": "4c0679c51b32e0927a0d65d19d4a920299768fd4c5e114d3cfd9b61b456ac081",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MAJOR",
+              "path": "/timing/0",
+              "evidenceIds": [
+                "e1",
+                "e5"
+              ],
+              "explanation": "The general six-year vacuum-insulated tank interval does not cover the safety-valve inspection: both article 5.16.1.8 §1 point 5 and article 5.17.3.1.8 §1 point 5 expressly reduce that maximum interval to three years. The general interval in the timing field can therefore produce an unsafe overbroad reminder when applied to all periodic examinations.",
+              "proposedCorrection": "Make the six-year interval conditional on the examination type, and explicitly preserve the three-year safety-valve interval, or link a separately maintained rule for it.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-186a4a6b2618825fd93c0fc6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-58d00983b70148a53179f1fe",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-40254d6378318b79cb429433",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bb7d19af952fe53e9c986cc0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b57d1eac1efe1065468121a3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4cd7f8a87622a826c1a4ac89",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a56bdcf2e9b4cfdf5fe07d82",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e54b1929670da5b80b7ea8d7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8993d9f3bf3c2c1964d12c1c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-25899327a8da70b915a15994",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0ac84703a9f7f2fadcf00d22",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-24498dd82d79576fcd226467",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-573066ce750d2ea496e6145b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-45e2fe72ece4511d2dad4896",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3a4f36a89da3dc27650bd2b3",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Federal royal decree of 21 October 1968 for LPG storage (parallel obligations not fully compared).",
+            "Authentic amendment and temporal applicability evidence through 21 December 2026 for arts. 5.16.1.8 and 5.17.3.1.8."
+          ],
+          "attestation": {
+            "propositionSha256": "4c0679c51b32e0927a0d65d19d4a920299768fd4c5e114d3cfd9b61b456ac081",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "dependencyDigests": {},
+          "notes": "Independent reassessment of the archived provisions, with material uncertainty retained. Not a PASS or executable compliance rule."
+        },
+        {
+          "propositionId": "lk-e3229298-5344-4f2b-acdf-0ff466ed524d",
+          "inputSha256": "629ca2405678b281232a51810ef3f7ff09bd8694d9a2958586fadad8c818b067",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MAJOR",
+              "path": "/conditions/1",
+              "evidenceIds": [
+                "e6",
+                "e7"
+              ],
+              "explanation": "Article 4.1.9.2.2 §3 excludes a technical unit or group that contains an A-classified activity from the ordinary B qualification route. The structured second-level qualification condition only says 'Second level (B)' and fails to encode the A precedence in mixed units/groups.",
+              "proposedCorrection": "Explicitly distinguish individual B activities and B-containing units/groups without A activities; link the §8 grandfathering exception rather than treating A precedence as absolute.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions",
+              "evidenceIds": [
+                "e3",
+                "e7",
+                "e10",
+                "e11"
+              ],
+              "explanation": "Paragraphs 2 and 3 allow the appointment/continuation of an operator employee performing the duties before 4 July 1996, notwithstanding both diploma and additional-training conditions. Removing nonsemantic soft hyphens for reading exposes the complete sentence in both cited passages. Paragraph 8 separately permits an already-appointed B coordinator to continue for the whole regulated group after a change first introduces an A activity. Neither exception is in the structured exceptions.",
+              "proposedCorrection": "Add the exact 4 July 1996 grandfathering conditions and the §8 B-to-A continuation condition, or link separately reviewed exception records. Verify scope against the authentic amendment.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-045e57febad1369a0b37196c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a7a8f80a0cee093e2582c5ae",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0c99aaf635fd24d061767353",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2b30b7ebfafc5426b5e5d3ed",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c6704cd39ea95572aaaae14e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-87f3905b22136d2222b1b1e3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2d73abee04813caf6198ec99",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-214a1397736e9100e7a523e5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-57fe4a568ff839b6a1c4fa61",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Annex 4.1.9.2.2 listing eligible fields of study and the authentic amendment of 1 October 2026; full comparison and temporal verification outstanding.",
+            "Referenced VLAREL recognition provisions and Higher Education Codex equivalence rules not fully evaluated."
+          ],
+          "attestation": {
+            "propositionSha256": "629ca2405678b281232a51810ef3f7ff09bd8694d9a2958586fadad8c818b067",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "dependencyDigests": {},
+          "notes": "Independent reassessment of the archived provisions, with material uncertainty retained. Not a PASS or executable compliance rule."
+        },
+        {
+          "propositionId": "lk-e4f5b18a-6b0f-467b-bdd8-a75b78f63d09",
+          "inputSha256": "5b6a8863a9fe8a7debc7ba10383968dfe0c638c2220010f781a4cdedc56130ac",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MAJOR",
+              "path": "/conditions/0",
+              "evidenceIds": [
+                "e2",
+                "e11",
+                "e12"
+              ],
+              "explanation": "Article 5.16.3.3 §3 first paragraph point 4 requires evaluation of efficiency and sizing compared with the building cooling needs and, where applicable, optimization under average operating conditions. The record's condition describes the four Annex 5.16.8 inspection components and report, but omits this substantive assessment obligation.",
+              "proposedCorrection": "Include the efficiency/sizing comparison and conditional average-condition optimization assessment explicitly, in addition to the annex inspection components.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions/0",
+              "evidenceIds": [
+                "e9"
+              ],
+              "explanation": "The building automation exemption is restricted to systems as described in article 11.1/1.2 of the Flemish Energy Decree. The structured exception refers to building automation and control systems generically; presence of arbitrary controls does not establish that the referenced statutory requirements are satisfied.",
+              "proposedCorrection": "Retain the exact cross-reference and require evidence of the referenced statutory criteria before applying the exemption.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-5ad147a377f2db4c0ea67b11",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f289fe1ffb5ee0adb958e3b1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-af0b0f3ae797ef9bb50013eb",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5e16bd475214ec7e16606597",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-96c670cf8f08b43a3ea7fe58",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-da4e59eb4615ddfcd60b4639",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9c1ca820e9c3a8c1585974f6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f660237f78ba9688a5e91eb8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-fd93079f4308aeb744242792",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7f587e773f780f5c9fe9d66f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-407d00c046de4acd9048f66a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2f1af8e59357e6c27df43349",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Flemish Energy Decree art. 11.1/1.2: exact automation/control requirements and applicability dates.",
+            "VLAREL art. 6, 1°, f), and authentic amendment/temporal verification for the version from 1 January 2026."
+          ],
+          "attestation": {
+            "propositionSha256": "5b6a8863a9fe8a7debc7ba10383968dfe0c638c2220010f781a4cdedc56130ac",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "dependencyDigests": {},
+          "notes": "Independent reassessment of the archived provisions, with material uncertainty retained. Not a PASS or executable compliance rule."
+        },
+        {
+          "propositionId": "lk-e84218fd-1ad5-4e0c-b849-c68abbac078a",
+          "inputSha256": "53d1173a7492de42e78623ef1a6f76259e6521ac000711c2ec3ed2749153c9a4",
+          "digestVersion": "2",
+          "disposition": "NEEDS_HUMAN",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "LOGIC",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4"
+              ],
+              "explanation": "Article 5.32.8.2.2.1 literally specifies 'zwembad', although its placement and neighboring articles concern hot whirlpools. Article 5.32.8.2.1.2 §2 separately specifies shallow-area slip resistance, while article 5.32.8.3.1 explicitly names immersion baths. The limitations preserve both interpretations, but the title/action still presents the hot-whirlpool obligation as a single usable rule.",
+              "proposedCorrection": "Keep the immersion-bath rule distinct; quarantine the ambiguous whirlpool/pool interpretation for human review and authoritative text verification. Do not infer either a universal whole-pool requirement or an exemption.",
+              "rootCause": "OTHER",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-78cb4f9a8cb1a88e68c8660a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d6462a4e2b1c2cccaa5a5bd2",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e314e1aae33aa11d42d45f08",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-fa22482c4c311e61d6dd5bb2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-917f0bf88871c6f74453c16e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e545a9d6a667017793dee4cc",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b1247c6feb969ab80e2f4e4b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-324cd789d45b6f698ef64d1a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a524a4fb5ada49b4727ecf03",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1ca963a84c7bc9fb9dbc9d02",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3bb42b0e213471dd661c5486",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7c7852cc8c59ebee2e49227c",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette text and any corrigendum for article 5.32.8.2.2.1; authoritative interpretation of 'zwembad' under the hot-whirlpool heading.",
+            "Current legal applicability and permit-specific conditions for the classified facility."
+          ],
+          "attestation": {
+            "propositionSha256": "53d1173a7492de42e78623ef1a6f76259e6521ac000711c2ec3ed2749153c9a4",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "dependencyDigests": {},
+          "notes": "Independent reassessment of the archived provisions, with material uncertainty retained. Not a PASS or executable compliance rule."
+        }
+      ],
+      "blocked": [
+        {
+          "propositionId": "lk-e04c5bbd-a55b-40e6-868b-4396e89cf4ee",
+          "inputSha256": "7f8cda8b028d380843feea5cc84e39a72e99b3875869546817f39cfbacae8544",
+          "reason": "REVIEW_INCOMPLETE: full Annex 5.17.2 construction requirements, Annex 5.17.7 overfill provisions and article 6.5.7.1 grandfathering still require examination; archived 6.5.1.1 and 6.5.1.3 were compared."
+        },
+        {
+          "propositionId": "lk-e0d29f2e-73d6-46f7-a981-6d4c35100d1a",
+          "inputSha256": "973aed594883754630514075ed56faa6437bdbca514de1b085a52b32898263f3",
+          "reason": "REVIEW_INCOMPLETE: compare the preserved federal LPG royal decree of 21 October 1968 with art. 5.17.3.3.1 and 5.17.3.3.17; the archived extension of art. 5.17.3.3.9 to stores existing on 1 May 1999 was located."
+        },
+        {
+          "propositionId": "lk-e6206e3f-adda-464a-9e9d-2ab0fa1ded1c",
+          "inputSha256": "407b38b23f9a265e0538975e01d90a3499ee71fc53f81e90fcabca90c1203776",
+          "reason": "REVIEW_INCOMPLETE: confirm 27 March 1985 water-catchment/protection-zone restrictions and art. 6.5.7.1 pre-August-1995 construction exemption; resolve the scope of §3 for tanks in a pit versus direct burial."
+        },
+        {
+          "propositionId": "lk-e6905fb2-d89c-4a1a-b4aa-d77281c0dc05",
+          "inputSha256": "d79cdcffeee152dbca73564b183ee9eb05028ab8a20ec07561a42a24cd378957",
+          "reason": "REVIEW_INCOMPLETE: read art. 5.2.2.4.2 §1 in full and compare sub-section 5.2.2.4bis for temporary treatment on construction/demolition sites, relevant inert-waste and non-tar classification context."
+        },
+        {
+          "propositionId": "lk-ea14b4b9-0162-4c74-a709-bd91fa48dd35",
+          "inputSha256": "c180a24f04deeeaa9e14237a57340d77f9bc8d0d87865cf5f5ca8315ab66fc32",
+          "reason": "REVIEW_INCOMPLETE: authoritative attribution of the open-air metal construction derogation to art. 5.29.0.6 remains unverified; archived passages label it as art. 4.4.2.2, including newer copy; reconcile heading/order with authentic amendment and scope."
+        },
+        {
+          "propositionId": "lk-ec132c39-59c2-410e-bc3a-f689f38f26f4",
+          "inputSha256": "bbc8ca8e0c588148fd333cb838d7cc2e56fb8628ecc61517cef381eff2c4f7df",
+          "reason": "REVIEW_INCOMPLETE: determine the exact interpretation of art. 5.17.1.2 §2 one-month availability versus retention and check current article history; the 10 and 13 December archived copies preserve the same wording."
+        }
+      ],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at 106446e5dd04e117df2608a1028e576f55cc1e81",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 10.2
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at 106446e5dd04e117df2608a1028e576f55cc1e81",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 4.2
+        }
+      ],
+      "notes": "Partial independent LR7-C reassessment; all ten input digests matched the later validate.digests receipt. Four records have independently identified findings and six need further material reading. No assertion that the outstanding sources are unavailable. Preserve existing findings and no legal approval."
+    },
+    "assessments": [
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-ddee66b7-4a51-492c-a506-62c2b523b05f",
+        "propositionDigest": "4c0679c51b32e0927a0d65d19d4a920299768fd4c5e114d3cfd9b61b456ac081",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-vlarem-ii-1995": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-21",
+        "reviewerSession": "chatgpt-20261221-lr7c-c8f172",
+        "resultReference": "docs/legal-knowledge/review/results/lp-6925ea73c8ca4eec05cd6c33-INITIAL_REVIEW-chatgpt-20261221-lr7c-c8f172.json",
+        "resultSha256": "f8f69cbc533d711e68deb458ff68bfc34a841cd9f77ff4cc0689bbf219228335",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "The archived general interval and LPG thresholds are supported, but the three-year valve exception is not represented in the timing field.",
+            "reviewedScope": "Periodic examinations under VLAREM II arts. 5.16.1.8 and 5.17.3.1.8; vacuum-insulated gas tanks, LPG thresholds, shorter certificate intervals and safety-valve exception.",
+            "evidenceRefs": [
+              "p-186a4a6b2618825fd93c0fc6",
+              "p-4cd7f8a87622a826c1a4ac89",
+              "p-58d00983b70148a53179f1fe"
+            ],
+            "missingSources": [
+              "Federal royal decree of 21 October 1968 for LPG storage (parallel obligations not fully compared).",
+              "Authentic amendment and temporal applicability evidence through 21 December 2026 for arts. 5.16.1.8 and 5.17.3.1.8."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Targeted assigned clauses and relevant exceptions read; material cross-references or temporal evidence remain outstanding.",
+            "reviewedScope": "Periodic examinations under VLAREM II arts. 5.16.1.8 and 5.17.3.1.8; vacuum-insulated gas tanks, LPG thresholds, shorter certificate intervals and safety-valve exception.",
+            "evidenceRefs": [
+              "p-186a4a6b2618825fd93c0fc6",
+              "p-4cd7f8a87622a826c1a4ac89",
+              "p-58d00983b70148a53179f1fe"
+            ],
+            "missingSources": [
+              "Federal royal decree of 21 October 1968 for LPG storage (parallel obligations not fully compared).",
+              "Authentic amendment and temporal applicability evidence through 21 December 2026 for arts. 5.16.1.8 and 5.17.3.1.8."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Archived cited passages support the stated limited finding, but do not establish the entire current legal rule.",
+            "reviewedScope": "Periodic examinations under VLAREM II arts. 5.16.1.8 and 5.17.3.1.8; vacuum-insulated gas tanks, LPG thresholds, shorter certificate intervals and safety-valve exception.",
+            "evidenceRefs": [
+              "p-186a4a6b2618825fd93c0fc6",
+              "p-4cd7f8a87622a826c1a4ac89",
+              "p-58d00983b70148a53179f1fe"
+            ],
+            "missingSources": [
+              "Federal royal decree of 21 October 1968 for LPG storage (parallel obligations not fully compared).",
+              "Authentic amendment and temporal applicability evidence through 21 December 2026 for arts. 5.16.1.8 and 5.17.3.1.8."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "The archived version headings do not establish current legal force on the assessment date.",
+            "reviewedScope": "Periodic examinations under VLAREM II arts. 5.16.1.8 and 5.17.3.1.8; vacuum-insulated gas tanks, LPG thresholds, shorter certificate intervals and safety-valve exception.",
+            "evidenceRefs": [
+              "p-186a4a6b2618825fd93c0fc6",
+              "p-4cd7f8a87622a826c1a4ac89",
+              "p-58d00983b70148a53179f1fe"
+            ],
+            "missingSources": [
+              "Federal royal decree of 21 October 1968 for LPG storage (parallel obligations not fully compared).",
+              "Authentic amendment and temporal applicability evidence through 21 December 2026 for arts. 5.16.1.8 and 5.17.3.1.8."
+            ]
+          },
+          "applicability": {
+            "value": "UNKNOWN",
+            "rationale": "Scenario-specific classification, permit and exception conditions have not been independently established.",
+            "reviewedScope": "Periodic examinations under VLAREM II arts. 5.16.1.8 and 5.17.3.1.8; vacuum-insulated gas tanks, LPG thresholds, shorter certificate intervals and safety-valve exception.",
+            "evidenceRefs": [
+              "p-186a4a6b2618825fd93c0fc6",
+              "p-4cd7f8a87622a826c1a4ac89",
+              "p-58d00983b70148a53179f1fe"
+            ],
+            "missingSources": [
+              "Federal royal decree of 21 October 1968 for LPG storage (parallel obligations not fully compared).",
+              "Authentic amendment and temporal applicability evidence through 21 December 2026 for arts. 5.16.1.8 and 5.17.3.1.8."
+            ]
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "The record combines distinguishable obligations, intervals, qualification routes or actor/exception rules; keep the legal relationships explicit.",
+            "reviewedScope": "Periodic examinations under VLAREM II arts. 5.16.1.8 and 5.17.3.1.8; vacuum-insulated gas tanks, LPG thresholds, shorter certificate intervals and safety-valve exception.",
+            "evidenceRefs": [
+              "p-186a4a6b2618825fd93c0fc6",
+              "p-4cd7f8a87622a826c1a4ac89",
+              "p-58d00983b70148a53179f1fe"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "Corpus-wide comparison for equivalent propositions was not performed; no duplicate or unique status is asserted.",
+            "reviewedScope": "Periodic examinations under VLAREM II arts. 5.16.1.8 and 5.17.3.1.8; vacuum-insulated gas tanks, LPG thresholds, shorter certificate intervals and safety-valve exception.",
+            "evidenceRefs": [
+              "p-186a4a6b2618825fd93c0fc6",
+              "p-4cd7f8a87622a826c1a4ac89",
+              "p-58d00983b70148a53179f1fe"
+            ],
+            "missingSources": []
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The archived general interval and LPG thresholds are supported, but the three-year valve exception is not represented in the timing field.",
+            "reviewedScope": "Periodic examinations under VLAREM II arts. 5.16.1.8 and 5.17.3.1.8; vacuum-insulated gas tanks, LPG thresholds, shorter certificate intervals and safety-valve exception.",
+            "evidenceRefs": [
+              "p-186a4a6b2618825fd93c0fc6",
+              "p-4cd7f8a87622a826c1a4ac89",
+              "p-58d00983b70148a53179f1fe"
+            ],
+            "missingSources": [
+              "Federal royal decree of 21 October 1968 for LPG storage (parallel obligations not fully compared).",
+              "Authentic amendment and temporal applicability evidence through 21 December 2026 for arts. 5.16.1.8 and 5.17.3.1.8."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONDITIONAL",
+            "rationale": "Conditional for a construction company operating classified gas or LPG storage; not a universal obligation of contractors.",
+            "reviewedScope": "Periodic examinations under VLAREM II arts. 5.16.1.8 and 5.17.3.1.8; vacuum-insulated gas tanks, LPG thresholds, shorter certificate intervals and safety-valve exception.",
+            "evidenceRefs": [
+              "p-186a4a6b2618825fd93c0fc6",
+              "p-4cd7f8a87622a826c1a4ac89",
+              "p-58d00983b70148a53179f1fe"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "INCORRECT_TIMING"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-e3229298-5344-4f2b-acdf-0ff466ed524d",
+        "propositionDigest": "629ca2405678b281232a51810ef3f7ff09bd8694d9a2958586fadad8c818b067",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-vlarem-ii-1995": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-21",
+        "reviewerSession": "chatgpt-20261221-lr7c-c8f172",
+        "resultReference": "docs/legal-knowledge/review/results/lp-6925ea73c8ca4eec05cd6c33-INITIAL_REVIEW-chatgpt-20261221-lr7c-c8f172.json",
+        "resultSha256": "f8f69cbc533d711e68deb458ff68bfc34a841cd9f77ff4cc0689bbf219228335",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "The listed qualification routes largely follow the archived wording, but two material grandfathering routes and the mixed A/B unit rule are not operationally represented.",
+            "reviewedScope": "Article 4.1.9.2.2 §§2, 3 and 8: diploma routes, unit/group qualification precedence and appointment derogations.",
+            "evidenceRefs": [
+              "p-2b30b7ebfafc5426b5e5d3ed",
+              "p-c6704cd39ea95572aaaae14e",
+              "p-2d73abee04813caf6198ec99"
+            ],
+            "missingSources": [
+              "Annex 4.1.9.2.2 listing eligible fields of study and the authentic amendment of 1 October 2026; full comparison and temporal verification outstanding.",
+              "Referenced VLAREL recognition provisions and Higher Education Codex equivalence rules not fully evaluated."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Targeted assigned clauses and relevant exceptions read; material cross-references or temporal evidence remain outstanding.",
+            "reviewedScope": "Article 4.1.9.2.2 §§2, 3 and 8: diploma routes, unit/group qualification precedence and appointment derogations.",
+            "evidenceRefs": [
+              "p-2b30b7ebfafc5426b5e5d3ed",
+              "p-c6704cd39ea95572aaaae14e",
+              "p-2d73abee04813caf6198ec99"
+            ],
+            "missingSources": [
+              "Annex 4.1.9.2.2 listing eligible fields of study and the authentic amendment of 1 October 2026; full comparison and temporal verification outstanding.",
+              "Referenced VLAREL recognition provisions and Higher Education Codex equivalence rules not fully evaluated."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Archived cited passages support the stated limited finding, but do not establish the entire current legal rule.",
+            "reviewedScope": "Article 4.1.9.2.2 §§2, 3 and 8: diploma routes, unit/group qualification precedence and appointment derogations.",
+            "evidenceRefs": [
+              "p-2b30b7ebfafc5426b5e5d3ed",
+              "p-c6704cd39ea95572aaaae14e",
+              "p-2d73abee04813caf6198ec99"
+            ],
+            "missingSources": [
+              "Annex 4.1.9.2.2 listing eligible fields of study and the authentic amendment of 1 October 2026; full comparison and temporal verification outstanding.",
+              "Referenced VLAREL recognition provisions and Higher Education Codex equivalence rules not fully evaluated."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "The archived version headings do not establish current legal force on the assessment date.",
+            "reviewedScope": "Article 4.1.9.2.2 §§2, 3 and 8: diploma routes, unit/group qualification precedence and appointment derogations.",
+            "evidenceRefs": [
+              "p-2b30b7ebfafc5426b5e5d3ed",
+              "p-c6704cd39ea95572aaaae14e",
+              "p-2d73abee04813caf6198ec99"
+            ],
+            "missingSources": [
+              "Annex 4.1.9.2.2 listing eligible fields of study and the authentic amendment of 1 October 2026; full comparison and temporal verification outstanding.",
+              "Referenced VLAREL recognition provisions and Higher Education Codex equivalence rules not fully evaluated."
+            ]
+          },
+          "applicability": {
+            "value": "UNKNOWN",
+            "rationale": "Scenario-specific classification, permit and exception conditions have not been independently established.",
+            "reviewedScope": "Article 4.1.9.2.2 §§2, 3 and 8: diploma routes, unit/group qualification precedence and appointment derogations.",
+            "evidenceRefs": [
+              "p-2b30b7ebfafc5426b5e5d3ed",
+              "p-c6704cd39ea95572aaaae14e",
+              "p-2d73abee04813caf6198ec99"
+            ],
+            "missingSources": [
+              "Annex 4.1.9.2.2 listing eligible fields of study and the authentic amendment of 1 October 2026; full comparison and temporal verification outstanding.",
+              "Referenced VLAREL recognition provisions and Higher Education Codex equivalence rules not fully evaluated."
+            ]
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "The record combines distinguishable obligations, intervals, qualification routes or actor/exception rules; keep the legal relationships explicit.",
+            "reviewedScope": "Article 4.1.9.2.2 §§2, 3 and 8: diploma routes, unit/group qualification precedence and appointment derogations.",
+            "evidenceRefs": [
+              "p-2b30b7ebfafc5426b5e5d3ed",
+              "p-c6704cd39ea95572aaaae14e",
+              "p-2d73abee04813caf6198ec99"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "Corpus-wide comparison for equivalent propositions was not performed; no duplicate or unique status is asserted.",
+            "reviewedScope": "Article 4.1.9.2.2 §§2, 3 and 8: diploma routes, unit/group qualification precedence and appointment derogations.",
+            "evidenceRefs": [
+              "p-2b30b7ebfafc5426b5e5d3ed",
+              "p-c6704cd39ea95572aaaae14e",
+              "p-2d73abee04813caf6198ec99"
+            ],
+            "missingSources": []
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The listed qualification routes largely follow the archived wording, but two material grandfathering routes and the mixed A/B unit rule are not operationally represented.",
+            "reviewedScope": "Article 4.1.9.2.2 §§2, 3 and 8: diploma routes, unit/group qualification precedence and appointment derogations.",
+            "evidenceRefs": [
+              "p-2b30b7ebfafc5426b5e5d3ed",
+              "p-c6704cd39ea95572aaaae14e",
+              "p-2d73abee04813caf6198ec99"
+            ],
+            "missingSources": [
+              "Annex 4.1.9.2.2 listing eligible fields of study and the authentic amendment of 1 October 2026; full comparison and temporal verification outstanding.",
+              "Referenced VLAREL recognition provisions and Higher Education Codex equivalence rules not fully evaluated."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONDITIONAL",
+            "rationale": "Conditional for an operator of an installation or technical unit carrying the A or B coordinator designation, not construction employment generally.",
+            "reviewedScope": "Article 4.1.9.2.2 §§2, 3 and 8: diploma routes, unit/group qualification precedence and appointment derogations.",
+            "evidenceRefs": [
+              "p-2b30b7ebfafc5426b5e5d3ed",
+              "p-c6704cd39ea95572aaaae14e",
+              "p-2d73abee04813caf6198ec99"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "INCORRECT_SCOPE"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "MISSING_EXCEPTION"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-e4f5b18a-6b0f-467b-bdd8-a75b78f63d09",
+        "propositionDigest": "5b6a8863a9fe8a7debc7ba10383968dfe0c638c2220010f781a4cdedc56130ac",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-vlarem-ii-1995": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-21",
+        "reviewerSession": "chatgpt-20261221-lr7c-c8f172",
+        "resultReference": "docs/legal-knowledge/review/results/lp-6925ea73c8ca4eec05cd6c33-INITIAL_REVIEW-chatgpt-20261221-lr7c-c8f172.json",
+        "resultSha256": "f8f69cbc533d711e68deb458ff68bfc34a841cd9f77ff4cc0689bbf219228335",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "The threshold, five-year period and twelve-month initial inspection are supported; the assessment contents and automation exemption are incomplete.",
+            "reviewedScope": "Classified systems within section 5.16.3, the >70 kW inspection rule and the statutory exemptions under art. 5.16.3.3 §3 point 4 and Annex 5.16.8.",
+            "evidenceRefs": [
+              "p-96c670cf8f08b43a3ea7fe58",
+              "p-f660237f78ba9688a5e91eb8",
+              "p-7f587e773f780f5c9fe9d66f"
+            ],
+            "missingSources": [
+              "Flemish Energy Decree art. 11.1/1.2: exact automation/control requirements and applicability dates.",
+              "VLAREL art. 6, 1°, f), and authentic amendment/temporal verification for the version from 1 January 2026."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Targeted assigned clauses and relevant exceptions read; material cross-references or temporal evidence remain outstanding.",
+            "reviewedScope": "Classified systems within section 5.16.3, the >70 kW inspection rule and the statutory exemptions under art. 5.16.3.3 §3 point 4 and Annex 5.16.8.",
+            "evidenceRefs": [
+              "p-96c670cf8f08b43a3ea7fe58",
+              "p-f660237f78ba9688a5e91eb8",
+              "p-7f587e773f780f5c9fe9d66f"
+            ],
+            "missingSources": [
+              "Flemish Energy Decree art. 11.1/1.2: exact automation/control requirements and applicability dates.",
+              "VLAREL art. 6, 1°, f), and authentic amendment/temporal verification for the version from 1 January 2026."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Archived cited passages support the stated limited finding, but do not establish the entire current legal rule.",
+            "reviewedScope": "Classified systems within section 5.16.3, the >70 kW inspection rule and the statutory exemptions under art. 5.16.3.3 §3 point 4 and Annex 5.16.8.",
+            "evidenceRefs": [
+              "p-96c670cf8f08b43a3ea7fe58",
+              "p-f660237f78ba9688a5e91eb8",
+              "p-7f587e773f780f5c9fe9d66f"
+            ],
+            "missingSources": [
+              "Flemish Energy Decree art. 11.1/1.2: exact automation/control requirements and applicability dates.",
+              "VLAREL art. 6, 1°, f), and authentic amendment/temporal verification for the version from 1 January 2026."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "The archived version headings do not establish current legal force on the assessment date.",
+            "reviewedScope": "Classified systems within section 5.16.3, the >70 kW inspection rule and the statutory exemptions under art. 5.16.3.3 §3 point 4 and Annex 5.16.8.",
+            "evidenceRefs": [
+              "p-96c670cf8f08b43a3ea7fe58",
+              "p-f660237f78ba9688a5e91eb8",
+              "p-7f587e773f780f5c9fe9d66f"
+            ],
+            "missingSources": [
+              "Flemish Energy Decree art. 11.1/1.2: exact automation/control requirements and applicability dates.",
+              "VLAREL art. 6, 1°, f), and authentic amendment/temporal verification for the version from 1 January 2026."
+            ]
+          },
+          "applicability": {
+            "value": "UNKNOWN",
+            "rationale": "Scenario-specific classification, permit and exception conditions have not been independently established.",
+            "reviewedScope": "Classified systems within section 5.16.3, the >70 kW inspection rule and the statutory exemptions under art. 5.16.3.3 §3 point 4 and Annex 5.16.8.",
+            "evidenceRefs": [
+              "p-96c670cf8f08b43a3ea7fe58",
+              "p-f660237f78ba9688a5e91eb8",
+              "p-7f587e773f780f5c9fe9d66f"
+            ],
+            "missingSources": [
+              "Flemish Energy Decree art. 11.1/1.2: exact automation/control requirements and applicability dates.",
+              "VLAREL art. 6, 1°, f), and authentic amendment/temporal verification for the version from 1 January 2026."
+            ]
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "The record combines distinguishable obligations, intervals, qualification routes or actor/exception rules; keep the legal relationships explicit.",
+            "reviewedScope": "Classified systems within section 5.16.3, the >70 kW inspection rule and the statutory exemptions under art. 5.16.3.3 §3 point 4 and Annex 5.16.8.",
+            "evidenceRefs": [
+              "p-96c670cf8f08b43a3ea7fe58",
+              "p-f660237f78ba9688a5e91eb8",
+              "p-7f587e773f780f5c9fe9d66f"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "Corpus-wide comparison for equivalent propositions was not performed; no duplicate or unique status is asserted.",
+            "reviewedScope": "Classified systems within section 5.16.3, the >70 kW inspection rule and the statutory exemptions under art. 5.16.3.3 §3 point 4 and Annex 5.16.8.",
+            "evidenceRefs": [
+              "p-96c670cf8f08b43a3ea7fe58",
+              "p-f660237f78ba9688a5e91eb8",
+              "p-7f587e773f780f5c9fe9d66f"
+            ],
+            "missingSources": []
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The threshold, five-year period and twelve-month initial inspection are supported; the assessment contents and automation exemption are incomplete.",
+            "reviewedScope": "Classified systems within section 5.16.3, the >70 kW inspection rule and the statutory exemptions under art. 5.16.3.3 §3 point 4 and Annex 5.16.8.",
+            "evidenceRefs": [
+              "p-96c670cf8f08b43a3ea7fe58",
+              "p-f660237f78ba9688a5e91eb8",
+              "p-7f587e773f780f5c9fe9d66f"
+            ],
+            "missingSources": [
+              "Flemish Energy Decree art. 11.1/1.2: exact automation/control requirements and applicability dates.",
+              "VLAREL art. 6, 1°, f), and authentic amendment/temporal verification for the version from 1 January 2026."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONDITIONAL",
+            "rationale": "Conditional for construction companies operating or servicing classified large HVAC systems; operator and recognized expert roles must remain distinct.",
+            "reviewedScope": "Classified systems within section 5.16.3, the >70 kW inspection rule and the statutory exemptions under art. 5.16.3.3 §3 point 4 and Annex 5.16.8.",
+            "evidenceRefs": [
+              "p-96c670cf8f08b43a3ea7fe58",
+              "p-f660237f78ba9688a5e91eb8",
+              "p-7f587e773f780f5c9fe9d66f"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_CONDITION"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "MISSING_EXCEPTION"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-e84218fd-1ad5-4e0c-b849-c68abbac078a",
+        "propositionDigest": "53d1173a7492de42e78623ef1a6f76259e6521ac000711c2ec3ed2749153c9a4",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-vlarem-ii-1995": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-21",
+        "reviewerSession": "chatgpt-20261221-lr7c-c8f172",
+        "resultReference": "docs/legal-knowledge/review/results/lp-6925ea73c8ca4eec05cd6c33-INITIAL_REVIEW-chatgpt-20261221-lr7c-c8f172.json",
+        "resultSha256": "f8f69cbc533d711e68deb458ff68bfc34a841cd9f77ff4cc0689bbf219228335",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "DISPUTED",
+            "rationale": "The immersion-bath text is explicit, but the subject of the neighboring hot-whirlpool provision remains ambiguous; no single actionable interpretation is established.",
+            "reviewedScope": "Slip-resistance provisions in arts. 5.32.8.2.2.1, 5.32.8.3.1, general scope art. 5.32.8.1.1 and separate pool rule art. 5.32.8.2.1.2 §2.",
+            "evidenceRefs": [
+              "p-d6462a4e2b1c2cccaa5a5bd2",
+              "p-e314e1aae33aa11d42d45f08",
+              "p-917f0bf88871c6f74453c16e",
+              "p-3bb42b0e213471dd661c5486"
+            ],
+            "missingSources": [
+              "Authentic Belgian Official Gazette text and any corrigendum for article 5.32.8.2.2.1; authoritative interpretation of 'zwembad' under the hot-whirlpool heading.",
+              "Current legal applicability and permit-specific conditions for the classified facility."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Targeted assigned clauses and relevant exceptions read; material cross-references or temporal evidence remain outstanding.",
+            "reviewedScope": "Slip-resistance provisions in arts. 5.32.8.2.2.1, 5.32.8.3.1, general scope art. 5.32.8.1.1 and separate pool rule art. 5.32.8.2.1.2 §2.",
+            "evidenceRefs": [
+              "p-d6462a4e2b1c2cccaa5a5bd2",
+              "p-e314e1aae33aa11d42d45f08",
+              "p-917f0bf88871c6f74453c16e",
+              "p-3bb42b0e213471dd661c5486"
+            ],
+            "missingSources": [
+              "Authentic Belgian Official Gazette text and any corrigendum for article 5.32.8.2.2.1; authoritative interpretation of 'zwembad' under the hot-whirlpool heading.",
+              "Current legal applicability and permit-specific conditions for the classified facility."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Archived cited passages support the stated limited finding, but do not establish the entire current legal rule.",
+            "reviewedScope": "Slip-resistance provisions in arts. 5.32.8.2.2.1, 5.32.8.3.1, general scope art. 5.32.8.1.1 and separate pool rule art. 5.32.8.2.1.2 §2.",
+            "evidenceRefs": [
+              "p-d6462a4e2b1c2cccaa5a5bd2",
+              "p-e314e1aae33aa11d42d45f08",
+              "p-917f0bf88871c6f74453c16e",
+              "p-3bb42b0e213471dd661c5486"
+            ],
+            "missingSources": [
+              "Authentic Belgian Official Gazette text and any corrigendum for article 5.32.8.2.2.1; authoritative interpretation of 'zwembad' under the hot-whirlpool heading.",
+              "Current legal applicability and permit-specific conditions for the classified facility."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "The archived version headings do not establish current legal force on the assessment date.",
+            "reviewedScope": "Slip-resistance provisions in arts. 5.32.8.2.2.1, 5.32.8.3.1, general scope art. 5.32.8.1.1 and separate pool rule art. 5.32.8.2.1.2 §2.",
+            "evidenceRefs": [
+              "p-d6462a4e2b1c2cccaa5a5bd2",
+              "p-e314e1aae33aa11d42d45f08",
+              "p-917f0bf88871c6f74453c16e",
+              "p-3bb42b0e213471dd661c5486"
+            ],
+            "missingSources": [
+              "Authentic Belgian Official Gazette text and any corrigendum for article 5.32.8.2.2.1; authoritative interpretation of 'zwembad' under the hot-whirlpool heading.",
+              "Current legal applicability and permit-specific conditions for the classified facility."
+            ]
+          },
+          "applicability": {
+            "value": "UNKNOWN",
+            "rationale": "Scenario-specific classification, permit and exception conditions have not been independently established.",
+            "reviewedScope": "Slip-resistance provisions in arts. 5.32.8.2.2.1, 5.32.8.3.1, general scope art. 5.32.8.1.1 and separate pool rule art. 5.32.8.2.1.2 §2.",
+            "evidenceRefs": [
+              "p-d6462a4e2b1c2cccaa5a5bd2",
+              "p-e314e1aae33aa11d42d45f08",
+              "p-917f0bf88871c6f74453c16e",
+              "p-3bb42b0e213471dd661c5486"
+            ],
+            "missingSources": [
+              "Authentic Belgian Official Gazette text and any corrigendum for article 5.32.8.2.2.1; authoritative interpretation of 'zwembad' under the hot-whirlpool heading.",
+              "Current legal applicability and permit-specific conditions for the classified facility."
+            ]
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "The record combines distinguishable obligations, intervals, qualification routes or actor/exception rules; keep the legal relationships explicit.",
+            "reviewedScope": "Slip-resistance provisions in arts. 5.32.8.2.2.1, 5.32.8.3.1, general scope art. 5.32.8.1.1 and separate pool rule art. 5.32.8.2.1.2 §2.",
+            "evidenceRefs": [
+              "p-d6462a4e2b1c2cccaa5a5bd2",
+              "p-e314e1aae33aa11d42d45f08",
+              "p-917f0bf88871c6f74453c16e",
+              "p-3bb42b0e213471dd661c5486"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "Corpus-wide comparison for equivalent propositions was not performed; no duplicate or unique status is asserted.",
+            "reviewedScope": "Slip-resistance provisions in arts. 5.32.8.2.2.1, 5.32.8.3.1, general scope art. 5.32.8.1.1 and separate pool rule art. 5.32.8.2.1.2 §2.",
+            "evidenceRefs": [
+              "p-d6462a4e2b1c2cccaa5a5bd2",
+              "p-e314e1aae33aa11d42d45f08",
+              "p-917f0bf88871c6f74453c16e",
+              "p-3bb42b0e213471dd661c5486"
+            ],
+            "missingSources": []
+          },
+          "logicalCompleteness": {
+            "value": "AMBIGUOUS",
+            "rationale": "The immersion-bath text is explicit, but the subject of the neighboring hot-whirlpool provision remains ambiguous; no single actionable interpretation is established.",
+            "reviewedScope": "Slip-resistance provisions in arts. 5.32.8.2.2.1, 5.32.8.3.1, general scope art. 5.32.8.1.1 and separate pool rule art. 5.32.8.2.1.2 §2.",
+            "evidenceRefs": [
+              "p-d6462a4e2b1c2cccaa5a5bd2",
+              "p-e314e1aae33aa11d42d45f08",
+              "p-917f0bf88871c6f74453c16e",
+              "p-3bb42b0e213471dd661c5486"
+            ],
+            "missingSources": [
+              "Authentic Belgian Official Gazette text and any corrigendum for article 5.32.8.2.2.1; authoritative interpretation of 'zwembad' under the hot-whirlpool heading.",
+              "Current legal applicability and permit-specific conditions for the classified facility."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONDITIONAL",
+            "rationale": "Conditional for pool design/renovation contractors through an operator's classified facility and project specifications; not a direct generic contractor obligation.",
+            "reviewedScope": "Slip-resistance provisions in arts. 5.32.8.2.2.1, 5.32.8.3.1, general scope art. 5.32.8.1.1 and separate pool rule art. 5.32.8.2.1.2 §2.",
+            "evidenceRefs": [
+              "p-d6462a4e2b1c2cccaa5a5bd2",
+              "p-e314e1aae33aa11d42d45f08",
+              "p-917f0bf88871c6f74453c16e",
+              "p-3bb42b0e213471dd661c5486"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "AMBIGUOUS_LOGIC"
+          }
+        ]
+      }
+    ]
+  }
+}
