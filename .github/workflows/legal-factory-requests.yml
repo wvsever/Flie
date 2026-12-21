@@ -621,6 +621,7 @@ jobs:
       contents: read
       pull-requests: read
       actions: read
+      issues: read
     steps:
       - name: Check out trusted reporting scripts
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -644,6 +645,15 @@ jobs:
         run: |
           set -o pipefail
           python3 scripts/legal-factory-publication-health.py | tee "$RUNNER_TEMP/factory-publication-health.json"
+      - name: Report issue lifecycle and follow-up candidates
+        if: always() && !cancelled()
+        continue-on-error: true
+        timeout-minutes: 3
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -o pipefail
+          python3 -m scripts.legalfactory.issuehealth | tee "$RUNNER_TEMP/factory-issue-health.json"
       - name: Measure provider-recorded runner job timing
         if: always() && !cancelled()
         env:
@@ -663,6 +673,7 @@ jobs:
             ${{ runner.temp }}/factory-request-health.json
             ${{ runner.temp }}/factory-publication-health.json
             ${{ runner.temp }}/factory-runner-health.json
+            ${{ runner.temp }}/factory-issue-health.json
           retention-days: 30
           if-no-files-found: warn
 
