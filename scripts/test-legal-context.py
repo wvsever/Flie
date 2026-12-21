@@ -90,6 +90,45 @@ class LegalContextTests(unittest.TestCase):
         marked = "tekst <W 2023-12-22/06, art. 92, 007; Inwerkingtreding : 01-01-2024> en <W 20-07-1978, art. 1>"
         self.assertEqual(context.amendment_dates(marked), {"2023-12-22", "1978-07-20"})
 
+    def test_amendment_identity_requires_exact_dossier_and_preserves_marker(self):
+        marker = "<W 2016-12-01/13, art. 2,4°, 016; Inwerkingtreding : 16-12-2016>"
+        second = "<W 2016-12-01/14, art. 3>"
+        parsed = context.amendment_markers(marker + " " + second)
+        self.assertEqual([x["dossier"] for x in parsed], ["2016-12-01/13", "2016-12-01/14"])
+        self.assertEqual(parsed[0]["marker"], marker)
+        self.assertEqual(context.amendment_dates("<ingevoegd bij KB 2006-07-01/62, art. 1>"), {"2006-07-01"})
+        exact = {"id": "exact", "title": "Federal Act of 1 December 2016 on example work",
+                 "authority": "LEGISLATION", "status": "VERIFIED", "file": "exact.html",
+                 "url": "https://www.ejustice.just.fgov.be/cgi_loi/article.pl?cn_search=2016120113&view_numac=2016120113nl"}
+        regional = {**exact, "id": "regional", "title": "Brussels decree of 1 December 2016 on waste"}
+        other = {**exact, "id": "other", "url": exact["url"].replace("2016120113", "2016120114")}
+        listed = {**exact, "id": "list", "url": exact["url"] + "&arrexec=1"}
+        unknown = {**exact, "id": "unknown", "status": "UNVERIFIED"}
+        candidates = {s["id"]: s for s in (exact, regional, other, listed, unknown)}
+        sid = ACT["id"]
+        _, units = unit_rows(sid, [("Art. 5", "Art. 5. Example. " + marker)])
+        bundle = context.gather({sid: units[0].passages}, {sid: ACT, **candidates},
+                                lambda source: ([], units) if source == sid else ([], []), {})
+        item = bundle["amendedBy"][0]
+        self.assertEqual(item["identityStatus"], "EXACT")
+        self.assertEqual(item["archived"], ["exact"])
+        self.assertEqual(item["dateCandidates"], ["list", "other", "regional", "unknown"])
+        rendered = context.render(bundle, {}, "test")
+        self.assertIn(marker, rendered)
+        self.assertIn("Unverified date-only candidates", rendered)
+        self.assertNotIn("archived as regional", rendered)
+        for ids, status in [(["regional"], "UNVERIFIED"), ([], "MISSING"),
+                            (["exact", "copy"], "AMBIGUOUS")]:
+            result = context.resolve_amendment(parsed[0], "Art. 5", ids,
+                                               {**candidates, "copy": {**exact, "id": "copy"}})
+            self.assertEqual(result["identityStatus"], status)
+            self.assertEqual(result["archived"], [])
+        self.assertEqual(context.resolve_amendment(parsed[1], "Art. 5", ["exact"], candidates)
+                         ["identityStatus"], "UNVERIFIED")
+        legacy = context.amendment_markers("<W 20-07-1978, art. 1>")[0]
+        self.assertIsNone(legacy["dossier"])
+        self.assertEqual(legacy["date"], "1978-07-20")
+
     def test_own_dates_and_type_words(self):
         self.assertEqual(context.own_dates(ACT), {"1990-05-03"})
         self.assertEqual(context.own_dates({"id": "programme-act-2023-12-22", "title": "Programme Act"}), {"2023-12-22"})
