@@ -426,7 +426,8 @@ class LaneTest(rt.Fixture):
         self.assertEqual(remote.SERIALIZED, {"claims.claim", "claims.nextPrepared", "claims.renew",
                                              "claims.release", "claims.complete", "claims.expire", "submit.result",
                                              "submit.temporal", "submit.reconciliation", "submit.repair",
-                                             "defects.report"})
+                                             "defects.report", "issues.claim", "issues.renew", "issues.release",
+                                             "issues.submit", "issues.status"})
         self.assertEqual(remote.lane_of(json.dumps({"operation": "claims.nextPrepared"}).encode()), "serialized")
         self.assertEqual(remote.PUBLICATION, {"publish.prepare", "publish.sync"})
         self.assertEqual(remote.READ_ONLY | remote.SERIALIZED | remote.PUBLICATION, set(remote.OPERATIONS))
