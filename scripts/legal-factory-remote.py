@@ -732,6 +732,8 @@ def cmd_sweep(args):
     """Answer every request branch (the --first branch before the others) and requeue expired leases. Every run of
     the workflow is a sweep in one concurrency group, so a run that GitHub cancels while pending is covered by the
     run that replaced it. One failing branch does not stop the others; the exit status reports it."""
+    if args.lane == "issue" and not remote.dedicated_issue_lane():
+        raise SystemExit("issue lane requires FACTORY_DEDICATED_ISSUE_LANE=true")
     if args.lease_only and args.lane not in ("serialized", "core"):
         raise SystemExit("--lease-only requires the serialized or core lane")
     ex = executor(args)
@@ -756,7 +758,7 @@ def cmd_sweep(args):
     # slow or fail. The sparse lease-only path holds the same exclusive writer
     # slot and needs no corpus for expiry, even if heavy work forces fallback.
     # Only the claim-writing lanes may mutate the ledger.
-    if args.lane not in ("read-only", "publication"):
+    if args.lane in ("serialized", "core", "all"):
         reap_leases()
     main_ref = fetch_main(args)
     heads = sweep_request_heads(args)
@@ -769,7 +771,7 @@ def cmd_sweep(args):
     tree_reads = inactive_skips = other_lane_skips = visited = 0
     lightweight_promotions = expensive_bypasses = priority_sync_promotions = 0
     scheduling_seconds = inventory_seconds = processing_seconds = 0.0
-    adaptive = args.adaptive and args.lane in ("serialized", "publication", "core")
+    adaptive = args.adaptive and args.lane in ("serialized", "publication", "issue", "core")
     dependency_rechecks = dependency_continuations = 0
     planned_passes, planned_seconds = args.drain_passes, 120
     scheduling_history = []
@@ -995,7 +997,7 @@ def cmd_sweep(args):
                             "backlogAdmission": scheduling_history,
                             "publicationAdmission": publication_admissions})
     print("Factory sweep diagnostics: " + json.dumps(diagnostics, sort_keys=True))
-    if args.lane in ("read-only", "publication"):
+    if args.lane in ("read-only", "publication", "issue"):
         print(f"{len(heads)} request branch(es) swept in the {args.lane} lane")
         step_summary("Factory sweep", {"lane": args.lane, "branches": len(seen), "passes": passes, "skippedBranches": skipped,
                                       **diagnostics, "failedBranches": failed, "responsesWritten": sum(statuses.values()),
@@ -1134,7 +1136,7 @@ def cmd_pending(args):
                         candidate = True
                     out.write(f"lease_candidate={int(candidate)}\n")
         return 0
-    counts = {"read-only": 0, "serialized": 0, "publication": 0}
+    counts = {"read-only": 0, "serialized": 0, "publication": 0, "issue": 0}
     read_only_needs_evidence = False
     read_only_source_only = True
     for sha, _ in heads:
@@ -1149,12 +1151,14 @@ def cmd_pending(args):
                 if not source_only_read(raw):
                     read_only_source_only = False
     pending = (sum(counts.values()) if args.lane == "all" else
-               counts["read-only"] + counts["serialized"] if args.lane == "core" else counts[args.lane])
+               counts["read-only"] + counts["serialized"] + counts["issue"] if args.lane == "core" else counts[args.lane])
     print(f"{pending} unanswered {args.lane} request(s) on {len(heads)} branch(es)")
     if os.environ.get("GITHUB_OUTPUT"):
         with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
             out.write(f"pending={pending}\nread_only={counts['read-only']}\nserialized={counts['serialized']}\n"
                       f"publication={counts['publication']}\n")
+            if remote.dedicated_issue_lane():
+                out.write(f"issue={counts['issue']}\n")
             if args.capabilities:
                 out.write(f"read_only_needs_evidence={int(read_only_needs_evidence)}\n"
                           f"read_only_source_only={int(bool(counts['read-only']) and read_only_source_only)}\n"
@@ -1410,7 +1414,8 @@ def health_report(args, now=None):
             "windowHours": args.hours, "requestBranches": len(heads), "currentRequestIds": len(occurrences),
             "currentAnsweredIds": len(set(occurrences) & answered), "currentUnansweredIds": len(unanswered),
             "duplicateRequestIds": sorted(key for key, count in occurrences.items() if count > 1),
-            "unansweredByLane": {lane: counts[lane] for lane in ("read-only", "serialized", "publication")},
+            "unansweredByLane": {lane: counts[lane] for lane in ("read-only", "serialized", "publication", "issue")
+                                 if lane != "issue" or remote.dedicated_issue_lane()},
             "unansweredAgeSeconds": percentiles([row["ageSeconds"] for row in aged]),
             "unansweredUnknownAge": unknown_age,
             "unansweredOver15Minutes": sum(row["ageSeconds"] >= 900 for row in aged),
