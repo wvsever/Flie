@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-3bff1745-b938-4ba7-8cb6-264e5ca70b47",
+  "sessionId": "gpt62-annex-reconcile-20261221-2058",
+  "operation": "defects.report",
+  "parameters": {
+    "component": "source.context",
+    "defectKey": "article-only-context-omits-same-instrument-annex-references",
+    "title": "Ordinary article context omits explicitly cited annexes",
+    "expected": "For a target article explicitly citing annexes of its own instrument, context includes available annex candidate locators or reports omissions/unresolved references, even if the assigned passage is not an annex.",
+    "actual": "The exact article-only context for VLAREM II Art. 4.5.4.1 cites annex 4.5.4 and several other annexes. The cited annex 4.5.4 is absent from targets, outbound context and omission locators, despite source.search identifying its archived occurrence. gather() only resolves annex references when annex_targets is nonempty.",
+    "reproduction": "Read source.context response for source flemish-vlarem-ii-1995 and passage p-4ce6a96f227813279c4c5d42, then compare its Target articles, Same instrument: articles the target cites and omitted context with source.search for BIJLAGE 4.5.4. Inspect scripts/legal-context.py gather() annex_targets guard. The original boundary/navigation fixes are merged; this is omitted outbound reference discovery, not misattributed passage metadata.",
+    "impact": "Supporting annex requirements may be silently absent from prepared reading context even when archived. Reviewers must manually search annexes and may miss material cross-references; no legal interpretation or finding is asserted.",
+    "evidenceRequestIds": [
+      "fr-3bff1745-b938-4ba7-8cb6-264e5ca70b46",
+      "fr-3bff1745-b938-4ba7-8cb6-264e5ca70b41"
+    ]
+  },
+  "baseCommit": "1736d8f55c5c04102ee8cd46d563d03bdf9a167c",
+  "createdAt": "2026-12-21T21:13:29Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
