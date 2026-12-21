@@ -20,6 +20,7 @@ Usage:
 The first run extracts every archived source (about two minutes) and caches the result under .cache/legal-context/,
 keyed by the source manifest, so later bundles take seconds."""
 import argparse
+import collections
 import concurrent.futures
 import dataclasses
 import functools
@@ -143,9 +144,9 @@ def units_of(source_id, rows, texts):
 
 
 def projected_context_units(source_id, rows, blocks, labels):
-    """Split only the navigation view at rubric boundaries, not evidence ranges.
+    """Split only the navigation view at annex and rubric boundaries, not evidence ranges.
 
-    A canonical passage may overlap multiple rubrics; retain its ID in every
+    A canonical passage may overlap multiple locators; retain its ID in every
     intersecting unit. Each unit contains only the blocks within its locator.
     """
     if labels is None:
@@ -163,7 +164,7 @@ def projected_context_units(source_id, rows, blocks, labels):
             while j < end and labels[j] == label:
                 j += 1
             article = label[1] if label else row.get("article") or ""
-            key = ("rubric", label) if label else ("legacy", article or pid)
+            key = ("annex", label) if label else ("legacy", article or pid)
             text = " ".join(b.text for b in blocks[i:j])
             if units and key == previous:
                 if pid not in units[-1].passages:
@@ -174,6 +175,14 @@ def projected_context_units(source_id, rows, blocks, labels):
             previous = key
             i = j
     return units
+
+
+def annex_number(label):
+    match = re.match(r"^Bijlage (\d+(?:\.\d+)*) · vanaf ", label or "")
+    return match[1] if match else ""
+
+
+ANNEX_REFERENCE = re.compile(r"\b(?:bijlage|annexe)\s+(\d+(?:\.\d+)*)", re.I)
 
 
 def rubric_number(label):
@@ -499,8 +508,8 @@ def gather(targets, sources, load, mentions, limits=None):
         wanted = [units[i] for i in sorted({i for p in pids for i in by_passage.get(p, [])})]
         out["missing"] += [f"{sid}: passage {p} not in this source version" for p in pids if p not in by_passage]
         for unit in wanted:
-            why = ("assigned passage overlaps annex locator; full mechanical rubric or version header"
-                   if unit.article.startswith("Bijlage 1 · ") else "assigned passage, whole article")
+            why = ("assigned passage overlaps annex locator; full mechanical annex, rubric or version header"
+                   if unit.article.startswith("Bijlage ") else "assigned passage, whole article")
             add("target", unit, why)
         assigned[sid] = (units, wanted)
 
@@ -529,6 +538,24 @@ def gather(targets, sources, load, mentions, limits=None):
             for number in sorted(rubric_targets):
                 for candidate in rubric_units.get(number, []):
                     add_limited("versions", candidate, "another archived occurrence of the rubric; verify version",
+                                target_source=sid)
+        annex_targets = {annex_number(u.article) for u in wanted} - {""}
+        if annex_targets:
+            annex_units = collections.defaultdict(list)
+            for unit in units:
+                number = annex_number(unit.article)
+                if number:
+                    annex_units[number].append(unit)
+            explicit = {m[1] for u in wanted for m in ANNEX_REFERENCE.finditer(u.text)}
+            for number in sorted(explicit - annex_targets):
+                if number not in annex_units:
+                    out["missing"].append(f"{sid}: cited annex {number} not resolved in the extracted text")
+                for candidate in annex_units.get(number, []):
+                    add_limited("outbound", candidate, f"literal annex {number} reference; verify instrument and version",
+                                target_source=sid)
+            for number in sorted(annex_targets):
+                for candidate in annex_units.get(number, []):
+                    add_limited("versions", candidate, "another archived occurrence of the annex; verify version",
                                 target_source=sid)
         # Same instrument: articles that refer to the target article (derogations first), and articles it refers to.
         inbound = []
@@ -662,7 +689,7 @@ def render(bundle, records, title, budget=60000):
              "derogation exists. Quote only from the original versions, and record what you could not read in "
              "limitations. Retrieve full passages with source.passages; use source.context or source.search for "
              "additional scope, exceptions, amendments and cross-references. Budget omissions are reading locators, "
-             "not permission to skip material evidence. Annex rubric navigation may split a canonical passage "
+             "not permission to skip material evidence. Annex and rubric navigation may split a canonical passage "
              "across multiple locators; retrieve the unchanged original passage ID before quoting.", ""]
     sizes = {"target": 12000, "neighbours": 3000, "scope": 2500, "inbound": 2000, "outbound": 2500, "external": 1600,
              "cited": 4000, "versions": 4000}
