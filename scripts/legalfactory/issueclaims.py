@@ -15,7 +15,7 @@ import urllib.request
 from . import claims, defect_intake
 
 
-def github_get(path, query=None):
+def github_request(path, query=None, *, patch=None):
     repo = os.environ.get("GITHUB_REPOSITORY", "")
     token = os.environ.get("GH_TOKEN")
     if not token or not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repo):
@@ -23,7 +23,9 @@ def github_get(path, query=None):
     url = f"https://api.github.com/repos/{repo}/{path}"
     if query:
         url += "?" + urllib.parse.urlencode(query)
-    req = urllib.request.Request(url, headers={
+    req = urllib.request.Request(url, data=None if patch is None else json.dumps(patch).encode(),
+                                 method="GET" if patch is None else "PATCH", headers={
+        "Content-Type": "application/json",
         "Authorization": "Bearer " + token, "Accept": "application/vnd.github+json",
         "X-GitHub-Api-Version": "2022-11-28",
     })
@@ -36,7 +38,18 @@ def github_get(path, query=None):
     except (OSError, ValueError) as error:
         if isinstance(error, urllib.error.HTTPError) and error.code == 404:
             raise claims.ConflictError("GitHub issue or pull request not found") from None
-        raise claims.LedgerError("GitHub issue read failed; retry original request") from None
+        raise claims.LedgerError("GitHub issue read failed; retry original request" if patch is None
+                                 else "GitHub issue closure outcome unknown; reconcile later") from None
+
+
+def github_get(path, query=None):
+    return github_request(path, query)
+
+
+def github_close(issue):
+    if type(issue) is not int or issue < 1:
+        raise ValueError("invalid issue number")
+    return github_request(f"issues/{issue}", patch={"state": "closed", "state_reason": "completed"})
 
 
 def live(row, now):
