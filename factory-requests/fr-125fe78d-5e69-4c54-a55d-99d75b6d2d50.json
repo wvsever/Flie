@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "sessionId": "chatgpt-20261221-lr7c-ctx-b731",
+  "baseCommit": "106446e5dd04e117df2608a1028e576f55cc1e81",
+  "createdAt": "2026-12-21T14:57:35.450Z",
+  "actor": {
+    "family": "GPT-6.2"
+  },
+  "requestId": "fr-125fe78d-5e69-4c54-a55d-99d75b6d2d50",
+  "operation": "defects.report",
+  "parameters": {
+    "component": "bundle.context",
+    "defectKey": "annex-boundary-preceding-article-attribution",
+    "title": "Annex text crossing passage boundary is attributed to preceding article in prepared context",
+    "expected": "Context preparation identifies annex headings and sublocations separately from preceding body articles, preserving canonical passage IDs for retrieval.",
+    "actual": "A prepared context target groups an embedded annex heading and its subsequent passage under the preceding article. Another annex explanatory passage is grouped under a preceding body article alongside separately detected rubric locators.",
+    "reproduction": "Read the preparedReview reference returned by the allocation evidence request. Inspect context/lk-3252d8e5-419a-4ed0-8676-cb28c267fde8.md and the indexed original passage p-fe38a89c61bd96dcf5a9d92d in review-bundle.md. Compare target heading Art. 6.13.2.6 with the internal BIJLAGE heading in the original passage. Cross-check context/lk-2be12d60-bb2b-4165-bc4d-9dc1122b63ec.md and p-32a956e5f9a96d92793b5555.",
+    "impact": "Incorrect structural locator and excess unrelated context can distort targeted retrieval and increase context budgets. Original passage IDs remain available, so review can continue with manual boundary verification.",
+    "evidenceRequestIds": [
+      "fr-763a0d4c-d977-4cf6-8d55-437f2d10b8bc"
+    ]
+  }
+}
