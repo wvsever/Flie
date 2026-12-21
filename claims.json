@@ -54830,7 +54830,7 @@
    "claimedAt": "2026-12-21T08:22:13Z",
    "completion": null,
    "exclusiveLR7C": true,
-   "expiresAt": "2026-12-21T12:22:13Z",
+   "expiresAt": null,
    "fence": 666,
    "heartbeatAt": "2026-12-21T08:22:13Z",
    "history": [
@@ -54843,6 +54843,16 @@
      "requestDigest": "1cff1624acae86cfab2623a740de8228bb152d1ad4b8cdc21a588604d395a295",
      "requestId": "fr-66c78448-96cb-40de-a16b-9b1443628a80",
      "to": "CLAIMED"
+    },
+    {
+     "actor": "gpt62-lr7c-20261220-1723",
+     "at": "2026-12-21T08:43:36Z",
+     "baseCommit": "15ebeaf0f404ecfa44ec98e378bd26bc59c36f16",
+     "from": "CLAIMED",
+     "reason": "All ten member IDs and digests match authenticated fourth package fr-f1928a72-0b38-447e-8ff3-5be9a6fd1a5d; avoid duplicate reassessment.",
+     "requestDigest": "31ce151b56072127278723e561bd17779dc3063a3cd8b989f91ed407a4bc6271",
+     "requestId": "fr-10835a74-49f3-4f34-951a-e5dc45539286",
+     "to": "QUEUED"
     }
    ],
    "members": [
@@ -54906,7 +54916,7 @@
    },
    "role": "REVIEWER",
    "session": "gpt62-lr7c-20261220-1723",
-   "state": "CLAIMED",
+   "state": "QUEUED",
    "ttl": 14400
   },
   {
@@ -55393,5 +55403,5 @@
  },
  "fence": 671,
  "ledgerVersion": "1.0.0",
- "revision": 1006
+ "revision": 1007
 }
