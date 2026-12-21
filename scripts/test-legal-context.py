@@ -191,6 +191,34 @@ class LegalContextTests(unittest.TestCase):
                         self.assertEqual({u["article"] for u in bundle["target"]},
                                          {f"Art. {n}" for n in selected})
 
+    def test_distinct_same_date_instruments_without_archived_counterpart(self):
+        # #1071: the gas safety and energy/climate instruments have a common
+        # date and article numbers, but no matching publisher identity.
+        def instrument(sid, numac):
+            return {"id": sid, "title": "Flemish government decree of 29 May 2026 on " + sid,
+                    "authority": "LEGISLATION", "status": "VERIFIED",
+                    "url": f"https://www.ejustice.just.fgov.be/eli/besluit/2026/05/29/{numac}/justel"}
+
+        gas = instrument("synthetic-gas-safety", "2026000001")
+        climate = instrument("synthetic-energy-climate", "2026000002")
+        sources = {source["id"]: source for source in (gas, climate)}
+        articles = [3, 7, 40]
+        archive = {sid: unit_rows(sid, [(f"Art. {n}", f"Synthetic text {sid} provision {n}")
+                                       for n in articles])
+                   for sid in sources}
+        self.assertFalse(context.same_instrument_version(gas, climate))
+        for target in sources:
+            for selected in ([3, 7], [7, 40]):
+                pids = [archive[target][0][articles.index(n)]["id"] for n in selected]
+                for limit in (0, 1, 6):
+                    with self.subTest(target=target, selected=selected, limit=limit):
+                        bundle = context.gather({target: pids}, sources, archive.__getitem__,
+                                                {}, {"versions": limit})
+                        self.assertEqual(bundle["versions"], [])
+                        self.assertFalse(any(u["section"] == "versions" for u in bundle["omitted"]))
+                        self.assertEqual({u["article"] for u in bundle["target"]},
+                                         {f"Art. {n}" for n in selected})
+
     def test_bundle_collects_whole_article_derogations_citations_and_versions(self):
         target = ARCHIVE["example-act-1990"][2].passages[:1]
         bundle = context.gather({"example-act-1990": target}, SOURCES, load, mentions())
