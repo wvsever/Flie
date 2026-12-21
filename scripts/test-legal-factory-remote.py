@@ -6315,6 +6315,112 @@ class IssueClosureReconciliationTests(unittest.TestCase):
         self.assertIn("MERGE_NOT_REACHABLE_FROM_MAIN", self.reports[-1])
         self.assertEqual(self.writes, [])
 
+    def synchronized_fixture(self):
+        head, base, merged = "c" * 40, "d" * 40, "b" * 40
+        self.pr["head"]["sha"] = head
+        sync = {"sha": head, "parents": [{"sha": self.row["headSha"]}, {"sha": base}],
+                "author": {"login": "github-actions[bot]", "id": 41898282},
+                "committer": {"login": "web-flow"},
+                "commit": {"message": f"Merge branch 'main' into {self.row['branch']}",
+                           "committer": {"date": "2026-12-21T12:00:30Z"},
+                           "verification": {"verified": True, "reason": "valid"}}}
+        final = {"sha": merged, "parents": [{"sha": base}, {"sha": head}]}
+
+        def get(path, query=None):
+            if path == f"commits/{head}":
+                return copy.deepcopy(sync)
+            if path == f"commits/{merged}":
+                return copy.deepcopy(final)
+            return self.get(path, query)
+
+        return sync, final, get
+
+    def test_verified_synchronized_head_closes_only_after_exact_tree_replay(self):
+        sync, final, get = self.synchronized_fixture()
+        replay = mock.Mock(return_value=True)
+        self.assertEqual(self.closure.reconcile(self.data(), get, self.close, self.repo,
+                                                replay=replay, report=self.reports.append), 0)
+        replay.assert_called_once_with("a" * 40, "d" * 40, "c" * 40)
+        self.assertEqual(self.writes, [12])
+        self.assertIn("CLOSED", self.reports[-1])
+
+    def test_synchronized_head_refuses_untrusted_shape_and_wrong_tree(self):
+        for case in ("unsigned", "non-bot", "wrong-message", "one-parent",
+                     "wrong-final-parent", "before-registration", "wrong-tree"):
+            with self.subTest(case=case):
+                sync, final, get = self.synchronized_fixture()
+                if case == "unsigned":
+                    sync["commit"]["verification"]["verified"] = False
+                elif case == "non-bot":
+                    sync["author"]["login"] = "other"
+                elif case == "wrong-message":
+                    sync["commit"]["message"] = "Add unrelated fix"
+                elif case == "one-parent":
+                    sync["parents"].pop()
+                elif case == "wrong-final-parent":
+                    final["parents"][1]["sha"] = "e" * 40
+                elif case == "before-registration":
+                    sync["commit"]["committer"]["date"] = "2026-12-21T11:59:00Z"
+                replay = mock.Mock(return_value=case != "wrong-tree")
+                self.assertEqual(self.closure.reconcile(self.data(), get, self.close, self.repo,
+                                                        replay=replay, report=self.reports.append), 0)
+                self.assertIn("MERGED_PR_BINDING_CHANGED", self.reports[-1])
+                self.assertEqual(self.writes, [])
+                if case == "wrong-tree":
+                    replay.assert_called_once()
+                else:
+                    replay.assert_not_called()
+
+    def test_synchronized_head_refuses_unreachable_main_parent(self):
+        sync, final, get = self.synchronized_fixture()
+        sync["parents"][1]["sha"] = "e" * 40
+
+        def read(path, query=None):
+            if path == "compare/" + "e" * 40 + "..." + "d" * 40:
+                return {"status": "diverged", "behind_by": 1, "merge_base_commit": {"sha": "f" * 40}}
+            return get(path, query)
+
+        replay = mock.Mock(return_value=True)
+        self.assertEqual(self.closure.reconcile(self.data(), read, self.close, self.repo,
+                                                replay=replay, report=self.reports.append), 0)
+        replay.assert_not_called()
+        self.assertEqual(self.writes, [])
+
+    def test_clean_sync_tree_replay_with_disjoint_changes_to_same_file(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = pathlib.Path(directory)
+            git(root, "init", "--initial-branch=main")
+            git(root, "config", "uploadpack.allowFilter", "true")
+            git(root, "config", "uploadpack.allowAnySHA1InWant", "true")
+            path = root / "example.txt"
+            original = [f"line {i}" for i in range(24)]
+            path.write_text("\n".join(original) + "\n")
+            git(root, "add", "example.txt")
+            git(root, "commit", "-m", "base")
+            git(root, "checkout", "-b", "fix")
+            changed = original.copy()
+            changed[1] = "fix"
+            path.write_text("\n".join(changed) + "\n")
+            git(root, "commit", "-am", "registered fix")
+            left = git(root, "rev-parse", "HEAD")
+            git(root, "checkout", "main")
+            changed = original.copy()
+            changed[-2] = "main update"
+            path.write_text("\n".join(changed) + "\n")
+            git(root, "commit", "-am", "main update")
+            right = git(root, "rev-parse", "HEAD")
+            git(root, "checkout", "fix")
+            git(root, "merge", "--no-ff", "main", "-m", "sync")
+            merged = git(root, "rev-parse", "HEAD")
+            tampered = git(root, "commit-tree", git(root, "rev-parse", left + "^{tree}"),
+                           "-p", left, "-p", right, "-m", "wrong tree")
+            store = self.closure.new_sync_store(root.as_uri(), "")
+            try:
+                self.assertTrue(self.closure.replay_clean_sync(store, left, right, merged))
+                self.assertFalse(self.closure.replay_clean_sync(store, left, right, tampered))
+            finally:
+                store.close()
+
     def test_reopened_issue_and_incomplete_event_history_never_close(self):
         self.events = [{"event": "reopened", "created_at": "2026-12-21T12:02:00Z"}]
         self.run_reconciliation()
