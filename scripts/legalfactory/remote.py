@@ -24,7 +24,7 @@ import threading
 import time
 
 from . import acquisition, claims, contextview, guard, history_reconciliation, improvement, pilot, protocol, queue, results as results_mod, temporal_attestation
-from . import repair_publication, review_preparation
+from . import defect_intake, repair_publication, review_preparation
 from .remotestore import AlreadyExists, git_env
 
 SCHEMA_VERSION = "1.0.0"
@@ -432,7 +432,10 @@ class Executor:
             response["operation"] = request["operation"]
             handler, _ = OPERATIONS[request["operation"]]
             try:
-                result, out_files = handler(self, request, request["parameters"])
+                if request["operation"] == "defects.report":
+                    result, out_files = handler(self, request, request["parameters"], request_commit=request_commit)
+                else:
+                    result, out_files = handler(self, request, request["parameters"])
             except claims.ReplayedRequest:
                 # The durable ledger won a same-request race after preflight.
                 # Re-enter the handler's replay path; never repeat the mutation.
@@ -4424,7 +4427,95 @@ def op_executor_report(ex, request, given):
     return report, {"executor-report.json": pretty(report)}
 
 
+def op_defect_report(ex, request, given, *, request_commit=None):
+    """Report a reproducible operational defect without changing a legal claim.
+
+    Only own requests present at the pinned request-branch commit can be cited.
+    Missing responses may be reported, but are explicitly distinguished from
+    an authenticated executor response. All evidence is locator-only.
+    """
+    def issue_numbers(value, name):
+        if (not isinstance(value, list) or not 1 <= len(value) <= 20
+                or any(type(n) is not int or not 1 <= n <= 2 ** 31 - 1 for n in value)
+                or len(set(value)) != len(value)):
+            raise invalid(f"{name} must list 1 to 20 distinct issue numbers")
+        return value
+
+    def redacted_text(limit):
+        def check(value, name):
+            value = text(limit)(value, name)
+            if re.search(r"https?://|github_pat_|gh[pousr]_|-----BEGIN|bearer\s+", value, re.IGNORECASE):
+                raise invalid(f"{name} must contain redacted diagnostic text, not URLs or credentials")
+            return value
+        return check
+
+    p = params(given, required={
+        "component": pattern(re.compile(r"[a-zA-Z][a-zA-Z0-9.-]{1,63}"), "a Factory component or operation"),
+        "defectKey": pattern(re.compile(r"[a-z0-9][a-z0-9-]{2,79}"), "a stable lowercase defect slug"),
+        "title": redacted_text(120), "expected": redacted_text(600),
+        "actual": redacted_text(600), "reproduction": redacted_text(800),
+        "impact": redacted_text(400),
+        "evidenceRequestIds": id_list(REQUEST_ID, "own Factory request IDs", high=5)},
+        optional={"action": ("FIND", "REPORT"), "existingIssueNumber": integer(1, 2 ** 31 - 1),
+                  "distinctFrom": issue_numbers})
+    if p["component"] not in OPERATIONS and p["component"] not in {"executor", "workflow", "merge-queue"}:
+        raise invalid("unknown affected Factory component")
+    if p["component"] == "defects.report":
+        # Reports may diagnose intake itself through the executor component,
+        # but must not cite a recursive reporting request as sole evidence.
+        raise invalid("use executor for defect-intake infrastructure problems")
+    if "existingIssueNumber" in p and "distinctFrom" in p:
+        raise invalid("choose an existing issue or explicitly distinguish possible duplicates, not both")
+    if not isinstance(request_commit, str) or not re.fullmatch(r"[a-f0-9]{40}", request_commit):
+        raise Refusal("FAILED", "DEFECT_EVIDENCE_UNAVAILABLE", "pinned request branch commit required")
+    evidence = []
+    for rid in sorted(p["evidenceRequestIds"]):
+        if rid == request["requestId"]:
+            raise invalid("a defect report cannot cite itself")
+        path = f"{request_commit}:{REQUEST_DIR}/{rid}.json"
+        size = ex.git("cat-file", "-s", path, check=False)
+        if not size.isdigit() or int(size) > MAX_REQUEST_BYTES:
+            raise invalid("evidence request not present on this session's pinned request branch")
+        prior_raw = ex.git("show", path, check=False)
+        # git() strips whitespace; validation of the envelope uses parsed JSON.
+        # For a response digest comparison read the original blob bytes.
+        prior = validate_request(prior_raw.encode(), rid + ".json", request["sessionId"])
+        if prior["operation"] == "defects.report":
+            raise invalid("cite the underlying Factory operation, not another defect report")
+        receipt = ex.stored_response(rid)
+        row = {"requestId": rid, "operation": prior["operation"], "status": "RESPONSE_NOT_OBSERVED",
+               "requestCommit": request_commit}
+        if receipt is not None:
+            raw = subprocess.run(["git", "cat-file", "blob", path], cwd=ex.root,
+                                 capture_output=True, env=git_env(), check=True).stdout
+            if (receipt.get("requestId") != rid or receipt.get("sessionId") != request["sessionId"]
+                    or receipt.get("operation") != prior["operation"] or receipt.get("requestSha256") != sha256(raw)
+                    or receipt.get("status") not in STATUSES):
+                raise Refusal("CONFLICT", "DEFECT_EVIDENCE_BINDING_MISMATCH",
+                              "evidence response does not bind to the exact own request")
+            row["status"] = receipt["status"]
+            commit = receipt.get("execution", {}).get("executorCommit")
+            if isinstance(commit, str) and re.fullmatch(r"[a-f0-9]{40}", commit):
+                row["executorCommit"] = commit
+            run_id = receipt.get("execution", {}).get("runId")
+            if isinstance(run_id, str) and re.fullmatch(r"[0-9]{1,20}", run_id):
+                row["runId"] = run_id
+        evidence.append(row)
+    if p["component"] in OPERATIONS and not any(e["operation"] == p["component"] for e in evidence):
+        raise invalid("cite at least one own request for the affected operation")
+    if os.environ.get("GITHUB_ACTIONS") != "true":
+        raise Refusal("FAILED", "ISSUE_TRANSPORT_UNAVAILABLE", "issue intake runs only in hosted Actions")
+    try:
+        api = defect_intake.GitHub(ex.repository, os.environ.get("FACTORY_ISSUE_TOKEN"))
+        result = defect_intake.intake(api, p, evidence)
+    except defect_intake.IntakeError as error:
+        raise Refusal("FAILED", str(error),
+                      "issue intake could not establish a safe outcome; inspect duplicates before any new report") from None
+    return result, {}
+
+
 OPERATIONS = {
+    "defects.report": (op_defect_report, "find duplicate Factory defects and report operational evidence"),
     "mapping.discover": (op_mapping_discover, "discover verified candidates for manual semantic mapping"),
     "mapping.prepare": (op_mapping_prepare, "retain a digest-bound candidate mapping for independent review"),
     "mapping.verify": (op_mapping_verify, "authenticate a fenced independent semantic review and retain a receipt"),
@@ -4489,7 +4580,7 @@ OPERATIONS = {
 # Never run an all-lane worker concurrently with these two writer groups.
 PUBLICATION = frozenset({"publish.prepare", "publish.sync"})
 SERIALIZED = frozenset({"claims.claim", "claims.nextPrepared", "claims.renew", "claims.release", "claims.complete", "claims.expire",
-                        "submit.result", "submit.temporal", "submit.reconciliation", "submit.repair"})
+                        "submit.result", "submit.temporal", "submit.reconciliation", "submit.repair", "defects.report"})
 READ_ONLY = frozenset(OPERATIONS) - SERIALIZED - PUBLICATION
 LANES = ("all", "read-only", "serialized", "publication", "core")
 
