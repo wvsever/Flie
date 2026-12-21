@@ -189,6 +189,52 @@ class ContextTelemetryTests(unittest.TestCase):
         self.assertEqual(self.telemetry.report()["memberDigestSetsWithLaterReadyPreparation"], 0)
 
 
+    def test_live_context_lease_snapshot_does_not_infer_agent_activity(self):
+        from legalfactory import context_telemetry
+        now = datetime.datetime(2026, 12, 21, 10, tzinfo=datetime.timezone.utc).timestamp()
+        base = {"state": "CLAIMED", "role": "REVIEWER", "exclusiveLR7C": True,
+                "session": SESSION_A, "members": [{"id": pid(1), "digest": "a" * 64}],
+                "heartbeatAt": "2026-12-21T09:00:00Z", "expiresAt": "2026-12-21T11:00:00Z",
+                "preparedPool": {"states": ["CONTEXT_INCOMPLETE", "INDEPENDENCE_BLOCKED"]}}
+        data = {"revision": 42, "claims": [
+            base, dict(base, session=SESSION_B, state="REVIEWING", preparedPool=None),
+            dict(base, expiresAt="2026-12-21T09:30:00Z"),
+            dict(base, exclusiveLR7C=False), dict(base, state="COMPLETE")]}
+        report = context_telemetry.live_review_claims(data, now)
+        self.assertEqual(report["ledgerRevision"], 42)
+        self.assertEqual(report["liveExclusiveLR7CReviewerClaims"], 2)
+        self.assertEqual(report["liveClaimsWithPreparationContextWarnings"], 1)
+        self.assertEqual(report["liveClaimsWithUnknownPreparationState"], 1)
+        self.assertEqual(report["liveClaimsWithIndependenceWarnings"], 1)
+        self.assertEqual(report["liveClaimsWithoutLeaseActivityFor30Minutes"], 2)
+        self.assertEqual(report["liveWarningClaimsWithoutLeaseActivityFor30Minutes"], 1)
+        self.assertEqual(report["expiredButNotTransitionedReviewerClaims"], 1)
+        self.assertEqual(report["oldestLeaseActivityAgeSeconds"], 3600)
+        self.assertIsNone(report["currentlyStoppedAgents"])
+
+    def test_context_prefetch_prioritizes_direct_scope_and_distributes_across_members(self):
+        from legalfactory import review_preparation
+        p = lambda n: "p-" + f"{n:024x}"
+        files = {
+            "context/a.md": ("## Other archived texts that cite the target article\n"
+                             f"Why: cites art. 1. Passages: {p(9)}.\n"
+                             "## Additional context omitted by collection limits\n"
+                             f"- Context omitted: scope: x Art. 2 ({p(2)}): definitions.\n"
+                             f"- Context omitted: scope: x Art. 3 ({p(3)}): scope.\n"
+                             f"- Context omitted: scope: x Art. 4 ({p(4)}): scope.\n").encode(),
+            "context/b.md": ("## Same instrument: articles the target cites\n"
+                             f"Why: article cited by the target. Passages: {p(5)}.\n").encode(),
+        }
+        selected, omitted = review_preparation.passage_leads([], {}, files, limit=2)
+        self.assertEqual(selected, [p(2), p(5)])
+        self.assertEqual(set(selected + omitted), {p(2), p(3), p(4), p(5), p(9)})
+        diag = review_preparation.diagnostics([], {}, files, [], omitted, [{"result": "PASS"}])
+        self.assertEqual(diag["contextLocatorCountsByPriority"]["directContext"], 4)
+        self.assertEqual(diag["omittedContextLocatorCountsByPriority"]["directContext"], 2)
+        self.assertTrue(diag["prefetchBudgetLimited"])
+        self.assertIn("CONTEXT_INCOMPLETE", diag["states"])
+
+
 class Fixture(unittest.TestCase):
     def setUp(self):
         self.dir = tempfile.TemporaryDirectory()
