@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-3c796fb2-73dd-4a2d-bb11-927ae88f2bce",
+  "sessionId": "chatgpt-20261221-lr7c-c8d31f",
+  "operation": "defects.report",
+  "parameters": {
+    "action": "REPORT",
+    "component": "bundle.context",
+    "defectKey": "annex-headings-inherit-preceding-article",
+    "title": "VLAREM annex passages incorrectly inherit preceding article locator",
+    "expected": "Annex headings establish separate canonical structural locators so target context, passage prioritization and cross-reference resolution distinguish annexes from preceding articles while retaining immutable source evidence.",
+    "actual": "Prepared context groups multiple distinct annexes under Art. 6.5.7.2 as one target article. The same group includes explicit BIJLAGE 5.17.2 and BIJLAGE 5.17.7 headings; indexed target context spans 36 passages. This is a structural attribution error, not merely a bounded prefetch warning.",
+    "reproduction": "Inspect the prepared context for the annex overfill-system member in the prepared pool receipt referenced by the allocation request. Compare the heading of the Target articles group with the explicit annex headings in its archived text and corresponding review-bundle passage entries. The earlier ordinary queue preparation contains the same member.",
+    "impact": "Wrong article attribution conflates different annexes, expands target context unnecessarily and may impair precise scope, amendment and exception retrieval. Review remains possible by reading the original text.",
+    "evidenceRequestIds": [
+      "fr-e9cb3ea6-8575-4e27-9f31-fd53a19d204a",
+      "fr-794af2e3-cd21-4aad-9246-1c23f4ab9e71"
+    ]
+  },
+  "baseCommit": "106446e5dd04e117df2608a1028e576f55cc1e81",
+  "createdAt": "2026-12-21T14:46:00Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
