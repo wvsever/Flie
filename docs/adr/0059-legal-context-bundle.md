@@ -40,3 +40,7 @@ Bundles take a few seconds after the first cached run (about 30 seconds) and are
 ## Consequences
 
 Writers see most same-instrument exceptions and conditions. Cross-instrument text is found only when the other text cites the article with the instrument's date, so most cross-instrument defects remain a reading task; the linked list names the instrument in about a third of those cases. Mechanical article labels have known gaps: guidance pages that quote "artikel 50 van de wet ..." can be labelled as that article, and PDF text ranges without labels fall back to neighbouring passages. The cache is local and is not committed.
+
+## Amendment — explicit context gaps (21 December 2026)
+
+Reserve every assigned article before gathering supporting context, including when a proposition cites several instruments. Collection limits apply to displayed supporting articles, not to their retrieval locators: preserve omitted source, article and passage IDs, and report detected but unresolved internal and dated external article references. Additional linked instruments retain their source IDs even outside the preview. Prepared review passage discovery includes the omitted passage locators and reports incomplete context; reviewers must retrieve material passages and resolve missing references or retain explicit limitations and findings. The bundle remains a mechanical reading aid: these diagnostics neither establish exhaustive legislative coverage nor change independent review or acceptance gates. Existing assessments, claims and evidence remain immutable.
