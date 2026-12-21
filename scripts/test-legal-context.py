@@ -333,7 +333,8 @@ class LegalContextTests(unittest.TestCase):
             "BIJLAGE 5.17.7. (vanaf 2025-01-01)",
             "Bijlage 5.17.7. Synthetic overfill requirements",
             "Met behoud van de bepalingen van bijlage 5.17.3 bij dit besluit.",
-            *[f"Continuation of overfill annex {i}" for i in range(25)],
+            "Zie artikel 60 van dit besluit.",
+            *[f"Continuation of overfill annex {i}" for i in range(45)],
             "BIJLAGE 5.17.8. (vanaf 2025-01-01)", "Different annex text",
             "BIJLAGE 5.17.7. (vanaf 2026-01-01)", "Second overfill version",
             "Art. 60. (vanaf 2026-01-01)", "Ordinary article restored",
@@ -374,6 +375,33 @@ class LegalContextTests(unittest.TestCase):
         self.assertTrue(any("2026-01-01" in u["article"] and
                             context.annex_number(u["article"]) == "5.17.7"
                             for u in bundle["versions"] + bundle["target"]))
+        # A boundary passage legitimately identifies both annexes; a wholly
+        # contained continuation must not reintroduce the inherited body article.
+        boundary = next(row for row in rows
+                        if set(context.legal_index.navigation_row(row, labels).get("annexLocators", []))
+                        >= {first.article, next(u.article for u in units
+                                                if context.annex_number(u.article) == "5.17.3")})
+        self.assertEqual(context.legal_index.navigation_row(boundary, labels)["id"], boundary["id"])
+        contained = next(row for row in rows if all(
+            label is not None and label[1] == first.article
+            for label in labels[row["firstBlock"] - 1:row["lastBlock"]]))
+        projected = context.legal_index.navigation_row(contained, labels)
+        self.assertEqual(projected["annexLocators"], [first.article])
+        self.assertEqual(projected["article"], first.article)
+        self.assertEqual(projected["legacyArticle"], "Art. 6.5.7.2")
+        self.assertEqual(projected["id"], contained["id"])
+        exact = context.gather({sid: [contained["id"]]}, {sid: source},
+                               lambda _: (rows, units), {})
+        self.assertEqual([u["article"] for u in exact["target"]], [first.article])
+        self.assertIn(contained["id"], exact["target"][0]["passages"])
+        self.assertNotIn("Unrelated body text", exact["target"][0]["text"])
+        self.assertNotIn("Different annex text", exact["target"][0]["text"])
+        self.assertTrue(any(context.annex_number(u["article"]) == "5.17.3"
+                            for u in exact["outbound"]))
+        self.assertTrue(any(u["article"] == "Art. 60" for u in exact["outbound"]))
+        self.assertTrue(any(u["article"] == annexes[1].article for u in exact["versions"]))
+        self.assertFalse(any(u["article"] == "Art. 6.5.7.2"
+                             for u in exact["target"] + exact["versions"] + exact["outbound"]))
         self.assertIsNone(context.legal_index.rubric_block_labels("example-act", blocks))
 
     def test_budget_omissions_keep_every_passage_locator(self):
