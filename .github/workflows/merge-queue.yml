@@ -86,6 +86,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           python3 .github/scripts/merge-queue.py --successor
+      - name: Reconcile missed registered COMPLETE issue closures
+        if: always() && !cancelled()
+        continue-on-error: true
+        timeout-minutes: 2
+        env:
+          GH_TOKEN: ${{ github.token }}
+          QUEUE_ENABLED: ${{ vars.FLIE_MERGE_QUEUE_ENABLED }}
+        run: python3 -m scripts.legalfactory.issueclosure
       - name: Retain structured queue decision evidence
         if: always()
         continue-on-error: true
