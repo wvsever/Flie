@@ -785,6 +785,19 @@ class LegalContextTests(unittest.TestCase):
                                 lambda _: (rows, units), {})
         self.assertEqual([u["article"] for u in bundle["target"]], [expected])
         self.assertFalse(any("Art. 5.59.1.2" in u["article"] for u in bundle["versions"]))
+        # The production reproduction crosses a genuine article/explanation
+        # boundary. Keep both targets, but never mix their bodies.
+        assigned = [row["id"] for row in rows
+                    if row["firstBlock"] <= start + 1 and row["lastBlock"] >= start]
+        self.assertTrue(assigned)
+        mixed = context.gather({sid: assigned}, {sid: source},
+                               lambda _: (rows, units), {})
+        article = next(u for u in mixed["target"] if u["article"] == "Art. 5.59.1.2")
+        annex = next(u for u in mixed["target"] if u["article"] == expected)
+        self.assertIn("Unrelated body text", article["text"])
+        self.assertNotIn("Classification explanation", article["text"])
+        self.assertIn("BIJLAGE 1. INDELINGSLIJST", annex["text"])
+        self.assertNotIn("Unrelated body text", annex["text"])
         self.assertIsNone(context.legal_index.rubric_block_labels("example-act", blocks))
 
     def test_budget_omissions_keep_every_passage_locator(self):

@@ -3538,6 +3538,128 @@ class ClaimTest(Fixture):
             t.join()
         self.assertEqual(sorted(r["status"] for r in out.values()), ["CONFLICT", "OK"])
 
+    def test_rejected_record_requires_finding_bound_remediation_claim(self):
+        rejected = prop(1)
+        rejected["review"] = {"decision": "REJECTED"}
+        write_json(self.seed / queue.PROP_DIR / f"{pid(1)}.json", rejected)
+        git(self.seed, "add", "-A")
+        git(self.seed, "commit", "-qm", "synthetic formal rejection")
+        git(self.seed, "push", "-q", "origin", "main")
+        ex = self.runner()
+        qid, ordinary = self.define(ex, [1, 2])
+        args = {"packageId": ordinary["packageId"], "queueRequestId": qid, "role": "IMPROVER"}
+        refused = self.send(ex, self.request("claims.claim", args))
+        self.assertEqual((refused["status"], refused["errors"][0]["code"]),
+                         ("CONFLICT", "REMEDIATION_CLAIM_REQUIRED"))
+        self.assertEqual(ex.ledger_factory().load()["claims"], [])
+
+        # The optimized explicit-package path must check the formal decision
+        # without materializing the full corpus.
+        targeted = self.runner()
+        targeted._snapshot_fn = None
+        with mock.patch.object(targeted, "snapshot", side_effect=AssertionError("full projection not needed")):
+            refused = self.send(targeted, self.request("claims.claim", args))
+        self.assertEqual(refused["errors"][0]["code"], "REMEDIATION_CLAIM_REQUIRED")
+
+        # Ordinary LR5 still excludes the rejection; independent review remains allowed.
+        plan = self.ok(ex, "improvement.plan", {"packageId": ordinary["packageId"], "queueRequestId": qid})
+        self.assertEqual(plan["result"]["counts"]["EXCLUDED"], 1)
+        self.assertEqual(self.ok(ex, "claims.claim", dict(args, role="REVIEWER"))["status"], "OK")
+
+    def test_legacy_improver_cannot_submit_after_formal_rejection(self):
+        ex = self.runner()
+        package, fence = self.claim(ex, [1], "IMPROVER")
+        rejected = prop(1)
+        rejected["review"] = {"decision": "REJECTED"}
+        # Formal decisions are deliberately excluded from the semantic digest.
+        self.assertEqual(DIGEST(rejected), self.digest(1))
+        write_json(self.seed / queue.PROP_DIR / f"{pid(1)}.json", rejected)
+        git(self.seed, "add", "-A")
+        git(self.seed, "commit", "-qm", "synthetic formal rejection during lease")
+        git(self.seed, "push", "-q", "origin", "main")
+        fresh = self.runner()
+        corrected = dict(rejected, title="synthetic attempted correction")
+        edit = dict(item(1, self.digest(1), "CORRECT"), outputSha256=DIGEST(corrected))
+        refused = self.send(fresh, self.request("submit.result", {"fence": fence,
+                            "result": result(package["packageId"], "IMPROVEMENT", SESSION_A, [edit]),
+                            "propositions": {pid(1): corrected}}))
+        self.assertEqual((refused["status"], refused["errors"][0]["code"]),
+                         ("CONFLICT", "REMEDIATION_CLAIM_REQUIRED"))
+        self.assertEqual(fresh.store.list("submissions"), [])
+        self.assertEqual(fresh.ledger_factory().load()["claims"][0]["fence"], fence)
+        self.assertEqual(fresh.ledger_factory().load()["claims"][0]["state"], "CLAIMED")
+        self.ok(fresh, "claims.release", {"packageId": package["packageId"], "fence": fence})
+
+    def test_remediation_plan_claim_binds_findings_and_enforces_atomic_exclusivity(self):
+        rejected = prop(1)
+        rejected["review"] = {"decision": "REJECTED"}
+        write_json(self.seed / queue.PROP_DIR / f"{pid(1)}.json", rejected)
+        git(self.seed, "add", "-A")
+        git(self.seed, "commit", "-qm", "synthetic rejected record")
+        git(self.seed, "push", "-q", "origin", "main")
+        ex = self.runner()
+        qid, parent = self.define(ex, [1])
+        digest = self.digest(1)
+        finding = {"id": "f1", "severity": "MAJOR", "resolution": "OPEN", "code": "MODALITY",
+                   "path": "/action", "explanation": "Synthetic material defect"}
+        ref = queue.RESULTS + "/synthetic.json"
+        reviewed = {"phase": "INITIAL_REVIEW", "blocked": [],
+                    "items": [{"propositionId": pid(1), "inputSha256": digest,
+                               "disposition": "CORRECT", "findings": [finding]}]}
+        assessment = {"propositionId": pid(1), "propositionDigest": digest, "resultReference": ref,
+                      "resultSha256": queue.sha(reviewed), "dimensions": {}, "productRelevance": {}}
+        aid = quality.assessment_id(assessment)
+        files = {ref: reviewed, quality.ASSESSMENTS + "/" + aid + ".json": assessment}
+
+        def planner(_root, snap, package, selected, as_of, ledger, now, **_):
+            # Real deterministic planner with a synthetic already-validated
+            # projection, then real request receipts and Git-backed lease CAS.
+            projection = {"baseCommit": snap["baseCommit"], "asOf": as_of,
+                          "invalidAssessments": [], "invalidResults": [],
+                          "records": [{"propositionId": pid(1), "propositionDigest": digest, "conflicts": [],
+                                       "dimensions": {"correctness": "INCORRECT"},
+                                       "productRelevance": {"construction": "DIRECT"},
+                                       "assessments": [{"id": aid, "asOf": as_of, "staleReasons": [],
+                                                        "resultReference": ref, "findingSubcodes": [
+                                                            {"findingId": "f1", "subcode": "INCORRECT_INTERPRETATION"}]}]}]}
+            inventory = {"baseCommit": snap["baseCommit"], "summary": {"invalidResultFiles": 0, "reconciled": True},
+                         "records": [{"propositionId": pid(1), "currentDigest": digest,
+                                      "sourceRegistryIssues": [], "unresolvedDependencies": [],
+                                      "missingEvidence": {"noEvidenceRecorded": False}}]}
+            return remote.improvement.remediation_plan(dict(snap, results=[(ref, reviewed)]),
+                       package, selected, projection, inventory, files.__getitem__, ledger, now)
+
+        with mock.patch.object(remote.improvement, "plan_rejected", side_effect=planner):
+            plan = self.ok(ex, "remediation.plan", {"packageId": parent["packageId"],
+                           "queueRequestId": qid, "selectedIds": [pid(1)], "asOf": "2026-12-12"})
+            self.assertEqual(plan["result"]["counts"], {"IMPROVE": 1, "RECHECK": 0})
+            package = plan["result"]["packages"][0]
+            args = {"packageId": package["packageId"], "queueRequestId": plan["requestId"], "role": "IMPROVER"}
+            wrong_role = self.send(ex, self.request("claims.claim", dict(args, role="REVIEWER")))
+            self.assertEqual(wrong_role["status"], "INVALID")
+            lease = self.ok(ex, "claims.claim", args)["result"]
+            self.assertTrue(lease["leaseUsable"])
+            self.assertEqual(lease["claim"]["findingTargets"], package["findingTargets"])
+            self.assertEqual(lease["claim"]["findingTargetsSha256"], queue.sha(package["findingTargets"]))
+            # A reviewer arriving after the planning snapshot cannot overlap.
+            overlap = self.send(ex, self.request("claims.claim", {"packageId": parent["packageId"],
+                                "queueRequestId": qid, "role": "REVIEWER"}, SESSION_B))
+            self.assertEqual(overlap["status"], "CONFLICT")
+            self.ok(ex, "claims.release", {"packageId": package["packageId"], "fence": lease["fence"]})
+            reviewer = self.ok(ex, "claims.claim", {"packageId": parent["packageId"],
+                               "queueRequestId": qid, "role": "REVIEWER"}, SESSION_B)["result"]
+            blocked = self.send(ex, self.request("claims.claim", args))
+            self.assertEqual(blocked["errors"][0]["code"], "REMEDIATION_HANDOFF_CHANGED")
+            # Simulate the race between a successful replan and ledger CAS.
+            with self.assertRaises(claims.ConflictError):
+                ex.ledger_factory().claim(package, SESSION_A, "IMPROVER", 3600)
+            self.ok(ex, "claims.release", {"packageId": parent["packageId"], "fence": reviewer["fence"]}, SESSION_B)
+            again = self.ok(ex, "claims.claim", args)["result"]
+            self.assertGreater(again["fence"], lease["fence"])
+            self.ok(ex, "claims.release", {"packageId": package["packageId"], "fence": again["fence"]})
+        self.assertEqual(ex.snapshot(False)["raw"][pid(1)], rejected)
+        self.assertEqual(ex.store.list("submissions"), [])
+
     def test_expired_lease_refuses_the_old_holder(self):
         ex = self.runner()
         package, fence = self.claim(ex, [1], ttl=60)
