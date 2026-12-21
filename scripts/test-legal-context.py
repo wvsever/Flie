@@ -373,6 +373,25 @@ class LegalContextTests(unittest.TestCase):
                 self.assertNotIn("local agricultural exception", unit["text"])
                 self.assertNotIn("local public treatment", unit["text"])
 
+        # #1065: reproduce the combined 3.7/3.8 and 4.1/4.2/4.3
+        # context selection, including omitted candidates at tight budgets.
+        selected = sorted({pid for number in ("3.7", "3.8", "4", "4.3")
+                           for pid in rubrics[number][0].passages})
+        for limit in (0, 1, 8):
+            with self.subTest(limit=limit):
+                result = context.gather({sid: selected}, {sid: source},
+                                        lambda _: (rows, units), {},
+                                        {"outbound": limit, "versions": limit})
+                current_three = [u for u in result["target"] + result["outbound"] + result["versions"] +
+                                 result["omitted"] if context.rubric_number(u["article"]) == "3"]
+                self.assertEqual(len(current_three), 1)
+                self.assertEqual(current_three[0]["passages"], rubrics["3"][0].passages)
+                valid_four = {tuple(u.passages) for u in rubrics["4"]}
+                candidates = [u for u in result["target"] + result["outbound"] + result["versions"] +
+                              result["omitted"] if context.rubric_number(u["article"]) == "4"]
+                self.assertTrue(candidates)
+                self.assertTrue(all(tuple(u["passages"]) in valid_four for u in candidates))
+
     def test_dated_non_rubric_annexes_keep_original_passages_and_versions(self):
         sid = "flemish-vlarem-ii-1995"
         source = {"id": sid, "title": "Synthetic VLAREM consolidation",
