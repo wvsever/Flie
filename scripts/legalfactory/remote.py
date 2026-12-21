@@ -867,6 +867,7 @@ PREPARED_POOL_SESSION = "flie-prepared-review-pool"
 PREPARED_POOL_TARGET = 20
 PREPARED_POOL_MAX_TARGET = 40
 PREPARED_POOL_HISTORY = 32
+PREPARED_POOL_CONTEXT_BATCH = 4
 PREPARED_POOL_SECONDS = 480
 PREPARED_POOL_BYTES = 32 * 1024 * 1024
 PREPARED_POOL_MARKER = re.compile(r"[0-9]{8}T[0-9]{12}Z-(fr-[a-f0-9-]{36})\.json\Z")
@@ -966,14 +967,36 @@ def pool_current(ex, base):
     return None
 
 
-def pool_target(data, now):
-    """Two packages per distinct recent exclusive reviewer, bounded by time and payload limits."""
+def pool_demand(data, now):
+    """Count live/recent distinct reviewers and actual package acquisition demand."""
     since = now - datetime.timedelta(hours=1)
-    sessions = {c["session"] for c in data["claims"]
-                if c.get("exclusiveLR7C") and c.get("role") == "REVIEWER"
-                and ((c.get("state") in claims.ACTIVE and claims._parse(c["expiresAt"]) > now)
-                     or claims._parse(c["claimedAt"]) >= since)}
-    return min(PREPARED_POOL_MAX_TARGET, max(PREPARED_POOL_TARGET, 2 * len(sessions)))
+    sessions = set()
+    acquisitions = 0
+    for claim in data["claims"]:
+        if not claim.get("exclusiveLR7C") or claim.get("role") != "REVIEWER":
+            continue
+        recent = since <= claims._parse(claim["claimedAt"]) <= now
+        live = claim.get("state") in claims.ACTIVE and claims._parse(claim["expiresAt"]) > now
+        if recent:
+            acquisitions += 1
+        if recent or live:
+            sessions.add(claim["session"])
+    return len(sessions), acquisitions
+
+
+def pool_target(data, now):
+    """Bounded buffer sized by reviewer concurrency and trailing-hour acquisition demand."""
+    reviewers, acquisitions = pool_demand(data, now)
+    # A busy reviewer can consume multiple packages per hour. Keep up to
+    # ninety minutes of measured demand without increasing the hard cap.
+    return min(PREPARED_POOL_MAX_TARGET,
+               max(PREPARED_POOL_TARGET, 2 * reviewers, (3 * acquisitions + 1) // 2))
+
+
+def pool_low_water(data, now, target):
+    """Begin replenishment earlier when demand reaches fifteen packages/hour."""
+    _, acquisitions = pool_demand(data, now)
+    return (2 * target + 2) // 3 if acquisitions >= 15 else (target + 1) // 2
 
 
 def pool_available(ex, manifest, data):
@@ -1028,6 +1051,22 @@ def pool_prepared_reference(ex, base, entry):
             "knownReviewExposure": review.get("knownReviewExposure", [])}
 
 
+def pool_context_prefetch(ex, packs):
+    """Build the same per-proposition context bytes with one bounded CLI invocation.
+
+    Only used within the current pinned pool refill, with the default context
+    budget. No cross-executor cache or reuse of validation results. If a batch
+    fails, the caller falls back to ordinary per-package preparation.
+    """
+    ids = list(dict.fromkeys(m["id"] for pack in packs for m in pack["members"]))
+    if not ids:
+        return {}
+    with tempfile.TemporaryDirectory() as temp:
+        tool_output(ex.tools.run("legal-context.py", "--propositions", *ids, "--output-dir", temp,
+                                 "--budget", "24000"), "legal-context.py for prepared pool batch")
+        return {pid: (pathlib.Path(temp) / (pid + ".md")).read_bytes() for pid in ids}
+
+
 def op_prepare_pool(ex, request, given):
     p = params(given, optional={"target": integer(1, PREPARED_POOL_MAX_TARGET)})
     if request["sessionId"] != PREPARED_POOL_SESSION:
@@ -1064,7 +1103,11 @@ def op_prepare_pool(ex, request, given):
     entries, files, skipped = [], {}, []
     count = size = reused = 0
     limited = False
-    for pack, prior in candidates:
+    context_batch = {}
+    context_batch_enabled = True
+    context_batches = context_batch_packages = context_batch_failures = 0
+    context_batch_seconds = 0.0
+    for index, (pack, prior) in enumerate(candidates):
         if len(entries) >= target:
             break
         if prior is not None:
@@ -1077,10 +1120,27 @@ def op_prepare_pool(ex, request, given):
         if time.monotonic() - started >= PREPARED_POOL_SECONDS and count:
             limited = True
             break
+        if context_batch_enabled and not all(m["id"] in context_batch for m in pack["members"]):
+            # Bound speculative work to the remaining target and at most four
+            # packages. Amortize corpus/mentions loading without changing bytes.
+            upcoming = [p for p, existing in candidates[index:index + target - len(entries)]
+                        if existing is None][:PREPARED_POOL_CONTEXT_BATCH]
+            context_batch = {}
+            if len(upcoming) > 1:
+                batch_started = time.monotonic()
+                try:
+                    context_batch = pool_context_prefetch(ex, upcoming)
+                    context_batches += 1
+                    context_batch_packages += len(upcoming)
+                except (Refusal, OSError):
+                    context_batch_failures += 1
+                    context_batch_enabled = False
+                finally:
+                    context_batch_seconds += time.monotonic() - batch_started
         try:
             review, payloads = op_bundle_review(ex, request, {
                 "propositionIds": [m["id"] for m in pack["members"]],
-                "includeChecks": True, "prepared": True})
+                "includeChecks": True, "prepared": True}, prefetched_context=context_batch)
         except Refusal as error:
             skipped.append({"packageId": pack["packageId"], "code": error.code})
             continue
@@ -1106,7 +1166,10 @@ def op_prepare_pool(ex, request, given):
     if os.environ.get("GITHUB_ACTIONS") == "true":
         print("Factory prepared pool v1: " + json.dumps(
             {k: v for k, v in manifest.items() if k not in {"entries", "skipped"}}
-            | {"seconds": round(time.monotonic() - started, 3)}, sort_keys=True), flush=True)
+            | {"seconds": round(time.monotonic() - started, 3),
+               "contextBatches": context_batches, "contextBatchPackages": context_batch_packages,
+               "contextBatchFailures": context_batch_failures,
+               "contextBatchSeconds": round(context_batch_seconds, 3)}, sort_keys=True), flush=True)
     return manifest, files
 
 
@@ -1168,6 +1231,8 @@ def op_next_prepared(ex, request, given):
     counts["eligiblePackages"] = eligible_count
     target = pool_target(data, ex.now())
     counts["targetPackages"] = target
+    low_water = pool_low_water(data, ex.now(), target)
+    counts["lowWaterPackages"] = low_water
     from . import quality
     for entry in candidates:
         pack = entry["package"]
@@ -1194,7 +1259,7 @@ def op_next_prepared(ex, request, given):
         phases["ledgerSeconds"] = round(time.monotonic() - phase_started, 3)
         counts["allocatedPropositions"] = pack["size"] if view else 0
         counts["remainingPackages"] = max(0, eligible_count - 1)
-        refill = counts["remainingPackages"] * 2 < target
+        refill = counts["remainingPackages"] < low_water
         report("ALLOCATED" if view else "LEASE_UNUSABLE")
         return {"revision": revision, "fence": led.last_fence, "claim": view,
                 "leaseUsable": view is not None, "replayed": False, "poolStatus": "ALLOCATED",
@@ -1669,7 +1734,7 @@ def package_ids(ex, request, p):
     raise invalid("give propositionIds or packageId")
 
 
-def op_bundle_context(ex, request, given):
+def op_bundle_context(ex, request, given, *, prefetched=None):
     p = params(given, optional={"propositionIds": PROP_IDS, "packageId": PACKAGE, "queueRequestId": REQUEST_REF,
                                 "budget": integer(1000, 400000)})
     ids = package_ids(ex, request, p)
@@ -1679,7 +1744,9 @@ def op_bundle_context(ex, request, given):
         if digests[pid] is None:
             raise Refusal("NOT_FOUND", "PROPOSITION_NOT_FOUND", f"unknown proposition {pid}")
     budget = ["--budget", str(p.get("budget", 24000))]
-    if len(ids) == 1:
+    if prefetched is not None and p.get("budget", 24000) == 24000 and all(pid in prefetched for pid in ids):
+        files.update({f"context/{pid}.md": prefetched[pid] for pid in ids})
+    elif len(ids) == 1:
         pid = ids[0]
         out = tool_output(ex.tools.run("legal-context.py", "--proposition", pid, *budget), f"legal-context.py for {pid}")
         files[f"context/{pid}.md"] = out.encode()
@@ -1702,7 +1769,7 @@ def op_bundle_context(ex, request, given):
     return result, files
 
 
-def op_bundle_review(ex, request, given):
+def op_bundle_review(ex, request, given, *, prefetched_context=None):
     p = params(given, optional={"propositionIds": PROP_IDS, "packageId": PACKAGE, "queueRequestId": REQUEST_REF,
                                 "lean": boolean, "withFindingsFrom": id_list(RESULT_FILE, "result file names", high=10),
                                 "includeChecks": boolean, "fence": FENCE, "prepared": boolean,
@@ -1768,7 +1835,7 @@ def op_bundle_review(ex, request, given):
     files = {"review-bundle.md": data, "review-bundle-index.json": index_data}
     if prepared:
         context, context_files = op_bundle_context(ex, request, {
-            "propositionIds": ids, "budget": p.get("contextBudget", 24000)})
+            "propositionIds": ids, "budget": p.get("contextBudget", 24000)}, prefetched=prefetched_context)
         navigation = json.loads(index_data)
         article_leads = review_preparation.same_article_leads(ex.root, records)
         selected, omitted = review_preparation.passage_leads(
