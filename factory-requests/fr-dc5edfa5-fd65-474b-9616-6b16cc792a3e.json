@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-dc5edfa5-fd65-474b-9616-6b16cc792a3e",
+  "sessionId": "chatgpt-20261221-context-1016",
+  "operation": "defects.report",
+  "parameters": {
+    "action": "REPORT",
+    "component": "bundle.context",
+    "defectKey": "annex-rubric-ordinal-misclassified-as-top-level-rubric",
+    "title": "Annex navigation treats numbered subitems as top-level rubric locators",
+    "expected": "Annex navigation distinguishes a numbered subitem such as 1° from a top-level rubric heading; projected locators preserve parent rubric and do not invent unrelated rubric identifiers.",
+    "actual": "A prepared context and full-passage metadata contain a top-level Rubriek 1 locator within an annex range covering rubric 16.1 and adjacent rubrics. The range contains a numbered 1° subitem but no standalone rubric 1 heading.",
+    "reproduction": "Read the immutable preparation referenced by the allocation receipt, inspect the annex context for the classification-list record, then compare the projected rubricLocators with the original passage at text lines 47660–47680. The Rubriek 1 locator is inconsistent with the underlying numbered subitem.",
+    "impact": "False rubric navigation expands irrelevant review context and risks misdirecting scope and cross-reference verification. Original passage text remains available for safe review.",
+    "evidenceRequestIds": [
+      "fr-78b8cf52-7466-4de5-8a33-66be829c241a"
+    ]
+  },
+  "baseCommit": "106446e5dd04e117df2608a1028e576f55cc1e81",
+  "createdAt": "2026-12-21T14:46:00Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
