@@ -4444,7 +4444,7 @@ def op_defect_report(ex, request, given, *, request_commit=None):
     def redacted_text(limit):
         def check(value, name):
             value = text(limit)(value, name)
-            if re.search(r"https?://|github_pat_|gh[pousr]_|-----BEGIN|[Bb]earer\\s+", value):
+            if re.search(r"https?://|github_pat_|gh[pousr]_|-----BEGIN|bearer\s+", value, re.IGNORECASE):
                 raise invalid(f"{name} must contain redacted diagnostic text, not URLs or credentials")
             return value
         return check
@@ -4483,7 +4483,8 @@ def op_defect_report(ex, request, given, *, request_commit=None):
         if prior["operation"] == "defects.report":
             raise invalid("cite the underlying Factory operation, not another defect report")
         receipt = ex.stored_response(rid)
-        row = {"requestId": rid, "operation": prior["operation"], "status": "RESPONSE_NOT_OBSERVED"}
+        row = {"requestId": rid, "operation": prior["operation"], "status": "RESPONSE_NOT_OBSERVED",
+               "requestCommit": request_commit}
         if receipt is not None:
             raw = subprocess.run(["git", "cat-file", "blob", path], cwd=ex.root,
                                  capture_output=True, env=git_env(), check=True).stdout
@@ -4496,6 +4497,9 @@ def op_defect_report(ex, request, given, *, request_commit=None):
             commit = receipt.get("execution", {}).get("executorCommit")
             if isinstance(commit, str) and re.fullmatch(r"[a-f0-9]{40}", commit):
                 row["executorCommit"] = commit
+            run_id = receipt.get("execution", {}).get("runId")
+            if isinstance(run_id, str) and re.fullmatch(r"[0-9]{1,20}", run_id):
+                row["runId"] = run_id
         evidence.append(row)
     if p["component"] in OPERATIONS and not any(e["operation"] == p["component"] for e in evidence):
         raise invalid("cite at least one own request for the affected operation")
