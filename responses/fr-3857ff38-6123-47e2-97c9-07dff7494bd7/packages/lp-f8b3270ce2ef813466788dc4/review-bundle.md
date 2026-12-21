@@ -1,0 +1,1376 @@
+# Blind review bundle
+
+Other reviewers' conclusions (`review`, `secondOpinions`) are removed. Do not open `docs/legal-knowledge/review/results/` or `docs/legal-knowledge/research-results/` for these IDs before your own assessment is written. Digest-bearing claims and limitations remain intact and may contain prior reviewer commentary; never attest blindness after seeing such conclusions.
+
+## Checks run by the orchestrator
+
+The orchestrator ran these corpus checks at the base commit. Copy the entries unchanged into the result's `checks` array and do not run the two checks yourself.
+
+```json
+[
+ {
+  "command": "python3 scripts/legal-review.py check --blind",
+  "result": "PASS",
+  "kind": "EVIDENCE",
+  "seconds": 8.7,
+  "detail": "run by the remote factory executor at 763ec006f4e15613c8aa1c1cc797d3ca70b7ccf8"
+ },
+ {
+  "command": "python3 scripts/legal-factory.py graph",
+  "result": "PASS",
+  "kind": "GRAPH",
+  "seconds": 3.9,
+  "detail": "run by the remote factory executor at 763ec006f4e15613c8aa1c1cc797d3ca70b7ccf8"
+ }
+]
+```
+
+## lk-056a8daf-6cd5-4dc5-b60a-a842a50c7d4e
+
+- inputSha256: `f46a5060b6f7ad6b03b92cc2271a26a0cf07f00f690c245698c815b14a7f106f`
+- dependencyDigests: `{}`
+- passages: ghent-infrastructure-works-regulation-2021/p-4ea9edbadbadbd84d0be1c26 (context), ghent-infrastructure-works-regulation-2021/p-af2f6ba40463dfd35af265d6 (cited), ghent-infrastructure-works-regulation-2021/p-1674e4b145961627904ea04d (context), ghent-infrastructure-works-regulation-2021/p-7c1a42bba8555b215941cff1 (cited), ghent-infrastructure-works-regulation-2021/p-65b3ff26a99451306139a728 (context), ghent-infrastructure-works-regulation-2021/p-447b5c75683b8eba0eaa4672 (context), ghent-infrastructure-works-regulation-2021/p-71377f919189b37521664418 (cited), ghent-infrastructure-works-regulation-2021/p-23ee74bdfa03b522e12998a0 (context)
+
+```json
+{"schemaVersion":"1.1.0","id":"lk-056a8daf-6cd5-4dc5-b60a-a842a50c7d4e","kind":"exception","title":"Ghent NINF regulation, art. 5 (blocking period, sperperiode): after category 1 works nobody may carry out new works for 2 years where the surface was only restored to its original state, or 5 years after a (re)design of the public domain or an upgraded surface; exceptions to the ban are urgent works, customer connections for individual homes (later only unforeseeable ones), unforeseeable customer connections for others and extension or reinforcement works following unforeseeable specific customer requests, each to be notified or requested to the City; the City judges specific works and category 1 or 2 borings case by case, and the college may very exceptionally allow a further derogation for sufficiently reasoned public interest","jurisdiction":"BE-VLG","regulatoryIds":["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],"evidence":[{"id":"e1","sourceId":"ghent-infrastructure-works-regulation-2021","passageId":"p-af2f6ba40463dfd35af265d6","quote":"De sperperiode is de periode na uitvoering van werken van categorie 1 waarin niemand nieuwe"},{"id":"e2","sourceId":"ghent-infrastructure-works-regulation-2021","passageId":"p-af2f6ba40463dfd35af265d6","quote":"werken mag uitvoeren."},{"id":"e3","sourceId":"ghent-infrastructure-works-regulation-2021","passageId":"p-af2f6ba40463dfd35af265d6","quote":"De sperperiode geldt 2 jaar na een (synergie)werk aan nutsinfrastructuur waarbij slechts een deel"},{"id":"e4","sourceId":"ghent-infrastructure-works-regulation-2021","passageId":"p-af2f6ba40463dfd35af265d6","quote":"De sperperiode geldt 5 jaar na het werk:"},{"id":"e5","sourceId":"ghent-infrastructure-works-regulation-2021","passageId":"p-af2f6ba40463dfd35af265d6","quote":"a. bij een (her)inrichtingswerk van het openbaar domein."},{"id":"e6","sourceId":"ghent-infrastructure-works-regulation-2021","passageId":"p-af2f6ba40463dfd35af265d6","quote":"De sperperiode start (ook bij een gefaseerd werk) na voorlopige oplevering (inclusief alle"},{"id":"e7","sourceId":"ghent-infrastructure-works-regulation-2021","passageId":"p-af2f6ba40463dfd35af265d6","quote":"ingebruikname van dit werk (het vroegste van beide). Als een sperperiode geldt, start ze automatisch."},{"id":"e8","sourceId":"ghent-infrastructure-works-regulation-2021","passageId":"p-7c1a42bba8555b215941cff1","quote":"1. Op het verbod om tijdens de sperperiode een werk uit te voeren, gelden volgende uitzonderingen"},{"id":"e9","sourceId":"ghent-infrastructure-works-regulation-2021","passageId":"p-7c1a42bba8555b215941cff1","quote":"a) Dringende werken (art. 50.5);"},{"id":"e10","sourceId":"ghent-infrastructure-works-regulation-2021","passageId":"p-7c1a42bba8555b215941cff1","quote":"b) Klantaansluitingen voor individuele woningen;"},{"id":"e11","sourceId":"ghent-infrastructure-works-regulation-2021","passageId":"p-7c1a42bba8555b215941cff1","quote":"c) Onvoorzienbare klantaansluitingen (art. 53) andere dan voor individuele woningen;"},{"id":"e12","sourceId":"ghent-infrastructure-works-regulation-2021","passageId":"p-7c1a42bba8555b215941cff1","quote":"d) Uitbreidingswerken of verzwaringswerken ten gevolge van onvoorzienbare specifieke"},{"id":"e13","sourceId":"ghent-infrastructure-works-regulation-2021","passageId":"p-7c1a42bba8555b215941cff1","quote":"Als een opdrachtgever een beroep doet of wil doen op een van onderstaande uitzonderingen, dan"},{"id":"e14","sourceId":"ghent-infrastructure-works-regulation-2021","passageId":"p-7c1a42bba8555b215941cff1","quote":"moet hij dit werk melden of aanvragen bij de Stad Gent (art. 17-18)."},{"id":"e15","sourceId":"ghent-infrastructure-works-regulation-2021","passageId":"p-7c1a42bba8555b215941cff1","quote":"2. Voor specifieke werken (art. 50.6) en voor boringen van categorie 1 of 2, beoordeelt de Stad Gent"},{"id":"e16","sourceId":"ghent-infrastructure-works-regulation-2021","passageId":"p-7c1a42bba8555b215941cff1","quote":"hoogst uitzonderlijk ook een afwijking op de sperperiode toestaan als de noodzaak hiertoe in relatie tot het"},{"id":"e17","sourceId":"ghent-infrastructure-works-regulation-2021","passageId":"p-7c1a42bba8555b215941cff1","quote":"klantaansluitingen (art. 53) voor individuele woningen tot de hier beschreven uitzondering"},{"id":"e18","sourceId":"ghent-infrastructure-works-regulation-2021","passageId":"p-71377f919189b37521664418","quote":"Dit reglement treedt in werking op 1 april 2021, met uitzondering van Hoofdstuk III (Jaartoelating"},{"id":"e19","sourceId":"ghent-infrastructure-works-regulation-2021","passageId":"p-af2f6ba40463dfd35af265d6","quote":"b. bij het opwaarderen van de bovenbouw boven een (synergie)werk aan nutsinfrastructuur (niet"}],"actor":{"text":"Clients of works in a Ghent street under a blocking period; the City and its college deciding derogations.","evidenceIds":["e13","e16"]},"action":{"text":"Do not carry out new works during the blocking period unless an exception applies and the work is notified or requested to the City.","evidenceIds":["e1","e2","e8","e13","e14"]},"conditions":[{"text":"The blocking period lasts 2 years after a (synergy) utility work where only part of the surface was opened and restored to its original state.","evidenceIds":["e3"]},{"text":"It lasts 5 years after a (re)design of the public domain or after an upgraded surface above a utility synergy work.","evidenceIds":["e4","e5","e19"]}],"exceptions":[{"text":"Urgent works.","evidenceIds":["e8","e9"]},{"text":"Customer connections for individual homes; once utilities and GIPOD support it, only unforeseeable connections for individual homes.","evidenceIds":["e10","e17"]},{"text":"Unforeseeable customer connections other than for individual homes, and extension or reinforcement works following unforeseeable specific customer requests.","evidenceIds":["e11","e12"]},{"text":"Specific works and category 1 or 2 borings are assessed by the City case by case.","evidenceIds":["e15"]},{"text":"The college may very exceptionally allow a further derogation if the need is sufficiently reasoned in relation to public utility or general interest.","evidenceIds":["e16"]}],"timing":[{"text":"The blocking period starts automatically after provisional acceptance or the record of commissioning of the work, whichever is earlier (art. 5.1).","evidenceIds":["e6","e7"]},{"text":"The regulation is in force from 1 April 2021, except chapter III (art. 69).","evidenceIds":["e18"]}],"quantities":[{"text":"2 years or 5 years.","evidenceIds":["e3","e4"]}],"limitations":["Source: Ghent regulation on infrastructure and utility works (NINF-reglement), approved by the city council on 25 January 2021, archived PDF of 56 pages. Art. 69 puts it into force on 1 April 2021 except chapter III (annual authorisation), whose date the college of mayor and aldermen sets; that date and any later amendment were not checked, and force on 9 December 2026 was not verified.","The regulation reproduces the VVSG Code for infrastructure and utility works along municipal roads (2016) and adds Ghent interpretative notes and supplementary or derogating provisions; Ghent says these additions bind in Ghent. It governs utility and infrastructure works on Ghent public domain by utility companies and other clients (opdrachtgevers) and their contractors; whether a given contractor's job (for example a private building site using the street) falls under it, rather than the separate Ghent rules on occupying the public road, was not verified.","The start rule for the blocking period is in art. 5.1 (same passage as the durations); art. 5.2 on making the period known was not read.","For Flie: a planner could see an office-entered note that a Ghent street is under a blocking period until a date; Flie does not import GIPOD blocking periods.","Not stated in the claims: art. 5.1 adds, after the upgraded-surface case, the condition that the synergy request was launched again (art. 13.3); art. 5.3, point 3, bars the City from refusing a work solely because of the blocking period where its permit for domain to be added to the public domain did not require all utilities to be laid and the client shows the work is therefore needed; works in breach are enforced under art. 20 (art. 5.4).","Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."]}
+```
+
+## lk-1e42c036-4160-4262-9141-4c927da01c22
+
+- inputSha256: `8b901473203faa4e8738de0bbae635179177832188b47763e6d8a5fcb3aa40ae`
+- dependencyDigests: `{}`
+- passages: ghent-infrastructure-works-regulation-2021/p-9becce572637a1801859e112 (context), ghent-infrastructure-works-regulation-2021/p-b229b762b6d4de838b74b80e (cited), ghent-infrastructure-works-regulation-2021/p-3b4196d25a73748592b0b1aa (cited), ghent-infrastructure-works-regulation-2021/p-39707b1995b4e6735a36c357 (context), ghent-infrastructure-works-regulation-2021/p-7ef260ef3c287ae5df51e714 (context), ghent-infrastructure-works-regulation-2021/p-6d7c6a72b01f5aaf54291b50 (cited), ghent-infrastructure-works-regulation-2021/p-62f487df23fefa1bfcb408c2 (context), ghent-infrastructure-works-regulation-2021/p-447b5c75683b8eba0eaa4672 (context), ghent-infrastructure-works-regulation-2021/p-71377f919189b37521664418 (cited), ghent-infrastructure-works-regulation-2021/p-23ee74bdfa03b522e12998a0 (context)
+
+```json
+{"schemaVersion":"1.1.0","id":"lk-1e42c036-4160-4262-9141-4c927da01c22","kind":"obligation","title":"Ghent NINF regulation, arts. 9 and 28: the client of the works appoints a sufficiently qualified supervisor (toezichter) independent of the contractor, preferably from its own organisation, reachable by the City's contact person during office hours, with a number reachable at all times after hours for defects or accidents, and mastering Dutch orally and in writing; a change of supervisor is notified to the City in writing beforehand; client, its appointee, successor and contractor must all comply with the code; someone who speaks Dutch must always be present on site, and for category 1 works a works diary is always available on site","jurisdiction":"BE-VLG","regulatoryIds":["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],"evidence":[{"id":"e1","sourceId":"ghent-infrastructure-works-regulation-2021","passageId":"p-b229b762b6d4de838b74b80e","quote":"De opdrachtgever voert controle en toezicht uit op de werken bij middel van een toezichter"},{"id":"e2","sourceId":"ghent-infrastructure-works-regulation-2021","passageId":"p-b229b762b6d4de838b74b80e","quote":"onafhankelijk van de aannemer, bij voorkeur een vertegenwoordiger van de eigen organisatie."},{"id":"e3","sourceId":"ghent-infrastructure-works-regulation-2021","passageId":"p-b229b762b6d4de838b74b80e","quote":"Zowel de opdrachtgever van de werken zelf als zijn aangestelde, zijn opvolger en de uitvoerder van"},{"id":"e4","sourceId":"ghent-infrastructure-works-regulation-2021","passageId":"p-b229b762b6d4de838b74b80e","quote":"de werken moeten de bepalingen van deze code naleven."},{"id":"e5","sourceId":"ghent-infrastructure-works-regulation-2021","passageId":"p-3b4196d25a73748592b0b1aa","quote":"uitvoering van de werken. Deze toezichter is steeds bereikbaar voor de contactpersoon van de Stad"},{"id":"e6","sourceId":"ghent-infrastructure-works-regulation-2021","passageId":"p-3b4196d25a73748592b0b1aa","quote":"Gent tijdens de kantooruren. Na de kantooruren moet een nummer ter beschikking te zijn, waar"},{"id":"e7","sourceId":"ghent-infrastructure-works-regulation-2021","passageId":"p-3b4196d25a73748592b0b1aa","quote":"steeds iemand te bereiken is bij defect of ongeval. De opdrachtgever zorgt ervoor dat de toezichter"},{"id":"e8","sourceId":"ghent-infrastructure-works-regulation-2021","passageId":"p-3b4196d25a73748592b0b1aa","quote":"zowel mondeling als schriftelijk het Nederlands beheerst."},{"id":"e9","sourceId":"ghent-infrastructure-works-regulation-2021","passageId":"p-3b4196d25a73748592b0b1aa","quote":"Als de opdrachtgever tijdens de uitvoering van het werk een andere toezichter aanstelt voor het"},{"id":"e10","sourceId":"ghent-infrastructure-works-regulation-2021","passageId":"p-3b4196d25a73748592b0b1aa","quote":"werk, dan meldt hij dit vooraf schriftelijk aan de contactpersoon van de Stad Gent."},{"id":"e11","sourceId":"ghent-infrastructure-works-regulation-2021","passageId":"p-3b4196d25a73748592b0b1aa","quote":"Ook voor de uitvoering van werken van categorie 3 en dringende werken duidt de opdrachtgever een"},{"id":"e12","sourceId":"ghent-infrastructure-works-regulation-2021","passageId":"p-6d7c6a72b01f5aaf54291b50","quote":"Op de werf moet er steeds iemand aanwezig zijn die Nederlands spreekt."},{"id":"e13","sourceId":"ghent-infrastructure-works-regulation-2021","passageId":"p-6d7c6a72b01f5aaf54291b50","quote":"Voor werken categorie 1 is een dagboek van de werken steeds ter inzage op de werf."},{"id":"e14","sourceId":"ghent-infrastructure-works-regulation-2021","passageId":"p-71377f919189b37521664418","quote":"Dit reglement treedt in werking op 1 april 2021, met uitzondering van Hoofdstuk III (Jaartoelating"}],"actor":{"text":"The client (opdrachtgever) of utility or infrastructure works in Ghent; the rules on a Dutch speaker on site and on the works diary are worded without naming who must ensure them.","evidenceIds":["e1","e3","e12"]},"action":{"text":"Supervise the works through an independent, reachable, Dutch-speaking supervisor and keep the site staffed and documented as required.","evidenceIds":["e1","e2","e5","e8"]},"conditions":[{"text":"The supervisor is independent of the contractor, preferably a representative of the client's own organisation; for category 3 and urgent works too the client appoints a sufficiently qualified supervisor and/or a responsible contact person for the City.","evidenceIds":["e1","e2","e11"]},{"text":"The supervisor is reachable for the City's contact person during office hours; after office hours a number is available where someone can always be reached in case of a defect or accident.","evidenceIds":["e5","e6","e7"]},{"text":"The supervisor masters Dutch orally and in writing.","evidenceIds":["e7","e8"]},{"text":"The client, its appointee, its successor and the contractor must all comply with the code.","evidenceIds":["e3","e4"]},{"text":"Someone who speaks Dutch is always present on site; for category 1 works a works diary is always available for inspection on site.","evidenceIds":["e12","e13"]}],"timing":[{"text":"A change of supervisor during the works is notified in writing to the City's contact person beforehand.","evidenceIds":["e9","e10"]},{"text":"The regulation is in force from 1 April 2021, except chapter III (art. 69).","evidenceIds":["e14"]}],"limitations":["Source: Ghent regulation on infrastructure and utility works (NINF-reglement), approved by the city council on 25 January 2021, archived PDF of 56 pages. Art. 69 puts it into force on 1 April 2021 except chapter III (annual authorisation), whose date the college of mayor and aldermen sets; that date and any later amendment were not checked, and force on 9 December 2026 was not verified.","The regulation reproduces the VVSG Code for infrastructure and utility works along municipal roads (2016) and adds Ghent interpretative notes and supplementary or derogating provisions; Ghent says these additions bind in Ghent. It governs utility and infrastructure works on Ghent public domain by utility companies and other clients (opdrachtgevers) and their contractors; whether a given contractor's job (for example a private building site using the street) falls under it, rather than the separate Ghent rules on occupying the public road, was not verified.","For Flie: a Ghent site could show the supervisor's and after-hours contact entered by the office, and a site diary kept from existing time and work-order records; Flie records no language skills of workers and makes no staffing decision from this proposition.","Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."]}
+```
+
+## lk-247d1d59-02b3-4305-bbd2-a7f5a9e5048d
+
+- inputSha256: `c6771f1952db8d7d0c663829076568507122aebabcf031507dbdf5dd8d3c19f5`
+- dependencyDigests: `{}`
+- passages: ghent-infrastructure-works-regulation-2021/p-6a5946ba62e3cd1bf8af7a09 (context), ghent-infrastructure-works-regulation-2021/p-28c65a554e44af7eabfbf693 (cited), ghent-infrastructure-works-regulation-2021/p-40ebc12a29a94fcbca3a6684 (cited), ghent-infrastructure-works-regulation-2021/p-b8cc7d3dc0d64284db57099c (context), ghent-infrastructure-works-regulation-2021/p-447b5c75683b8eba0eaa4672 (context), ghent-infrastructure-works-regulation-2021/p-71377f919189b37521664418 (cited), ghent-infrastructure-works-regulation-2021/p-23ee74bdfa03b522e12998a0 (context)
+
+```json
+{"schemaVersion":"1.1.0","id":"lk-247d1d59-02b3-4305-bbd2-a7f5a9e5048d","kind":"obligation","title":"Ghent NINF regulation, art. 38 (storage): the site zone may not be used to park passenger cars, and site vans or trucks may stand in it only if needed for the works and in line with the permit; materials, unregistered vehicles and equipment are stored on public domain only in the zones shown in the valid signalling plan, safely stacked; storage may start at the earliest five working days before the works and ends (including all waste, soil and residues) five working days after the repair; after one month of standstill storage is removed at once; non-reusable materials are removed at least twice a week and the public domain is free of them during weekends and holidays, more often where the City requires; non-compliant storage may be removed ex officio at the client's cost","jurisdiction":"BE-VLG","regulatoryIds":["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],"evidence":[{"id":"e1","sourceId":"ghent-infrastructure-works-regulation-2021","passageId":"p-28c65a554e44af7eabfbf693","quote":"De werfzone mag niet gebruikt worden voor het parkeren van personenvoertuigen. Het stallen van werfwagens"},{"id":"e2","sourceId":"ghent-infrastructure-works-regulation-2021","passageId":"p-28c65a554e44af7eabfbf693","quote":"Materialen voor de werken (zoals buizen, kabels,…), niet ingeschreven voertuigen, toestellen e.d."},{"id":"e3","sourceId":"ghent-infrastructure-works-regulation-2021","passageId":"p-28c65a554e44af7eabfbf693","quote":"mogen slechts op het openbaar domein gestockeerd worden in de zones zoals aangegeven in het"},{"id":"e4","sourceId":"ghent-infrastructure-works-regulation-2021","passageId":"p-28c65a554e44af7eabfbf693","quote":"De stockage kan ten vroegste vijf werkdagen voor de aanvang van de werken beginnen, tenzij anders"},{"id":"e5","sourceId":"ghent-infrastructure-works-regulation-2021","passageId":"p-28c65a554e44af7eabfbf693","quote":"afgesproken. De stockage (inclusief alle vuilnis, aarde, resten van materialen enz.) wordt beëindigd"},{"id":"e6","sourceId":"ghent-infrastructure-works-regulation-2021","passageId":"p-28c65a554e44af7eabfbf693","quote":"vijf werkdagen na het uitvoeren van het herstel van de werken. Deze termijn kan mits toelating van"},{"id":"e7","sourceId":"ghent-infrastructure-works-regulation-2021","passageId":"p-28c65a554e44af7eabfbf693","quote":"Bij langdurig stilleggen van de werken (na 1 maand stilstand) wordt de stockage onmiddellijk"},{"id":"e8","sourceId":"ghent-infrastructure-works-regulation-2021","passageId":"p-28c65a554e44af7eabfbf693","quote":"(lichte vrachtwagens of vrachtwagens) binnen de werfzone kan enkel indien dit noodzakelijk is voor de"},{"id":"e9","sourceId":"ghent-infrastructure-works-regulation-2021","passageId":"p-40ebc12a29a94fcbca3a6684","quote":"Het nutsbedrijf / de opdrachtgever verwijdert minstens tweemaal per week de niet-herbruikbare"},{"id":"e10","sourceId":"ghent-infrastructure-works-regulation-2021","passageId":"p-40ebc12a29a94fcbca3a6684","quote":"voorafgaandelijk overleg. Sowieso moet het openbaar domein in het weekend en in vakantieperiodes"},{"id":"e11","sourceId":"ghent-infrastructure-works-regulation-2021","passageId":"p-40ebc12a29a94fcbca3a6684","quote":"vrij zijn van niet herbruikbare materialen. Op sommige plaatsen in de Stad Gent, zoals bijvoorbeeld"},{"id":"e12","sourceId":"ghent-infrastructure-works-regulation-2021","passageId":"p-40ebc12a29a94fcbca3a6684","quote":"aanmanen om de stockage te verwijderen en hiervoor een termijn opleggen. Als de stockage na de"},{"id":"e13","sourceId":"ghent-infrastructure-works-regulation-2021","passageId":"p-71377f919189b37521664418","quote":"Dit reglement treedt in werking op 1 april 2021, met uitzondering van Hoofdstuk III (Jaartoelating"}],"actor":{"text":"The utility company or client of works in Ghent and its contractor.","evidenceIds":["e9","e1"]},"action":{"text":"Store materials and park site vehicles on the public domain only as permitted, and clear storage and waste within the set terms.","evidenceIds":["e2","e3","e5"]},"conditions":[{"text":"The site zone may not be used to park passenger cars; site vans or trucks may stand there only if needed for the works and in line with the permit.","evidenceIds":["e1","e8"]},{"text":"Materials, unregistered vehicles and equipment are stored on public domain only in the zones of the valid signalling plan.","evidenceIds":["e2","e3"]},{"text":"Non-reusable materials are removed at least twice a week unless agreed otherwise, and the public domain is free of them during weekends and holiday periods; the City may require more frequent or daily removal in some places or during events.","evidenceIds":["e9","e10","e11"]},{"text":"If storage does not meet the rules, the City may set a term for its removal and then remove it ex officio at the client's cost.","evidenceIds":["e12"]}],"timing":[{"text":"Storage starts at the earliest five working days before the works, unless agreed otherwise.","evidenceIds":["e4"]},{"text":"Storage, including all waste, soil and material residues, ends five working days after the repair; the police or City contact may extend this.","evidenceIds":["e5","e6"]},{"text":"After one month of standstill, storage is removed from the public domain at once unless agreed otherwise.","evidenceIds":["e7"]},{"text":"The regulation is in force from 1 April 2021, except chapter III (art. 69).","evidenceIds":["e13"]}],"quantities":[{"text":"Five working days before and after; at least twice a week; one month standstill.","evidenceIds":["e4","e6","e9","e7"]}],"limitations":["Source: Ghent regulation on infrastructure and utility works (NINF-reglement), approved by the city council on 25 January 2021, archived PDF of 56 pages. Art. 69 puts it into force on 1 April 2021 except chapter III (annual authorisation), whose date the college of mayor and aldermen sets; that date and any later amendment were not checked, and force on 9 December 2026 was not verified.","The regulation reproduces the VVSG Code for infrastructure and utility works along municipal roads (2016) and adds Ghent interpretative notes and supplementary or derogating provisions; Ghent says these additions bind in Ghent. It governs utility and infrastructure works on Ghent public domain by utility companies and other clients (opdrachtgevers) and their contractors; whether a given contractor's job (for example a private building site using the street) falls under it, rather than the separate Ghent rules on occupying the public road, was not verified.","For Flie: a Ghent site could show the office's storage window and a twice-weekly waste pick-up reminder; Flie tracks no vehicles or locations.","Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."]}
+```
+
+## lk-2e5efb75-96bb-480c-8066-0756152ae4c4
+
+- inputSha256: `7054d26b861ffa5668ba85e52a7d8c7db3ed64362978cf521806520c03eed21e`
+- dependencyDigests: `{}`
+- passages: ghent-infrastructure-works-regulation-2021/p-cce4afbed54507ca931e0766 (cited), ghent-infrastructure-works-regulation-2021/p-9de581a0ae088f528ecc8275 (cited), ghent-infrastructure-works-regulation-2021/p-7838b0f4d7fb1ee176e188a5 (cited), ghent-infrastructure-works-regulation-2021/p-75986075d44efe85382a5c99 (context), ghent-infrastructure-works-regulation-2021/p-71ba7e7ffb082b70e2ef16be (cited), ghent-infrastructure-works-regulation-2021/p-6a5946ba62e3cd1bf8af7a09 (context), ghent-infrastructure-works-regulation-2021/p-447b5c75683b8eba0eaa4672 (context), ghent-infrastructure-works-regulation-2021/p-71377f919189b37521664418 (cited), ghent-infrastructure-works-regulation-2021/p-23ee74bdfa03b522e12998a0 (context)
+
+```json
+{"schemaVersion":"1.1.0","id":"lk-2e5efb75-96bb-480c-8066-0756152ae4c4","kind":"deadline","title":"Ghent NINF regulation, arts. 37.2-37.4 (repair terms): the client starts the definitive repair of the public domain immediately and at the latest within five working days after the works in the trench or pit (extendable with thorough reasons, such as weather, after consultation); where provisional repair applies it is carried out by the utility company or client within five working days after the end of the trench work; after a City warning about poor repair, which also counts as formal notice, the improved repair is done within ten working days unless agreed otherwise, and the client reports when it is done; where the City orders the definitive repair at the client's cost, it starts within ten working days after the trench works end","jurisdiction":"BE-VLG","regulatoryIds":["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],"evidence":[{"id":"e1","sourceId":"ghent-infrastructure-works-regulation-2021","passageId":"p-9de581a0ae088f528ecc8275","quote":"Het (nuts)bedrijf/ de opdrachtgever start met de definitieve herstelling van het openbaar domein"},{"id":"e2","sourceId":"ghent-infrastructure-works-regulation-2021","passageId":"p-9de581a0ae088f528ecc8275","quote":"onmiddellijk (ten laatste binnen de vijf werkdagen) na de werken in de sleuf/put. Deze termijnen"},{"id":"e3","sourceId":"ghent-infrastructure-works-regulation-2021","passageId":"p-9de581a0ae088f528ecc8275","quote":"kunnen mits grondige motivatie (bijvoorbeeld weersomstandigheden) en mits overleg worden"},{"id":"e4","sourceId":"ghent-infrastructure-works-regulation-2021","passageId":"p-9de581a0ae088f528ecc8275","quote":"Bij vaststelling van slecht herstel stuurt de Stad Gent een verwittiging (inclusief beeldmateriaal) aan"},{"id":"e5","sourceId":"ghent-infrastructure-works-regulation-2021","passageId":"p-9de581a0ae088f528ecc8275","quote":"de opdrachtgever. Dit geldt tevens als formele ingebrekestelling."},{"id":"e6","sourceId":"ghent-infrastructure-works-regulation-2021","passageId":"p-9de581a0ae088f528ecc8275","quote":"Het verbeterd herstel gebeurt binnen de tien werkdagen na de verwittiging door de Stad Gent, tenzij"},{"id":"e7","sourceId":"ghent-infrastructure-works-regulation-2021","passageId":"p-cce4afbed54507ca931e0766","quote":"De voorlopige herstelling wordt steeds uitgevoerd door het (nuts)bedrijf/ de opdrachtgever."},{"id":"e8","sourceId":"ghent-infrastructure-works-regulation-2021","passageId":"p-cce4afbed54507ca931e0766","quote":"voorlopig herstel uitgevoerd binnen de 5 werkdagen na het einde van het werk in de sleuf/put (tenzij"},{"id":"e9","sourceId":"ghent-infrastructure-works-regulation-2021","passageId":"p-9de581a0ae088f528ecc8275","quote":"Voorlopig herstel bij sleufwerken categorie 1 en 2 en specifieke werken worden aangevuld en"},{"id":"e10","sourceId":"ghent-infrastructure-works-regulation-2021","passageId":"p-9de581a0ae088f528ecc8275","quote":"verdicht worden met zandachtige grond (herbruik of geleverde zandachtige grond) van de onderkant"},{"id":"e11","sourceId":"ghent-infrastructure-works-regulation-2021","passageId":"p-7838b0f4d7fb1ee176e188a5","quote":"opdrachtgever. De opdrachtgever meldt dat het verbeterd herstel is uitgevoerd. Indien nodig wordt"},{"id":"e12","sourceId":"ghent-infrastructure-works-regulation-2021","passageId":"p-71ba7e7ffb082b70e2ef16be","quote":"De definitieve herstelling wordt binnen tien werkdagen na het beëindigen van de werken in de"},{"id":"e13","sourceId":"ghent-infrastructure-works-regulation-2021","passageId":"p-71377f919189b37521664418","quote":"Dit reglement treedt in werking op 1 april 2021, met uitzondering van Hoofdstuk III (Jaartoelating"}],"actor":{"text":"The utility company or client of the works (and, for City-ordered repair, the City's contractor).","evidenceIds":["e1","e7"]},"action":{"text":"Carry out provisional, definitive and improved repairs within the set terms.","evidenceIds":["e1","e8","e6"]},"conditions":[{"text":"Provisional repair is always done by the utility company or client; for trench works of category 1 and 2 and specific works it is filled and compacted with sandy soil up to the top of the foundation.","evidenceIds":["e7","e9","e10"]},{"text":"A City warning about poor repair (with images) also counts as formal notice; the client reports when the improved repair is done.","evidenceIds":["e4","e5","e11"]}],"exceptions":[{"text":"The definitive-repair terms can be extended with thorough reasons (for example weather) and after consultation.","evidenceIds":["e3"]}],"timing":[{"text":"Definitive repair starts immediately and at the latest within five working days after the works in the trench or pit.","evidenceIds":["e1","e2"]},{"text":"Provisional repair at the end of the trench work within 5 working days, unless reasoned and in special circumstances.","evidenceIds":["e8"]},{"text":"Improved repair within ten working days after the City's warning, unless agreed otherwise.","evidenceIds":["e6"]},{"text":"Where the City orders definitive repair at the client's cost, it starts within ten working days after the trench works end.","evidenceIds":["e12"]},{"text":"The regulation is in force from 1 April 2021, except chapter III (art. 69).","evidenceIds":["e13"]}],"quantities":[{"text":"Five working days; ten working days.","evidenceIds":["e2","e8","e6","e12"]}],"limitations":["Source: Ghent regulation on infrastructure and utility works (NINF-reglement), approved by the city council on 25 January 2021, archived PDF of 56 pages. Art. 69 puts it into force on 1 April 2021 except chapter III (annual authorisation), whose date the college of mayor and aldermen sets; that date and any later amendment were not checked, and force on 9 December 2026 was not verified.","The regulation reproduces the VVSG Code for infrastructure and utility works along municipal roads (2016) and adds Ghent interpretative notes and supplementary or derogating provisions; Ghent says these additions bind in Ghent. It governs utility and infrastructure works on Ghent public domain by utility companies and other clients (opdrachtgevers) and their contractors; whether a given contractor's job (for example a private building site using the street) falls under it, rather than the separate Ghent rules on occupying the public road, was not verified.","For Flie: a Ghent work order could carry the date the trench work ended and an office-visible due date for repair; dated photos already supported by work orders could document it.","Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."]}
+```
+
+## lk-34213295-6ece-421d-85d7-f434d2cef4ab
+
+- inputSha256: `34cdf5d9da39632c3cd5d762af448bf1dc20c4d6aa19a7149e0fee703577b7ac`
+- dependencyDigests: `{}`
+- passages: ghent-infrastructure-works-regulation-2021/p-e5ca61fa3cab9ad6b1f28a2b (context), ghent-infrastructure-works-regulation-2021/p-ced83d5701e6d405f71fa621 (cited), ghent-infrastructure-works-regulation-2021/p-bd63dec8d8070e34a4cbde92 (cited), ghent-infrastructure-works-regulation-2021/p-1f15bd5ebbd1be7af7dfe25e (context)
+
+```json
+{"schemaVersion":"1.1.0","id":"lk-34213295-6ece-421d-85d7-f434d2cef4ab","kind":"obligation","title":"Ghent NINF regulation, art. 65, §§ 5-6 (chapter III): unless the college decides otherwise, the annual authorisation is valid from 1 January to 31 December and tacitly renewed; it is not transferable and lapses by law when the holder no longer carries out the works for which it was granted, where applicable on behalf of a utility company or public service","jurisdiction":"BE-VLG","regulatoryIds":["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],"evidence":[{"id":"e1","sourceId":"ghent-infrastructure-works-regulation-2021","passageId":"p-ced83d5701e6d405f71fa621","quote":"§5. Tenzij anders bepaald door het college van burgemeester en schepenen, is de jaartoelating geldig\nvan 1 januari t.e.m. 31 december en wordt deze stilzwijgend verlengd."},{"id":"e2","sourceId":"ghent-infrastructure-works-regulation-2021","passageId":"p-bd63dec8d8070e34a4cbde92","quote":"§6. De jaartoelating is niet overdraagbaar en vervalt van rechtswege wanneer de houder ervan de\nwerken waarvoor de jaartoelating verleend is, desgevallend in opdracht van een nutsmaatschappij of\nopenbare dienst, niet meer uitoefent."}],"actor":{"text":"The holder of an annual authorisation.","evidenceIds":["e1","e2"]},"action":{"text":"Holds an authorisation valid per calendar year and tacitly renewed, which it cannot transfer.","evidenceIds":["e1","e2"]},"exceptions":[{"text":"The college may decide otherwise on validity; the authorisation lapses by law when the holder no longer carries out the works concerned, where applicable for a utility company or public service.","evidenceIds":["e1","e2"]}],"timing":[{"text":"Valid from 1 January to 31 December, tacitly renewed.","evidenceIds":["e1"]}],"limitations":["Source: City of Ghent, 'Reglement over nuts- en infrastructuurwerken in Gent (NINF-reglement)' (council 25 January 2021, published 28 January 2021), 56-page PDF archived with SHA-256 907f63f1…21d2, no version IDs. Art. 69: in force 1 April 2021 except chapter III (annual authorisation, arts. 62-67), which enters into force on a date set by the college of mayor and aldermen; that decision is not in the copy, so whether chapter III applies on any given date is unknown.","Research only, not legal advice. Chapter III concerns network operators, utility companies, public services and their contractors; Flie builds no rule from it, and dates the office types stay the company's own records."]}
+```
+
+## lk-3ec51f95-b0b9-4b3e-ace7-08751bd54d26
+
+- inputSha256: `c1c5856f5f1e5d6157c8ccd64e00dd4476f1fbb8b15a22ad77d383b7a9057a28`
+- dependencyDigests: `{}`
+- passages: ghent-infrastructure-works-regulation-2021/p-447b5c75683b8eba0eaa4672 (cited), ghent-infrastructure-works-regulation-2021/p-71377f919189b37521664418 (cited), ghent-infrastructure-works-regulation-2021/p-23ee74bdfa03b522e12998a0 (context), ghent-infrastructure-works-regulation-2021/p-58061a16b7c2c842845af468 (context)
+
+```json
+{"schemaVersion":"1.1.0","id":"lk-3ec51f95-b0b9-4b3e-ace7-08751bd54d26","kind":"reference","title":"Ghent NINF regulation, art. 69: the regulation enters into force on 1 April 2021 except chapter III (annual authorisation for certain utility and infrastructure works and signalling), whose commencement and any transitional rules the college sets, for example in relation to the expected amendment of the GIPOD decree; permits for utility and infrastructure works granted before 1 April 2021 remain valid unless a new decision is needed; the regulation is evaluated every two years, and art. 68 repeals the regulation on utility works of 24 June 2003","jurisdiction":"BE-VLG","regulatoryIds":["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],"evidence":[{"id":"e1","sourceId":"ghent-infrastructure-works-regulation-2021","passageId":"p-71377f919189b37521664418","quote":"Dit reglement treedt in werking op 1 april 2021, met uitzondering van Hoofdstuk III (Jaartoelating\nvoor bepaalde nuts- en infrastructuurwerken en signalisatie). Het college van burgemeester en\nschepenen bepaalt wanneer dit hoofdstuk in werking treedt en kan hierbij overgangsbepalingen\nvaststellen (bvb. in relatie tot de verwachte wijziging van het decreet van 4 april 2014 houdende de\nuitwisseling van informatie over een inname van het openbaar domein in het Vlaamse Gewest\n(GIPOD-decreet) en de uitbreiding van het digitale GIPOD-systeem)"},{"id":"e2","sourceId":"ghent-infrastructure-works-regulation-2021","passageId":"p-71377f919189b37521664418","quote":"De vergunningen voor nuts- en infrastructuurwerken verleend vóór de inwerkingtreding van dit\nreglement blijven geldig, tenzij het noodzakelijk is om hierover een nieuwe beslissing te nemen. De\nStad Gent streeft in dat geval naar een maximale continuïteit voor eerder vergunde werken die reeds\nin uitvoering of concreet gepland zijn.\nTweejaarlijks wordt de werking van dit reglement geëvalueerd."},{"id":"e3","sourceId":"ghent-infrastructure-works-regulation-2021","passageId":"p-447b5c75683b8eba0eaa4672","quote":"Het reglement op werken aan nutsvoorzieningen op het gemeentelijk openbaar domein,\ngoedgekeurd door de gemeenteraad op 24 juni 2003, wordt opgeheven door de inwerkingtreding"}],"actor":{"text":"The City of Ghent (college of mayor and aldermen) and holders of utility and infrastructure works permits.","evidenceIds":["e1","e2"]},"action":{"text":"The regulation applies from 1 April 2021; the college sets when chapter III enters into force and may set transitional provisions.","evidenceIds":["e1"]},"exceptions":[{"text":"Permits for utility and infrastructure works granted before the entry into force remain valid unless a new decision is necessary, in which case the city aims at maximum continuity for works already in progress or concretely planned.","evidenceIds":["e2"]}],"timing":[{"text":"In force 1 April 2021 except chapter III; evaluated every two years; the 2003 utility-works regulation is repealed on entry into force.","evidenceIds":["e1","e2","e3"]}],"limitations":["Source: City of Ghent, 'Reglement over nuts- en infrastructuurwerken in Gent (NINF-reglement)' (council 25 January 2021, published 28 January 2021), 56-page PDF archived with SHA-256 907f63f1…21d2, no version IDs. Art. 69: in force 1 April 2021 except chapter III (annual authorisation, arts. 62-67), which enters into force on a date set by the college of mayor and aldermen; that decision is not in the copy, so whether chapter III applies on any given date is unknown.","The college decision setting the commencement of chapter III was not found among the archived sources; it must be obtained before relying on any chapter III proposition (arts. 62-67). Follow-up 10 December 2026: still not archived (the city's regulation page lists only the 2021 regulation and the decision database was not reachable); the commencement stays unknown. This is missing information, not a conflict between legal sources, and Flie builds no rule from chapter III, so no open question is recorded.","Research only, not legal advice. Chapter III concerns network operators, utility companies, public services and their contractors; Flie builds no rule from it, and dates the office types stay the company's own records."]}
+```
+
+## lk-4b885440-edcc-40ea-b6d2-f6eb43d7d197
+
+- inputSha256: `c6ab738b7353e3616a93bdf4540386b396c2d2b5a8b08cafc3cca662a3511659`
+- dependencyDigests: `{}`
+- passages: gazette-2025-04-29-codt-r-iv-1-1/p-9501626ff2901a452f2433e6 (context), gazette-2025-04-29-codt-r-iv-1-1/p-d20cb55f6942716c07fc29e0 (cited), gazette-2025-04-29-codt-r-iv-1-1/p-f96512b5e0e375bbdfa7fc53 (context), gazette-2025-04-29-codt-r-iv-1-1/p-7941befad215c45d62493969 (context), gazette-2025-04-29-codt-r-iv-1-1/p-ed16b4f394ed0b58a38753cd (cited), gazette-2025-04-29-codt-r-iv-1-1/p-98ea961f61093908f58bda7f (context), gazette-2025-04-29-codt-r-iv-1-1/p-9bf0feb03a2be12bbf219053 (context), gazette-2025-04-29-codt-r-iv-1-1/p-db7958dccc94889f3bb6142e (cited), gazette-2025-04-29-codt-r-iv-1-1/p-10683a9cccc0438d9f27f8ff (context), gazette-2025-04-29-codt-r-iv-1-1/p-c2298017ea6abf5f29bb7946 (context), gazette-2025-04-29-codt-r-iv-1-1/p-e0ab354a5fdcc528aa76cd8e (cited), gazette-2025-04-29-codt-r-iv-1-1/p-aab43ae710ad9822d18b9a88 (context), walloon-codt-r-iv-1-1-nomenclature-wallex-2025/p-af2e06d7753d513165101bb0 (context), walloon-codt-r-iv-1-1-nomenclature-wallex-2025/p-7239f1abcd0bd6ab4f3e6465 (cited), walloon-codt-r-iv-1-1-nomenclature-wallex-2025/p-8b00f5507d8df4d335200e61 (cited), walloon-codt-r-iv-1-1-nomenclature-wallex-2025/p-3e9e2de9493bbbb6a50c8851 (cited), walloon-codt-r-iv-1-1-nomenclature-wallex-2025/p-98a541db009ed06cb06cfe7a (cited), walloon-codt-r-iv-1-1-nomenclature-wallex-2025/p-96b304cae3af762884f18318 (context)
+
+```json
+{"schemaVersion":"1.1.0","id":"lk-4b885440-edcc-40ea-b6d2-f6eb43d7d197","kind":"amendment","title":"Walloon government decree of 10 April 2025 (Official Gazette 29 April 2025), arts. 1 and 7: art. R.IV.1-1 of the CoDT regulatory part, last amended by the decree of 25 April 2024, is replaced by a new nomenclature of acts, works and installations exempt from planning permit, of limited impact or not requiring an architect; the decree enters into force on 1 May 2025, except headings U1 (farm reception areas), V1 (mobile tourist shelters up to 50 m² in campsites) and V2 (terraces in tourist campsites) of art. 1, which enter into force on 1 July 2025","jurisdiction":"BE-WAL","regulatoryIds":["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],"evidence":[{"id":"e1","sourceId":"gazette-2025-04-29-codt-r-iv-1-1","passageId":"p-d20cb55f6942716c07fc29e0","quote":"Article 1er. L’article R.IV.1-1 du Code du Développement territorial - Partie règlementaire, modifié en dernier lieu"},{"id":"e2","sourceId":"gazette-2025-04-29-codt-r-iv-1-1","passageId":"p-d20cb55f6942716c07fc29e0","quote":"par l’arrêté du Gouvernement wallon du 25 avril 2024, est remplacé par ce qui suit :"},{"id":"e3","sourceId":"gazette-2025-04-29-codt-r-iv-1-1","passageId":"p-ed16b4f394ed0b58a38753cd","quote":"Art. 7. Le présent arrêté entre en vigueur le 1er mai 2025."},{"id":"e4","sourceId":"gazette-2025-04-29-codt-r-iv-1-1","passageId":"p-ed16b4f394ed0b58a38753cd","quote":"Par dérogation à l’alinéa 1er, les rubriques U1, V1 et V2 reprises à l’article 1er entre en vigueur le 1er juillet 2025."},{"id":"e5","sourceId":"gazette-2025-04-29-codt-r-iv-1-1","passageId":"p-db7958dccc94889f3bb6142e","quote":"Artikel 1. Artikel R.IV.1-1 van het Waalse Wetboek van Ruimtelijke Ontwikkeling - Reglementair Deel, laatstelijk"},{"id":"e6","sourceId":"gazette-2025-04-29-codt-r-iv-1-1","passageId":"p-e0ab354a5fdcc528aa76cd8e","quote":"Art. 7. Dit besluit treedt in werking op 1 mei 2025."},{"id":"e7","sourceId":"gazette-2025-04-29-codt-r-iv-1-1","passageId":"p-e0ab354a5fdcc528aa76cd8e","quote":"In afwijking van het eerste lid 1, treden de rubrieken U1, V1 en V2 vermeld in artikel 1 in werking op 1 juli 2025."},{"id":"e8","sourceId":"walloon-codt-r-iv-1-1-nomenclature-wallex-2025","passageId":"p-7239f1abcd0bd6ab4f3e6465","quote":"Utiliser habituellement un terrain pour le"},{"id":"e9","sourceId":"walloon-codt-r-iv-1-1-nomenclature-wallex-2025","passageId":"p-7239f1abcd0bd6ab4f3e6465","quote":"15°, b en vue de réaliser une « aire d’accueil à la"},{"id":"e10","sourceId":"walloon-codt-r-iv-1-1-nomenclature-wallex-2025","passageId":"p-8b00f5507d8df4d335200e61","quote":"V Structure Le placement d’un ou plusieurs abris mobiles au"},{"id":"e11","sourceId":"walloon-codt-r-iv-1-1-nomenclature-wallex-2025","passageId":"p-3e9e2de9493bbbb6a50c8851","quote":"touristique et de a) l’abri mobile a une superficie maximale"},{"id":"e12","sourceId":"walloon-codt-r-iv-1-1-nomenclature-wallex-2025","passageId":"p-3e9e2de9493bbbb6a50c8851","quote":"loisirs de 50,00 m2 ;"},{"id":"e13","sourceId":"walloon-codt-r-iv-1-1-nomenclature-wallex-2025","passageId":"p-98a541db009ed06cb06cfe7a","quote":"La construction d’une terrasse avec ou sans"},{"id":"e14","sourceId":"walloon-codt-r-iv-1-1-nomenclature-wallex-2025","passageId":"p-98a541db009ed06cb06cfe7a","quote":"Code wallon du Tourisme dans un camping"}],"actor":{"text":"The Walloon government, amending the CoDT regulatory part.","evidenceIds":["e1","e5"]},"action":{"text":"Art. R.IV.1-1, as last amended by the decree of 25 April 2024, is replaced in full by the new text.","evidenceIds":["e1","e2","e5"]},"conditions":[{"text":"In the Wallex consolidation of the table, heading U1 is habitually using land to place mobile installations for a farm reception area ('aire d'accueil à la ferme') under the Walloon Tourism Code, including the utility connections needed to service the land; V1 is placing one or more mobile shelters of at most 50 m² in a tourist campsite, farm campsite or authorised caravan site; V2 is building a terrace in a tourist campsite. In the rendered table all three are marked as exempt from a planning permit and not requiring an architect.","evidenceIds":["e8","e9","e10","e11","e12","e13","e14"]}],"timing":[{"text":"In force on 1 May 2025.","evidenceIds":["e3","e6"]},{"text":"Headings U1, V1 and V2 of the new nomenclature enter into force on 1 July 2025.","evidenceIds":["e4","e7"]}],"limitations":["Source: Official Gazette of 29 April 2025 (whole issue, archived PDF), Walloon government decree of 10 April 2025 replacing art. R.IV.1-1 of the CoDT regulatory part (French text from p. 45480, Dutch translation from p. 45520). The French nomenclature table does not extract as text from this Gazette copy; since the follow-up of 10 December 2026 its rows are read from the Wallex consolidation `walloon-codt-r-iv-1-1-nomenclature-wallex-2025` (table v.41.2, 'version applicable à partir du 1er mai 2025', to which Wallex's consolidation in force from 1 October 2026 links), not from the authentic Gazette table, which was not compared row by row. Later amendments of art. R.IV.1-1 and force on 9 December 2026 were not verified; the German-speaking Community has its own text, not covered.","Follow-up 2026-12-10: what headings U1, V1 and V2 cover is now read from the Wallex consolidation (p-7239f1abcd0bd6ab4f3e6465, p-8b00f5507d8df4d335200e61, p-3e9e2de9493bbbb6a50c8851, p-98a541db009ed06cb06cfe7a). The column marks (exempt, limited impact, no architect) do not survive text extraction; that the three rows are marked exempt and without an architect is a reading of the rendered table, not a quotation. None of the three concerns ordinary building work. Transitional rules for pending applications, if any, were not found in the passages read.","The same Gazette issue carries unrelated notices (fisheries, Lotto rules, nuclear control, personnel, Constitutional Court, company meetings and justice-of-the-peace protection orders with personal data); nothing from them is quoted here.","For Flie: a dated reference for any company-entered note on Walloon permit exemptions; works before 1 May 2025 fall under the earlier text.","Related: lk-e03f1d26-d2d1-4660-a107-abad6710afed (architect exemptions in arts. R.IV.1-1 and R.IV.1-2), which already cites art. 7 for its timing.","Related: lk-b0d7f514-2981-41c8-9832-94dcf045b6e5 (envelope, insulation and window rows A1, A3 and A7) and lk-afb46ee3-71e4-40b6-9b6e-0869e92fae06 (road and network rows W1 to W4), new in the follow-up of 10 December 2026.","Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."]}
+```
+
+## lk-69d24110-3a8a-4f25-8c18-b708ba9bc1dd
+
+- inputSha256: `6de1f3df3bf5bf75ad7a2956d7f18e09e8b45ef6f510dc4bd37f18ef2e725e7d`
+- dependencyDigests: `{}`
+- passages: gazette-2025-04-29-codt-r-iv-1-1/p-9501626ff2901a452f2433e6 (context), gazette-2025-04-29-codt-r-iv-1-1/p-d20cb55f6942716c07fc29e0 (cited), gazette-2025-04-29-codt-r-iv-1-1/p-f96512b5e0e375bbdfa7fc53 (context), gazette-2025-04-29-codt-r-iv-1-1/p-9bf0feb03a2be12bbf219053 (context), gazette-2025-04-29-codt-r-iv-1-1/p-db7958dccc94889f3bb6142e (cited), gazette-2025-04-29-codt-r-iv-1-1/p-10683a9cccc0438d9f27f8ff (context), gazette-2025-04-29-codt-r-iv-1-1/p-7941befad215c45d62493969 (context), gazette-2025-04-29-codt-r-iv-1-1/p-ed16b4f394ed0b58a38753cd (cited), gazette-2025-04-29-codt-r-iv-1-1/p-98ea961f61093908f58bda7f (context), walloon-heritage-code-2023-fr/p-6d2c4dcdfd73552a058a82da (cited), walloon-heritage-code-2023-fr/p-4b6b44f45e9f95c8cd772bd2 (cited), walloon-heritage-code-2023-fr/p-b36f894d2360e60e468cb182 (context), walloon-heritage-code-2023-fr/p-2a5423cc298209bd50facd61 (context), walloon-heritage-code-2023-fr/p-e26f243b07cf1a675e76d037 (cited), walloon-heritage-code-2023-fr/p-1984526b3ca533f0e1cae189 (context), walloon-heritage-code-2023-fr/p-e82ff38302e8c308ff9bb8e7 (context), walloon-heritage-code-2023-fr/p-5a1bf7c8658ff5770846537b (cited), walloon-heritage-code-2023-fr/p-5cfda94e04799584dd96a1c9 (context), walloon-heritage-code-2023-fr/p-f3ef6e10fe9aaf16d81c5c8d (context), walloon-heritage-code-2023-fr/p-7e1a4a6c302bf746e5f5ae69 (context), walloon-heritage-code-2023-fr/p-859c071852fe12b30b7d4b2c (cited), walloon-heritage-code-2023-fr/p-a2bac79230cb9c1cd1e51f8c (context)
+
+```json
+{"schemaVersion":"1.1.0","id":"lk-69d24110-3a8a-4f25-8c18-b708ba9bc1dd","kind":"exception","title":"Walloon CoDT art. R.IV.1-1 (as replaced by the Walloon government decree of 10 April 2025, in force 1 May 2025): whatever the nomenclature says, acts and works are not exempt from the planning permit when they change the envelope of, extend, destroy or demolish a building, construction or installation, or (re)build a veranda or annex volume, in a protection zone under art. D.3, 45°, of the Walloon Heritage Code or on a property marked (pastillé) in the regional heritage inventory, or when they change, destroy, demolish or move small popular heritage that receives or received regional financial support; a protection zone is the perimeter set around a classified property (Heritage Code arts. D.3, 45°, and D.16), a marked property is an inventory entry the heritage service has marked for particular value, listed in the Official Gazette (art. D.32), and small popular heritage covers the government-recognised categories (arts. D.3, 33°, and D.85)","jurisdiction":"BE-WAL","regulatoryIds":["REG-21d350fa-36ce-433c-9ee8-9e67afa27362","REG-7fa5f48d-be81-400a-8c53-247abdcbb326"],"evidence":[{"id":"e1","sourceId":"gazette-2025-04-29-codt-r-iv-1-1","passageId":"p-d20cb55f6942716c07fc29e0","quote":"Ne sont pas exonérés du permis d’urbanisme les actes et travaux qui visent la :"},{"id":"e2","sourceId":"gazette-2025-04-29-codt-r-iv-1-1","passageId":"p-d20cb55f6942716c07fc29e0","quote":"1° modification de l’enveloppe d’un bâtiment, d’une construction ou d’une installation, son agrandissement, sa"},{"id":"e3","sourceId":"gazette-2025-04-29-codt-r-iv-1-1","passageId":"p-d20cb55f6942716c07fc29e0","quote":"qui se situent dans une zone de protection au sens de l’article D.3, 45°, du Code wallon du Patrimoine ;"},{"id":"e4","sourceId":"gazette-2025-04-29-codt-r-iv-1-1","passageId":"p-d20cb55f6942716c07fc29e0","quote":"bien repris pastillé à l’inventaire régional du patrimoine ;"},{"id":"e5","sourceId":"gazette-2025-04-29-codt-r-iv-1-1","passageId":"p-d20cb55f6942716c07fc29e0","quote":"3° modification, la destruction, la démolition ou le déplacement d’un bien immobilier qui relève du petit"},{"id":"e6","sourceId":"gazette-2025-04-29-codt-r-iv-1-1","passageId":"p-d20cb55f6942716c07fc29e0","quote":"patrimoine populaire et qui bénéficie ou qui a bénéficié de l’intervention financière de la Région."},{"id":"e7","sourceId":"gazette-2025-04-29-codt-r-iv-1-1","passageId":"p-db7958dccc94889f3bb6142e","quote":"Van een stedenbouwkundige vergunning worden niet vrijgesteld, de handelingen en werken die betrekking"},{"id":"e8","sourceId":"gazette-2025-04-29-codt-r-iv-1-1","passageId":"p-db7958dccc94889f3bb6142e","quote":"beschermingszone in de zin van artikel D.3, 45°, van het Waalse Ergoedwetboek;"},{"id":"e9","sourceId":"gazette-2025-04-29-codt-r-iv-1-1","passageId":"p-db7958dccc94889f3bb6142e","quote":"met stippen in de gewestelijke inventaris van het erfgoed;"},{"id":"e10","sourceId":"gazette-2025-04-29-codt-r-iv-1-1","passageId":"p-ed16b4f394ed0b58a38753cd","quote":"Art. 7. Le présent arrêté entre en vigueur le 1er mai 2025."},{"id":"e11","sourceId":"walloon-heritage-code-2023-fr","passageId":"p-4b6b44f45e9f95c8cd772bd2","quote":"45� la zone de protection : la zone �tablie autour d'un bien class� et d�limit�e par un p�rim�tre fix� en fonction des exigences de la conservation int�gr�e de ce bien;"},{"id":"e12","sourceId":"walloon-heritage-code-2023-fr","passageId":"p-e26f243b07cf1a675e76d037","quote":"Art. D.16. � 1er. L'arr�t� de classement d'un bien peut �tablir une zone de protection autour du bien concern�."},{"id":"e13","sourceId":"walloon-heritage-code-2023-fr","passageId":"p-5a1bf7c8658ff5770846537b","quote":"Le service d�sign� par le Gouvernement peut pastiller un bien inscrit � l'inventaire r�gional du patrimoine."},{"id":"e14","sourceId":"walloon-heritage-code-2023-fr","passageId":"p-5a1bf7c8658ff5770846537b","quote":"La pastille vise tout bien inscrit dot� d'une valeur patrimoniale particuli�re"},{"id":"e15","sourceId":"walloon-heritage-code-2023-fr","passageId":"p-5a1bf7c8658ff5770846537b","quote":"La liste des biens inscrits � l'inventaire r�gional patrimonial pastill�s et ses mises � jour sont publi�es au Moniteur belge et sur le site internet du service d�sign� par le Gouvernement."},{"id":"e16","sourceId":"walloon-heritage-code-2023-fr","passageId":"p-6d2c4dcdfd73552a058a82da","quote":"33� le petit patrimoine populaire wallon : l'ensemble des petits �l�ments du patrimoine, class�s ou non class�s, qui rel�vent des cat�gories reconnues par le Gouvernement"},{"id":"e17","sourceId":"walloon-heritage-code-2023-fr","passageId":"p-859c071852fe12b30b7d4b2c","quote":"Art. D.85. Le Gouvernement �tablit ou met � jour la liste des cat�gories de biens qui rel�vent du petit patrimoine populaire wallon."}],"actor":{"text":"Whoever carries out acts and works that the nomenclature of art. R.IV.1-1 would otherwise exempt from a planning permit (the owner or applicant, and the contractor carrying them out).","evidenceIds":["e1","e7"]},"action":{"text":"The listed acts and works are not exempt from the planning permit, so the nomenclature's exemption cannot be relied on for them.","evidenceIds":["e1","e7"]},"conditions":[{"text":"Changing the envelope of a building, construction or installation, extending, destroying or demolishing it, or building or rebuilding a veranda or annex volume, located in a protection zone within the meaning of art. D.3, 45°, of the Walloon Heritage Code.","evidenceIds":["e2","e3","e8"]},{"text":"The same acts on a property marked (pastillé) in the regional heritage inventory.","evidenceIds":["e4","e9"]},{"text":"Changing, destroying, demolishing or moving an immovable good of small popular heritage that benefits or has benefited from the Region's financial support.","evidenceIds":["e5","e6"]},{"text":"Walloon Heritage Code, definitions behind the conditions: a protection zone (art. D.3, 45°) is the zone set around a classified property, bounded by a perimeter fixed for its integrated conservation, and is set by the classification decree or later by the government (art. D.16); a marked (pastillé) property is a property in the regional heritage inventory that the designated service has marked for its particular heritage value, and the list of marked properties is published in the Official Gazette and on the service's website (art. D.32, §§ 2-3); small popular Walloon heritage is the small heritage elements, classified or not, in categories the government recognises (arts. D.3, 33°, and D.85).","evidenceIds":["e11","e12","e13","e14","e15","e16","e17"]}],"timing":[{"text":"The decree entered into force on 1 May 2025 (art. 7).","evidenceIds":["e10"]}],"limitations":["Source: Official Gazette of 29 April 2025 (whole issue, archived PDF), Walloon government decree of 10 April 2025 replacing art. R.IV.1-1 of the CoDT regulatory part (French text from p. 45480, Dutch translation from p. 45520). The French nomenclature table does not extract as text from this Gazette copy; since the follow-up of 10 December 2026 its rows are read from the Wallex consolidation `walloon-codt-r-iv-1-1-nomenclature-wallex-2025` (table v.41.2, 'version applicable à partir du 1er mai 2025', to which Wallex's consolidation in force from 1 October 2026 links), not from the authentic Gazette table, which was not compared row by row. Later amendments of art. R.IV.1-1 and force on 9 December 2026 were not verified; the German-speaking Community has its own text, not covered.","Follow-up 2026-12-10: the Heritage Code definitions are now read in `walloon-heritage-code-2023-fr` (Justel consolidation updated to 3 July 2026; the code is in force from 1 June 2024; the extraction shows accented letters as replacement characters, quoted as extracted). In that consolidation the inventory article is numbered D.32, although its chapter heading in the index navigation reads D.20-D.31. The government's list of small-popular-heritage categories and the published lists of protection zones and marked properties were not read; whether a given site lies in such a zone or is marked needs those official lists or the municipality.","The same Gazette issue carries unrelated notices (fisheries, Lotto rules, nuclear control, personnel, Constitutional Court, company meetings and justice-of-the-peace protection orders with personal data); nothing from them is quoted here.","For Flie: a Walloon site record could hold the company's own note that the site is in a heritage protection zone or on a marked inventory property, so that office staff check the permit position; Flie does not decide whether a permit is required and builds no block on this.","Related: lk-e03f1d26-d2d1-4660-a107-abad6710afed (architect exemptions in arts. R.IV.1-1 and R.IV.1-2), which already cites art. 7 for its timing.","Related: lk-b0d7f514-2981-41c8-9832-94dcf045b6e5 (envelope rows A1, A3 and A7) and lk-afb46ee3-71e4-40b6-9b6e-0869e92fae06 (road and network rows W1 to W4), whose exemptions this non-exemption overrides where it applies.","Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."]}
+```
+
+## lk-ba7662c5-2014-4395-a804-0ddf4d32cd33
+
+- inputSha256: `ebc670e945c801bdf1266b5106cc7a111552e0e2eae518f09e572f86a670c8a3`
+- dependencyDigests: `{}`
+- passages: gazette-2025-04-29-codt-r-iv-1-1/p-9501626ff2901a452f2433e6 (context), gazette-2025-04-29-codt-r-iv-1-1/p-d20cb55f6942716c07fc29e0 (cited), gazette-2025-04-29-codt-r-iv-1-1/p-f96512b5e0e375bbdfa7fc53 (cited), gazette-2025-04-29-codt-r-iv-1-1/p-bb75009463a6ed7e01954542 (context), gazette-2025-04-29-codt-r-iv-1-1/p-db7958dccc94889f3bb6142e (context), gazette-2025-04-29-codt-r-iv-1-1/p-10683a9cccc0438d9f27f8ff (cited), gazette-2025-04-29-codt-r-iv-1-1/p-6f266f555cdf152b9d260ab3 (context), gazette-2025-04-29-codt-r-iv-1-1/p-7941befad215c45d62493969 (context), gazette-2025-04-29-codt-r-iv-1-1/p-ed16b4f394ed0b58a38753cd (cited), gazette-2025-04-29-codt-r-iv-1-1/p-98ea961f61093908f58bda7f (context)
+
+```json
+{"schemaVersion":"1.1.0","id":"lk-ba7662c5-2014-4395-a804-0ddf4d32cd33","kind":"reference","title":"Walloon CoDT art. R.IV.1-1 (as replaced by the decree of 10 April 2025, in force 1 May 2025): classing acts and works as of limited impact does not set aside, as the decretal part of the Code provides, the delegated official's prior binding opinion of art. D.IV.17, his prior compulsory opinion of art. D.IV.16, first paragraph, 2° (where the application involves a deviation) and 3° (where it involves deviations from the land-use map or the regional planning guide), or his optional prior opinion when the municipal college asks for it","jurisdiction":"BE-WAL","regulatoryIds":["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],"evidence":[{"id":"e1","sourceId":"gazette-2025-04-29-codt-r-iv-1-1","passageId":"p-d20cb55f6942716c07fc29e0","quote":"Conformément à la partie décrétale du Code, les actes et travaux d’impact limité ne préjudicient pas :"},{"id":"e2","sourceId":"gazette-2025-04-29-codt-r-iv-1-1","passageId":"p-d20cb55f6942716c07fc29e0","quote":"1° de l’avis préalable conforme du fonctionnaire délégué visé à l’article D.IV.17 ;"},{"id":"e3","sourceId":"gazette-2025-04-29-codt-r-iv-1-1","passageId":"p-f96512b5e0e375bbdfa7fc53","quote":"a) à l’article D.IV.16, alinéa 1er, 2°, si la demande implique un écart ;"},{"id":"e4","sourceId":"gazette-2025-04-29-codt-r-iv-1-1","passageId":"p-f96512b5e0e375bbdfa7fc53","quote":"b) à l’article D.IV.16, alinéa 1er, 3° si la demande implique un ou plusieurs écarts par rapport à la carte d’affectation"},{"id":"e5","sourceId":"gazette-2025-04-29-codt-r-iv-1-1","passageId":"p-f96512b5e0e375bbdfa7fc53","quote":"3° de l’avis préalable facultatif du fonctionnaire délégué s’il est sollicité par le collège communal."},{"id":"e6","sourceId":"gazette-2025-04-29-codt-r-iv-1-1","passageId":"p-10683a9cccc0438d9f27f8ff","quote":"Overeenkomstig het decreetgevend deel van het Wetboek doen de handelingen en werken met een beperkte"},{"id":"e7","sourceId":"gazette-2025-04-29-codt-r-iv-1-1","passageId":"p-10683a9cccc0438d9f27f8ff","quote":"1° het voorafgaand eensluidend advies van de gemachtigd ambtenaar bedoeld in artikel D.IV.17 ;"},{"id":"e8","sourceId":"gazette-2025-04-29-codt-r-iv-1-1","passageId":"p-ed16b4f394ed0b58a38753cd","quote":"Art. 7. Le présent arrêté entre en vigueur le 1er mai 2025."}],"actor":{"text":"The municipal college deciding a permit application for acts and works of limited impact, and the delegated official (fonctionnaire délégué) giving opinions.","evidenceIds":["e1","e5","e6"]},"action":{"text":"For limited-impact acts and works, the delegated official's prior opinions required by the decretal part of the Code still apply.","evidenceIds":["e1","e6"]},"conditions":[{"text":"The prior binding opinion of art. D.IV.17.","evidenceIds":["e2","e7"]},{"text":"The prior compulsory opinion of art. D.IV.16, first paragraph, 2°, if the application involves a deviation, and 3°, if it involves one or more deviations from the land-use map or the regional planning guide.","evidenceIds":["e3","e4"]},{"text":"The optional prior opinion of the delegated official if the municipal college asks for it.","evidenceIds":["e5"]}],"timing":[{"text":"The decree entered into force on 1 May 2025 (art. 7).","evidenceIds":["e8"]}],"limitations":["Source: Official Gazette of 29 April 2025 (whole issue, archived PDF), Walloon government decree of 10 April 2025 replacing art. R.IV.1-1 of the CoDT regulatory part (French text from p. 45480, Dutch translation from p. 45520). The French nomenclature table does not extract as text from this Gazette copy; since the follow-up of 10 December 2026 its rows are read from the Wallex consolidation `walloon-codt-r-iv-1-1-nomenclature-wallex-2025` (table v.41.2, 'version applicable à partir du 1er mai 2025', to which Wallex's consolidation in force from 1 October 2026 links), not from the authentic Gazette table, which was not compared row by row. Later amendments of art. R.IV.1-1 and force on 9 December 2026 were not verified; the German-speaking Community has its own text, not covered.","Arts. D.IV.16, D.IV.17 and D.IV.48 of the decretal part were not read here; which procedure a limited-impact application follows and its time limits are not stated.","The same Gazette issue carries unrelated notices (fisheries, Lotto rules, nuclear control, personnel, Constitutional Court, company meetings and justice-of-the-peace protection orders with personal data); nothing from them is quoted here.","For Flie: documentation only; a project record may hold the permit procedure and opinions the company or its architect reports, without any rule built on this proposition.","The Dutch translation in the same Gazette words point 2° as a prior 'eensluidend' (binding) opinion, where the French text has 'avis préalable obligatoire' (compulsory opinion); the claims follow the French text, in which the decree was adopted. The Dutch version is quoted only for the introductory sentence and point 1°.","Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."]}
+```
+
+## lk-dec778f0-b293-434c-b543-173c452ff437
+
+- inputSha256: `ea558585360c4ebb96eb1ff20f7993152ffacf589604a8988a440b613db3350b`
+- dependencyDigests: `{}`
+- passages: gazette-2025-04-29-codt-r-iv-1-1/p-d20cb55f6942716c07fc29e0 (context), gazette-2025-04-29-codt-r-iv-1-1/p-f96512b5e0e375bbdfa7fc53 (cited), gazette-2025-04-29-codt-r-iv-1-1/p-bb75009463a6ed7e01954542 (cited), gazette-2025-04-29-codt-r-iv-1-1/p-9b0a102d692cf54184863bc5 (cited), gazette-2025-04-29-codt-r-iv-1-1/p-ff2c376e8a080c62277ca7c2 (context), gazette-2025-04-29-codt-r-iv-1-1/p-db7958dccc94889f3bb6142e (context), gazette-2025-04-29-codt-r-iv-1-1/p-10683a9cccc0438d9f27f8ff (cited), gazette-2025-04-29-codt-r-iv-1-1/p-6f266f555cdf152b9d260ab3 (cited), gazette-2025-04-29-codt-r-iv-1-1/p-cf6727183531cdc8b38a0a8d (context), gazette-2025-04-29-codt-r-iv-1-1/p-7941befad215c45d62493969 (context), gazette-2025-04-29-codt-r-iv-1-1/p-ed16b4f394ed0b58a38753cd (cited), gazette-2025-04-29-codt-r-iv-1-1/p-98ea961f61093908f58bda7f (context)
+
+```json
+{"schemaVersion":"1.1.0","id":"lk-dec778f0-b293-434c-b543-173c452ff437","kind":"definition","title":"Walloon CoDT art. R.IV.1-1 (as replaced by the decree of 10 April 2025, in force 1 May 2025), definitions for the nomenclature: footprint (emprise au sol) is the vertical projection on the ground measured from the outside of the walls, excluding traditional projections such as oriels, uncovered cantilevered balconies and roof overhangs; envelope is all walls of the protected volume, thermally protected from outside air or water, the ground and adjacent spaces; an annex volume is an isolated construction on the same property forming a functional unit with the main building; a secondary volume is a volume adjoining the main building, other than a veranda, forming a functional unit with it; the zone of acts and works is the perimeter in which the works are carried out","jurisdiction":"BE-WAL","regulatoryIds":["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],"evidence":[{"id":"e1","sourceId":"gazette-2025-04-29-codt-r-iv-1-1","passageId":"p-f96512b5e0e375bbdfa7fc53","quote":"2° emprise au sol : la surface qui correspond à la projection verticale au sol, calculée à partir de l’extérieur des murs,"},{"id":"e2","sourceId":"gazette-2025-04-29-codt-r-iv-1-1","passageId":"p-f96512b5e0e375bbdfa7fc53","quote":"de l’installation ou de la construction, exception faite des saillies traditionnelles ou des éléments architecturaux tels des"},{"id":"e3","sourceId":"gazette-2025-04-29-codt-r-iv-1-1","passageId":"p-f96512b5e0e375bbdfa7fc53","quote":"oriels, des balcons en porte-à-faux non couverts, des débordements de toiture ;"},{"id":"e4","sourceId":"gazette-2025-04-29-codt-r-iv-1-1","passageId":"p-f96512b5e0e375bbdfa7fc53","quote":"3° enveloppe : l’ensemble des parois du volume protégé qui est constitué de tous les espaces d’un bâtiment qui est"},{"id":"e5","sourceId":"gazette-2025-04-29-codt-r-iv-1-1","passageId":"p-bb75009463a6ed7e01954542","quote":"protégé, du point de vue thermique, de l’environnement extérieur (air ou eau), du sol et de tous les espaces adjacents ;"},{"id":"e6","sourceId":"gazette-2025-04-29-codt-r-iv-1-1","passageId":"p-9b0a102d692cf54184863bc5","quote":"12° volume annexe : une construction d’un volume isolé, situé sur la même propriété que le bâtiment principal et"},{"id":"e7","sourceId":"gazette-2025-04-29-codt-r-iv-1-1","passageId":"p-9b0a102d692cf54184863bc5","quote":"13° volume secondaire : un volume contigu au bâtiment principal, autre qu’une véranda et qui forme une unité"},{"id":"e8","sourceId":"gazette-2025-04-29-codt-r-iv-1-1","passageId":"p-9b0a102d692cf54184863bc5","quote":"fonctionnelle avec celui-ci ; le volume secondaire peut être raccordé au volume principal par un élément avec toiture."},{"id":"e9","sourceId":"gazette-2025-04-29-codt-r-iv-1-1","passageId":"p-9b0a102d692cf54184863bc5","quote":"15° zone d’actes et travaux : le périmètre géographique au sein duquel sont exécutés les actes et travaux ou"},{"id":"e10","sourceId":"gazette-2025-04-29-codt-r-iv-1-1","passageId":"p-10683a9cccc0438d9f27f8ff","quote":"2° grondinneming : het oppervlak dat overeenkomt met de verticale projectie op de grond, berekend van de"},{"id":"e11","sourceId":"gazette-2025-04-29-codt-r-iv-1-1","passageId":"p-6f266f555cdf152b9d260ab3","quote":"3° bouwschil : geheel van muren van het beschermde volume, gevormd door alle ruimten van een gebouw dat"},{"id":"e12","sourceId":"gazette-2025-04-29-codt-r-iv-1-1","passageId":"p-ed16b4f394ed0b58a38753cd","quote":"Art. 7. Le présent arrêté entre en vigueur le 1er mai 2025."}],"actor":{"text":"Anyone applying the nomenclature of art. R.IV.1-1 (applicants, architects, contractors and authorities).","evidenceIds":["e9"]},"action":{"text":"Read the nomenclature's terms with these definitions.","evidenceIds":["e1","e4","e6","e7","e9"]},"conditions":[{"text":"Footprint: the surface of the vertical projection on the ground, calculated from the outside of the walls of the installation or construction, except traditional projections or architectural elements such as oriels, uncovered cantilevered balconies and roof overhangs.","evidenceIds":["e1","e2","e3","e10"]},{"text":"Envelope: all walls of the protected volume, made up of all spaces of a building that are thermally protected from the outside environment (air or water), the ground and all adjacent spaces.","evidenceIds":["e4","e5","e11"]},{"text":"Annex volume: an isolated volume on the same property as the main building, forming a functional unit with it.","evidenceIds":["e6"]},{"text":"Secondary volume: a volume adjoining the main building, other than a veranda, forming a functional unit with it; it may be connected to the main volume by a roofed element.","evidenceIds":["e7","e8"]},{"text":"Zone of acts and works: the geographic perimeter in which the acts and works are carried out or the installations placed.","evidenceIds":["e9"]}],"timing":[{"text":"The decree entered into force on 1 May 2025 (art. 7).","evidenceIds":["e12"]}],"limitations":["Source: Official Gazette of 29 April 2025 (whole issue, archived PDF), Walloon government decree of 10 April 2025 replacing art. R.IV.1-1 of the CoDT regulatory part (French text from p. 45480, Dutch translation from p. 45520). The French nomenclature table does not extract as text from this Gazette copy; since the follow-up of 10 December 2026 its rows are read from the Wallex consolidation `walloon-codt-r-iv-1-1-nomenclature-wallex-2025` (table v.41.2, 'version applicable à partir du 1er mai 2025', to which Wallex's consolidation in force from 1 October 2026 links), not from the authentic Gazette table, which was not compared row by row. Later amendments of art. R.IV.1-1 and force on 9 December 2026 were not verified; the German-speaking Community has its own text, not covered.","The list also defines technical cabinet, yard and garden space, technical installation of point Y, pergola, property, beehive and apiary, technical site, functional unit, limited-range wireless access point, high flood-risk zone and active mobility device; only the building-related ones are stated here (see the separate proposition for the flood-risk zone and technical cabinets).","The same Gazette issue carries unrelated notices (fisheries, Lotto rules, nuclear control, personnel, Constitutional Court, company meetings and justice-of-the-peace protection orders with personal data); nothing from them is quoted here.","For Flie: these definitions could label office-entered site data (for example an annex or veranda job) but Flie computes no footprint or exemption.","Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."]}
+```
+
+## Passages
+
+Each passage once. Evidence source hashes and empty fields are left out of the records above; `legal-review.py check` verifies the hashes.
+
+### ghent-infrastructure-works-regulation-2021 p-4ea9edbadbadbd84d0be1c26 (context by lk-056a8daf-6cd5-4dc5-b60a-a842a50c7d4e)
+
+```text
+Artikel 4. Naleving van de code
+Aanvullende bepaling Stad Gent
+De Stad Gent behoudt zich het recht voor om op basis van haar bevoegdheden als lokaal bestuur en in het kader
+van het Gentse minderhinder-beleid alle nuttige maatregelen nemen om de naleving van het NINF-reglement
+te verzekeren. Zo kan naast de maatregelen en sancties die de Code voorziet bvb. ook beslist worden om, na
+herhaalde vaststelling van inbreuken, geen vergunning te verlenen tot er voldoende garanties zijn dat werken
+effectief volgens de reglementering uitgevoerd zullen worden.
+Partijen streven er naar om geschillen over de correcte naleving van deze code zoveel als mogelijk in
+der minne op te lossen, maar erkennen ook de noodzaak aan toezicht op de code en sanctionering
+bij niet naleving van de code.
+Deze code beschrijft proportionele procedures voor de handhaving en proportionele sancties bij de
+bepalingen waarvoor een handhavingsmogelijkheid noodzakelijk is. (art. 5.2, 5.4, 18.1, 20, 21, 22,
+26.4, 30, 34.3, 37, 39.2, 41, 48).
+Geschillen over de naleving van deze code behoren tot de bevoegdheid van de rechtbank territoriaal
+bevoegd voor de betrokken gemeente.
+```
+
+### ghent-infrastructure-works-regulation-2021 p-af2f6ba40463dfd35af265d6 (cited by lk-056a8daf-6cd5-4dc5-b60a-a842a50c7d4e)
+
+```text
+Artikel 5. Sperperiode
+De sperperiode is de periode na uitvoering van werken van categorie 1 waarin niemand nieuwe
+werken mag uitvoeren.
+5.1. Duur van de sperperiode
+De sperperiode start (ook bij een gefaseerd werk) na voorlopige oplevering (inclusief alle
+overkoppelingen en inclusief alle hiermee verband houdende werken) van dit werk of na PV van
+ingebruikname van dit werk (het vroegste van beide). Als een sperperiode geldt, start ze automatisch.
+De sperperiode geldt 2 jaar na een (synergie)werk aan nutsinfrastructuur waarbij slechts een deel
+van de bovenbouw wordt opengebroken in functie van het werk aan de nutsinfrastructuur en waarbij
+de bovenbouw enkel wordt hersteld in oorspronkelijke toestand (niet opgewaardeerd).
+De sperperiode geldt 5 jaar na het werk:
+a. bij een (her)inrichtingswerk van het openbaar domein.
+Dit kan ook gaan over de (her)inrichting van een deel van het openbaar domein (bijvoorbeeld
+nieuw voetpad) of van domein dat zal toegevoegd worden aan het openbaar domein
+b. bij het opwaarderen van de bovenbouw boven een (synergie)werk aan nutsinfrastructuur (niet
+louter hersteld in oorspronkelijke toestand) omdat de domeinbeheerder beslist mee te gaan in
+coördinatie met werken van het nutsbedrijf (bijvoorbeeld opwaardering van een voetpad boven
+een synergiewerk van nutsleidingen in dat voetpad).
+Voorwaarde is dat de synergie-aanvraag opnieuw gelanceerd werd (art. 13.3).
+5.2. Kenbaar maken van de sperperiode
+```
+
+### ghent-infrastructure-works-regulation-2021 p-1674e4b145961627904ea04d (context by lk-056a8daf-6cd5-4dc5-b60a-a842a50c7d4e)
+
+```text
+1. Zolang sperperiodes niet kunnen ingegeven worden in GIPOD:
+Reglement over infrastructuur- en nutswerken in Gent - pag 7 van 56
+De Stad Gent houdt een digitale lijst bij van de sperperiodes van alle werken (eigen werken en werken
+van andere opdrachtgevers). Deze lijsten bevatten minimaal de straten en huisnummers waar de
+sperperiode geldt en het begin en het einde van de sperperiode.
+De Stad Gent maakt deze lijst jaarlijks digitaal over aan de opdrachtgevers (zodra dit kan gebeurt dit
+in GIPOD). De Stad Gent kan deze lijst ook tijdens het jaar actualiseren en een geactualiseerde lijst
+doorsturen. De opdrachtgevers geven de volledige lijsten door aan hun uitvoerders.
+2. Zodra sperperiodes kunnen ingegeven worden in GIPOD:
+Elke opdrachtgever duidt voor de eigen werken het begin en het einde van sperperiode aan in GIPOD,
+zodra het werk voorlopig is opgeleverd. Als dit niet correct gebeurt en na ingebrekestelling, dan kan
+de Stad Gent dit ambtshalve ingeven en de kosten (incl. administratieve en personeelskosten)
+doorrekenen. Zodra mogelijk worden sperperiodes in GIPOD automatisch gekoppeld aan een werk
+bij ingave van de voorlopige oplevering van een werk (in tussentijd te koppelen aan de ingave van
+het einde van een werk).
+Zodra de nutsbedrijven en leidingenbeheerders klaar zijn om geplande werken categorie 3 vooraf in
+te geven in GIPOD en zodra GIPOD klaar is om dit proces (informatie van geplande werken categorie
+3 vergelijken met informatie van sperperiodes) uit te voeren, vermelden zij aan de Stad Gent bij de
+melding van het werk categorie 3 (art. 24, laatste alinea) dat het werk in een sperperiode valt.
+5.3. Uitzonderingen op de sperperiode
+```
+
+### ghent-infrastructure-works-regulation-2021 p-7c1a42bba8555b215941cff1 (cited by lk-056a8daf-6cd5-4dc5-b60a-a842a50c7d4e)
+
+```text
+Aanvullende bepaling Stad Gent
+Naast de uitzonderingen vermeld in de Code kan het college van burgemeester en schepenen van de Stad Gent
+hoogst uitzonderlijk ook een afwijking op de sperperiode toestaan als de noodzaak hiertoe in relatie tot het
+openbaar nut of algemeen belang afdoende gemotiveerd is.
+Als een opdrachtgever een beroep doet of wil doen op een van onderstaande uitzonderingen, dan
+moet hij dit werk melden of aanvragen bij de Stad Gent (art. 17-18).
+1. Op het verbod om tijdens de sperperiode een werk uit te voeren, gelden volgende uitzonderingen
+:
+a) Dringende werken (art. 50.5);
+b) Klantaansluitingen voor individuele woningen;
+Zodra de nutsbedrijven klaar zijn om geplande werken categorie 3 vooraf in te geven en zodra
+GIPOD klaar is om dit proces (informatie van geplande klantaansluitingen vergelijken met
+informatie van sperperiodes) te ondersteunen, zullen enkel nog onvoorzienbare
+klantaansluitingen (art. 53) voor individuele woningen tot de hier beschreven uitzondering
+behoren.
+c) Onvoorzienbare klantaansluitingen (art. 53) andere dan voor individuele woningen;
+d) Uitbreidingswerken of verzwaringswerken ten gevolge van onvoorzienbare specifieke
+(klant)aanvragen (art. 53).
+2. Voor specifieke werken (art. 50.6) en voor boringen van categorie 1 of 2, beoordeelt de Stad Gent
+werk per werk of het al dan niet mag uitgevoerd worden in de sperperiode.
+```
+
+### ghent-infrastructure-works-regulation-2021 p-65b3ff26a99451306139a728 (context by lk-056a8daf-6cd5-4dc5-b60a-a842a50c7d4e)
+
+```text
+3. Als de Stad Gent, bij een (her)inrichtingswerk van domein dat zal toegevoegd worden aan het
+openbaar domein, in de gepaste vergunning geen verplichting opnam tot aanleg van de
+nutsvoorzieningen van alle nutsbedrijven die actief zijn in de Stad Gent (die nutsbedrijven waaraan
+de Stad Gent volgens art. 4.2.20. VCRO advies kan vragen) en als de opdrachtgever aantoont dat
+Reglement over infrastructuur- en nutswerken in Gent - pag 8 van 56
+het daardoor nodig is om het werk uit te voeren binnen de sperperiode, dan mag de Stad Gent op
+de vraag* voor het werk geen negatief antwoord*** geven louter omwille van de sperperiode.
+5.4. Overtreding van de sperperiode
+Werken in de sperperiode zonder positief antwoord*** op de vraag* of zonder melding of onterecht
+werken in de sperperiode (ondanks melding) worden gehandhaafd volgens art. 20.
+```
+
+### ghent-infrastructure-works-regulation-2021 p-447b5c75683b8eba0eaa4672 (cited by lk-056a8daf-6cd5-4dc5-b60a-a842a50c7d4e, lk-1e42c036-4160-4262-9141-4c927da01c22, lk-247d1d59-02b3-4305-bbd2-a7f5a9e5048d, lk-2e5efb75-96bb-480c-8066-0756152ae4c4, lk-3ec51f95-b0b9-4b3e-ace7-08751bd54d26)
+
+```text
+Artikel 68. Opheffingsbepaling
+Het reglement op werken aan nutsvoorzieningen op het gemeentelijk openbaar domein,
+goedgekeurd door de gemeenteraad op 24 juni 2003, wordt opgeheven door de inwerkingtreding
+van onderhavig reglement.
+```
+
+### ghent-infrastructure-works-regulation-2021 p-71377f919189b37521664418 (cited by lk-056a8daf-6cd5-4dc5-b60a-a842a50c7d4e, lk-1e42c036-4160-4262-9141-4c927da01c22, lk-247d1d59-02b3-4305-bbd2-a7f5a9e5048d, lk-2e5efb75-96bb-480c-8066-0756152ae4c4, lk-3ec51f95-b0b9-4b3e-ace7-08751bd54d26)
+
+```text
+Artikel 69. Inwerkingtreding en overgangsbepalingen
+Dit reglement treedt in werking op 1 april 2021, met uitzondering van Hoofdstuk III (Jaartoelating
+voor bepaalde nuts- en infrastructuurwerken en signalisatie). Het college van burgemeester en
+schepenen bepaalt wanneer dit hoofdstuk in werking treedt en kan hierbij overgangsbepalingen
+vaststellen (bvb. in relatie tot de verwachte wijziging van het decreet van 4 april 2014 houdende de
+uitwisseling van informatie over een inname van het openbaar domein in het Vlaamse Gewest
+(GIPOD-decreet) en de uitbreiding van het digitale GIPOD-systeem)
+De vergunningen voor nuts- en infrastructuurwerken verleend vóór de inwerkingtreding van dit
+reglement blijven geldig, tenzij het noodzakelijk is om hierover een nieuwe beslissing te nemen. De
+Stad Gent streeft in dat geval naar een maximale continuïteit voor eerder vergunde werken die reeds
+in uitvoering of concreet gepland zijn.
+Tweejaarlijks wordt de werking van dit reglement geëvalueerd.
+(einde reglement)
+Reglement over infrastructuur- en nutswerken in Gent - pag 52 van 56
+Reglement over infrastructuur- en nutswerken in Gent - pag 53 van 56
+Bijlage
+Overzicht van bijkomende bepalingen per artikel
+Afdeling 1: Algemene bepalingen
+1. Voorwerp van de code Interpretatieve nota
+2. Doel van de code Interpretatieve nota
+```
+
+### ghent-infrastructure-works-regulation-2021 p-23ee74bdfa03b522e12998a0 (context by lk-056a8daf-6cd5-4dc5-b60a-a842a50c7d4e, lk-1e42c036-4160-4262-9141-4c927da01c22, lk-247d1d59-02b3-4305-bbd2-a7f5a9e5048d, lk-2e5efb75-96bb-480c-8066-0756152ae4c4, lk-3ec51f95-b0b9-4b3e-ace7-08751bd54d26)
+
+```text
+3. Wettelijk en statutair kader Interpretatieve nota
+4. Naleving van de code Aanvullende bepaling
+5. Sperperiode Aanvullende bepaling
+6. Installaties Aanvullende bepaling
+7. Overdracht Interpretatieve nota
+8. Contactpersoon van de Stad Gent Interpretatieve nota
+9. Toezichter en/of contactpersoon van de opdrachtgever Interpretatieve nota
+Afdeling 2: Planning, coördinatie en studie van de werken Interpretatieve nota
+10. Meerjarenplanning Deels afwijkende bepaling
+11. Jaarplanning van werken met het (nuts)bedrijf als opdrachtgever
+12. Jaarplanning van werken met de Stad Gent als opdrachtgever
+13. Coördinatie en studie van een werk
+14. Coördinatie en studie van een louter nutswerk
+15. Coördinatie en studie van een werk andere dan loutere nutswerken met de Stad Interpretatieve nota
+Gent als opdrachtgever (bouwheer) Deels afwijkende bepaling
+16. Coördinatie en studie van een gecombineerd werk met een andere instantie dan
+de Stad Gent als (mede)opdrachtgever
+Afdeling 3: Vraag* voor werken, algemene toelating voor werken en melding van
+werken
+Interpretatieve nota
+```
+
+### ghent-infrastructure-works-regulation-2021 p-9becce572637a1801859e112 (context by lk-1e42c036-4160-4262-9141-4c927da01c22)
+
+```text
+de contactgegevens van een of meerdere contactpersonen, ten laatste voor de start van de werken.
+Als de Stad Gent tijdens de uitvoering van het werk een andere contactpersoon aanduidt, dan meldt
+ze dit schriftelijk aan het nutsbedrijf/de opdrachtgever.
+```
+
+### ghent-infrastructure-works-regulation-2021 p-b229b762b6d4de838b74b80e (cited by lk-1e42c036-4160-4262-9141-4c927da01c22)
+
+```text
+Artikel 9. Toezichter en/of contactpersoon van de opdrachtgever
+Interpretatieve nota Stad Gent
+De Stad Gent benadrukt dat de coördinatie van en het toezicht op de werken, conform de reglementering en het
+Gentse minderhinder-beleid, onder de verantwoordelijkheid van de opdrachtgevers en de uitvoerders valt. Het
+toezicht dat de Stad Gent zelf bij aanvang, tijdens en/of op het einde van werken organiseert, ontslaat hen op
+geen enkele manier van deze eigen verantwoordelijkheid.
+Bij herhaalde vaststelling van tekortkomingen op dit vlak en wanneer er na overleg geen of onvoldoende
+verbetering is, kan de Stad Gent binnen haar bevoegdheden – naast de sancties die de Code voorziet – alle
+nuttige maatregelen nemen om de adequate naleving te verzekeren. Zo kan bvb. ook beslist worden om geen
+vergunning te verlenen tot er voldoende garanties zijn dat werken effectief volgens de reglementering
+uitgevoerd zullen worden.
+De coördinatie van de werken zelf en het toezicht op de werken is de taak van de opdrachtgevers van
+de werken.
+Zowel de opdrachtgever van de werken zelf als zijn aangestelde, zijn opvolger en de uitvoerder van
+de werken moeten de bepalingen van deze code naleven.
+De opdrachtgever van de werken neemt de naleving van de code mee op in de opdracht van de
+uitvoerder van de werken; hij controleert en dwingt af dat die de code naleeft.
+De opdrachtgever voert controle en toezicht uit op de werken bij middel van een toezichter
+onafhankelijk van de aannemer, bij voorkeur een vertegenwoordiger van de eigen organisatie.
+De opdrachtgever duidt een toezichter aan, die voldoende gekwalificeerd is voor de opvolging en de
+```
+
+### ghent-infrastructure-works-regulation-2021 p-3b4196d25a73748592b0b1aa (cited by lk-1e42c036-4160-4262-9141-4c927da01c22)
+
+```text
+uitvoering van de werken. Deze toezichter is steeds bereikbaar voor de contactpersoon van de Stad
+Gent tijdens de kantooruren. Na de kantooruren moet een nummer ter beschikking te zijn, waar
+Reglement over infrastructuur- en nutswerken in Gent - pag 10 van 56
+steeds iemand te bereiken is bij defect of ongeval. De opdrachtgever zorgt ervoor dat de toezichter
+zowel mondeling als schriftelijk het Nederlands beheerst.
+Als verscheidene opdrachtgevers werken in synergie (inclusief overkoppelingen) uitvoeren, dan
+stellen zij samen één contactpersoon aan, onafhankelijk van de aannemer.
+Ook voor de uitvoering van werken van categorie 3 en dringende werken duidt de opdrachtgever een
+voldoende gekwalificeerde toezichter en/of een verantwoordelijke contactpersoon aan voor de Stad
+Gent.
+Als de opdrachtgever tijdens de uitvoering van het werk een andere toezichter aanstelt voor het
+werk, dan meldt hij dit vooraf schriftelijk aan de contactpersoon van de Stad Gent.
+Als de Stad Gent een tekort aan toezicht en controle vaststelt, dan contacteert zij de opdrachtgever
+en wordt hiervoor in consensus met de opdrachtgever een oplossing gezocht. Meetbare doelen en
+vaste evaluatiemomenten in lijn met de afspraken in de code kunnen hiervoor afgesproken worden.
+Mogelijke gevolgen van slecht toezicht die zich voordoen (bijvoorbeeld slecht herstel, gebrek aan
+opvolging, melding, …) kan de Stad Gent sanctioneren volgens de bepalingen in deze code.
+Afdeling 2. Planning, coördinatie en studie van de werken
+Interpretatieve nota Stad Gent
+De Stad Gent vraagt reeds in de fase van coördinatie en studie van een werk bijzondere aandacht voor
+```
+
+### ghent-infrastructure-works-regulation-2021 p-39707b1995b4e6735a36c357 (context by lk-1e42c036-4160-4262-9141-4c927da01c22)
+
+```text
+minderhinder-maatregelen en communicatie. Synergiën tussen werken worden maximaal aangemoedigd.
+```
+
+### ghent-infrastructure-works-regulation-2021 p-7ef260ef3c287ae5df51e714 (context by lk-1e42c036-4160-4262-9141-4c927da01c22)
+
+```text
+Artikel 28. Algemene bepalingen bij de uitvoering van de werken
+Aanvullende bepaling Stad Gent
+Naast de bepalingen van het NINF-reglement en andere geldende reglementering, worden de voorwaarden voor
+de uitvoering van nuts- en infrastructuurwerken vastgesteld in de toepasselijke vergunning(en):
+domeintoelating/reservatievergunning, signalisatievergunning/uitvoeringsvergunning, jaartoelating. In het
+kader van haar minderhinder-beleid, kan de Stad Gent steeds voorwaarden opleggen die niet uitdrukkelijk
+voorzien zijn in de Code of die hiervan afwijken.
+Voor het verkeer van en naar werven (werftransport), moeten in Gent de volgende principes nageleefd worden.
+Er gebeurt geen werftransport met tractoren binnen de bebouwde kom, in schoolomgevingen en op
+schoolfietsroutes.
+In schoolomgevingen en op belangrijke schoolfietsroutes worden werftransporten vermeden tijden de begin- en
+einduren van de scholen, zoals nader bepaald onder artikel 29. Het werftransport maakt zoveel mogelijk gebruik
+van het hoger wegennet. Bij projecten die grote logistieke bewegingen vereisen, moet steeds de mogelijkheid
+van transport over water overwogen worden. Als het om een watergebonden werf gaat, toont de opdrachtgever
+de feitelijke onmogelijkheid van watertransport (of werfinrichting) aan.
+Bij laad- en losbewegingen op de rijweg wordt steeds maximaal aandacht gegeven aan een voldoende en veilige
+doorgang voor voetgangers en fietsers;
+Werfroutes worden zo proper mogelijk gehouden, o.m. door afdekking van ladingen die veel stofhinder kunnen
+geven, conform artikel 45 van het KB van 1/12/1975.
+De aannemer handelt volgens de gemaakte afspraken op de coördinatievergadering en respecteert
+```
+
+### ghent-infrastructure-works-regulation-2021 p-6d7c6a72b01f5aaf54291b50 (cited by lk-1e42c036-4160-4262-9141-4c927da01c22)
+
+```text
+alle bepalingen van deze code. Deze bepalingen uit de code worden zoveel als mogelijk afgestemd
+met de ‘Praktische leidraad voor werken in de omgeving van nutsinfrastructuur op het openbare
+domein in Vlaanderen’.
+Uit de meest recente versie van het SB 250 gelden alle relevante bepalingen. Voor zover niet anders
+afgesproken.
+De werken dienen uitgevoerd te worden overeenkomstig alle in het antwoord*** op de vraag* voor
+een werk gestipuleerde uitvoeringsmodaliteiten en voorwaarden.
+Op de werf moet er steeds iemand aanwezig zijn die Nederlands spreekt.
+Reglement over infrastructuur- en nutswerken in Gent - pag 29 van 56
+Voor werken categorie 1 is een dagboek van de werken steeds ter inzage op de werf.
+De aannemer respecteert de aanwezige infrastructuur (van de nutsbedrijven, van de
+domeinbeheerder, van derden, …) en houdt deze intact.
+Bestaande rioleringen en nutsleidingen (toezichts)putten en huisaansluitingen blijven intact. Het
+verleggen of aanpassen ervan is slechts toegelaten mits voorafgaandelijke toelating van de eigenaar
+en/of beheerder.
+Als hij richtingstenen, omkaderingen, straatpotten, straatdeksels en aanduidingspalen ontmoet, dan
+laat hij die op hun plaats of plaatst ze terug op het juiste niveau of volgens de juiste coördinaten,
+vermeld op de aanduidingsplaat, indien het voor de uitvoering van de werken noodzakelijk was ze
+tijdelijk te verwijderen. De omkaderingen (ook onderkaders) en straatpotten worden zodanig
+geplaatst, dat een normale bediening van de toestellen gewaarborgd is. Ontmoet hij problemen met
+```
+
+### ghent-infrastructure-works-regulation-2021 p-62f487df23fefa1bfcb408c2 (context by lk-1e42c036-4160-4262-9141-4c927da01c22)
+
+```text
+andere onderdelen van de infrastructuur, dan neemt hij onmiddellijk contact op met het betreffende
+nutsbedrijf.
+Afwatering wordt te allen tijde gevrijwaard. Waterslikkers moeten hiertoe te allen tijde vrij blijven.
+Hieraan moet specifieke aandacht besteed worden bij het reinigen van de weg, bij stockage, bij
+bemalingen, bij uitvoering en bij het beëindigen van de werken.
+```
+
+### ghent-infrastructure-works-regulation-2021 p-6a5946ba62e3cd1bf8af7a09 (context by lk-247d1d59-02b3-4305-bbd2-a7f5a9e5048d, lk-2e5efb75-96bb-480c-8066-0756152ae4c4)
+
+```text
+herstel. De kosten zijn inclusief administratieve en personeelskosten.
+De Stad Gent kan ambtshalve herstel starten op de eerstvolgende werkdag na het verwittigen van de
+opdrachtgever die verantwoordelijk is voor het slechte herstel. Als herstel nodig is omwille van acute
+veiligheidsredenen, dan kan dit onmiddellijk.
+De Stad Gent stuurt bewijsmateriaal (beeldmateriaal) naar de opdrachtgever van het slecht herstelde
+werk.
+De Stad Gent factureert de kosten (inclusief administratieve en personeelskosten) door aan de
+opdrachtgever verantwoordelijk voor het slecht herstelde werk of de aannemer die herstelt richt de
+factuur rechtstreeks aan die opdrachtgever.
+Buiten de sperperiode van werken geeft de Stad Gent de opdrachtgever die verantwoordelijk is voor
+slecht herstel steeds de kans om verbeterd herstel af te dwingen bij haar uitvoerder zoals beschreven
+in art. 37.3.
+Reglement over infrastructuur- en nutswerken in Gent - pag 37 van 56
+```
+
+### ghent-infrastructure-works-regulation-2021 p-28c65a554e44af7eabfbf693 (cited by lk-247d1d59-02b3-4305-bbd2-a7f5a9e5048d)
+
+```text
+Artikel 38. Stockage
+Interpretatieve nota Stad Gent
+De werfzone mag niet gebruikt worden voor het parkeren van personenvoertuigen. Het stallen van werfwagens
+(lichte vrachtwagens of vrachtwagens) binnen de werfzone kan enkel indien dit noodzakelijk is voor de
+uitvoering van de werken en voor zover dit conform is met de verleende vergunning. Zoniet moet er reglementair
+geparkeerd worden op een andere plaats.
+Stockage wordt ten laatste vijf werkdagen na het uitvoeren van het herstel van de werken beëindigd.
+Materialen voor de werken (zoals buizen, kabels,…), niet ingeschreven voertuigen, toestellen e.d.
+mogen slechts op het openbaar domein gestockeerd worden in de zones zoals aangegeven in het
+geldige signalisatieplan.
+De materialen worden op een veilige plaats gestapeld in afwachting van hergebruik of wegname.
+Deze plaats wordt bepaald in overleg met de contactpersoon van de Stad Gent of de politie.
+De stockage kan ten vroegste vijf werkdagen voor de aanvang van de werken beginnen, tenzij anders
+afgesproken. De stockage (inclusief alle vuilnis, aarde, resten van materialen enz.) wordt beëindigd
+vijf werkdagen na het uitvoeren van het herstel van de werken. Deze termijn kan mits toelating van
+de politie of de contactpersoon van de Stad Gent verlengd worden. De stockage wordt beveiligd en
+gesignaleerd conform de toelating afgeleverd door de politie of de contactpersoon van de Stad Gent.
+Bij langdurig stilleggen van de werken (na 1 maand stilstand) wordt de stockage onmiddellijk
+verwijderd van het openbaar domein, tenzij anders afgesproken en voor zover in overeenstemming
+met de signalisatievergunning (indien van toepassing).
+```
+
+### ghent-infrastructure-works-regulation-2021 p-40ebc12a29a94fcbca3a6684 (cited by lk-247d1d59-02b3-4305-bbd2-a7f5a9e5048d)
+
+```text
+Het nutsbedrijf / de opdrachtgever verwijdert minstens tweemaal per week de niet-herbruikbare
+materialen van het openbaar domein, tenzij andersluidende afspraken werden gemaakt op het
+voorafgaandelijk overleg. Sowieso moet het openbaar domein in het weekend en in vakantieperiodes
+vrij zijn van niet herbruikbare materialen. Op sommige plaatsen in de Stad Gent, zoals bijvoorbeeld
+in het centrum, of bij bepaalde gebeurtenissen of manifestaties, zoals bijvoorbeeld een markt of een
+optreden, kan de Stad Gent verplichten dat de niet-herbruikbare materialen afkomstig van de
+opbraak met een hogere frequentie, of zelfs dagelijks van het openbaar domein wordt verwijderd.
+Bij vaststelling van stockage die niet voldoet aan de regels kan de Stad Gent de opdrachtgever
+aanmanen om de stockage te verwijderen en hiervoor een termijn opleggen. Als de stockage na de
+opgelegde termijn niet is verwijderd, dan kan de Stad Gent de stockage ambtshalve laten verwijderen
+en de kosten (inclusief administratieve kosten) verhalen op de opdrachtgever. In het geval van een
+acuut veiligheidsprobleem kan de Stad Gent de stockage onmiddellijk ambtshalve laten verwijderen.
+Als de Stad Gent ambtshalve optreedt, dan zorgt ze voor duidelijk beeldmateriaal (inclusief datum)
+als bewijs.
+```
+
+### ghent-infrastructure-works-regulation-2021 p-b8cc7d3dc0d64284db57099c (context by lk-247d1d59-02b3-4305-bbd2-a7f5a9e5048d)
+
+```text
+Artikel 39. Schade
+39.1. Preventie van schade
+Interpretatieve nota Stad Gent
+De regels van de kunst omvatten een te volgen werkwijze volgens Europese of Belgische wetgeving,
+reglementering en normen, technische specificaties, technische voorlichtingen, referentiebestekken en/of
+ambachtelijke gewoonten. Aannemers moeten zich regelmatig informeren omtrent de evolutie van de regels
+van de kunst en de concrete verwoording ervan in referentiedocumenten.
+Reglement over infrastructuur- en nutswerken in Gent - pag 38 van 56
+De aannemer neemt gepaste maatregelen om schade te voorkomen. Hierbij wordt o.a. ook aandacht
+besteed aan bomen, groenvoorzieningen en andere beplantingen, huisaansluitingen van de riolering,
+verkeerslussen, …
+Bij aanleg van ondergrondse kabels en leidingen wordt een dekking voorzien van minimaal 60 cm,
+tenzij expliciete uitzondering voorzien is in de wetgeving of tenzij de Stad Gent na vraag* van de
+opdrachtgever toestemming geeft voor uitzondering. Bij huisaansluitingen wordt er gewerkt volgens
+de regels van de kunst.
+In onverharde of halfverharde bermen wordt rond het deksel een gefundeerde randstrook van
+minimaal 30 cm breed, gestut aan de buitenrand, en op hetzelfde niveau van de berm aangebracht.
+39.2. Schade aan en in het openbaar domein
+Alle schade aan het openbaar domein en aan gemeentelijke installaties, groenvoorzieningen,
+meubilair, ondergrondse infrastructuur, … in het openbaar domein die wordt veroorzaakt door de
+```
+
+### ghent-infrastructure-works-regulation-2021 p-cce4afbed54507ca931e0766 (cited by lk-2e5efb75-96bb-480c-8066-0756152ae4c4)
+
+```text
+opdrachtgever is tevens verantwoordelijk voor het resultaat van het herstel naast de sleuf (30 cm
+links van de sleuf en 30 cm rechts van de sleuf). Bij monoliete verhardingen gebeurt de herstelling
+zoals bepaald in het SB 250.
+Als de Stad Gent een werk toelaat in de sperperiode van 5 jaar, dan kan ze bijkomende voorwaarden
+opleggen over het herstel om te vermijden dat het herstel in de bovenbouw zichtbaar is. De Stad
+Gent schrijft deze voorwaarde in, in haar antwoord*** op de vraag* voor het werk.
+Reglement over infrastructuur- en nutswerken in Gent - pag 35 van 56
+Herstel van werken categorie 3, in opdracht van het nutsbedrijf of derde opdrachtgever (andere dan
+de Stad Gent), mag alleen nog uitgevoerd worden door personen met een geldig certificaat van de
+opleiding ‘herstel standaardbestrating puntwerken’.
+37.2. Voorlopige herstelling
+De opdrachtgever herstelt voorlopig als hij (per uitzondering zoals bepaald in art. 37.3, al. 1) niet
+onmiddellijk (binnen de vijf werkdagen) definitief kan herstellen of als het definitief herstel wordt
+uitgevoerd door de aannemer van de Stad Gent. Hij herstelt ook voorlopig voor situaties zoals
+bepaald in art. 34.1 inzake minder hinder en toegankelijkheid of indien gevraagd door specifieke
+omstandigheden.
+De voorlopige herstelling wordt steeds uitgevoerd door het (nuts)bedrijf/ de opdrachtgever.
+Als voorlopig herstel van toepassing is aan het einde van het werk in de sleuf/put, dan wordt het
+voorlopig herstel uitgevoerd binnen de 5 werkdagen na het einde van het werk in de sleuf/put (tenzij
+gemotiveerd en mits bijzondere omstandigheden).
+```
+
+### ghent-infrastructure-works-regulation-2021 p-9de581a0ae088f528ecc8275 (cited by lk-2e5efb75-96bb-480c-8066-0756152ae4c4)
+
+```text
+De Stad Gent kan voorwaarden stellen over de termijn tussen voorlopig herstel en definitief herstel.
+Voor zover de Stad Gent geen opdrachtgever is van het definitief herstel. De periode tussen voorlopig
+herstel in opdracht van de opdrachtgever en definitief herstel door de aannemer van de Stad Gent is
+bepaald in art. 37.4.
+Voorlopig herstel bij sleufwerken categorie 1 en 2 en specifieke werken worden aangevuld en
+verdicht worden met zandachtige grond (herbruik of geleverde zandachtige grond) van de onderkant
+tot de bovenkant van de fundering. Daarop komen kleinschalige materialen/magere beton/asfalt op
+hetzelfde niveau van de bestrating. In verband met de uitvoeringsmethoden van voorlopig herstel
+kan de Stad Gent steeds specifieke afspraken maken met de opdrachtgever.
+37.3. Definitief herstel door de opdrachtgever en verplichting tot verbeterd herstel
+Het (nuts)bedrijf/ de opdrachtgever start met de definitieve herstelling van het openbaar domein
+onmiddellijk (ten laatste binnen de vijf werkdagen) na de werken in de sleuf/put. Deze termijnen
+kunnen mits grondige motivatie (bijvoorbeeld weersomstandigheden) en mits overleg worden
+verlengd.
+De Stad Gent kan bij elk werk dat slecht hersteld is de opdrachtgever verplichten om het herstel te
+verbeteren of te herdoen
+Bij vaststelling van slecht herstel stuurt de Stad Gent een verwittiging (inclusief beeldmateriaal) aan
+de opdrachtgever. Dit geldt tevens als formele ingebrekestelling.
+Het verbeterd herstel gebeurt binnen de tien werkdagen na de verwittiging door de Stad Gent, tenzij
+anders overeengekomen. Mits grondige motivatie (bijvoorbeeld weersomstandigheden) kan de
+```
+
+### ghent-infrastructure-works-regulation-2021 p-7838b0f4d7fb1ee176e188a5 (cited by lk-2e5efb75-96bb-480c-8066-0756152ae4c4)
+
+```text
+opdrachtgever afwijking van deze termijn aanvragen.
+Ter controle kan de Stad Gent proeven zoals voorzien in het SB 250 eisen ten laste van de
+opdrachtgever. De opdrachtgever meldt dat het verbeterd herstel is uitgevoerd. Indien nodig wordt
+er ter plaatse gegaan.
+Als het ‘verbeterd’ herstel door de opdrachtgever opnieuw slecht is uitgevoerd of als het
+nieuwe/verbeterde herstel niet is uitgevoerd binnen de door de Stad Gent opgelegde termijn, dan
+kan de Stad Gent de opdrachtgever opnieuw verplichten tot verbeterd herstel volgens de procedure
+zoals beschreven in dit artikel. Dan kan de Stad Gent er ook voor kiezen om ambtshalve te herstellen
+ten laste van de opdrachtgever zoals beschreven in art. 37.5.
+Reglement over infrastructuur- en nutswerken in Gent - pag 36 van 56
+37.4. Definitief herstel door de Stad Gent op kosten van de opdrachtgever
+Als bovenbouw omwille van werken door een andere opdrachtgever hersteld moet worden, dan kan
+de Stad Gent er zelf voor kiezen om opdracht te geven voor het herstel en om de kosten door te
+rekenen aan die opdrachtgever in onderstaande gevallen:
+• Bij werken van categorie 1, 2 en specifieke werken in de sperperiode van 5 jaar
+• Bij werken in specifieke materialen/bestratingen waarvan de Stad Gent in de algemene toelating
+voor werken of bij de vraag* voor een werk gemotiveerd heeft aangegeven dat er voorafgaand
+aan de werken afspraken moeten gemaakt worden over gespecialiseerd herstel
+• Bij werken van categorie 3 en bij dringende werken in bovenstaande twee situaties, zodra
+sperperiodes en zones met specifieke materialen/bestratingen in GIPOD kunnen ingegeven
+```
+
+### ghent-infrastructure-works-regulation-2021 p-75986075d44efe85382a5c99 (context by lk-2e5efb75-96bb-480c-8066-0756152ae4c4)
+
+```text
+Artikel 37. Opbraak en herstel
+Aanvullende bepaling Stad Gent
+Wegmarkeringen moeten steeds hersteld worden in hun oorspronkelijke staat en kleur, tenzij anders bepaald
+door de Stad Gent.
+37.1. Algemeen
+De werken worden uitgevoerd overeenkomstig het SB 250.
+Het (nuts)bedrijf / de opdrachtgever herstelt de werkzone volgens de regels van de kunst en met
+oorspronkelijke materialen. Alleen onbeschadigde materialen mogen hergebruikt worden.
+Verhardingen in herbruikbare materialen ( tegels, straatstenen, ...) alsook aanhorigheden van de
+wegen (boordstenen, rioolkolken, deksels, straatgoten, trottoirbanden...) worden zeer omzichtig
+opgebroken, gereinigd en gesorteerd.
+Als de sleuf zich juist naast de boordsteen bevindt en de boordsteen komt vrij te staan, dan kan de
+Stad Gent verplichten dat het (nuts)bedrijf / de opdrachtgever deze opnieuw plaatst waarbij de
+straatgoten en trottoirbanden voor het herplaatsen volledig gezuiverd worden.
+Verhardingen in beton en bitumineuze verhardingen worden steeds over de volledige dikte ingezaagd
+alvorens te worden opgebroken. Bitumineuze verhardingen mogen niet hergebruikt worden, ook niet
+voor tijdelijk herstel. Het herplaatsen van uitgesneden asfaltplakken of gebruik van koud asfalt is niet
+toegestaan.
+Bij plaatsing van een leiding in het fiets- en/of voetpad (met uitzondering van monoliete
+verhardingen) gebeurt de herstelling over een breedte gelijk aan de sleufbreedte. Het nutsbedrijf /
+```
+
+### ghent-infrastructure-works-regulation-2021 p-71ba7e7ffb082b70e2ef16be (cited by lk-2e5efb75-96bb-480c-8066-0756152ae4c4)
+
+```text
+worden, zodra de opdrachtgevers klaar zijn om alle geplande werken van categorie 3 en dringende
+werken (indien deze dringende werken in de toekomst zouden ingegeven worden in GIPOD) in te
+geven en zodra GIPOD beide informatiestromen kan combineren.
+• Bij werken van categorie 3 en bij dringende werken in de waarborgperiode (art. 44) van een werk
+met een sperperiode van 5 jaar, indien hiervoor werkbare afspraken kunnen gemaakt worden
+tussen de Stad Gent en de opdrachtgever en indien de verbeterde opleiding tot herstel voor
+nutsaannemers niet blijkt te werken.
+De Stad Gent kan hiervoor een algemeen geldende afspraak maken met opdrachtgevers of kan hierin
+per werk of per fase van een werk een afspraak maken.
+Ten laatste voor de start van de werken, verzendt het (nuts)bedrijf/ de opdrachtgever een digitale
+bevestiging van de opdracht aan de Stad Gent of aan de aannemer van de Stad Gent. In dit laatste
+geval wordt tegelijkertijd een kopie digitaal overgemaakt aan de Stad Gent.
+De definitieve herstelling wordt binnen tien werkdagen na het beëindigen van de werken in de
+sleuf/put gestart. Deze termijn kan mits grondige motivatie (o.a. weersomstandigheden, concreet
+geplande heraanleg openbaar domein, …) en mits overleg worden verlengd.
+Alleen werkelijk geleverde herstelprestaties worden doorgerekend. Het herstel moet gebeuren tegen
+marktconforme prijzen.
+37.5. Ambtshalve definitief herstel door de Stad Gent
+De Stad Gent kan elk werk dat is uitgevoerd in de sperperiode en dat slecht hersteld is onmiddellijk
+ambtshalve laten herstellen op kosten van de opdrachtgever verantwoordelijk voor het slechte
+```
+
+### ghent-infrastructure-works-regulation-2021 p-e5ca61fa3cab9ad6b1f28a2b (context by lk-34213295-6ece-421d-85d7-f434d2cef4ab)
+
+```text
+§4. De Stad Gent kan bij de aanvrager of derden alle nuttige inlichtingen inwinnen om de aanvraag
+te beoordelen, en legt de aanvraag binnen een streeftermijn van 30 dagen met een advies ten gronde
+ter goedkeuring of weigering voor aan het college van burgemeester en schepenen.
+```
+
+### ghent-infrastructure-works-regulation-2021 p-ced83d5701e6d405f71fa621 (cited by lk-34213295-6ece-421d-85d7-f434d2cef4ab)
+
+```text
+§5. Tenzij anders bepaald door het college van burgemeester en schepenen, is de jaartoelating geldig
+van 1 januari t.e.m. 31 december en wordt deze stilzwijgend verlengd.
+```
+
+### ghent-infrastructure-works-regulation-2021 p-bd63dec8d8070e34a4cbde92 (cited by lk-34213295-6ece-421d-85d7-f434d2cef4ab)
+
+```text
+§6. De jaartoelating is niet overdraagbaar en vervalt van rechtswege wanneer de houder ervan de
+werken waarvoor de jaartoelating verleend is, desgevallend in opdracht van een nutsmaatschappij of
+openbare dienst, niet meer uitoefent.
+```
+
+### ghent-infrastructure-works-regulation-2021 p-1f15bd5ebbd1be7af7dfe25e (context by lk-34213295-6ece-421d-85d7-f434d2cef4ab)
+
+```text
+Artikel 66. Voorwaarden voor het gebruik van de jaartoelating
+```
+
+### ghent-infrastructure-works-regulation-2021 p-58061a16b7c2c842845af468 (context by lk-3ec51f95-b0b9-4b3e-ace7-08751bd54d26)
+
+```text
+Artikel 67. Maatregelen en sancties
+Het college van burgemeester en schepenen kan een jaartoelating op basis van een
+gemotiveerd besluit wijzigen wanneer deze jaartoelating niet of onvoldoende op maat is voor
+bepaalde werken en/of signalisatie.
+Onverminderd de toepassing van andere maatregelen of sancties binnen de bevoegdheden
+van de Stad Gent, kunnen herhaalde inbreuken op onderhavig hoofdstuk aanleiding geven
+tot een wijziging, schorsing of opheffing van de jaartoelating op basis van een gemotiveerd
+besluit van het college van burgemeester en schepenen.
+De wijziging, schorsing of opheffing van de jaartoelating kan op basis van een gemotiveerd
+besluit van het college van burgemeester en schepenen ook toegepast worden in geval van
+herhaalde inbreuken op andere bepalingen van dit reglement.
+Het college van burgemeester van schepenen kan enkel beslissen over de schorsing of
+opheffing van een jaartoelating na ingebrekestelling van de houder van de jaartoelating en
+kennisname van diens verweer, voor zover dit tijdig is ingediend. De ingebrekestelling gebeurt
+per aangetekend schrijven met e-mail kopie. Het verweer moet uiterlijk 30 kalenderdagen na
+(post)datum van de ingebrekestelling via schriftelijke of elektronische weg overgemaakt
+worden aan de bevoegde dienst (IPR). De bewijslast voor de tijdige indiening van het verweer
+na ingebrekestelling ligt bij de houder van de jaartoelating.
+HOOFDSTUK IV. SLOTBEPALINGEN
+```
+
+### gazette-2025-04-29-codt-r-iv-1-1 p-9501626ff2901a452f2433e6 (context by lk-4b885440-edcc-40ea-b6d2-f6eb43d7d197, lk-69d24110-3a8a-4f25-8c18-b708ba9bc1dd, lk-ba7662c5-2014-4395-a804-0ddf4d32cd33)
+
+```text
+Vu l’avis 77.420/4 du Conseil d’État, donné le 19 février 2025, en application de l’article 84, § 1er, alinéa 1er, 2°, des
+lois sur le Conseil d’État, coordonnées le 12 janvier 1973 ;
+Considérant le règlement (UE) 2022/2577 du Conseil du 22 décembre 2022 établissant un cadre en vue d’accélérer
+le déploiement des énergies renouvelables ;
+Considérant la directive (UE) 2023/2413 du Parlement européen et du Conseil du 18 octobre 2033 modifiant la
+directive (UE) 2018/2001, le règlement (UE) 2018/1999 et la directive 98/70/CE en ce qui concerne la promotion de
+l’énergie produite à partir de sources renouvelables, et abrogeant la directive (UE) 2015/652 du Conseil ;
+Considérant le décret du 29 avril 2024 relatif à l’accélération du déploiement des énergies renouvelables ;
+Considérant l’arrêté du Gouvernement wallon du 15 février 2024 remplaçant la partie règlementaire du Code
+wallon du Patrimoine et portant des dispositions diverses ;
+Considérant l’arrêté du Gouvernement wallon du 23 juillet 2024 reportant l’entrée en vigueur des articles 43 et 45,
+2°, ainsi que de certaines annexes de l’arrêté du Gouvernement wallon du 25 avril 2024 modifiant le Code du
+développement territorial, partie règlementaire et abrogeant diverses dispositions en la matière ;
+Considérant l’avis du Groupe transversal Inondation, donné le 28 novembre 2024 ;
+Sur la proposition du Ministre du Territoire ;
+Après délibération,
+Arrête :
+```
+
+### gazette-2025-04-29-codt-r-iv-1-1 p-d20cb55f6942716c07fc29e0 (cited by lk-4b885440-edcc-40ea-b6d2-f6eb43d7d197, lk-69d24110-3a8a-4f25-8c18-b708ba9bc1dd, lk-ba7662c5-2014-4395-a804-0ddf4d32cd33, lk-dec778f0-b293-434c-b543-173c452ff437)
+
+```text
+Article 1er. L’article R.IV.1-1 du Code du Développement territorial - Partie règlementaire, modifié en dernier lieu
+par l’arrêté du Gouvernement wallon du 25 avril 2024, est remplacé par ce qui suit :
+« Art. R.IV.1-1. Actes, travaux et installations exonérés du permis d’urbanisme, d’impact limité ou qui ne requièrent
+pas le concours obligatoire d’un architecte.
+La nomenclature qui suit détermine les actes, travaux et installations qui :
+1° sont exonérés du permis d’urbanisme ;
+2° sont d’impact limité au sens des articles D.IV.16 et D.IV.48 ;
+3° ne requièrent pas l’intervention obligatoire d’un architecte.
+Ne sont pas exonérés du permis d’urbanisme les actes et travaux qui visent la :
+1° modification de l’enveloppe d’un bâtiment, d’une construction ou d’une installation, son agrandissement, sa
+destruction ou sa démolition ainsi que la construction ou la reconstruction d’une véranda ou d’un volume annexe et
+qui se situent dans une zone de protection au sens de l’article D.3, 45°, du Code wallon du Patrimoine ;
+2° modification de l’enveloppe d’un bâtiment, d’une construction ou d’une installation, son agrandissement, sa
+destruction ou sa démolition ainsi que la construction ou la reconstruction d’une véranda ou d’un volume annexe d’un
+bien repris pastillé à l’inventaire régional du patrimoine ;
+3° modification, la destruction, la démolition ou le déplacement d’un bien immobilier qui relève du petit
+patrimoine populaire et qui bénéficie ou qui a bénéficié de l’intervention financière de la Région.
+Conformément à la partie décrétale du Code, les actes et travaux d’impact limité ne préjudicient pas :
+1° de l’avis préalable conforme du fonctionnaire délégué visé à l’article D.IV.17 ;
+2° de l’avis préalable obligatoire du fonctionnaire délégué visé
+```
+
+### gazette-2025-04-29-codt-r-iv-1-1 p-f96512b5e0e375bbdfa7fc53 (cited by lk-4b885440-edcc-40ea-b6d2-f6eb43d7d197, lk-69d24110-3a8a-4f25-8c18-b708ba9bc1dd, lk-ba7662c5-2014-4395-a804-0ddf4d32cd33, lk-dec778f0-b293-434c-b543-173c452ff437)
+
+```text
+a) à l’article D.IV.16, alinéa 1er, 2°, si la demande implique un écart ;
+b) à l’article D.IV.16, alinéa 1er, 3° si la demande implique un ou plusieurs écarts par rapport à la carte d’affectation
+des sols ou au guide régional d’urbanisme ;
+MONITEUR BELGE — 29.04.2025 — BELGISCH STAATSBLAD 45481
+3° de l’avis préalable facultatif du fonctionnaire délégué s’il est sollicité par le collège communal.
+Les actes et travaux dispensés de permis ne préjudicient pas à l’application du décret du 28 novembre 2013 relatif
+à la performance énergétique des bâtiments et de ses arrêtés d’exécution conformément aux dispositions de ce décret ;
+Au sens de la présente nomenclature, on entend par :
+1° armoire technique : l’armoire installée à proximité d’une antenne de télécommunication ou d’un site d’antennes
+et à l’intérieur de laquelle sont placés des éléments techniques nécessaires au bon fonctionnement d’une antenne ou
+d’un site d’antennes de télécommunications tels que la distribution électrique, les batteries de secours, les éléments de
+transmission et les systèmes de refroidissement, y compris son support ; les armoires pour le transport, la distribution
+et les raccordements privés d’électricité et de gaz, à l’intérieur desquelles sont placés les éléments techniques
+nécessaires au bon fonctionnement de ces installations tels que des armoires de détente ou de raccordement en gaz, des
+armoires de raccordement ou de sectionnement basse et moyenne tension en électricité, des armoires de
+télécommunication, des bornes de rechargement en électricité et en gaz ;
+2° emprise au sol : la surface qui correspond à la projection verticale au sol, calculée à partir de l’extérieur des murs,
+de l’installation ou de la construction, exception faite des saillies traditionnelles ou des éléments architecturaux tels des
+oriels, des balcons en porte-à-faux non couverts, des débordements de toiture ;
+3° enveloppe : l’ensemble des parois du volume protégé qui est constitué de tous les espaces d’un bâtiment qui est
+```
+
+### gazette-2025-04-29-codt-r-iv-1-1 p-7941befad215c45d62493969 (context by lk-4b885440-edcc-40ea-b6d2-f6eb43d7d197, lk-69d24110-3a8a-4f25-8c18-b708ba9bc1dd, lk-ba7662c5-2014-4395-a804-0ddf4d32cd33, lk-dec778f0-b293-434c-b543-173c452ff437)
+
+```text
+Art. 6. A l’article 152 du même arrêté du 25 avril 2024, tel que modifié par l’arrêté du Gouvernement wallon du
+23 juillet 2024, les modifications suivantes sont apportées :
+1° à l’alinéa 2, les mots « 43, 1° à 26°, a), 45, 2° « sont abrogés ;
+2° à l’alinéa 2, la phrase « Le dernier alinéa de l’article 43 insérant une rubrique « Z/1 « , « Commerces « entre en
+vigueur le 1er août 2024 » est abrogée.
+```
+
+### gazette-2025-04-29-codt-r-iv-1-1 p-ed16b4f394ed0b58a38753cd (cited by lk-4b885440-edcc-40ea-b6d2-f6eb43d7d197, lk-69d24110-3a8a-4f25-8c18-b708ba9bc1dd, lk-ba7662c5-2014-4395-a804-0ddf4d32cd33, lk-dec778f0-b293-434c-b543-173c452ff437)
+
+```text
+Art. 7. Le présent arrêté entre en vigueur le 1er mai 2025.
+Par dérogation à l’alinéa 1er, les rubriques U1, V1 et V2 reprises à l’article 1er entre en vigueur le 1er juillet 2025.
+```
+
+### gazette-2025-04-29-codt-r-iv-1-1 p-98ea961f61093908f58bda7f (context by lk-4b885440-edcc-40ea-b6d2-f6eb43d7d197, lk-69d24110-3a8a-4f25-8c18-b708ba9bc1dd, lk-ba7662c5-2014-4395-a804-0ddf4d32cd33, lk-dec778f0-b293-434c-b543-173c452ff437)
+
+```text
+Art. 8. Le Ministre qui a l’aménagement du territoire dans ses attributions est chargé de l’exécution du présent
+arrêté.
+Namur, le 10 avril 2025.
+Pour le Gouvernement :
+Le Ministre-Président et Ministre du Budget, des Finances, de la Recherche et du Bien-être animal,
+A. DOLIMONT
+Le Ministre du Territoire, des Infrastructures, de la Mobilité et des Pouvoirs locaux,
+F. DESQUESNES
+VERTALING
+WAALSE OVERHEIDSDIENST
+[C − 2025/003388]
+10 APRIL 2025. — Besluit van de Waalse Regering ter vervanging van artikel R.IV.1-1 van hetWaalse Wetboek
+van Ruimtelijke Ontwikkeling - Reglementair deel
+De Waalse Regering,
+Gelet op het Wetboek van Ruimtelijke Ontwikkeling, artikel D.IV.1, laatst gewijzigd bij het decreet van
+13 december 2023;
+Gelet op het Waalse Wetboek van Ruimtelijke Ontwikkeling (Reglementair deel);
+Gelet op het rapport van 20 september 2024, opgemaakt overeenkomstig artikel 3, 2°, van het decreet van
+11 april 2014 houdende uitvoering van de resoluties van de Vrouwenconferentie van de Verenigde Naties die
+in september 1995 in Peking heeft plaatsgehad en tot integratie van de genderdimensie in het geheel van de
+```
+
+### gazette-2025-04-29-codt-r-iv-1-1 p-9bf0feb03a2be12bbf219053 (context by lk-4b885440-edcc-40ea-b6d2-f6eb43d7d197, lk-69d24110-3a8a-4f25-8c18-b708ba9bc1dd)
+
+```text
+§ 1, eerste lid, 2°, van de wetten op de Raad van State, gecoördineerd op 12 januari 1973;
+Gelet op Verordening (EU) 2022/2577 van de Raad van 22 december 2022 tot vaststelling van een kader om de inzet
+van hernieuwbare energie te versnellen;
+Gelet op de Richlijn (EU) 2023/2413 van het Europees Parlement en de Raad van 18 oktober 2033 tot wijziging van
+Richtlijn (EU) 2018/2001, Verordening (EU) 2018/1999 en Richtlijn 98/70/EG wat de bevordering van energie uit
+hernieuwbare bronnen betreft, en tot intrekking van Richtlijn (EU) 2015/652 van de Raad;
+Gelet op het decreet van 29 april 2024 betreffende het versneld uitrollen van hernieuwbare energiebronnen;
+Gelet op het besluit van de Waalse Regering van 15 februari 2024 ter vervanging van het reglementair gedeelte van
+het Waalse Erfgoedwetboek en houdende diverse bepalingen;
+Gelet op het besluit van de Waalse Regering van 23 juli 2024 tot uitstel van de inwerkingtreding van de artikelen 43
+en 45, 2°, alsook van bepaalde bijlagen bij het besluit van de Waalse Regering van 25 april 2024 tot wijziging van het
+Waalse Wetboek van Ruimtelijke Ontwikkeling - Reglementair Deel en tot opheffing van diverse bepalingen ter zake
+Gelet op het advies van de Overkoepelende Groep Overstromingen, uitgebracht op 28 november 2024;
+Op de voordracht van de Minister van Ruimtelijk Beleid;
+Na beraadslaging,
+Besluit:
+```
+
+### gazette-2025-04-29-codt-r-iv-1-1 p-db7958dccc94889f3bb6142e (cited by lk-4b885440-edcc-40ea-b6d2-f6eb43d7d197, lk-69d24110-3a8a-4f25-8c18-b708ba9bc1dd, lk-ba7662c5-2014-4395-a804-0ddf4d32cd33, lk-dec778f0-b293-434c-b543-173c452ff437)
+
+```text
+Artikel 1. Artikel R.IV.1-1 van het Waalse Wetboek van Ruimtelijke Ontwikkeling - Reglementair Deel, laatstelijk
+gewijzigd bij het besluit van de Waalse Regering van 25 april 2024, wordt vervangen door wat volgt:
+″Art. R.IV.1-1. Handelingen, werken en installaties vrijgesteld van de stedenbouwkundige vergunning, met een
+beperkte impact of die de verplichte medewerking van een architect niet vereisen.
+Volgende nomenclatuur bepaalt de handelingen, werken en installaties die:
+1° vrijgesteld worden van een stedenbouwkundige vergunning;
+2° een beperkte impact hebben in de zin van de artikelen D.IV.16 en D.IV.48;
+3° niet de verplichte tussenkomst van een architect vereisen.
+Van een stedenbouwkundige vergunning worden niet vrijgesteld, de handelingen en werken die betrekking
+hebben op:
+1° de wijziging van de bouwschil van een gebouw, van een bouwwerk of van een installatie, de uitbreiding,
+vernietiging of sloop ervan en de bouw of herbouw van een veranda of van een bijgebouw en die zich bevinden in een
+beschermingszone in de zin van artikel D.3, 45°, van het Waalse Ergoedwetboek;
+MONITEUR BELGE — 29.04.2025 — BELGISCH STAATSBLAD 45521
+2° de wijziging van de bouwschil van een gebouw, van een bouwwerk of een van installatie, de uitbreiding,
+vernietiging of sloop ervan en de bouw of herbouw van een veranda of van een bijgebouw van een goed opgenomen
+met stippen in de gewestelijke inventaris van het erfgoed;
+3° de wijziging, de vernietiging, de sloop of de verplaatsing van een onroerend goed dat tot het klein
+volkspatrimonium behoort en dat in aanmerking komt of is gekomen voor de financiële tegemoetkoming van het
+Gewest.″;
+```
+
+### gazette-2025-04-29-codt-r-iv-1-1 p-10683a9cccc0438d9f27f8ff (cited by lk-4b885440-edcc-40ea-b6d2-f6eb43d7d197, lk-69d24110-3a8a-4f25-8c18-b708ba9bc1dd, lk-ba7662c5-2014-4395-a804-0ddf4d32cd33, lk-dec778f0-b293-434c-b543-173c452ff437)
+
+```text
+Overeenkomstig het decreetgevend deel van het Wetboek doen de handelingen en werken met een beperkte
+impact geen afbreuk aan:
+1° het voorafgaand eensluidend advies van de gemachtigd ambtenaar bedoeld in artikel D.IV.17 ;
+2° het voorafgaand eensluidend advies van de gemachtigd ambtenaar bedoeld
+a) in artikel D.IV.16, eerste lid, 2°, indien de aanvraag een afwijking inhoudt;
+b) in artikel D.IV.16, eerste de lid, 3°, wanneer de aanvraag één of meerdere afwijkingen inhoudt ten opzichte van
+de bodembestemmingskaart of de gewestelijke handleiding voor stedenbouw″;
+3° het facultatief voorafgaand advies van de gedelegeerde ambtenaar indien het gemeentecollege hierom vraagt.
+De handelingen en werken die zijn vrijgesteld van vergunningen doen geen afbreuk aan de toepassing van het
+decreet van 28 november 2013 betreffende de energieprestatie van gebouwen en zijn uitvoeringsbesluiten overeen-
+komstig de bepalingen van dit decreet;
+In de zin van deze nomenclatuur wordt verstaan onder :
+1° technische kast : kast, geplaatst in de nabijheid van een telecommunicatieantenne of een locatie voor
+telecommunicatieantennes en waarin de nodige technische elementen geplaatst zijn voor de goede werking van een
+telecommunicatieantenne of een locatie voor telecommunicatieantennes, zoals elektriciteitsdistributie, noodbatterijen,
+transmissie-elementen en koelsystemen, met inbegrip van het steunelement; kasten voor het transport, de distributie
+en de particuliere aansluiting van elektriciteit en gas, waarin de technische elementen zijn ondergebracht die nodig zijn
+voor de goede werking van deze installaties, zoals gasverbindingskasten, laag- en middenspanningskasten voor het
+aansluiten of afsluiten van elektriciteit, telecommunicatiekasten, laad- en losstations voor elektriciteit en gas;
+2° grondinneming : het oppervlak dat overeenkomt met de verticale projectie op de grond, berekend van de
+```
+
+### gazette-2025-04-29-codt-r-iv-1-1 p-c2298017ea6abf5f29bb7946 (context by lk-4b885440-edcc-40ea-b6d2-f6eb43d7d197)
+
+```text
+Art. 6. In artikel 152 van hetzelfde besluit van 25 april 2024, zoals gewijzigd bij het besluit van de Waalse Regering
+van 23 juli 2024, worden de volgende wijzigingen aangebracht:
+1° in het tweede lid, worden de woorden ″43, 1° tot 26°, a), 45, 2°″ opgeheven;
+2° in het tweede lid, wordt de zin ″Het laatste lid van artikel 43, waarbij een rubriek ″Z/1″, ″Handelszaken″ wordt
+ingevoegd, treedt in werking op 1 augustus 2024.″ opgeheven.
+```
+
+### gazette-2025-04-29-codt-r-iv-1-1 p-e0ab354a5fdcc528aa76cd8e (cited by lk-4b885440-edcc-40ea-b6d2-f6eb43d7d197)
+
+```text
+Art. 7. Dit besluit treedt in werking op 1 mei 2025.
+In afwijking van het eerste lid 1, treden de rubrieken U1, V1 en V2 vermeld in artikel 1 in werking op 1 juli 2025.
+```
+
+### gazette-2025-04-29-codt-r-iv-1-1 p-aab43ae710ad9822d18b9a88 (context by lk-4b885440-edcc-40ea-b6d2-f6eb43d7d197)
+
+```text
+Art. 8. De Minister van Ruimtelijke Ordening is belast met de uitvoering van dit besluit.
+Namen, 10 april 2025.
+Voor de Regering:
+De Minister-President en Minister van Begroting, Financiën, Onderzoek en Dierenwelzijn,
+A. DOLIMONT
+De Minister van Ruimtelijk Beleid, Infrastructuren, Mobiliteit en Plaatselijke Besturen,
+F. DESQUESNES
+AUTRES ARRETES — ANDERE BESLUITEN
+SERVICE PUBLIC FEDERAL MOBILITE ET TRANSPORTS FEDERALE OVERHEIDSDIENST MOBILITEIT EN VERVOER
+[C − 2025/003011] [C − 2025/003011]
+8 AVRIL 2025. — Arrêté ministériel relatif à l’agrément d’un centre 8 APRIL 2025. — Ministerieel besluit betreffende de erkenning
+d’examens pratiques dans le cadre de la navigation de plaisance van een praktijktestcentrum in het kader van de pleziervaart
+La Ministre de la mer du Nord et Le Ministre de la Mobilite, De Minister van Noordzee en de Minister van Mobiliteit,
+Vu le Code belge de la Navigation, l’article 5.2.2.6 ; Gelet op het Belgisch Scheepvaartwetboek, artikel 5.2.2.6;
+Vu l’arrêté royal du 28 juin 2019 relatif à la navigation de plaisance, Gelet op het koninklijk besluit van 28 juni 2019 betreffende de
+l’article 4.17 ; pleziervaart, artikel 4.17;
+Considérant que le demandeur remplit toutes les conditions prévues Overwegende dat de aanvrager voldoet aan alle voorwaarden
+aux articles 4.17 à 4.19 de l’arrêté royal du 28 juin 2019 relatif à la bepaald in de artikelen 4.17 tot en met 4.19 van het koninklijk besluit
+navigation de plaisance, van 28 juni 2019 betreffende de pleziervaart,
+Arrêtent : Besluiten:
+```
+
+### walloon-codt-r-iv-1-1-nomenclature-wallex-2025 p-af2e06d7753d513165101bb0 (context by lk-4b885440-edcc-40ea-b6d2-f6eb43d7d197)
+
+```text
+l’ intervention
+d’ urbanisme
+un architecte
+obligatoire d’
+permis
+limité
+Actes / travaux /
+Descriptions/caractéristiques
+installations
+d’une construction ou d’une installation dûment
+autorisée.
+Pour la mise en œuvre d’un programme
+d’action sur les rivières par une approche
+intégrée et sectorisée visé à l’article D. 33/3 du
+Livre II du Code de l’environnement,
+constituant le Code de l’eau, qui concerne :
+3 x x
+a) les travaux de remblais ou de déblais
+n’excédant pas 50 centimètres ;
+b) le dépôt et l’étalement des produits
+```
+
+### walloon-codt-r-iv-1-1-nomenclature-wallex-2025 p-7239f1abcd0bd6ab4f3e6465 (cited by lk-4b885440-edcc-40ea-b6d2-f6eb43d7d197)
+
+```text
+provenant des travaux de curage d’un
+cours d’eau.
+U Utilisation d’un Utiliser habituellement un terrain pour le
+terrain pour placement d’une ou plusieurs installations
+dépôts et mobiles au sens de l’article D.IV.4, alinéa 1er,
+installations 15°, b en vue de réaliser une « aire d’accueil à la
+mobiles ferme » au sens de l’article 252/1.D du Code
+wallon du Tourisme, en ce compris l’installation
+ou la transformation des impétrants nécessaires
+1 x x
+à la viabilisation du terrain, pour autant qu’elle
+soit conforme aux prescriptions décrétales et
+règlementaires du plan de secteur.
+Situation :
+Les actes et travaux ne sont pas situés dans une
+zone soumise à un aléa élevé d’inondation.
+Utiliser habituellement un terrain pour :
+a) le dépôt d’un ou plusieurs véhicules
+usagés, de mitrailles, de matériaux ou de
+déchets ;
+```
+
+### walloon-codt-r-iv-1-1-nomenclature-wallex-2025 p-8b00f5507d8df4d335200e61 (cited by lk-4b885440-edcc-40ea-b6d2-f6eb43d7d197)
+
+```text
+le placement d’une ou plusieurs installations
+mobiles, telles que roulottes, caravanes,
+2 véhicules désaffectés et tentes, à l’exception x x
+des installations mobiles autorisées par une
+autorisation visée par le Code wallon du
+tourisme, le décret du 4 mars 1991 relatif aux
+conditions d’exploitation des terrains de
+caravanage ou le décret de la Communauté
+germanophone du 9 mai 1994.
+V Structure Le placement d’un ou plusieurs abris mobiles au
+destinée à 1 sens de l’article 1er D, 2° du Code wallon du x x
+l’hébergement tourisme, aux conditions cumulatives suivantes :
+91
+CoDT – version applicable à partir du 1er mai 2025 (v.41.2)
+Ne requièrent pas
+Sont d’ impact
+Sont exonérés du
+l’ intervention
+d’ urbanisme
+un architecte
+```
+
+### walloon-codt-r-iv-1-1-nomenclature-wallex-2025 p-3e9e2de9493bbbb6a50c8851 (cited by lk-4b885440-edcc-40ea-b6d2-f6eb43d7d197)
+
+```text
+obligatoire d’
+permis
+limité
+Actes / travaux /
+Descriptions/caractéristiques
+installations
+touristique et de a) l’abri mobile a une superficie maximale
+loisirs de 50,00 m2 ;
+b) son placement ou sa construction ne
+nécessite pas de modification sensible du
+relief du sol ;
+c) il est situé :
+- dans un camping touristique ou dans
+un camping à la ferme autorisé en
+vertu du Code wallon du Tourisme ;
+- dans un terrain de caravanage
+autorisé en vertu du décret du 4
+mars 1991 relatif aux conditions
+d’exploitation des terrains de
+caravanage ;
+```
+
+### walloon-codt-r-iv-1-1-nomenclature-wallex-2025 p-98a541db009ed06cb06cfe7a (cited by lk-4b885440-edcc-40ea-b6d2-f6eb43d7d197)
+
+```text
+- dans un camping autorisé en vertu
+du décret du Conseil de la
+Communauté germanophone du 9
+mai 1994 sur le camping et les
+terrains de camping.
+Situation :
+Les actes et travaux ne sont pas situés dans une
+zone soumise à un aléa élevé d’inondation.
+La construction d’une terrasse avec ou sans
+balustrades qui respecte les conditions de
+l’article 249 AGW, alinéa 1er, 3° et alinéa 2 du
+Code wallon du Tourisme dans un camping
+touristique.
+Situation :
+2 x x
+Les actes et travaux ne sont pas situés dans une
+zone soumise à un aléa élevé d’inondation.
+Implantation : au niveau du sol.
+Condition : la création ne requiert pas de
+modification sensible du relief du sol au sens de
+```
+
+### walloon-codt-r-iv-1-1-nomenclature-wallex-2025 p-96b304cae3af762884f18318 (context by lk-4b885440-edcc-40ea-b6d2-f6eb43d7d197)
+
+```text
+l’article R.IV.4-3.
+La construction de cabanes en bois ou le
+3 placement de tentes, tipis, yourtes et bulles en x x
+zone forestière.
+L’enlèvement ou la démolition des
+hébergements touristiques ou de loisirs, de
+4 terrasses visés aux points 1 à 3 pour autant que x x
+les déchets provenant de la démolition ou de
+l’enlèvement soient évacués.
+92
+CoDT – version applicable à partir du 1er mai 2025 (v.41.2)
+Ne requièrent pas
+Sont d’ impact
+Sont exonérés du
+l’ intervention
+d’ urbanisme
+un architecte
+obligatoire d’
+permis
+limité
+```
+
+### walloon-heritage-code-2023-fr p-6d2c4dcdfd73552a058a82da (cited by lk-69d24110-3a8a-4f25-8c18-b708ba9bc1dd)
+
+```text
+17� la fiche patrimoniale : l'outil d'�valuation patrimoniale d'un bien relevant du patrimoine, �volutif et �tabli par le service d�sign� par le Gouvernement, qui constitue une aide � la d�cision dans le cadre d'une inscription sur la liste de sauvegarde, d'une demande de classement, de d�classement ou de requalification, d'une demande d'autorisation patrimoniale ou d'�tablissement d'un plan op�rationnel patrimonial;
+18� le fonctionnaire d�l�gu� de l'Urbanisme : l'agent vis� � l'article D.I.3 du CoDT;
+19� les fouilles arch�ologiques : les op�rations arch�ologiques qui impliquent la modification d'un bien ou d'un terrain, par le creusement, le d�capage ou le pr�l�vement d'un ou plusieurs biens arch�ologiques, destin�e � am�liorer la connaissance par l'enregistrement et l'exploitation des donn�es r�colt�es, parmi lesquelles on distingue les fouilles :
+a) de sauvetage : les fouilles relatives � un bien, un terrain ou un site arch�ologique en cours de destruction totale ou partielle;
+b) pr�ventives : les fouilles relatives � un bien ou un terrain menac� de destruction totale ou partielle dans un d�lai rapproch� et de mani�re in�luctable, en particulier dans le cadre d'un projet d'am�nagement ou d'urbanisme;
+c) de programme : les fouilles planifi�es � long terme et n�cessaires � l'�tude d'un th�me scientifique pr�cis ou d'un site arch�ologique dans son int�gralit�;
+20� l'inventaire r�gional du patrimoine : l'outil de recensement du patrimoine b�ti et non b�ti de la comp�tence de la R�gion wallonne, qui pr�sente, en tout ou en partie, une valeur patrimoniale au regard des int�r�ts et des crit�res vis�s � l'article D.2;
+21� la liste de sauvegarde : la liste des biens prot�g�s � titre temporaire en raison d'une menace de destruction, de d�molition ou de modification, provisoire ou d�finitive, et qui sont susceptibles d'�tre class�s;
+22� le ministre : le ministre qui a les monuments et les sites au sens de l'article 6, � 1er, I, 7�, de la loi sp�ciale du 8 ao�t 1980 de r�formes institutionnelles dans ses attributions;
+23� le monument : la r�alisation architecturale, sculpturale ou v�g�tale isol�e, en ce compris les �l�ments immobilis�s par incorporation ou destination et les biens mobiliers qui en font partie int�grante, notamment l'�quipement compl�mentaire et les �l�ments d�coratifs, et qui pr�sente une valeur patrimoniale au regard des crit�res et int�r�ts vis�s � l'article D.2;
+24� les op�rations arch�ologiques : l'ensemble des op�rations relatives aux prospections, aux sondages, aux fouilles et aux suivis arch�ologiques, en ce compris l'�tablissement des rapports y relatifs et leur publication;
+25� le patrimoine exceptionnel : l'ensemble des biens class�s qui pr�sentent un int�r�t patrimonial majeur � l'�chelle r�gionale et dont la liste est d�termin�e par un arr�t� du Gouvernement;
+26� le patrimoine mondial : tout bien ou ensemble de biens dont la valeur universelle exceptionnelle est reconnue par l'Organisation des Nations Unies pour l'Education, la Science et la Culture, en abr�g� l'UNESCO, en application de la Convention concernant la protection du patrimoine mondial culturel et naturel;
+27� le permis d'environnement : le permis vis� � l'article 1er, alin�a 1er, 1�, du d�cret du 11 mars 1999 relatif au permis d'environnement;
+28� [1 ...]1
+29� le permis d'urbanisation : le permis vis� � l'article D.IV.2, � 1er, du CoDT;
+30� le permis d'urbanisme : le permis vis� � l'article D.IV.4 du CoDT;
+31� [1 ...]1
+32� le permis unique : le permis vis� � l'article 1er, 12�, du d�cret du 11 mars 1999 relatif au permis d'environnement;
+33� le petit patrimoine populaire wallon : l'ensemble des petits �l�ments du patrimoine, class�s ou non class�s, qui rel�vent des cat�gories reconnues par le Gouvernement et qui pr�sentent un int�r�t patrimonial et culturel, qui sont visibles depuis l'espace public ou accessibles au public, qui servent de r�f�rence � une population locale ou contribuent � son sentiment d'appartenance;
+```
+
+### walloon-heritage-code-2023-fr p-4b6b44f45e9f95c8cd772bd2 (cited by lk-69d24110-3a8a-4f25-8c18-b708ba9bc1dd)
+
+```text
+34� le plan op�rationnel patrimonial : l'acte administratif pr�alable � la mise en oeuvre d'actes et de travaux qui ne n�cessitent pas un permis, � caract�re r�current ou qui n�cessitent un phasage, ainsi qu'� l'organisation d'�v�nements ou d'activit�s � caract�re r�current;
+35� le p�le " Am�nagement du territoire " : le p�le vis� � l'article 1er du d�cret du 6 novembre 2008 portant rationalisation de la fonction consultative;
+36� le propri�taire : toute personne physique ou morale de droit public ou de droit priv�, titulaire d'un droit r�el de propri�t�, de copropri�t�, d'usufruit, de servitude, d'emphyt�ose ou de superficie sur un bien;
+37� la prospection : l'op�ration arch�ologique destin�e � rep�rer des biens et des sites arch�ologiques sans y apporter de modifications;
+38� la r�affectation : la modification, partielle ou totale, de la fonction d'un bien class� ou assimil�, afin d'�viter sa d�gradation ou son abandon ou afin de l'adapter aux besoins et aux exigences de la nouvelle fonction qui lui est assign�e, tout en conservant les caract�ristiques patrimoniales qui ont justifi� le classement du bien;
+39� la restauration : l'ensemble des actes et travaux, autres que ceux relevant de l'entretien vis� au 15�, qui portent sur un bien class� ou assimil�, r�alis�s en vue de conserver et r�v�ler les caract�ristiques qui ont justifi� sa protection, de l'assainir, de conserver son authenticit� et de permettre son appropriation par la communaut�, ainsi que sa valorisation et sa r�affectation �ventuelle;
+40� le site : l'oeuvre de la nature ou l'oeuvre combin�e de l'homme et de la nature qui constitue un espace de valeur patrimoniale au regard des crit�res et int�r�ts vis�s � l'article D.2, suffisamment caract�ristique et coh�rent pour faire l'objet d'une d�limitation topographique;
+41� le site arch�ologique : le terrain, la formation g�ologique ou p�dologique, le b�timent, l'ensemble de b�timents ou le site ayant recel�, recelant ou �tant pr�sum� receler des biens arch�ologiques;
+42� les sondages arch�ologiques : les op�rations arch�ologiques qui impliquent la modification de l'�tat du sous-sol ou du b�ti, destin�e � s'assurer de l'existence de biens arch�ologiques ou de l'existence, de la nature et de l'�tendue d'un site arch�ologique, � l'exception de l'utilisation de mat�riel qui permet la d�tection ou la recherche d'objets m�talliques ou ferromagn�tiques en vue de les extraire du sol ou de l'eau conform�ment au chapitre 8 du titre 4;
+43� le suivi arch�ologique : l'op�ration arch�ologique qui consiste en une surveillance, par le service d�sign� par le Gouvernement, d'actes et travaux r�alis�s dans le cadre de la mise en oeuvre d'un permis d'urbanisme, d'un permis d'urbanisation, d'un permis d'environnement [2 ou d'un permis unique]2 et en la possibilit� pour le service d�sign� par le Gouvernement d'interrompre momentan�ment lesdits actes et travaux, localement ou compl�tement, afin de r�aliser les enregistrements graphiques et descriptifs, et le cas �ch�ant de proc�der � des fouilles arch�ologiques;
+44� la valorisation : toute action ou mesure qui consiste � faire conna�tre et � augmenter les qualit�s reconnues d'un ou plusieurs �l�ments du patrimoine relevant des comp�tences de la R�gion, au travers de la r�alisation d'actes et travaux, de la mise en oeuvre des �l�ments vis�s � l'article D.131 ou par la r�alisation de diverses actions de diffusion ou de promotion;
+45� la zone de protection : la zone �tablie autour d'un bien class� et d�limit�e par un p�rim�tre fix� en fonction des exigences de la conservation int�gr�e de ce bien;
+46� la zone tampon : l'aire qui entoure un bien ou un ensemble de biens inscrit sur la liste du patrimoine mondial dont l'usage et l'am�nagement sont soumis � des restrictions particuli�res afin d'assurer un surcro�t de protection � ce bien ou cet ensemble de biens et afin d'en pr�server la valeur universelle exceptionnelle.
+----------
+(1)<DRW 2023-12-13/11, art. 259, 005; En vigueur : 01-08-2024>
+(2)<DRW 2023-12-13/11, art. 260, 005; En vigueur : 01-08-2024>
+CHAPITRE 3. - Les modalit�s de communication et le calcul des d�lais
+```
+
+### walloon-heritage-code-2023-fr p-b36f894d2360e60e468cb182 (context by lk-69d24110-3a8a-4f25-8c18-b708ba9bc1dd)
+
+```text
+Art. D.4. Le Gouvernement d�termine les communications, les envois ou les r�ceptions vis�s dans le Code pour lesquels il est donn� date certaine, quel que soit le proc�d� utilis�.
+Le Gouvernement peut d�terminer la liste des proc�d�s qu'il reconna�t comme permettant de donner date certaine � la communication, � l'envoi et � la r�ception.
+Les recommand�s �lectroniques sont conformes aux dispositions du d�cret du 27 mars 2014 relatif aux communications par voie �lectronique entre les usagers et les autorit�s publiques wallonnes et de ses arr�t�s d'ex�cution.
+```
+
+### walloon-heritage-code-2023-fr p-2a5423cc298209bd50facd61 (context by lk-69d24110-3a8a-4f25-8c18-b708ba9bc1dd)
+
+```text
+Art. D.15. � 1er. L'arr�t� de classement est publi� au Moniteur belge et sur le site internet du service d�sign� par le Gouvernement.
+L'arr�t� de classement est notifi� :
+1� au propri�taire du bien;
+2� au coll�ge communal;
+3� � la Commission;
+4� � la Commission communale ou, � d�faut, au p�le " Am�nagement du territoire ";
+5� aux personnes vis�es � l'article D.12, alin�a 2, 2� � 7�, � la base de la demande de classement;
+6� au fonctionnaire d�l�gu� de l'Urbanisme.
+Dans les quinze jours de la notification vis�e � l'alin�a 2, le propri�taire en donne connaissance, par envoi, � la personne qui a la jouissance du bien, sous peine d'�tre tenu responsable solidairement en cas de violation des dispositions du Code ou du CoDT dont l'application d�coule du classement du bien. La notification au propri�taire fait mention de cette obligation.
+Dans les quinze jours de la r�ception de la notification, le coll�ge communal annonce l'arr�t� de classement par voie d'affiches � la maison communale et sur les lieux concern�s et ce, pendant trente jours au minimum, ainsi que sur le site internet de la commune si elle en dispose.
+L'arr�t� de classement prend ses effets � l'�gard des autorit�s et des personnes mentionn�es � l'alin�a 2 d�s sa notification ou � partir de sa publication au Moniteur belge si celle-ci est ant�rieure.
+Les mesures de publicit� vis�es par le pr�sent paragraphe visent � informer le public du classement d'un bien et ne portent pas sur l'identification du propri�taire du bien qui fait l'objet de l'arr�t� de classement. Sont publi�es uniquement les informations relatives � l'identification du bien et � la motivation du classement.
+� 2. La d�cision de refus de proc�der au classement du bien est notifi�e :
+1� au propri�taire du bien;
+2� au coll�ge communal; 3� � la Commission;
+4� aux personnes vis�es � l'article D.12, alin�a 2, 2� � 7�, � la base de la demande de classement;
+5� au fonctionnaire d�l�gu� de l'Urbanisme.
+Section 2. - La zone de protection
+```
+
+### walloon-heritage-code-2023-fr p-e26f243b07cf1a675e76d037 (cited by lk-69d24110-3a8a-4f25-8c18-b708ba9bc1dd)
+
+```text
+Art. D.16. � 1er. L'arr�t� de classement d'un bien peut �tablir une zone de protection autour du bien concern�.
+� 2. Post�rieurement au classement d'un bien, le Gouvernement peut �tablir une zone de protection ou modifier une zone de protection existante afin d'assurer la conservation int�gr�e de ce bien.
+L'�tablissement d'une zone de protection ou la modification d'une zone de protection existante s'effectue conform�ment aux articles D.12 � D.15.
+� 3. Le Gouvernement peut fixer les proc�dures et les modalit�s compl�mentaires en lien avec l'�tablissement ou la modification d'une zone de protection.
+Section 3. - La modification de l'arr�t� de classement ou le d�classement
+```
+
+### walloon-heritage-code-2023-fr p-1984526b3ca533f0e1cae189 (context by lk-69d24110-3a8a-4f25-8c18-b708ba9bc1dd)
+
+```text
+Art. D.17. Le Gouvernement peut entamer la proc�dure de modification d'un arr�t� de classement ou la proc�dure de d�classement d'un bien class� sur la base, soit :
+1� de la fiche patrimoniale;
+2� de l'examen de l'ad�quation de la mesure de protection adopt�e par rapport aux crit�res et int�r�ts vis�s � l'article D.2 ou s'il est �tabli que des circonstances nouvelles intervenues depuis la date de l'arr�t� de classement ont eu pour effet de diminuer ou supprimer la valeur patrimoniale d'un bien au regard de ces crit�res et int�r�ts.
+La modification d'un arr�t� de classement ou le d�classement d'un bien class� s'effectue conform�ment aux articles D.12 � D.15.
+Section 4. - Les �cussons et les panneaux
+```
+
+### walloon-heritage-code-2023-fr p-e82ff38302e8c308ff9bb8e7 (context by lk-69d24110-3a8a-4f25-8c18-b708ba9bc1dd)
+
+```text
+Art. D.31. Sauf disposition contraire pr�vue dans l'arr�t� de classement, tout bien class� est plac� sous le r�gime organis� par le chapitre Ier de la Convention de La Haye du 14 mai 1954 pour la protection des biens culturels en cas de conflit arm�.
+CHAPITRE 6. - L'inventaire r�gional du patrimoine
+```
+
+### walloon-heritage-code-2023-fr p-5a1bf7c8658ff5770846537b (cited by lk-69d24110-3a8a-4f25-8c18-b708ba9bc1dd)
+
+```text
+Art. D.32. � 1er. L'inventaire r�gional du patrimoine constitue un recensement du patrimoine b�ti et non b�ti de Wallonie qui pr�sente, en tout ou en partie, une valeur patrimoniale au niveau local au regard des crit�res et des int�r�ts vis�s � l'article D.2. Il a pour objectifs la connaissance, la protection et la gestion des biens inscrits, ainsi que la sensibilisation du public � ceux-ci.
+� 2. Le service d�sign� par le Gouvernement dresse la liste des biens inscrits � l'inventaire r�gional du patrimoine.
+Le service d�sign� par le Gouvernement peut pastiller un bien inscrit � l'inventaire r�gional du patrimoine. La pastille vise tout bien inscrit dot� d'une valeur patrimoniale particuli�re, sans distinction de typologie ou d'�poque, traduite par la concentration de plusieurs crit�res et int�r�ts vis�s � l'article D.2.
+Le coll�ge communal ou la Commission peut d'initiative proposer au service d�sign� par le Gouvernement une inscription ou un retrait d'un bien � l'inventaire r�gional du patrimoine, ainsi que l'apposition ou le retrait d'une pastille d'un bien d�j� inscrit � l'inventaire r�gional du patrimoine. La proposition de retrait d'un bien ou de la pastille est justifi�e par la disparition dudit bien ou des caract�ristiques qui ont justifi� son inscription.
+� 3. L'inventaire r�gional du patrimoine et ses mises � jour sont publi�s sur le site internet du service d�sign� par le Gouvernement. La liste des biens inscrits � l'inventaire r�gional patrimonial pastill�s et ses mises � jour sont publi�es au Moniteur belge et sur le site internet du service d�sign� par le Gouvernement.
+Les mesures de publicit� vis�es � l'alin�a 1er visent � informer le public de l'inscription d'un bien � l'inventaire r�gional du patrimoine ou de l'apposition d'une pastille sur un bien inscrit � l'inventaire r�gional du patrimoine. Elles ne portent pas sur l'identification du propri�taire du bien. Sont publi�es uniquement les informations relatives � l'identification du bien et � la motivation de l'inscription � l'inventaire r�gional du patrimoine ou de l'apposition de la pastille.
+� 4. Le Gouvernement arr�te les modalit�s relatives � l'�tablissement, la mise � jour et la publication de l'inventaire r�gional du patrimoine, ainsi que de la pastille.
+TITRE 3. - Les outils de conservation du patrimoine
+CHAPITRE 1er. - La fiche patrimoniale
+```
+
+### walloon-heritage-code-2023-fr p-5cfda94e04799584dd96a1c9 (context by lk-69d24110-3a8a-4f25-8c18-b708ba9bc1dd)
+
+```text
+Art. D.33. Une fiche patrimoniale comprend au minimum :
+1� l'�valuation patrimoniale du bien effectu�e sur la base des crit�res et des int�r�ts vis�s � l'article D.2, en vue de justifier sa protection;
+2� les indications techniques qui se rapportent � l'�tat physique g�n�ral et � la conservation du bien, �tablies sur la base d'une reconnaissance visuelle des pathologies qui l'affectent.
+La fiche patrimoniale est r�dig�e par le service d�sign� par le Gouvernement. Elle peut �tre compl�t�e, modifi�e et actualis�e par le service d�sign� par le Gouvernement.
+Le Gouvernement arr�te un mod�le-type et le contenu compl�mentaire �ventuel de la fiche patrimoniale.
+CHAPITRE 2. - L'autorisation patrimoniale
+Section 1e. - La demande d'autorisation patrimoniale
+```
+
+### walloon-heritage-code-2023-fr p-f3ef6e10fe9aaf16d81c5c8d (context by lk-69d24110-3a8a-4f25-8c18-b708ba9bc1dd)
+
+```text
+Art. D.3.Pour l'application du Code, l'on entend par :
+1� les actes et travaux conservatoires d'urgence : les actes et travaux r�versibles ex�cut�s ou projet�s aux fins d'assurer sans d�lai la sauvegarde de tout ou de la partie d'un bien class� ou assimil� menac� en raison de conditions climatiques inhabituelles, d'une catastrophe naturelle ou d'un �v�nement fortuit;
+2� l'Administration du Patrimoine : l'Agence wallonne du Patrimoine au sens du d�cret du 12 juillet 2017 �rigeant l'Agence wallonne du Patrimoine en service administratif � comptabilit� autonome et portant dissolution de l'Institut du Patrimoine wallon;
+3� l'autorisation patrimoniale : l'acte administratif pr�alable � la mise en oeuvre d'actes et travaux ou la r�alisation d'�v�nements ou d'activit�s portant sur un bien class� ou assimil�, qui encadre et fixe les interventions envisag�es afin de conserver les crit�res et int�r�ts qui ont justifi� la mesure de protection du bien;
+4� le bien arch�ologique : tout vestige mat�riel, y compris pal�ontologique, ou sa trace, situ� sur le sol, sous le sol ou sous les eaux, envisag� comme un t�moignage de l'activit� de l'homme ou de son environnement, d'�poques ou de civilisations r�volues, ind�pendamment de sa valeur artistique;
+5� le bien assimil� : tout bien inscrit sur la liste de sauvegarde ou soumis provisoirement aux effets du classement;
+6� le bien class� : tout bien qui fait l'objet d'une mesure de classement au titre de monument, de site, d'ensemble architectural ou de site arch�ologique en raison de sa valeur patrimoniale au regard des crit�res et int�r�ts vis�s � l'article D.2 afin d'en assurer sa protection;
+7� la carte arch�ologique : l'outil cartographique qui d�termine des p�rim�tres contenant tout ensemble de biens immobiliers b�tis ou non b�tis qui, en tout ou en partie, soit ont fait l'objet d'une d�couverte d'un ou plusieurs biens arch�ologiques, soit sont recens�s comme ayant recel�, recelant ou �tant pr�sum�s receler des biens arch�ologiques;
+8� le certificat d'urbanisme n� 2 : le certificat vis� � l'article D.IV.I, � 3, 2�, du CoDT;
+9� le CoDT : le Code du D�veloppement territorial;
+10� la Commission : la Commission royale des Monuments, Sites et Fouilles, en abr�g� : C.R.M.S.F.;
+11� la Commission communale : la Commission consultative communale d'Am�nagement du Territoire et de Mobilit�, en abr�g� " C.C.A.T.M. ", vis�e � l'article D.I.7 du CoDT;
+12� la conservation int�gr�e : l'ensemble des mesures qui, dans le respect des caract�ristiques qui ont justifi� la protection d'un bien, ont pour finalit� :
+a) d'assurer sa p�rennit�;
+b) de veiller � son maintien dans le cadre d'un environnement appropri�, b�ti ou non b�ti;
+c) de d�terminer une affectation ad�quate en vue de l'adapter, de mani�re durable, aux besoins sociaux, �conomiques, d�mographiques, �nerg�tiques, environnementaux ou d'accessibilit�;
+13� la d�couverte fortuite : toute mise au jour impr�vue ou par le pur effet du hasard d'un ou de plusieurs biens arch�ologiques;
+14� l'ensemble architectural : le groupement de constructions qui forme un ensemble coh�rent, en ce compris les �ventuels �l�ments qui les relient, par son int�gration dans le paysage et dans le contexte b�ti et non b�ti existant, et qui pr�sente une valeur patrimoniale au regard des crit�res et int�r�ts vis�s � l'article D.2;
+15� l'entretien : l'ensemble des actes et travaux pr�ventifs ou curatifs, provisoires ou d�finitifs, qui ne modifie ni l'aspect ext�rieur ou int�rieur, ni les mat�riaux, ni les structures portantes, ni le volume construit, ni les caract�ristiques qui ont justifi� la protection d'un bien class� ou assimil�;
+16� l'�tude pr�alable : l'ensemble des �tudes scientifiques, techniques, historiques et documentaires n�cessaires � l'�laboration d'un projet d'entretien ou de restauration et qui peuvent alimenter un fonds documentaire g�r� par le service d�sign� par le Gouvernement;
+```
+
+### walloon-heritage-code-2023-fr p-7e1a4a6c302bf746e5f5ae69 (context by lk-69d24110-3a8a-4f25-8c18-b708ba9bc1dd)
+
+```text
+Art. D.84. Selon les modalit�s arr�t�es par le Gouvernement, la R�gion wallonne peut recueillir toute documentation relative au patrimoine et en assurer la conservation et la diffusion, le cas �ch�ant, au travers d'un centre r�gional de documentation, y compris une mat�riauth�que.
+CHAPITRE 3. - Le petit patrimoine populaire wallon
+```
+
+### walloon-heritage-code-2023-fr p-859c071852fe12b30b7d4b2c (cited by lk-69d24110-3a8a-4f25-8c18-b708ba9bc1dd)
+
+```text
+Art. D.85. Le Gouvernement �tablit ou met � jour la liste des cat�gories de biens qui rel�vent du petit patrimoine populaire wallon.
+TITRE 6. - Les m�tiers du patrimoine
+```
+
+### walloon-heritage-code-2023-fr p-a2bac79230cb9c1cd1e51f8c (context by lk-69d24110-3a8a-4f25-8c18-b708ba9bc1dd)
+
+```text
+Art. D.86. Selon les dispositions arr�t�es par le Gouvernement, le service d�sign� par le Gouvernement assure la conservation des savoir-faire, la formation aux techniques traditionnelles et aux nouvelles technologies dans les m�tiers du patrimoine, ainsi que leur transmission, m�diation et valorisation.
+Les missions vis�es � l'alin�a 1er consistent � :
+1� offrir des formations th�oriques et pratiques qui ont trait aux m�tiers et techniques du patrimoine, en concertation avec les organismes r�gionaux de formation, et mettre en place un syst�me de reconnaissance de ces formations;
+2� organiser une infrastructure d'accueil qui contribue au bon fonctionnement de ces formations;
+3� recueillir toute documentation relative aux m�tiers du patrimoine et en assurer la conservation et la diffusion;
+4� organiser des manifestations et des activit�s qui visent, notamment, � rencontrer les objectifs fix�s par la F�d�ration Europ�enne pour les M�tiers du Patrimoine b�ti;
+5� conclure des accords et coop�rer avec les institutions comp�tentes en la mati�re et s'associer aux initiatives de la R�gion wallonne en mati�re de formation, d'insertion socio-professionnelle, d'action et de coh�sion sociales ainsi qu'avec le secteur de l'enseignement ou avec les associations professionnelles dans les secteurs de la construction, de l'ing�nierie et de l'artisanat;
+6� assurer la promotion des formations aux m�tiers du patrimoine en Belgique et � l'�tranger, ainsi que leur diffusion dans le cadre de la coop�ration internationale.
+TITRE 7. - Les aides
+CHAPITRE 1er. - L'assistance
+```
+
+### gazette-2025-04-29-codt-r-iv-1-1 p-bb75009463a6ed7e01954542 (cited by lk-ba7662c5-2014-4395-a804-0ddf4d32cd33, lk-dec778f0-b293-434c-b543-173c452ff437)
+
+```text
+protégé, du point de vue thermique, de l’environnement extérieur (air ou eau), du sol et de tous les espaces adjacents ;
+4° espace de cours et jardins : l’espace au sol à vocation d’agrément lié à une habitation situé soit à l’arrière, soit
+à l’avant, soit sur le côté de celle-ci et constitué : a) soit, d’une cour qui est l’espace pourvu d’un revêtement en dur ou
+en matériau discontinu ; b) soit, d’un jardin qui est l’espace végétalisé ; c) soit, d’une combinaison de ces deux éléments ;
+5° installation technique visée au point Y: les équipements techniques installés sur un site à proximité des antennes
+de télécommunications ou d’installations de télédistribution, de fibre optique, de transport et de distribution
+d’électricité et de gaz et qui sont nécessaires au bon fonctionnement et à la sécurité du site, tels que les câbles fixés au
+sol, les chemins de câbles couvrant les câbles fixés au sol, les caillebotis, les boîtiers de modules radio distants, les
+concentrateurs, l’éclairage, les rambardes de sécurité amovibles, les systèmes de protection anti-foudre, les dalles de
+stabilisation de mâts, transformateurs de mesure, de protections électriques et de point neutre, les batteries, les groupes
+électrogènes, les murs anti-bruits autour des transformateurs, les encuvements, citernes et cuves enterrées, l’égouttage
+interne ;
+6° pergola : la petite structure de jardin faite de poutres en forme de toiture soutenue par des colonnes, qui sert de
+support à des plantes grimpantes ;
+7° propriété : un ensemble immobilier homogène en droit et en fait ;
+8° ruche : une structure abritant une colonie d’abeilles ;
+9° rucher : un bâtiment construit pour abriter des ruches ;
+10° site technique déjà aménagé : les terrains sur lesquels se situent des installations pour la production, le
+transport et la distribution d’eau potable, d’électricité ou de gaz naturel ou pour l’épuration des eaux ;
+11° unité fonctionnelle : un ensemble d’éléments qui sont situés à proximité l’un de l’autre et qui, pris séparément
+```
+
+### gazette-2025-04-29-codt-r-iv-1-1 p-6f266f555cdf152b9d260ab3 (cited by lk-ba7662c5-2014-4395-a804-0ddf4d32cd33, lk-dec778f0-b293-434c-b543-173c452ff437)
+
+```text
+buitenkant van de muren, installatie of constructie, met uitzondering van het traditionele uitspringend deel of de
+architectonische elementen zoals erkers, onbedekte overhangende balkons en dakoverstekken;
+3° bouwschil : geheel van muren van het beschermde volume, gevormd door alle ruimten van een gebouw dat
+thermisch beschermd wordt van de buitenomgeving (lucht of water), van de bodem en alle omgevende ruimtes;″
+4° binnenplaats en tuin: de bij een woning behorende grondoppervlakte voor belevingsdoeleinden, gelegen hetzij
+aan de achterzijde, hetzij aan de voorzijde of aan de zijkant van de woning en bestaande uit: a) een binnenplaats, zijnde
+de ruimte voorzien van een verhard oppervlak of discontinu materiaal; b) een tuin, zijnde de begroeide ruimte; c) een
+combinatie van deze twee elementen;
+5° technische installatie bedoeld in punt Y : de technische uitrustingen, geplaatst in de nabijheid van de
+telecommunicatieantennes of kabeltelevisie-, glasvezel-, elektriciteits- en gastransmissie- en -distributie-installaties en
+die nodig zijn voor de goede werking en de veiligheid van de locatie, zoals aan de grond vastgemaakte kabels, de
+kabelgoten die bovenop aan de grond vastgemaakte kabels gevestigd zijn, de roostervloerplaten, de behuizing voor
+radiomodules op afstand, de verlichting, de verwijderbare veiligheidshandleiders, de bliksemafleidsystemen of de
+stabilisatieplaten voor masten, meet-, elektrische beveiligings- en nulpunttransformatoren, batterijen, generatoren,
+geluidsschermen rond transformatoren, ondergrondse kuipen, tanks en vaten, interne drainage;
+6° pergola: de kleine tuinstructuur bestaande uit dakvormige balken, ondersteund door kolommen, die
+klimplanten ondersteunen;
+7° eigendom: een in feite en in rechte homogeen onroerend geheel;
+8° bijenkorf: structuur waarin een bijenvolk ondergebracht is ;
+9° bijenkast: een gebouw, opgetrokken om bijenkorven in onder te brengen ;
+```
+
+### gazette-2025-04-29-codt-r-iv-1-1 p-9b0a102d692cf54184863bc5 (cited by lk-dec778f0-b293-434c-b543-173c452ff437)
+
+```text
+peuvent avoir des fonctions différentes mais qui, conjointement, contribuent à remplir une seule fonction principale ;
+12° volume annexe : une construction d’un volume isolé, situé sur la même propriété que le bâtiment principal et
+qui forme une unité fonctionnelle avec celui-ci ;
+13° volume secondaire : un volume contigu au bâtiment principal, autre qu’une véranda et qui forme une unité
+fonctionnelle avec celui-ci ; le volume secondaire peut être raccordé au volume principal par un élément avec toiture.
+»;
+14° point d’accès sans fil à portée limitée : un équipement d’accès sans fil au réseau à faible puissance, de taille
+réduite et de portée limitée, comprenant différents éléments tels qu’une unité de traitement du signal, une unité de
+radiofréquence, un système d’antenne, des connections câblées et un boitier, et utilisant le spectre radioélectrique sous
+licence ou en exemption de licence ou une combinaison de spectre radioélectrique sous licence et en exemption de
+licence, qui peut être utilisé comme une partie d’un réseau de communications électroniques public, qui peut être
+équipé d’une ou plusieurs antennes à faible impact visuel, et qui permet l’accès sans fil des utilisateurs aux réseaux de
+communications électroniques quelle que soit la topologie de réseau sous-jacente, qu’il s’agisse d’un réseau mobile ou
+fixe ;
+15° zone d’actes et travaux : le périmètre géographique au sein duquel sont exécutés les actes et travaux ou
+implantées les installations visées par la nomenclature ;
+16° zone soumise à un aléa élevé d’inondation : la zone d’actes et travaux est située en tout ou en partie dans une
+zone d’aléa élevé par débordement de cours d’eau ou axe d’aléa élevé par ruissellement concentré identifié dans la
+cartographie de l’aléa d’inondation adoptée par l’autorité de bassin en application de l’article D.53-2 du livre II du Code
+de l’environnement ;
+```
+
+### gazette-2025-04-29-codt-r-iv-1-1 p-ff2c376e8a080c62277ca7c2 (context by lk-dec778f0-b293-434c-b543-173c452ff437)
+
+```text
+17° engin de mobilité active : les cycles au sens du 2.15.1, les engins de déplacement non motorisé au sens du 2.15.2,
+1°, et les cycles motorisés au sens de l’article 2.15.3 du Code de la route.
+45482 MONITEUR BELGE — 29.04.2025 — BELGISCH STAATSBLAD
+0
+61
+7 #8
+1!9
+1
+0(:+<)10+'.2$%&*2
+1
+1 1
+/0*12$%+-3)412
+:%+*1.';.*1+0*2
+$%&'()*+,-.1
+9
+=>#=1
+!
+"#
+1
+5#"#
+```
+
+### gazette-2025-04-29-codt-r-iv-1-1 p-cf6727183531cdc8b38a0a8d (context by lk-dec778f0-b293-434c-b543-173c452ff437)
+
+```text
+10° reeds ingerichte technische locatie: de gronden waarop zich installaties bevinden voor de productie, het
+transport en de distributie van drinkwater, elektriciteit of aardgas of voor de waterverdamping;″
+11° functionele eenheid: een geheel van elementen, gelegen in elkaars nabijheid en die afzonderlijk verschillende
+functies kunnen uitoefenen maar samen bijdragen tot het vervullen van één enkele hoofdfunctie;
+12° bijgebouw: daaronder verstaan, een alleenstaand bouwvolume, ondergebracht op hetzelfde eigendom als het
+hoofdgebouw en dat er een functionele eenheid mee vormt;
+13° secundair volume : een ander bouwvolume als aanbouw aan het hoofdgebouw dan een veranda en die er een
+functionele eenheid mee vormt; het secundair bouwvolume kan door een dakelement op het hoofdgebouw aangesloten
+worden. ″;
+14° draadloze netwerktoegangsapparatuur met laag vermogen van kleine omvang die binnen een klein bereik
+werkt, bestaande uit verschillende operationele onderdelen, zoals een signaalverwerkingseenheid, een radiofrequentie-
+eenheid, een antennesysteem, kabelverbindingen en een behuizing en die gebruikmaakt van vergunningsplichtig of
+vergunningvrij radiospectrum of van een combinatie van beide, deel kan uitmaken van een openbaar elektronische-
+communicatienetwerk, uitgerust is met een of meerdere antennes met lage visuele impact, en aan de gebruikers
+toegang tot elektronischecommunicatienetwerken verleent, ongeacht of de onderliggende netwerktopologie mobiel
+dan wel vast is;
+15° zone van handelingen en werken: de geografische omtrek waarbinnen de handelingen en werken worden
+uitgevoerd of de installaties die onder de nomenclatuur vallen, zich bevinden;
+16° zone met een hoog overstromingsrisico: de zone waar handelingen en werken worden uitgevoerd, bevindt zich
+geheel of gedeeltelijk in een zone met een hoog overstromingsrisico als gevolg van het overlopen van waterlopen of
+```
+
