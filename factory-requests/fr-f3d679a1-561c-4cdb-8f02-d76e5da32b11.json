@@ -1,0 +1,1577 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-f3d679a1-561c-4cdb-8f02-d76e5da32b11",
+  "sessionId": "chatgpt-20261221-context-9f62",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 697,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-d34445bbb76d2485eb228be3",
+      "phase": "INITIAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "GPT-6.2",
+        "sessionId": "chatgpt-20261221-context-9f62"
+      },
+      "baseCommit": "7902ae6280dd07f5c3c77bda397380e9e32bfe62",
+      "startedAt": "2026-12-21T14:46:28Z",
+      "completedAt": "2026-12-21T17:37:11Z",
+      "assigned": [
+        "lk-21e9ab0d-0431-4b23-8a70-2689a68b2ed6",
+        "lk-39983f96-8783-4dc6-9046-4b42a17ab293",
+        "lk-3a982ea7-113f-4006-8d6f-d93051bd2e7a",
+        "lk-54e86423-4b08-4c9b-a9a5-90af63d196be",
+        "lk-5ac71299-6e0b-4c6e-930e-5a045d314341",
+        "lk-723bd37b-8c35-461c-adfb-842edda7b253",
+        "lk-77a37ed6-82da-44a7-aaaa-048b9f12c3cf",
+        "lk-7bc1e8a8-5256-4214-ab51-4db923ee6231",
+        "lk-8af59d96-0650-48cf-8368-a91e046d33e5",
+        "lk-9aa831af-7eb8-420f-aa47-0d41a7c38b0a"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-21e9ab0d-0431-4b23-8a70-2689a68b2ed6",
+          "inputSha256": "2b4f464e1b300a0ab5bd599633eca46afa879d7bd3c778f937555a5001dbb8ad",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "evidenceIds": [
+                "e3",
+                "e4",
+                "e5"
+              ],
+              "explanation": "The structured action does not represent the second limb of §1, 2° b), which includes relevant environmental/external-safety documents whether or not required by environmental regulation, or the new-product trigger in §1, 4°. The report obligation is conditional on the reporting regime of 4.1.8.1–2. The existing limitations acknowledge some omitted duties but cannot safely substitute for operational conditions.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Distinguish documents to be delivered from documents to be made available, include the new-product trigger and explicitly link annual-report duties to 4.1.8.1–2; preserve separate CPBW existence conditions.",
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-ca926e25c88005f1185ee9c0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f6b1cf003baad28340944e3f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5b6f1c0eb054fd2258a9fee5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d6bd304a5dc71b13e1501ae1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-eb3537e571214dd8a41c2adb",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-23a7cb43c440f50a1fb0f521",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e470ba957c0325a64d136143",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2ff4013acf9f2da7caaf1394",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Federal rules determining the existence of the competent worker-representation body were not independently reviewed."
+          ],
+          "attestation": {
+            "propositionSha256": "2b4f464e1b300a0ab5bd599633eca46afa879d7bd3c778f937555a5001dbb8ad",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "dependencyDigests": {},
+          "notes": "Bounded adverse semantic review; not a PASS or independent acceptance. Preserve unresolved context and refer correction to LR7-D."
+        },
+        {
+          "propositionId": "lk-3a982ea7-113f-4006-8d6f-d93051bd2e7a",
+          "inputSha256": "8e10252bbaf3e942e595ea738bc777d5ac4449462d344e5750dd7987ce348c0a",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions",
+              "evidenceIds": [
+                "e2",
+                "e3",
+                "e4"
+              ],
+              "explanation": "The structured A/B appointment rule omits 4.1.9.2.2 §8: when a change to an installation or classification list first introduces an A-marked activity, the already appointed B coordinator may remain appointed for all coordinator-liable activities. DABM 3.2.1 §3 also allows an authority-imposed appointment outside the ordinary §1–2 categories; letter N does not exhaust all permit-specific appointment considerations.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add the §8 grandfathering condition as a distinct exception, and distinguish the ordinary A/B/N classification rule from the permit authority's separate statutory power. Preserve the rubric-specific example and its capacity/aggregation conditions.",
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-f6b1cf003baad28340944e3f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-839e5193825acc9048070807",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-55de7eee4d2ae6263b14a2c6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3ed42c9d9bef6b5a3f97eeae",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-be700103fc8829b8136b1ea3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b9009d272fb4fd9b48083387",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-673d574fc6a45ed59149b7e0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8396367cbb4965c960513e53",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7f75a1dcf9f15c46b534e6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-41c7498fd8f9f15c46b534e6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2ff4013acf9f2da7caaf1394",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Full waste-rubric introductory exceptions and installation-specific permit conditions remain outside the verified example."
+          ],
+          "attestation": {
+            "propositionSha256": "8e10252bbaf3e942e595ea738bc777d5ac4449462d344e5750dd7987ce348c0a",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "dependencyDigests": {},
+          "notes": "Bounded adverse semantic review; not a PASS or independent acceptance. Preserve unresolved context and refer correction to LR7-D."
+        },
+        {
+          "propositionId": "lk-54e86423-4b08-4c9b-a9a5-90af63d196be",
+          "inputSha256": "87cde0f414d3cc125b91b408d06a93b34707a077c92b1eed5b2567dc1dcc4f93",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MAJOR",
+              "path": "/actor/text",
+              "evidenceIds": [
+                "e3",
+                "e4",
+                "e5"
+              ],
+              "explanation": "The proposition describes A or B installations without representing the condition that §3 applies to a technical unit or group containing a B activity only if it contains no activity covered by §2. The second-level diploma deeming rule cannot be applied to a mixed A/B group merely because a B rubric is present. The first- and second-subparagraph derogations must remain distinct.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Express §2/§3 priority for a technical unit or group, distinguish diploma derogation from temporary course derogation, and preserve the separate B-level deeming rule and external-coordinator recognition transition.",
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-f2816fb8b96d4590983c61b3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ae9c7e6c4331f20c3e1b730c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3a03fceab1e064b7456bbe8b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3ed42c9d9bef6b5a3f97eeae",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2ff4013acf9f2da7caaf1394",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Annex 4.1.9.2.2 diploma fields and VLAREL recognition evidence not independently verified for specific credentials."
+          ],
+          "attestation": {
+            "propositionSha256": "87cde0f414d3cc125b91b408d06a93b34707a077c92b1eed5b2567dc1dcc4f93",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "dependencyDigests": {},
+          "notes": "Bounded adverse semantic review; not a PASS or independent acceptance. Preserve unresolved context and refer correction to LR7-D."
+        },
+        {
+          "propositionId": "lk-5ac71299-6e0b-4c6e-930e-5a045d314341",
+          "inputSha256": "3424e10267fcb4380e4cda82a28ed4c58bf3cc7e9f825d1dd16f364efe6183b2",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions/0",
+              "evidenceIds": [
+                "e5",
+                "e6",
+                "e7",
+                "e8"
+              ],
+              "explanation": "The quarterly-frequency rule describes only one of the five installation categories eligible for annual controls if the management and online monitoring system conditions are met. The four others are unmanned water-abstraction installations, gas pressure-reduction stations, wind turbines and urban wastewater-treatment installations of agglomerations below 2,000 population equivalents. The generic phrase 'certain listed installations' cannot evaluate these boundaries.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Represent the exhaustive five-category list, the combined system/equivalence conditions, the permit override and the distinct quarterly versus annual minimums. Keep each coordinator task independently traceable.",
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-3eeab602cd5577d0e43bb359",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-28173713cba7b2d90b8cb6af",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b097d91e7d07110e22655d8b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7665d4d56fcf12d0e982ece4",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2ff4013acf9f2da7caaf1394",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Detailed Materials Decree reporting triggers are not established by this task/frequency review."
+          ],
+          "attestation": {
+            "propositionSha256": "3424e10267fcb4380e4cda82a28ed4c58bf3cc7e9f825d1dd16f364efe6183b2",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "dependencyDigests": {},
+          "notes": "Bounded adverse semantic review; not a PASS or independent acceptance. Preserve unresolved context and refer correction to LR7-D."
+        },
+        {
+          "propositionId": "lk-77a37ed6-82da-44a7-aaaa-048b9f12c3cf",
+          "inputSha256": "f0673e49e682616ba23054349b635713db169e99bfed80d1e4d6c855058a3839",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ACTOR",
+              "severity": "MAJOR",
+              "path": "/actor/text",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4"
+              ],
+              "explanation": "The actor field restricts the combined proposition to an operator appointing its employee. Section 1 prior consent is expressly employment-dependent, but §§2–3 appointment-file maintenance and supervisory replacement power are not restricted to employed coordinators. DABM 3.2.1 §4 expressly allows an external coordinator. Applying the actor restriction to the dossier would omit external appointments.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Split employment-dependent prior consent from appointment-file and supervisory replacement obligations applicable to operator appointments generally. The file contains dated agreement and all compliance documents.",
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-50471ecf0c8c20ddbb7acf1a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a10daebf51c6540853aaf132",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4a7c69718220251226d76e69",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7f75a1dcf9f15c46b534e6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2ff4013acf9f2da7caaf1394",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Detailed federal worker-representation rules and individual qualification facts not verified."
+          ],
+          "attestation": {
+            "propositionSha256": "f0673e49e682616ba23054349b635713db169e99bfed80d1e4d6c855058a3839",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "dependencyDigests": {},
+          "notes": "Bounded adverse semantic review; not a PASS or independent acceptance. Preserve unresolved context and refer correction to LR7-D."
+        },
+        {
+          "propositionId": "lk-8af59d96-0650-48cf-8368-a91e046d33e5",
+          "inputSha256": "3116b403fd379991547ad730939f455f28e18a76739bdd3099650fb62f947905",
+          "digestVersion": "2",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/timing",
+              "evidenceIds": [
+                "e1",
+                "e3",
+                "e4"
+              ],
+              "explanation": "The article establishes distinct annual report preparation/delivery and five-year availability obligations. Delivery has a named coordinator and recipient/first-full-year trigger; retention uses passive wording without expressly assigning the responsible actor. Combining them under the coordinator actor and the same deadline record obscures separate time and responsibility semantics, even though the limitation acknowledges the uncertainty.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Represent annual report preparation/delivery and retention as separate linked propositions; retain the express first-full-year exception and the 'in voorkomend geval' recipient qualifier. Preserve an unknown retention actor unless separately supported.",
+              "rootCause": "COMPOUND"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-b097d91e7d07110e22655d8b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3eeab602cd5577d0e43bb359",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-28173713cba7b2d90b8cb6af",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2ff4013acf9f2da7caaf1394",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "The retention duty's responsible actor and federal worker-representation applicability were not established beyond the cited paragraph."
+          ],
+          "attestation": {
+            "propositionSha256": "3116b403fd379991547ad730939f455f28e18a76739bdd3099650fb62f947905",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "dependencyDigests": {},
+          "notes": "Bounded adverse semantic review; not a PASS or independent acceptance. Preserve unresolved context and refer correction to LR7-D."
+        },
+        {
+          "propositionId": "lk-9aa831af-7eb8-420f-aa47-0d41a7c38b0a",
+          "inputSha256": "089e96f5e97758a2fc2f587ebc7455b498d3e6f747a632bddea0a3dbc4ee3d11",
+          "digestVersion": "2",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3"
+              ],
+              "explanation": "The record combines three separately assessable duties with distinct actors and triggers: coordinator training of thirty hours per calendar year with course-hour reduction; normal-working-time treatment only for an employee; and operator reimbursement of training costs. The exact §4 text supports these distinctions, but the compound actor/action representation makes independent applicability and timekeeping evaluation ambiguous.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Split the training-hour obligation, employment-conditional working-time treatment and operator reimbursement obligation. Link the same-calendar-year supplementary course offset only to the training-hour minimum. Do not infer payroll treatment beyond the provision.",
+              "rootCause": "COMPOUND"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-aa74449171bcb7b198ee4ed7",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f2816fb8b96d4590983c61b3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ae9c7e6c4331f20c3e1b730c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2ff4013acf9f2da7caaf1394",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Payroll implementation and credential evidence requirements not independently reviewed."
+          ],
+          "attestation": {
+            "propositionSha256": "089e96f5e97758a2fc2f587ebc7455b498d3e6f747a632bddea0a3dbc4ee3d11",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "dependencyDigests": {},
+          "notes": "Bounded adverse semantic review; not a PASS or independent acceptance. Preserve unresolved context and refer correction to LR7-D."
+        }
+      ],
+      "blocked": [
+        {
+          "propositionId": "lk-39983f96-8783-4dc6-9046-4b42a17ab293",
+          "inputSha256": "ddd0b51db771a56d5825bae3d6d9b1c51387171b9ad501ecdb12c28f0996c6be",
+          "reason": "LEGISLATIVE_CONTEXT_INCOMPLETE: complete original article 41 of the Flemish Government decree of 1 October 2026 (all amended classification rubrics, including the later article-41 passage segments beginning p-817670bd7e2c3b9626974007) and the applicable pre-filing Annex 1 versions have not been fully verified; article 74 and 76 text recovered, but precise transitional rubric scope remains unresolved."
+        },
+        {
+          "propositionId": "lk-723bd37b-8c35-461c-adfb-842edda7b253",
+          "inputSha256": "6c2366f45b72a607fe0089e2a09b9b939c3f5135464f0f0eec0ecd12de25bf5b",
+          "reason": "LEGISLATIVE_CONTEXT_INCOMPLETE: precise definition and general scope of 'voorval' under consolidated VLAREM II part 4 and its relationship to DABM 3.7.1 remain unverified. Articles 4.1.12.1–2 and 3.7.1 were retrieved, but the definition, scope and hierarchy of the drinking-water-source warning extension require resolution before a complete semantic judgment."
+        },
+        {
+          "propositionId": "lk-7bc1e8a8-5256-4214-ab51-4db923ee6231",
+          "inputSha256": "5491eff855c11c1a9beaf30c611eb7ab419b50291ce733f6a0431a6a172c8082",
+          "reason": "LEGISLATIVE_CONTEXT_INCOMPLETE: complete applicable original Energy Decision articles 6.5.1 and 6.5.9 (p-db61d1c56662fb02779219e0 and p-81ab097bf553d5be44f1bf44), and their operative implementing audit/energy-system duties, including distinction from the 6.5.16–17 energy-balance requirement, not fully verified. Article 4.1.9.3.1–3 deadlines were read; do not infer applicability from scope search excerpts."
+        }
+      ],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at 803935db9671f4cbf903846b1f9e10ca7c3e80f5",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 29.5
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at 803935db9671f4cbf903846b1f9e10ca7c3e80f5",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 4.3
+        }
+      ],
+      "sourceSnapshot": [
+        {
+          "sourceId": "flemish-vlarem-ii-industrial-emissions-amendment-decree-2026-10-01",
+          "sourceSha256": "2337a0927b6b183890e4d0abc972b219704770941667dc8a80ec20bc1f5373d0"
+        },
+        {
+          "sourceId": "flemish-vlarem-ii-1995",
+          "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+        },
+        {
+          "sourceId": "flemish-dabm-decree-1995",
+          "sourceSha256": "a2208b6263bf1be44a2d42d64e6ab494da806be93749e5c7f7855600190428eb"
+        }
+      ],
+      "notes": "LR7-C reassessment; adverse findings only; truthful non-blind attestation, incomplete broader context. Prepared evidence/graph checks pinned to 803935db; current records read on main 7902ae6; no proposition or prior finding modified. Three unresolved members explicitly blocked."
+    },
+    "assessments": [
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-21e9ab0d-0431-4b23-8a70-2689a68b2ed6",
+        "propositionDigest": "2b4f464e1b300a0ab5bd599633eca46afa879d7bd3c778f937555a5001dbb8ad",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-vlarem-ii-industrial-emissions-amendment-decree-2026-10-01": "2337a0927b6b183890e4d0abc972b219704770941667dc8a80ec20bc1f5373d0",
+          "flemish-vlarem-ii-1995": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+          "flemish-dabm-decree-1995": "a2208b6263bf1be44a2d42d64e6ab494da806be93749e5c7f7855600190428eb"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-21",
+        "reviewerSession": "chatgpt-20261221-context-9f62",
+        "resultReference": "docs/legal-knowledge/review/results/lp-d34445bbb76d2485eb228be3-INITIAL_REVIEW-chatgpt-20261221-context-9f62.json",
+        "resultSha256": "d00626f787b950fe53d2b61c96f6eaf8c116ce21f04a33d2c70c02aed7169e69",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "The structured action does not represent the second limb of §1, 2° b), which includes relevant environmental/external-safety documents whether or not required by environmental regulation, or the new-product trigger in §1, 4°. The report obligation is conditional on the reporting regime of 4.1.8.1–2. The existing limitations acknowledge some omitted duties but cannot safely substitute for operational conditions.",
+            "reviewedScope": "VLAREM II 4.1.9.5.1 §1; 4.1.9.1.1; 4.1.8.1–2",
+            "evidenceRefs": [
+              "p-ca926e25c88005f1185ee9c0",
+              "p-f6b1cf003baad28340944e3f",
+              "p-5b6f1c0eb054fd2258a9fee5",
+              "p-d6bd304a5dc71b13e1501ae1"
+            ],
+            "missingSources": [
+              "Federal rules determining the existence of the competent worker-representation body were not independently reviewed."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The operative excerpts establish the recorded finding; additional named context is unresolved.",
+            "reviewedScope": "VLAREM II 4.1.9.5.1 §1; 4.1.9.1.1; 4.1.8.1–2",
+            "evidenceRefs": [
+              "p-ca926e25c88005f1185ee9c0",
+              "p-f6b1cf003baad28340944e3f",
+              "p-5b6f1c0eb054fd2258a9fee5",
+              "p-d6bd304a5dc71b13e1501ae1"
+            ],
+            "missingSources": [
+              "Federal rules determining the existence of the competent worker-representation body were not independently reviewed."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Verified original passages support the bounded finding, not a full unrestricted applicability determination.",
+            "reviewedScope": "VLAREM II 4.1.9.5.1 §1; 4.1.9.1.1; 4.1.8.1–2",
+            "evidenceRefs": [
+              "p-ca926e25c88005f1185ee9c0",
+              "p-f6b1cf003baad28340944e3f",
+              "p-5b6f1c0eb054fd2258a9fee5",
+              "p-d6bd304a5dc71b13e1501ae1"
+            ],
+            "missingSources": [
+              "Federal rules determining the existence of the competent worker-representation body were not independently reviewed."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Article 76 sets 3 November 2026 for the relevant amendment; no complete post-amendment validity interval is independently attested.",
+            "reviewedScope": "VLAREM II 4.1.9.5.1 §1; 4.1.9.1.1; 4.1.8.1–2",
+            "evidenceRefs": [
+              "p-2ff4013acf9f2da7caaf1394"
+            ],
+            "missingSources": []
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "Conditional applicability only; actual company, installation and actor facts not adjudicated.",
+            "reviewedScope": "VLAREM II 4.1.9.5.1 §1; 4.1.9.1.1; 4.1.8.1–2",
+            "evidenceRefs": [
+              "p-ca926e25c88005f1185ee9c0",
+              "p-f6b1cf003baad28340944e3f",
+              "p-5b6f1c0eb054fd2258a9fee5",
+              "p-d6bd304a5dc71b13e1501ae1"
+            ],
+            "missingSources": [
+              "Federal rules determining the existence of the competent worker-representation body were not independently reviewed."
+            ],
+            "scenario": {
+              "actor": "Class 1 or 2 classified installation operator",
+              "jurisdiction": "BE-VLG",
+              "facts": [
+                "Applicable classified establishment",
+                "Applicable CPBW and reporting regime must be established"
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Distinct duties, conditions or independently evaluable triggers occur in one record; preserve each boundary.",
+            "reviewedScope": "VLAREM II 4.1.9.5.1 §1; 4.1.9.1.1; 4.1.8.1–2",
+            "evidenceRefs": [
+              "p-ca926e25c88005f1185ee9c0",
+              "p-f6b1cf003baad28340944e3f",
+              "p-5b6f1c0eb054fd2258a9fee5",
+              "p-d6bd304a5dc71b13e1501ae1"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No complete semantic comparison against the corpus was established.",
+            "reviewedScope": "VLAREM II 4.1.9.5.1 §1; 4.1.9.1.1; 4.1.8.1–2",
+            "evidenceRefs": [
+              "p-ca926e25c88005f1185ee9c0",
+              "p-f6b1cf003baad28340944e3f",
+              "p-5b6f1c0eb054fd2258a9fee5",
+              "p-d6bd304a5dc71b13e1501ae1"
+            ],
+            "missingSources": []
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Distinguish documents to be delivered from documents to be made available, include the new-product trigger and explicitly link annual-report duties to 4.1.8.1–2; preserve separate CPBW existence conditions.",
+            "reviewedScope": "VLAREM II 4.1.9.5.1 §1; 4.1.9.1.1; 4.1.8.1–2",
+            "evidenceRefs": [
+              "p-ca926e25c88005f1185ee9c0",
+              "p-f6b1cf003baad28340944e3f",
+              "p-5b6f1c0eb054fd2258a9fee5",
+              "p-d6bd304a5dc71b13e1501ae1"
+            ],
+            "missingSources": [
+              "Federal rules determining the existence of the competent worker-representation body were not independently reviewed."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONDITIONAL",
+            "rationale": "Conditional environmental-document workflow for a construction operator with a classified establishment and an applicable worker-representation body.",
+            "reviewedScope": "VLAREM II 4.1.9.5.1 §1; 4.1.9.1.1; 4.1.8.1–2",
+            "evidenceRefs": [
+              "p-ca926e25c88005f1185ee9c0",
+              "p-f6b1cf003baad28340944e3f",
+              "p-5b6f1c0eb054fd2258a9fee5",
+              "p-d6bd304a5dc71b13e1501ae1"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_CONTEXT"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-3a982ea7-113f-4006-8d6f-d93051bd2e7a",
+        "propositionDigest": "8e10252bbaf3e942e595ea738bc777d5ac4449462d344e5750dd7987ce348c0a",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-vlarem-ii-industrial-emissions-amendment-decree-2026-10-01": "2337a0927b6b183890e4d0abc972b219704770941667dc8a80ec20bc1f5373d0",
+          "flemish-vlarem-ii-1995": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+          "flemish-dabm-decree-1995": "a2208b6263bf1be44a2d42d64e6ab494da806be93749e5c7f7855600190428eb"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-21",
+        "reviewerSession": "chatgpt-20261221-context-9f62",
+        "resultReference": "docs/legal-knowledge/review/results/lp-d34445bbb76d2485eb228be3-INITIAL_REVIEW-chatgpt-20261221-context-9f62.json",
+        "resultSha256": "d00626f787b950fe53d2b61c96f6eaf8c116ce21f04a33d2c70c02aed7169e69",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "The structured A/B appointment rule omits 4.1.9.2.2 §8: when a change to an installation or classification list first introduces an A-marked activity, the already appointed B coordinator may remain appointed for all coordinator-liable activities. DABM 3.2.1 §3 also allows an authority-imposed appointment outside the ordinary §1–2 categories; letter N does not exhaust all permit-specific appointment considerations.",
+            "reviewedScope": "VLAREM II 4.1.9.2.1 §§1–2 and 4.1.9.2.2 §8; DABM 3.2.1; rubric 2.2.2 a) 2°",
+            "evidenceRefs": [
+              "p-f6b1cf003baad28340944e3f",
+              "p-839e5193825acc9048070807",
+              "p-55de7eee4d2ae6263b14a2c6",
+              "p-3ed42c9d9bef6b5a3f97eeae"
+            ],
+            "missingSources": [
+              "Full waste-rubric introductory exceptions and installation-specific permit conditions remain outside the verified example."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The operative excerpts establish the recorded finding; additional named context is unresolved.",
+            "reviewedScope": "VLAREM II 4.1.9.2.1 §§1–2 and 4.1.9.2.2 §8; DABM 3.2.1; rubric 2.2.2 a) 2°",
+            "evidenceRefs": [
+              "p-f6b1cf003baad28340944e3f",
+              "p-839e5193825acc9048070807",
+              "p-55de7eee4d2ae6263b14a2c6",
+              "p-3ed42c9d9bef6b5a3f97eeae"
+            ],
+            "missingSources": [
+              "Full waste-rubric introductory exceptions and installation-specific permit conditions remain outside the verified example."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Verified original passages support the bounded finding, not a full unrestricted applicability determination.",
+            "reviewedScope": "VLAREM II 4.1.9.2.1 §§1–2 and 4.1.9.2.2 §8; DABM 3.2.1; rubric 2.2.2 a) 2°",
+            "evidenceRefs": [
+              "p-f6b1cf003baad28340944e3f",
+              "p-839e5193825acc9048070807",
+              "p-55de7eee4d2ae6263b14a2c6",
+              "p-3ed42c9d9bef6b5a3f97eeae"
+            ],
+            "missingSources": [
+              "Full waste-rubric introductory exceptions and installation-specific permit conditions remain outside the verified example."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Article 76 sets 3 November 2026 for the relevant amendment; no complete post-amendment validity interval is independently attested.",
+            "reviewedScope": "VLAREM II 4.1.9.2.1 §§1–2 and 4.1.9.2.2 §8; DABM 3.2.1; rubric 2.2.2 a) 2°",
+            "evidenceRefs": [
+              "p-2ff4013acf9f2da7caaf1394"
+            ],
+            "missingSources": []
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "Conditional applicability only; actual company, installation and actor facts not adjudicated.",
+            "reviewedScope": "VLAREM II 4.1.9.2.1 §§1–2 and 4.1.9.2.2 §8; DABM 3.2.1; rubric 2.2.2 a) 2°",
+            "evidenceRefs": [
+              "p-f6b1cf003baad28340944e3f",
+              "p-839e5193825acc9048070807",
+              "p-55de7eee4d2ae6263b14a2c6",
+              "p-3ed42c9d9bef6b5a3f97eeae"
+            ],
+            "missingSources": [
+              "Full waste-rubric introductory exceptions and installation-specific permit conditions remain outside the verified example."
+            ],
+            "scenario": {
+              "actor": "Operator of a classified installation",
+              "jurisdiction": "BE-VLG",
+              "facts": [
+                "Column 5 classification code and existing coordinator appointment history are known",
+                "Permit-specific requirements must be checked"
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Distinct duties, conditions or independently evaluable triggers occur in one record; preserve each boundary.",
+            "reviewedScope": "VLAREM II 4.1.9.2.1 §§1–2 and 4.1.9.2.2 §8; DABM 3.2.1; rubric 2.2.2 a) 2°",
+            "evidenceRefs": [
+              "p-f6b1cf003baad28340944e3f",
+              "p-839e5193825acc9048070807",
+              "p-55de7eee4d2ae6263b14a2c6",
+              "p-3ed42c9d9bef6b5a3f97eeae"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No complete semantic comparison against the corpus was established.",
+            "reviewedScope": "VLAREM II 4.1.9.2.1 §§1–2 and 4.1.9.2.2 §8; DABM 3.2.1; rubric 2.2.2 a) 2°",
+            "evidenceRefs": [
+              "p-f6b1cf003baad28340944e3f",
+              "p-839e5193825acc9048070807",
+              "p-55de7eee4d2ae6263b14a2c6",
+              "p-3ed42c9d9bef6b5a3f97eeae"
+            ],
+            "missingSources": []
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Add the §8 grandfathering condition as a distinct exception, and distinguish the ordinary A/B/N classification rule from the permit authority's separate statutory power. Preserve the rubric-specific example and its capacity/aggregation conditions.",
+            "reviewedScope": "VLAREM II 4.1.9.2.1 §§1–2 and 4.1.9.2.2 §8; DABM 3.2.1; rubric 2.2.2 a) 2°",
+            "evidenceRefs": [
+              "p-f6b1cf003baad28340944e3f",
+              "p-839e5193825acc9048070807",
+              "p-55de7eee4d2ae6263b14a2c6",
+              "p-3ed42c9d9bef6b5a3f97eeae"
+            ],
+            "missingSources": [
+              "Full waste-rubric introductory exceptions and installation-specific permit conditions remain outside the verified example."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONDITIONAL",
+            "rationale": "Conditional compliance scheduling for classified construction yards, waste-treatment installations and operators.",
+            "reviewedScope": "VLAREM II 4.1.9.2.1 §§1–2 and 4.1.9.2.2 §8; DABM 3.2.1; rubric 2.2.2 a) 2°",
+            "evidenceRefs": [
+              "p-f6b1cf003baad28340944e3f",
+              "p-839e5193825acc9048070807",
+              "p-55de7eee4d2ae6263b14a2c6",
+              "p-3ed42c9d9bef6b5a3f97eeae"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_EXCEPTION"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-54e86423-4b08-4c9b-a9a5-90af63d196be",
+        "propositionDigest": "87cde0f414d3cc125b91b408d06a93b34707a077c92b1eed5b2567dc1dcc4f93",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-vlarem-ii-industrial-emissions-amendment-decree-2026-10-01": "2337a0927b6b183890e4d0abc972b219704770941667dc8a80ec20bc1f5373d0",
+          "flemish-vlarem-ii-1995": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+          "flemish-dabm-decree-1995": "a2208b6263bf1be44a2d42d64e6ab494da806be93749e5c7f7855600190428eb"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-21",
+        "reviewerSession": "chatgpt-20261221-context-9f62",
+        "resultReference": "docs/legal-knowledge/review/results/lp-d34445bbb76d2485eb228be3-INITIAL_REVIEW-chatgpt-20261221-context-9f62.json",
+        "resultSha256": "d00626f787b950fe53d2b61c96f6eaf8c116ce21f04a33d2c70c02aed7169e69",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "The proposition describes A or B installations without representing the condition that §3 applies to a technical unit or group containing a B activity only if it contains no activity covered by §2. The second-level diploma deeming rule cannot be applied to a mixed A/B group merely because a B rubric is present. The first- and second-subparagraph derogations must remain distinct.",
+            "reviewedScope": "VLAREM II 4.1.9.2.2 §§2–3 and §8",
+            "evidenceRefs": [
+              "p-f2816fb8b96d4590983c61b3",
+              "p-ae9c7e6c4331f20c3e1b730c",
+              "p-3a03fceab1e064b7456bbe8b",
+              "p-3ed42c9d9bef6b5a3f97eeae"
+            ],
+            "missingSources": [
+              "Annex 4.1.9.2.2 diploma fields and VLAREL recognition evidence not independently verified for specific credentials."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The operative excerpts establish the recorded finding; additional named context is unresolved.",
+            "reviewedScope": "VLAREM II 4.1.9.2.2 §§2–3 and §8",
+            "evidenceRefs": [
+              "p-f2816fb8b96d4590983c61b3",
+              "p-ae9c7e6c4331f20c3e1b730c",
+              "p-3a03fceab1e064b7456bbe8b",
+              "p-3ed42c9d9bef6b5a3f97eeae"
+            ],
+            "missingSources": [
+              "Annex 4.1.9.2.2 diploma fields and VLAREL recognition evidence not independently verified for specific credentials."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Verified original passages support the bounded finding, not a full unrestricted applicability determination.",
+            "reviewedScope": "VLAREM II 4.1.9.2.2 §§2–3 and §8",
+            "evidenceRefs": [
+              "p-f2816fb8b96d4590983c61b3",
+              "p-ae9c7e6c4331f20c3e1b730c",
+              "p-3a03fceab1e064b7456bbe8b",
+              "p-3ed42c9d9bef6b5a3f97eeae"
+            ],
+            "missingSources": [
+              "Annex 4.1.9.2.2 diploma fields and VLAREL recognition evidence not independently verified for specific credentials."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Article 76 sets 3 November 2026 for the relevant amendment; no complete post-amendment validity interval is independently attested.",
+            "reviewedScope": "VLAREM II 4.1.9.2.2 §§2–3 and §8",
+            "evidenceRefs": [
+              "p-2ff4013acf9f2da7caaf1394"
+            ],
+            "missingSources": []
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "Conditional applicability only; actual company, installation and actor facts not adjudicated.",
+            "reviewedScope": "VLAREM II 4.1.9.2.2 §§2–3 and §8",
+            "evidenceRefs": [
+              "p-f2816fb8b96d4590983c61b3",
+              "p-ae9c7e6c4331f20c3e1b730c",
+              "p-3a03fceab1e064b7456bbe8b",
+              "p-3ed42c9d9bef6b5a3f97eeae"
+            ],
+            "missingSources": [
+              "Annex 4.1.9.2.2 diploma fields and VLAREL recognition evidence not independently verified for specific credentials."
+            ],
+            "scenario": {
+              "actor": "Operator appointing an environmental coordinator",
+              "jurisdiction": "BE-VLG",
+              "facts": [
+                "A/B classification and composition of the technical unit or group",
+                "Actual prior recognition, employment and course history must be established"
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Distinct duties, conditions or independently evaluable triggers occur in one record; preserve each boundary.",
+            "reviewedScope": "VLAREM II 4.1.9.2.2 §§2–3 and §8",
+            "evidenceRefs": [
+              "p-f2816fb8b96d4590983c61b3",
+              "p-ae9c7e6c4331f20c3e1b730c",
+              "p-3a03fceab1e064b7456bbe8b",
+              "p-3ed42c9d9bef6b5a3f97eeae"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No complete semantic comparison against the corpus was established.",
+            "reviewedScope": "VLAREM II 4.1.9.2.2 §§2–3 and §8",
+            "evidenceRefs": [
+              "p-f2816fb8b96d4590983c61b3",
+              "p-ae9c7e6c4331f20c3e1b730c",
+              "p-3a03fceab1e064b7456bbe8b",
+              "p-3ed42c9d9bef6b5a3f97eeae"
+            ],
+            "missingSources": []
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Express §2/§3 priority for a technical unit or group, distinguish diploma derogation from temporary course derogation, and preserve the separate B-level deeming rule and external-coordinator recognition transition.",
+            "reviewedScope": "VLAREM II 4.1.9.2.2 §§2–3 and §8",
+            "evidenceRefs": [
+              "p-f2816fb8b96d4590983c61b3",
+              "p-ae9c7e6c4331f20c3e1b730c",
+              "p-3a03fceab1e064b7456bbe8b",
+              "p-3ed42c9d9bef6b5a3f97eeae"
+            ],
+            "missingSources": [
+              "Annex 4.1.9.2.2 diploma fields and VLAREL recognition evidence not independently verified for specific credentials."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONDITIONAL",
+            "rationale": "Conditional qualification and appointment workflow for classified installation operators.",
+            "reviewedScope": "VLAREM II 4.1.9.2.2 §§2–3 and §8",
+            "evidenceRefs": [
+              "p-f2816fb8b96d4590983c61b3",
+              "p-ae9c7e6c4331f20c3e1b730c",
+              "p-3a03fceab1e064b7456bbe8b",
+              "p-3ed42c9d9bef6b5a3f97eeae"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_CONDITION"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-5ac71299-6e0b-4c6e-930e-5a045d314341",
+        "propositionDigest": "3424e10267fcb4380e4cda82a28ed4c58bf3cc7e9f825d1dd16f364efe6183b2",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-vlarem-ii-industrial-emissions-amendment-decree-2026-10-01": "2337a0927b6b183890e4d0abc972b219704770941667dc8a80ec20bc1f5373d0",
+          "flemish-vlarem-ii-1995": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+          "flemish-dabm-decree-1995": "a2208b6263bf1be44a2d42d64e6ab494da806be93749e5c7f7855600190428eb"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-21",
+        "reviewerSession": "chatgpt-20261221-context-9f62",
+        "resultReference": "docs/legal-knowledge/review/results/lp-d34445bbb76d2485eb228be3-INITIAL_REVIEW-chatgpt-20261221-context-9f62.json",
+        "resultSha256": "d00626f787b950fe53d2b61c96f6eaf8c116ce21f04a33d2c70c02aed7169e69",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "The quarterly-frequency rule describes only one of the five installation categories eligible for annual controls if the management and online monitoring system conditions are met. The four others are unmanned water-abstraction installations, gas pressure-reduction stations, wind turbines and urban wastewater-treatment installations of agglomerations below 2,000 population equivalents. The generic phrase 'certain listed installations' cannot evaluate these boundaries.",
+            "reviewedScope": "VLAREM II 4.1.9.2.3 §1",
+            "evidenceRefs": [
+              "p-3eeab602cd5577d0e43bb359",
+              "p-28173713cba7b2d90b8cb6af",
+              "p-b097d91e7d07110e22655d8b",
+              "p-7665d4d56fcf12d0e982ece4"
+            ],
+            "missingSources": [
+              "Detailed Materials Decree reporting triggers are not established by this task/frequency review."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The operative excerpts establish the recorded finding; additional named context is unresolved.",
+            "reviewedScope": "VLAREM II 4.1.9.2.3 §1",
+            "evidenceRefs": [
+              "p-3eeab602cd5577d0e43bb359",
+              "p-28173713cba7b2d90b8cb6af",
+              "p-b097d91e7d07110e22655d8b",
+              "p-7665d4d56fcf12d0e982ece4"
+            ],
+            "missingSources": [
+              "Detailed Materials Decree reporting triggers are not established by this task/frequency review."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Verified original passages support the bounded finding, not a full unrestricted applicability determination.",
+            "reviewedScope": "VLAREM II 4.1.9.2.3 §1",
+            "evidenceRefs": [
+              "p-3eeab602cd5577d0e43bb359",
+              "p-28173713cba7b2d90b8cb6af",
+              "p-b097d91e7d07110e22655d8b",
+              "p-7665d4d56fcf12d0e982ece4"
+            ],
+            "missingSources": [
+              "Detailed Materials Decree reporting triggers are not established by this task/frequency review."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Article 76 sets 3 November 2026 for the relevant amendment; no complete post-amendment validity interval is independently attested.",
+            "reviewedScope": "VLAREM II 4.1.9.2.3 §1",
+            "evidenceRefs": [
+              "p-2ff4013acf9f2da7caaf1394"
+            ],
+            "missingSources": []
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "Conditional applicability only; actual company, installation and actor facts not adjudicated.",
+            "reviewedScope": "VLAREM II 4.1.9.2.3 §1",
+            "evidenceRefs": [
+              "p-3eeab602cd5577d0e43bb359",
+              "p-28173713cba7b2d90b8cb6af",
+              "p-b097d91e7d07110e22655d8b",
+              "p-7665d4d56fcf12d0e982ece4"
+            ],
+            "missingSources": [
+              "Detailed Materials Decree reporting triggers are not established by this task/frequency review."
+            ],
+            "scenario": {
+              "actor": "Environmental coordinator",
+              "jurisdiction": "BE-VLG",
+              "facts": [
+                "Classified installation and permit conditions",
+                "Installation category and qualifying management and online control systems"
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Distinct duties, conditions or independently evaluable triggers occur in one record; preserve each boundary.",
+            "reviewedScope": "VLAREM II 4.1.9.2.3 §1",
+            "evidenceRefs": [
+              "p-3eeab602cd5577d0e43bb359",
+              "p-28173713cba7b2d90b8cb6af",
+              "p-b097d91e7d07110e22655d8b",
+              "p-7665d4d56fcf12d0e982ece4"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No complete semantic comparison against the corpus was established.",
+            "reviewedScope": "VLAREM II 4.1.9.2.3 §1",
+            "evidenceRefs": [
+              "p-3eeab602cd5577d0e43bb359",
+              "p-28173713cba7b2d90b8cb6af",
+              "p-b097d91e7d07110e22655d8b",
+              "p-7665d4d56fcf12d0e982ece4"
+            ],
+            "missingSources": []
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Represent the exhaustive five-category list, the combined system/equivalence conditions, the permit override and the distinct quarterly versus annual minimums. Keep each coordinator task independently traceable.",
+            "reviewedScope": "VLAREM II 4.1.9.2.3 §1",
+            "evidenceRefs": [
+              "p-3eeab602cd5577d0e43bb359",
+              "p-28173713cba7b2d90b8cb6af",
+              "p-b097d91e7d07110e22655d8b",
+              "p-7665d4d56fcf12d0e982ece4"
+            ],
+            "missingSources": [
+              "Detailed Materials Decree reporting triggers are not established by this task/frequency review."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONDITIONAL",
+            "rationale": "Conditional inspection scheduling and coordinator task records at classified construction-operated sites.",
+            "reviewedScope": "VLAREM II 4.1.9.2.3 §1",
+            "evidenceRefs": [
+              "p-3eeab602cd5577d0e43bb359",
+              "p-28173713cba7b2d90b8cb6af",
+              "p-b097d91e7d07110e22655d8b",
+              "p-7665d4d56fcf12d0e982ece4"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_EXCEPTION"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-77a37ed6-82da-44a7-aaaa-048b9f12c3cf",
+        "propositionDigest": "f0673e49e682616ba23054349b635713db169e99bfed80d1e4d6c855058a3839",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-vlarem-ii-industrial-emissions-amendment-decree-2026-10-01": "2337a0927b6b183890e4d0abc972b219704770941667dc8a80ec20bc1f5373d0",
+          "flemish-vlarem-ii-1995": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+          "flemish-dabm-decree-1995": "a2208b6263bf1be44a2d42d64e6ab494da806be93749e5c7f7855600190428eb"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-21",
+        "reviewerSession": "chatgpt-20261221-context-9f62",
+        "resultReference": "docs/legal-knowledge/review/results/lp-d34445bbb76d2485eb228be3-INITIAL_REVIEW-chatgpt-20261221-context-9f62.json",
+        "resultSha256": "d00626f787b950fe53d2b61c96f6eaf8c116ce21f04a33d2c70c02aed7169e69",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "The actor field restricts the combined proposition to an operator appointing its employee. Section 1 prior consent is expressly employment-dependent, but §§2–3 appointment-file maintenance and supervisory replacement power are not restricted to employed coordinators. DABM 3.2.1 §4 expressly allows an external coordinator. Applying the actor restriction to the dossier would omit external appointments.",
+            "reviewedScope": "VLAREM II 4.1.9.2.4 §§1–3; DABM 3.2.1 §4",
+            "evidenceRefs": [
+              "p-50471ecf0c8c20ddbb7acf1a",
+              "p-a10daebf51c6540853aaf132",
+              "p-4a7c69718220251226d76e69",
+              "p-7f75a1dcf9f15c46b534e6"
+            ],
+            "missingSources": [
+              "Detailed federal worker-representation rules and individual qualification facts not verified."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The operative excerpts establish the recorded finding; additional named context is unresolved.",
+            "reviewedScope": "VLAREM II 4.1.9.2.4 §§1–3; DABM 3.2.1 §4",
+            "evidenceRefs": [
+              "p-50471ecf0c8c20ddbb7acf1a",
+              "p-a10daebf51c6540853aaf132",
+              "p-4a7c69718220251226d76e69",
+              "p-7f75a1dcf9f15c46b534e6"
+            ],
+            "missingSources": [
+              "Detailed federal worker-representation rules and individual qualification facts not verified."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Verified original passages support the bounded finding, not a full unrestricted applicability determination.",
+            "reviewedScope": "VLAREM II 4.1.9.2.4 §§1–3; DABM 3.2.1 §4",
+            "evidenceRefs": [
+              "p-50471ecf0c8c20ddbb7acf1a",
+              "p-a10daebf51c6540853aaf132",
+              "p-4a7c69718220251226d76e69",
+              "p-7f75a1dcf9f15c46b534e6"
+            ],
+            "missingSources": [
+              "Detailed federal worker-representation rules and individual qualification facts not verified."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Article 76 sets 3 November 2026 for the relevant amendment; no complete post-amendment validity interval is independently attested.",
+            "reviewedScope": "VLAREM II 4.1.9.2.4 §§1–3; DABM 3.2.1 §4",
+            "evidenceRefs": [
+              "p-2ff4013acf9f2da7caaf1394"
+            ],
+            "missingSources": []
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "Conditional applicability only; actual company, installation and actor facts not adjudicated.",
+            "reviewedScope": "VLAREM II 4.1.9.2.4 §§1–3; DABM 3.2.1 §4",
+            "evidenceRefs": [
+              "p-50471ecf0c8c20ddbb7acf1a",
+              "p-a10daebf51c6540853aaf132",
+              "p-4a7c69718220251226d76e69",
+              "p-7f75a1dcf9f15c46b534e6"
+            ],
+            "missingSources": [
+              "Detailed federal worker-representation rules and individual qualification facts not verified."
+            ],
+            "scenario": {
+              "actor": "Operator appointing a coordinator",
+              "jurisdiction": "BE-VLG",
+              "facts": [
+                "Employment or external appointment status",
+                "Relevant worker-representation body when applicable"
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Distinct duties, conditions or independently evaluable triggers occur in one record; preserve each boundary.",
+            "reviewedScope": "VLAREM II 4.1.9.2.4 §§1–3; DABM 3.2.1 §4",
+            "evidenceRefs": [
+              "p-50471ecf0c8c20ddbb7acf1a",
+              "p-a10daebf51c6540853aaf132",
+              "p-4a7c69718220251226d76e69",
+              "p-7f75a1dcf9f15c46b534e6"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No complete semantic comparison against the corpus was established.",
+            "reviewedScope": "VLAREM II 4.1.9.2.4 §§1–3; DABM 3.2.1 §4",
+            "evidenceRefs": [
+              "p-50471ecf0c8c20ddbb7acf1a",
+              "p-a10daebf51c6540853aaf132",
+              "p-4a7c69718220251226d76e69",
+              "p-7f75a1dcf9f15c46b534e6"
+            ],
+            "missingSources": []
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Split employment-dependent prior consent from appointment-file and supervisory replacement obligations applicable to operator appointments generally. The file contains dated agreement and all compliance documents.",
+            "reviewedScope": "VLAREM II 4.1.9.2.4 §§1–3; DABM 3.2.1 §4",
+            "evidenceRefs": [
+              "p-50471ecf0c8c20ddbb7acf1a",
+              "p-a10daebf51c6540853aaf132",
+              "p-4a7c69718220251226d76e69",
+              "p-7f75a1dcf9f15c46b534e6"
+            ],
+            "missingSources": [
+              "Detailed federal worker-representation rules and individual qualification facts not verified."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONDITIONAL",
+            "rationale": "Conditional appointment-document and oversight workflow for a classified installation operator.",
+            "reviewedScope": "VLAREM II 4.1.9.2.4 §§1–3; DABM 3.2.1 §4",
+            "evidenceRefs": [
+              "p-50471ecf0c8c20ddbb7acf1a",
+              "p-a10daebf51c6540853aaf132",
+              "p-4a7c69718220251226d76e69",
+              "p-7f75a1dcf9f15c46b534e6"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "INCORRECT_ACTOR"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-8af59d96-0650-48cf-8368-a91e046d33e5",
+        "propositionDigest": "3116b403fd379991547ad730939f455f28e18a76739bdd3099650fb62f947905",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-vlarem-ii-industrial-emissions-amendment-decree-2026-10-01": "2337a0927b6b183890e4d0abc972b219704770941667dc8a80ec20bc1f5373d0",
+          "flemish-vlarem-ii-1995": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+          "flemish-dabm-decree-1995": "a2208b6263bf1be44a2d42d64e6ab494da806be93749e5c7f7855600190428eb"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-21",
+        "reviewerSession": "chatgpt-20261221-context-9f62",
+        "resultReference": "docs/legal-knowledge/review/results/lp-d34445bbb76d2485eb228be3-INITIAL_REVIEW-chatgpt-20261221-context-9f62.json",
+        "resultSha256": "d00626f787b950fe53d2b61c96f6eaf8c116ce21f04a33d2c70c02aed7169e69",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "UNVERIFIED",
+            "rationale": "The article establishes distinct annual report preparation/delivery and five-year availability obligations. Delivery has a named coordinator and recipient/first-full-year trigger; retention uses passive wording without expressly assigning the responsible actor. Combining them under the coordinator actor and the same deadline record obscures separate time and responsibility semantics, even though the limitation acknowledges the uncertainty.",
+            "reviewedScope": "VLAREM II 4.1.9.2.3 §3",
+            "evidenceRefs": [
+              "p-b097d91e7d07110e22655d8b",
+              "p-3eeab602cd5577d0e43bb359",
+              "p-28173713cba7b2d90b8cb6af"
+            ],
+            "missingSources": [
+              "The retention duty's responsible actor and federal worker-representation applicability were not established beyond the cited paragraph."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The operative excerpts establish the recorded finding; additional named context is unresolved.",
+            "reviewedScope": "VLAREM II 4.1.9.2.3 §3",
+            "evidenceRefs": [
+              "p-b097d91e7d07110e22655d8b",
+              "p-3eeab602cd5577d0e43bb359",
+              "p-28173713cba7b2d90b8cb6af"
+            ],
+            "missingSources": [
+              "The retention duty's responsible actor and federal worker-representation applicability were not established beyond the cited paragraph."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Verified original passages support the bounded finding, not a full unrestricted applicability determination.",
+            "reviewedScope": "VLAREM II 4.1.9.2.3 §3",
+            "evidenceRefs": [
+              "p-b097d91e7d07110e22655d8b",
+              "p-3eeab602cd5577d0e43bb359",
+              "p-28173713cba7b2d90b8cb6af"
+            ],
+            "missingSources": [
+              "The retention duty's responsible actor and federal worker-representation applicability were not established beyond the cited paragraph."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Article 76 sets 3 November 2026 for the relevant amendment; no complete post-amendment validity interval is independently attested.",
+            "reviewedScope": "VLAREM II 4.1.9.2.3 §3",
+            "evidenceRefs": [
+              "p-2ff4013acf9f2da7caaf1394"
+            ],
+            "missingSources": []
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "Conditional applicability only; actual company, installation and actor facts not adjudicated.",
+            "reviewedScope": "VLAREM II 4.1.9.2.3 §3",
+            "evidenceRefs": [
+              "p-b097d91e7d07110e22655d8b",
+              "p-3eeab602cd5577d0e43bb359",
+              "p-28173713cba7b2d90b8cb6af"
+            ],
+            "missingSources": [
+              "The retention duty's responsible actor and federal worker-representation applicability were not established beyond the cited paragraph."
+            ],
+            "scenario": {
+              "actor": "Environmental coordinator for preparation and delivery; retention actor not expressly named",
+              "jurisdiction": "BE-VLG",
+              "facts": [
+                "First full year of activity and reporting year",
+                "Existence of the recipient bodies"
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Distinct duties, conditions or independently evaluable triggers occur in one record; preserve each boundary.",
+            "reviewedScope": "VLAREM II 4.1.9.2.3 §3",
+            "evidenceRefs": [
+              "p-b097d91e7d07110e22655d8b",
+              "p-3eeab602cd5577d0e43bb359",
+              "p-28173713cba7b2d90b8cb6af"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No complete semantic comparison against the corpus was established.",
+            "reviewedScope": "VLAREM II 4.1.9.2.3 §3",
+            "evidenceRefs": [
+              "p-b097d91e7d07110e22655d8b",
+              "p-3eeab602cd5577d0e43bb359",
+              "p-28173713cba7b2d90b8cb6af"
+            ],
+            "missingSources": []
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Represent annual report preparation/delivery and retention as separate linked propositions; retain the express first-full-year exception and the 'in voorkomend geval' recipient qualifier. Preserve an unknown retention actor unless separately supported.",
+            "reviewedScope": "VLAREM II 4.1.9.2.3 §3",
+            "evidenceRefs": [
+              "p-b097d91e7d07110e22655d8b",
+              "p-3eeab602cd5577d0e43bb359",
+              "p-28173713cba7b2d90b8cb6af"
+            ],
+            "missingSources": [
+              "The retention duty's responsible actor and federal worker-representation applicability were not established beyond the cited paragraph."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONDITIONAL",
+            "rationale": "Conditional document retention and reporting schedule for classified installation operators.",
+            "reviewedScope": "VLAREM II 4.1.9.2.3 §3",
+            "evidenceRefs": [
+              "p-b097d91e7d07110e22655d8b",
+              "p-3eeab602cd5577d0e43bb359",
+              "p-28173713cba7b2d90b8cb6af"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "NON_ATOMIC"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-9aa831af-7eb8-420f-aa47-0d41a7c38b0a",
+        "propositionDigest": "089e96f5e97758a2fc2f587ebc7455b498d3e6f747a632bddea0a3dbc4ee3d11",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-vlarem-ii-industrial-emissions-amendment-decree-2026-10-01": "2337a0927b6b183890e4d0abc972b219704770941667dc8a80ec20bc1f5373d0",
+          "flemish-vlarem-ii-1995": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+          "flemish-dabm-decree-1995": "a2208b6263bf1be44a2d42d64e6ab494da806be93749e5c7f7855600190428eb"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-21",
+        "reviewerSession": "chatgpt-20261221-context-9f62",
+        "resultReference": "docs/legal-knowledge/review/results/lp-d34445bbb76d2485eb228be3-INITIAL_REVIEW-chatgpt-20261221-context-9f62.json",
+        "resultSha256": "d00626f787b950fe53d2b61c96f6eaf8c116ce21f04a33d2c70c02aed7169e69",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "UNVERIFIED",
+            "rationale": "The record combines three separately assessable duties with distinct actors and triggers: coordinator training of thirty hours per calendar year with course-hour reduction; normal-working-time treatment only for an employee; and operator reimbursement of training costs. The exact §4 text supports these distinctions, but the compound actor/action representation makes independent applicability and timekeeping evaluation ambiguous.",
+            "reviewedScope": "VLAREM II 4.1.9.2.2 §4 and §§2–3 course reference",
+            "evidenceRefs": [
+              "p-aa74449171bcb7b198ee4ed7",
+              "p-f2816fb8b96d4590983c61b3",
+              "p-ae9c7e6c4331f20c3e1b730c"
+            ],
+            "missingSources": [
+              "Payroll implementation and credential evidence requirements not independently reviewed."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The operative excerpts establish the recorded finding; additional named context is unresolved.",
+            "reviewedScope": "VLAREM II 4.1.9.2.2 §4 and §§2–3 course reference",
+            "evidenceRefs": [
+              "p-aa74449171bcb7b198ee4ed7",
+              "p-f2816fb8b96d4590983c61b3",
+              "p-ae9c7e6c4331f20c3e1b730c"
+            ],
+            "missingSources": [
+              "Payroll implementation and credential evidence requirements not independently reviewed."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Verified original passages support the bounded finding, not a full unrestricted applicability determination.",
+            "reviewedScope": "VLAREM II 4.1.9.2.2 §4 and §§2–3 course reference",
+            "evidenceRefs": [
+              "p-aa74449171bcb7b198ee4ed7",
+              "p-f2816fb8b96d4590983c61b3",
+              "p-ae9c7e6c4331f20c3e1b730c"
+            ],
+            "missingSources": [
+              "Payroll implementation and credential evidence requirements not independently reviewed."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Article 76 sets 3 November 2026 for the relevant amendment; no complete post-amendment validity interval is independently attested.",
+            "reviewedScope": "VLAREM II 4.1.9.2.2 §4 and §§2–3 course reference",
+            "evidenceRefs": [
+              "p-2ff4013acf9f2da7caaf1394"
+            ],
+            "missingSources": []
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "Conditional applicability only; actual company, installation and actor facts not adjudicated.",
+            "reviewedScope": "VLAREM II 4.1.9.2.2 §4 and §§2–3 course reference",
+            "evidenceRefs": [
+              "p-aa74449171bcb7b198ee4ed7",
+              "p-f2816fb8b96d4590983c61b3",
+              "p-ae9c7e6c4331f20c3e1b730c"
+            ],
+            "missingSources": [
+              "Payroll implementation and credential evidence requirements not independently reviewed."
+            ],
+            "scenario": {
+              "actor": "Environmental coordinator and operator",
+              "jurisdiction": "BE-VLG",
+              "facts": [
+                "Coordinator is appointed and relevant training/course hours are recorded",
+                "Employment status determines working-time treatment"
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Distinct duties, conditions or independently evaluable triggers occur in one record; preserve each boundary.",
+            "reviewedScope": "VLAREM II 4.1.9.2.2 §4 and §§2–3 course reference",
+            "evidenceRefs": [
+              "p-aa74449171bcb7b198ee4ed7",
+              "p-f2816fb8b96d4590983c61b3",
+              "p-ae9c7e6c4331f20c3e1b730c"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No complete semantic comparison against the corpus was established.",
+            "reviewedScope": "VLAREM II 4.1.9.2.2 §4 and §§2–3 course reference",
+            "evidenceRefs": [
+              "p-aa74449171bcb7b198ee4ed7",
+              "p-f2816fb8b96d4590983c61b3",
+              "p-ae9c7e6c4331f20c3e1b730c"
+            ],
+            "missingSources": []
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Split the training-hour obligation, employment-conditional working-time treatment and operator reimbursement obligation. Link the same-calendar-year supplementary course offset only to the training-hour minimum. Do not infer payroll treatment beyond the provision.",
+            "reviewedScope": "VLAREM II 4.1.9.2.2 §4 and §§2–3 course reference",
+            "evidenceRefs": [
+              "p-aa74449171bcb7b198ee4ed7",
+              "p-f2816fb8b96d4590983c61b3",
+              "p-ae9c7e6c4331f20c3e1b730c"
+            ],
+            "missingSources": [
+              "Payroll implementation and credential evidence requirements not independently reviewed."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONDITIONAL",
+            "rationale": "Conditional employee training/timekeeping and reimbursement workflow in construction; external coordinator training remains a separate trigger.",
+            "reviewedScope": "VLAREM II 4.1.9.2.2 §4 and §§2–3 course reference",
+            "evidenceRefs": [
+              "p-aa74449171bcb7b198ee4ed7",
+              "p-f2816fb8b96d4590983c61b3",
+              "p-ae9c7e6c4331f20c3e1b730c"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "NON_ATOMIC"
+          }
+        ]
+      }
+    ]
+  },
+  "baseCommit": "7902ae6280dd07f5c3c77bda397380e9e32bfe62",
+  "createdAt": "2026-12-21T17:37:11Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
