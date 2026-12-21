@@ -491,10 +491,17 @@ RUBRIC_RANGE = re.compile(
     re.I,
 )
 ANNEX_HEADER = re.compile(
-    r"^\[?BIJLAGE\s+(\d+(?:\.\d+)*)\.?(?:\s+(\d+°))?(?=\s+\(vanaf )", re.I)
+    r"^\[?BIJLAGE\s+(\d+(?:\.\d+)*)\.?(?:\s+(\d+°?)|\s*\(deel\s+(\d+)\))?(?=\s+\(vanaf )", re.I)
 ANNEX_EXPLANATION_HEADER = re.compile(r"^Art\.?\s+Toelichting\s+\(vanaf ", re.I)
 ANNEX_CLASSIFICATION_TITLE = re.compile(r"^BIJLAGE\s+1\.?\s+INDELINGSLIJST\s*$", re.I)
-ANNEX_LOCATOR = re.compile(r"^Bijlage (\d+(?:\.\d+)*(?: \d+°| Toelichting)?) · vanaf ")
+ANNEX_LOCATOR = re.compile(r"^Bijlage (\d+(?:\.\d+)*(?: \d+°?| deel \d+| Toelichting| Noot VOS)?) · vanaf ")
+RUBRIC_VOS_NOTE = re.compile(
+    r"^noot:\s*A\.\s*Maximale grenswaarden voor het VOS-gehalte van verven en vernissen$", re.I)
+
+
+def annex_qualified_number(match):
+    """Use one occurrence identity for heading and reference qualifiers."""
+    return match[1] + (f" deel {match[3]}" if match[3] else f" {match[2]}" if match[2] else "")
 
 
 def classification_title_follows(blocks, index):
@@ -567,11 +574,16 @@ def rubric_block_labels(source_id, blocks):
                     bounds = (rubric_position(declared[1]), rubric_position(declared[2] or declared[1]))
                 current = (i, "Bijlage 1 · Versieblok " + block.text)
             elif header and (annex := ANNEX_HEADER.match(block.text)):
-                number = annex[1] + (f" {annex[2]}" if annex[2] else "")
+                number = annex_qualified_number(annex)
                 current = (i, f"Bijlage {number} · vanaf {header[1] or 'unknown'} tot {header[2] or 'unspecified'}")
             elif (header and ANNEX_EXPLANATION_HEADER.match(block.text)
                   and classification_title_follows(blocks, i)):
                 current = (i, f"Bijlage 1 Toelichting · vanaf {header[1] or 'unknown'} tot {header[2] or 'unspecified'}")
+        elif active and previous == (65,) and RUBRIC_VOS_NOTE.fullmatch(block.text):
+            # The classification-list VOS note follows rubric 65 but is not
+            # a drainage-project rubric. Preserve its own navigation occurrence.
+            current = (i, f"Bijlage 1 Noot VOS · vanaf {active[1]} tot {active[2]}")
+            active = None
         elif active:
             match = RUBRIC_ROW.match(block.text)
             if match and is_rubric_row(match, block.text, bounds, previous):

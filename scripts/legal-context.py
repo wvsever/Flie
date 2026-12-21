@@ -182,11 +182,12 @@ def annex_number(label):
     return match[1] if match else ""
 
 
-ANNEX_REFERENCE = re.compile(r"\b(?:bijlage|annexe)\s+(\d+(?:\.\d+)*)(?:[.,]?\s+(\d+°))?", re.I)
+ANNEX_REFERENCE = re.compile(
+    r"\b(?:bijlage|annexe)\s+(\d+(?:\.\d+)*)(?:[.,]?\s+(\d+°?)(?![\d°]|\.\d)|\.?\s*\(deel\s+(\d+)\))?", re.I)
 
 
 def annex_reference_number(match):
-    return match[1] + (f" {match[2]}" if match[2] else "")
+    return legal_index.annex_qualified_number(match)
 
 
 def rubric_number(label):
@@ -450,7 +451,10 @@ def _extract(source):
 
 
 def cache_dir(sources):
-    digest = hashlib.sha256((CACHE_VERSION + json.dumps(
+    # Navigation is projected by legal-index.py; changing that implementation
+    # must invalidate extracted units even if the context version is unchanged.
+    index_digest = hashlib.sha256(pathlib.Path(legal_index.__file__).read_bytes()).hexdigest()
+    digest = hashlib.sha256((CACHE_VERSION + index_digest + json.dumps(
         [(s["id"], s.get("sha256")) for s in sources])).encode()).hexdigest()[:16]
     return CACHE / digest
 
