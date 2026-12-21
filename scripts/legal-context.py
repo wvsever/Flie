@@ -186,6 +186,13 @@ ANNEX_REFERENCE = re.compile(
     r"\b(?:bijlage|annexe)\s+(\d+(?:\.\d+)*)(?:[.,]?\s+(\d+°?)(?![\d°]|\.\d)|\.?\s*\(deel\s+(\d+)\))?", re.I)
 
 
+# Ordinary articles may cite annexes of a different instrument. Only a
+# literal self-instrument qualifier establishes the narrow new navigation path.
+OWN_ANNEX_REFERENCE = re.compile(
+    r"\s*\.?\s+(?:(?:bij|van)\s+(?:dit|deze)\s+(?:besluit|reglement|decreet|wet|ordonnantie|titel)"
+    r"|(?:du\s+présent|de\s+la\s+présente)\s+(?:arrêté|décret|loi|ordonnance|règlement))\b", re.I)
+
+
 def annex_reference_number(match):
     return legal_index.annex_qualified_number(match)
 
@@ -597,14 +604,19 @@ def gather(targets, sources, load, mentions, limits=None):
                     add_limited("versions", candidate, "another archived occurrence of the rubric; verify version",
                                 target_source=sid)
         annex_targets = {annex_number(u.article) for u in wanted} - {""}
-        if annex_targets:
+        # A body-only assignment must not suppress a clearly self-instrument
+        # annex reference. Preserve the existing candidate discovery for annex
+        # assignments; do not broaden body-only discovery to foreign or
+        # identity-ambiguous references.
+        explicit = {annex_reference_number(m) for u in wanted
+                    for m in ANNEX_REFERENCE.finditer(u.text)
+                    if annex_targets or OWN_ANNEX_REFERENCE.match(u.text, m.end())}
+        if annex_targets or explicit:
             annex_units = collections.defaultdict(list)
             for unit in units:
                 number = annex_number(unit.article)
                 if number:
                     annex_units[number].append(unit)
-            explicit = {annex_reference_number(m) for u in wanted
-                        for m in ANNEX_REFERENCE.finditer(u.text)}
             for number in sorted(explicit - annex_targets):
                 # An unqualified annex reference may identify a collection of
                 # numbered subsections, not interchangeable archived versions.
