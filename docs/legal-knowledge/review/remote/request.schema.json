@@ -86,7 +86,12 @@
         "mapping.evaluate",
         "queue.preparePool",
         "claims.nextPrepared",
-        "defects.report"
+        "defects.report",
+        "issues.claim",
+        "issues.renew",
+        "issues.release",
+        "issues.submit",
+        "issues.status"
       ]
     },
     "parameters": {
@@ -2361,6 +2366,165 @@
               "impact",
               "evidenceRequestIds"
             ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "issues.claim"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "issue": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 2147483647
+              },
+              "ttl": {
+                "type": "integer",
+                "minimum": 60,
+                "maximum": 14400
+              }
+            },
+            "required": ["issue"]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "issues.renew"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "issue": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 2147483647
+              },
+              "fence": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 2147483647
+              },
+              "ttl": {
+                "type": "integer",
+                "minimum": 60,
+                "maximum": 14400
+              }
+            },
+            "required": ["issue", "fence"]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "issues.release"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "issue": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 2147483647
+              },
+              "fence": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 2147483647
+              }
+            },
+            "required": ["issue", "fence"]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "issues.submit"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "issue": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 2147483647
+              },
+              "fence": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 2147483647
+              },
+              "pullRequest": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 2147483647
+              },
+              "headSha": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{40}$"
+              }
+            },
+            "required": ["issue", "fence", "pullRequest", "headSha"]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "issues.status"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "issue": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 2147483647
+              }
+            },
+            "required": ["issue"]
           }
         }
       }
