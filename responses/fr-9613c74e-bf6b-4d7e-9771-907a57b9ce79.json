@@ -1,0 +1,79 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-21T15:52:04Z",
+  "executorCommit": "803935db9671f4cbf903846b1f9e10ca7c3e80f5",
+  "requestCommit": "3814660380974d578f66595f93335659bf86e96b",
+  "runAttempt": "1",
+  "runId": "50838869771",
+  "startedAt": "2026-12-21T15:52:03Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "claims.status",
+ "requestId": "fr-9613c74e-bf6b-4d7e-9771-907a57b9ce79",
+ "requestSha256": "bb23964d346b0bd5f88eedbeedaf7b3f771a63254c51846ab087363a8ca254e0",
+ "result": {
+  "ownClaims": [
+   {
+    "attempt": 2,
+    "expiresAt": null,
+    "fence": 688,
+    "packageId": "lp-a652187763e8a52d4a7a3199",
+    "role": "REVIEWER",
+    "state": "QUEUED"
+   }
+  ],
+  "status": {
+   "expired": [],
+   "live": [],
+   "stale": []
+  },
+  "summary": {
+   "attemptProjection": {
+    "distinctSessionPackageRoleDigestBindings": 588,
+    "earlierAttemptStates": {
+     "AWAITING_REVIEW": 0,
+     "BLOCKED": 0,
+     "CLAIMED": 0,
+     "COMPLETE": 0,
+     "IMPROVING": 0,
+     "QUEUED": 114,
+     "READY": 0,
+     "REVIEWING": 0,
+     "STALE": 0
+    },
+    "latestAttemptStates": {
+     "AWAITING_REVIEW": 0,
+     "BLOCKED": 1,
+     "CLAIMED": 11,
+     "COMPLETE": 247,
+     "IMPROVING": 0,
+     "QUEUED": 329,
+     "READY": 0,
+     "REVIEWING": 0,
+     "STALE": 0
+    },
+    "notice": "Latest attempt states are diagnostic, not eligible work, live leases, unique accepted propositions or legal acceptance. Use claims.status and current-digest planning for operational eligibility.",
+    "totalAttempts": 702
+   },
+   "membersBlocked": 40,
+   "membersCompleted": 2479,
+   "revision": 1057,
+   "states": {
+    "AWAITING_REVIEW": 0,
+    "BLOCKED": 1,
+    "CLAIMED": 11,
+    "COMPLETE": 247,
+    "IMPROVING": 0,
+    "QUEUED": 443,
+    "READY": 0,
+    "REVIEWING": 0,
+    "STALE": 0
+   }
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "chatgpt-20261221-lr7c-c8d31f",
+ "status": "OK"
+}
