@@ -576,6 +576,23 @@ class LegalContextTests(unittest.TestCase):
                              for u in bundle["versions"]))
         self.assertFalse(any(u["article"] == "Art. 5.32.7bis"
                              for u in bundle["target"] + bundle["versions"]))
+        # The original report came from source.search as well as context.
+        # Exercise the actual retrieval entry points against the same archive.
+        with mock.patch.object(context.legal_index, "manifest", return_value=[source]), \
+                mock.patch.object(context.legal_index, "load_source",
+                                  return_value=(blocks, None, "VERIFIED")):
+            stdout = io.StringIO()
+            with contextlib.redirect_stdout(stdout):
+                context.legal_index.search(context.ROOT, "bijlage 4.2.5.1", sid, 50)
+            results = {r["id"]: r for r in map(json.loads, stdout.getvalue().splitlines())}
+            found = results[boundary["id"]]
+            self.assertEqual(found["annexLocators"], projected["annexLocators"])
+            self.assertEqual(found["article"], projected["article"])
+            retrieved = context.legal_index.render_passages(context.ROOT, sid, [boundary["id"]])
+        metadata, *original = retrieved[boundary["id"]].splitlines()
+        self.assertEqual(json.loads(metadata), projected)
+        self.assertEqual(original, [f"{block.where}: {block.text}"
+                                    for block in blocks[boundary["firstBlock"] - 1:boundary["lastBlock"]]])
         self.assertIsNone(context.legal_index.rubric_block_labels("example-act", blocks))
 
     def test_vlarem_bare_annex_section_and_vos_note_end_previous_context(self):
@@ -784,6 +801,19 @@ class LegalContextTests(unittest.TestCase):
                                 lambda _: (rows, units), {})
         self.assertEqual([u["article"] for u in bundle["target"]], [expected])
         self.assertFalse(any("Art. 5.59.1.2" in u["article"] for u in bundle["versions"]))
+        # The production reproduction crosses a genuine article/explanation
+        # boundary. Keep both targets, but never mix their bodies.
+        assigned = [row["id"] for row in rows
+                    if row["firstBlock"] <= start + 1 and row["lastBlock"] >= start]
+        self.assertTrue(assigned)
+        mixed = context.gather({sid: assigned}, {sid: source},
+                               lambda _: (rows, units), {})
+        article = next(u for u in mixed["target"] if u["article"] == "Art. 5.59.1.2")
+        annex = next(u for u in mixed["target"] if u["article"] == expected)
+        self.assertIn("Unrelated body text", article["text"])
+        self.assertNotIn("Classification explanation", article["text"])
+        self.assertIn("BIJLAGE 1. INDELINGSLIJST", annex["text"])
+        self.assertNotIn("Unrelated body text", annex["text"])
         self.assertIsNone(context.legal_index.rubric_block_labels("example-act", blocks))
 
     def test_budget_omissions_keep_every_passage_locator(self):
