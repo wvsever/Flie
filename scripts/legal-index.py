@@ -484,8 +484,50 @@ def passages(source, blocks):
 # IDs and canonical ranges unchanged; project corrected navigation at read time.
 RUBRIC_HEADER = re.compile(r"^(?:Art\.?\s+)?Rubriek\s+", re.I)
 RUBRIC_ROW = re.compile(r"^(\d+(?:\.\d+)*\.?)\s*\|")
+# Codex uses a dated range of rubrics but the flattened table also contains
+# local numbered lists and classification cells in the same first column.
+RUBRIC_RANGE = re.compile(
+    r"^(?:Art\.?\s+)?Rubriek\s+(\d+(?:\.\d+)*)\.?(?:\s+tot\s+(\d+(?:\.\d+)*)\.?)?\s+\(vanaf ",
+    re.I,
+)
 ANNEX_HEADER = re.compile(r"^\[?BIJLAGE\s+(\d+(?:\.\d+)*)\.?(?=\s+\(vanaf )", re.I)
 
+
+def rubric_position(number):
+    return tuple(int(part) for part in number.rstrip(".").split("."))
+
+
+def is_rubric_row(match, text, bounds, previous):
+    """Distinguish a new root rubric from a local number in the flattened table.
+
+    The dated block's first and last roots, plus the previously accepted full
+    rubric, are structural navigation evidence, not legal dates or authority.
+    """
+    raw = match[1]
+    position = rubric_position(raw)
+    if len(position) != 1:
+        return True
+    # Numbered notes/subitems repeat earlier roots or restart at 1.
+    if previous is not None and position <= previous:
+        return False
+    if bounds is not None:
+        lower, upper = bounds
+        if position < lower:
+            return False
+        if position[0] > upper[0]:
+            # The archived 57 tot 63 block visibly includes roots 64 and 65.
+            # Keep those consecutive rows navigable without extrapolating
+            # that publisher label anomaly to arbitrary numbered subitems.
+            if not (lower == (57,) and upper == (63,) and position in ((64,), (65,))
+                    and previous is not None and position[0] == previous[0] + 1):
+                return False
+    if not raw.endswith("."):
+        # A bare integer followed only by class/flag cells is not a rubric.
+        # Genuine unpunctuated roots (e.g. 24, 63) have descriptive text.
+        first_cell = text[match.end():].split("|", 1)[0]
+        if not re.search(r"[^\W\d_]{2,}", first_cell):
+            return False
+    return True
 
 def rubric_block_labels(source_id, blocks):
     """Return per-block (version occurrence, locator) or None, never legal force.
@@ -499,19 +541,24 @@ def rubric_block_labels(source_id, blocks):
     labels = []
     active = None
     current = None
+    bounds = previous = None
     for i, block in enumerate(blocks):
         header = CODEX_HEADER.fullmatch(block.text)
         if header or block.text in CODEX_BODY:
             active = current = None
+            bounds = previous = None
             if header and RUBRIC_HEADER.match(block.text):
                 active = (i, header[1] or "unknown", header[2] or "unspecified")
+                if declared := RUBRIC_RANGE.match(block.text):
+                    bounds = (rubric_position(declared[1]), rubric_position(declared[2] or declared[1]))
                 current = (i, "Bijlage 1 · Versieblok " + block.text)
             elif header and (annex := ANNEX_HEADER.match(block.text)):
                 current = (i, f"Bijlage {annex[1]} · vanaf {header[1] or 'unknown'} tot {header[2] or 'unspecified'}")
         elif active:
             match = RUBRIC_ROW.match(block.text)
-            if match:
+            if match and is_rubric_row(match, block.text, bounds, previous):
                 number = match[1].rstrip(".")
+                previous = rubric_position(number)
                 current = (active[0], f"Bijlage 1 · Rubriek {number} · vanaf {active[1]} tot {active[2]}")
         labels.append(current)
     return labels if any(labels) else None
