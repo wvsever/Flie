@@ -1361,6 +1361,87 @@ class PublicationCheckpointTest(unittest.TestCase):
             result = health.merged_tree_reconciliation(store, publications[:1], pulls, main)
         self.assertEqual(result["rows"][0]["state"], "MERGE_PROVENANCE_UNKNOWN")
 
+    def test_historical_content_distinguishes_attribution_from_exact_tree(self):
+        spec = importlib.util.spec_from_file_location(
+            "publication_health", HERE / "legal-factory-publication-health.py")
+        health = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(health)
+        store = mock.Mock()
+        rid, sid, other = (f"fr-{uuid.uuid4()}" for _ in range(3))
+        base, prepared, merged, main = ("a" * 40, "b" * 40, "c" * 40, "d" * 40)
+        path = remote.queue.RESULTS + "/example.json"
+        entry = "100644 blob " + "e" * 40
+        row = {"publicationRequestId": rid, "state": "PREPARED_PR_CLOSED_WITHOUT_MERGE",
+               "preparedCommit": prepared, "submissionRequestIds": [sid], "markerMismatches": []}
+        store.read.return_value = json.dumps({"result": {"baseCommit": base}}).encode()
+        pulls = [{"number": 123, "merged_at": "2026-12-20T00:00:00Z",
+                  "base": {"ref": "main"}, "merge_commit_sha": merged}]
+        now = datetime.datetime(2026, 12, 21, tzinfo=datetime.timezone.utc)
+
+        def run(owner, submissions, ancestor=None, main_entry=entry):
+            message = f"{merged}\n{base}\n" + owner + "\n" + submissions
+            def git_read(_store, *args):
+                if "log" in args:
+                    return (merged + "\n").encode()
+                if args[0] == "show":
+                    return message.encode()
+                if args[0] == "merge-base":
+                    return ancestor.encode() if ancestor else None
+                raise AssertionError(args)
+            def tree(_store, commit, _paths):
+                return {} if commit == base else {path: main_entry if commit == main else entry}
+            with mock.patch.object(health, "prepared_path_inventory", return_value=(({path}, {path: entry}), None)), \
+                    mock.patch.object(health, "exact_tree_entries", side_effect=tree), \
+                    mock.patch.object(health, "exact_git_read", side_effect=git_read), \
+                    mock.patch.object(health, "original_claim_observation",
+                                      return_value={"state": "EXPIRED_FENCE"}):
+                return health.historical_content_reconciliation(store, [row], pulls, main, [], now)["rows"][0]
+
+        exact = run(f"Published by the remote factory executor for request {rid}.", f"Submissions: {sid}")
+        self.assertEqual(exact["state"], "EXACT_CONTENT_IN_MAIN")
+        self.assertEqual(exact["attribution"], "EXACT_COMMIT_TRAILERS")
+        self.assertEqual(exact["mergedPullRequests"], [123])
+        self.assertEqual(exact["claims"], [{"state": "EXPIRED_FENCE"}])
+        self.assertEqual(exact["recoveryDisposition"], "DO_NOT_REPUBLISH_IDENTICAL_CONTENT")
+        self.assertEqual(run(f"Published by the remote factory executor for request {other}.",
+                             f"Submissions: {other}")["attribution"], "DIFFERENT_OR_AMBIGUOUS_TRAILERS")
+        self.assertEqual(run("", "")["attribution"], "EXACT_CONTENT_ONLY")
+        self.assertEqual(run("", "", ancestor=prepared)["attribution"], "ORIGINAL_PREPARED_COMMIT_ANCESTRY")
+        self.assertEqual(run("", "", main_entry="100644 blob " + "f" * 40)["state"],
+                         "PARTIAL_OR_ABSENT_IN_MAIN")
+
+    def test_historical_claim_observation_never_completes_expired_fence(self):
+        spec = importlib.util.spec_from_file_location(
+            "publication_health", HERE / "legal-factory-publication-health.py")
+        health = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(health)
+        sid = f"fr-{uuid.uuid4()}"
+        package = "lp-" + "a" * 24
+        result = {"packageId": package, "actor": {"sessionId": SESSION_A, "role": "REVIEWER"}}
+        raw = json.dumps({"requestId": sid, "operation": "submit.result", "sessionId": SESSION_A,
+                          "parameters": {"fence": 63, "result": result}}).encode()
+        staged = json.dumps(result).encode()
+        path = f"submissions/{sid}/result.json"
+        receipt = {"requestId": sid, "operation": "submit.result", "sessionId": SESSION_A, "status": "OK",
+                   "requestSha256": hashlib.sha256(raw).hexdigest(),
+                   "execution": {"requestCommit": "b" * 40}, "result": {"packageId": package},
+                   "files": [{"path": path, "bytes": len(staged), "sha256": hashlib.sha256(staged).hexdigest()}]}
+        store = mock.Mock()
+        store.read.side_effect = {remote.response_path(sid): json.dumps(receipt).encode(), path: staged}.get
+        claim = {"packageId": package, "session": SESSION_A, "fence": 63, "role": "REVIEWER",
+                 "state": "QUEUED", "completion": None, "expiresAt": None,
+                 "history": [{"actor": "ledger", "to": "QUEUED", "reason": "lease expired"}]}
+        now = datetime.datetime(2026, 12, 21, tzinfo=datetime.timezone.utc)
+        with mock.patch.object(health, "exact_git_read", return_value=raw):
+            row = health.original_claim_observation(store, sid, [claim], now)
+            self.assertEqual(row["state"], "EXPIRED_FENCE")
+            self.assertEqual(row["completionTransition"], "NO_SUPPORTED_EXPIRED_FENCE_COMPLETION")
+            self.assertIsNone(row["completion"])
+            self.assertEqual(health.original_claim_observation(store, sid, [{**claim, "fence": 64}], now)["state"],
+                             "CLAIM_BINDING_UNKNOWN")
+        self.assertEqual(claim["state"], "QUEUED")
+        self.assertTrue(all(call[0] == "read" for call in store.method_calls))
+
     def test_prepared_path_inventory_rejects_receipt_path_omission(self):
         spec = importlib.util.spec_from_file_location(
             "publication_health", HERE / "legal-factory-publication-health.py")
@@ -5913,6 +5994,56 @@ class RemoteRepairTests(unittest.TestCase):
         self.assertEqual(json.loads(files["repair-proposals.json"]), {ident: proposal})
         self.assertIn("repair.prepare", remote.READ_ONLY)
         self.assertIn("repair.verify", remote.READ_ONLY)
+
+
+class IndependentIssueClaimTests(unittest.TestCase):
+    def test_issue_claim_fences_replay_and_pr_recovery(self):
+        import datetime
+        from legalfactory import issueclaims
+        now = [datetime.datetime(2026, 12, 21, tzinfo=datetime.timezone.utc)]
+        prs = []
+        pr = {"state": "open", "head": {"ref": "legal-factory/fix/issue-12-2",
+              "repo": {"full_name": "owner/repo"}, "sha": "a" * 40},
+              "base": {"ref": "main", "repo": {"full_name": "owner/repo"}}, "body": "Fixes #12"}
+
+        def get(path, query=None):
+            if path == "issues/12":
+                return {"state": "open"}
+            if path == "pulls":
+                return prs
+            if path == "pulls/99":
+                return pr
+            self.fail(path)
+
+        with tempfile.TemporaryDirectory() as temp:
+            ledger = issueclaims.IssueLedger(claims.FileBackend(pathlib.Path(temp) / "claims.json"),
+                                             lambda: now[0], get, "owner/repo")
+            def run(op, session, rid, **kwargs):
+                return ledger.transition(op, 12, session, rid, rid, **kwargs)
+
+            first = run("claim", "agent-a", "one", ttl=60)
+            self.assertEqual(first["claim"]["fence"], 1)
+            self.assertTrue(run("claim", "agent-a", "one", ttl=60)["replayed"])
+            with self.assertRaises(claims.ConflictError):
+                run("claim", "agent-b", "two")
+            now[0] += datetime.timedelta(seconds=61)
+            self.assertFalse(run("claim", "agent-a", "one")["leaseUsable"])
+            prs.append({"number": 98})
+            with self.assertRaises(claims.ConflictError):
+                run("claim", "agent-b", "two")
+            prs.clear()
+            second = run("claim", "agent-b", "two")
+            self.assertEqual(second["claim"]["fence"], 2)
+            with self.assertRaises(claims.ConflictError):
+                run("renew", "agent-a", "three", fence=1)
+            with self.assertRaises(claims.ConflictError):
+                run("submit", "agent-b", "four", fence=2, pull_request=99, head_sha="b" * 40)
+            submitted = run("submit", "agent-b", "five", fence=2, pull_request=99, head_sha="a" * 40)
+            self.assertEqual(submitted["claim"]["state"], "SUBMITTED")
+            with self.assertRaises(claims.ConflictError):
+                run("claim", "agent-c", "six")
+            pr["state"] = "closed"
+            self.assertEqual(run("claim", "agent-c", "six")["claim"]["fence"], 3)
 
 
 if __name__ == "__main__":
