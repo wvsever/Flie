@@ -228,7 +228,7 @@ class LegalContextTests(unittest.TestCase):
             "Bijlage 5.17.7. Synthetic overfill requirements",
             "Met behoud van de bepalingen van bijlage 5.17.3 bij dit besluit.",
             "Zie artikel 60 van dit besluit.",
-            *[f"Continuation of overfill annex {i}" for i in range(25)],
+            *[f"Continuation of overfill annex {i}" for i in range(45)],
             "BIJLAGE 5.17.8. (vanaf 2025-01-01)", "Different annex text",
             "BIJLAGE 5.17.7. (vanaf 2026-01-01)", "Second overfill version",
             "Art. 60. (vanaf 2026-01-01)", "Ordinary article restored",
