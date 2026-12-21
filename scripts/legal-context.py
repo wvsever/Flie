@@ -578,7 +578,7 @@ def render(bundle, records, title, budget=60000):
         lines += ["", "## Additional context omitted by collection limits", "",
                   "Retrieve every material passage with source.passages before concluding that context is complete."]
         for item in bundle["omitted"]:
-            lines.append(f"- {item['section']}: {item['source']} {item['article']} "
+            lines.append(f"- Context omitted: {item['section']}: {item['source']} {item['article']} "
                          f"({', '.join(item['passages'])}): {item['why']}.")
     if bundle["missing"]:
         lines += ["", "## Not available", ""] + [f"- {m}" for m in bundle["missing"]]
