@@ -4676,8 +4676,10 @@ def dedicated_issue_lane():
 # Only explicitly audited handlers that never need PDF extraction or evidence caches.
 # Package definition performs advisory source/passage binding checks, so it
 # requires the checked-out generated source registry and passage shards.
+# executor.report reads Git metadata, immutable request/response blobs and the
+# claim ledger; it never extracts archives or validates evidence.
 LIGHTWEIGHT_READ_ONLY = frozenset({"claims.status", "validate.digests",
-                                   "source.acquire.status", "source.candidate.read"})
+                                   "source.acquire.status", "source.candidate.read", "executor.report"})
 
 
 def lightweight_read_only(raw):
