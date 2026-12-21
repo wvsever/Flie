@@ -1,0 +1,456 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-b2d23799e7d2c5aae75d9395",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-20261221-lr7c-1016-f9c2"
+  },
+  "baseCommit": "3205461780bab2bf7f80fb2e79e6c0798892f1be",
+  "startedAt": "2026-12-21T14:46:34Z",
+  "completedAt": "2026-12-21T15:55:55Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarema-2012",
+      "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a"
+    }
+  ],
+  "assigned": [
+    "lk-00b45890-6c1a-4710-b73a-7f270394b828",
+    "lk-02b74c1b-ab44-4f4e-bd2a-d72ad9dcb26e",
+    "lk-1251c5e7-ef55-4aeb-89f5-172135bb81e2",
+    "lk-13f546c3-b422-4444-90b9-8591a2cf451f",
+    "lk-16b4eac0-d906-4943-bedf-1ff5b7e1555d",
+    "lk-2079112d-23e1-48c7-b360-78926c79860f",
+    "lk-273488b2-e463-4484-85b6-daf04dc5887d",
+    "lk-bbe07675-b935-4698-8625-d16b68fe8b43",
+    "lk-dfab9e5d-a879-477a-96cd-3585ea3241a5",
+    "lk-ef8e8038-e9f7-4572-aff7-cbf1a3f86c8c"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-00b45890-6c1a-4710-b73a-7f270394b828",
+      "inputSha256": "6887ed061f6e305ac32478cc2548994c18233390c38776ba28b8b94da09b1adb",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "explanation": "The condition presents a list of chapter-7 identification categories without indicating that it is partial. Article 7.1.1 also specifies foreign establishment units (enterprise identification plus establishment address) and seagoing vessels (IMO or MMSI plus berth address). The former matters for cross-border construction businesses.",
+          "proposedCorrection": "Include the omitted categories, or explicitly delimit the summarized categories; preserve the exact fallback and request trigger.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e557cccc2d278e7480b07dc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-545e0c9c1813f1601d674a9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0bb5331d332d52b52b57b9e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-829637951309e1486bd5123c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Independent amendment/commencement/repeal coverage for art. 7.1.1 as of 2026-12-21",
+        "Definition and treatment of temporary construction sites without a registered establishment unit"
+      ],
+      "notes": "Independent scoped reassessment; no PASS, promotion, temporal attestation or source completeness claimed.",
+      "attestation": {
+        "propositionSha256": "6887ed061f6e305ac32478cc2548994c18233390c38776ba28b8b94da09b1adb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-02b74c1b-ab44-4f4e-bd2a-d72ad9dcb26e",
+      "inputSha256": "ee879986494f1403de19a022d0ba3b5deb46e7e105db8d3023d94ae04373e024",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "evidenceIds": [
+            "e1",
+            "e5"
+          ],
+          "explanation": "The shorthand description of the section 2 point 2 exclusion omits its conjunctive requirement that the equipment can fulfil its function only as part of the excluded/out-of-scope equipment. Installation as a component alone does not establish exclusion. The scope title also summarizes means of transport without its two-wheel electric vehicle exception, although the detailed exception does include it.",
+          "proposedCorrection": "State the full conjunctive exclusion and preserve the non-type-approved two-wheel electric vehicle carve-back consistently in the title and structured exceptions.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-269e5311950169d74869f1b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e6e53a96c51f31501956aeb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-193e116f8440408c8b4db640",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f6ac685a02d8fcff48aa766a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f2b6bc02047858a8a569f1f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e630d69dfc4ddf22f729bd77",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9d9f71132d2f65ab94518fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b48e87ddf5243640a29ed79a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-998e89e8d6cfb6b1a5787c61",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2723cf52aa9419f7a62be831",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-abb5b9d3f18cd7083bc007b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-acaa940a6a004ebbf8550864",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b6d7676fdd2a532084af04d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-155294363d638d3e973813be",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1779a164b4b47395d7c3a512",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-873fb0821dd13c858368ac09",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full producer and professional WEEE definitions in art. 1.2.1; search results did not establish the complete definition",
+        "Independent current amendment and legal force coverage of arts. 3.4.4.1 and 3.2.1.1"
+      ],
+      "notes": "Independent scoped reassessment; no PASS, promotion, temporal attestation or source completeness claimed.",
+      "attestation": {
+        "propositionSha256": "ee879986494f1403de19a022d0ba3b5deb46e7e105db8d3023d94ae04373e024",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-13f546c3-b422-4444-90b9-8591a2cf451f",
+      "inputSha256": "a11d7521b4da2b6adddf24eaedda4b7c2b1d730e792d675282b74ecd34f581fb",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "The action states a general obligation to ensure a correct form and use a registered carrier without expressing the cross-referenced exemptions as operative conditions. Art. 6.1.1.2 section 1 exempts, inter alia, qualifying producers with fewer than ten employees taking their own waste to collection points and maintenance-service waste transports; art. 6.1.2.1 excludes actors in points 5-7 and transit transport and recognizes deemed registration. A form exemption does not remove the statutory delivery-receipt obligation.",
+          "proposedCorrection": "Qualify the two duties separately with the statutory conditions and cross-reference the precise exemptions, including the remaining receipt requirement. Do not equate every form exemption with a registration exemption.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8126b1fdbf263d247510ce96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-167111a71853647bb94719a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27992fd4b02b5586b8fd12f8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bde5aea1c8e6ae8b253fd14c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-829637951309e1486bd5123c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ba4fac81b153dd72a1dfaca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be01e6a2ede72a0d4baa74ad",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Full carrier definition in art. 1.2.1 and waste register provisions of subsection 7.2.1",
+        "Independent amendment/commencement coverage across the 2016, 2024 and 2026 cited versions"
+      ],
+      "notes": "Independent scoped reassessment; no PASS, promotion, temporal attestation or source completeness claimed.",
+      "attestation": {
+        "propositionSha256": "a11d7521b4da2b6adddf24eaedda4b7c2b1d730e792d675282b74ecd34f581fb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-16b4eac0-d906-4943-bedf-1ff5b7e1555d",
+      "inputSha256": "91fd995bd60dbc496abf8cdff6047f89870ed0b11a8bf94cba700a8359f7f8f8",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "explanation": "Art. 5.3.13.1 section 1 expressly excludes closing drawstrings from the prohibition. Section 2 also excludes biodegradable green/GFT bags and bags for risk-bearing medical waste and empowers the minister to provide further exceptions. The title's 'among others' does not supply these conditions to the structured rule. The paragraph also requires proof of declared recycled content via an accredited certified management system.",
+          "proposedCorrection": "Separate transparency from recycled content; include the drawstring and all explicit bag exceptions, retain the ministerial exception power, and specify proof by accredited certification. Clarify that at least half of the recycled fraction, rather than half of total bag mass, is postconsumer plastic.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c76c5fb466405c4563607efc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-681496ae9ae30fe1205de632",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-890d9fb6575361f3ce9f161e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35dd1bd722d190f22f010f56",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1779a164b4b47395d7c3a512",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-873fb0821dd13c858368ac09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-41f333ba6ef8fde3150dd9d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-23a68b3057812380804efa82",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7799977af4d3478367b9d812",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9ed25bacebbdfb1a81e6d26",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Current ministerial implementing exceptions under art. 5.3.13.1 section 2",
+        "Independent legal-force and amendment-chain verification"
+      ],
+      "notes": "Independent scoped reassessment; no PASS, promotion, temporal attestation or source completeness claimed.",
+      "attestation": {
+        "propositionSha256": "91fd995bd60dbc496abf8cdff6047f89870ed0b11a8bf94cba700a8359f7f8f8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-273488b2-e463-4484-85b6-daf04dc5887d",
+      "inputSha256": "728aaceb11ba11c3aaf650296321b4131944aeee43c62dc9c6024c4bd7856a12",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "The optional permit condition for other selectively collected demolition material omits that collection must be in execution of an approved demolition follow-up plan, expressly required by art. 4.3.5 section 1. The mandatory rubble permit is additionally limited by the work scope of art. 4.3.3 section 1, including permit and volume thresholds. The five-working-day provision is a required element of the ministerial standard procedure, not an unconditional standalone guarantee.",
+          "proposedCorrection": "Add the approved-plan condition to the optional permit branch and retain the mandatory rubble branch's scope, destination and conformity-declaration exception. Link art. 4.3.3 section 1 and label five working days as a standard-procedure requirement.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-34cd0b34f2846e73073c99e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d20245a7032a40666e3a4b65",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d36d7d7d0e10300824aebc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63d32bc8301177d22b5707f8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65935d2c3645ac4327a4c323",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a835f8c9af82e0e3fa81124b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7bffe2a427e8157e565a5fa8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f05327b10511bba4ea2bff7b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4d118c3cc1dd61af6247c608",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d4c26f09ff5cb027b787cfa",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial standard procedure for traceability and unit regulation for recycled aggregates",
+        "Independent current legal-force and amendment coverage of arts. 4.3.3 and 4.3.5"
+      ],
+      "notes": "Independent scoped reassessment; no PASS, promotion, temporal attestation or source completeness claimed.",
+      "attestation": {
+        "propositionSha256": "728aaceb11ba11c3aaf650296321b4131944aeee43c62dc9c6024c4bd7856a12",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    }
+  ],
+  "blocked": [
+    {
+      "propositionId": "lk-1251c5e7-ef55-4aeb-89f5-172135bb81e2",
+      "inputSha256": "44e7f91ecf936577653dd6c60a47963f7b8b2f284806eebeb373f7098d5874c4",
+      "reason": "LEGISLATIVE_CONTEXT_INCOMPLETE: VLAREMA art. 7.1.3 main text read; material current Chapter 7 derogations and the 2 April 2004 integrated annual environmental report decree arts. 2-3 (including successor/amendment applicability) not yet verified. No complete reassessment asserted."
+    },
+    {
+      "propositionId": "lk-2079112d-23e1-48c7-b360-78926c79860f",
+      "inputSha256": "f83fb141b2924f6adbb491615c1840c601e9e103467e14f38f7fcf7bfc1ec67e",
+      "reason": "LEGISLATIVE_CONTEXT_INCOMPLETE: VLAREMA art. 2.3.2.1 section 2 and asphalt definition read; retrieved Annex 2.3.2.A passage p-1b10d5a09dc6d1c7dc44e406 only covers blocks 1-20 (not remaining parameters/footnotes). Unit regulation for recycled aggregates test method and conformity control and Annex 2.2 section 2 not yet verified."
+    },
+    {
+      "propositionId": "lk-bbe07675-b935-4698-8625-d16b68fe8b43",
+      "inputSha256": "7fcf63ca53c05550695e6dcb6359bc4b4c5546b76b00f984b5520bde5c5b0450",
+      "reason": "VLAREM II landfill M2 amendment and deadlines read, but review not completed: remaining rubric 2.3.6(b)/(c), 2.3.7(a) complete classification rows, DABM art. 3.3.2 and relevant overlapping M1 classifications still require verification. Preserve for a later eligible review; no conclusion asserted."
+    },
+    {
+      "propositionId": "lk-dfab9e5d-a879-477a-96cd-3585ea3241a5",
+      "inputSha256": "e921512a2ff986d2b00e265bfaa74960a287500f2c50dfcfecc5aa81eca8ff72",
+      "reason": "VLAREM II art. 4.1.9.2.2 section 6 insurance text and art. 76 read; review not completed for scope of coordinator appointment including DABM art. 3.2.3 and VLAREM II appointment exemptions. Prior review exposure identified; no blind or complete conclusion asserted."
+    },
+    {
+      "propositionId": "lk-ef8e8038-e9f7-4572-aff7-cbf1a3f86c8c",
+      "inputSha256": "f726dd2c3e98f7d6e65a0210acb38cdbde20d6b07ea54c248abd3031005d58bc",
+      "reason": "VLAREM II M1 deadlines, audit, annual reporting and rubric 43.4 text read; remaining DABM art. 3.3.2, VLAREM III art. 2.4.1, EU auditor eligibility and rubric-Yk aggregation/exclusion scope have not been fully verified. No completed reassessment asserted."
+    }
+  ],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 3205461780bab2bf7f80fb2e79e6c0798892f1be",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 35.6
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 3205461780bab2bf7f80fb2e79e6c0798892f1be",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.2
+    }
+  ],
+  "notes": "Partial ordinary LR7-C review, based on refreshed fenced bundle and targeted archived statutory passages. Unreviewed context and legal force remain explicit; leave staged bulk publication to Factory. No proposition remediation."
+}
