@@ -804,7 +804,8 @@ class WorkflowTest(unittest.TestCase):
         # The independent issue lane must be able to perform the same
         # guarded admission as the serialized writer after a durable receipt.
         self.assertEqual(issue_writer["permissions"], {
-            "contents": "write", "issues": "write", "pull-requests": "read"})
+            "contents": "write", "issues": "write", "pull-requests": "write"})
+        self.assertEqual(writer["permissions"]["pull-requests"], "write")
         issue_sweep = next(s for s in issue_writer["steps"] if "--lane issue sweep" in s.get("run", ""))
         self.assertEqual(issue_sweep["env"]["GH_TOKEN"], "${{ github.token }}")
         self.assertEqual(issue_sweep["env"]["QUEUE_ENABLED"], writer["env"]["QUEUE_ENABLED"])
