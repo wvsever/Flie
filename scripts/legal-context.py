@@ -30,6 +30,9 @@ import json
 import pathlib
 import re
 import sys
+from urllib.parse import parse_qs, urlsplit
+
+from legalfactory import source_dependencies
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SPEC = importlib.util.spec_from_file_location("legal_index", pathlib.Path(__file__).with_name("legal-index.py"))
@@ -40,7 +43,7 @@ SPEC.loader.exec_module(legal_index)
 CACHE = ROOT / ".cache/legal-context"
 PROPOSITIONS = ROOT / "docs/legal-knowledge/propositions"
 RESEARCH = ROOT / "docs/legal-knowledge/research"
-CACHE_VERSION = "1"
+CACHE_VERSION = "2"
 
 MONTHS = {
     # Dutch, French, German, English month names → month number
@@ -62,8 +65,6 @@ INSTRUMENT = re.compile(
     r"code|convention|cct|gesetz|erlass|verordnung|dekret|act|decree|order|agreement|regulation|verordening|"
     r"règlement|reglement|richtlijn|directive)\b[^.;]{0,60}$", re.I)
 # Justel amendment markers: <W 2023-12-22/06, art. 92 ...> and older <W 20-07-1978, art. 1>.
-MARKER_ISO = re.compile(r"<\s*[A-Z][A-Za-z]{0,6}\s+([12][0-9]{3})-([01][0-9])-([0-3][0-9])\s*/")
-MARKER_OLD = re.compile(r"<\s*[A-Z][A-Za-z]{0,6}\s+([0-3]?[0-9])-([01]?[0-9])-([12][0-9]{3})\s*[,>]")
 ID_DATE = re.compile(r"(?<![0-9])([12][0-9]{3})-([01][0-9])-([0-3][0-9])(?![0-9])")
 SUFFIX = (r"(?:bis|ter|quater|quinquies|sexies|septies|octies|novies|nonies|decies|undecies|duodecies|terdecies|"
           r"quaterdecies|quinquiesdecies|sexiesdecies|septiesdecies|octiesdecies)?(?:/[0-9]+)?")
@@ -200,21 +201,93 @@ def cited_dates(text):
             key = date_key(match.group(3), MONTHS[match.group(2).lower()], match.group(1))
             if key:
                 keys.add(key)
-    for match in MARKER_ISO.finditer(text):
-        keys.add(date_key(*match.groups()))
-    for match in MARKER_OLD.finditer(text):
-        day, month, year = match.groups()
-        keys.add(date_key(year, month, day))
+    keys.update(amendment_dates(text))
     keys.discard("")
     return keys
+
+
+# Preserve the complete annotation, including the dossier suffix, article and any
+# version/commencement notes. A Justel dossier is NOT a NUMAC.
+AMENDMENT_MARKER = re.compile(
+    r"<\s*(?:(?:ingevoegd bij|inséré par|gewijzigd bij|modifié par)\s+)?"
+    r"(?P<kind>[A-Z][A-Za-z]{0,6})\s+"
+    r"(?:(?P<iso>[12]\d{3}-\d{2}-\d{2})(?:/(?P<suffix>\d{2}))?"
+    r"|(?P<old>\d{1,2}-\d{1,2}-[12]\d{3}))\s*(?:,[^<>]*)?>")
+MARKER_KINDS = {"W": ("act", "FEDERAL"), "L": ("act", "FEDERAL"),
+                "KB": ("royal-decree", "FEDERAL"), "AR": ("royal-decree", "FEDERAL")}
+
+
+def amendment_markers(text):
+    """Literal Justel annotations; retain distinct same-day dossiers and articles."""
+    markers = []
+    for match in AMENDMENT_MARKER.finditer(text):
+        kind = match["kind"].upper()
+        if match["iso"]:
+            day = date_key(*match["iso"].split("-"))
+        else:
+            d, m, y = match["old"].split("-")
+            day = date_key(y, m, d)
+        if not day:
+            continue
+        suffix = match["suffix"]
+        markers.append({"marker": match[0], "kind": kind, "date": day,
+                        "dossier": f"{day}/{suffix}" if suffix else None})
+    return markers
 
 
 def amendment_dates(text):
     """Dates in Justel amendment markers only: the acts that changed this text."""
-    keys = {date_key(*m.groups()) for m in MARKER_ISO.finditer(text)}
-    keys |= {date_key(m.group(3), m.group(2), m.group(1)) for m in MARKER_OLD.finditer(text)}
-    keys.discard("")
-    return keys
+    return {marker["date"] for marker in amendment_markers(text)}
+
+
+def amendment_identity(marker, source):
+    """Conservative archive identity, never an assertion of legal force.
+
+    The dependency scanner supplies kind/date and jurisdiction hints. Only an
+    explicit publisher dossier (or literal NUMAC in the annotation) can establish
+    identity; the dossier suffix must never be converted into a guessed NUMAC.
+    """
+    expected = MARKER_KINDS.get(marker["kind"])
+    if (not expected or source.get("authority") != "LEGISLATION"
+            or source.get("status") not in {"VERIFIED", "FUTURE_EFFECTIVE", "SUPERSEDED"}
+            or not source.get("file")):
+        return False
+    kind, jurisdiction = expected
+    if source_dependencies.jurisdiction(source) not in {jurisdiction, "UNKNOWN"}:
+        return False
+    title = source.get("title", "")
+    own_keys = {key for start, _, key in source_dependencies.identities(title)
+                if title[:start].strip().lower() in {"", "the", "belgian", "federal", "national"}}
+    if f"{kind}:{marker['date']}" not in own_keys:
+        return False
+    url = source.get("url") or ""
+    parsed = urlsplit(url)
+    if (parsed.scheme != "https" or parsed.username or parsed.password
+            or parsed.hostname not in {"www.ejustice.just.fgov.be", "ejustice.just.fgov.be"}):
+        return False
+    query = parse_qs(parsed.query)
+    # List/search pages identify other instruments, not the archived act itself.
+    if parsed.path == "/cgi_loi/article.pl" and marker["dossier"] and "arrexec" not in query:
+        dossier = marker["dossier"].replace("-", "").replace("/", "")
+        if (query.get("cn_search") == [dossier]
+                and query.get("view_numac") in (None, [dossier], [dossier + "nl"], [dossier + "fr"],
+                                                [dossier + "de"])):
+            return True
+    # NUMAC is an independent explicit publisher identifier, not the dossier.
+    literal_numacs = {key for _, _, key in source_dependencies.identities(marker["marker"].split(";")[0])
+                      if key.startswith("numac:")}
+    publisher = source_dependencies.publisher_key(url)
+    return len(literal_numacs) == 1 and publisher in literal_numacs
+
+
+def resolve_amendment(marker, article, candidates, sources):
+    candidates = sorted(set(candidates))
+    exact = [sid for sid in candidates if amendment_identity(marker, sources[sid])]
+    status = "EXACT" if len(exact) == 1 else "AMBIGUOUS" if exact else "UNVERIFIED" if candidates else "MISSING"
+    return {**marker, "article": article, "identityStatus": status,
+            "archived": exact if status == "EXACT" else [],
+            "identityCandidates": exact if status == "AMBIGUOUS" else [],
+            "dateCandidates": [sid for sid in candidates if sid not in exact]}
 
 
 def own_dates(source):
@@ -474,11 +547,11 @@ def gather(targets, sources, load, mentions, limits=None):
             out["linked"].append({"source": other_sid, "authority": sources[other_sid].get("authority", ""),
                                   "title": sources[other_sid].get("title", ""), "citedByTarget": in_target.get(other_sid, 0),
                                   "citedByInstrument": in_source.get(other_sid, 0), "citesInstrument": citing.get(other_sid, 0)})
-        # Acts that amended the target text (Justel markers) and are archived.
+        # Justel annotations are not resolved by date alone.
         for unit in wanted:
-            for key in sorted(amendment_dates(unit.text)):
-                archived = [s for s in dates_by_source.get(key, []) if s != sid]
-                out["amendedBy"].append({"date": key, "article": unit.article, "archived": archived})
+            for marker in amendment_markers(unit.text):
+                candidates = [s for s in dates_by_source.get(marker["date"], []) if s != sid]
+                out["amendedBy"].append(resolve_amendment(marker, unit.article, candidates, sources))
         # Other archived texts citing this instrument and the target article.
         found = []
         for key in sorted(own):
@@ -556,8 +629,18 @@ def render(bundle, records, title, budget=60000):
     if not bundle["amendedBy"]:
         lines.append("None found mechanically.")
     for item in bundle["amendedBy"]:
-        lines.append(f"- {item['date']} ({item['article']}): "
-                     + (("archived as " + ", ".join(item["archived"])) if item["archived"] else "not archived"))
+        lines.append(f"- {item['date']} ({item['article']}): `{item['marker']}`")
+        if item["identityStatus"] == "EXACT":
+            lines.append("  - Publisher identity matched: " + ", ".join(item["archived"])
+                         + " (legal force not established).")
+        elif item["identityStatus"] == "AMBIGUOUS":
+            lines.append("  - Ambiguous publisher identity; verify archive version: "
+                         + ", ".join(item["identityCandidates"]))
+        else:
+            lines.append("  - Authoritative amendment identity not resolved; retrieve the original.")
+        if item["dateCandidates"]:
+            lines.append("  - Unverified date-only candidates (not confirmed amendments): "
+                         + ", ".join(item["dateCandidates"]))
     lines += ["", "## Linked archived instruments (check each for exceptions, derogations and later versions)", "",
               "Cited by the target passages first, then cited by this instrument, then citing it. Counts are mechanical "
               "date-and-type matches, not verified links.", ""]
