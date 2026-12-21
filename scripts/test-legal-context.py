@@ -168,6 +168,29 @@ class LegalContextTests(unittest.TestCase):
         self.assertFalse(any(u["section"] == "versions" and u["source"] != "air-codex"
                              for u in bundle["omitted"]))
 
+        # Both operational reports selected multiple articles in the Codex
+        # copy. Budget truncation must not reintroduce a false version lead.
+        articles = [1, 22, 41, 42]
+        archive = {sid: unit_rows(sid, [(f"Art. {n}", f"Synthetic text {sid} provision {n}")
+                                       for n in articles])
+                   for sid in sources}
+        for target, counterpart in (("air-codex", "air"), ("air", "air-codex"),
+                                    ("other-codex", "industrial"), ("industrial", "other-codex")):
+            for selected in ([1, 42], [22, 41, 42]):
+                pids = [archive[target][0][articles.index(n)]["id"] for n in selected]
+                for limit in (0, 1, 6):
+                    with self.subTest(target=target, selected=selected, limit=limit):
+                        bundle = context.gather({target: pids}, sources, archive.__getitem__,
+                                                {}, {"versions": limit})
+                        emitted = bundle["versions"]
+                        omitted = [u for u in bundle["omitted"] if u["section"] == "versions"]
+                        self.assertEqual(len(emitted), min(limit, len(selected)))
+                        self.assertEqual(len(omitted), max(0, len(selected) - limit))
+                        self.assertEqual({(u["source"], u["article"]) for u in emitted + omitted},
+                                         {(counterpart, f"Art. {n}") for n in selected})
+                        self.assertEqual({u["article"] for u in bundle["target"]},
+                                         {f"Art. {n}" for n in selected})
+
     def test_bundle_collects_whole_article_derogations_citations_and_versions(self):
         target = ARCHIVE["example-act-1990"][2].passages[:1]
         bundle = context.gather({"example-act-1990": target}, SOURCES, load, mentions())
@@ -402,6 +425,73 @@ class LegalContextTests(unittest.TestCase):
         self.assertTrue(any(u["article"] == annexes[1].article for u in exact["versions"]))
         self.assertFalse(any(u["article"] == "Art. 6.5.7.2"
                              for u in exact["target"] + exact["versions"] + exact["outbound"]))
+        self.assertIsNone(context.legal_index.rubric_block_labels("example-act", blocks))
+
+    def test_qualified_annex_sections_and_classification_explanation(self):
+        sid = "flemish-vlarem-ii-1995"
+        source = {"id": sid, "title": "Synthetic VLAREM consolidation",
+                  "authority": "LEGISLATION", "status": "VERIFIED", "sha256": "a" * 64}
+        lines = [
+            "ARTIKELEN", "Art. 6.13.2.6. (vanaf 2022-01-01)",
+            "Unrelated body text", "BIJLAGE 5.3.2. 48° (vanaf 2022-11-26)",
+            "Zie bijlage 5.3.2, 49° bij dit besluit.",
+            *[f"Subsection 48 continuation {i}" for i in range(45)],
+            "BIJLAGE 5.3.2. 49° (vanaf 2022-11-26)", "Different subsection",
+            "BIJLAGE 5.3.2. 48° (vanaf 2026-01-01)", "Later version",
+            "Art. 5.59.1.2. (vanaf 2026-11-03)", "Different body text",
+            "Art. Toelichting (vanaf 2026-11-03)", "BIJLAGE 1. INDELINGSLIJST",
+            *[f"Classification explanation {i}" for i in range(45)],
+            "Art. Rubriek 1 tot 2.3.4.1. (vanaf 2026-11-03)",
+            "1. | Synthetic root rubric",
+            "1.1. | Synthetic child rubric",
+            "Art. 60. (vanaf 2026-01-01)", "Ordinary article restored",
+            "Art. Toelichting (vanaf 2026-01-01)", "Unrelated explanation",
+        ]
+        blocks = [context.legal_index.Block(s, f"text line {i+1}", line=i+1)
+                  for i, s in enumerate(lines)]
+        context.legal_index.codex_text_dates(blocks)
+        rows = context.legal_index.passages(source, blocks)
+        labels = context.legal_index.rubric_block_labels(sid, blocks)
+        units = context.projected_context_units(sid, rows, blocks, labels)
+        sections = [u for u in units if context.annex_number(u.article) == "5.3.2 48°"]
+        self.assertEqual(len(sections), 2)
+        first = sections[0]
+        self.assertIn("Subsection 48 continuation 44", first.text)
+        self.assertNotIn("Unrelated body text", first.text)
+        self.assertNotIn("Different subsection", first.text)
+        self.assertNotIn("Later version", first.text)
+        explanation = next(u for u in units if context.annex_number(u.article) == "1 Toelichting")
+        self.assertIn("Classification explanation 44", explanation.text)
+        self.assertNotIn("Different body text", explanation.text)
+        self.assertNotIn("Synthetic root rubric", explanation.text)
+        self.assertNotIn("Unrelated explanation", explanation.text)
+        self.assertIsNone(labels[-1])
+        self.assertEqual({row["id"] for row in rows}, {p for u in units for p in u.passages})
+        for unit in (first, explanation):
+            contained = next(row for row in rows if all(
+                label is not None and label[1] == unit.article
+                for label in labels[row["firstBlock"] - 1:row["lastBlock"]]))
+            nav = context.legal_index.navigation_row(contained, labels)
+            self.assertEqual(nav["annexLocators"], [unit.article])
+            self.assertEqual(nav["id"], contained["id"])
+            self.assertEqual(nav["sourceSha256"], contained["sourceSha256"])
+            self.assertEqual(nav["locatorStatus"], "ANNEX_NAVIGATION_PROJECTION")
+            bundle = context.gather({sid: [contained["id"]]}, {sid: source},
+                                    lambda _: (rows, units), {})
+            self.assertEqual([u["article"] for u in bundle["target"]], [unit.article])
+            if unit is first:
+                self.assertIn(sections[1].article, [u["article"] for u in bundle["versions"]])
+                self.assertFalse(any(context.annex_number(u["article"]) == "5.3.2 49°"
+                                     for u in bundle["versions"]))
+                self.assertTrue(any(context.annex_number(u["article"]) == "5.3.2 49°"
+                                    for u in bundle["outbound"]))
+        boundary = next(row for row in rows if row["id"] in first.passages
+                        and any(label is None for label in
+                                labels[row["firstBlock"] - 1:row["lastBlock"]]))
+        projected = context.legal_index.navigation_row(boundary, labels)
+        self.assertIn("Adjacent text (inspect original boundary)", projected["article"])
+        self.assertIn(first.article, projected["annexLocators"])
+        self.assertEqual(projected["id"], boundary["id"])
         self.assertIsNone(context.legal_index.rubric_block_labels("example-act", blocks))
 
     def test_budget_omissions_keep_every_passage_locator(self):
