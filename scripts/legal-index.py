@@ -504,6 +504,16 @@ def annex_qualified_number(match):
     return match[1] + (f" deel {match[3]}" if match[3] else f" {match[2]}" if match[2] else "")
 
 
+def classification_title_follows(blocks, index):
+    """Match the exact classification title in one or two consecutive blocks."""
+    start = index + 1
+    # Codex archives can split BIJLAGE 1. and INDELINGSLIJST into
+    # separate lines. Do not skip intervening text or broaden the title.
+    return any(ANNEX_CLASSIFICATION_TITLE.fullmatch(
+        " ".join(block.text for block in blocks[start:start + size]))
+        for size in (1, 2) if start + size <= len(blocks))
+
+
 def rubric_position(number):
     return tuple(int(part) for part in number.rstrip(".").split("."))
 
@@ -567,8 +577,7 @@ def rubric_block_labels(source_id, blocks):
                 number = annex_qualified_number(annex)
                 current = (i, f"Bijlage {number} · vanaf {header[1] or 'unknown'} tot {header[2] or 'unspecified'}")
             elif (header and ANNEX_EXPLANATION_HEADER.match(block.text)
-                  and i + 1 < len(blocks)
-                  and ANNEX_CLASSIFICATION_TITLE.fullmatch(blocks[i + 1].text)):
+                  and classification_title_follows(blocks, i)):
                 current = (i, f"Bijlage 1 Toelichting · vanaf {header[1] or 'unknown'} tot {header[2] or 'unspecified'}")
         elif active and previous == (65,) and RUBRIC_VOS_NOTE.fullmatch(block.text):
             # The classification-list VOS note follows rubric 65 but is not

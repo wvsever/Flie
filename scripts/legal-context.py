@@ -44,7 +44,7 @@ SPEC.loader.exec_module(legal_index)
 CACHE = ROOT / ".cache/legal-context"
 PROPOSITIONS = ROOT / "docs/legal-knowledge/propositions"
 RESEARCH = ROOT / "docs/legal-knowledge/research"
-CACHE_VERSION = "5-annex-subsections"
+CACHE_VERSION = "6-annex-explanation-layout"
 
 MONTHS = {
     # Dutch, French, German, English month names → month number
