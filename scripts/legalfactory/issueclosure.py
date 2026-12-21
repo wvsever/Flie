@@ -3,6 +3,7 @@
 Run only from trusted main with the ordinary repository workflow token.
 No agent request, PR text alone, or PARTIAL registration grants closure authority.
 """
+import argparse
 import base64
 import datetime
 import importlib.util
@@ -16,6 +17,7 @@ from . import claims, issueclaims
 LEDGER_REF = "refs/heads/legal-factory/issue-claims"
 SHA = re.compile(r"[0-9a-f]{40}")
 MAX_EVENT_PAGES = 20
+MAX_TARGET_PRS = 8
 MAX_SYNC_COMMITS = 8
 MAX_SYNC_PATHS = 1000
 MAX_SYNC_OVERLAP = 64
@@ -266,9 +268,16 @@ def reconcile_one(row, get, close, repo, enabled=True, replay=None):
     return "CLOSED"
 
 
-def reconcile(data, get, close, repo, enabled=True, report=print, replay=None):
+def reconcile(data, get, close, repo, enabled=True, report=print, replay=None, pull_requests=None):
+    """Reconcile all receipts for recovery, or only confirmed merge candidates."""
+    targets = None if pull_requests is None else frozenset(pull_requests)
+    if targets is not None and (not 1 <= len(targets) <= MAX_TARGET_PRS or
+                                not all(positive(number) for number in targets)):
+        raise ValueError("invalid targeted issue closure PR inventory")
     failures = 0
     for row in complete_rows(data):
+        if targets is not None and row["pullRequest"] not in targets:
+            continue
         try:
             outcome = reconcile_one(row, get, close, repo, enabled, replay)
         except (claims.LedgerError, claims.ConflictError, ValueError, TypeError, KeyError) as error:
@@ -279,7 +288,14 @@ def reconcile(data, get, close, repo, enabled=True, report=print, replay=None):
     return failures
 
 
-def main():
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--pull-request", action="append", type=int,
+                        help="restrict closure reconciliation to a recently merged PR (repeatable)")
+    args = parser.parse_args(argv)
+    if args.pull_request is not None and (len(args.pull_request) > MAX_TARGET_PRS or
+                                          not all(positive(number) for number in args.pull_request)):
+        parser.error("invalid targeted issue closure PR inventory")
     repo = os.environ.get("GITHUB_REPOSITORY")
     if repo != "wvsever/Flie" or os.environ.get("GITHUB_REF") != "refs/heads/main":
         raise SystemExit("issue closure requires trusted Flie main")
@@ -295,7 +311,7 @@ def main():
 
     try:
         return int(bool(reconcile(data, issueclaims.github_get, issueclaims.github_close, repo, enabled,
-                                  replay=replay)))
+                                  replay=replay, pull_requests=args.pull_request)))
     finally:
         if store is not None:
             store.close()

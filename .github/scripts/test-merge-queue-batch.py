@@ -1042,6 +1042,51 @@ class BatchTests(unittest.TestCase):
         q.approve_held_ci.assert_called_once_with(pr, recovered)
         q.ci_approval_state.assert_called_with(pr, BASE, [], "ci.yml")
 
+    def test_confirmed_group_merge_schedules_only_its_source_closure_candidates(self):
+        data = batch.manifest(BASE, [[1, A], [2, B]])
+        members = [source(1, A, "legal-factory/fix/issue-12-3"), source(2, B)]
+        pr = dict(source(99, OLD, batch.branch(data)), body=batch.body(data),
+                  state="open", draft=False, mergeable=True, mergeable_state="clean",
+                  user={"login": batch.BOT})
+        events = []
+        merged = [True]
+
+        def api(method, path, *args, **kwargs):
+            if method == "PUT":
+                events.append("merge")
+                return {"merged": merged[0]}
+            self.assertEqual(method, "GET")
+            return {"/pulls/99": pr, "/pulls/1": members[0], "/pulls/2": members[1]}[path]
+
+        def post_merge(sources, enabled):
+            events.append("closure")
+            self.assertEqual(sources, members)
+            self.assertTrue(enabled)
+
+        q = SimpleNamespace(api=api, main_sha=lambda: BASE, unresolved_threads=lambda n: False,
+                            owner_merge_allowed=lambda *a: True, queue_merge_allowed=lambda *a: True,
+                            pages=lambda path: [], same_repo=lambda p: True, notice=Mock(),
+                            ci_runs=lambda sha: [], ci_approval_state=lambda *a: ("success", [], []),
+                            latest_run=lambda *a: {}, required_check_ready=lambda *a: True,
+                            durable_refusal_exists=lambda *a: False,
+                            post_merge_issue_closures=Mock(side_effect=post_merge))
+        with patch.object(batch, "poll_member_current", return_value=True), \
+                patch.object(batch, "group_needs_lr7", return_value=True), \
+                patch.object(batch, "combined_validation", return_value="success"), \
+                patch.object(batch, "combined_changes", return_value=(BASE, [])), \
+                patch.object(batch, "verified_tree", return_value=OLD), \
+                patch.object(batch, "commit_matches", return_value=True), \
+                patch.object(batch, "eligible", return_value=True), \
+                patch.object(batch, "batch_diagnostic"), \
+                patch.object(batch, "close", return_value="fallback"):
+            self.assertEqual(batch.reconcile_group(q, pr, "owner", "app"), "merged")
+            self.assertEqual(events, ["merge", "closure"])
+            q.post_merge_issue_closures.assert_called_once_with(members, True)
+            q.post_merge_issue_closures.reset_mock()
+            merged[0] = False
+            self.assertEqual(batch.reconcile_group(q, pr, "owner", "app"), "fallback")
+            q.post_merge_issue_closures.assert_not_called()
+
     def test_stale_group_is_closed_without_touching_source_prs(self):
         data = batch.manifest(BASE, [[1, A], [2, B]])
         pr = {"number": 99, "body": batch.body(data), "head": {"ref": batch.branch(data)},

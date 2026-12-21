@@ -6857,6 +6857,35 @@ class IssueClosureReconciliationTests(unittest.TestCase):
         return self.closure.reconcile(self.data() if data is None else data,
                                       self.get, self.close, self.repo, enabled, self.reports.append)
 
+    def test_targeted_closure_ignores_unrelated_and_partial_receipts(self):
+        data = self.data()
+        unrelated = dict(self.row, issue=13, pullRequest=100,
+                         branch="legal-factory/fix/issue-13-3", closureDirective="Closes #13")
+        data["issues"]["13"] = unrelated
+        data["issueReceipts"]["unrelated"] = {"digest": "other", "result": {"claim": copy.deepcopy(unrelated)}}
+        partial = dict(self.row, issue=14, pullRequest=101,
+                       branch="legal-factory/fix/issue-14-3", resolution="PARTIAL", closureDirective="Refs #14")
+        data["issues"]["14"] = partial
+        data["issueReceipts"]["partial"] = {"digest": "partial", "result": {"claim": copy.deepcopy(partial)}}
+        # get() fails for any issue or PR except the fixture's. The unrelated
+        # COMPLETE and targeted PARTIAL must never cause GitHub API calls.
+        self.assertEqual(self.closure.reconcile(data, self.get, self.close, self.repo,
+                         report=self.reports.append, pull_requests=[99, 101]), 0)
+        self.assertEqual(self.writes, [12])
+        self.assertEqual(len(self.reports), 1)
+        self.assertIn("CLOSED", self.reports[0])
+
+    def test_targeted_closure_requires_observed_source_merge_and_valid_bounds(self):
+        self.pr["merged"] = False
+        self.assertEqual(self.closure.reconcile(self.data(), self.get, self.close, self.repo,
+                         report=self.reports.append, pull_requests=[99]), 0)
+        self.assertIn("AWAITING_CONFIRMED_MERGE", self.reports[-1])
+        self.assertEqual(self.writes, [])
+        for targets in ([], [0], [True], list(range(1, 10))):
+            with self.subTest(targets=targets), self.assertRaises(ValueError):
+                self.closure.reconcile(self.data(), self.get, self.close, self.repo,
+                                       pull_requests=targets)
+
     def test_exact_complete_closure_idempotent_and_dry_run(self):
         self.assertEqual(self.run_reconciliation(enabled=False), 0)
         self.assertIn("WOULD_CLOSE", self.reports[-1])
