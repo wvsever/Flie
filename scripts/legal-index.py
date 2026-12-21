@@ -497,6 +497,16 @@ ANNEX_CLASSIFICATION_TITLE = re.compile(r"^BIJLAGE\s+1\.?\s+INDELINGSLIJST\s*$",
 ANNEX_LOCATOR = re.compile(r"^Bijlage (\d+(?:\.\d+)*(?: \d+°| Toelichting)?) · vanaf ")
 
 
+def classification_title_follows(blocks, index):
+    """Match the exact classification title in one or two consecutive blocks."""
+    start = index + 1
+    # Codex archives can split BIJLAGE 1. and INDELINGSLIJST into
+    # separate lines. Do not skip intervening text or broaden the title.
+    return any(ANNEX_CLASSIFICATION_TITLE.fullmatch(
+        " ".join(block.text for block in blocks[start:start + size]))
+        for size in (1, 2) if start + size <= len(blocks))
+
+
 def rubric_position(number):
     return tuple(int(part) for part in number.rstrip(".").split("."))
 
@@ -560,8 +570,7 @@ def rubric_block_labels(source_id, blocks):
                 number = annex[1] + (f" {annex[2]}" if annex[2] else "")
                 current = (i, f"Bijlage {number} · vanaf {header[1] or 'unknown'} tot {header[2] or 'unspecified'}")
             elif (header and ANNEX_EXPLANATION_HEADER.match(block.text)
-                  and i + 1 < len(blocks)
-                  and ANNEX_CLASSIFICATION_TITLE.fullmatch(blocks[i + 1].text)):
+                  and classification_title_follows(blocks, i)):
                 current = (i, f"Bijlage 1 Toelichting · vanaf {header[1] or 'unknown'} tot {header[2] or 'unspecified'}")
         elif active:
             match = RUBRIC_ROW.match(block.text)

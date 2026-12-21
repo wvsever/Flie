@@ -541,6 +541,55 @@ class LegalContextTests(unittest.TestCase):
         self.assertEqual(projected["id"], boundary["id"])
         self.assertIsNone(context.legal_index.rubric_block_labels("example-act", blocks))
 
+    def test_vlarem_classification_explanation_split_title_keeps_context_boundary(self):
+        sid = "flemish-vlarem-ii-1995"
+        source = {"id": sid, "title": "Synthetic VLAREM consolidation",
+                  "authority": "LEGISLATION", "status": "VERIFIED", "sha256": "a" * 64}
+        lines = [
+            "ARTIKELEN", "Art. 5.59.1.2. (vanaf 2026-11-03)",
+            "Unrelated body text", "Art. Toelichting (vanaf 2026-11-03)",
+            "BIJLAGE 1.", "INDELINGSLIJST",
+            *[f"Classification explanation {i}" for i in range(45)],
+            "Art. Rubriek 1 tot 2.3.4.1. (vanaf 2026-11-03)",
+            "1. | Synthetic root rubric",
+            "Art. Toelichting (vanaf 2026-01-01)", "BIJLAGE 2.", "INDELINGSLIJST",
+            "Unrelated explanation",
+            "Art. Toelichting (vanaf 2025-01-01)", "BIJLAGE 1.",
+            "Intervening unrelated text", "INDELINGSLIJST",
+        ]
+        blocks = [context.legal_index.Block(s, f"text line {i+1}", line=i+1)
+                  for i, s in enumerate(lines)]
+        context.legal_index.codex_text_dates(blocks)
+        rows = context.legal_index.passages(source, blocks)
+        labels = context.legal_index.rubric_block_labels(sid, blocks)
+        expected = "Bijlage 1 Toelichting · vanaf 2026-11-03 tot unspecified"
+        start = lines.index("Art. Toelichting (vanaf 2026-11-03)")
+        end = lines.index("Art. Rubriek 1 tot 2.3.4.1. (vanaf 2026-11-03)")
+        self.assertIsNone(labels[start - 1])
+        self.assertTrue(all(label == (start, expected) for label in labels[start:end]))
+        self.assertNotEqual(labels[end], (start, expected))
+        self.assertTrue(all(label is None for label in
+                            labels[lines.index("Art. Toelichting (vanaf 2026-01-01)"):]))
+        units = context.projected_context_units(sid, rows, blocks, labels)
+        explanation, = [u for u in units if u.article == expected]
+        self.assertIn("Classification explanation 44", explanation.text)
+        self.assertNotIn("Unrelated body text", explanation.text)
+        self.assertNotIn("Synthetic root rubric", explanation.text)
+        self.assertNotIn("Unrelated explanation", explanation.text)
+        self.assertEqual({row["id"] for row in rows}, {p for u in units for p in u.passages})
+        contained = next(row for row in rows if all(
+            label == (start, expected)
+            for label in labels[row["firstBlock"] - 1:row["lastBlock"]]))
+        projected = context.legal_index.navigation_row(contained, labels)
+        self.assertEqual(projected["annexLocators"], [expected])
+        for key in ("id", "firstBlock", "lastBlock", "sourceSha256", "versionStart", "versionEnd"):
+            self.assertEqual(projected[key], contained[key])
+        bundle = context.gather({sid: [contained["id"]]}, {sid: source},
+                                lambda _: (rows, units), {})
+        self.assertEqual([u["article"] for u in bundle["target"]], [expected])
+        self.assertFalse(any("Art. 5.59.1.2" in u["article"] for u in bundle["versions"]))
+        self.assertIsNone(context.legal_index.rubric_block_labels("example-act", blocks))
+
     def test_budget_omissions_keep_every_passage_locator(self):
         target = ARCHIVE["example-act-1990"][2].passages[:1]
         bundle = context.gather({"example-act-1990": target}, SOURCES, load, mentions())
