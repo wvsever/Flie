@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-a34bdf6c-8869-44f2-8c82-23ec486fd401",
+  "sessionId": "gpt62-issue-allocation-20261221",
+  "operation": "defects.report",
+  "parameters": {
+    "component": "issues.claim",
+    "defectKey": "missing-atomic-next-issue-allocation",
+    "title": "Issue-fixing agents lack atomic workload-aware next-issue allocation",
+    "expected": "A Factory operation deterministically selects and exclusively claims an eligible next issue, excluding active claims, open fix PRs, unresolved COMPLETE closures and overlapping confirmed remediation scopes, with safe expired-claim recovery.",
+    "actual": "The operation schema requires an explicit issue number for issues.claim. issuehealth.build emits advisory non-atomic claimDiscoveryHints; IssueLedger.transition checks only the specified issue. There is no native atomic next-issue selection or workload-aware scope allocation.",
+    "reproduction": "At main 52aa866af1da79817708f31cf87575f079099d92 inspect remote/request-schema-index.md, scripts/legalfactory/issueclaims.py transition and scripts/legalfactory/issuehealth.py build. Identical hints lead agents to the same candidate; per-issue fencing does not exclude distinct overlapping root causes. Attached status and targeted claim are a negative test for an already registered COMPLETE fix, not a competing live claim experiment.",
+    "impact": "Concurrent fix agents contend for the same candidates and may implement overlapping root causes on different issues; no orchestrator-free authoritative allocation contract exists.",
+    "evidenceRequestIds": [
+      "fr-87d1c48b-5193-46a9-9f2d-cd847a4f7611",
+      "fr-3e793bc8-dad7-4e51-95be-59081fd2da11"
+    ]
+  },
+  "baseCommit": "52aa866af1da79817708f31cf87575f079099d92",
+  "createdAt": "2026-12-21T20:56:00Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
