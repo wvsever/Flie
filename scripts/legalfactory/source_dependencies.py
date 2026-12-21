@@ -50,7 +50,7 @@ CAO = re.compile(r"\b(?:cao|cct|collectieve arbeidsovereenkomst|convention colle
                  r"\s+(?:n(?:r|o|°)\.?\s*)?(\d+(?:bis|ter)?)\b", re.I)
 PROVISION = re.compile(r"\b(art(?:ikel(?:en)?|icles?|\.?)|annex(?:e|es)?|bijlage[n]?|anhang)\s+"
                        r"([IVXLCDM]+(?:\.\d+)?|\d+(?:[./-]\d+)*(?:bis|ter|quater|[a-z])?)"
-                       r"(?:\s*(§\s*\d+(?:er|bis)?))?(?![\w/-]|\.[\w])", re.I)
+                       r"(?:\s*,?\s*(§\s*\d+(?:er|bis)?))?(?![\w/-]|\.[\w])", re.I)
 CUES = {
     "AMENDS": r"wijzig\w*|modifi\w*|amend\w*|änder\w*",
     "REPLACES": r"vervang\w*|remplac\w*|replac\w*|ersetz\w*",
@@ -66,7 +66,13 @@ CUES = {
 }
 CUES = {k: re.compile(r"\b(?:" + v + r")\b", re.I) for k, v in CUES.items()}
 OPERATIVE = re.compile(r"\b(?:overeenkomstig|bedoeld in|conformément à|visé à|prévu à|pursuant to|in accordance with|referred to in|gemäß)\b", re.I)
-EXTERNAL = re.compile(r"^\s*(?:,?\s*§\s*\d+\s*)?(?:van (?:de|het)|du|de la|de l['’]|of the|des)\b", re.I)
+# A reference can carry paragraph/ordinal qualifiers before its instrument name.
+# Keep these qualifiers within the citation, not as evidence of a self-reference.
+PROVISION_QUALIFIERS = r"(?:\s*,?\s*(?:§\s*\d+(?:er|bis)?|[a-z]+(?:de|ste)\s+lid|\d+[°º]))*"
+EXTERNAL = re.compile(r"^" + PROVISION_QUALIFIERS +
+                      r"\s*,?\s*(?:van (?:de|het)|du|de la|de l['’]|of the|des)\b\s*", re.I)
+COORDINATED = re.compile(PROVISION_QUALIFIERS +
+                         r"\s*(?:,\s*(?:(?:en|of|et|ou|and|or)\s+)?|(?:en|of|et|ou|and|or)\s+)\s*", re.I)
 
 
 def digest(raw):
@@ -188,6 +194,15 @@ def jurisdiction(source):
     return "UNKNOWN"
 
 
+def coordinated_provisions(clause, provisions, index):
+    """Only propagate an instrument across an explicit uninterrupted provision list."""
+    first = index
+    while first and COORDINATED.fullmatch(
+            clause[provisions[first - 1].end():provisions[first].start()]):
+        first -= 1
+    return provisions[first:index + 1]
+
+
 def scan_passage(row, text):
     # A passage can span multiple clauses; semicolons/newlines limit cue association.
     # Do not cut at article abbreviations or decimal numbers.
@@ -200,22 +215,30 @@ def scan_passage(row, text):
         # or instruments leave the relationship assignment uncertain.
         refs_with_locator = []
         attached = set()
+        external_members = set()
+        for i, p in enumerate(provisions):
+            if EXTERNAL.match(clause[p.end():]):
+                external_members.update(member.start() for member in
+                                        coordinated_provisions(clause, provisions, i))
         for start, end, key in refs:
-            previous = [p for p in provisions if p.end() <= start and
-                        EXTERNAL.match(clause[p.end():start]) and start - p.end() < 80]
-            p = previous[-1] if previous else None
-            if p:
-                attached.add(p.start())
-            refs_with_locator.append((start, end, key, p.group(0) if p else None))
+            # Attach only when the literal instrument follows directly. An extra
+            # name or abbreviation (e.g. KLIP-) cannot be proved by a date alone.
+            previous = [i for i, p in enumerate(provisions) if p.end() <= start and
+                        EXTERNAL.fullmatch(clause[p.end():start]) and start - p.end() < 80]
+            if previous:
+                for p in coordinated_provisions(clause, provisions, previous[-1]):
+                    attached.add(p.start())
+                    refs_with_locator.append((start, end, key, p.group(0)))
+            else:
+                refs_with_locator.append((start, end, key, None))
         for p in provisions:
             if p.start() in attached:
                 continue
             # Article heading is not a self-reference.
             if p.start() == 0 and p.group(0).casefold().rstrip(".") == row.get("article", "").casefold().rstrip("."):
                 continue
-            suffix = clause[p.end():]
-            external = bool(EXTERNAL.match(suffix))
-            refs_with_locator.append((p.start(), p.end(), None if external else "self", p.group(0)))
+            refs_with_locator.append((p.start(), p.end(),
+                                      None if p.start() in external_members else "self", p.group(0)))
         if not refs_with_locator and cues:
             # Date/definition/transition clauses without a named instrument still
             # matter as provision-level signals, not guessed external instruments.
