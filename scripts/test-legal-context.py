@@ -133,6 +133,55 @@ class LegalContextTests(unittest.TestCase):
             self.assertIn(passage, rendered)
         self.assertIn("retrieve all listed passages with source.passages", rendered)
 
+    def test_all_assigned_articles_are_reserved_before_supporting_context(self):
+        guide = "example-guidance"
+        act = "example-act-1990"
+        targets = {guide: ARCHIVE[guide][0].passages, act: ARCHIVE[act][2].passages[:1]}
+        bundle = context.gather(targets, SOURCES, load, mentions())
+        self.assertEqual({(e["source"], e["article"]) for e in bundle["target"]},
+                         {(guide, ""), (act, "Art. 5")})
+        self.assertEqual(len(next(e for e in bundle["target"] if e["source"] == act)["passages"]), 2)
+        self.assertNotIn(act, {e["source"] for e in bundle["cited"]})
+        self.assertEqual(bundle, context.gather(dict(reversed(list(targets.items()))),
+                                                SOURCES, load, mentions()))
+
+    def test_collection_limits_preserve_retrieval_locators(self):
+        sid = "example-act-1990"
+        target = ARCHIVE[sid][2].passages[:1]
+        bundle = context.gather({sid: target}, SOURCES, load, mentions(),
+                                limits={"inbound": 0, "outbound": 0, "scope": 0,
+                                        "external": 0, "versions": 0, "neighbours": 0})
+        omitted = bundle["omitted"]
+        self.assertTrue({"inbound", "outbound", "scope", "external", "versions"}
+                        <= {entry["section"] for entry in omitted})
+        rendered = context.render(bundle, {}, "test", budget=1)
+        self.assertIn("Additional context omitted by collection limits", rendered)
+        for entry in omitted:
+            self.assertTrue(entry["passages"])
+            for passage in entry["passages"]:
+                self.assertIn(passage, rendered)
+        self.assertFalse(any("text" in entry for entry in omitted))
+
+    def test_omitted_context_already_shown_elsewhere_is_not_reported(self):
+        sid = "example-act-1990"
+        bundle = context.gather({sid: ARCHIVE[sid][2].passages}, SOURCES, load, mentions(),
+                                limits={"inbound": 0})
+        neighbour = ARCHIVE[sid][3].passages
+        self.assertTrue(any(e["passages"] == neighbour for e in bundle["neighbours"]))
+        self.assertFalse(any(e["passages"] == neighbour for e in bundle["omitted"]))
+
+    def test_unresolved_internal_and_external_references_are_reported(self):
+        sid = "example-act-1990"
+        rows, units = unit_rows(sid, [
+            ("Art. 5", "Art. 5. Zie artikel 99. Artikel 12 van de wet van 1 januari 1980 is van toepassing."),
+        ])
+        bundle = context.gather({sid: units[0].passages}, SOURCES,
+                                lambda source: (rows, units) if source == sid else ([], []), {})
+        self.assertIn(f"{sid}: cited art. 99 not resolved in the extracted text", bundle["missing"])
+        self.assertIn(f"{sid}: cited art. 12 of instrument dated 1980-01-01 not resolved",
+                      bundle["missing"])
+        self.assertIn("## Not available", context.render(bundle, {}, "test"))
+
     def test_guidance_target_gets_the_binding_article_it_cites(self):
         target = ARCHIVE["example-guidance"][0].passages
         bundle = context.gather({"example-guidance": target}, SOURCES, load, mentions())

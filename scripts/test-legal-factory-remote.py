@@ -4734,6 +4734,20 @@ class ReadOperationsTest(Fixture):
                     self.assertIn("## fake heading", section(entry["lines"]))
                 self.assertEqual({i for entry in index["passages"] for i in entry["members"]}, set(records))
 
+    def test_prepared_context_collection_omissions_are_actionable_leads(self):
+        from legalfactory import review_preparation
+        passage = "p-" + "a" * 24
+        files = {"context/example.md": (
+            "## Additional context omitted by collection limits\n"
+            f"- Context omitted: scope: example-act Art. 2 ({passage}): definitions.\n"
+        ).encode()}
+        selected, omitted = review_preparation.passage_leads([], {}, files, limit=1)
+        self.assertEqual(selected, [passage])
+        self.assertEqual(omitted, [])
+        diagnostics = review_preparation.diagnostics([], {}, files, [], [], [{"result": "PASS"}])
+        self.assertIn("CONTEXT_INCOMPLETE", diagnostics["states"])
+        self.assertFalse(diagnostics["legalApproval"])
+
     def test_prepared_review_combines_context_and_prefetch_with_bounded_diagnostics(self):
         from legalfactory import review_preparation
         ex = self.runner()
