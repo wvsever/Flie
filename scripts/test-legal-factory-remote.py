@@ -5046,6 +5046,54 @@ class BatchedPersistenceTest(Fixture):
         for path, data in (initial | added).items():
             self.assertEqual(fresh.read(path), data)
 
+    def test_multi_file_subtrees_match_full_index_and_keep_untouched_tree(self):
+        store = self.runner().store
+        base = store.write({"responses/old.json": b"old",
+                            "submissions/old/result.json": b"old result",
+                            "unrelated/keep.bin": b"\x00\xff"}, "seed")
+        added = {"responses/new.json": b"receipt",
+                 "responses/new/context/a.md": b"context",
+                 "responses/new/context/b.md": b"other context",
+                 "submissions/new/result.json": b"result",
+                 "submissions/new/assessments/a.json": b"assessment",
+                 "staged-names/new.json": b"new"}
+        with tempfile.TemporaryDirectory() as temp:
+            env = {"GIT_INDEX_FILE": str(pathlib.Path(temp) / "index")}
+            store.git("read-tree", base, env=env)
+            store.git("update-index", "-z", "--index-info", input=store.index_entries(added), env=env)
+            expected = store.git("write-tree", env=env).stdout.decode().strip()
+        with mock.patch.object(store, "git", wraps=store.git) as calls:
+            head = store.write(added, "append multi-file receipt")
+        commands = [c.args[0] for c in calls.call_args_list if c.args]
+        self.assertNotIn("read-tree", commands)
+        self.assertEqual(git(store.repo, "rev-parse", head + "^{tree}"), expected)
+        self.assertEqual(git(store.repo, "rev-parse", head + ":unrelated"),
+                         git(store.repo, "rev-parse", base + ":unrelated"))
+        self.assertEqual(git(store.repo, "rev-list", "--parents", "-n", "1", head).split(), [head, base])
+
+    def test_multi_file_subtrees_refuse_prefix_conflicts_atomically(self):
+        from legalfactory.remotestore import AlreadyExists
+        store = self.runner().store
+        base = store.write({"responses/occupied": b"original"}, "seed")
+        for files in ({"responses/occupied/child": b"child", "responses/other.json": b"other"},
+                      {"responses/new": b"file", "responses/new/child": b"child"}):
+            with self.assertRaises(AlreadyExists):
+                store.write(files, "conflict")
+            self.assertEqual(git(self.origin, "rev-parse", store.branch), base)
+        self.assertFalse(self.runner().store.exists("responses/other.json"))
+
+    def test_large_or_guarded_response_keeps_full_index_strategy(self):
+        store = self.runner().store
+        files = {f"responses/group-{i}/value.json": b"value" for i in range(33)}
+        with mock.patch.object(store, "git", wraps=store.git) as calls:
+            store.write(files, "bounded fallback")
+        self.assertTrue(any(c.args and c.args[0] == "read-tree" for c in calls.call_args_list))
+        guard = mock.Mock()
+        with mock.patch.object(store, "git", wraps=store.git) as calls:
+            store.write({"responses/guarded.json": b"guarded"}, "guarded", before_push=guard)
+        guard.assert_called_once_with()
+        self.assertTrue(any(c.args and c.args[0] == "read-tree" for c in calls.call_args_list))
+
     def test_single_receipt_refuses_directory_collision_without_replacing_content(self):
         from legalfactory.remotestore import AlreadyExists
         store = self.runner().store

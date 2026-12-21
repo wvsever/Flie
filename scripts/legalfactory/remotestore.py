@@ -328,15 +328,24 @@ class Store:
         return b"".join(b"100644 " + h + b"\t" + path.encode() + b"\0"
                         for (path, _), h in zip(rows, hashes))
 
-    def append_receipt_tree(self, path, index_entries):
-        """Append one flat receipt by rebuilding only its directory and the root.
+    def append_response_tree(self, paths, index_entries):
+        """Rebuild only touched directories, preserving every unrelated tree entry.
 
-        Unchanged subtrees and blobs keep their exact Git identities. In a
-        partial clone --missing preserves those identities without hydrating
-        unrelated content; the newly hashed receipt is already local.
-        Any unexpected directory type or collision fails closed.
+        The inputs are locally hashed blobs; no request-provided object IDs.
+        Refuse existing entries and file/directory conflicts, including within
+        the batch. The caller rebuilds on each refreshed CAS parent.
         """
-        prefix, name = path.encode().split(b"/", 1)
+        expected = {p.encode() for p in paths}
+        additions = {}
+        for row in index_entries.split(b"\0"):
+            if not row:
+                continue
+            match = re.fullmatch(rb"100644 ([0-9a-f]{40}|[0-9a-f]{64})\t([^\0]+)", row)
+            if not match or match[2] not in expected or match[2] in additions:
+                raise LedgerError("invalid response index entry")
+            additions[match[2]] = b"100644 blob " + match[1]
+        if additions.keys() != expected:
+            raise LedgerError("incomplete response index entries")
 
         def entries(treeish):
             out = self.git("ls-tree", "-z", treeish).stdout if treeish else b""
@@ -358,22 +367,38 @@ class Store:
                 raise LedgerError("invalid response tree identity")
             return oid
 
-        root = entries(self.tip)
-        previous = root.get(prefix)
-        if previous is not None and not re.fullmatch(rb"040000 tree [0-9a-f]{40}|040000 tree [0-9a-f]{64}", previous):
-            raise LedgerError("response directory is not a tree")
-        receipts = entries(previous.split()[-1].decode("ascii") if previous else None)
-        if name in receipts:
-            raise AlreadyExists(path)
-        # index_entries contains one locally hashed blob, not request-supplied
-        # object IDs. Match its full path before using the hash.
-        match = re.fullmatch(rb"100644 ([0-9a-f]{40}|[0-9a-f]{64})\t" + re.escape(path.encode()) + rb"\0",
-                             index_entries)
-        if not match:
-            raise LedgerError("invalid single receipt index entry")
-        receipts[name] = b"100644 blob " + match[1]
-        root[prefix] = b"040000 tree " + tree(receipts)
-        return tree(root).decode("ascii")
+        # A trie groups siblings so each touched directory is reconstructed once.
+        pending = {}
+        for path, meta in sorted(additions.items()):
+            node = pending
+            for part in path.split(b"/")[:-1]:
+                child = node.setdefault(part, {})
+                if not isinstance(child, dict):
+                    raise AlreadyExists(path.decode())
+                node = child
+            name = path.rsplit(b"/", 1)[-1]
+            if name in node:
+                raise AlreadyExists(path.decode())
+            node[name] = meta
+
+        def append(treeish, node, prefix=b""):
+            rows = entries(treeish)
+            for name, value in node.items():
+                previous = rows.get(name)
+                path = prefix + name
+                if isinstance(value, dict):
+                    if previous is not None and not re.fullmatch(
+                            rb"040000 tree (?:[0-9a-f]{40}|[0-9a-f]{64})", previous):
+                        raise AlreadyExists(path.decode())
+                    child = previous.split()[-1].decode("ascii") if previous else None
+                    rows[name] = b"040000 tree " + append(child, value, path + b"/")
+                else:
+                    if previous is not None:
+                        raise AlreadyExists(path.decode())
+                    rows[name] = value
+            return tree(rows)
+
+        return append(self.tip, pending).decode("ascii")
 
     def write(self, files, message, attempts=None, *, publication=None, before_push=None,
               publication_expected_head=""):
@@ -400,8 +425,15 @@ class Store:
         total_bytes = sum(map(len, files.values()))
         largest_blob = max(map(len, files.values()), default=0)
         receipt_path = next(iter(files)) if len(files) == 1 else None
-        local_tree = (not publication and before_push is None and receipt_path is not None
-                      and re.fullmatch(r"responses/[^/]+\.json", receipt_path) is not None)
+        # Bound the number of Git processes on the incremental path. Large
+        # prepared/publication batches keep the existing full-index strategy.
+        directories = {tuple(parts[:i]) for path in files for parts in [path.split("/")]
+                       for i in range(len(parts))}
+        local_tree = (not publication and before_push is None and 0 < len(files) <= 128
+                      and len(directories) <= 32)
+        tree_strategy = ("receipt-subtree" if local_tree and receipt_path is not None
+                         and re.fullmatch(r"responses/[^/]+\.json", receipt_path)
+                         else "response-subtrees" if local_tree else "full-index")
 
         push_attempts = 0
         cas_rejections = 0
@@ -441,7 +473,7 @@ class Store:
                    "casRejections": cas_rejections, "fileCount": len(files),
                    "totalBytes": total_bytes, "largestBlobBytes": largest_blob,
                    "atomicPublication": bool(publication),
-                   "treeStrategy": "receipt-subtree" if local_tree else "full-index",
+                   "treeStrategy": tree_strategy,
                    "refreshes": refreshes, "warmTipReuses": warm_tip_reuses,
                    "phaseSeconds": {k: round(v, 3) for k, v in phases.items()},
                    "wallSeconds": round(max(0, time.monotonic() - started), 3)}
@@ -460,7 +492,7 @@ class Store:
 
             def build_commit():
                 if local_tree:
-                    tree = self.append_receipt_tree(receipt_path, index_entries)
+                    tree = self.append_response_tree(files, index_entries)
                 else:
                     with tempfile.TemporaryDirectory() as temp:
                         env = {"GIT_INDEX_FILE": str(pathlib.Path(temp) / "index")}
