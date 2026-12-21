@@ -171,6 +171,13 @@ class IssueLedger:
             if pr.get("merged_at") and row.get("resolution", "COMPLETE") != "PARTIAL":
                 raise claims.ConflictError("complete fix PR is merged; investigate issue closure separately")
 
+    def check_claimable(self, issue, row, now):
+        self.open_issue(issue)
+        if row and live(row, now):
+            raise claims.ConflictError("issue already has a live exclusive claim")
+        if row:
+            self.prior_pr(row)
+
     def verify_partial_commits(self, pull_request):
         # A GitHub closing keyword in a commit message can close the issue
         # even when the PR description says Refs. Fail closed if the bounded
@@ -224,11 +231,11 @@ class IssueLedger:
             key = str(issue)
             row = rows.get(key)
             if operation == "claim":
-                self.open_issue(issue)
-                if row and live(row, now):
-                    raise claims.ConflictError("issue already has a live exclusive claim")
-                if row:
-                    self.prior_pr(row)
+                # Automatic selection already ran the same checks inside
+                # this transaction; a rejected CAS reruns the whole selection.
+                if requested_issue is not None:
+                    self.check_claimable(issue, row, now)
+                now = self.now()
                 generation = 1 if row is None else row["fence"] + 1
                 row = {"issue": issue, "session": session, "fence": generation,
                        "state": "CLAIMED", "branch": f"legal-factory/fix/issue-{issue}-{generation}",
