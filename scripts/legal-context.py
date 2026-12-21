@@ -339,6 +339,7 @@ def gather(targets, sources, load, mentions, limits=None):
            "amendedBy": [], "externalMore": [], "linked": [], "missing": [], "omitted": []}
     seen = set()
     omitted = {}
+    per_source_counts = {}
 
     def add(section, unit, why, offset=None):
         key = (unit.source, unit.index)
@@ -350,15 +351,22 @@ def gather(targets, sources, load, mentions, limits=None):
                              "why": why, "text": unit.text, "offset": offset})
         return True
 
-    def add_limited(section, unit, why, offset=None):
+    def add_limited(section, unit, why, offset=None, target_source=None):
         key = (unit.source, unit.index)
         if key in seen:
             return False
-        if len(out[section]) >= lim[section]:
+        # These sections originally had a per-target-source budget. Keep it so
+        # one large instrument cannot starve the scope of another target.
+        counter = (section, target_source)
+        count = per_source_counts.get(counter, 0) if target_source else len(out[section])
+        if count >= lim[section]:
             omitted.setdefault(key, {"section": section, "source": unit.source, "article": unit.article,
                                      "passages": unit.passages, "why": why})
             return False
-        return add(section, unit, why, offset)
+        added = add(section, unit, why, offset)
+        if added and target_source:
+            per_source_counts[counter] = count + 1
+        return added
 
     # Reserve every assigned article before discovering supporting context. Otherwise a
     # cross-reference from an earlier source can consume a later target's full-text slot.
@@ -391,7 +399,7 @@ def gather(targets, sources, load, mentions, limits=None):
                     inbound.append((0 if derog else 1, unit.index, unit, number, hits[0], derog))
         for _, _, unit, number, offset, derog in sorted(inbound, key=lambda x: x[:2]):
             add_limited("inbound", unit, f"{'derogates from or limits' if derog else 'refers to'} art. {number} of this instrument",
-                offset)
+                        offset, target_source=sid)
         refs = []
         for unit in wanted:
             refs += [r for r, _, external in references(unit.text) if not external and r not in numbers]
@@ -419,7 +427,8 @@ def gather(targets, sources, load, mentions, limits=None):
                 if not resolved:
                     out["missing"].append(f"{sid}: cited art. {number} of instrument dated {key} not resolved")
         for rank, other_sid, number, found_unit in sorted(cited, key=lambda x: x[:3]):
-            add_limited("cited", found_unit, f"art. {number} of another instrument, cited by the target")
+            add_limited("cited", found_unit, f"art. {number} of another instrument, cited by the target",
+                        target_source=sid)
         # Other archived versions or copies of the same instrument (same date and type): the same article there.
         words = type_words(sources.get(sid, {}))
         for key in sorted(own):
@@ -441,7 +450,7 @@ def gather(targets, sources, load, mentions, limits=None):
         # Scope and definition articles of the same instrument.
         for unit in units:
             if article_number(unit.article) and SCOPE.search(unit.text[:400]):
-                add_limited("scope", unit, "scope or definitions of the instrument")
+                add_limited("scope", unit, "scope or definitions of the instrument", target_source=sid)
         # Pointers: archived instruments the target passages cite, that this instrument cites, or that cite it.
         def resolve(keys_with_text):
             found = {}
