@@ -43,7 +43,7 @@ SPEC.loader.exec_module(legal_index)
 CACHE = ROOT / ".cache/legal-context"
 PROPOSITIONS = ROOT / "docs/legal-knowledge/propositions"
 RESEARCH = ROOT / "docs/legal-knowledge/research"
-CACHE_VERSION = "2"
+CACHE_VERSION = "3"
 
 MONTHS = {
     # Dutch, French, German, English month names → month number
@@ -140,6 +140,48 @@ def units_of(source_id, rows, texts):
         else:
             units.append(Unit(source_id, len(units), label, [row["id"]], text))
     return units
+
+
+def projected_context_units(source_id, rows, blocks, labels):
+    """Split only the navigation view at rubric boundaries, not evidence ranges.
+
+    A canonical passage may overlap multiple rubrics; retain its ID in every
+    intersecting unit. Each unit contains only the blocks within its locator.
+    """
+    if labels is None:
+        texts = {r["id"]: " ".join(b.text for b in blocks[r["firstBlock"] - 1:r["lastBlock"]]) for r in rows}
+        return units_of(source_id, rows, texts)
+    units = []
+    previous = None
+    for row in rows:
+        pid = row["id"]
+        start, end = row["firstBlock"] - 1, row["lastBlock"]
+        i = start
+        while i < end:
+            label = labels[i]
+            j = i + 1
+            while j < end and labels[j] == label:
+                j += 1
+            article = label[1] if label else row.get("article") or ""
+            key = ("rubric", label) if label else ("legacy", article or pid)
+            text = " ".join(b.text for b in blocks[i:j])
+            if units and key == previous:
+                if pid not in units[-1].passages:
+                    units[-1].passages.append(pid)
+                units[-1].text = (units[-1].text + " " + text).strip()
+            else:
+                units.append(Unit(source_id, len(units), article, [pid], text))
+            previous = key
+            i = j
+    return units
+
+
+def rubric_number(label):
+    match = re.match(r"^Bijlage 1 · Rubriek (\d+(?:\.\d+)*) · ", label or "")
+    return match[1] if match else ""
+
+
+RUBRIC_REFERENCE = re.compile(r"\b(?:sub)?rubriek(?:en)?\s+(\d+(?:\.\d+)*)", re.I)
 
 
 def navigation_only(unit):
@@ -337,9 +379,12 @@ def clip(text, size):
 def _extract(source):
     blocks, _, state = legal_index.load_source(ROOT, source)
     rows = legal_index.passages(source, blocks) if blocks else []
-    texts = {r["id"]: " ".join(b.text for b in blocks[r["firstBlock"] - 1:r["lastBlock"]]) for r in rows}
-    compact = [{"id": r["id"], "article": r["article"], "kind": r["kind"]} for r in rows]
-    return source["id"], compact, texts, state
+    labels = legal_index.rubric_block_labels(source["id"], blocks)
+    units = projected_context_units(source["id"], rows, blocks, labels)
+    compact = [{"id": r["id"], "article": legal_index.navigation_row(r, labels)["article"],
+                "kind": r["kind"]} for r in rows]
+    data = [{"article": u.article, "passages": u.passages, "text": u.text} for u in units]
+    return source["id"], compact, data, state
 
 
 def cache_dir(sources):
@@ -356,14 +401,12 @@ def build_cache(sources, workers=None):
     (folder / "units").mkdir(parents=True, exist_ok=True)
     mentions = {}
     with concurrent.futures.ProcessPoolExecutor(max_workers=workers or legal_index.WORKERS) as pool:
-        for sid, rows, texts, _ in pool.map(_extract, sources, chunksize=4):
-            units = units_of(sid, rows, texts)
-            data = [{"article": u.article, "passages": u.passages, "text": u.text} for u in units]
+        for sid, rows, data, _ in pool.map(_extract, sources, chunksize=4):
             with gzip.open(folder / "units" / (sid + ".json.gz"), "wt", encoding="utf-8") as handle:
                 json.dump({"rows": rows, "units": data}, handle)
-            for unit in units:
-                for key in cited_dates(unit.text):
-                    mentions.setdefault(key, []).append([sid, unit.index])
+            for i, unit in enumerate(data):
+                for key in cited_dates(unit["text"]):
+                    mentions.setdefault(key, []).append([sid, i])
     (folder / "mentions.json").write_text(json.dumps(mentions, sort_keys=True))
     return folder
 
@@ -449,17 +492,44 @@ def gather(targets, sources, load, mentions, limits=None):
         if not units:
             out["missing"].append(f"{sid}: no extracted text in the archive (read the original or record it as unread)")
             continue
-        by_passage = {p: u for u in units for p in u.passages}
-        wanted = [by_passage[p] for p in pids if p in by_passage]
+        by_passage = {}
+        for u in units:
+            for p in u.passages:
+                by_passage.setdefault(p, []).append(u.index)
+        wanted = [units[i] for i in sorted({i for p in pids for i in by_passage.get(p, [])})]
         out["missing"] += [f"{sid}: passage {p} not in this source version" for p in pids if p not in by_passage]
-        for unit in sorted(set(u.index for u in wanted)):
-            add("target", units[unit], "assigned passage, whole article")
+        for unit in wanted:
+            why = ("assigned passage overlaps annex locator; full mechanical rubric or version header"
+                   if unit.article.startswith("Bijlage 1 · ") else "assigned passage, whole article")
+            add("target", unit, why)
         assigned[sid] = (units, wanted)
 
     for sid, (units, wanted) in assigned.items():
         numbers = sorted({article_number(u.article) for u in wanted} - {""})
         own = own_dates(sources.get(sid, {"id": sid}))
         words = type_words(sources.get(sid, {}))
+        # Rubrics are not article numbers. Resolve literal classification references
+        # and hierarchical parent labels separately, retaining every candidate
+        # version and explicitly marking unavailable references.
+        rubric_targets = {rubric_number(u.article) for u in wanted} - {""}
+        if rubric_targets:
+            rubric_units = {}
+            for unit in units:
+                number = rubric_number(unit.article)
+                if number:
+                    rubric_units.setdefault(number, []).append(unit)
+            parents = {".".join(n.split(".")[:i]) for n in rubric_targets for i in range(1, len(n.split(".")))}
+            explicit = {m[1] for u in wanted for m in RUBRIC_REFERENCE.finditer(u.text)}
+            for number in sorted((parents | explicit) - rubric_targets):
+                if number in explicit and number not in rubric_units:
+                    out["missing"].append(f"{sid}: cited rubric {number} not resolved in the extracted text")
+                for candidate in rubric_units.get(number, []):
+                    add_limited("outbound", candidate, f"annex rubric {number} (parent or literal reference; verify version)",
+                                target_source=sid)
+            for number in sorted(rubric_targets):
+                for candidate in rubric_units.get(number, []):
+                    add_limited("versions", candidate, "another archived occurrence of the rubric; verify version",
+                                target_source=sid)
         # Same instrument: articles that refer to the target article (derogations first), and articles it refers to.
         inbound = []
         for unit in units:
@@ -592,7 +662,8 @@ def render(bundle, records, title, budget=60000):
              "derogation exists. Quote only from the original versions, and record what you could not read in "
              "limitations. Retrieve full passages with source.passages; use source.context or source.search for "
              "additional scope, exceptions, amendments and cross-references. Budget omissions are reading locators, "
-             "not permission to skip material evidence.", ""]
+             "not permission to skip material evidence. Annex rubric navigation may split a canonical passage "
+             "across multiple locators; retrieve the unchanged original passage ID before quoting.", ""]
     sizes = {"target": 12000, "neighbours": 3000, "scope": 2500, "inbound": 2000, "outbound": 2500, "external": 1600,
              "cited": 4000, "versions": 4000}
     headings = {"target": "Target articles (whole article or marked excerpt)",
