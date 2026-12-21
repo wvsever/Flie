@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-5a77f46d-783c-4bdc-90d2-e56c3ae45cb9",
+  "sessionId": "chatgpt-20261221-1017-8b2f6d",
+  "operation": "defects.report",
+  "parameters": {
+    "action": "REPORT",
+    "component": "bundle.context",
+    "defectKey": "non-rubric-annex-heading-inherits-preceding-article",
+    "title": "Non-rubric annex passages incorrectly inherit preceding article locator",
+    "expected": "An explicit annex heading within a canonical passage creates a distinct annex context locator, retaining the original passage ID; unrelated preceding article text is not treated as the annex's whole target article.",
+    "actual": "A prepared review's cited passage contains an explicit BIJLAGE 2.2.2 heading after the end of Art. 2.3.7.9.1. The context labels the annex passage as Art. 2.3.7.9.1 and expands that unrelated article and its archived copy as target/version context.",
+    "reproduction": "Retrieve the preparedReview reference from the evidence allocation receipt. Compare the cited passage p-ff4b6a4e009c3c82c3d3037f in the immutable review bundle with its member context Target articles and Other archived versions sections. The annex heading is present in the original passage but the generated context assigns it to the preceding article. The newer Annex 1 rubric locator handling does not cover this non-rubric annex heading.",
+    "impact": "False target context and version expansion consumes prefetch budget and obscures direct annex dependencies; reviewers must manually recover correct annex text and dates.",
+    "evidenceRequestIds": [
+      "fr-f6ae02dc-47ce-4a73-86e7-d189cc87fd6a"
+    ]
+  },
+  "baseCommit": "106446e5dd04e117df2608a1028e576f55cc1e81",
+  "createdAt": "2026-12-21T14:46:00Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
