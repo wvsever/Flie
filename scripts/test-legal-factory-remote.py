@@ -6312,6 +6312,46 @@ class IndependentIssueClaimTests(unittest.TestCase):
                 run("submit", "agent-a", "closed-correction",
                     **dict(correction, head_sha=later, previous_head_sha=new))
 
+    def test_corrected_complete_submission_rechecks_live_head_and_closure_receipt(self):
+        from legalfactory import issueclaims, issueclosure
+        now = datetime.datetime(2026, 12, 21, tzinfo=datetime.timezone.utc)
+        old, new = "a" * 40, "b" * 40
+        pr = {"number": 99, "state": "open", "head": {
+            "ref": "legal-factory/fix/issue-12-1", "repo": {"full_name": "owner/repo"}, "sha": old},
+            "base": {"ref": "main", "repo": {"full_name": "owner/repo"}}, "body": "Closes #12"}
+        change_during_compare = [False]
+
+        def get(path, query=None):
+            if path == "issues/12":
+                return {"state": "open"}
+            if path == "pulls/99":
+                return copy.deepcopy(pr)
+            if path == f"compare/{old}...{new}":
+                if change_during_compare[0]:
+                    pr["body"] = "Closes #13"
+                return {"status": "ahead", "behind_by": 0, "merge_base_commit": {"sha": old}}
+            self.fail(path)
+
+        with tempfile.TemporaryDirectory() as temp:
+            ledger = issueclaims.IssueLedger(claims.FileBackend(pathlib.Path(temp) / "claims.json"),
+                                             lambda: now, get, "owner/repo")
+            def run(op, rid, **kwargs):
+                return ledger.transition(op, 12, "agent-a", rid, rid, **kwargs)
+            run("claim", "claim")
+            original = run("submit", "original", fence=1, pull_request=99, head_sha=old)
+            pr["head"]["sha"] = new
+            correction = dict(fence=1, pull_request=99, head_sha=new, previous_head_sha=old)
+            change_during_compare[0] = True
+            with self.assertRaises(claims.ConflictError):
+                run("submit", "racing", **correction)
+            self.assertEqual(list(issueclosure.complete_rows(ledger.backend.read())), [original["claim"]])
+            change_during_compare[0] = False
+            pr["body"] = "Closes #12"
+            corrected = run("submit", "corrected", **correction)
+            self.assertEqual(corrected["claim"]["closureDirective"], "Closes #12")
+            self.assertEqual(list(issueclosure.complete_rows(ledger.backend.read())), [corrected["claim"]])
+            self.assertEqual(ledger.status(12)["github"]["headSha"], new)
+
     def test_issue_claim_fences_replay_and_pr_recovery(self):
         import datetime
         from legalfactory import issueclaims
