@@ -1,0 +1,888 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-6c2f4d8e-1a9b-4c73-9f52-34bc80871e60",
+  "sessionId": "chatgpt-lr7c-20261221-ctx-7a2c91",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 695,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-b3d6ce0f71f58c413eee6e85",
+      "phase": "INITIAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "GPT-6.2",
+        "sessionId": "chatgpt-lr7c-20261221-ctx-7a2c91"
+      },
+      "baseCommit": "4e227d1364426773ead7d021b10d462eb86d1bd1",
+      "startedAt": "2026-12-21T14:46:13Z",
+      "completedAt": "2026-12-21T16:55:00Z",
+      "assigned": [
+        "lk-0ef33276-41d0-40ab-91b7-fd31debe5504",
+        "lk-c50f66c2-0170-47fc-af45-e9555aa98701",
+        "lk-ed48f3df-2489-4fbc-9cb6-2043bab37615",
+        "lk-ef7779ee-54ba-43bc-9d7b-71ab67dc9d42",
+        "lk-f07b7ae9-ea5e-4081-af38-57023baa9704",
+        "lk-f614f379-7ba4-4fec-a9f3-a280855a309d",
+        "lk-f6491bee-c879-4e17-a4c8-298de71c1978",
+        "lk-f765182f-6f7b-4930-b588-161199192f4a",
+        "lk-fae62dbf-0ee3-4556-a1cb-a2930af3ecc3",
+        "lk-fd397969-82c9-488f-bb4d-cd337b32dc7b"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-f614f379-7ba4-4fec-a9f3-a280855a309d",
+          "inputSha256": "b432820897180e889441c02bd8610355ef48bd55823dbbbd6ef89b1ca65ecdaa",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MAJOR",
+              "path": "/conditions",
+              "explanation": "Article 4.1.7.2 paragraph 4 restricts liquids in the same containment bund to those whose mixing either produces no chemical reaction or excludes formation of hazardous substances of a different kind. The proposition describes bund requirements but omits this material compatibility condition.",
+              "proposedCorrection": "Add the paragraph 4 restriction with its exact original passage; keep the paragraph 2 capacity ambiguity and sector/permit derogations explicit.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-613c0deed116cd01a5462207",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c073426029fb4a785714986b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0029e68bef9e4282fe1655f4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-57b59c5a77873b7803c82c72",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-893ab63fd4143c759914c6dc",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Authenticated amendment chain and continuing application of article 4.1.7.2 as of 2026-12-21; precise interaction of paragraph 2 capacity limbs and applicable sector/permit derogations."
+          ],
+          "notes": "Independent reassessment of the stated material defect, with remaining scope explicitly unverified. No PASS, no blindness claim, no remediation."
+        },
+        {
+          "propositionId": "lk-f6491bee-c879-4e17-a4c8-298de71c1978",
+          "inputSha256": "8938fd882beaec1ff4c700d8929479e22c610f22af1e60d1ce588d8181a40c82",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MAJOR",
+              "path": "/conditions/0",
+              "evidenceIds": [
+                "e3"
+              ],
+              "explanation": "The condition requiring notification of the drinking-water company omits that the groundwater extraction concerned is intended for public water supply. The quoted provision expressly includes this qualifier; a generic protected zone is insufficient to express the statutory trigger.",
+              "proposedCorrection": "Restore the public-water-supply groundwater extraction qualifier, the type I/II/III zone limitation and the preceding inability to stop further contamination immediately.",
+              "rootCause": "OVERGENERALISED",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-b8f16aefaeada2b9395b98f4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9133059840163eac5e6d5a88",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-78498d83e9de3a3fd789bb48",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-48ead7d927e1c88ddc1ddafc",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1d33015d5fba66adff4d74f8",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Authenticated amendment chain and legal force of article 6.5.5.4 as of 2026-12-21; exact interplay of post-repair tightness test and permanent leak detection in article 6.5.5.1 paragraph 2 point 8; separate Soil Decree notification duties."
+          ],
+          "notes": "Independent reassessment of the stated material defect, with remaining scope explicitly unverified. No PASS, no blindness claim, no remediation."
+        },
+        {
+          "propositionId": "lk-ef7779ee-54ba-43bc-9d7b-71ab67dc9d42",
+          "inputSha256": "0552d1bc0d8c837fc0ea14e45530184525eb7e4b55a9119d8cca8ca12e27cc7c",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MAJOR",
+              "path": "/conditions",
+              "evidenceIds": [
+                "e1",
+                "e5"
+              ],
+              "explanation": "Article 5.6.1.3.6 paragraph 3 also requires the floor to be designed to minimise spread of leaked liquid and facilitate removal. The proposition summarises the bund construction obligations but omits that performance requirement. The thresholds in paragraphs 1 and 2 refer specifically to individual water capacity, not generic storage capacity.",
+              "proposedCorrection": "Include the floor performance condition and explicitly identify individual water capacity in both expert-supervision and stability-study thresholds; preserve separately stated scope and exceptions.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-406a8c8321bf296eb0375225",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e883cf182650ba895a87cf23",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d14bc45906dd7746318d0fe8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d26ecd875ff5f64e32748647",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0fe4741f6beef2e9033e15ad",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-33ad535767c2693419686cef",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b4b858bd3d792b75befebdbd",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-893ab63fd4143c759914c6dc",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Complete current rubric 6.4 and rubric 17 classification comparison and annex 5.17.2 construction-check text/drawings; authenticated amendment and transitional chain through 2026-12-21."
+          ],
+          "notes": "Independent reassessment of the stated material defect, with remaining scope explicitly unverified. No PASS, no blindness claim, no remediation."
+        },
+        {
+          "propositionId": "lk-c50f66c2-0170-47fc-af45-e9555aa98701",
+          "inputSha256": "bb71927dd33d2580ff9e2f7b720f5e591f90cc54bde1c103f748fd0e8fb298fa",
+          "digestVersion": "2",
+          "disposition": "NEEDS_HUMAN",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "LOGIC",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "evidenceIds": [
+                "e21",
+                "e22",
+                "e24"
+              ],
+              "explanation": "The stated laboratory-only measurement rule in article 5.17.4.5.3 must be reconciled with the explicit operator alternative under article 5.17.4.5.2 paragraph 6 and article 4.4.6.2.3 paragraph 3. The limitation already acknowledges the ambiguity. Independent reading confirms that an unconditional laboratory-only interpretation is not justified; do not resolve this by silently ignoring either provision.",
+              "proposedCorrection": "Retain both operative clauses and their exact conditions, notification and approval requirements; resolve their relationship through authoritative interpretation or mark the affected scenario unresolved.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-31c50edccae2c55576312163",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4fe538d379aef43dee59aebb",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-78b2d92763b274a0ed8410f6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9a69e4f2e07d5c8600ad83b8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b0f2dcf605c4560975adf007",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5da3f713d884227c0742285c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d48999a4d8c028aed66f96f3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ff85aa410463a7a9e992127b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5f69bcd8954496c12018462e",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Authoritative interpretation of the apparent measurement-actor tension between articles 5.17.4.5.2 paragraph 6 and 5.17.4.5.3; applicable VLAREL recognition packages and authenticated article 100 commencement/continuing force of the September 2025 amendment."
+          ],
+          "notes": "Independent reassessment of the stated material defect, with remaining scope explicitly unverified. No PASS, no blindness claim, no remediation."
+        }
+      ],
+      "blocked": [
+        {
+          "propositionId": "lk-0ef33276-41d0-40ab-91b7-fd31debe5504",
+          "inputSha256": "a19aec49ea2b8c36c92d66ecb504286e656fbce07e1b42b0ab4af0ed27f4ba31",
+          "reason": "LEGISLATIVE_CONTEXT_INCOMPLETE: actual current Annex 3 article 1 point 1 of the Omgevingshandhavingsbesluit of 23 May 2025 and applicable DABM title IX provisions remain unverified; targeted search returned article 13 rather than the annex. Need exact competence provision and its consolidated version."
+        },
+        {
+          "propositionId": "lk-ed48f3df-2489-4fbc-9cb6-2043bab37615",
+          "inputSha256": "0dc2913ddbbcb38efdd7a8c06f2e47511ab037af21f4a05afd9ba13ca14f1b52",
+          "reason": "Review incomplete: verify the current Annex 4.4.7.1 classification list and relevant amendment/commencement chain for article 4.4.7.2.1; target wording and article 4.4.7.1.1 located, not enough to conclude full legal force and scope."
+        },
+        {
+          "propositionId": "lk-f07b7ae9-ea5e-4081-af38-57023baa9704",
+          "inputSha256": "065fddcbc33e7697660cfe935984318f1320b0eac5479aade9c9cbb09d801ef1",
+          "reason": "Review incomplete: examine retrieved article 4.1.6.2 in full and binding definitions of inert waste and non-tar asphalt plus applicable temporary-storage/permit derogations."
+        },
+        {
+          "propositionId": "lk-f765182f-6f7b-4930-b588-161199192f4a",
+          "inputSha256": "c0b8884c3caa118b423ed00d0eeb8554ff3a4b8c6e81b89fef7d4653a1781305",
+          "reason": "Review incomplete: current operative legal successor/continuing reference status of the Royal Decree of 26 March 2003 on explosive atmospheres and the applicable AREI and Codex provisions have not been independently established; do not approve the outdated-reference risk."
+        },
+        {
+          "propositionId": "lk-fae62dbf-0ee3-4556-a1cb-a2930af3ecc3",
+          "inputSha256": "5e351f26e1379841a98e0d3ae73c277393b79a96c4eef87bc85626084633e04e",
+          "reason": "Review incomplete: verify current article 4.5.1.1 amendment chain and article 6.13.1.4 site-transformer exception; distinguish actual construction works from classified site installations and other noise regimes."
+        },
+        {
+          "propositionId": "lk-fd397969-82c9-488f-bb4d-cd337b32dc7b",
+          "inputSha256": "b991f1135fc8644251592e6d8f6d67560394df4d1f676b7ac6461425d29cccdc",
+          "reason": "Review incomplete: verify authentic Annex 1 rubric 4.3 current effective text and later industrial-emissions amendment impact, including printing exclusion and independent rubric 4.6/11 applicability. Mechanical annex locator collisions have been reported."
+        }
+      ],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at 4e227d1364426773ead7d021b10d462eb86d1bd1",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 26.9
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at 4e227d1364426773ead7d021b10d462eb86d1bd1",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 3.6
+        }
+      ],
+      "sourceSnapshot": [
+        {
+          "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+          "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+        }
+      ],
+      "notes": "Partial LR7-C reassessment. Four members have independently substantiated open findings; six are blocked from completion pending specific evidence/context review. Preserve all prior legal records and findings."
+    },
+    "assessments": [
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-f614f379-7ba4-4fec-a9f3-a280855a309d",
+        "propositionDigest": "b432820897180e889441c02bd8610355ef48bd55823dbbbd6ef89b1ca65ecdaa",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-vlarem-ii-1995-codex-2026-12-13": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5",
+          "flemish-vlarem-ii-1995": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-21",
+        "reviewerSession": "chatgpt-lr7c-20261221-ctx-7a2c91",
+        "resultReference": "docs/legal-knowledge/review/results/lp-b3d6ce0f71f58c413eee6e85-INITIAL_REVIEW-chatgpt-lr7c-20261221-ctx-7a2c91.json",
+        "resultSha256": "a036b23d4d4c58c3b7353f7f1a9082cc2bb76ef410776a050d7f97ba25ad69df",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "Article 4.1.7.2 paragraph 4 restricts liquids in the same containment bund to those whose mixing either produces no chemical reaction or excludes formation of hazardous substances of a different kind. The proposition describes bund requirements but omits this material compatibility condition.",
+            "reviewedScope": "General containment rules for classified above-ground hazardous-liquid storage; not a determination for a particular site.",
+            "evidenceRefs": [
+              "e2",
+              "e5",
+              "p-57b59c5a77873b7803c82c72"
+            ],
+            "missingSources": [
+              "Authenticated amendment chain and continuing application of article 4.1.7.2 as of 2026-12-21; precise interaction of paragraph 2 capacity limbs and applicable sector/permit derogations."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Material issue established, but the stated contextual gaps remain.",
+            "reviewedScope": "General containment rules for classified above-ground hazardous-liquid storage; not a determination for a particular site.",
+            "evidenceRefs": [
+              "e2",
+              "e5",
+              "p-57b59c5a77873b7803c82c72"
+            ],
+            "missingSources": [
+              "Authenticated amendment chain and continuing application of article 4.1.7.2 as of 2026-12-21; precise interaction of paragraph 2 capacity limbs and applicable sector/permit derogations."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Evidence supports the identified finding; outstanding legislative evidence is not certified complete.",
+            "reviewedScope": "General containment rules for classified above-ground hazardous-liquid storage; not a determination for a particular site.",
+            "evidenceRefs": [
+              "e2",
+              "e5",
+              "p-57b59c5a77873b7803c82c72"
+            ],
+            "missingSources": [
+              "Authenticated amendment chain and continuing application of article 4.1.7.2 as of 2026-12-21; precise interaction of paragraph 2 capacity limbs and applicable sector/permit derogations."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Archive wording and publisher dates do not alone establish full current legal force.",
+            "reviewedScope": "General containment rules for classified above-ground hazardous-liquid storage; not a determination for a particular site.",
+            "evidenceRefs": [
+              "e2",
+              "e5",
+              "p-57b59c5a77873b7803c82c72"
+            ],
+            "missingSources": [
+              "Authenticated amendment chain and continuing application of article 4.1.7.2 as of 2026-12-21; precise interaction of paragraph 2 capacity limbs and applicable sector/permit derogations."
+            ]
+          },
+          "applicability": {
+            "value": "UNKNOWN",
+            "rationale": "No complete installation/actor/permit scenario was established.",
+            "reviewedScope": "General containment rules for classified above-ground hazardous-liquid storage; not a determination for a particular site.",
+            "evidenceRefs": [
+              "e2",
+              "e5",
+              "p-57b59c5a77873b7803c82c72"
+            ],
+            "missingSources": [
+              "Authenticated amendment chain and continuing application of article 4.1.7.2 as of 2026-12-21; precise interaction of paragraph 2 capacity limbs and applicable sector/permit derogations."
+            ]
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "The proposition combines multiple separately triggered conditions, actors or obligations.",
+            "reviewedScope": "General containment rules for classified above-ground hazardous-liquid storage; not a determination for a particular site.",
+            "evidenceRefs": [
+              "e2",
+              "e5",
+              "p-57b59c5a77873b7803c82c72"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No exhaustive semantic overlap adjudication was performed.",
+            "reviewedScope": "General containment rules for classified above-ground hazardous-liquid storage; not a determination for a particular site.",
+            "evidenceRefs": [],
+            "missingSources": [
+              "Semantic comparison against all related propositions."
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Article 4.1.7.2 paragraph 4 restricts liquids in the same containment bund to those whose mixing either produces no chemical reaction or excludes formation of hazardous substances of a different kind. The proposition describes bund requirements but omits this material compatibility condition.",
+            "reviewedScope": "General containment rules for classified above-ground hazardous-liquid storage; not a determination for a particular site.",
+            "evidenceRefs": [
+              "e2",
+              "e5",
+              "p-57b59c5a77873b7803c82c72"
+            ],
+            "missingSources": [
+              "Authenticated amendment chain and continuing application of article 4.1.7.2 as of 2026-12-21; precise interaction of paragraph 2 capacity limbs and applicable sector/permit derogations."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONDITIONAL",
+            "rationale": "Conditional relevance for contractor depots storing covered liquids.",
+            "reviewedScope": "General containment rules for classified above-ground hazardous-liquid storage; not a determination for a particular site.",
+            "evidenceRefs": [
+              "e2",
+              "e5",
+              "p-57b59c5a77873b7803c82c72"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_CONDITION"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-f6491bee-c879-4e17-a4c8-298de71c1978",
+        "propositionDigest": "8938fd882beaec1ff4c700d8929479e22c610f22af1e60d1ce588d8181a40c82",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-vlarem-ii-1995-codex-2026-12-13": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5",
+          "flemish-vlarem-ii-1995": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-21",
+        "reviewerSession": "chatgpt-lr7c-20261221-ctx-7a2c91",
+        "resultReference": "docs/legal-knowledge/review/results/lp-b3d6ce0f71f58c413eee6e85-INITIAL_REVIEW-chatgpt-lr7c-20261221-ctx-7a2c91.json",
+        "resultSha256": "a036b23d4d4c58c3b7353f7f1a9082cc2bb76ef410776a050d7f97ba25ad69df",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "The condition requiring notification of the drinking-water company omits that the groundwater extraction concerned is intended for public water supply. The quoted provision expressly includes this qualifier; a generic protected zone is insufficient to express the statutory trigger.",
+            "reviewedScope": "Private heating-oil installations under chapter 6.5; notification by operator and repair-related reuse.",
+            "evidenceRefs": [
+              "e2",
+              "e3",
+              "e4",
+              "p-1d33015d5fba66adff4d74f8"
+            ],
+            "missingSources": [
+              "Authenticated amendment chain and legal force of article 6.5.5.4 as of 2026-12-21; exact interplay of post-repair tightness test and permanent leak detection in article 6.5.5.1 paragraph 2 point 8; separate Soil Decree notification duties."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Material issue established, but the stated contextual gaps remain.",
+            "reviewedScope": "Private heating-oil installations under chapter 6.5; notification by operator and repair-related reuse.",
+            "evidenceRefs": [
+              "e2",
+              "e3",
+              "e4",
+              "p-1d33015d5fba66adff4d74f8"
+            ],
+            "missingSources": [
+              "Authenticated amendment chain and legal force of article 6.5.5.4 as of 2026-12-21; exact interplay of post-repair tightness test and permanent leak detection in article 6.5.5.1 paragraph 2 point 8; separate Soil Decree notification duties."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Evidence supports the identified finding; outstanding legislative evidence is not certified complete.",
+            "reviewedScope": "Private heating-oil installations under chapter 6.5; notification by operator and repair-related reuse.",
+            "evidenceRefs": [
+              "e2",
+              "e3",
+              "e4",
+              "p-1d33015d5fba66adff4d74f8"
+            ],
+            "missingSources": [
+              "Authenticated amendment chain and legal force of article 6.5.5.4 as of 2026-12-21; exact interplay of post-repair tightness test and permanent leak detection in article 6.5.5.1 paragraph 2 point 8; separate Soil Decree notification duties."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Archive wording and publisher dates do not alone establish full current legal force.",
+            "reviewedScope": "Private heating-oil installations under chapter 6.5; notification by operator and repair-related reuse.",
+            "evidenceRefs": [
+              "e2",
+              "e3",
+              "e4",
+              "p-1d33015d5fba66adff4d74f8"
+            ],
+            "missingSources": [
+              "Authenticated amendment chain and legal force of article 6.5.5.4 as of 2026-12-21; exact interplay of post-repair tightness test and permanent leak detection in article 6.5.5.1 paragraph 2 point 8; separate Soil Decree notification duties."
+            ]
+          },
+          "applicability": {
+            "value": "UNKNOWN",
+            "rationale": "No complete installation/actor/permit scenario was established.",
+            "reviewedScope": "Private heating-oil installations under chapter 6.5; notification by operator and repair-related reuse.",
+            "evidenceRefs": [
+              "e2",
+              "e3",
+              "e4",
+              "p-1d33015d5fba66adff4d74f8"
+            ],
+            "missingSources": [
+              "Authenticated amendment chain and legal force of article 6.5.5.4 as of 2026-12-21; exact interplay of post-repair tightness test and permanent leak detection in article 6.5.5.1 paragraph 2 point 8; separate Soil Decree notification duties."
+            ]
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "The proposition combines multiple separately triggered conditions, actors or obligations.",
+            "reviewedScope": "Private heating-oil installations under chapter 6.5; notification by operator and repair-related reuse.",
+            "evidenceRefs": [
+              "e2",
+              "e3",
+              "e4",
+              "p-1d33015d5fba66adff4d74f8"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No exhaustive semantic overlap adjudication was performed.",
+            "reviewedScope": "Private heating-oil installations under chapter 6.5; notification by operator and repair-related reuse.",
+            "evidenceRefs": [],
+            "missingSources": [
+              "Semantic comparison against all related propositions."
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "The condition requiring notification of the drinking-water company omits that the groundwater extraction concerned is intended for public water supply. The quoted provision expressly includes this qualifier; a generic protected zone is insufficient to express the statutory trigger.",
+            "reviewedScope": "Private heating-oil installations under chapter 6.5; notification by operator and repair-related reuse.",
+            "evidenceRefs": [
+              "e2",
+              "e3",
+              "e4",
+              "p-1d33015d5fba66adff4d74f8"
+            ],
+            "missingSources": [
+              "Authenticated amendment chain and legal force of article 6.5.5.4 as of 2026-12-21; exact interplay of post-repair tightness test and permanent leak detection in article 6.5.5.1 paragraph 2 point 8; separate Soil Decree notification duties."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONDITIONAL",
+            "rationale": "Conditional relevance for heating installers and renovation contractors; operator duty is not automatically a contractor duty.",
+            "reviewedScope": "Private heating-oil installations under chapter 6.5; notification by operator and repair-related reuse.",
+            "evidenceRefs": [
+              "e2",
+              "e3",
+              "e4",
+              "p-1d33015d5fba66adff4d74f8"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_CONDITION"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-ef7779ee-54ba-43bc-9d7b-71ab67dc9d42",
+        "propositionDigest": "0552d1bc0d8c837fc0ea14e45530184525eb7e4b55a9119d8cca8ca12e27cc7c",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-vlarem-ii-1995-codex-2026-12-13": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5",
+          "flemish-vlarem-ii-1995": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+          "flemish-vlarem-ii-annex-1-rubrics-4-7-2026-11-03": "3bd4be08bd436cc75457cc8a5cac19c5e3528a300598f0ea45f4d4d79f5826de",
+          "flemish-vlarem-ii-art-1-1-2-2026-12-12": "a3684942084ca9f5879154a968075dad0494ae2bd07b3a3aa6dda87dc374727a",
+          "flemish-vlarem-ii-annex-1-rubrics-16-18-2026-11-03": "ab7cd3214d31e49b01b3612830750301497b9631804fc228bd7064e7ee9ad154"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-21",
+        "reviewerSession": "chatgpt-lr7c-20261221-ctx-7a2c91",
+        "resultReference": "docs/legal-knowledge/review/results/lp-b3d6ce0f71f58c413eee6e85-INITIAL_REVIEW-chatgpt-lr7c-20261221-ctx-7a2c91.json",
+        "resultSha256": "a036b23d4d4c58c3b7353f7f1a9082cc2bb76ef410776a050d7f97ba25ad69df",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "Article 5.6.1.3.6 paragraph 3 also requires the floor to be designed to minimise spread of leaked liquid and facilitate removal. The proposition summarises the bund construction obligations but omits that performance requirement. The thresholds in paragraphs 1 and 2 refer specifically to individual water capacity, not generic storage capacity.",
+            "reviewedScope": "Construction of above-ground fixed tanks and bunds under articles 5.6.1.3.2 and 5.6.1.3.6; narrow confirmed paragraph 3 omission.",
+            "evidenceRefs": [
+              "e1",
+              "e3",
+              "e5",
+              "p-d26ecd875ff5f64e32748647"
+            ],
+            "missingSources": [
+              "Complete current rubric 6.4 and rubric 17 classification comparison and annex 5.17.2 construction-check text/drawings; authenticated amendment and transitional chain through 2026-12-21."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Material issue established, but the stated contextual gaps remain.",
+            "reviewedScope": "Construction of above-ground fixed tanks and bunds under articles 5.6.1.3.2 and 5.6.1.3.6; narrow confirmed paragraph 3 omission.",
+            "evidenceRefs": [
+              "e1",
+              "e3",
+              "e5",
+              "p-d26ecd875ff5f64e32748647"
+            ],
+            "missingSources": [
+              "Complete current rubric 6.4 and rubric 17 classification comparison and annex 5.17.2 construction-check text/drawings; authenticated amendment and transitional chain through 2026-12-21."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Evidence supports the identified finding; outstanding legislative evidence is not certified complete.",
+            "reviewedScope": "Construction of above-ground fixed tanks and bunds under articles 5.6.1.3.2 and 5.6.1.3.6; narrow confirmed paragraph 3 omission.",
+            "evidenceRefs": [
+              "e1",
+              "e3",
+              "e5",
+              "p-d26ecd875ff5f64e32748647"
+            ],
+            "missingSources": [
+              "Complete current rubric 6.4 and rubric 17 classification comparison and annex 5.17.2 construction-check text/drawings; authenticated amendment and transitional chain through 2026-12-21."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Archive wording and publisher dates do not alone establish full current legal force.",
+            "reviewedScope": "Construction of above-ground fixed tanks and bunds under articles 5.6.1.3.2 and 5.6.1.3.6; narrow confirmed paragraph 3 omission.",
+            "evidenceRefs": [
+              "e1",
+              "e3",
+              "e5",
+              "p-d26ecd875ff5f64e32748647"
+            ],
+            "missingSources": [
+              "Complete current rubric 6.4 and rubric 17 classification comparison and annex 5.17.2 construction-check text/drawings; authenticated amendment and transitional chain through 2026-12-21."
+            ]
+          },
+          "applicability": {
+            "value": "UNKNOWN",
+            "rationale": "No complete installation/actor/permit scenario was established.",
+            "reviewedScope": "Construction of above-ground fixed tanks and bunds under articles 5.6.1.3.2 and 5.6.1.3.6; narrow confirmed paragraph 3 omission.",
+            "evidenceRefs": [
+              "e1",
+              "e3",
+              "e5",
+              "p-d26ecd875ff5f64e32748647"
+            ],
+            "missingSources": [
+              "Complete current rubric 6.4 and rubric 17 classification comparison and annex 5.17.2 construction-check text/drawings; authenticated amendment and transitional chain through 2026-12-21."
+            ]
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "The proposition combines multiple separately triggered conditions, actors or obligations.",
+            "reviewedScope": "Construction of above-ground fixed tanks and bunds under articles 5.6.1.3.2 and 5.6.1.3.6; narrow confirmed paragraph 3 omission.",
+            "evidenceRefs": [
+              "e1",
+              "e3",
+              "e5",
+              "p-d26ecd875ff5f64e32748647"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No exhaustive semantic overlap adjudication was performed.",
+            "reviewedScope": "Construction of above-ground fixed tanks and bunds under articles 5.6.1.3.2 and 5.6.1.3.6; narrow confirmed paragraph 3 omission.",
+            "evidenceRefs": [],
+            "missingSources": [
+              "Semantic comparison against all related propositions."
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Article 5.6.1.3.6 paragraph 3 also requires the floor to be designed to minimise spread of leaked liquid and facilitate removal. The proposition summarises the bund construction obligations but omits that performance requirement. The thresholds in paragraphs 1 and 2 refer specifically to individual water capacity, not generic storage capacity.",
+            "reviewedScope": "Construction of above-ground fixed tanks and bunds under articles 5.6.1.3.2 and 5.6.1.3.6; narrow confirmed paragraph 3 omission.",
+            "evidenceRefs": [
+              "e1",
+              "e3",
+              "e5",
+              "p-d26ecd875ff5f64e32748647"
+            ],
+            "missingSources": [
+              "Complete current rubric 6.4 and rubric 17 classification comparison and annex 5.17.2 construction-check text/drawings; authenticated amendment and transitional chain through 2026-12-21."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONDITIONAL",
+            "rationale": "Conditional relevance to construction of containment structures and tank foundations; operator/classification scope must be established.",
+            "reviewedScope": "Construction of above-ground fixed tanks and bunds under articles 5.6.1.3.2 and 5.6.1.3.6; narrow confirmed paragraph 3 omission.",
+            "evidenceRefs": [
+              "e1",
+              "e3",
+              "e5",
+              "p-d26ecd875ff5f64e32748647"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_CONDITION"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-c50f66c2-0170-47fc-af45-e9555aa98701",
+        "propositionDigest": "bb71927dd33d2580ff9e2f7b720f5e591f90cc54bde1c103f748fd0e8fb298fa",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-vlarem-ii-1995-codex-2026-12-13": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5",
+          "flemish-vlarem-ii-1995-codex-2026-12-10": "2a6640cd00db94ed1ca52ad4db5d3aae7f64e6c1b4a87d458e95bece23e185e3",
+          "flemish-vlarem-ii-chemical-waste-gas-bat-amendment-decree-2025-09-12": "8875086c53ebab3d19f199d4e91bb51c57ada3be63f6cbfeac1a8a4f5f995c7e"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-21",
+        "reviewerSession": "chatgpt-lr7c-20261221-ctx-7a2c91",
+        "resultReference": "docs/legal-knowledge/review/results/lp-b3d6ce0f71f58c413eee6e85-INITIAL_REVIEW-chatgpt-lr7c-20261221-ctx-7a2c91.json",
+        "resultSha256": "a036b23d4d4c58c3b7353f7f1a9082cc2bb76ef410776a050d7f97ba25ad69df",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "The stated laboratory-only measurement rule in article 5.17.4.5.3 must be reconciled with the explicit operator alternative under article 5.17.4.5.2 paragraph 6 and article 4.4.6.2.3 paragraph 3. The limitation already acknowledges the ambiguity. Independent reading confirms that an unconditional laboratory-only interpretation is not justified; do not resolve this by silently ignoring either provision.",
+            "reviewedScope": "Measurement actor and alternative measurement method for covered fixed above-ground organic-liquid storage; no interpretation of unreviewed standards.",
+            "evidenceRefs": [
+              "e21",
+              "e22",
+              "e24"
+            ],
+            "missingSources": [
+              "Authoritative interpretation of the apparent measurement-actor tension between articles 5.17.4.5.2 paragraph 6 and 5.17.4.5.3; applicable VLAREL recognition packages and authenticated article 100 commencement/continuing force of the September 2025 amendment."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Material issue established, but the stated contextual gaps remain.",
+            "reviewedScope": "Measurement actor and alternative measurement method for covered fixed above-ground organic-liquid storage; no interpretation of unreviewed standards.",
+            "evidenceRefs": [
+              "e21",
+              "e22",
+              "e24"
+            ],
+            "missingSources": [
+              "Authoritative interpretation of the apparent measurement-actor tension between articles 5.17.4.5.2 paragraph 6 and 5.17.4.5.3; applicable VLAREL recognition packages and authenticated article 100 commencement/continuing force of the September 2025 amendment."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Evidence supports the identified finding; outstanding legislative evidence is not certified complete.",
+            "reviewedScope": "Measurement actor and alternative measurement method for covered fixed above-ground organic-liquid storage; no interpretation of unreviewed standards.",
+            "evidenceRefs": [
+              "e21",
+              "e22",
+              "e24"
+            ],
+            "missingSources": [
+              "Authoritative interpretation of the apparent measurement-actor tension between articles 5.17.4.5.2 paragraph 6 and 5.17.4.5.3; applicable VLAREL recognition packages and authenticated article 100 commencement/continuing force of the September 2025 amendment."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Archive wording and publisher dates do not alone establish full current legal force.",
+            "reviewedScope": "Measurement actor and alternative measurement method for covered fixed above-ground organic-liquid storage; no interpretation of unreviewed standards.",
+            "evidenceRefs": [
+              "e21",
+              "e22",
+              "e24"
+            ],
+            "missingSources": [
+              "Authoritative interpretation of the apparent measurement-actor tension between articles 5.17.4.5.2 paragraph 6 and 5.17.4.5.3; applicable VLAREL recognition packages and authenticated article 100 commencement/continuing force of the September 2025 amendment."
+            ]
+          },
+          "applicability": {
+            "value": "UNKNOWN",
+            "rationale": "No complete installation/actor/permit scenario was established.",
+            "reviewedScope": "Measurement actor and alternative measurement method for covered fixed above-ground organic-liquid storage; no interpretation of unreviewed standards.",
+            "evidenceRefs": [
+              "e21",
+              "e22",
+              "e24"
+            ],
+            "missingSources": [
+              "Authoritative interpretation of the apparent measurement-actor tension between articles 5.17.4.5.2 paragraph 6 and 5.17.4.5.3; applicable VLAREL recognition packages and authenticated article 100 commencement/continuing force of the September 2025 amendment."
+            ]
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "The proposition combines multiple separately triggered conditions, actors or obligations.",
+            "reviewedScope": "Measurement actor and alternative measurement method for covered fixed above-ground organic-liquid storage; no interpretation of unreviewed standards.",
+            "evidenceRefs": [
+              "e21",
+              "e22",
+              "e24"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No exhaustive semantic overlap adjudication was performed.",
+            "reviewedScope": "Measurement actor and alternative measurement method for covered fixed above-ground organic-liquid storage; no interpretation of unreviewed standards.",
+            "evidenceRefs": [],
+            "missingSources": [
+              "Semantic comparison against all related propositions."
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "AMBIGUOUS",
+            "rationale": "The stated laboratory-only measurement rule in article 5.17.4.5.3 must be reconciled with the explicit operator alternative under article 5.17.4.5.2 paragraph 6 and article 4.4.6.2.3 paragraph 3. The limitation already acknowledges the ambiguity. Independent reading confirms that an unconditional laboratory-only interpretation is not justified; do not resolve this by silently ignoring either provision.",
+            "reviewedScope": "Measurement actor and alternative measurement method for covered fixed above-ground organic-liquid storage; no interpretation of unreviewed standards.",
+            "evidenceRefs": [
+              "e21",
+              "e22",
+              "e24"
+            ],
+            "missingSources": [
+              "Authoritative interpretation of the apparent measurement-actor tension between articles 5.17.4.5.2 paragraph 6 and 5.17.4.5.3; applicable VLAREL recognition packages and authenticated article 100 commencement/continuing force of the September 2025 amendment."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONDITIONAL",
+            "rationale": "Conditional relevance only if a contractor operates an in-scope tank; tank product, capacity and activity must be known.",
+            "reviewedScope": "Measurement actor and alternative measurement method for covered fixed above-ground organic-liquid storage; no interpretation of unreviewed standards.",
+            "evidenceRefs": [
+              "e21",
+              "e22",
+              "e24"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "AMBIGUOUS_LOGIC"
+          }
+        ]
+      }
+    ]
+  },
+  "baseCommit": "73d91daf8709fbdecb9b836e76c78725c627536a",
+  "createdAt": "2026-12-21T16:55:00Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
