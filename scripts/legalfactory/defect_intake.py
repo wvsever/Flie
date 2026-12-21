@@ -166,6 +166,14 @@ def alias_inventory(api, rows):
     return result
 
 
+def trusted_alias(comment, key):
+    # A public commenter cannot make an arbitrary issue authoritative merely
+    # by copying the marker. GitHub supplies the immutable author identity.
+    user = comment.get("user") or {}
+    return (user.get("id") == 41898282 and user.get("login") == "github-actions[bot]"
+            and key in ALIAS.findall(comment.get("body") or ""))
+
+
 def issue_summary(row):
     number = row.get("number")
     if type(number) is not int or number < 1:
@@ -228,7 +236,7 @@ def intake(api, p, evidence):
     if not exact:
         comments_by_number = alias_inventory(api, rows)
         exact = [row for row in rows if any(
-            key in ALIAS.findall(comment.get("body") or "")
+            trusted_alias(comment, key)
             for comment in comments_by_number.get(row["number"], []))]
     exact_numbers = {row["number"] for row in exact}
     possible = [row for row in rows if row["number"] not in exact_numbers and related(p, row)]
