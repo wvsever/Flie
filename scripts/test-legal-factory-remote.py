@@ -6523,5 +6523,71 @@ class IssueAdmissionTests(unittest.TestCase):
         self.assertEqual(self.label_writes, [99])
 
 
+
+class IssueLifecycleHealthTest(unittest.TestCase):
+    def test_followups_and_closure_discrepancies_are_not_conflated(self):
+        from legalfactory import issuehealth, issueclaims
+
+        repo = "wvsever/Flie"
+        now = datetime.datetime(2026, 12, 21, 17, tzinfo=datetime.timezone.utc)
+        created = "2026-12-21T10:00:00Z"
+        rows, receipts, details = {}, {}, {}
+        issues = [{"number": n, "created_at": created, "state": "open",
+                   "labels": [{"name": "bug"}]} for n in range(1, 8)]
+        issues.append({"number": 8, "created_at": created, "state": "closed",
+                       "closed_at": "2026-12-21T12:00:00Z", "labels": [{"name": "bug"}]})
+        issues.append({"number": 100, "pull_request": {}, "created_at": created, "state": "open"})
+
+        def submitted(n, resolution, merged=False, queued=False, receipt=True):
+            branch = f"legal-factory/fix/issue-{n}-1"
+            row = {"issue": n, "state": "SUBMITTED", "fence": 1, "session": "agent",
+                   "branch": branch, "pullRequest": 100 + n, "headSha": "a" * 40,
+                   "resolution": resolution, "closureDirective": issueclaims.directives(n)[resolution]}
+            rows[str(n)] = row
+            if receipt:
+                receipts[str(n)] = {"digest": "digest", "result": {"claim": copy.deepcopy(row)}}
+            details[100 + n] = {
+                "number": 100 + n, "state": "closed" if merged else "open",
+                "merged": merged, "merged_at": "2026-12-21T12:00:00Z" if merged else None,
+                "head": {"ref": branch, "sha": "a" * 40, "repo": {"full_name": repo}},
+                "base": {"ref": "main", "repo": {"full_name": repo}},
+                "labels": [{"name": "queue:ready"}] if queued else [],
+            }
+
+        submitted(1, "PARTIAL", merged=True)
+        submitted(2, "COMPLETE", merged=True)
+        submitted(3, "COMPLETE", queued=True)
+        submitted(4, "COMPLETE")
+        submitted(5, "COMPLETE", receipt=False)
+        rows["6"] = {"issue": 6, "state": "CLAIMED", "branch": "fix6",
+                     "expiresAt": "2026-12-21T18:00:00Z"}
+
+        def get(path, query=None):
+            if path == "issues":
+                return issues if query["state"] == "all" else [i for i in issues if i["state"] == "open"]
+            if path == "pulls":
+                return [p for p in details.values() if p["state"] == "open"]
+            return details[int(path.split("/")[-1])]
+
+        report = issuehealth.build(get, {"issues": rows, "issueReceipts": receipts}, now, repo)
+        by_issue = {r["issue"]: r["state"] for r in report["openIssues"]}
+        self.assertEqual(by_issue, {1: "PARTIAL_MERGED_ISSUE_OPEN",
+                                   2: "COMPLETE_MERGED_ISSUE_OPEN", 3: "REGISTERED_QUEUED",
+                                   4: "REGISTERED_NOT_QUEUED", 5: "SUBMISSION_RECEIPT_UNVERIFIED",
+                                   6: "LIVE_CLAIM", 7: "UNTRACKED_OPEN"})
+        self.assertEqual(report["claimDiscoveryHints"], [1, 7])
+        self.assertTrue(report["observationIncomplete"])
+        self.assertEqual(report["throughput"]["ALL"]["created"], 8)
+        self.assertEqual(report["throughput"]["ALL"]["currentlyClosedWithClosureInWindow"], 1)
+        self.assertEqual(report["throughput"]["ALL"]["p95TimeToClosureSeconds"], 7200)
+        self.assertIn("Complete merged but open: #2", issuehealth.summary(report))
+
+    def test_duplicate_inventory_is_not_counted_as_complete(self):
+        from legalfactory import issuehealth
+
+        with self.assertRaises(ValueError):
+            issuehealth.inventory(lambda *_: [{"number": 1}, {"number": 1}], "issues", {})
+
+
 if __name__ == "__main__":
     unittest.main()
