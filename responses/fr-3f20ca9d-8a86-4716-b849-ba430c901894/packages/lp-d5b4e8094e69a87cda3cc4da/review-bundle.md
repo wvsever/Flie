@@ -1,0 +1,454 @@
+# Blind review bundle
+
+Other reviewers' conclusions (`review`, `secondOpinions`) are removed. Do not open `docs/legal-knowledge/review/results/` or `docs/legal-knowledge/research-results/` for these IDs before your own assessment is written. Digest-bearing claims and limitations remain intact and may contain prior reviewer commentary; never attest blindness after seeing such conclusions.
+
+## Checks run by the orchestrator
+
+The orchestrator ran these corpus checks at the base commit. Copy the entries unchanged into the result's `checks` array and do not run the two checks yourself.
+
+```json
+[
+ {
+  "command": "python3 scripts/legal-review.py check --blind",
+  "result": "PASS",
+  "kind": "EVIDENCE",
+  "seconds": 10.5,
+  "detail": "run by the remote factory executor at 89c64c536f782a9b70684036e4fdd3ffa1cc0909"
+ },
+ {
+  "command": "python3 scripts/legal-factory.py graph",
+  "result": "PASS",
+  "kind": "GRAPH",
+  "seconds": 4.3,
+  "detail": "run by the remote factory executor at 89c64c536f782a9b70684036e4fdd3ffa1cc0909"
+ }
+]
+```
+
+## lk-07a566ee-9ec6-4792-8f17-f60914ff0e71
+
+- inputSha256: `40cfe29a09467c207b114588ee84ffb73ff685477a127c25b728be4f697c63b0`
+- dependencyDigests: `{}`
+- passages: flemish-vlarebo-2007/p-6a4f99ba1f8518db6985d277 (context), flemish-vlarebo-2007/p-32fe4d9f049133800344ea4a (cited), flemish-vlarebo-2007/p-45d9d12c95c41ef1527833bd (context)
+
+```json
+{"schemaVersion":"1.1.0","id":"lk-07a566ee-9ec6-4792-8f17-f60914ff0e71","kind":"financial","title":"VLAREBO: PFAS descriptive investigation cofinancing conditions","jurisdiction":"BE-VLG","regulatoryIds":["REG-1cc2f949-a294-424f-92f2-1da01744e317"],"evidence":[{"id":"e1","sourceId":"flemish-vlarebo-2007","passageId":"p-32fe4d9f049133800344ea4a","versionId":"1520642","versionStart":"2025-02-01","quote":"De uitvoering van het beschrijvend bodemonderzoek komt in aanmerking voor cofinanciering als aan de drie volgende voorwaarden voldaan is:"},{"id":"e2","sourceId":"flemish-vlarebo-2007","passageId":"p-32fe4d9f049133800344ea4a","versionId":"1520642","versionStart":"2025-02-01","quote":"1° het beschrijvend bodemonderzoek heeft betrekking op bodemverontreiniging met PFAS als gevolg van brandbestrijding of blandblusoefening waarvoor de OVAM heeft beslist dat conform het Bodemdecreet een beschrijvend bodemonderzoek moet worden uitgevoerd;"},{"id":"e3","sourceId":"flemish-vlarebo-2007","passageId":"p-32fe4d9f049133800344ea4a","versionId":"1520642","versionStart":"2025-02-01","quote":"2° het beschrijvend bodemonderzoek wordt uitgevoerd onder leiding van een bodemsaneringsdeskundige conform de standaardprocedure, vermeld in artikel 38, §2, van het Bodemdecreet;"},{"id":"e4","sourceId":"flemish-vlarebo-2007","passageId":"p-32fe4d9f049133800344ea4a","versionId":"1520642","versionStart":"2025-02-01","quote":"3° het beschrijvend bodemonderzoek wordt of werd uitgevoerd op kosten van de persoon, vermeld in artikel 54/15/2, die de aanvraag tot cofinanciering heeft ingediend."}],"actor":{"text":"Person under article 54/15/2 applying for cofinancing","evidenceIds":["e1","e2","e3","e4"]},"action":{"text":"Descriptive investigation can qualify for cofinancing only if the three specified conditions are met.","evidenceIds":["e1","e2","e3","e4"]},"conditions":[{"text":"PFAS contamination caused by firefighting or firefighting exercises, with OVAM decision requiring investigation; led by soil remediation expert under standard procedure article 38 §2; investigation paid by the applicant under article 54/15/2.","evidenceIds":["e1","e2","e3","e4"]}],"limitations":["Unreviewed research from archived Codex version 1520642. Check authentic publication, effective period, linked Bodemdecreet provisions, amendments and the particular actor/site facts before applying. Empty arrays do not establish absence of conditions or exceptions.","No executable rule, eligibility determination or government submission."]}
+```
+
+## lk-0c6611d0-dad0-434c-a8b3-587522e35f11
+
+- inputSha256: `a1a08074f311d73d6095626ef40da5eec9c72ef65271352a0196bdadf87a1ea9`
+- dependencyDigests: `{}`
+- passages: flemish-vlarebo-2007/p-482caa96ceb70fe7742c87a3 (context), flemish-vlarebo-2007/p-a357403f827100c18cab4487 (cited), flemish-vlarebo-2007/p-4f75fd3a479c01da0d51a58c (context)
+
+```json
+{"schemaVersion":"1.1.0","id":"lk-0c6611d0-dad0-434c-a8b3-587522e35f11","kind":"financial","title":"VLAREBO: remediation cofinancing percentage range","jurisdiction":"BE-VLG","regulatoryIds":["REG-1cc2f949-a294-424f-92f2-1da01744e317"],"evidence":[{"id":"e1","sourceId":"flemish-vlarebo-2007","passageId":"p-a357403f827100c18cab4487","versionId":"1520629","versionStart":"2025-01-23","quote":"De minister stelt het percentage van de cofinanciering vast."},{"id":"e2","sourceId":"flemish-vlarebo-2007","passageId":"p-a357403f827100c18cab4487","versionId":"1520629","versionStart":"2025-01-23","quote":"Het percentage van de cofinanciering bedraagt minimaal 20 % en maximaal 80 %."},{"id":"e3","sourceId":"flemish-vlarebo-2007","passageId":"p-a357403f827100c18cab4487","versionId":"1520629","versionStart":"2025-01-23","quote":"De minister kan in het percentage van de cofinanciering variëren naargelang de begunstigde al dan niet een onderneming of van saneringsplicht vrijgesteld is."}],"actor":{"text":"Minister","evidenceIds":["e1","e2","e3"]},"action":{"text":"Set the remediation cofinancing percentage.","evidenceIds":["e1","e2","e3"]},"conditions":[{"text":"May vary by enterprise status or exemption from remediation duty.","evidenceIds":["e1","e2","e3"]}],"quantities":[{"text":"20% minimum and 80% maximum.","evidenceIds":["e1","e2","e3"]}],"limitations":["Unreviewed research from archived Codex version 1520629. Check authentic publication, effective period, linked Bodemdecreet provisions, amendments and the particular actor/site facts before applying. Empty arrays do not establish absence of conditions or exceptions.","No executable rule, eligibility determination or government submission."]}
+```
+
+## lk-17685048-6e38-4b93-b391-935ea8d267dc
+
+- inputSha256: `d0952976434f49cf73cd036a162c49315d4d818de63de93c4b97b9f31a2dcaf6`
+- dependencyDigests: `{}`
+- passages: flemish-vlarebo-2007/p-b73e47a5baa06e2deda8505b (context), flemish-vlarebo-2007/p-268a926d5ed17ad29ad4e22e (cited), flemish-vlarebo-2007/p-5b626190e0ed247c9d1224a8 (context)
+
+```json
+{"schemaVersion":"1.1.0","id":"lk-17685048-6e38-4b93-b391-935ea8d267dc","kind":"financial","title":"VLAREBO: financial security amount and adjustment","jurisdiction":"BE-VLG","regulatoryIds":["REG-1cc2f949-a294-424f-92f2-1da01744e317"],"evidence":[{"id":"e1","sourceId":"flemish-vlarebo-2007","passageId":"p-268a926d5ed17ad29ad4e22e","versionId":"1106066","versionStart":"2008-06-01","quote":"Het bedrag van de financiële zekerheid wordt door de OVAM vastgesteld op basis van een door haar goedgekeurde raming van de kosten van de uitvoering van de verplichtingen waarvoor de financiële zekerheid krachtens het Bodemdecreet moet worden gesteld."},{"id":"e2","sourceId":"flemish-vlarebo-2007","passageId":"p-268a926d5ed17ad29ad4e22e","versionId":"1106066","versionStart":"2008-06-01","quote":"De OVAM kan een lager bedrag dan vermeld in het eerste lid aanvaarden op basis van elementen die de zekerheidsteller aanbrengt om te motiveren dat het risico dat de OVAM de financiële zekerheid moet aanspreken beperkt is."},{"id":"e3","sourceId":"flemish-vlarebo-2007","passageId":"p-268a926d5ed17ad29ad4e22e","versionId":"1106066","versionStart":"2008-06-01","quote":"De OVAM kan een hoger bedrag dan vermeld in het eerste lid vaststellen op basis van een inschatting van de risico's dat de gekozen techniek om de bodemverontreiniging te behandelen niet of in onvoldoende mate leidt tot het realiseren van de doelstellingen van het Bodemdecreet."}],"actor":{"text":"OVAM","evidenceIds":["e1","e2","e3"]},"action":{"text":"Set the financial security using an approved estimate of the costs of fulfilling the relevant obligations.","evidenceIds":["e1","e2","e3"]},"conditions":[{"text":"Security required under the Bodemdecreet.","evidenceIds":["e1","e2","e3"]}],"exceptions":[{"text":"OVAM may accept a lower amount if the security provider demonstrates limited drawdown risk; OVAM may set a higher amount based on the risk that the selected treatment technique fails to achieve the statutory objectives.","evidenceIds":["e1","e2","e3"]}],"limitations":["Unreviewed research from archived Codex version 1106066. Check authentic publication, effective period, linked Bodemdecreet provisions, amendments and the particular actor/site facts before applying. Empty arrays do not establish absence of conditions or exceptions.","No executable rule, eligibility determination or government submission."]}
+```
+
+## lk-17915250-6cd2-41f4-b088-a46d43abdce1
+
+- inputSha256: `ed8e25b885b9d2cbe118acbc5aba6a327399617fc25bab8c8872011d9998a746`
+- dependencyDigests: `{}`
+- passages: flemish-vlarebo-2007/p-e6ba0f57b52d11631920c9c5 (context), flemish-vlarebo-2007/p-3bee78df6ed9bf8b52ad72cb (cited), flemish-vlarebo-2007/p-987cf6eaa684f45738283d65 (context)
+
+```json
+{"schemaVersion":"1.1.0","id":"lk-17915250-6cd2-41f4-b088-a46d43abdce1","kind":"exception","title":"VLAREBO: risk-land transfer assumption of obligations","jurisdiction":"BE-VLG","regulatoryIds":["REG-1cc2f949-a294-424f-92f2-1da01744e317"],"evidence":[{"id":"e1","sourceId":"flemish-vlarebo-2007","passageId":"p-3bee78df6ed9bf8b52ad72cb","versionId":"1356525","versionStart":"2019-04-01","quote":"De verplichtingen die krachtens artikel 102 tot en met 112 van het Bodemdecreet moeten worden vervuld voordat tot overdracht van een risicogrond kan worden overgegaan, kunnen worden overgenomen door de volgende personen :"},{"id":"e2","sourceId":"flemish-vlarebo-2007","passageId":"p-3bee78df6ed9bf8b52ad72cb","versionId":"1356525","versionStart":"2019-04-01","quote":"1° de verwerver. In dat geval meldt de verwerver, de overdrager of in voorkomend geval de gemandateerde dat ze met onderlinge toestemming gebruik wensen te maken van de mogelijkheid tot overname van de uitvoering van die verplichtingen;"},{"id":"e3","sourceId":"flemish-vlarebo-2007","passageId":"p-3bee78df6ed9bf8b52ad72cb","versionId":"1356525","versionStart":"2019-04-01","quote":"2° een persoon die beschikt over een rechtsgeldige titel om de overdracht te doen uitvoeren. Die persoon meldt aan de OVAM dat hij gebruik wenst te maken van de mogelijkheid tot overname van de uitvoering van die verplichtingen. Hij voegt bij die melding een afschrift van die rechtsgeldige titel;"},{"id":"e4","sourceId":"flemish-vlarebo-2007","passageId":"p-3bee78df6ed9bf8b52ad72cb","versionId":"1356525","versionStart":"2019-04-01","quote":"3° een derde. In dat geval melden de derde, de overdrager of in voorkomend geval de gemandateerde dat ze met onderlinge toestemming gebruik wensen te maken van de mogelijkheid tot overname van de uitvoering van die verplichtingen."},{"id":"e5","sourceId":"flemish-vlarebo-2007","passageId":"p-3bee78df6ed9bf8b52ad72cb","versionId":"1356525","versionStart":"2019-04-01","quote":"De financiële zekerheid in het kader van de versnelde overdrachtsprocedure, vermeld in artikel 115, § 4, 2°, van het Bodemdecreet, kan worden gesteld door de overdrager of een derde. In dat geval melden de verwerver en de overdrager of de derde dat ze met onderlinge toestemming gebruik wensen te maken van die mogelijkheid."}],"actor":{"text":"Acquirer, legally entitled person or third party","evidenceIds":["e1","e2","e3","e4","e5"]},"action":{"text":"The pre-transfer duties under Bodemdecreet articles 102–112 can be assumed by the listed persons subject to notifications and consent or valid-title evidence.","evidenceIds":["e1","e2","e3","e4","e5"]},"conditions":[{"text":"Acquirer or third party: notification of mutual consent with transferor/representative; valid-title holder: notify OVAM and attach copy of title.","evidenceIds":["e1","e2","e3","e4","e5"]}],"exceptions":[{"text":"For accelerated transfer, transferor or third party may provide financial security with notification of mutual consent.","evidenceIds":["e1","e2","e3","e4","e5"]}],"limitations":["Unreviewed research from archived Codex version 1356525. Verify authentic publication, effective period, linked Bodemdecreet provisions, amendments and the particular actor/site facts before applying. Empty arrays do not establish absence of conditions or exceptions.","No executable rule, eligibility determination or government submission."]}
+```
+
+## lk-1d4800d5-c6f7-4cec-ad9e-0771e27fefe0
+
+- inputSha256: `a984afce6d573284dfb6180e0320d0f1e115a7d6e5a87ec540d97e38de7b029c`
+- dependencyDigests: `{}`
+- passages: flemish-vlarebo-2007/p-31fd4f99d7f488c72d355ecb (context), flemish-vlarebo-2007/p-d90202769edaa939dbd1c1a3 (cited), flemish-vlarebo-2007/p-ab35b416214ad9db68ca4d0c (context)
+
+```json
+{"schemaVersion":"1.1.0","id":"lk-1d4800d5-c6f7-4cec-ad9e-0771e27fefe0","kind":"obligation","title":"VLAREBO: recognised remediation organisation procurement","jurisdiction":"BE-VLG","regulatoryIds":["REG-1cc2f949-a294-424f-92f2-1da01744e317"],"evidence":[{"id":"e1","sourceId":"flemish-vlarebo-2007","passageId":"p-d90202769edaa939dbd1c1a3","versionId":"1106187","versionStart":"2008-06-01","quote":"Een erkende bodemsaneringsorganisatie moet de reglementering inzake overheidsopdrachten naleven voor alle aannemingen van werken, leveringen en diensten die ze in het kader van haar opdracht gunt met betrekking tot het onderzoek en de sanering van bodemverontreiniging die veroorzaakt is door de activiteit waarvoor de bodemsaneringsorganisatie is opgericht."}],"actor":{"text":"Recognised soil remediation organisation","evidenceIds":["e1"]},"action":{"text":"Comply with public procurement rules when awarding works, supplies and services for investigation and remediation of contamination caused by the activity for which it was established.","evidenceIds":["e1"]},"limitations":["Unreviewed research from archived Codex version 1106187. Check authentic publication, effective period, linked Bodemdecreet provisions, amendments and the particular actor/site facts before applying. Empty arrays do not establish absence of conditions or exceptions.","No executable rule, eligibility determination or government submission."]}
+```
+
+## lk-30ce6cb7-70a0-42d9-9668-a3349544aa41
+
+- inputSha256: `8568a4f27712735b2628711e5859f485921d953a2fb19ab6145ce5e26864ea48`
+- dependencyDigests: `{}`
+- passages: flemish-vlarebo-2007/p-84e6ef5b5beb0db627133272 (context), flemish-vlarebo-2007/p-61f94e0923bdfb8e9952685b (cited), flemish-vlarebo-2007/p-10950bc071fc0f987e5915e6 (context)
+
+```json
+{"schemaVersion":"1.1.0","id":"lk-30ce6cb7-70a0-42d9-9668-a3349544aa41","kind":"definition","title":"VLAREBO: activities eligible for recognised remediation organisation","jurisdiction":"BE-VLG","regulatoryIds":["REG-1cc2f949-a294-424f-92f2-1da01744e317"],"evidence":[{"id":"e1","sourceId":"flemish-vlarebo-2007","passageId":"p-61f94e0923bdfb8e9952685b","versionId":"1335848","versionStart":"2018-04-15","quote":"Voor de volgende activiteiten kan een bodemsaneringsorganisatie als vermeld in artikel 95, § 1, van het Bodemdecreet, worden opgericht:"},{"id":"e2","sourceId":"flemish-vlarebo-2007","passageId":"p-61f94e0923bdfb8e9952685b","versionId":"1335848","versionStart":"2018-04-15","quote":"1° de chemische reiniging van textiel, alsook alle industriële of commerciële activiteiten waarbij VOS worden gebruikt in een installatie voor het schoonmaken van kleren, meubelstoffen en soortgelijke consumptiegoederen, met uitzondering van het handmatig verwijderen van vlekken in de textiel- en de kledingindustrie;"},{"id":"e3","sourceId":"flemish-vlarebo-2007","passageId":"p-61f94e0923bdfb8e9952685b","versionId":"1335848","versionStart":"2018-04-15","quote":"2° constructie-, herstel- en onderhoudswerkzaamheden die garage-, koetswerk- en aanverwante bedrijven uitvoeren aan motorvoertuigen in de ruimste zin zoals auto's, moto's, vrachtwagens, bestelwagens, landbouwmachines, bussen en aanhangwagens."}],"actor":{"text":"Persons establishing a remediation organisation under article 95 §1","evidenceIds":["e1","e2","e3"]},"action":{"text":"The provision lists textile dry cleaning and specified VOC cleaning activities, and vehicle construction, repair and maintenance work by garages, body shops and related businesses.","evidenceIds":["e1","e2","e3"]},"exceptions":[{"text":"Manual textile and clothing stain removal is excluded from the first category.","evidenceIds":["e1","e2","e3"]}],"limitations":["Unreviewed research from archived Codex version 1335848. Verify authentic publication, effective period, linked Bodemdecreet provisions, amendments and the particular actor/site facts before applying. Empty arrays do not establish absence of conditions or exceptions.","No executable rule, eligibility determination or government submission."]}
+```
+
+## lk-37d22b13-3196-4f1b-878a-125ce7ec41f3
+
+- inputSha256: `cb1b977868bd1b1c0d4ef91202bdf919dc645a53e15eee066030625c14ba0cb3`
+- dependencyDigests: `{}`
+- passages: flemish-vlarebo-2007/p-79a70d33c33fd32dcb954ac4 (context), flemish-vlarebo-2007/p-19bbe353cad48f89cf244c05 (cited), flemish-vlarebo-2007/p-f1a67f4fc60d69e5aa39048f (context)
+
+```json
+{"schemaVersion":"1.1.0","id":"lk-37d22b13-3196-4f1b-878a-125ce7ec41f3","kind":"deadline","title":"VLAREBO: annual programme approval and resubmission","jurisdiction":"BE-VLG","regulatoryIds":["REG-1cc2f949-a294-424f-92f2-1da01744e317"],"evidence":[{"id":"e1","sourceId":"flemish-vlarebo-2007","passageId":"p-19bbe353cad48f89cf244c05","versionId":"1106188","versionStart":"2008-06-01","quote":"§ 4. De OVAM evalueert het jaarlijkse saneringsprogramma dat haar door de erkende bodemsaneringsorganisatie overeenkomstig artikel 129, 5°, wordt voorgelegd, en geeft haar goedkeuring of weigering binnen een termijn van zestig dagen nadat het programma werd voorgelegd. In geval van weigering moet een aangepast saneringsprogramma, dat rekening houdt met de door de OVAM geformuleerde opmerkingen, worden ingediend binnen de termijn die de OVAM bepaalt."}],"actor":{"text":"OVAM and recognised soil remediation organisation","evidenceIds":["e1"]},"action":{"text":"OVAM approves or refuses submitted annual remediation programme; if refused, organisation must submit an adapted programme addressing OVAM observations.","evidenceIds":["e1"]},"timing":[{"text":"OVAM decision within 60 days of presentation; adapted programme within the period OVAM sets.","evidenceIds":["e1"]}],"limitations":["Unreviewed research from archived Codex version 1106188. Verify authentic publication, effective period, linked Bodemdecreet provisions, amendments and the particular actor/site facts before applying. Empty arrays do not establish absence of conditions or exceptions.","No executable rule, eligibility determination or government submission."]}
+```
+
+## lk-3d855568-a057-4ac9-99a1-a71b9fc143fe
+
+- inputSha256: `38a2697b358ef977023a0c3f0da9e8ff38e06d01e7465ed586b6f7c546ae9906`
+- dependencyDigests: `{}`
+- passages: flemish-vlarebo-2007/p-ab35b416214ad9db68ca4d0c (context), flemish-vlarebo-2007/p-44f6ff320a4bdfcfda93b296 (cited), flemish-vlarebo-2007/p-79a70d33c33fd32dcb954ac4 (context)
+
+```json
+{"schemaVersion":"1.1.0","id":"lk-3d855568-a057-4ac9-99a1-a71b9fc143fe","kind":"deadline","title":"VLAREBO: OVAM information provision deadline","jurisdiction":"BE-VLG","regulatoryIds":["REG-1cc2f949-a294-424f-92f2-1da01744e317"],"evidence":[{"id":"e1","sourceId":"flemish-vlarebo-2007","passageId":"p-44f6ff320a4bdfcfda93b296","versionId":"1106188","versionStart":"2008-06-01","quote":"§ 2. De documenten en informatie, vermeld in § 1, moeten op verzoek van de OVAM binnen een door haar bepaalde termijn worden meegedeeld."}],"actor":{"text":"Recognised soil remediation organisation","evidenceIds":["e1"]},"action":{"text":"Supply documents and information under article 131 §1 upon OVAM request.","evidenceIds":["e1"]},"timing":[{"text":"Within the deadline set by OVAM.","evidenceIds":["e1"]}],"limitations":["Unreviewed research from archived Codex version 1106188. Verify authentic publication, effective period, linked Bodemdecreet provisions, amendments and the particular actor/site facts before applying. Empty arrays do not establish absence of conditions or exceptions.","No executable rule, eligibility determination or government submission."]}
+```
+
+## lk-442e2fa4-dccb-4440-ac27-6629fd89429c
+
+- inputSha256: `8a508ec3a3a1b2b262ef43054c629a67f507d13cdc71a72965df74c65140a4c4`
+- dependencyDigests: `{}`
+- passages: flemish-vlarebo-2007/p-f1a67f4fc60d69e5aa39048f (context), flemish-vlarebo-2007/p-e63850c47b43d5e85b149356 (cited), flemish-vlarebo-2007/p-6c664e4d6bd3869ccb6516d1 (context)
+
+```json
+{"schemaVersion":"1.1.0","id":"lk-442e2fa4-dccb-4440-ac27-6629fd89429c","kind":"deadline","title":"VLAREBO: subsequent subsidy programme proposals","jurisdiction":"BE-VLG","regulatoryIds":["REG-1cc2f949-a294-424f-92f2-1da01744e317"],"evidence":[{"id":"e1","sourceId":"flemish-vlarebo-2007","passageId":"p-e63850c47b43d5e85b149356","versionId":"1106193","versionStart":"2008-06-01","quote":"Het eerste voorstel van subsidiëringsprogramma, vermeld in artikel 135, eerste lid, kan op zijn vroegst ingediend worden met de erkenningsaanvraag, vermeld in artikel 127. De volgende voorstellen van subsidiëringsprogramma moeten uiterlijk ingediend worden op 28 februari van het vierde subsidiejaar van het lopende subsidiëringsprogramma. Het voorstel van subsidiëringsprogramma moet gebaseerd zijn op de volgende prognoses en rapporten :"}],"actor":{"text":"Recognised soil remediation organisation seeking a subsidy programme","evidenceIds":["e1"]},"action":{"text":"Submit the following subsidy programme proposals.","evidenceIds":["e1"]},"timing":[{"text":"By 28 February of the fourth subsidy year of the running programme.","evidenceIds":["e1"]}],"limitations":["Unreviewed research from archived Codex version 1106193. Check authentic publication, effective period, linked Bodemdecreet provisions, amendments and the particular actor/site facts before applying. Empty arrays do not establish absence of conditions or exceptions.","No executable rule, eligibility determination or government submission."]}
+```
+
+## lk-bf1690e5-ed27-46b3-95f9-a8c24bd0545b
+
+- inputSha256: `3516b416ebcec4eecfec68c555052a6e6a6155112b59f17352b85ebed6b161a5`
+- dependencyDigests: `{}`
+- passages: flemish-vlarebo-2007/p-7c728a530bf1d49eef8e78a9 (context), flemish-vlarebo-2007/p-045fe57661a60ca50b4c3485 (cited), flemish-vlarebo-2007/p-e41b3aeca2665c86f0063618 (context), flemish-environment-technical-amending-decree-2026-10-16/p-1612002cee4a8046ecec32ac (context), flemish-environment-technical-amending-decree-2026-10-16/p-d4f8dde7c5de25cdcafcbd45 (cited), flemish-environment-technical-amending-decree-2026-10-16/p-6a67a54a2c473fb32af34b37 (context), flemish-environment-technical-amending-decree-2026-10-16/p-f7256827d9c91e8361726c4c (context), flemish-environment-technical-amending-decree-2026-10-16/p-1c39761fa44d1b10bf4d56bf (cited), flemish-environment-technical-amending-decree-2026-10-16/p-3de8c3d018b2c75f37b60e31 (context), special-act-institutional-reform-1980-08-08/p-cc6ee01ba2629ecd67edd4db (context), special-act-institutional-reform-1980-08-08/p-1fa46494327cc1183e91413e (cited), special-act-institutional-reform-1980-08-08/p-c2f8bcc6679ec37218cf662c (context)
+
+```json
+{"schemaVersion":"1.1.0","id":"lk-bf1690e5-ed27-46b3-95f9-a8c24bd0545b","kind":"obligation","title":"VLAREBO: remediation organisation subsidy programme procedure, digital submission (version from 6 December 2026)","jurisdiction":"BE-VLG","regulatoryIds":["REG-1cc2f949-a294-424f-92f2-1da01744e317"],"evidence":[{"id":"e1","sourceId":"flemish-vlarebo-2007","passageId":"p-045fe57661a60ca50b4c3485","versionId":"1553779","versionStart":"2026-12-06","quote":"moet daartoe minstens vijfjaarlijks een voorstel van subsidiëringsprogramma op digitale wijze bezorgen aan de minister volgens de voorwaarden, vermeld in artikel 136 en 137."},{"id":"e2","sourceId":"flemish-vlarebo-2007","passageId":"p-045fe57661a60ca50b4c3485","versionId":"1553779","versionStart":"2026-12-06","quote":"moet de bodemsaneringsorganisatie voor de vaststelling en uitkering van de subsidie jaarlijks op digitale wijze een aanvraag tot subsidiëring indienen bij de minister, volgens de voorwaarden, vermeld in artikel 138 en 139."},{"id":"e3","sourceId":"flemish-vlarebo-2007","passageId":"p-045fe57661a60ca50b4c3485","versionId":"1553779","versionStart":"2026-12-06","quote":"De bodemsaneringsorganisatie kan in het jaar dat ze haar erkenning aanvraagt een aanvraag tot startsubsidiëring van haar werking in dat jaar indienen. In afwijking van artikel 134, eerste lid, kan het bedrag van die subsidie hoger zijn dan de bijdragen die de bodemsaneringsorganisatie ontvangt in het jaar dat ze erkend wordt. Het verschil tussen die subsidie en de bijdragen ontvangen in dat jaar, wordt in mindering gebracht van de subsidie in de daaropvolgende drie jaren."},{"id":"e4","sourceId":"flemish-environment-technical-amending-decree-2026-10-16","passageId":"p-d4f8dde7c5de25cdcafcbd45","quote":"Art. 23. In artikel 135 van hetzelfde besluit, gewijzigd bij de besluiten van de Vlaamse Regering van 16 maart 2018 en 6 december 2024, worden de volgende wijzigingen aangebracht:"},{"id":"e5","sourceId":"flemish-environment-technical-amending-decree-2026-10-16","passageId":"p-1c39761fa44d1b10bf4d56bf","quote":"Beeld van het Belgisch Staatsblad (pdf) van 26 november 2026"},{"id":"e6","sourceId":"special-act-institutional-reform-1980-08-08","passageId":"p-1fa46494327cc1183e91413e","quote":"De besluiten worden verbindend vanaf de tiende dag na die van hun bekendmaking, tenzij zij een andere termijn bepalen."},{"id":"e7","sourceId":"flemish-environment-technical-amending-decree-2026-10-16","passageId":"p-d4f8dde7c5de25cdcafcbd45","quote":"1� in het eerste lid wordt de zinsnede \"bij aangetekende brief tegen ontvangstbewijs minstens vijfjaarlijks een voorstel van subsidi�ringsprogramma bezorgen aan de Vlaamse Regering, per adres van de minister,\" vervangen door de woorden \"minstens vijfjaarlijks een voorstel van subsidi�ringsprogramma op digitale wijze bezorgen aan de minister\"."},{"id":"e8","sourceId":"flemish-environment-technical-amending-decree-2026-10-16","passageId":"p-d4f8dde7c5de25cdcafcbd45","quote":"2� in het tweede lid wordt de zinsnede \"bij aangetekende brief tegen ontvangstbewijs een aanvraag tot subsidi�ring indienen bij de Vlaamse Regering, per adres van de minister,\" vervangen door de zinsnede \"op digitale wijze een aanvraag tot subsidi�ring indienen bij de minister,\"."}],"actor":{"text":"Recognised remediation organisation seeking article 98 subsidy","evidenceIds":["e1","e2","e3"]},"action":{"text":"Submit the subsidy programme proposal digitally to the minister; after approval by the Flemish Government, file the annual subsidy application digitally with the minister.","evidenceIds":["e1","e2","e3","e4","e7","e8"]},"timing":[{"text":"Programme at least every five years; subsidy application annually after approval.","evidenceIds":["e1","e2","e3"]},{"text":"This version applies from 6 December 2026. The amending decree of 16 October 2026 was published in the Belgian Official Gazette of 26 November 2026 and sets no other date for this article, so it binds from the tenth day after the day of publication (special act of 8 August 1980, art. 84, 2°).","evidenceIds":["e5","e6"]}],"limitations":["Successor of lk-f5dd9441-ad12-4822-bb2e-a4a05cc4610c for publisher version 1553779 (from 2026-12-06), the version that replaces the one the earlier proposition quotes. Change: the registered letter against receipt addressed to the Flemish Government is replaced by digital submission to the minister; the start-subsidy paragraph is unchanged. Re-check of 9 December 2026: docs/legal-knowledge/research-results/version-recheck-2026-12-09.md. Amending act: Flemish government decree of 16 October 2026 on technical adjustments in the Omgeving policy area (Gazette 26 November 2026, numac 2026008436), read on 9 December 2026: Art. 23 of the decree of 16 October 2026 replaces the registered letter to the Flemish Government with digital submission to the minister in both paragraphs. The decree sets no separate commencement for this article: its only commencement provisions are arts. 68 and 69, and art. 68 refers to the entry into force of art. 22 without giving a date. 6 December 2026 is the tenth day after the publication of 26 November 2026, the default of art. 84, 2° of the special act of 8 August 1980 (quoted from the saved Justel consolidation), and matches Codex.","Version dates are publisher metadata, not verified legal applicability. Verify the authentic amending act and its commencement before relying on this; empty arrays do not establish absence of conditions or exceptions.","No executable rule, eligibility determination or government submission.","Research proposition rejected by Fable: the rule binds no construction or field-service company. Not legal advice."]}
+```
+
+## Passages
+
+Each passage once. Evidence source hashes and empty fields are left out of the records above; `legal-review.py check` verifies the hashes.
+
+### flemish-vlarebo-2007 p-6a4f99ba1f8518db6985d277 (context by lk-07a566ee-9ec6-4792-8f17-f60914ff0e71)
+
+```text
+De exploitant, gebruiker of eigenaar van de grond waarop de bodemverontreiniging met PFAS als gevolg van brandbestrijding of brandblusoefening tot stand gekomen is, komt in aanmerking voor cofinanciering.
+De volgende personen, vermeld in het eerste lid, komen niet in aanmerking voor cofinanciering:
+1° de exploitant, gebruiker of eigenaar die vrijgesteld is van de saneringsplicht;
+2° de exploitant, gebruiker of eigenaar die als onderneming niet voldoet aan de voorwaarden voor de-minimissteunverlening;
+3° de exploitant, gebruiker of eigenaar ten laste van wie een proces-verbaal of een verslag van vaststelling werd opgesteld wegens schending van het Bodemdecreet of dit besluit.
+```
+
+### flemish-vlarebo-2007 p-32fe4d9f049133800344ea4a (cited by lk-07a566ee-9ec6-4792-8f17-f60914ff0e71)
+
+```text
+De uitvoering van het beschrijvend bodemonderzoek komt in aanmerking voor cofinanciering als aan de drie volgende voorwaarden voldaan is:
+1° het beschrijvend bodemonderzoek heeft betrekking op bodemverontreiniging met PFAS als gevolg van brandbestrijding of blandblusoefening waarvoor de OVAM heeft beslist dat conform het Bodemdecreet een beschrijvend bodemonderzoek moet worden uitgevoerd;
+2° het beschrijvend bodemonderzoek wordt uitgevoerd onder leiding van een bodemsaneringsdeskundige conform de standaardprocedure, vermeld in artikel 38, §2, van het Bodemdecreet;
+3° het beschrijvend bodemonderzoek wordt of werd uitgevoerd op kosten van de persoon, vermeld in artikel 54/15/2, die de aanvraag tot cofinanciering heeft ingediend.
+```
+
+### flemish-vlarebo-2007 p-45d9d12c95c41ef1527833bd (context by lk-07a566ee-9ec6-4792-8f17-f60914ff0e71)
+
+```text
+De volgende kosten van een beschrijvend bodemonderzoek als vermeld in artikel 54/15/3 komen in aanmerking voor cofinanciering:
+1° als het gaat om ondernemingen en niet-ondernemingen andere dan natuurlijke personen: de kosten van een beschrijvend bodemonderzoek waarvoor de opdracht tot uitvoering is gegeven na 21 september 2021 en waarvan de facturen dateren van minder dan vier jaar voor de datum van ontvangst van de aanvraag tot cofinanciering;
+2° als het gaat om niet-ondernemingen natuurlijke personen:
+a) de kosten van een beschrijvend bodemonderzoek waarvoor de opdracht tot uitvoering is gegeven na 21 september 2021 en voor 1 februari 2025 en waarvan de facturen dateren van minder dan vier jaar voor de datum van ontvangst van de aanvraag tot cofinanciering;
+b) de kosten van een beschrijvend bodemonderzoek waarvoor de OVAM een cofinancieringsbeslissing heeft genomen overeenkomstig artikel 54/15/8, derde lid, op voorwaarde dat het beschrijvend bodemonderzoek wordt uitgevoerd onder leiding van een bodemsaneringsdeskundige aangesteld door de OVAM conform de wetgeving overheidsopdrachten .
+```
+
+### flemish-vlarebo-2007 p-482caa96ceb70fe7742c87a3 (context by lk-0c6611d0-dad0-434c-a8b3-587522e35f11)
+
+```text
+De uitvoering van bodemsaneringswerken komt in aanmerking voor cofinanciering als aan al de volgende voorwaarden voldaan is :
+1° de bodemsaneringswerken worden uitgevoerd op basis van een bodemsaneringsproject of beperkt bodemsaneringsproject waarvoor de OVAM na 31 mei 2008 een conformiteitsattest heeft afgeleverd;
+2° de bodemsaneringswerken worden uitgevoerd op kosten van de persoon, vermeld in artikel 54/2, eerste lid;
+3° de bodemsaneringswerken hebben betrekking op de volgende aard van bodemverontreiniging :
+a) een historische bodemverontreiniging waarvoor de OVAM op basis van een beschrijvend bodemonderzoek of een oriënterend en beschrijvend bodemonderzoek heeft beslist dat er sprake is van een ernstige bodemverontreiniging;
+b) een gemengde bodemverontreiniging waarvoor de OVAM op basis van een beschrijvend bodemonderzoek of een oriënterend en beschrijvend bodemonderzoek heeft beslist dat conform het Bodemdecreet moet worden overgegaan tot bodemsanering.
+De uitvoering van de bodemsaneringswerken, vermeld in het eerste lid, komt niet in aanmerking voor cofinanciering als de werken betrekking hebben op een van de volgende bodemverontreinigingen :
+1° een bodemverontreiniging die het gevolg is van de exploitatie van een tankstation of een gasolietank als vermeld in respectievelijk artikel 2, 3°, of artikel 2, 5°, van het samenwerkingsakkoord van 25 juli 2018 tussen de Federale Staat, het Vlaams Gewest, het Waals Gewest en het Brussels Hoofdstedelijk Gewest betreffende de uitvoering en financiering van de bodemsanering van tankstations en gasolietanks voor verwarmingsdoeleinden;
+2° een bodemverontreiniging die het gevolg is van een activiteit waarvoor een bodemsaneringsorganisatie als vermeld in artikel 95, § 1, van het Bodemdecreet, is erkend;
+3° een bodemverontreiniging waarvan de bodemsaneringswerken al het voorwerp hebben uitgemaakt van cofinanciering als vermeld in dit besluit of van een andere financiële tegemoetkoming van een overheidsinstantie voor dezelfde kosten als de kosten die op basis van artikel 54/4 in aanmerking komen voor cofinanciering.
+```
+
+### flemish-vlarebo-2007 p-a357403f827100c18cab4487 (cited by lk-0c6611d0-dad0-434c-a8b3-587522e35f11)
+
+```text
+De minister stelt het percentage van de cofinanciering vast.
+Het percentage van de cofinanciering bedraagt minimaal 20 % en maximaal 80 %.
+De minister kan in het percentage van de cofinanciering variëren naargelang de begunstigde al dan niet een onderneming of van saneringsplicht vrijgesteld is.
+```
+
+### flemish-vlarebo-2007 p-4f75fd3a479c01da0d51a58c (context by lk-0c6611d0-dad0-434c-a8b3-587522e35f11)
+
+```text
+De OVAM onderzoekt de ontvankelijkheid van de aanvraag. Als de OVAM oordeelt dat de aanvraag ontvankelijk is, neemt de administrateur-generaal van de OVAM na onderzoek en beoordeling van het aanvraagdossier een beslissing over de aanvraag tot cofinanciering.
+De cofinancieringsbeslissing bevat in ieder geval de volgende elementen :
+1° het percentage van de cofinanciering dat van toepassing is op het moment van de beslissing tot cofinanciering;
+2° het bedrag van de cofinanciering.
+Het uit te betalen bedrag van de cofinanciering wordt berekend door het toepasselijke percentage van de cofinanciering te vermenigvuldigen met de kosten die in aanmerking komen voor cofinanciering en die opgenomen zijn in de facturen die beantwoorden aan de vereisten, vermeld in artikel 54/6, tweede lid, 4°.
+Het gecumuleerde bedrag van de cofinanciering voor de bodemsaneringswerken voor dezelfde bodemverontreiniging, dat toegekend wordt aan een begunstigde, kan niet meer dan 300.000 euro bedragen.
+```
+
+### flemish-vlarebo-2007 p-b73e47a5baa06e2deda8505b (context by lk-17685048-6e38-4b93-b391-935ea8d267dc)
+
+```text
+De standaardprocedures, vermeld in het Bodemdecreet, worden vastgesteld door de minister.
+De besluiten houdende vaststelling van de standaardprocedures worden bij uittreksel in het Belgisch Staatsblad bekendgemaakt.
+```
+
+### flemish-vlarebo-2007 p-268a926d5ed17ad29ad4e22e (cited by lk-17685048-6e38-4b93-b391-935ea8d267dc)
+
+```text
+Het bedrag van de financiële zekerheid wordt door de OVAM vastgesteld op basis van een door haar goedgekeurde raming van de kosten van de uitvoering van de verplichtingen waarvoor de financiële zekerheid krachtens het Bodemdecreet moet worden gesteld.
+De OVAM kan een lager bedrag dan vermeld in het eerste lid aanvaarden op basis van elementen die de zekerheidsteller aanbrengt om te motiveren dat het risico dat de OVAM de financiële zekerheid moet aanspreken beperkt is.
+De OVAM kan een hoger bedrag dan vermeld in het eerste lid vaststellen op basis van een inschatting van de risico's dat de gekozen techniek om de bodemverontreiniging te behandelen niet of in onvoldoende mate leidt tot het realiseren van de doelstellingen van het Bodemdecreet.
+```
+
+### flemish-vlarebo-2007 p-5b626190e0ed247c9d1224a8 (context by lk-17685048-6e38-4b93-b391-935ea8d267dc)
+
+```text
+De looptijd van de financiële zekerheid moet minstens de duurtijd dekken van de uitvoering van de verplichtingen waarvoor de financiële zekerheid krachtens het Bodemdecreet moet worden gesteld.
+```
+
+### flemish-vlarebo-2007 p-e6ba0f57b52d11631920c9c5 (context by lk-17915250-6cd2-41f4-b088-a46d43abdce1)
+
+```text
+De vrijstelling van de saneringsplicht die krachtens artikel 145 op de verwerver of een volgende verwerver is overgegaan, vervalt van rechtswege wanneer de aanwezige bodemverontreiniging die in het oriënterend en beschrijvend bodemonderzoek of van het beschrijvend bodemonderzoek, of in de eindverklaring werd gekwalificeerd als geen ernstige bodemverontreiniging, opnieuw een risico oplevert of kan opleveren tot nadelige beïnvloeding van mens of milieu door een wijziging van de kenmerken, functies of eigenschappen van de bodem.
+```
+
+### flemish-vlarebo-2007 p-3bee78df6ed9bf8b52ad72cb (cited by lk-17915250-6cd2-41f4-b088-a46d43abdce1)
+
+```text
+De verplichtingen die krachtens artikel 102 tot en met 112 van het Bodemdecreet moeten worden vervuld voordat tot overdracht van een risicogrond kan worden overgegaan, kunnen worden overgenomen door de volgende personen :
+1° de verwerver. In dat geval meldt de verwerver, de overdrager of in voorkomend geval de gemandateerde dat ze met onderlinge toestemming gebruik wensen te maken van de mogelijkheid tot overname van de uitvoering van die verplichtingen;
+2° een persoon die beschikt over een rechtsgeldige titel om de overdracht te doen uitvoeren. Die persoon meldt aan de OVAM dat hij gebruik wenst te maken van de mogelijkheid tot overname van de uitvoering van die verplichtingen. Hij voegt bij die melding een afschrift van die rechtsgeldige titel;
+3° een derde. In dat geval melden de derde, de overdrager of in voorkomend geval de gemandateerde dat ze met onderlinge toestemming gebruik wensen te maken van de mogelijkheid tot overname van de uitvoering van die verplichtingen.
+De financiële zekerheid in het kader van de versnelde overdrachtsprocedure, vermeld in artikel 115, § 4, 2°, van het Bodemdecreet, kan worden gesteld door de overdrager of een derde. In dat geval melden de verwerver en de overdrager of de derde dat ze met onderlinge toestemming gebruik wensen te maken van die mogelijkheid.
+```
+
+### flemish-vlarebo-2007 p-987cf6eaa684f45738283d65 (context by lk-17915250-6cd2-41f4-b088-a46d43abdce1)
+
+```text
+De melding van sluiting van een risico-inrichting, vermeld in artikel 122, § 3, van het Bodemdecreet, moet bij brief worden gericht aan de OVAM.
+De melding moet gedaan worden met een volledig ingevuld, gedagtekend en ondertekend meldingsformulier voor sluiting. Het model van dat meldingsformulier wordt vastgesteld bij besluit van de minister en voorziet in ieder geval in de opvraging van de volgende gegevens :
+1° de gegevens van de exploitant;
+2° de gegevens van de persoon die de melding doet;
+3° de identificatie van de grond waar de risico-inrichting gevestigd was;
+4° de verwijzing naar het verslag van het laatst uitgevoerde oriënterend bodemonderzoek of oriënterend en beschrijvend bodemonderzoek;
+5° de datum van de sluiting of voorgenomen sluiting van de risico-inrichting;
+6° gegevens op basis waarvan kan worden bepaald of krachtens het Bodemdecreet voor de sluiting van de risico-inrichting geen nieuw oriënterend bodemonderzoek moet worden uitgevoerd;
+7° het bewijs van lastgeving als de exploitant niet de melding doet.
+```
+
+### flemish-vlarebo-2007 p-31fd4f99d7f488c72d355ecb (context by lk-1d4800d5-c6f7-4cec-ad9e-0771e27fefe0)
+
+```text
+De opdrachtgever van de bodemsaneringswerken stelt tijdig de volgende personen in kennis van de aanvang van de uitvoering van de bodemsaneringswerken :
+1° de eigenaars en gebruikers van de gronden waar werken zullen plaatsvinden die noodzakelijk zijn om de bodemsanering uit te voeren;
+2° de eigenaars en gebruikers van de gronden waarop de uitvoering van de bodemsaneringswerken mogelijk een negatieve weerslag kan hebben.
+De kennisgeving vermeldt in het kort de doelstelling van de bodemsaneringswerken en bevat een uitnodiging voor de plaatsbeschrijving.
+```
+
+### flemish-vlarebo-2007 p-d90202769edaa939dbd1c1a3 (cited by lk-1d4800d5-c6f7-4cec-ad9e-0771e27fefe0)
+
+```text
+Een erkende bodemsaneringsorganisatie moet de reglementering inzake overheidsopdrachten naleven voor alle aannemingen van werken, leveringen en diensten die ze in het kader van haar opdracht gunt met betrekking tot het onderzoek en de sanering van bodemverontreiniging die veroorzaakt is door de activiteit waarvoor de bodemsaneringsorganisatie is opgericht.
+```
+
+### flemish-vlarebo-2007 p-ab35b416214ad9db68ca4d0c (context by lk-1d4800d5-c6f7-4cec-ad9e-0771e27fefe0, lk-3d855568-a057-4ac9-99a1-a71b9fc143fe)
+
+```text
+§ 1. De OVAM kan elk onderzoek uitvoeren dat ze noodzakelijk acht bij de uitoefening van haar bevoegdheden, vermeld in het Bodemdecreet en dit besluit. De OVAM kan daarvoor op elk moment een erkende bodemsaneringsorganisatie vragen om mondeling of schriftelijk alle inlichtingen te verstrekken over de uitvoering van haar taken, vermeld in artikel 96 of 97 van het Bodemdecreet. De OVAM kan alle documenten en gegevens van een erkende bodemsaneringsorganisatie opvragen. De bestuurders en de personeelsleden van een bodemsaneringsorganisatie moeten aan de OVAM alle toelichtingen en elke vorm van informatie verschaffen als ze daarom verzoekt.
+De OVAM heeft het recht zich de op informatiedragers geplaatste gegevens in een leesbare en verstaanbare vorm ter inzage te laten voorleggen. De OVAM kan ook een erkende bodemsaneringsorganisatie verzoeken om in haar bijzijn en met haar uitrusting kopieën te maken in de door de OVAM gewenste vorm van het geheel of een deel van de voormelde gegevens, evenals om de informaticabewerkingen te verrichten die nodig worden geacht om de controle uit te oefenen op de naleving van de verplichtingen, vermeld in het Bodemdecreet en dit besluit.
+```
+
+### flemish-vlarebo-2007 p-84e6ef5b5beb0db627133272 (context by lk-30ce6cb7-70a0-42d9-9668-a3349544aa41)
+
+```text
+...
+```
+
+### flemish-vlarebo-2007 p-61f94e0923bdfb8e9952685b (cited by lk-30ce6cb7-70a0-42d9-9668-a3349544aa41)
+
+```text
+Voor de volgende activiteiten kan een bodemsaneringsorganisatie als vermeld in artikel 95, § 1, van het Bodemdecreet, worden opgericht:
+1° de chemische reiniging van textiel, alsook alle industriële of commerciële activiteiten waarbij VOS worden gebruikt in een installatie voor het schoonmaken van kleren, meubelstoffen en soortgelijke consumptiegoederen, met uitzondering van het handmatig verwijderen van vlekken in de textiel- en de kledingindustrie;
+2° constructie-, herstel- en onderhoudswerkzaamheden die garage-, koetswerk- en aanverwante bedrijven uitvoeren aan motorvoertuigen in de ruimste zin zoals auto's, moto's, vrachtwagens, bestelwagens, landbouwmachines, bussen en aanhangwagens.
+```
+
+### flemish-vlarebo-2007 p-10950bc071fc0f987e5915e6 (context by lk-30ce6cb7-70a0-42d9-9668-a3349544aa41)
+
+```text
+§ 1. De aanvraag tot erkenning wordt ingediend bij de minister. Om ontvankelijk te zijn, moet de aanvraag minstens de volgende gegevens bevatten :
+1° een kopie van de statuten zoals bekendgemaakt in het Belgisch Staatsblad ;
+2° een financieel plan waarin onder meer de volgende gegevens zijn opgenomen :
+a) de wijze waarop de financieringsmiddelen geïnd worden;
+b) de wijze waarop de opbrengsten worden toegewezen ten voordele van de werking van de bodemsaneringsorganisatie;
+c) een schatting van de uitgaven, inclusief de werkingskosten;
+d) de financieringswijze van eventuele tekorten;
+3° de wijze waarop aan het algemeen bodempreventieplan invulling wordt gegeven;
+4° een model van overeenkomst als vermeld in artikel 97, § 1, van het Bodemdecreet, met de gegevens, vermeld in artikel 132, § 2;
+5° een ondernemingsplan;
+6° de vermelding van de activiteit waarvoor de bodemsaneringsorganisatie werd opgericht;
+7° het bewijs van de representativiteit van de organisaties, vermeld in artikel 95, § 2, van het Bodemdecreet;
+8° een bewijs van goed zedelijk gedrag van de bestuurders en oprichters van de bodemsaneringsorganisatie en van de personen die de bodemsaneringsorganisatie kunnen verbinden.
+```
+
+### flemish-vlarebo-2007 p-79a70d33c33fd32dcb954ac4 (context by lk-37d22b13-3196-4f1b-878a-125ce7ec41f3, lk-3d855568-a057-4ac9-99a1-a71b9fc143fe)
+
+```text
+§ 3. De OVAM kan te allen tijde de boekhouding laten nazien door een bedrijfsrevisor die ze aanstelt. Die opdracht wordt dan uitgevoerd op kosten van de erkende bodemsaneringsorganisatie.
+```
+
+### flemish-vlarebo-2007 p-19bbe353cad48f89cf244c05 (cited by lk-37d22b13-3196-4f1b-878a-125ce7ec41f3)
+
+```text
+§ 4. De OVAM evalueert het jaarlijkse saneringsprogramma dat haar door de erkende bodemsaneringsorganisatie overeenkomstig artikel 129, 5°, wordt voorgelegd, en geeft haar goedkeuring of weigering binnen een termijn van zestig dagen nadat het programma werd voorgelegd. In geval van weigering moet een aangepast saneringsprogramma, dat rekening houdt met de door de OVAM geformuleerde opmerkingen, worden ingediend binnen de termijn die de OVAM bepaalt.
+```
+
+### flemish-vlarebo-2007 p-f1a67f4fc60d69e5aa39048f (context by lk-37d22b13-3196-4f1b-878a-125ce7ec41f3, lk-442e2fa4-dccb-4440-ac27-6629fd89429c)
+
+```text
+§ 5. De OVAM verifieert hoe de erkende bodemsaneringsorganisatie de haar toevertrouwde taken waarneemt, alsook de informatie die aan haar moet worden meegedeeld krachtens het Bodemdecreet of dit besluit.
+```
+
+### flemish-vlarebo-2007 p-44f6ff320a4bdfcfda93b296 (cited by lk-3d855568-a057-4ac9-99a1-a71b9fc143fe)
+
+```text
+§ 2. De documenten en informatie, vermeld in § 1, moeten op verzoek van de OVAM binnen een door haar bepaalde termijn worden meegedeeld.
+```
+
+### flemish-vlarebo-2007 p-e63850c47b43d5e85b149356 (cited by lk-442e2fa4-dccb-4440-ac27-6629fd89429c)
+
+```text
+Het eerste voorstel van subsidiëringsprogramma, vermeld in artikel 135, eerste lid, kan op zijn vroegst ingediend worden met de erkenningsaanvraag, vermeld in artikel 127. De volgende voorstellen van subsidiëringsprogramma moeten uiterlijk ingediend worden op 28 februari van het vierde subsidiejaar van het lopende subsidiëringsprogramma. Het voorstel van subsidiëringsprogramma moet gebaseerd zijn op de volgende prognoses en rapporten :
+1° de prognose van de som van alle bedragen die de bodemsaneringsorganisatie de volgende vijf jaar meent te zullen ontvangen in het kader van de door haar gesloten of te sluiten overeenkomsten, vermeld in artikel 97 van het Bodemdecreet;
+2° een verantwoording van de omvang van de gelden, vermeld in punt 1°, in verhouding tot het financiële draagvlak van alle natuurlijke personen of rechtspersonen die de activiteit uitoefenen waarvoor de bodemsaneringsorganisatie is opgericht. Dat draagvlak moet bepaald worden op basis van een omstandig rapport over de financiële impact van de verplichtingen die de toepassing van het Bodemdecreet op die personen heeft, gerelateerd aan een omstandig rapport over de financiële analyse van de personen met bepaling van hun algemene financiële draagvlak.
+```
+
+### flemish-vlarebo-2007 p-6c664e4d6bd3869ccb6516d1 (context by lk-442e2fa4-dccb-4440-ac27-6629fd89429c)
+
+```text
+De minister bezorgt binnen een termijn van dertig dagen na ontvangst van een voorstel van subsidiëringsprogramma een ontvangstbewijs aan de bodemsaneringsorganisatie, waarbij hij zich ook uitspreekt over de ontvankelijkheid en volledigheid van het voorstel. De minister kan steeds om de nodige wijzigingen of aanvullingen verzoeken.
+Als de minister om wijzigingen of aanvullingen verzoekt, wordt het aangepaste voorstel van subsidiëringsprogramma opnieuw ingediend overeenkomstig artikel 135, eerste lid. De minister zendt binnen dertig dagen na ontvangst van het aangepaste voorstel een ontvangstbewijs aan de bodemsaneringsorganisatie, waarbij hij zich opnieuw uitspreekt over de ontvankelijkheid en volledigheid van het voorstel van subsidiëringsprogramma.
+Op advies van de OVAM bezorgt de minister een voorstel van beslissing over het voorstel van subsidiëringsprogramma aan de Vlaamse Regering. De Vlaamse Regering spreekt zich uit over het voorstel van subsidiëringsprogramma binnen een termijn van negentig dagen na het versturen van het ontvangstbewijs waarbij het voorstel tot subsidiëringsprogramma ontvankelijk en volledig werd verklaard. Binnen tien dagen nadat de beslissing genomen is, wordt die aan de bodemsaneringsorganisatie betekend.
+Alle documenten die met de toepassing van dit artikel verstuurd worden, worden verstuurd bij aangetekende brief tegen ontvangstbewijs.
+```
+
+### flemish-vlarebo-2007 p-7c728a530bf1d49eef8e78a9 (context by lk-bf1690e5-ed27-46b3-95f9-a8c24bd0545b)
+
+```text
+De exploitanten van de risico-inrichtingen die in de kolom 'Categorie' van de lijst in bijlage I, gevoegd bij dit besluit, met de letter A zijn aangeduid, en de exploitanten die in kolom 8 van de indelingslijst, vermeld in artikel 5.2.1, §1, van het decreet van 5 april 1995 houdende algemene bepalingen inzake milieubeleid, met de letter A zijn aangeduid, evenals met de letter A* voor zover het gaat om een inrichting met ondergrondse opslag of met een combinatie van ondergrondse of bovengrondse opslag, en met de letter B* voor zover het gaat om een inrichting met uitsluitend bovengrondse opslag, moeten op eigen kosten een oriënterend bodemonderzoek uitvoeren volgens het volgende tijdschema :
+1° een eerste maal :
+a) de risico-inrichtingen waarvan de exploitatie voor 29 oktober 1995 is aangevat : voor 31 december 2013;
+b) de risico-inrichtingen waarvan de exploitatie tussen 29 oktober 1995 en de inwerkingtreding van dit besluit is aangevat : voor 31 december 2017;
+c) de risico-inrichtingen waarvan de exploitatie na de inwerkingtreding van dit besluit is aangevat en waar geen oriënterend bodemonderzoek op de grond werd uitgevoerd binnen de periode van tien jaar voor de aanvang van de exploitatie : binnen twaalf jaar na de aanvang van de exploitatie;
+d) de risico-inrichtingen waarvan de exploitatie na de inwerkingtreding van dit besluit is aangevat en waar een oriënterend bodemonderzoek op de grond werd uitgevoerd binnen de periode van tien jaar voor de aanvang van de exploitatie : binnen twintig jaar na de aanvang van de exploitatie;
+2° vervolgens periodiek om de twintig jaar.
+```
+
+### flemish-vlarebo-2007 p-045fe57661a60ca50b4c3485 (cited by lk-bf1690e5-ed27-46b3-95f9-a8c24bd0545b)
+
+```text
+Een erkende bodemsaneringsorganisatie die van de mogelijkheid, vermeld in artikel 98 van het Bodemdecreet, wil gebruikmaken, moet daartoe minstens vijfjaarlijks een voorstel van subsidiëringsprogramma op digitale wijze bezorgen aan de minister volgens de voorwaarden, vermeld in artikel 136 en 137.
+Als de Vlaamse Regering het voorstel, vermeld in het eerste lid, goedkeurt, moet de bodemsaneringsorganisatie voor de vaststelling en uitkering van de subsidie jaarlijks op digitale wijze een aanvraag tot subsidiëring indienen bij de minister, volgens de voorwaarden, vermeld in artikel 138 en 139.
+De bodemsaneringsorganisatie kan in het jaar dat ze haar erkenning aanvraagt een aanvraag tot startsubsidiëring van haar werking in dat jaar indienen. In afwijking van artikel 134, eerste lid, kan het bedrag van die subsidie hoger zijn dan de bijdragen die de bodemsaneringsorganisatie ontvangt in het jaar dat ze erkend wordt. Het verschil tussen die subsidie en de bijdragen ontvangen in dat jaar, wordt in mindering gebracht van de subsidie in de daaropvolgende drie jaren.
+```
+
+### flemish-vlarebo-2007 p-e41b3aeca2665c86f0063618 (context by lk-bf1690e5-ed27-46b3-95f9-a8c24bd0545b)
+
+```text
+De minister bezorgt binnen een termijn van dertig dagen na ontvangst van een voorstel van subsidiëringsprogramma een ontvangstbewijs aan de bodemsaneringsorganisatie, waarbij hij zich ook uitspreekt over de ontvankelijkheid en volledigheid van het voorstel. De minister kan steeds om de nodige wijzigingen of aanvullingen verzoeken.
+Als de minister om wijzigingen of aanvullingen verzoekt, wordt het aangepaste voorstel van subsidiëringsprogramma opnieuw ingediend overeenkomstig artikel 135, eerste lid. De minister zendt binnen dertig dagen na ontvangst van het aangepaste voorstel een ontvangstbewijs aan de bodemsaneringsorganisatie, waarbij hij zich opnieuw uitspreekt over de ontvankelijkheid en volledigheid van het voorstel van subsidiëringsprogramma.
+Op advies van de OVAM bezorgt de minister een voorstel van beslissing over het voorstel van subsidiëringsprogramma aan de Vlaamse Regering. De Vlaamse Regering spreekt zich uit over het voorstel van subsidiëringsprogramma binnen een termijn van negentig dagen na het versturen van het ontvangstbewijs waarbij het voorstel tot subsidiëringsprogramma ontvankelijk en volledig werd verklaard. Binnen tien dagen nadat de beslissing genomen is, wordt die aan de bodemsaneringsorganisatie betekend.
+```
+
+### flemish-environment-technical-amending-decree-2026-10-16 p-1612002cee4a8046ecec32ac (context by lk-bf1690e5-ed27-46b3-95f9-a8c24bd0545b)
+
+```text
+Art. 22. In artikel 62 van het VLAREBO-besluit van 14 december 2007, gewijzigd bij de besluiten van de Vlaamse Regering van 16 mei 2014 en 10 februari 2017, wordt de zinsnede "de lijst in bijlage 1 van VLAREM I in de kolom 'VLAREBO'" vervangen door de zinsnede "kolom 8 van de indelingslijst, vermeld in artikel 5.2.1, § 1, van het decreet van 5 april 1995 houdende algemene bepalingen inzake milieubeleid,".
+```
+
+### flemish-environment-technical-amending-decree-2026-10-16 p-d4f8dde7c5de25cdcafcbd45 (cited by lk-bf1690e5-ed27-46b3-95f9-a8c24bd0545b)
+
+```text
+Art. 23. In artikel 135 van hetzelfde besluit, gewijzigd bij de besluiten van de Vlaamse Regering van 16 maart 2018 en 6 december 2024, worden de volgende wijzigingen aangebracht:
+1� in het eerste lid wordt de zinsnede "bij aangetekende brief tegen ontvangstbewijs minstens vijfjaarlijks een voorstel van subsidi�ringsprogramma bezorgen aan de Vlaamse Regering, per adres van de minister," vervangen door de woorden "minstens vijfjaarlijks een voorstel van subsidi�ringsprogramma op digitale wijze bezorgen aan de minister".
+2� in het tweede lid wordt de zinsnede "bij aangetekende brief tegen ontvangstbewijs een aanvraag tot subsidi�ring indienen bij de Vlaamse Regering, per adres van de minister," vervangen door de zinsnede "op digitale wijze een aanvraag tot subsidi�ring indienen bij de minister,".
+```
+
+### flemish-environment-technical-amending-decree-2026-10-16 p-6a67a54a2c473fb32af34b37 (context by lk-bf1690e5-ed27-46b3-95f9-a8c24bd0545b)
+
+```text
+Art. 24. In artikel 137 van hetzelfde besluit wordt het vierde lid opgeheven.
+```
+
+### flemish-environment-technical-amending-decree-2026-10-16 p-f7256827d9c91e8361726c4c (context by lk-bf1690e5-ed27-46b3-95f9-a8c24bd0545b)
+
+```text
+Art. 70. De Vlaamse minister, bevoegd voor de omgeving en de natuur, is belast met de uitvoering van dit besluit.
+Brussel, 16 oktober 2026.
+De minister-president van de Vlaamse Regering,
+M. DIEPENDAELE
+De Vlaamse minister van Omgeving en Landbouw,
+J. BROUNS
+```
+
+### flemish-environment-technical-amending-decree-2026-10-16 p-1c39761fa44d1b10bf4d56bf (cited by lk-bf1690e5-ed27-46b3-95f9-a8c24bd0545b)
+
+```text
+Links :
+https://www.ejustice.just.fgov.be/eli/besluit/2026/10/16/2026008436/staatsblad Link kopi�ren
+Beeld van het Belgisch Staatsblad (pdf) van 26 november 2026
+JUSTEL - Geconsolideerde wetgeving
+```
+
+### flemish-environment-technical-amending-decree-2026-10-16 p-3de8c3d018b2c75f37b60e31 (context by lk-bf1690e5-ed27-46b3-95f9-a8c24bd0545b)
+
+```text
+Externe link
+Raad van State
+Naar boven
+Algemene informatie
+Gebruiksvoorwaarden
+Nuttige links
+FOD Justitie
+Openbaar Ministerie
+Rechtbanken en Hoven
+Hof van Cassatie
+Copyright � 2024 Belgische Federale Overheidsdiensten
+```
+
+### special-act-institutional-reform-1980-08-08 p-cc6ee01ba2629ecd67edd4db (context by lk-bf1690e5-ed27-46b3-95f9-a8c24bd0545b)
+
+```text
+Art. 83. � 1. De (Regering), in de tot de bevoegdheid van de Gemeenschap of het Gewest behorende aangelegenheden : <W 1993-07-16/30, art. 127, Inwerkingtreding : 1993-07-30>
+1� Beraadslaagt over ieder ontwerp van decreet of van koninklijk besluit of besluit, al naar het geval;
+2� Stelt de bestemming van de begrotingskredieten voor;
+3� Ontwerpt en co�rdineert het beleid van de Gemeenschap of het Gewest.
+� 2. Het beraad in de (Regering) komt in de plaats van het bij wet of koninklijk besluit voorgeschreven overleg in de Ministerraad of in een nationaal Ministercomit�, telkens als het om een zaak gaat die tot de bevoegdheid van de (Regering) behoort. <W 1993-07-16/30, art. 127, Inwerkingtreding : 1993-07-30>
+� 3. De bevoegdheden toegewezen aan een Minister bij wet, bij decreet of bij koninklijk besluit, worden uitgeoefend door de (Regering), telkens als het om een zaak gaat die tot de bevoegdheid van deze laatste behoort. <W 1993-07-16/30, art. 127, Inwerkingtreding : 1993-07-30>
+Afdeling 4. _ Bekendmaking en inwerkingtreding van de besluiten.
+```
+
+### special-act-institutional-reform-1980-08-08 p-1fa46494327cc1183e91413e (cited by lk-bf1690e5-ed27-46b3-95f9-a8c24bd0545b)
+
+```text
+Art. 84.De bekendmaking en de inwerkingtreding van de besluiten van de (Regeringen) geschieden als volgt : <W 1993-07-16/30, art. 127, Inwerkingtreding : 1993-07-30>
+1� De besluiten van de (Regeringen) worden in het Belgisch Staatsblad bekendgemaakt met een vertaling in het Frans of in het Nederlands, naargelang van het geval. De besluiten van de (Waalse Regering) worden bekendgemaakt met bovendien een vertaling in het Duits. [1 Bij het verrichten van het vertaalwerk in het Duits houdt men rekening met de regels inzake terminologie zoals het bevoegde orgaan van de Duitstalige Gemeenschap ze heeft vastgelegd.]1 <W 1993-07-16/30, art. 127, Inwerkingtreding : 1993-07-30>
+Wanneer zij geen belang hebben voor de algemeenheid van de burgers, mogen de in het eerste lid bedoelde besluiten evenwel bij uittreksel bekendgemaakt worden of het voorwerp zijn van een gewone vermelding in het Belgisch Staatsblad; wanneer hun bekendmaking geen openbaar nut heeft, mag daarvan afgezien worden.
+2� De besluiten worden verbindend vanaf de tiende dag na die van hun bekendmaking, tenzij zij een andere termijn bepalen.
+De besluiten waarvan kennis is gegeven aan de belanghebbenden, worden verbindend zodra daarvan kennis is gegeven of vanaf de bekendmaking, als deze voorafgaat.
+----------
+(1)<W 2024-01-24/05, art. 4, 061; Inwerkingtreding : 01-02-2024>
+```
+
+### special-act-institutional-reform-1980-08-08 p-c2f8bcc6679ec37218cf662c (context by lk-bf1690e5-ed27-46b3-95f9-a8c24bd0545b)
+
+```text
+Art. 85. (opgeheven) <W 1993-07-16/30, art. 64, � 1, 006; Inwerkingtreding : 1993-07-30>
+```
+
