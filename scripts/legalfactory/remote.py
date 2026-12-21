@@ -690,7 +690,7 @@ def lr7c_queue(data):
             and 1 <= maximum <= 10)
 
 
-def staged_lr7c_coverage(ex, snap, wanted, *, same_day=None):
+def staged_lr7c_coverage(ex, snap, wanted, *, same_day=None, digests=None):
     """Scheduling suppression only, never legal approval or temporal validity.
 
     Count complete REASSESSMENT sidecars bound to accepted immutable receipts,
@@ -710,6 +710,9 @@ def staged_lr7c_coverage(ex, snap, wanted, *, same_day=None):
     # this run. Refresh before deciding eligibility across all sessions.
     ex.store.refresh()
     staged = ex.staged_results()
+    # Avoid loading the full pinned corpus until an authenticated overlapping review requires it.
+    if digests is None:
+        digests = {pid: snap["records"].get(pid, {}).get("digest") for pid in wanted}
     # Read expensive assessment inputs only if a candidate intersects the scope.
     candidates = []
     for name, result in staged:
@@ -719,7 +722,7 @@ def staged_lr7c_coverage(ex, snap, wanted, *, same_day=None):
             continue
         hits = {i["propositionId"] for i in result["items"]
                 if i["propositionId"] in wanted
-                and i["inputSha256"] == snap["records"].get(i["propositionId"], {}).get("digest")}
+                and i["inputSha256"] == digests.get(i["propositionId"])}
         if hits:
             candidates.append((name, result, hits))
     if not candidates:
@@ -764,7 +767,11 @@ def staged_lr7c_coverage(ex, snap, wanted, *, same_day=None):
             authenticated.append((name, result, hits, rid, receipt, aids))
         except (Refusal, ValueError, KeyError, TypeError, UnicodeError, OSError):
             continue
+    if not authenticated:
+        return covered
     ex.store.prefetch_paths(assessment_paths, purpose="lr7c-assessments")
+    if snap is None:
+        snap = ex.snapshot(False)
     writers = protocol.writer_index(results_mod.plain(snap["results"]) + [r for _, r in staged])
     ctx = None
     today = ex.now().date()
@@ -785,7 +792,7 @@ def staged_lr7c_coverage(ex, snap, wanted, *, same_day=None):
                         or quality.day(a["asOf"]) > today or a.get("provenance") != "INDEPENDENT_SEMANTIC"
                         or (pid in covered and a["asOf"] != today.isoformat())
                         or a.get("resultReference") != f"{queue.RESULTS}/{name}"
-                        or a.get("propositionDigest") != snap["records"][pid]["digest"]
+                        or a.get("propositionDigest") != snap["records"].get(pid, {}).get("digest")
                         or set(a.get("dimensions", {})) != set(quality.DIMENSIONS)
                         or "construction" not in a.get("productRelevance", {})
                         or quality.assessment_id(a) != aid):
@@ -808,6 +815,23 @@ def staged_lr7c_coverage(ex, snap, wanted, *, same_day=None):
     return covered
 
 
+def exclusive_lr7c_candidates(ex, request, snap, selected_scope):
+    """Compute eligible membership once; package grouping is unnecessary here."""
+    wanted = set(queue.eligible_records(snap, selected_scope, include_rejected=True))
+    ledger = ex.ledger(request).load()
+    active = {m["id"] for c in ledger["claims"] if ex.live_claim_view(c, ex.now()) is not None
+              for m in c["members"]} & wanted
+    same_day = set()
+    staged = staged_lr7c_coverage(ex, snap, wanted - active, same_day=same_day)
+    eligible = wanted - active - staged
+    return eligible, {"mode": "EXCLUSIVE_LR7C", "ledgerRevision": ledger["revision"],
+                      "eligibleBeforeAllocation": len(wanted), "activeExcluded": len(active),
+                      "acceptedReassessmentsExcluded": len(staged),
+                      "sameDayReassessmentsExcluded": len(same_day),
+                      "historicalReassessmentsExcluded": len(staged - same_day),
+                      "eligibleAfterAllocation": len(eligible)}
+
+
 def op_queue_build(ex, request, given):
     p = params(given, optional={"scope": scope, "size": integer(1, 25), "maxSize": integer(1, 25),
                                 "includeRejected": boolean, "prepareFirst": boolean})
@@ -819,27 +843,19 @@ def op_queue_build(ex, request, given):
     snap = ex.snapshot(True)
     snapshot_seconds = time.monotonic() - started
     allocation_started = time.monotonic()
-    built = queue.build_queue(snap, p.get("scope", "all"), size, max_size,
-                              protocol.CURRENT_PROTOCOL_VERSION, include_rejected=p.get("includeRejected", False))
+    selected_scope = p.get("scope", "all")
+    include_rejected = p.get("includeRejected", False)
     allocation = None
-    if lr7c_queue(built):
-        wanted = {m["id"] for k in built["packages"] for m in k["members"]}
-        ledger = ex.ledger(request).load()
-        active = {m["id"] for c in ledger["claims"] if ex.live_claim_view(c, ex.now()) is not None
-                  for m in c["members"]} & wanted
-        same_day = set()
-        staged = staged_lr7c_coverage(ex, snap, wanted - active, same_day=same_day)
-        built = queue.build_queue(snap, p.get("scope", "all"), size, max_size,
-                                  protocol.CURRENT_PROTOCOL_VERSION, include_rejected=True,
-                                  exclude_ids=active | staged)
+    excluded = ()
+    if lr7c_queue({"includeRejected": include_rejected, "maxSize": max_size}):
+        eligible, allocation = exclusive_lr7c_candidates(ex, request, snap, selected_scope)
+        excluded = set(snap["records"]) - eligible
+    built = queue.build_queue(snap, selected_scope, size, max_size,
+                              protocol.CURRENT_PROTOCOL_VERSION, include_rejected=include_rejected,
+                              exclude_ids=excluded)
+    if allocation is not None:
         for k in built["packages"]:
             k["exclusiveLR7C"] = True
-        allocation = {"mode": "EXCLUSIVE_LR7C", "ledgerRevision": ledger["revision"],
-                      "eligibleBeforeAllocation": len(wanted), "activeExcluded": len(active),
-                      "acceptedReassessmentsExcluded": len(staged),
-                      "sameDayReassessmentsExcluded": len(same_day),
-                      "historicalReassessmentsExcluded": len(staged - same_day),
-                      "eligibleAfterAllocation": built["snapshot"]["counts"]["queued"]}
         built["allocation"] = allocation
     allocation_seconds = time.monotonic() - allocation_started
     preparation_started = time.monotonic()
@@ -1024,13 +1040,13 @@ def pool_available(ex, manifest, data):
         return []
     active = {m["id"] for c in data["claims"] if ex.live_claim_view(c, ex.now()) is not None
               for m in c["members"]}
-    snap = ex.snapshot(False)
     candidates = [e for e in manifest["entries"]
-                  if not active.intersection(m["id"] for m in e["package"]["members"])
-                  and all(snap["records"].get(m["id"], {}).get("digest") == m["digest"]
-                          for m in e["package"]["members"])]
+                  if not active.intersection(m["id"] for m in e["package"]["members"])]
+    digests = ex.member_digests({m["id"] for e in candidates for m in e["package"]["members"]})
+    candidates = [e for e in candidates if all(digests.get(m["id"]) == m["digest"]
+                                                for m in e["package"]["members"])]
     wanted = {m["id"] for e in candidates for m in e["package"]["members"]}
-    covered = staged_lr7c_coverage(ex, snap, wanted)
+    covered = staged_lr7c_coverage(ex, None, wanted, digests=digests)
     return [e for e in candidates if not covered.intersection(m["id"] for m in e["package"]["members"])]
 
 
@@ -1096,11 +1112,9 @@ def op_prepare_pool(ex, request, given):
     target = p.get("target", PREPARED_POOL_TARGET)
     old = pool_current(ex, base)
     started = time.monotonic()
-    _, queue_files = op_queue_build(ex, request, {"scope": "all", "size": 10, "maxSize": 10,
-                                                 "includeRejected": True})
-    built = json.loads(queue_files["queue.json"])
-    current = [pool_package(pack) for pack in built["packages"]]
-    eligible = {m["id"] for pack in current for m in pack["members"]}
+    snap = ex.snapshot(True)
+    eligible, allocation = exclusive_lr7c_candidates(ex, request, snap, "all")
+    eligibility_seconds = time.monotonic() - started
     # Preserve still-eligible preparations even if repacking adjacent work
     # would shift package boundaries. Never carry a stale or partially claimed
     # package forward, and never reserve a lease at preparation time.
@@ -1112,13 +1126,14 @@ def op_prepare_pool(ex, request, given):
         if ids <= eligible and not ids & used:
             carry.append(entry)
             used.update(ids)
-    snap = ex.snapshot(True)
+    grouping_started = time.monotonic()
     fresh = queue.build_queue(snap, "all", 10, 10, protocol.CURRENT_PROTOCOL_VERSION,
                               include_rejected=True, exclude_ids=(set(snap["records"]) - eligible) | used)
     candidates = [(entry["package"], entry) for entry in carry] + [
         (pool_package(pack), None) for pack in fresh["packages"]]
     candidates.sort(key=lambda pair: (pair[0]["rank"], queue.ORDER.index(pair[0]["priority"]),
                                       min(queue._key(snap["records"][m["id"]]) for m in pair[0]["members"])))
+    grouping_seconds = time.monotonic() - grouping_started
     entries, files, skipped = [], {}, []
     count = size = reused = 0
     limited = False
@@ -1186,6 +1201,12 @@ def op_prepare_pool(ex, request, given):
         print("Factory prepared pool v1: " + json.dumps(
             {k: v for k, v in manifest.items() if k not in {"entries", "skipped"}}
             | {"seconds": round(time.monotonic() - started, 3),
+               "eligibilitySeconds": round(eligibility_seconds, 3),
+               "groupingSeconds": round(grouping_seconds, 3),
+               "activeExcluded": allocation["activeExcluded"],
+               "acceptedReassessmentsExcluded": allocation["acceptedReassessmentsExcluded"],
+               "sameDayReassessmentsExcluded": allocation["sameDayReassessmentsExcluded"],
+               "historicalReassessmentsExcluded": allocation["historicalReassessmentsExcluded"],
                "contextBatches": context_batches, "contextBatchPackages": context_batch_packages,
                "contextBatchFailures": context_batch_failures,
                "contextBatchSeconds": round(context_batch_seconds, 3)}, sort_keys=True), flush=True)
@@ -1239,13 +1260,13 @@ def op_next_prepared(ex, request, given):
         return empty, {}
     phase_started = time.monotonic()
     wanted = {m["id"] for e in candidates for m in e["package"]["members"]}
-    snap = ex.snapshot(False)
-    covered = staged_lr7c_coverage(ex, snap, wanted)
+    digests = ex.member_digests(wanted)
+    covered = staged_lr7c_coverage(ex, None, wanted, digests=digests)
     phases["coverageSeconds"] = round(time.monotonic() - phase_started, 3)
     counts["coveredPropositions"] = len(covered)
     counts["coveredPackagesSkipped"] = counts["digestPackagesSkipped"] = 0
     eligible_count = sum(not covered.intersection(m["id"] for m in e["package"]["members"])
-                         and all(snap["records"].get(m["id"], {}).get("digest") == m["digest"]
+                         and all(digests.get(m["id"]) == m["digest"]
                                  for m in e["package"]["members"]) for e in candidates)
     counts["eligiblePackages"] = eligible_count
     target = pool_target(data, ex.now())
@@ -1258,7 +1279,7 @@ def op_next_prepared(ex, request, given):
         if covered.intersection(m["id"] for m in pack["members"]):
             counts["coveredPackagesSkipped"] += 1
             continue
-        if any(snap["records"].get(m["id"], {}).get("digest") != m["digest"] for m in pack["members"]):
+        if any(digests.get(m["id"]) != m["digest"] for m in pack["members"]):
             counts["digestPackagesSkipped"] += 1
             continue
         phase_started = time.monotonic()
