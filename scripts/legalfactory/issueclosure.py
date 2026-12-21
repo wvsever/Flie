@@ -181,6 +181,64 @@ def new_sync_store(remote, token):
     return module.GitStore(remote, token, max_files=MAX_SYNC_PATHS, timeout=20)
 
 
+class SyncReplayUnavailable(ValueError):
+    """Fixed diagnostic phase; never expose Git stderr, arguments or credentials."""
+
+    def __init__(self, phase):
+        self.phase = phase
+        super().__init__("synchronized replay unavailable")
+
+
+def sync_step(phase, operation, *args):
+    try:
+        return operation(*args)
+    except ValueError as error:
+        raise SyncReplayUnavailable(phase) from error
+
+
+def sync_attribute_blobs(store, commits, paths):
+    """Materialize only pinned attributes needed by overlapping text merges.
+
+    A blob-filtered store cannot rely on lazy Git fetching. Attribute lookup
+    can read unchanged ancestor/directory .gitattributes blobs even though
+    they are absent from both diffs. Walk only relevant directory prefixes,
+    in the two input trees and the merge base; refuse unsupported entries.
+    """
+    prefixes = {()}
+    for path in paths:
+        parts = path.split("/")[:-1]
+        if len(parts) > 32:
+            return None
+        prefixes.update(tuple(parts[:i]) for i in range(1, len(parts) + 1))
+        if len(prefixes) > 1024:
+            return None
+    seen = {}
+    blobs = set()
+    for commit in dict.fromkeys(commits):
+        trees = {(): store.tree(commit)}
+        for prefix in sorted(prefixes, key=lambda p: (len(p), p)):
+            if prefix:
+                parent = trees.get(prefix[:-1])
+                if parent is None:
+                    continue
+                entry = seen[parent].get(prefix[-1])
+                if not entry or entry["type"] != "tree":
+                    continue
+                trees[prefix] = entry["sha"]
+            tree = trees[prefix]
+            if tree not in seen:
+                if len(seen) >= 1024:
+                    return None
+                seen[tree] = store.entries(tree)
+            attr = seen[tree].get(".gitattributes")
+            if attr:
+                if (attr["type"] != "blob" or attr["mode"] not in ("100644", "100755")
+                        or not valid_sha(attr["sha"])):
+                    return None
+                blobs.add(attr["sha"])
+    return blobs
+
+
 def replay_clean_sync(store, left, right, merged):
     """Reconstruct the clean merge and compare the entire Git tree identity.
 
@@ -188,8 +246,9 @@ def replay_clean_sync(store, left, right, merged):
     hooks, external configuration and replace refs. Fetch only pinned objects;
     a conflict, unsupported shape, missing object or resource limit fails closed.
     """
-    store.ensure(merged)
-    a, b = store.compare(right, left), store.compare(left, right)
+    sync_step("MERGED_OBJECT", store.ensure, merged)
+    a = sync_step("COMPARE", store.compare, right, left)
+    b = sync_step("COMPARE", store.compare, left, right)
     if a["merge_base_commit"] != b["merge_base_commit"]:
         return False
     changes = {row["filename"]: row for row in a["files"]}
@@ -206,11 +265,17 @@ def replay_clean_sync(store, left, right, merged):
                 if mode not in ("100644", "100755") or not valid_sha(sha):
                     return False
                 blobs.add(sha)
-    store.read_blobs(blobs)
+    attributes = sync_step("ATTRIBUTES", sync_attribute_blobs, store,
+                           (left, right, a["merge_base_commit"]["sha"]), common)
+    if attributes is None:
+        return False
+    sync_step("BLOBS", store.read_blobs, blobs | attributes)
     # Disabling rename heuristics bounds blob reads; any mismatch with GitHub's
     # merge algorithm defers rather than accepting a different tree.
-    actual = store.run("-c", "merge.renames=false", "merge-tree", "--write-tree", left, right)
-    return actual == (store.tree(merged) + "\n").encode("ascii")
+    actual = sync_step("MERGE_TREE", store.run, "-c", "merge.renames=false",
+                       "merge-tree", "--write-tree", left, right)
+    expected = sync_step("EXPECTED_TREE", store.tree, merged)
+    return actual == (expected + "\n").encode("ascii")
 
 
 def reconcile_one(row, get, close, repo, enabled=True, replay=None):
@@ -283,6 +348,8 @@ def reconcile(data, get, close, repo, enabled=True, report=print, replay=None, p
         except (claims.LedgerError, claims.ConflictError, ValueError, TypeError, KeyError) as error:
             # Never include response bodies or tokens in Actions annotations.
             outcome = "RECONCILIATION_DEFERRED:" + type(error).__name__
+            if isinstance(error, SyncReplayUnavailable):
+                outcome += ":" + error.phase
             failures += 1
         report(f"::notice title=Factory issue closure::#{row['issue']} PR #{row['pullRequest']} fence {row['fence']}: {outcome}")
     return failures

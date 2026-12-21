@@ -7140,16 +7140,27 @@ class IssueClosureReconciliationTests(unittest.TestCase):
         replay.assert_not_called()
         self.assertEqual(self.writes, [])
 
+    def test_sync_replay_failure_phase_is_safe_and_does_not_close(self):
+        _, _, get = self.synchronized_fixture()
+        replay = mock.Mock(side_effect=self.closure.SyncReplayUnavailable("MERGE_TREE"))
+        self.assertEqual(self.closure.reconcile(self.data(), get, self.close, self.repo,
+                                                replay=replay, report=self.reports.append), 1)
+        self.assertEqual(self.writes, [])
+        self.assertIn("RECONCILIATION_DEFERRED:SyncReplayUnavailable:MERGE_TREE", self.reports[-1])
+
     def test_clean_sync_tree_replay_with_disjoint_changes_to_same_file(self):
         with tempfile.TemporaryDirectory() as directory:
             root = pathlib.Path(directory)
             git(root, "init", "--initial-branch=main")
             git(root, "config", "uploadpack.allowFilter", "true")
             git(root, "config", "uploadpack.allowAnySHA1InWant", "true")
-            path = root / "example.txt"
+            (root / "nested").mkdir()
+            (root / ".gitattributes").write_text("*.txt text\n")
+            (root / "nested" / ".gitattributes").write_text("*.txt merge=text\n")
+            path = root / "nested" / "example.txt"
             original = [f"line {i}" for i in range(24)]
             path.write_text("\n".join(original) + "\n")
-            git(root, "add", "example.txt")
+            git(root, "add", ".gitattributes", "nested/.gitattributes", "nested/example.txt")
             git(root, "commit", "-m", "base")
             git(root, "checkout", "-b", "fix")
             changed = original.copy()
@@ -7170,8 +7181,17 @@ class IssueClosureReconciliationTests(unittest.TestCase):
                            "-p", left, "-p", right, "-m", "wrong tree")
             store = self.closure.new_sync_store(root.as_uri(), "")
             try:
-                self.assertTrue(self.closure.replay_clean_sync(store, left, right, merged))
+                attributes = {git(root, "rev-parse", left + ":.gitattributes"),
+                              git(root, "rev-parse", left + ":nested/.gitattributes")}
+                with mock.patch.object(store, "read_blobs", wraps=store.read_blobs) as reads:
+                    self.assertTrue(self.closure.replay_clean_sync(store, left, right, merged))
+                self.assertTrue(any(attributes <= set(call.args[0]) for call in reads.call_args_list))
                 self.assertFalse(self.closure.replay_clean_sync(store, left, right, tampered))
+                with mock.patch.object(store, "compare", side_effect=ValueError("private diagnostic")):
+                    with self.assertRaises(self.closure.SyncReplayUnavailable) as failure:
+                        self.closure.replay_clean_sync(store, left, right, merged)
+                    self.assertEqual(failure.exception.phase, "COMPARE")
+                    self.assertNotIn("private diagnostic", str(failure.exception))
             finally:
                 store.close()
 
