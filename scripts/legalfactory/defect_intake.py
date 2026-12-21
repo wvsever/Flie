@@ -23,6 +23,10 @@ STOP = {"legal", "factory", "bug", "issue", "the", "a", "an", "in", "on", "of", 
 class IntakeError(Exception):
     """Fixed diagnostic only; never expose tokens or upstream response bodies."""
 
+    def __init__(self, code, *, http_status=None):
+        super().__init__(code)
+        self.http_status = http_status if type(http_status) is int and 100 <= http_status <= 599 else None
+
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
@@ -49,6 +53,11 @@ class GitHub:
                 if len(raw) > 12 * 1024 * 1024:
                     raise IntakeError("ISSUE_RESPONSE_TOO_LARGE")
                 return json.loads(raw)
+        except urllib.error.HTTPError as error:
+            # Keep the fixed diagnostic contract; HTTP status is safe metadata.
+            # A POST error is still reconciled, never blindly retried.
+            raise IntakeError("ISSUE_WRITE_OUTCOME_UNKNOWN" if payload is not None
+                              else "ISSUE_INVENTORY_UNAVAILABLE", http_status=error.code) from None
         except (urllib.error.URLError, TimeoutError, OSError, ValueError):
             # A POST may already have succeeded. Never retry a write here.
             raise IntakeError("ISSUE_WRITE_OUTCOME_UNKNOWN" if payload is not None

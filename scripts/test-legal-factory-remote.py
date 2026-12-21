@@ -6566,6 +6566,29 @@ class IssueAdmissionTests(unittest.TestCase):
                                                    report=self.reports.append), 0)
         self.assertEqual(self.label_writes, [99])
 
+    def test_deferred_label_http_status_is_redacted_and_recovery_safe(self):
+        import urllib.error
+        from legalfactory import defect_intake
+        from unittest.mock import patch
+        api = defect_intake.GitHub("wvsever/Flie", "test-token")
+        with patch.object(api.opener, "open", side_effect=urllib.error.HTTPError(
+                "https://api.github.com/repos/wvsever/Flie/issues/99/labels",
+                403, "private upstream detail", {}, None)):
+            with self.assertRaises(defect_intake.IntakeError) as raised:
+                api.call("/issues/99/labels", {"labels": ["queue:ready"]})
+        self.assertEqual(str(raised.exception), "ISSUE_WRITE_OUTCOME_UNKNOWN")
+        self.assertEqual(raised.exception.http_status, 403)
+
+        def denied(number):
+            raise raised.exception
+
+        self.assertEqual(self.admit(add=denied), "DEFERRED:IntakeError:HTTP_403")
+        self.assertNotIn("private upstream detail", self.reports[-1])
+        self.assertNotIn("test-token", self.reports[-1])
+        self.assertEqual(self.label_writes, [])
+        self.assertEqual(self.admit(), "ADMITTED")
+        self.assertEqual(self.label_writes, [99])
+
     def test_recovery_admits_registered_open_pr(self):
         self.assertEqual(self.admission.reconcile(self.data, self.get, self.add, self.repo,
                                                    report=self.reports.append), 0)
