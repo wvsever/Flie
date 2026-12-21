@@ -247,6 +247,81 @@ class LegalContextTests(unittest.TestCase):
                              "opslagplaatsen van hout" in u["text"] for u in bundle["target"]))
         self.assertIn("uitgezonderd het stralen van een gebouw", context.render(bundle, {}, "test"))
 
+    def test_vlarem_local_numbered_rows_do_not_create_false_root_rubrics(self):
+        sid = "flemish-vlarem-ii-1995"
+        source = {"id": sid, "title": "Synthetic VLAREM consolidation",
+                  "authority": "LEGISLATION", "status": "VERIFIED", "sha256": "a" * 64}
+        lines = [
+            "INHOUDSTAFEL", "ARTIKELEN", "Art. 5.59.1.2. (vanaf 2020-01-01)",
+            "Unrelated body article",
+            "Art. Rubriek 1 tot 2.3.4.1. (vanaf 2026-11-03)",
+            "1. | Petroleum", "1.5. | extraction", "2. | Waste",
+            "2.3.4. | Combustion", "1. | local heating exception",
+            "2. | local forest exception", "3. | local nature exception",
+            "4. | local agricultural exception", "5. | local fifth item",
+            "6. | local sixth item", "7. | local seventh item", "8. | local eighth item",
+            "2.3.4.1. | Combustion subrubric",
+            "Art. Rubriek 2.3.4.2. tot 3.7. (vanaf 2026-11-03)",
+            "2.3.4.2. | Co-combustion", "2.4.7. | Animal waste",
+            "3. | Wastewater", "1. | wastewater note one",
+            "2. | wastewater note two", "3. | wastewater definitions",
+            "3.1. | omitted", "3.6. | Treatment facilities",
+            "1. | local domestic treatment", "2. | omitted",
+            "3. | local industrial treatment", "4. | local public treatment",
+            "5. | local fifth treatment", "6. | local sixth treatment",
+            "3.7. | Thermal storage", "3.8 | | Dewatering",
+            "Art. Rubriek 4 tot 7.14. (vanaf 2026-11-03)",
+            "4. | Coatings", "4.3. | Coating facilities",
+            "1° | local threshold", "1 | | B | M2", "4.4. | Thermal treatment",
+            "5. | Pesticides", "6. | Fuels", "7. | Chemicals",
+            "Art. Rubriek 8 tot 9.9. (vanaf 2026-11-03)",
+            "8. | Diamonds", "9. | Animals", "9.3. | Larger animals",
+            "1. | local first animal", "2. | local second animal", "3. | local third animal",
+            "Art. Rubriek 57 tot 63. (vanaf 2026-11-03)",
+            "57. | Airfields", "63 | Dredged material", "64 | Irrigation",
+            "65 | Drainage projects",
+            "Art. Rubriek 4. (vanaf 2025-01-01)", "4. | Historical coatings",
+            "BIJLAGE 3.3. (vanaf 2026-11-03)", "Independent annex text",
+        ]
+        blocks = [context.legal_index.Block(s, f"text line {i+1}", line=i+1)
+                  for i, s in enumerate(lines)]
+        context.legal_index.codex_text_dates(blocks)
+        rows = context.legal_index.passages(source, blocks)
+        labels = context.legal_index.rubric_block_labels(sid, blocks)
+        units = context.projected_context_units(sid, rows, blocks, labels)
+        rubrics = {}
+        for unit in units:
+            if number := context.rubric_number(unit.article):
+                rubrics.setdefault(number, []).append(unit)
+        self.assertEqual(len(rubrics["1"]), 1)
+        self.assertEqual(len(rubrics["2"]), 1)
+        self.assertEqual(len(rubrics["3"]), 1)
+        self.assertEqual(len(rubrics["4"]), 2)  # genuine current and historical roots
+        for number, snippet in (("2.3.4", "local eighth item"),
+                                ("3", "wastewater definitions"),
+                                ("3.6", "local public treatment"),
+                                ("9.3", "local third animal"),
+                                ("4.3", "local threshold")):
+            self.assertIn(snippet, rubrics[number][0].text)
+        self.assertIn("Dewatering", rubrics["3.8"][0].text)
+        self.assertIn("Irrigation", rubrics["64"][0].text)
+        self.assertIn("Drainage projects", rubrics["65"][0].text)
+        self.assertNotIn("Independent annex text", rubrics["65"][0].text)
+        for row in rows:
+            nav = context.legal_index.navigation_row(row, labels)
+            for key in ("id", "firstBlock", "lastBlock", "sourceSha256"):
+                self.assertEqual(nav[key], row[key])
+        self.assertEqual(rows, context.legal_index.passages(source, blocks))
+        self.assertEqual({row["id"] for row in rows}, {pid for u in units for pid in u.passages})
+        # The real 4.3 context may include another genuine historical 4,
+        # but not a local fourth item from the waste/wastewater blocks.
+        bundle = context.gather({sid: rubrics["4.3"][0].passages}, {sid: source},
+                                lambda _: (rows, units), {})
+        for unit in bundle["versions"] + bundle["outbound"] + bundle["target"]:
+            if context.rubric_number(unit["article"]) == "4":
+                self.assertNotIn("local agricultural exception", unit["text"])
+                self.assertNotIn("local public treatment", unit["text"])
+
     def test_dated_non_rubric_annexes_keep_original_passages_and_versions(self):
         sid = "flemish-vlarem-ii-1995"
         source = {"id": sid, "title": "Synthetic VLAREM consolidation",
