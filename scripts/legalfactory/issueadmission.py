@@ -97,9 +97,14 @@ def add_ready(number):
 def attempt(row, read_ledger, get, add, repo, enabled=True, report=print):
     try:
         outcome = admit_one(row, read_ledger, get, add, repo, enabled)
-    except (claims.LedgerError, claims.ConflictError, defect_intake.IntakeError,
-            ValueError, TypeError, KeyError) as error:
+    except defect_intake.IntakeError as error:
+        # Status alone distinguishes permission/rate-limit/transport failures.
+        # Never log the upstream response body, headers, request or credentials.
         # A POST may already have succeeded. Never retry blindly.
+        outcome = "DEFERRED:IntakeError"
+        if error.http_status is not None:
+            outcome += f":HTTP_{error.http_status}"
+    except (claims.LedgerError, claims.ConflictError, ValueError, TypeError, KeyError) as error:
         outcome = "DEFERRED:" + type(error).__name__
     report(f"::notice title=Factory issue admission::#{row['issue']} PR #{row['pullRequest']} "
            f"fence {row['fence']}: {outcome}")
