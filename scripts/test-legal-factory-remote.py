@@ -366,6 +366,37 @@ class DefectIntakeTests(unittest.TestCase):
         self.assertNotIn("`", safe)
 
 
+class ExecutorReportToolTests(unittest.TestCase):
+    def test_executor_report_uses_real_allowlist_and_returns_json_artifact(self):
+        from types import SimpleNamespace
+        root = HERE.parent
+        ex = SimpleNamespace(tools=remote.Tools(root), remote="origin", main_ref="main")
+        payload = {"requestCount": 17, "pending": 2}
+        command = [sys.executable, str(root / "scripts" / "legal-factory-remote.py"),
+                   "--remote", "origin", "--main", "main", "report",
+                   "--hours", "24", "--sample-limit", "200"]
+        with mock.patch.object(remote.subprocess, "run", return_value=subprocess.CompletedProcess(
+                command, 0, stdout=json.dumps(payload).encode(), stderr=b"")) as run:
+            report, files = remote.op_executor_report(ex, {}, {"hours": 24, "sampleLimit": 200})
+            self.assertEqual(report, payload)
+            self.assertEqual(json.loads(files["executor-report.json"]), payload)
+            run.assert_called_once_with(command, cwd=root, capture_output=True, timeout=1500)
+
+    def test_remote_tool_does_not_allow_mutating_commands_or_extra_arguments(self):
+        tools = remote.Tools(HERE.parent)
+        with mock.patch.object(remote.subprocess, "run") as run:
+            for args in (
+                    ("--remote", "origin", "--main", "main", "bulk-plan",
+                     "--hours", "24", "--sample-limit", "200"),
+                    ("--remote", "origin", "--main", "main", "report",
+                     "--hours", "24", "--sample-limit", "200", "unexpected"),
+                    ("--remote", "origin", "--main", "main", "report",
+                     "--hours", "24", "--sample-limit", "200\x00")):
+                with self.subTest(args=args), self.assertRaises(ValueError):
+                    tools.run("legal-factory-remote.py", *args)
+            run.assert_not_called()
+
+
 class Fixture(unittest.TestCase):
     def setUp(self):
         self.dir = tempfile.TemporaryDirectory()
