@@ -75,7 +75,7 @@ COORDINATED = re.compile(PROVISION_QUALIFIERS +
                          r"\s*(?:,\s*(?:(?:en|of|et|ou|and|or)\s+)?|(?:en|of|et|ou|and|or)\s+)\s*", re.I)
 # Instrument-first references use an explicit punctuation boundary, not a
 # nearest-instrument heuristic. An explicit self qualifier takes precedence.
-INSTRUMENT_FIRST = re.compile(r"\s*[, :]\s*")
+INSTRUMENT_FIRST = re.compile(r"\s*[,:]\s*")
 SELF_QUALIFIER = re.compile(r"^" + PROVISION_QUALIFIERS +
                             r"\s*,?\s*(?:van (?:dit|deze)|du présent|de la présente|of this|dieses|dieser)\b", re.I)
 
