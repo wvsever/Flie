@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-a37619c2-7d8f-4e31-b6c1-8f5d2a903cea",
+  "sessionId": "chatgpt-20261221-convergence",
+  "operation": "defects.report",
+  "parameters": {
+    "action": "REPORT",
+    "component": "issues.status",
+    "defectKey": "complete-merged-issue-remains-open-after-sync",
+    "title": "Synchronized COMPLETE closure repeatedly defers with GitUnavailable",
+    "expected": "A verified COMPLETE registration merged after trusted main synchronization eventually closes through bounded exact-tree replay, or records a precise durable blocker. Never bypass replay or fencing.",
+    "actual": "Issue 1124 remains open 41m16s after merged PR 1127. Three trusted closure sweeps explicitly report RECONCILIATION_DEFERRED:GitUnavailable (21:36:22, 21:47:42, 21:48:37 UTC). Unlike #1080, the synchronized-head verifier now exists and is being reached; unlike #1128, the sweeps actually ran and failed. Exact underlying Git operation not yet identified.",
+    "reproduction": "Read canonical status fr-a37619c2-7d8f-4e31-b6c1-8f5d2a903ce8 and trusted merge queue logs 50901728044/job/157123673398, 50901842059/job/157134369633, 50905009146/job/157141724421. Compare registered head 3b90da79121a2419b0195dac12b14f1952abfba4 with merged head d53ba3c6b6d1fc7ac79d1e4eceab0e758909c66d. Inspect issueclosure.replay_clean_sync and GitStore. Reproduce in hosted isolated fixtures; no live closure bypass.",
+    "impact": "Persistent recovery loop leaves COMPLETE work reserved and open despite a successful merge. Repeated recovery consumes resources without reaching a terminal state.",
+    "evidenceRequestIds": [
+      "fr-a37619c2-7d8f-4e31-b6c1-8f5d2a903ce8"
+    ],
+    "distinctFrom": [
+      1080
+    ]
+  },
+  "baseCommit": "ca8803d778cfe0d290ecbf83ac3a82b2a951d109",
+  "createdAt": "2026-12-21T22:11:00Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
