@@ -694,22 +694,68 @@ def compare_material_baseline(ledger, baseline=None, baseline_commit=None,
     }
 
 
+def prior_revision_chain(obs, transition, predecessors, references):
+    """Trace only an unambiguous, chronological same-proposition digest path.
+
+    A digest path is navigation evidence, not proof that the finding survived,
+    was fixed, or applies to any successor. Never infer an intermediate revision
+    from the current record or choose between competing predecessor results.
+    """
+    digest = transition["item"]["inputSha256"]
+    cutoff = protocol._instant(transition["completedAt"])
+    origin_time = protocol._instant(obs["completedAt"])
+    chain = []
+    visited = set()
+    while digest != obs["inputDigest"]:
+        if digest in visited or not isinstance(digest, str) or not protocol.SHA.fullmatch(digest):
+            return None
+        visited.add(digest)
+        candidates = [h for h in predecessors.get(digest, [])
+                      if origin_time < protocol._instant(h["completedAt"]) < cutoff]
+        if len(candidates) != 1:
+            return None
+        h = candidates[0]
+        i = h["item"]
+        if (references[h["reference"]] != 1
+                or i.get("changeKind") not in ("SUBSTANTIVE", "NON_MATERIAL", "STALE_LIMITATION")
+                or not all(isinstance(d, str) and protocol.SHA.fullmatch(d)
+                           for d in (h.get("resultSha256"), i.get("inputSha256")))):
+            return None
+        chain.append({"resultReference": h["reference"], "resultSha256": h["resultSha256"],
+                      "inputDigest": i["inputSha256"], "outputDigest": digest,
+                      "completedAt": h["completedAt"], "changeKind": i["changeKind"]})
+        digest = i["inputSha256"]
+        cutoff = protocol._instant(h["completedAt"])
+    return list(reversed(chain))
+
+
 def lifecycle_followups(obs, observations, records):
-    """Expose direct published successor transitions without transferring closure.
+    """Expose published successor transitions without transferring closure.
 
     A result's declared successor IDs are leads, not proof of finding-specific
     coverage. Current successor digests describe the pinned projection only.
+    A later transition may be reached through a unique same-record revision path.
     """
     if obs["closureVerified"]:
         return []
     matches = []
     references = collections.Counter(h["reference"] for h in observations)
+    predecessors = collections.defaultdict(list)
+    for h in observations:
+        i = h.get("item", {})
+        if (h["phase"] == "IMPROVEMENT" and h["actor"].get("role") == "IMPROVER"
+                and i.get("disposition") == "CORRECT" and not i.get("successorIds")
+                and i.get("outputSha256") and i.get("inputSha256") != i["outputSha256"]):
+            predecessors[i["outputSha256"]].append(h)
     for h in observations:
         i = h.get("item", {})
         if (h["phase"] != "IMPROVEMENT" or h["actor"].get("role") != "IMPROVER"
                 or i.get("disposition") not in ("SPLIT", "MERGE", "SUPERSEDE")
-                or i.get("inputSha256") != obs["inputDigest"]
+                or not i.get("inputSha256")
                 or protocol._instant(h["completedAt"]) <= protocol._instant(obs["completedAt"])):
+            continue
+        chain = prior_revision_chain(obs, h, predecessors, references)
+        if chain is None:
             continue
         successors = []
         for pid in sorted(set(i.get("successorIds", []))):
@@ -739,6 +785,8 @@ def lifecycle_followups(obs, observations, records):
             "originInputDigest": obs["inputDigest"],
             "transitionResultReference": h["reference"],
             "transitionResultSha256": h.get("resultSha256"),
+            "transitionInputDigest": i["inputSha256"],
+            "priorRevisionChain": chain,
             "transitionOutputDigest": i.get("outputSha256"),
             "transitionOutputMatchesCurrent": i.get("outputSha256") == obs["currentDigest"],
             "disposition": i["disposition"],
@@ -879,7 +927,7 @@ def markdown(report):
         lines += [f"| {k} | {v} |" for k, v in sorted(s["correctionFollowupCounts"].items())]
     if s.get("lifecycleFollowupCounts"):
         lines += ["", "## Historical successor transition leads", "",
-                  "Direct published transition links only; no finding-specific coverage or closure inferred.", "",
+                  "Published transitions on the original digest or an unambiguous same-record revision path; no finding-specific coverage or closure inferred.", "",
                   "| State | Count |", "|---|---:|"]
         lines += [f"| {k} | {v} |" for k, v in sorted(s["lifecycleFollowupCounts"].items())]
     targets = s.get("resolutionReviewTargetSummary")
