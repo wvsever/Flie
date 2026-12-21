@@ -1,0 +1,2920 @@
+{
+  "schemaVersion": "1.0.0",
+  "sessionId": "chatgpt-lr7c-20261220-1725-7e4c",
+  "baseCommit": "15ebeaf0f404ecfa44ec98e378bd26bc59c36f16",
+  "createdAt": "2026-12-21T08:20:17Z",
+  "actor": {
+    "family": "GPT-6.2"
+  },
+  "requestId": "fr-926e37d2-8d94-49b2-90e8-487bc75ab306",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 662,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-cb05997ce2e2e250a5223d24",
+      "phase": "INITIAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "GPT-6.2",
+        "sessionId": "chatgpt-lr7c-20261220-1725-7e4c"
+      },
+      "baseCommit": "90a437f1b5931cc7f8c0f91bcde2f1ad0fabc407",
+      "startedAt": "2026-12-21T08:01:51Z",
+      "completedAt": "2026-12-21T08:20:17Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "flemish-gipod-decree-2014",
+          "sourceSha256": "fd37a1c0dd5abfe0fb65a182bde22304a4c313821e1c831d25aa31e7bcfc47cf"
+        },
+        {
+          "sourceId": "flemish-gipod-government-decree-2016",
+          "sourceSha256": "4c24587d0440ca9241f7a795b4b2057ebaf77973b08327ddeb0adb071c2b3c49"
+        },
+        {
+          "sourceId": "flemish-environmental-enforcement-government-decree-2025-05-23",
+          "sourceSha256": "243711fd0d4249eca37cbc0b92cd8afdc6ceb13cf16da4cbf45776c67178a87b"
+        },
+        {
+          "sourceId": "flemish-dabm-decree-1995",
+          "sourceSha256": "a2208b6263bf1be44a2d42d64e6ab494da806be93749e5c7f7855600190428eb"
+        },
+        {
+          "sourceId": "flemish-enforcement-framework-decree-2023",
+          "sourceSha256": "75117e5f78e18cd79c1e0546c0ca3778b58eb4a9fffffed7dda73dff95a3cf8e"
+        },
+        {
+          "sourceId": "flemish-enforcement-framework-decree-2023-codex",
+          "sourceSha256": "014894f16f31b55916b7d62a13583b363dc24d380a63a81a6bda8f42f9d103b9"
+        }
+      ],
+      "assigned": [
+        "lk-03a2dea2-e1d6-402f-b749-d5a4366d9eac",
+        "lk-17ea4bdd-3d3f-4dcf-9f14-8f021772583b",
+        "lk-37ec7331-aac5-499d-ab99-462f926bdc99",
+        "lk-acc31cd1-b002-48c8-a606-c44544434ae8",
+        "lk-b35272e3-2f28-42e6-9992-e1d41796d4b3",
+        "lk-b7de45d7-d612-4009-83f2-b0aff18de0cd",
+        "lk-c38afa0f-03cd-494e-a4ce-f407756e9d99",
+        "lk-d59ca806-784f-4312-a1fe-bf89256118b7",
+        "lk-dfa51f10-9bd5-43f2-bc4b-2f1434426565",
+        "lk-f95167f1-f79e-4de7-a345-614f90e0836c"
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at 90a437f1b5931cc7f8c0f91bcde2f1ad0fabc407",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 10.4
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at 90a437f1b5931cc7f8c0f91bcde2f1ad0fabc407",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 4.1
+        }
+      ],
+      "notes": "Independent LR7-C semantic reassessment using exclusive claims.nextPrepared allocation and original immutable successful pool preparation receipt. Receipt/index/assigned member digests matched; no additional preparation requested. Prior review exposure on three records; no blind review or independent acceptance asserted. All assigned proposition records and direct cited passages examined, with material targeted contextual excerpts; 287 omitted candidate passages not exhaustively examined. Unread underlying VLAREM and permit provisions, missing valuation table image, current authentic amendment chain, complete context, sector applicability and corpus-wide uniqueness remain unresolved as specified per item. No clean PASS or restored legal validity claimed.",
+      "items": [
+        {
+          "propositionId": "lk-03a2dea2-e1d6-402f-b749-d5a4366d9eac",
+          "inputSha256": "f059172688224a8ab40b50f6727517146acdd07140edb8413845bf587370eb5f",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ACTOR",
+              "severity": "MAJOR",
+              "path": "/actor/text",
+              "explanation": "Article 9/3 explicitly permits municipality and initiator respectively to designate a natural or legal person. The actor field omits these alternatives.",
+              "proposedCorrection": "Distinguish both designated-person alternatives and their respective duties; do not automatically allocate municipal entry to the contractor.",
+              "evidenceIds": [
+                "e1",
+                "e3"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "COVERAGE",
+              "severity": "MAJOR",
+              "path": "/conditions/0",
+              "explanation": "The lane situations expressly include compulsory passages for cyclists or pedestrians; the formal conditions omit this qualification and the action omits required description/zone/consequences and GRB precision.",
+              "proposedCorrection": "Restore exact trigger and entry contents, using available information; retain separate initiator application data dependencies.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e4"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f3",
+              "code": "ATOMICITY",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "Municipal hindrance registration and initiator signalisation application are different actor duties.",
+              "proposedCorrection": "Split linked obligations with their respective conditions.",
+              "evidenceIds": [
+                "e1",
+                "e3"
+              ],
+              "rootCause": "COMPOUND",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-1f5ea6647be7806e4b7bd2a9",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Examined directly cited archived legislative passage or material contextual article excerpt; no legal record written."
+            }
+          ],
+          "dependencyDigests": {},
+          "notes": "Art. 9/3 version from 1 January 2022 supports the five hindrance situations, precise GRB mapping of hindrance/zone/consequences using available information and initiator's signalisation application with data under arts. 8 §5 and 9 §3. The actor and action omit both explicit natural/legal-person designation alternatives and the formal conditions omit lane occupation by compulsory cyclist/pedestrian passage. The title is more complete than the action. Art. 9 §1's work-registration duration and permit conditions are separate; do not import those wholesale into the municipal art. 9/3 duty. Prepared context shows cross-referenced arts. 8 and 9 have Gigabit Infrastructure Regulation changes, but their excerpts were truncated before complete application requirements; current cross-reference and version chain are unresolved.",
+          "unreadSources": [
+            "Authentic current GIPOD decree and amendments; complete applicable arts. 8 §5 and 9 §3, implementing deadlines, municipal portal and actual road/occupation facts."
+          ]
+        },
+        {
+          "propositionId": "lk-17ea4bdd-3d3f-4dcf-9f14-8f021772583b",
+          "inputSha256": "1bb59d589e1a9000fbd2c30165d0465251572ac5c0a2dfe3b12e9bff163e2bd6",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EVIDENCE",
+              "severity": "MINOR",
+              "path": "/limitations",
+              "explanation": "The archived rule is supported, but the applicable information-entry deadline and current authentic version remain unverified.",
+              "proposedCorrection": "Verify the applicable deadline and current scope before deriving a registration reminder; preserve working-day wording.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN",
+              "missingSource": "Authentic current art. 7 and amendments; exact applicable arts. 8–12 and implementing information deadline; working-day calculation and user role."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-4f3c8da72c4bc8b20e8464df",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Examined directly cited archived legislative passage or material contextual article excerpt; no legal record written."
+            }
+          ],
+          "dependencyDigests": {},
+          "notes": "The archived art. 7 requires registration at least five working days before expiry of the ultimate information-entry deadline, not five days before works begin. It allows designation of persons to enter or change information on the user's behalf; designation is a separate permission, not an exemption from registration. The stated actor, action and timing are supported. Current authentic version, applicable information deadline and complete cross-referenced scope are not established; no clean PASS or executable reminder without those facts.",
+          "unreadSources": [
+            "Authentic current art. 7 and amendments; exact applicable arts. 8–12 and implementing information deadline; working-day calculation and user role."
+          ]
+        },
+        {
+          "propositionId": "lk-37ec7331-aac5-499d-ab99-462f926bdc99",
+          "inputSha256": "bfecf1784db29eebeccf320813e940c67be8a8d76cb31a6468d41d0a7258f61d",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MAJOR",
+              "path": "/conditions/0",
+              "explanation": "Article 16 §1 requires the opportunity to be heard, with or without counsel, not necessarily that an actual hearing has occurred.",
+              "proposedCorrection": "Preserve opportunity rather than actual attendance; retain cumulative conditions and discretionary sanction.",
+              "evidenceIds": [
+                "e1",
+                "e10"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "COVERAGE",
+              "severity": "MAJOR",
+              "path": "/timing/0",
+              "explanation": "The notice must include payment and appeal means and deadlines. Art. 5 has distinct finality/payment triggers when no appeal is made and when an appeal decision confirms the fine; the summary gives only the generic thirty-day interval.",
+              "proposedCorrection": "Separate notice and payment duties with the precise alternative triggers; bind appeal rules and the possible compliance deadline only insofar as compliance remains possible.",
+              "evidenceIds": [
+                "e4",
+                "e5",
+                "e7"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f3",
+              "code": "ATOMICITY",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "Sanction eligibility, imposition, notification, amount assessment and payment are distinct rules with different actors.",
+              "proposedCorrection": "Split into linked procedure and payment rules; keep the specific art. 16 regime separate.",
+              "evidenceIds": [
+                "e1",
+                "e3",
+                "e4",
+                "e6",
+                "e7"
+              ],
+              "rootCause": "COMPOUND",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-06f83c8ee913496b1538646d",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Examined directly cited archived legislative passage or material contextual article excerpt; no legal record written."
+            },
+            {
+              "passageId": "p-a2b0b16fbbbc1179e8356b10",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Examined directly cited archived legislative passage or material contextual article excerpt; no legal record written."
+            },
+            {
+              "passageId": "p-f7ea911ef6c876803c389bd2",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Examined directly cited archived legislative passage or material contextual article excerpt; no legal record written."
+            },
+            {
+              "passageId": "p-9ecd975e8673189c934d48e0",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Examined directly cited archived legislative passage or material contextual article excerpt; no legal record written."
+            },
+            {
+              "passageId": "p-87db4bb5f3e2379414c8b728",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Examined directly cited archived legislative passage or material contextual article excerpt; no legal record written."
+            }
+          ],
+          "dependencyDigests": {},
+          "notes": "Article 16 supports discretionary EUR 100–10,000 after five breaches, written reminder, sixth within one year of first, and opportunity to be heard with or without counsel (not actual completed hearing as a necessary condition). Fine may only be imposed within one year after sixth breach; notice specifies amount, payment and appeal means/deadlines. Art. 5 requires registered default notice and compliance period insofar as compliance remains possible, and relevant hindrance, size and duration; decree additionally takes mitigation into account. Payment due within 30 days after decision becomes final, with distinct no-appeal dispatch/receipt-date and appeal-confirmation receipt triggers. The record's 'a hearing' can misstate opportunity-to-be-heard. Its general conditions omit the possible earlier-start-permit derogation mentioned in limitations; exact art. 3/1 not retrieved and not certified. Art. 16/8 uses art. 16 §2 except its second paragraph for a separate regime; do not generalize this one-year rule to that regime.",
+          "unreadSources": [
+            "Authentic current arts. 16 and 16/8 and related provisions; complete art. 3/1 earlier-start permit derogation and appeal rules, latest enforcement amendments, exact case facts."
+          ]
+        },
+        {
+          "propositionId": "lk-acc31cd1-b002-48c8-a606-c44544434ae8",
+          "inputSha256": "0f2a838855251e83dbcc4758bc9eff4a827afe8571636555dd0c6b2226c8bac2",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "Art. 48 §3 permits deviation from flat amounts only when necessary to avoid manifest disproportion to concrete public damage; the action does not state this controlling condition.",
+              "proposedCorrection": "Add exact proportionality condition and factual-restoration priority under art. 48, without inventing an amount.",
+              "evidenceIds": [
+                "e3",
+                "e4"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions",
+              "explanation": "Annex 4 art. 1 §2 excludes the physical portion actually restored through construction/adaptation works from calculation, separately from lawful parts; this is omitted.",
+              "proposedCorrection": "Include actual restoration exclusion, exact lawful/authorised or deemed-authorised part conditions and comparable-work fallback.",
+              "evidenceIds": [
+                "e7",
+                "e11",
+                "e12"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f3",
+              "code": "EVIDENCE",
+              "severity": "MAJOR",
+              "path": "/limitations",
+              "explanation": "The table is an unextracted image; the apparent December 2026 denominator versus January 2026 start cannot be resolved from the excerpt. Absence of a subsequent environmental valuation annex is not established by art. 15.",
+              "proposedCorrection": "Obtain authentic annex/table and effective version/indexation evidence; do not calculate monetary amounts or certify current absence of another annex.",
+              "evidenceIds": [
+                "e2",
+                "e3",
+                "e8",
+                "e10"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN",
+              "missingSource": "Authentic Gazette annex 4 table/image, all applicable versions/amendments and indexation formula verification; current environmental valuation annex status; complete applicable art. 48 and actual authority valuation."
+            },
+            {
+              "id": "f4",
+              "code": "ATOMICITY",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "Valuation basis, exclusions, indexation and calculation disclosure have distinct triggers.",
+              "proposedCorrection": "Split linked valuation and disclosure requirements.",
+              "evidenceIds": [
+                "e3",
+                "e6",
+                "e8",
+                "e9"
+              ],
+              "rootCause": "COMPOUND",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-9d6bac7e968f55fcce40a0da",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Examined directly cited archived legislative passage or material contextual article excerpt; no legal record written."
+            },
+            {
+              "passageId": "p-beae06e0b2c8840d32a6603b",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Examined directly cited archived legislative passage or material contextual article excerpt; no legal record written."
+            },
+            {
+              "passageId": "p-023c9b13a0e46aac34dd58ef",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Examined directly cited archived legislative passage or material contextual article excerpt; no legal record written."
+            },
+            {
+              "passageId": "p-a075ca19f779188ef35bd7cd",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Examined directly cited archived legislative passage or material contextual article excerpt; no legal record written."
+            },
+            {
+              "passageId": "p-7432cb134f24354c686c4277",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Examined directly cited archived legislative passage or material contextual article excerpt; no legal record written."
+            }
+          ],
+          "dependencyDigests": {},
+          "notes": "Annex 4 art. 1 §§1–3 supports rates by area/length/item, area columns including landscape-valued agricultural areas, gross exterior floor area over storeys, exclusions, annual indexation, upward rounding and detailed calculation. It expressly excludes parts actually restored through building/adaptation work; that distinct exclusion is absent from formal exceptions. Art. 48 §3 allows adjustment only when necessary to prevent manifest disproportion with concrete public damage; 'can be lowered or raised' without this condition is overbroad. Art. 48 §§1–2 make factual restoration primary and financial equivalent only insofar as factual restoration is unavailable under the legal criteria. The table is [image] and not readable; the archive uses a December 2026 denominator and 1 January 2026 indexation start; no corrected formula or rates inferred. Art. 15 provides a mechanism for environmental valuation rules, not proof no later annex exists. Preserve this distinction.",
+          "unreadSources": [
+            "Authentic Gazette annex 4 table/image, all applicable versions/amendments and indexation formula verification; current environmental valuation annex status; complete applicable art. 48 and actual authority valuation."
+          ]
+        },
+        {
+          "propositionId": "lk-b35272e3-2f28-42e6-9992-e1d41796d4b3",
+          "inputSha256": "edf9c67ea18786702ea1045f7ef44d4f7b94ecd63c62c797f9a159fab8e87679",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MAJOR",
+              "path": "/conditions/0",
+              "explanation": "The statutory exclusions reference emissions under art. 16.6.2 and waste conduct under art. 16.6.3, not unqualified exclusion of any emission or waste handling. The formal condition omits both qualifiers.",
+              "proposedCorrection": "Restore the exact cross-references and independently verify their scope; do not classify any individual breach from the general list criteria alone.",
+              "evidenceIds": [
+                "e2",
+                "e3"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "ATOMICITY",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "Government listing, eligibility criteria and fining authority sanction are separate rules.",
+              "proposedCorrection": "Split linked list-formation criteria and sanction consequence, preserving distinction from criminal offences.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e4"
+              ],
+              "rootCause": "COMPOUND",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-03288790f59fac47d915894f",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Examined directly cited archived legislative passage or material contextual article excerpt; no legal record written."
+            },
+            {
+              "passageId": "p-e928c9f19b3a897496966bce",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Examined directly cited archived legislative passage or material contextual article excerpt; no legal record written."
+            },
+            {
+              "passageId": "p-77dfa1b9752c21bcd7357a64",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Examined directly cited archived legislative passage or material contextual article excerpt; no legal record written."
+            },
+            {
+              "passageId": "p-ebe74952adfbc4561d38629c",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Examined directly cited archived legislative passage or material contextual article excerpt; no legal record written."
+            },
+            {
+              "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Examined directly cited archived legislative passage or material contextual article excerpt; no legal record written."
+            }
+          ],
+          "dependencyDigests": {},
+          "notes": "Art. 5 locates the list in annex 1. DABM art. 16.6.6 §1 sets cumulative limitations: no emissions AS REFERRED TO in art. 16.6.2 and no abandoning/managing/shipping waste AS REFERRED TO in art. 16.6.3, no health damage/death, no specified permit/recognition or report-duty violation. The formal condition removes the two statutory cross-reference qualifiers, treating all emissions and waste handling as excluded without qualification. §2 states EUR 50–400,000; no fine tariff in the annex row. Art. 25 supports 1 April 2026 general commencement and exception for art. 18; cited annex 12 version is dated 3 November 2026. Other annex lists and offences not fully examined.",
+          "unreadSources": [
+            "Authentic current annex and DABM versions, arts. 16.6.2–3 full text and enforcement framework sanction determination/procedure."
+          ]
+        },
+        {
+          "propositionId": "lk-b7de45d7-d612-4009-83f2-b0aff18de0cd",
+          "inputSha256": "1a882c489f7c6d8ee144e9307a33e0b56430fc21ab2146513d349f7bb016c66c",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ACTOR",
+              "severity": "MAJOR",
+              "path": "/actor/text",
+              "explanation": "The annex requires installation under supervision of a recognised technician/expert; it does not identify every installer as that recognised expert. Certificate and plate duties are assigned to the expert; copy possession is owner's responsibility.",
+              "proposedCorrection": "Separate installer/supervisor, certifier, owner and operator roles.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "COVERAGE",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "The listed certificate and green plate obligations include mandatory identification and date information and a compliant-installation condition. The summary omits these material qualifiers.",
+              "proposedCorrection": "Include the listed fields and scope; bind the actual underlying VLAREM requirements and applicable annex version.",
+              "evidenceIds": [
+                "e2",
+                "e3"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f3",
+              "code": "ATOMICITY",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "Four separately listed infringements involve different acts and actors.",
+              "proposedCorrection": "Split by cited row and link the common legal scope.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4"
+              ],
+              "rootCause": "COMPOUND",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-3ccc12d753f14c7c432aef10",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Examined directly cited archived legislative passage or material contextual article excerpt; no legal record written."
+            },
+            {
+              "passageId": "p-ebe74952adfbc4561d38629c",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Examined directly cited archived legislative passage or material contextual article excerpt; no legal record written."
+            }
+          ],
+          "dependencyDigests": {},
+          "notes": "The annex version dated 3 November 2026 supports all four cited listed breaches. 6.5.4.1 distinguishes placement under expert supervision from actual installer identity; the actor equates installer with recognised technician or environmental expert, although supervised installation need not establish that identity. The certificate requires recognition number/name; green plate within one month after compliant installation must be legible and indelible with recognition number, installation date and next control date for underground tanks. 6.5.4.4 requires owner ensures operator(s) possess a copy, not a universal operator issue duty. The formal rule omits compliant-installation trigger and mandatory certificate/plate fields. Chapter 6.5 scope and underlying version were not directly re-verified in this package; do not infer listed excerpt proves current substantive VLAREM duty.",
+          "unreadSources": [
+            "Authentic current annex version and underlying VLAREM II chapter 6.5 scope/arts. 6.5.4.1–4; VLAREL recognition rules and installation facts."
+          ]
+        },
+        {
+          "propositionId": "lk-c38afa0f-03cd-494e-a4ce-f407756e9d99",
+          "inputSha256": "f0b08e2cae11f8c6eef6a022a978a7541eba0b40f867685c5b8df384357d0a28",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "Local settlement power is within the limits of the authority's competence, and art. 62 §1 applied correspondingly requires a qualifying enforceable deed as well as ratification for legal effects. The formal action omits both qualifications.",
+              "proposedCorrection": "Distinguish power to conclude, ratification and legal effectiveness; bind art. 62 requirements and its exact exceptions, without equating settlement with permit regularisation.",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "ATOMICITY",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "Settlement competence and designation of ratifier/override are distinct norms.",
+              "proposedCorrection": "Split authority competence and ratification decision with shared restoration case facts.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3"
+              ],
+              "rootCause": "COMPOUND",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-6f8087d30fe7dc6f055357d0",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Examined directly cited archived legislative passage or material contextual article excerpt; no legal record written."
+            },
+            {
+              "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Examined directly cited archived legislative passage or material contextual article excerpt; no legal record written."
+            },
+            {
+              "passageId": "p-02aec9e7e2ea257c2fdd7422",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Examined directly cited archived legislative passage or material contextual article excerpt; no legal record written."
+            },
+            {
+              "passageId": "p-ebb9373f791752ee191b1ecd",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Examined directly cited archived legislative passage or material contextual article excerpt; no legal record written."
+            },
+            {
+              "passageId": "p-9ce741cc68e0330fbc0e610b",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Examined directly cited archived legislative passage or material contextual article excerpt; no legal record written."
+            },
+            {
+              "passageId": "p-19273ba75e908ab8f13d4061",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Examined directly cited archived legislative passage or material contextual article excerpt; no legal record written."
+            }
+          ],
+          "dependencyDigests": {},
+          "notes": "Art. 12 permits designated non-Flemish-government restoration authorities to settle within their competence; the formal action omits that explicit limit. The ratification categories and >EUR 500,000 unrepaired public damage override match. Art. 62 §1 of the framework decree applies correspondingly: legal effects require both ratification and qualifying enforceable authentic deed, prior consent for execution of the deed, and subsidy/premium approval where applicable; §1 has a Flemish government member exception. The record acknowledges the deed in limitations but formal action implies ratification is the only step. Art. 62 §2 confirms the delegated power for local authorities. The actor is limited to local authority although ratifying categories also cover Flemish authority. The settlement is not a new building permit or blanket regularisation.",
+          "unreadSources": [
+            "Authentic current art. 12, art. 62 and art. 61 referred benefits, current DABM 16.1.3 and VCRO 1.4.9 competence scope and case-specific settlement/deed."
+          ]
+        },
+        {
+          "propositionId": "lk-d59ca806-784f-4312-a1fe-bf89256118b7",
+          "inputSha256": "442c14c9bfb78e59401fb7f692f8b969ceef61356282a1fbb98ce329fd6f369a",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "Art. 4.1.5.2 row requires access for the enterprise union delegation in the absence of both works council and prevention committee; the formal action omits this fallback.",
+              "proposedCorrection": "Restore alternative recipient condition and separate it from supervisor access/retention.",
+              "evidenceIds": [
+                "e2"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "COVERAGE",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "The cited annual-report rows include sending in the following year, applicable form contents, separate submission of special-condition reports, and retention plus access. The title covers arts. 4.1.8.2–3 but the action reduces these to retention.",
+              "proposedCorrection": "Distinguish separately listed annual-report duties; retain applicability and exact first-report timing.",
+              "evidenceIds": [
+                "e3",
+                "e4",
+                "e6"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f3",
+              "code": "ATOMICITY",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "Measurement retention, worker access and annual report infringements are independently triggered.",
+              "proposedCorrection": "Split linked listed infringements by underlying duty.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4"
+              ],
+              "rootCause": "COMPOUND",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-ebe74952adfbc4561d38629c",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Examined directly cited archived legislative passage or material contextual article excerpt; no legal record written."
+            }
+          ],
+          "dependencyDigests": {},
+          "notes": "The dated annex row directly supports at least five-year retention and supervisor access under 4.1.4.2, worker representation access under 4.1.5.2, annual reporting rows and at least five-year report/annex retention and access under 4.1.8.3 §4. The action omits the fallback to the enterprise union delegation when both works council and prevention committee are absent. It also narrows 'annual environmental report duties' to retention despite separately listed annual sending and form contents/permit-report separate dispatch rows. The new-installation first full calendar year and applicability under art. 4.1.8.1 are supported. Exact substantive VLAREM II scope, annual reporting instrument and versions not independently established; known prior review exposure.",
+          "unreadSources": [
+            "Authentic current annex and underlying VLAREM II articles 4.1.4.2, 4.1.5.2, 4.1.8.1–3, integrated annual environmental report decree and installation-specific facts."
+          ]
+        },
+        {
+          "propositionId": "lk-dfa51f10-9bd5-43f2-bc4b-2f1434426565",
+          "inputSha256": "0ce5de07666c9926b1943a5d3718fd59602696af876a542e3fcc4c636d36a025",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "The annex row explicitly requires annex 20 form AND addenda indicated by that form from annex 2 library. The action specifies form only; the precise art. 99 lapse scope also needs binding.",
+              "proposedCorrection": "Add mandatory indicated addenda and exact authority/lapse cross-references; verify full underlying art. 98 before operational reminder.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e4"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-7609550279961aa2042ad3d8",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Examined directly cited archived legislative passage or material contextual article excerpt; no legal record written."
+            }
+          ],
+          "dependencyDigests": {},
+          "notes": "The annex 1 art. 25 row specifies permit lapse under decree art. 99 or voluntary partial/full definitive cessation, within two months after event, secured dispatch to competent authority under decree art. 15. It expressly requires both annex 20 form and designated addenda from annex 2 library. The action omits the required addenda and precise permit-lapse cross-reference; omitted portions of underlying art. 98 remain unresolved. No automatic application to temporary works or calculation of permit expiry; prior review exposure.",
+          "unreadSources": [
+            "Authentic current annex and full underlying environmental permit implementing decree art. 98, permit decree arts. 15 and 99, current forms/addenda and actual permit/event facts."
+          ]
+        },
+        {
+          "propositionId": "lk-f95167f1-f79e-4de7-a345-614f90e0836c",
+          "inputSha256": "218feea63a3b5a937f67e0490a96cada6272170e34c0f7492ad93c4535a9bf6a",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "Art. 4.1.5.4 row covers groundwater extraction or artificial recharge installations or a part thereof definitively decommissioned, regardless of class; the action only mentions extraction.",
+              "proposedCorrection": "Restore exact scope including artificial recharge and partial decommissioning and distinguish actual classified activity facts.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "TIME",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "The reading date is the last calendar day of every year in which groundwater was pumped; 'last day of each pumping year' is potentially a rolling year.",
+              "proposedCorrection": "Use the precise calendar-year trigger plus every meter removal or replacement.",
+              "evidenceIds": [
+                "e2"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f3",
+              "code": "COVERAGE",
+              "severity": "MAJOR",
+              "path": "/conditions/0",
+              "explanation": "The cited ninety-day provision distinguishes data requirements and a qualified pumping test report from 1,000,000 m³/year. The generic threshold summary lacks that distinction and register data are not delimited.",
+              "proposedCorrection": "Separate the >30,000 m³/year reporting duties and the ≥1,000,000 m³/year report requirement from meter/record duties; verify underlying referenced data.",
+              "evidenceIds": [
+                "e3",
+                "e4",
+                "e5"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f4",
+              "code": "ATOMICITY",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "Decommissioning notification, meter records, register availability and annual/90-day reporting are separately triggered.",
+              "proposedCorrection": "Split linked records by actor/event/threshold and statutory row.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5"
+              ],
+              "rootCause": "COMPOUND",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-ebe74952adfbc4561d38629c",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Examined directly cited archived legislative passage or material contextual article excerpt; no legal record written."
+            },
+            {
+              "passageId": "p-ffbbea7a86eed6579fcb7ceb",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Examined directly cited archived legislative passage or material contextual article excerpt; no legal record written."
+            }
+          ],
+          "dependencyDigests": {},
+          "notes": "The annex 4.1.5.4 row explicitly covers definitive decommissioning of groundwater extraction OR artificial recharge or a part thereof, regardless of class; formal actor and action refer only to extraction and omit partial cessation/recharge. 5.53.3.3 §9 says last calendar day of each year in which groundwater was pumped plus each removal/replacement; 'pumping year' could be misread as rolling operational year. 5.53.4.6 §2 ties register to data under art. 5.53.4.5 and §1; those data definitions not established. The >30,000 m³/year threshold applies to annual reporting and ninety-day data delivery, not all listed duties; 5.53.4.8 additionally specifies expert pumping test report from 1,000,000 m³/year permitted flow. No conclusion that every temporary dewatering requires these records. Prior review exposure.",
+          "unreadSources": [
+            "Authentic current annex, underlying VLAREM II 4.1.5.4 and 5.53.3.3/5.53.4.5–8, rubric 53 and permit classification, actual activity and metering facts."
+          ]
+        }
+      ]
+    },
+    "assessments": [
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-03a2dea2-e1d6-402f-b749-d5a4366d9eac",
+        "propositionDigest": "f059172688224a8ab40b50f6727517146acdd07140edb8413845bf587370eb5f",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-gipod-decree-2014": "fd37a1c0dd5abfe0fb65a182bde22304a4c313821e1c831d25aa31e7bcfc47cf",
+          "flemish-gipod-government-decree-2016": "4c24587d0440ca9241f7a795b4b2057ebaf77973b08327ddeb0adb071c2b3c49",
+          "flemish-environmental-enforcement-government-decree-2025-05-23": "243711fd0d4249eca37cbc0b92cd8afdc6ceb13cf16da4cbf45776c67178a87b",
+          "flemish-dabm-decree-1995": "a2208b6263bf1be44a2d42d64e6ab494da806be93749e5c7f7855600190428eb",
+          "flemish-enforcement-framework-decree-2023": "75117e5f78e18cd79c1e0546c0ca3778b58eb4a9fffffed7dda73dff95a3cf8e",
+          "flemish-enforcement-framework-decree-2023-codex": "014894f16f31b55916b7d62a13583b363dc24d380a63a81a6bda8f42f9d103b9"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-21",
+        "reviewerSession": "chatgpt-lr7c-20261220-1725-7e4c",
+        "resultReference": "docs/legal-knowledge/review/results/lp-cb05997ce2e2e250a5223d24-INITIAL_REVIEW-chatgpt-lr7c-20261220-1725-7e4c.json",
+        "resultSha256": "b997e9e786edea20a2f58f276e259857b03616da0ed2d1492a060886b46980d1",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "Art. 9/3 version from 1 January 2022 supports the five hindrance situations, precise GRB mapping of hindrance/zone/consequences using available information and initiator's signalisation application with data under arts. 8 §5 and 9 §3. The actor and action omit both explicit natural/legal-person designation alternatives and the formal conditions omit lane occupation by compulsory cyclist/pedestrian passage. The title is more complete than the action. Art. 9 §1's work-registration duration and permit conditions are separate; do not import those wholesale into the municipal art. 9/3 duty. Prepared context shows cross-referenced arts. 8 and 9 have Gigabit Infrastructure Regulation changes, but their excerpts were truncated before complete application requirements; current cross-reference and version chain are unresolved.",
+            "reviewedScope": "Flemish GIPOD art. 9/3 hindrance registration and signalisation application",
+            "evidenceRefs": [
+              "p-1f5ea6647be7806e4b7bd2a9"
+            ],
+            "missingSources": [
+              "Authentic current GIPOD decree and amendments; complete applicable arts. 8 §5 and 9 §3, implementing deadlines, municipal portal and actual road/occupation facts."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Direct statutory context examined; remaining material context: Authentic current GIPOD decree and amendments; complete applicable arts. 8 §5 and 9 §3, implementing deadlines, municipal portal and actual road/occupation facts.",
+            "reviewedScope": "Flemish GIPOD art. 9/3 hindrance registration and signalisation application",
+            "evidenceRefs": [
+              "p-1f5ea6647be7806e4b7bd2a9"
+            ],
+            "missingSources": [
+              "Authentic current GIPOD decree and amendments; complete applicable arts. 8 §5 and 9 §3, implementing deadlines, municipal portal and actual road/occupation facts."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Reviewed archived provisions support scoped findings; unresolved material sources and temporal verification remain.",
+            "reviewedScope": "Flemish GIPOD art. 9/3 hindrance registration and signalisation application",
+            "evidenceRefs": [
+              "p-1f5ea6647be7806e4b7bd2a9"
+            ],
+            "missingSources": [
+              "Authentic current GIPOD decree and amendments; complete applicable arts. 8 §5 and 9 §3, implementing deadlines, municipal portal and actual road/occupation facts."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Archived wording identified; authentic complete amendment and commencement chain as of 21 December remains unverified.",
+            "reviewedScope": "Flemish GIPOD art. 9/3 hindrance registration and signalisation application",
+            "evidenceRefs": [
+              "p-1f5ea6647be7806e4b7bd2a9"
+            ],
+            "missingSources": [
+              "Authentic current GIPOD decree and amendments; complete applicable arts. 8 §5 and 9 §3, implementing deadlines, municipal portal and actual road/occupation facts."
+            ]
+          },
+          "applicability": {
+            "value": "UNKNOWN",
+            "rationale": "The archived rule's scope is identified, but current actor/activity applicability cannot be certified without remaining evidence.",
+            "reviewedScope": "Flemish GIPOD art. 9/3 hindrance registration and signalisation application",
+            "evidenceRefs": [
+              "p-1f5ea6647be7806e4b7bd2a9"
+            ],
+            "missingSources": [
+              "Authentic current GIPOD decree and amendments; complete applicable arts. 8 §5 and 9 §3, implementing deadlines, municipal portal and actual road/occupation facts."
+            ]
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Distinct legal duties or regulatory regimes are combined.",
+            "reviewedScope": "Flemish GIPOD art. 9/3 hindrance registration and signalisation application",
+            "evidenceRefs": [
+              "p-1f5ea6647be7806e4b7bd2a9"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No exhaustive semantic corpus comparison; no duplicate asserted.",
+            "reviewedScope": "Flemish GIPOD art. 9/3 hindrance registration and signalisation application",
+            "evidenceRefs": [
+              "p-1f5ea6647be7806e4b7bd2a9"
+            ],
+            "missingSources": [
+              "Corpus-wide semantic duplicate verification not completed."
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Recorded defects or unresolved legal context preclude complete operational logic.",
+            "reviewedScope": "Flemish GIPOD art. 9/3 hindrance registration and signalisation application",
+            "evidenceRefs": [
+              "p-1f5ea6647be7806e4b7bd2a9"
+            ],
+            "missingSources": [
+              "Authentic current GIPOD decree and amendments; complete applicable arts. 8 §5 and 9 §3, implementing deadlines, municipal portal and actual road/occupation facts."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "DIRECT",
+            "rationale": "Relevant to public-road works planning and signalisation permit administration; municipality's registration must not be assigned to contractor unless designated.",
+            "reviewedScope": "Flemish GIPOD art. 9/3 hindrance registration and signalisation application",
+            "evidenceRefs": [
+              "p-1f5ea6647be7806e4b7bd2a9"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "UNKNOWN",
+            "rationale": "The candidate sector's applicability has not been independently established.",
+            "reviewedScope": "Flemish GIPOD art. 9/3 hindrance registration and signalisation application",
+            "evidenceRefs": [
+              "p-1f5ea6647be7806e4b7bd2a9"
+            ],
+            "missingSources": [
+              "Sector-specific activity and actor mapping: cleaning"
+            ]
+          },
+          "maintenance": {
+            "value": "UNKNOWN",
+            "rationale": "The candidate sector's applicability has not been independently established.",
+            "reviewedScope": "Flemish GIPOD art. 9/3 hindrance registration and signalisation application",
+            "evidenceRefs": [
+              "p-1f5ea6647be7806e4b7bd2a9"
+            ],
+            "missingSources": [
+              "Sector-specific activity and actor mapping: maintenance"
+            ]
+          },
+          "logistics": {
+            "value": "UNKNOWN",
+            "rationale": "The candidate sector's applicability has not been independently established.",
+            "reviewedScope": "Flemish GIPOD art. 9/3 hindrance registration and signalisation application",
+            "evidenceRefs": [
+              "p-1f5ea6647be7806e4b7bd2a9"
+            ],
+            "missingSources": [
+              "Sector-specific activity and actor mapping: logistics"
+            ]
+          },
+          "employment-agencies": {
+            "value": "UNKNOWN",
+            "rationale": "The candidate sector's applicability has not been independently established.",
+            "reviewedScope": "Flemish GIPOD art. 9/3 hindrance registration and signalisation application",
+            "evidenceRefs": [
+              "p-1f5ea6647be7806e4b7bd2a9"
+            ],
+            "missingSources": [
+              "Sector-specific activity and actor mapping: employment-agencies"
+            ]
+          },
+          "manufacturing": {
+            "value": "UNKNOWN",
+            "rationale": "The candidate sector's applicability has not been independently established.",
+            "reviewedScope": "Flemish GIPOD art. 9/3 hindrance registration and signalisation application",
+            "evidenceRefs": [
+              "p-1f5ea6647be7806e4b7bd2a9"
+            ],
+            "missingSources": [
+              "Sector-specific activity and actor mapping: manufacturing"
+            ]
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "INCORRECT_ACTOR"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "MISSING_CONTEXT"
+          },
+          {
+            "findingId": "f3",
+            "subcode": "NON_ATOMIC"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-17ea4bdd-3d3f-4dcf-9f14-8f021772583b",
+        "propositionDigest": "1bb59d589e1a9000fbd2c30165d0465251572ac5c0a2dfe3b12e9bff163e2bd6",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-gipod-decree-2014": "fd37a1c0dd5abfe0fb65a182bde22304a4c313821e1c831d25aa31e7bcfc47cf",
+          "flemish-gipod-government-decree-2016": "4c24587d0440ca9241f7a795b4b2057ebaf77973b08327ddeb0adb071c2b3c49",
+          "flemish-environmental-enforcement-government-decree-2025-05-23": "243711fd0d4249eca37cbc0b92cd8afdc6ceb13cf16da4cbf45776c67178a87b",
+          "flemish-dabm-decree-1995": "a2208b6263bf1be44a2d42d64e6ab494da806be93749e5c7f7855600190428eb",
+          "flemish-enforcement-framework-decree-2023": "75117e5f78e18cd79c1e0546c0ca3778b58eb4a9fffffed7dda73dff95a3cf8e",
+          "flemish-enforcement-framework-decree-2023-codex": "014894f16f31b55916b7d62a13583b363dc24d380a63a81a6bda8f42f9d103b9"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-21",
+        "reviewerSession": "chatgpt-lr7c-20261220-1725-7e4c",
+        "resultReference": "docs/legal-knowledge/review/results/lp-cb05997ce2e2e250a5223d24-INITIAL_REVIEW-chatgpt-lr7c-20261220-1725-7e4c.json",
+        "resultSha256": "b997e9e786edea20a2f58f276e259857b03616da0ed2d1492a060886b46980d1",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "UNVERIFIED",
+            "rationale": "The archived art. 7 requires registration at least five working days before expiry of the ultimate information-entry deadline, not five days before works begin. It allows designation of persons to enter or change information on the user's behalf; designation is a separate permission, not an exemption from registration. The stated actor, action and timing are supported. Current authentic version, applicable information deadline and complete cross-referenced scope are not established; no clean PASS or executable reminder without those facts.",
+            "reviewedScope": "Flemish GIPOD art. 7 registration of natural/legal persons using GIPOD under arts. 8–12",
+            "evidenceRefs": [
+              "p-4f3c8da72c4bc8b20e8464df"
+            ],
+            "missingSources": [
+              "Authentic current art. 7 and amendments; exact applicable arts. 8–12 and implementing information deadline; working-day calculation and user role."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Direct statutory context examined; remaining material context: Authentic current art. 7 and amendments; exact applicable arts. 8–12 and implementing information deadline; working-day calculation and user role.",
+            "reviewedScope": "Flemish GIPOD art. 7 registration of natural/legal persons using GIPOD under arts. 8–12",
+            "evidenceRefs": [
+              "p-4f3c8da72c4bc8b20e8464df"
+            ],
+            "missingSources": [
+              "Authentic current art. 7 and amendments; exact applicable arts. 8–12 and implementing information deadline; working-day calculation and user role."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Reviewed archived provisions support scoped findings; unresolved material sources and temporal verification remain.",
+            "reviewedScope": "Flemish GIPOD art. 7 registration of natural/legal persons using GIPOD under arts. 8–12",
+            "evidenceRefs": [
+              "p-4f3c8da72c4bc8b20e8464df"
+            ],
+            "missingSources": [
+              "Authentic current art. 7 and amendments; exact applicable arts. 8–12 and implementing information deadline; working-day calculation and user role."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Archived wording identified; authentic complete amendment and commencement chain as of 21 December remains unverified.",
+            "reviewedScope": "Flemish GIPOD art. 7 registration of natural/legal persons using GIPOD under arts. 8–12",
+            "evidenceRefs": [
+              "p-4f3c8da72c4bc8b20e8464df"
+            ],
+            "missingSources": [
+              "Authentic current art. 7 and amendments; exact applicable arts. 8–12 and implementing information deadline; working-day calculation and user role."
+            ]
+          },
+          "applicability": {
+            "value": "UNKNOWN",
+            "rationale": "The archived rule's scope is identified, but current actor/activity applicability cannot be certified without remaining evidence.",
+            "reviewedScope": "Flemish GIPOD art. 7 registration of natural/legal persons using GIPOD under arts. 8–12",
+            "evidenceRefs": [
+              "p-4f3c8da72c4bc8b20e8464df"
+            ],
+            "missingSources": [
+              "Authentic current art. 7 and amendments; exact applicable arts. 8–12 and implementing information deadline; working-day calculation and user role."
+            ]
+          },
+          "atomicity": {
+            "value": "ATOMIC",
+            "rationale": "One scoped legal norm is expressed.",
+            "reviewedScope": "Flemish GIPOD art. 7 registration of natural/legal persons using GIPOD under arts. 8–12",
+            "evidenceRefs": [
+              "p-4f3c8da72c4bc8b20e8464df"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No exhaustive semantic corpus comparison; no duplicate asserted.",
+            "reviewedScope": "Flemish GIPOD art. 7 registration of natural/legal persons using GIPOD under arts. 8–12",
+            "evidenceRefs": [
+              "p-4f3c8da72c4bc8b20e8464df"
+            ],
+            "missingSources": [
+              "Corpus-wide semantic duplicate verification not completed."
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Recorded defects or unresolved legal context preclude complete operational logic.",
+            "reviewedScope": "Flemish GIPOD art. 7 registration of natural/legal persons using GIPOD under arts. 8–12",
+            "evidenceRefs": [
+              "p-4f3c8da72c4bc8b20e8464df"
+            ],
+            "missingSources": [
+              "Authentic current art. 7 and amendments; exact applicable arts. 8–12 and implementing information deadline; working-day calculation and user role."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "DIRECT",
+            "rationale": "Directly useful for contractor office planning when it is a GIPOD user under the covered provisions.",
+            "reviewedScope": "Flemish GIPOD art. 7 registration of natural/legal persons using GIPOD under arts. 8–12",
+            "evidenceRefs": [
+              "p-4f3c8da72c4bc8b20e8464df"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "UNKNOWN",
+            "rationale": "The candidate sector's applicability has not been independently established.",
+            "reviewedScope": "Flemish GIPOD art. 7 registration of natural/legal persons using GIPOD under arts. 8–12",
+            "evidenceRefs": [
+              "p-4f3c8da72c4bc8b20e8464df"
+            ],
+            "missingSources": [
+              "Sector-specific activity and actor mapping: cleaning"
+            ]
+          },
+          "maintenance": {
+            "value": "UNKNOWN",
+            "rationale": "The candidate sector's applicability has not been independently established.",
+            "reviewedScope": "Flemish GIPOD art. 7 registration of natural/legal persons using GIPOD under arts. 8–12",
+            "evidenceRefs": [
+              "p-4f3c8da72c4bc8b20e8464df"
+            ],
+            "missingSources": [
+              "Sector-specific activity and actor mapping: maintenance"
+            ]
+          },
+          "logistics": {
+            "value": "UNKNOWN",
+            "rationale": "The candidate sector's applicability has not been independently established.",
+            "reviewedScope": "Flemish GIPOD art. 7 registration of natural/legal persons using GIPOD under arts. 8–12",
+            "evidenceRefs": [
+              "p-4f3c8da72c4bc8b20e8464df"
+            ],
+            "missingSources": [
+              "Sector-specific activity and actor mapping: logistics"
+            ]
+          },
+          "employment-agencies": {
+            "value": "UNKNOWN",
+            "rationale": "The candidate sector's applicability has not been independently established.",
+            "reviewedScope": "Flemish GIPOD art. 7 registration of natural/legal persons using GIPOD under arts. 8–12",
+            "evidenceRefs": [
+              "p-4f3c8da72c4bc8b20e8464df"
+            ],
+            "missingSources": [
+              "Sector-specific activity and actor mapping: employment-agencies"
+            ]
+          },
+          "manufacturing": {
+            "value": "UNKNOWN",
+            "rationale": "The candidate sector's applicability has not been independently established.",
+            "reviewedScope": "Flemish GIPOD art. 7 registration of natural/legal persons using GIPOD under arts. 8–12",
+            "evidenceRefs": [
+              "p-4f3c8da72c4bc8b20e8464df"
+            ],
+            "missingSources": [
+              "Sector-specific activity and actor mapping: manufacturing"
+            ]
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "INSUFFICIENT_EVIDENCE"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-37ec7331-aac5-499d-ab99-462f926bdc99",
+        "propositionDigest": "bfecf1784db29eebeccf320813e940c67be8a8d76cb31a6468d41d0a7258f61d",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-gipod-decree-2014": "fd37a1c0dd5abfe0fb65a182bde22304a4c313821e1c831d25aa31e7bcfc47cf",
+          "flemish-gipod-government-decree-2016": "4c24587d0440ca9241f7a795b4b2057ebaf77973b08327ddeb0adb071c2b3c49",
+          "flemish-environmental-enforcement-government-decree-2025-05-23": "243711fd0d4249eca37cbc0b92cd8afdc6ceb13cf16da4cbf45776c67178a87b",
+          "flemish-dabm-decree-1995": "a2208b6263bf1be44a2d42d64e6ab494da806be93749e5c7f7855600190428eb",
+          "flemish-enforcement-framework-decree-2023": "75117e5f78e18cd79c1e0546c0ca3778b58eb4a9fffffed7dda73dff95a3cf8e",
+          "flemish-enforcement-framework-decree-2023-codex": "014894f16f31b55916b7d62a13583b363dc24d380a63a81a6bda8f42f9d103b9"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-21",
+        "reviewerSession": "chatgpt-lr7c-20261220-1725-7e4c",
+        "resultReference": "docs/legal-knowledge/review/results/lp-cb05997ce2e2e250a5223d24-INITIAL_REVIEW-chatgpt-lr7c-20261220-1725-7e4c.json",
+        "resultSha256": "b997e9e786edea20a2f58f276e259857b03616da0ed2d1492a060886b46980d1",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "Article 16 supports discretionary EUR 100–10,000 after five breaches, written reminder, sixth within one year of first, and opportunity to be heard with or without counsel (not actual completed hearing as a necessary condition). Fine may only be imposed within one year after sixth breach; notice specifies amount, payment and appeal means/deadlines. Art. 5 requires registered default notice and compliance period insofar as compliance remains possible, and relevant hindrance, size and duration; decree additionally takes mitigation into account. Payment due within 30 days after decision becomes final, with distinct no-appeal dispatch/receipt-date and appeal-confirmation receipt triggers. The record's 'a hearing' can misstate opportunity-to-be-heard. Its general conditions omit the possible earlier-start-permit derogation mentioned in limitations; exact art. 3/1 not retrieved and not certified. Art. 16/8 uses art. 16 §2 except its second paragraph for a separate regime; do not generalize this one-year rule to that regime.",
+            "reviewedScope": "GIPOD decree art. 16 §§1–2 and implementing decree art. 5 repeated-breach administrative sanction",
+            "evidenceRefs": [
+              "p-06f83c8ee913496b1538646d",
+              "p-a2b0b16fbbbc1179e8356b10",
+              "p-f7ea911ef6c876803c389bd2",
+              "p-9ecd975e8673189c934d48e0",
+              "p-87db4bb5f3e2379414c8b728"
+            ],
+            "missingSources": [
+              "Authentic current arts. 16 and 16/8 and related provisions; complete art. 3/1 earlier-start permit derogation and appeal rules, latest enforcement amendments, exact case facts."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Direct statutory context examined; remaining material context: Authentic current arts. 16 and 16/8 and related provisions; complete art. 3/1 earlier-start permit derogation and appeal rules, latest enforcement amendments, exact case facts.",
+            "reviewedScope": "GIPOD decree art. 16 §§1–2 and implementing decree art. 5 repeated-breach administrative sanction",
+            "evidenceRefs": [
+              "p-06f83c8ee913496b1538646d",
+              "p-a2b0b16fbbbc1179e8356b10",
+              "p-f7ea911ef6c876803c389bd2",
+              "p-9ecd975e8673189c934d48e0",
+              "p-87db4bb5f3e2379414c8b728"
+            ],
+            "missingSources": [
+              "Authentic current arts. 16 and 16/8 and related provisions; complete art. 3/1 earlier-start permit derogation and appeal rules, latest enforcement amendments, exact case facts."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Reviewed archived provisions support scoped findings; unresolved material sources and temporal verification remain.",
+            "reviewedScope": "GIPOD decree art. 16 §§1–2 and implementing decree art. 5 repeated-breach administrative sanction",
+            "evidenceRefs": [
+              "p-06f83c8ee913496b1538646d",
+              "p-a2b0b16fbbbc1179e8356b10",
+              "p-f7ea911ef6c876803c389bd2",
+              "p-9ecd975e8673189c934d48e0",
+              "p-87db4bb5f3e2379414c8b728"
+            ],
+            "missingSources": [
+              "Authentic current arts. 16 and 16/8 and related provisions; complete art. 3/1 earlier-start permit derogation and appeal rules, latest enforcement amendments, exact case facts."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Archived wording identified; authentic complete amendment and commencement chain as of 21 December remains unverified.",
+            "reviewedScope": "GIPOD decree art. 16 §§1–2 and implementing decree art. 5 repeated-breach administrative sanction",
+            "evidenceRefs": [
+              "p-06f83c8ee913496b1538646d",
+              "p-a2b0b16fbbbc1179e8356b10",
+              "p-f7ea911ef6c876803c389bd2",
+              "p-9ecd975e8673189c934d48e0",
+              "p-87db4bb5f3e2379414c8b728"
+            ],
+            "missingSources": [
+              "Authentic current arts. 16 and 16/8 and related provisions; complete art. 3/1 earlier-start permit derogation and appeal rules, latest enforcement amendments, exact case facts."
+            ]
+          },
+          "applicability": {
+            "value": "UNKNOWN",
+            "rationale": "The archived rule's scope is identified, but current actor/activity applicability cannot be certified without remaining evidence.",
+            "reviewedScope": "GIPOD decree art. 16 §§1–2 and implementing decree art. 5 repeated-breach administrative sanction",
+            "evidenceRefs": [
+              "p-06f83c8ee913496b1538646d",
+              "p-a2b0b16fbbbc1179e8356b10",
+              "p-f7ea911ef6c876803c389bd2",
+              "p-9ecd975e8673189c934d48e0",
+              "p-87db4bb5f3e2379414c8b728"
+            ],
+            "missingSources": [
+              "Authentic current arts. 16 and 16/8 and related provisions; complete art. 3/1 earlier-start permit derogation and appeal rules, latest enforcement amendments, exact case facts."
+            ]
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Distinct legal duties or regulatory regimes are combined.",
+            "reviewedScope": "GIPOD decree art. 16 §§1–2 and implementing decree art. 5 repeated-breach administrative sanction",
+            "evidenceRefs": [
+              "p-06f83c8ee913496b1538646d",
+              "p-a2b0b16fbbbc1179e8356b10",
+              "p-f7ea911ef6c876803c389bd2",
+              "p-9ecd975e8673189c934d48e0",
+              "p-87db4bb5f3e2379414c8b728"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No exhaustive semantic corpus comparison; no duplicate asserted.",
+            "reviewedScope": "GIPOD decree art. 16 §§1–2 and implementing decree art. 5 repeated-breach administrative sanction",
+            "evidenceRefs": [
+              "p-06f83c8ee913496b1538646d",
+              "p-a2b0b16fbbbc1179e8356b10",
+              "p-f7ea911ef6c876803c389bd2",
+              "p-9ecd975e8673189c934d48e0",
+              "p-87db4bb5f3e2379414c8b728"
+            ],
+            "missingSources": [
+              "Corpus-wide semantic duplicate verification not completed."
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Recorded defects or unresolved legal context preclude complete operational logic.",
+            "reviewedScope": "GIPOD decree art. 16 §§1–2 and implementing decree art. 5 repeated-breach administrative sanction",
+            "evidenceRefs": [
+              "p-06f83c8ee913496b1538646d",
+              "p-a2b0b16fbbbc1179e8356b10",
+              "p-f7ea911ef6c876803c389bd2",
+              "p-9ecd975e8673189c934d48e0",
+              "p-87db4bb5f3e2379414c8b728"
+            ],
+            "missingSources": [
+              "Authentic current arts. 16 and 16/8 and related provisions; complete art. 3/1 earlier-start permit derogation and appeal rules, latest enforcement amendments, exact case facts."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "DIRECT",
+            "rationale": "Relevant to contractors subject to GIPOD obligations; useful for recording notifications and deadlines, not automatic fine calculation.",
+            "reviewedScope": "GIPOD decree art. 16 §§1–2 and implementing decree art. 5 repeated-breach administrative sanction",
+            "evidenceRefs": [
+              "p-06f83c8ee913496b1538646d",
+              "p-a2b0b16fbbbc1179e8356b10",
+              "p-f7ea911ef6c876803c389bd2",
+              "p-9ecd975e8673189c934d48e0",
+              "p-87db4bb5f3e2379414c8b728"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "UNKNOWN",
+            "rationale": "The candidate sector's applicability has not been independently established.",
+            "reviewedScope": "GIPOD decree art. 16 §§1–2 and implementing decree art. 5 repeated-breach administrative sanction",
+            "evidenceRefs": [
+              "p-06f83c8ee913496b1538646d",
+              "p-a2b0b16fbbbc1179e8356b10",
+              "p-f7ea911ef6c876803c389bd2",
+              "p-9ecd975e8673189c934d48e0",
+              "p-87db4bb5f3e2379414c8b728"
+            ],
+            "missingSources": [
+              "Sector-specific activity and actor mapping: cleaning"
+            ]
+          },
+          "maintenance": {
+            "value": "UNKNOWN",
+            "rationale": "The candidate sector's applicability has not been independently established.",
+            "reviewedScope": "GIPOD decree art. 16 §§1–2 and implementing decree art. 5 repeated-breach administrative sanction",
+            "evidenceRefs": [
+              "p-06f83c8ee913496b1538646d",
+              "p-a2b0b16fbbbc1179e8356b10",
+              "p-f7ea911ef6c876803c389bd2",
+              "p-9ecd975e8673189c934d48e0",
+              "p-87db4bb5f3e2379414c8b728"
+            ],
+            "missingSources": [
+              "Sector-specific activity and actor mapping: maintenance"
+            ]
+          },
+          "logistics": {
+            "value": "UNKNOWN",
+            "rationale": "The candidate sector's applicability has not been independently established.",
+            "reviewedScope": "GIPOD decree art. 16 §§1–2 and implementing decree art. 5 repeated-breach administrative sanction",
+            "evidenceRefs": [
+              "p-06f83c8ee913496b1538646d",
+              "p-a2b0b16fbbbc1179e8356b10",
+              "p-f7ea911ef6c876803c389bd2",
+              "p-9ecd975e8673189c934d48e0",
+              "p-87db4bb5f3e2379414c8b728"
+            ],
+            "missingSources": [
+              "Sector-specific activity and actor mapping: logistics"
+            ]
+          },
+          "employment-agencies": {
+            "value": "UNKNOWN",
+            "rationale": "The candidate sector's applicability has not been independently established.",
+            "reviewedScope": "GIPOD decree art. 16 §§1–2 and implementing decree art. 5 repeated-breach administrative sanction",
+            "evidenceRefs": [
+              "p-06f83c8ee913496b1538646d",
+              "p-a2b0b16fbbbc1179e8356b10",
+              "p-f7ea911ef6c876803c389bd2",
+              "p-9ecd975e8673189c934d48e0",
+              "p-87db4bb5f3e2379414c8b728"
+            ],
+            "missingSources": [
+              "Sector-specific activity and actor mapping: employment-agencies"
+            ]
+          },
+          "manufacturing": {
+            "value": "UNKNOWN",
+            "rationale": "The candidate sector's applicability has not been independently established.",
+            "reviewedScope": "GIPOD decree art. 16 §§1–2 and implementing decree art. 5 repeated-breach administrative sanction",
+            "evidenceRefs": [
+              "p-06f83c8ee913496b1538646d",
+              "p-a2b0b16fbbbc1179e8356b10",
+              "p-f7ea911ef6c876803c389bd2",
+              "p-9ecd975e8673189c934d48e0",
+              "p-87db4bb5f3e2379414c8b728"
+            ],
+            "missingSources": [
+              "Sector-specific activity and actor mapping: manufacturing"
+            ]
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_CONDITION"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "MISSING_CONTEXT"
+          },
+          {
+            "findingId": "f3",
+            "subcode": "NON_ATOMIC"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-acc31cd1-b002-48c8-a606-c44544434ae8",
+        "propositionDigest": "0f2a838855251e83dbcc4758bc9eff4a827afe8571636555dd0c6b2226c8bac2",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-gipod-decree-2014": "fd37a1c0dd5abfe0fb65a182bde22304a4c313821e1c831d25aa31e7bcfc47cf",
+          "flemish-gipod-government-decree-2016": "4c24587d0440ca9241f7a795b4b2057ebaf77973b08327ddeb0adb071c2b3c49",
+          "flemish-environmental-enforcement-government-decree-2025-05-23": "243711fd0d4249eca37cbc0b92cd8afdc6ceb13cf16da4cbf45776c67178a87b",
+          "flemish-dabm-decree-1995": "a2208b6263bf1be44a2d42d64e6ab494da806be93749e5c7f7855600190428eb",
+          "flemish-enforcement-framework-decree-2023": "75117e5f78e18cd79c1e0546c0ca3778b58eb4a9fffffed7dda73dff95a3cf8e",
+          "flemish-enforcement-framework-decree-2023-codex": "014894f16f31b55916b7d62a13583b363dc24d380a63a81a6bda8f42f9d103b9"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-21",
+        "reviewerSession": "chatgpt-lr7c-20261220-1725-7e4c",
+        "resultReference": "docs/legal-knowledge/review/results/lp-cb05997ce2e2e250a5223d24-INITIAL_REVIEW-chatgpt-lr7c-20261220-1725-7e4c.json",
+        "resultSha256": "b997e9e786edea20a2f58f276e259857b03616da0ed2d1492a060886b46980d1",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "Annex 4 art. 1 §§1–3 supports rates by area/length/item, area columns including landscape-valued agricultural areas, gross exterior floor area over storeys, exclusions, annual indexation, upward rounding and detailed calculation. It expressly excludes parts actually restored through building/adaptation work; that distinct exclusion is absent from formal exceptions. Art. 48 §3 allows adjustment only when necessary to prevent manifest disproportion with concrete public damage; 'can be lowered or raised' without this condition is overbroad. Art. 48 §§1–2 make factual restoration primary and financial equivalent only insofar as factual restoration is unavailable under the legal criteria. The table is [image] and not readable; the archive uses a December 2026 denominator and 1 January 2026 indexation start; no corrected formula or rates inferred. Art. 15 provides a mechanism for environmental valuation rules, not proof no later annex exists. Preserve this distinction.",
+            "reviewedScope": "Omgevingshandhavingsbesluit art. 15 and annex 4 public spatial-planning damage financial equivalent",
+            "evidenceRefs": [
+              "p-9d6bac7e968f55fcce40a0da",
+              "p-beae06e0b2c8840d32a6603b",
+              "p-023c9b13a0e46aac34dd58ef",
+              "p-a075ca19f779188ef35bd7cd",
+              "p-7432cb134f24354c686c4277"
+            ],
+            "missingSources": [
+              "Authentic Gazette annex 4 table/image, all applicable versions/amendments and indexation formula verification; current environmental valuation annex status; complete applicable art. 48 and actual authority valuation."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Direct statutory context examined; remaining material context: Authentic Gazette annex 4 table/image, all applicable versions/amendments and indexation formula verification; current environmental valuation annex status; complete applicable art. 48 and actual authority valuation.",
+            "reviewedScope": "Omgevingshandhavingsbesluit art. 15 and annex 4 public spatial-planning damage financial equivalent",
+            "evidenceRefs": [
+              "p-9d6bac7e968f55fcce40a0da",
+              "p-beae06e0b2c8840d32a6603b",
+              "p-023c9b13a0e46aac34dd58ef",
+              "p-a075ca19f779188ef35bd7cd",
+              "p-7432cb134f24354c686c4277"
+            ],
+            "missingSources": [
+              "Authentic Gazette annex 4 table/image, all applicable versions/amendments and indexation formula verification; current environmental valuation annex status; complete applicable art. 48 and actual authority valuation."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Reviewed archived provisions support scoped findings; unresolved material sources and temporal verification remain.",
+            "reviewedScope": "Omgevingshandhavingsbesluit art. 15 and annex 4 public spatial-planning damage financial equivalent",
+            "evidenceRefs": [
+              "p-9d6bac7e968f55fcce40a0da",
+              "p-beae06e0b2c8840d32a6603b",
+              "p-023c9b13a0e46aac34dd58ef",
+              "p-a075ca19f779188ef35bd7cd",
+              "p-7432cb134f24354c686c4277"
+            ],
+            "missingSources": [
+              "Authentic Gazette annex 4 table/image, all applicable versions/amendments and indexation formula verification; current environmental valuation annex status; complete applicable art. 48 and actual authority valuation."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Archived wording identified; authentic complete amendment and commencement chain as of 21 December remains unverified.",
+            "reviewedScope": "Omgevingshandhavingsbesluit art. 15 and annex 4 public spatial-planning damage financial equivalent",
+            "evidenceRefs": [
+              "p-9d6bac7e968f55fcce40a0da",
+              "p-beae06e0b2c8840d32a6603b",
+              "p-023c9b13a0e46aac34dd58ef",
+              "p-a075ca19f779188ef35bd7cd",
+              "p-7432cb134f24354c686c4277"
+            ],
+            "missingSources": [
+              "Authentic Gazette annex 4 table/image, all applicable versions/amendments and indexation formula verification; current environmental valuation annex status; complete applicable art. 48 and actual authority valuation."
+            ]
+          },
+          "applicability": {
+            "value": "UNKNOWN",
+            "rationale": "The archived rule's scope is identified, but current actor/activity applicability cannot be certified without remaining evidence.",
+            "reviewedScope": "Omgevingshandhavingsbesluit art. 15 and annex 4 public spatial-planning damage financial equivalent",
+            "evidenceRefs": [
+              "p-9d6bac7e968f55fcce40a0da",
+              "p-beae06e0b2c8840d32a6603b",
+              "p-023c9b13a0e46aac34dd58ef",
+              "p-a075ca19f779188ef35bd7cd",
+              "p-7432cb134f24354c686c4277"
+            ],
+            "missingSources": [
+              "Authentic Gazette annex 4 table/image, all applicable versions/amendments and indexation formula verification; current environmental valuation annex status; complete applicable art. 48 and actual authority valuation."
+            ]
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Distinct legal duties or regulatory regimes are combined.",
+            "reviewedScope": "Omgevingshandhavingsbesluit art. 15 and annex 4 public spatial-planning damage financial equivalent",
+            "evidenceRefs": [
+              "p-9d6bac7e968f55fcce40a0da",
+              "p-beae06e0b2c8840d32a6603b",
+              "p-023c9b13a0e46aac34dd58ef",
+              "p-a075ca19f779188ef35bd7cd",
+              "p-7432cb134f24354c686c4277"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No exhaustive semantic corpus comparison; no duplicate asserted.",
+            "reviewedScope": "Omgevingshandhavingsbesluit art. 15 and annex 4 public spatial-planning damage financial equivalent",
+            "evidenceRefs": [
+              "p-9d6bac7e968f55fcce40a0da",
+              "p-beae06e0b2c8840d32a6603b",
+              "p-023c9b13a0e46aac34dd58ef",
+              "p-a075ca19f779188ef35bd7cd",
+              "p-7432cb134f24354c686c4277"
+            ],
+            "missingSources": [
+              "Corpus-wide semantic duplicate verification not completed."
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Recorded defects or unresolved legal context preclude complete operational logic.",
+            "reviewedScope": "Omgevingshandhavingsbesluit art. 15 and annex 4 public spatial-planning damage financial equivalent",
+            "evidenceRefs": [
+              "p-9d6bac7e968f55fcce40a0da",
+              "p-beae06e0b2c8840d32a6603b",
+              "p-023c9b13a0e46aac34dd58ef",
+              "p-a075ca19f779188ef35bd7cd",
+              "p-7432cb134f24354c686c4277"
+            ],
+            "missingSources": [
+              "Authentic Gazette annex 4 table/image, all applicable versions/amendments and indexation formula verification; current environmental valuation annex status; complete applicable art. 48 and actual authority valuation."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONDITIONAL",
+            "rationale": "Relevant only to a company facing this restoration route; Flie should record authority documents and not calculate valuation from incomplete table.",
+            "reviewedScope": "Omgevingshandhavingsbesluit art. 15 and annex 4 public spatial-planning damage financial equivalent",
+            "evidenceRefs": [
+              "p-9d6bac7e968f55fcce40a0da",
+              "p-beae06e0b2c8840d32a6603b",
+              "p-023c9b13a0e46aac34dd58ef",
+              "p-a075ca19f779188ef35bd7cd",
+              "p-7432cb134f24354c686c4277"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "UNKNOWN",
+            "rationale": "The candidate sector's applicability has not been independently established.",
+            "reviewedScope": "Omgevingshandhavingsbesluit art. 15 and annex 4 public spatial-planning damage financial equivalent",
+            "evidenceRefs": [
+              "p-9d6bac7e968f55fcce40a0da",
+              "p-beae06e0b2c8840d32a6603b",
+              "p-023c9b13a0e46aac34dd58ef",
+              "p-a075ca19f779188ef35bd7cd",
+              "p-7432cb134f24354c686c4277"
+            ],
+            "missingSources": [
+              "Sector-specific activity and actor mapping: cleaning"
+            ]
+          },
+          "maintenance": {
+            "value": "UNKNOWN",
+            "rationale": "The candidate sector's applicability has not been independently established.",
+            "reviewedScope": "Omgevingshandhavingsbesluit art. 15 and annex 4 public spatial-planning damage financial equivalent",
+            "evidenceRefs": [
+              "p-9d6bac7e968f55fcce40a0da",
+              "p-beae06e0b2c8840d32a6603b",
+              "p-023c9b13a0e46aac34dd58ef",
+              "p-a075ca19f779188ef35bd7cd",
+              "p-7432cb134f24354c686c4277"
+            ],
+            "missingSources": [
+              "Sector-specific activity and actor mapping: maintenance"
+            ]
+          },
+          "logistics": {
+            "value": "UNKNOWN",
+            "rationale": "The candidate sector's applicability has not been independently established.",
+            "reviewedScope": "Omgevingshandhavingsbesluit art. 15 and annex 4 public spatial-planning damage financial equivalent",
+            "evidenceRefs": [
+              "p-9d6bac7e968f55fcce40a0da",
+              "p-beae06e0b2c8840d32a6603b",
+              "p-023c9b13a0e46aac34dd58ef",
+              "p-a075ca19f779188ef35bd7cd",
+              "p-7432cb134f24354c686c4277"
+            ],
+            "missingSources": [
+              "Sector-specific activity and actor mapping: logistics"
+            ]
+          },
+          "employment-agencies": {
+            "value": "UNKNOWN",
+            "rationale": "The candidate sector's applicability has not been independently established.",
+            "reviewedScope": "Omgevingshandhavingsbesluit art. 15 and annex 4 public spatial-planning damage financial equivalent",
+            "evidenceRefs": [
+              "p-9d6bac7e968f55fcce40a0da",
+              "p-beae06e0b2c8840d32a6603b",
+              "p-023c9b13a0e46aac34dd58ef",
+              "p-a075ca19f779188ef35bd7cd",
+              "p-7432cb134f24354c686c4277"
+            ],
+            "missingSources": [
+              "Sector-specific activity and actor mapping: employment-agencies"
+            ]
+          },
+          "manufacturing": {
+            "value": "UNKNOWN",
+            "rationale": "The candidate sector's applicability has not been independently established.",
+            "reviewedScope": "Omgevingshandhavingsbesluit art. 15 and annex 4 public spatial-planning damage financial equivalent",
+            "evidenceRefs": [
+              "p-9d6bac7e968f55fcce40a0da",
+              "p-beae06e0b2c8840d32a6603b",
+              "p-023c9b13a0e46aac34dd58ef",
+              "p-a075ca19f779188ef35bd7cd",
+              "p-7432cb134f24354c686c4277"
+            ],
+            "missingSources": [
+              "Sector-specific activity and actor mapping: manufacturing"
+            ]
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_CONDITION"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "MISSING_EXCEPTION"
+          },
+          {
+            "findingId": "f3",
+            "subcode": "INSUFFICIENT_EVIDENCE"
+          },
+          {
+            "findingId": "f4",
+            "subcode": "NON_ATOMIC"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-b35272e3-2f28-42e6-9992-e1d41796d4b3",
+        "propositionDigest": "edf9c67ea18786702ea1045f7ef44d4f7b94ecd63c62c797f9a159fab8e87679",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-gipod-decree-2014": "fd37a1c0dd5abfe0fb65a182bde22304a4c313821e1c831d25aa31e7bcfc47cf",
+          "flemish-gipod-government-decree-2016": "4c24587d0440ca9241f7a795b4b2057ebaf77973b08327ddeb0adb071c2b3c49",
+          "flemish-environmental-enforcement-government-decree-2025-05-23": "243711fd0d4249eca37cbc0b92cd8afdc6ceb13cf16da4cbf45776c67178a87b",
+          "flemish-dabm-decree-1995": "a2208b6263bf1be44a2d42d64e6ab494da806be93749e5c7f7855600190428eb",
+          "flemish-enforcement-framework-decree-2023": "75117e5f78e18cd79c1e0546c0ca3778b58eb4a9fffffed7dda73dff95a3cf8e",
+          "flemish-enforcement-framework-decree-2023-codex": "014894f16f31b55916b7d62a13583b363dc24d380a63a81a6bda8f42f9d103b9"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-21",
+        "reviewerSession": "chatgpt-lr7c-20261220-1725-7e4c",
+        "resultReference": "docs/legal-knowledge/review/results/lp-cb05997ce2e2e250a5223d24-INITIAL_REVIEW-chatgpt-lr7c-20261220-1725-7e4c.json",
+        "resultSha256": "b997e9e786edea20a2f58f276e259857b03616da0ed2d1492a060886b46980d1",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "Art. 5 locates the list in annex 1. DABM art. 16.6.6 §1 sets cumulative limitations: no emissions AS REFERRED TO in art. 16.6.2 and no abandoning/managing/shipping waste AS REFERRED TO in art. 16.6.3, no health damage/death, no specified permit/recognition or report-duty violation. The formal condition removes the two statutory cross-reference qualifiers, treating all emissions and waste handling as excluded without qualification. §2 states EUR 50–400,000; no fine tariff in the annex row. Art. 25 supports 1 April 2026 general commencement and exception for art. 18; cited annex 12 version is dated 3 November 2026. Other annex lists and offences not fully examined.",
+            "reviewedScope": "Flemish environmental administrative infringement list art. 5 and DABM art. 16.6.6",
+            "evidenceRefs": [
+              "p-03288790f59fac47d915894f",
+              "p-e928c9f19b3a897496966bce",
+              "p-77dfa1b9752c21bcd7357a64",
+              "p-ebe74952adfbc4561d38629c",
+              "p-7a3b7d9c4ceabaf187d71e15"
+            ],
+            "missingSources": [
+              "Authentic current annex and DABM versions, arts. 16.6.2–3 full text and enforcement framework sanction determination/procedure."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Direct statutory context examined; remaining material context: Authentic current annex and DABM versions, arts. 16.6.2–3 full text and enforcement framework sanction determination/procedure.",
+            "reviewedScope": "Flemish environmental administrative infringement list art. 5 and DABM art. 16.6.6",
+            "evidenceRefs": [
+              "p-03288790f59fac47d915894f",
+              "p-e928c9f19b3a897496966bce",
+              "p-77dfa1b9752c21bcd7357a64",
+              "p-ebe74952adfbc4561d38629c",
+              "p-7a3b7d9c4ceabaf187d71e15"
+            ],
+            "missingSources": [
+              "Authentic current annex and DABM versions, arts. 16.6.2–3 full text and enforcement framework sanction determination/procedure."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Reviewed archived provisions support scoped findings; unresolved material sources and temporal verification remain.",
+            "reviewedScope": "Flemish environmental administrative infringement list art. 5 and DABM art. 16.6.6",
+            "evidenceRefs": [
+              "p-03288790f59fac47d915894f",
+              "p-e928c9f19b3a897496966bce",
+              "p-77dfa1b9752c21bcd7357a64",
+              "p-ebe74952adfbc4561d38629c",
+              "p-7a3b7d9c4ceabaf187d71e15"
+            ],
+            "missingSources": [
+              "Authentic current annex and DABM versions, arts. 16.6.2–3 full text and enforcement framework sanction determination/procedure."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Archived wording identified; authentic complete amendment and commencement chain as of 21 December remains unverified.",
+            "reviewedScope": "Flemish environmental administrative infringement list art. 5 and DABM art. 16.6.6",
+            "evidenceRefs": [
+              "p-03288790f59fac47d915894f",
+              "p-e928c9f19b3a897496966bce",
+              "p-77dfa1b9752c21bcd7357a64",
+              "p-ebe74952adfbc4561d38629c",
+              "p-7a3b7d9c4ceabaf187d71e15"
+            ],
+            "missingSources": [
+              "Authentic current annex and DABM versions, arts. 16.6.2–3 full text and enforcement framework sanction determination/procedure."
+            ]
+          },
+          "applicability": {
+            "value": "UNKNOWN",
+            "rationale": "The archived rule's scope is identified, but current actor/activity applicability cannot be certified without remaining evidence.",
+            "reviewedScope": "Flemish environmental administrative infringement list art. 5 and DABM art. 16.6.6",
+            "evidenceRefs": [
+              "p-03288790f59fac47d915894f",
+              "p-e928c9f19b3a897496966bce",
+              "p-77dfa1b9752c21bcd7357a64",
+              "p-ebe74952adfbc4561d38629c",
+              "p-7a3b7d9c4ceabaf187d71e15"
+            ],
+            "missingSources": [
+              "Authentic current annex and DABM versions, arts. 16.6.2–3 full text and enforcement framework sanction determination/procedure."
+            ]
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Distinct legal duties or regulatory regimes are combined.",
+            "reviewedScope": "Flemish environmental administrative infringement list art. 5 and DABM art. 16.6.6",
+            "evidenceRefs": [
+              "p-03288790f59fac47d915894f",
+              "p-e928c9f19b3a897496966bce",
+              "p-77dfa1b9752c21bcd7357a64",
+              "p-ebe74952adfbc4561d38629c",
+              "p-7a3b7d9c4ceabaf187d71e15"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No exhaustive semantic corpus comparison; no duplicate asserted.",
+            "reviewedScope": "Flemish environmental administrative infringement list art. 5 and DABM art. 16.6.6",
+            "evidenceRefs": [
+              "p-03288790f59fac47d915894f",
+              "p-e928c9f19b3a897496966bce",
+              "p-77dfa1b9752c21bcd7357a64",
+              "p-ebe74952adfbc4561d38629c",
+              "p-7a3b7d9c4ceabaf187d71e15"
+            ],
+            "missingSources": [
+              "Corpus-wide semantic duplicate verification not completed."
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Recorded defects or unresolved legal context preclude complete operational logic.",
+            "reviewedScope": "Flemish environmental administrative infringement list art. 5 and DABM art. 16.6.6",
+            "evidenceRefs": [
+              "p-03288790f59fac47d915894f",
+              "p-e928c9f19b3a897496966bce",
+              "p-77dfa1b9752c21bcd7357a64",
+              "p-ebe74952adfbc4561d38629c",
+              "p-7a3b7d9c4ceabaf187d71e15"
+            ],
+            "missingSources": [
+              "Authentic current annex and DABM versions, arts. 16.6.2–3 full text and enforcement framework sanction determination/procedure."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONDITIONAL",
+            "rationale": "Relevant to firms with regulated environmental activity as sanction context, not a per-breach tariff or compliance determination.",
+            "reviewedScope": "Flemish environmental administrative infringement list art. 5 and DABM art. 16.6.6",
+            "evidenceRefs": [
+              "p-03288790f59fac47d915894f",
+              "p-e928c9f19b3a897496966bce",
+              "p-77dfa1b9752c21bcd7357a64",
+              "p-ebe74952adfbc4561d38629c",
+              "p-7a3b7d9c4ceabaf187d71e15"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "UNKNOWN",
+            "rationale": "The candidate sector's applicability has not been independently established.",
+            "reviewedScope": "Flemish environmental administrative infringement list art. 5 and DABM art. 16.6.6",
+            "evidenceRefs": [
+              "p-03288790f59fac47d915894f",
+              "p-e928c9f19b3a897496966bce",
+              "p-77dfa1b9752c21bcd7357a64",
+              "p-ebe74952adfbc4561d38629c",
+              "p-7a3b7d9c4ceabaf187d71e15"
+            ],
+            "missingSources": [
+              "Sector-specific activity and actor mapping: cleaning"
+            ]
+          },
+          "maintenance": {
+            "value": "UNKNOWN",
+            "rationale": "The candidate sector's applicability has not been independently established.",
+            "reviewedScope": "Flemish environmental administrative infringement list art. 5 and DABM art. 16.6.6",
+            "evidenceRefs": [
+              "p-03288790f59fac47d915894f",
+              "p-e928c9f19b3a897496966bce",
+              "p-77dfa1b9752c21bcd7357a64",
+              "p-ebe74952adfbc4561d38629c",
+              "p-7a3b7d9c4ceabaf187d71e15"
+            ],
+            "missingSources": [
+              "Sector-specific activity and actor mapping: maintenance"
+            ]
+          },
+          "logistics": {
+            "value": "UNKNOWN",
+            "rationale": "The candidate sector's applicability has not been independently established.",
+            "reviewedScope": "Flemish environmental administrative infringement list art. 5 and DABM art. 16.6.6",
+            "evidenceRefs": [
+              "p-03288790f59fac47d915894f",
+              "p-e928c9f19b3a897496966bce",
+              "p-77dfa1b9752c21bcd7357a64",
+              "p-ebe74952adfbc4561d38629c",
+              "p-7a3b7d9c4ceabaf187d71e15"
+            ],
+            "missingSources": [
+              "Sector-specific activity and actor mapping: logistics"
+            ]
+          },
+          "employment-agencies": {
+            "value": "UNKNOWN",
+            "rationale": "The candidate sector's applicability has not been independently established.",
+            "reviewedScope": "Flemish environmental administrative infringement list art. 5 and DABM art. 16.6.6",
+            "evidenceRefs": [
+              "p-03288790f59fac47d915894f",
+              "p-e928c9f19b3a897496966bce",
+              "p-77dfa1b9752c21bcd7357a64",
+              "p-ebe74952adfbc4561d38629c",
+              "p-7a3b7d9c4ceabaf187d71e15"
+            ],
+            "missingSources": [
+              "Sector-specific activity and actor mapping: employment-agencies"
+            ]
+          },
+          "manufacturing": {
+            "value": "UNKNOWN",
+            "rationale": "The candidate sector's applicability has not been independently established.",
+            "reviewedScope": "Flemish environmental administrative infringement list art. 5 and DABM art. 16.6.6",
+            "evidenceRefs": [
+              "p-03288790f59fac47d915894f",
+              "p-e928c9f19b3a897496966bce",
+              "p-77dfa1b9752c21bcd7357a64",
+              "p-ebe74952adfbc4561d38629c",
+              "p-7a3b7d9c4ceabaf187d71e15"
+            ],
+            "missingSources": [
+              "Sector-specific activity and actor mapping: manufacturing"
+            ]
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "INCORRECT_SCOPE"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "NON_ATOMIC"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-b7de45d7-d612-4009-83f2-b0aff18de0cd",
+        "propositionDigest": "1a882c489f7c6d8ee144e9307a33e0b56430fc21ab2146513d349f7bb016c66c",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-gipod-decree-2014": "fd37a1c0dd5abfe0fb65a182bde22304a4c313821e1c831d25aa31e7bcfc47cf",
+          "flemish-gipod-government-decree-2016": "4c24587d0440ca9241f7a795b4b2057ebaf77973b08327ddeb0adb071c2b3c49",
+          "flemish-environmental-enforcement-government-decree-2025-05-23": "243711fd0d4249eca37cbc0b92cd8afdc6ceb13cf16da4cbf45776c67178a87b",
+          "flemish-dabm-decree-1995": "a2208b6263bf1be44a2d42d64e6ab494da806be93749e5c7f7855600190428eb",
+          "flemish-enforcement-framework-decree-2023": "75117e5f78e18cd79c1e0546c0ca3778b58eb4a9fffffed7dda73dff95a3cf8e",
+          "flemish-enforcement-framework-decree-2023-codex": "014894f16f31b55916b7d62a13583b363dc24d380a63a81a6bda8f42f9d103b9"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-21",
+        "reviewerSession": "chatgpt-lr7c-20261220-1725-7e4c",
+        "resultReference": "docs/legal-knowledge/review/results/lp-cb05997ce2e2e250a5223d24-INITIAL_REVIEW-chatgpt-lr7c-20261220-1725-7e4c.json",
+        "resultSha256": "b997e9e786edea20a2f58f276e259857b03616da0ed2d1492a060886b46980d1",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "The annex version dated 3 November 2026 supports all four cited listed breaches. 6.5.4.1 distinguishes placement under expert supervision from actual installer identity; the actor equates installer with recognised technician or environmental expert, although supervised installation need not establish that identity. The certificate requires recognition number/name; green plate within one month after compliant installation must be legible and indelible with recognition number, installation date and next control date for underground tanks. 6.5.4.4 requires owner ensures operator(s) possess a copy, not a universal operator issue duty. The formal rule omits compliant-installation trigger and mandatory certificate/plate fields. Chapter 6.5 scope and underlying version were not directly re-verified in this package; do not infer listed excerpt proves current substantive VLAREM duty.",
+            "reviewedScope": "Environmental enforcement annex 1 art. 12 listing of private heating-oil installation infringements under VLAREM II 6.5.4.1–4",
+            "evidenceRefs": [
+              "p-3ccc12d753f14c7c432aef10",
+              "p-ebe74952adfbc4561d38629c"
+            ],
+            "missingSources": [
+              "Authentic current annex version and underlying VLAREM II chapter 6.5 scope/arts. 6.5.4.1–4; VLAREL recognition rules and installation facts."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Direct statutory context examined; remaining material context: Authentic current annex version and underlying VLAREM II chapter 6.5 scope/arts. 6.5.4.1–4; VLAREL recognition rules and installation facts.",
+            "reviewedScope": "Environmental enforcement annex 1 art. 12 listing of private heating-oil installation infringements under VLAREM II 6.5.4.1–4",
+            "evidenceRefs": [
+              "p-3ccc12d753f14c7c432aef10",
+              "p-ebe74952adfbc4561d38629c"
+            ],
+            "missingSources": [
+              "Authentic current annex version and underlying VLAREM II chapter 6.5 scope/arts. 6.5.4.1–4; VLAREL recognition rules and installation facts."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Reviewed archived provisions support scoped findings; unresolved material sources and temporal verification remain.",
+            "reviewedScope": "Environmental enforcement annex 1 art. 12 listing of private heating-oil installation infringements under VLAREM II 6.5.4.1–4",
+            "evidenceRefs": [
+              "p-3ccc12d753f14c7c432aef10",
+              "p-ebe74952adfbc4561d38629c"
+            ],
+            "missingSources": [
+              "Authentic current annex version and underlying VLAREM II chapter 6.5 scope/arts. 6.5.4.1–4; VLAREL recognition rules and installation facts."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Archived wording identified; authentic complete amendment and commencement chain as of 21 December remains unverified.",
+            "reviewedScope": "Environmental enforcement annex 1 art. 12 listing of private heating-oil installation infringements under VLAREM II 6.5.4.1–4",
+            "evidenceRefs": [
+              "p-3ccc12d753f14c7c432aef10",
+              "p-ebe74952adfbc4561d38629c"
+            ],
+            "missingSources": [
+              "Authentic current annex version and underlying VLAREM II chapter 6.5 scope/arts. 6.5.4.1–4; VLAREL recognition rules and installation facts."
+            ]
+          },
+          "applicability": {
+            "value": "UNKNOWN",
+            "rationale": "The archived rule's scope is identified, but current actor/activity applicability cannot be certified without remaining evidence.",
+            "reviewedScope": "Environmental enforcement annex 1 art. 12 listing of private heating-oil installation infringements under VLAREM II 6.5.4.1–4",
+            "evidenceRefs": [
+              "p-3ccc12d753f14c7c432aef10",
+              "p-ebe74952adfbc4561d38629c"
+            ],
+            "missingSources": [
+              "Authentic current annex version and underlying VLAREM II chapter 6.5 scope/arts. 6.5.4.1–4; VLAREL recognition rules and installation facts."
+            ]
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Distinct legal duties or regulatory regimes are combined.",
+            "reviewedScope": "Environmental enforcement annex 1 art. 12 listing of private heating-oil installation infringements under VLAREM II 6.5.4.1–4",
+            "evidenceRefs": [
+              "p-3ccc12d753f14c7c432aef10",
+              "p-ebe74952adfbc4561d38629c"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No exhaustive semantic corpus comparison; no duplicate asserted.",
+            "reviewedScope": "Environmental enforcement annex 1 art. 12 listing of private heating-oil installation infringements under VLAREM II 6.5.4.1–4",
+            "evidenceRefs": [
+              "p-3ccc12d753f14c7c432aef10",
+              "p-ebe74952adfbc4561d38629c"
+            ],
+            "missingSources": [
+              "Corpus-wide semantic duplicate verification not completed."
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Recorded defects or unresolved legal context preclude complete operational logic.",
+            "reviewedScope": "Environmental enforcement annex 1 art. 12 listing of private heating-oil installation infringements under VLAREM II 6.5.4.1–4",
+            "evidenceRefs": [
+              "p-3ccc12d753f14c7c432aef10",
+              "p-ebe74952adfbc4561d38629c"
+            ],
+            "missingSources": [
+              "Authentic current annex version and underlying VLAREM II chapter 6.5 scope/arts. 6.5.4.1–4; VLAREL recognition rules and installation facts."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "DIRECT",
+            "rationale": "Useful for heating installers and owners/operators of qualifying private heating-oil installations; record supervision and certificate/plate evidence.",
+            "reviewedScope": "Environmental enforcement annex 1 art. 12 listing of private heating-oil installation infringements under VLAREM II 6.5.4.1–4",
+            "evidenceRefs": [
+              "p-3ccc12d753f14c7c432aef10",
+              "p-ebe74952adfbc4561d38629c"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "UNKNOWN",
+            "rationale": "The candidate sector's applicability has not been independently established.",
+            "reviewedScope": "Environmental enforcement annex 1 art. 12 listing of private heating-oil installation infringements under VLAREM II 6.5.4.1–4",
+            "evidenceRefs": [
+              "p-3ccc12d753f14c7c432aef10",
+              "p-ebe74952adfbc4561d38629c"
+            ],
+            "missingSources": [
+              "Sector-specific activity and actor mapping: cleaning"
+            ]
+          },
+          "maintenance": {
+            "value": "UNKNOWN",
+            "rationale": "The candidate sector's applicability has not been independently established.",
+            "reviewedScope": "Environmental enforcement annex 1 art. 12 listing of private heating-oil installation infringements under VLAREM II 6.5.4.1–4",
+            "evidenceRefs": [
+              "p-3ccc12d753f14c7c432aef10",
+              "p-ebe74952adfbc4561d38629c"
+            ],
+            "missingSources": [
+              "Sector-specific activity and actor mapping: maintenance"
+            ]
+          },
+          "logistics": {
+            "value": "UNKNOWN",
+            "rationale": "The candidate sector's applicability has not been independently established.",
+            "reviewedScope": "Environmental enforcement annex 1 art. 12 listing of private heating-oil installation infringements under VLAREM II 6.5.4.1–4",
+            "evidenceRefs": [
+              "p-3ccc12d753f14c7c432aef10",
+              "p-ebe74952adfbc4561d38629c"
+            ],
+            "missingSources": [
+              "Sector-specific activity and actor mapping: logistics"
+            ]
+          },
+          "employment-agencies": {
+            "value": "UNKNOWN",
+            "rationale": "The candidate sector's applicability has not been independently established.",
+            "reviewedScope": "Environmental enforcement annex 1 art. 12 listing of private heating-oil installation infringements under VLAREM II 6.5.4.1–4",
+            "evidenceRefs": [
+              "p-3ccc12d753f14c7c432aef10",
+              "p-ebe74952adfbc4561d38629c"
+            ],
+            "missingSources": [
+              "Sector-specific activity and actor mapping: employment-agencies"
+            ]
+          },
+          "manufacturing": {
+            "value": "UNKNOWN",
+            "rationale": "The candidate sector's applicability has not been independently established.",
+            "reviewedScope": "Environmental enforcement annex 1 art. 12 listing of private heating-oil installation infringements under VLAREM II 6.5.4.1–4",
+            "evidenceRefs": [
+              "p-3ccc12d753f14c7c432aef10",
+              "p-ebe74952adfbc4561d38629c"
+            ],
+            "missingSources": [
+              "Sector-specific activity and actor mapping: manufacturing"
+            ]
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "INCORRECT_ACTOR"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "MISSING_CONTEXT"
+          },
+          {
+            "findingId": "f3",
+            "subcode": "NON_ATOMIC"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-c38afa0f-03cd-494e-a4ce-f407756e9d99",
+        "propositionDigest": "f0b08e2cae11f8c6eef6a022a978a7541eba0b40f867685c5b8df384357d0a28",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-gipod-decree-2014": "fd37a1c0dd5abfe0fb65a182bde22304a4c313821e1c831d25aa31e7bcfc47cf",
+          "flemish-gipod-government-decree-2016": "4c24587d0440ca9241f7a795b4b2057ebaf77973b08327ddeb0adb071c2b3c49",
+          "flemish-environmental-enforcement-government-decree-2025-05-23": "243711fd0d4249eca37cbc0b92cd8afdc6ceb13cf16da4cbf45776c67178a87b",
+          "flemish-dabm-decree-1995": "a2208b6263bf1be44a2d42d64e6ab494da806be93749e5c7f7855600190428eb",
+          "flemish-enforcement-framework-decree-2023": "75117e5f78e18cd79c1e0546c0ca3778b58eb4a9fffffed7dda73dff95a3cf8e",
+          "flemish-enforcement-framework-decree-2023-codex": "014894f16f31b55916b7d62a13583b363dc24d380a63a81a6bda8f42f9d103b9"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-21",
+        "reviewerSession": "chatgpt-lr7c-20261220-1725-7e4c",
+        "resultReference": "docs/legal-knowledge/review/results/lp-cb05997ce2e2e250a5223d24-INITIAL_REVIEW-chatgpt-lr7c-20261220-1725-7e4c.json",
+        "resultSha256": "b997e9e786edea20a2f58f276e259857b03616da0ed2d1492a060886b46980d1",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "Art. 12 permits designated non-Flemish-government restoration authorities to settle within their competence; the formal action omits that explicit limit. The ratification categories and >EUR 500,000 unrepaired public damage override match. Art. 62 §1 of the framework decree applies correspondingly: legal effects require both ratification and qualifying enforceable authentic deed, prior consent for execution of the deed, and subsidy/premium approval where applicable; §1 has a Flemish government member exception. The record acknowledges the deed in limitations but formal action implies ratification is the only step. Art. 62 §2 confirms the delegated power for local authorities. The actor is limited to local authority although ratifying categories also cover Flemish authority. The settlement is not a new building permit or blanket regularisation.",
+            "reviewedScope": "Flemish environmental enforcement art. 12 local restoration settlement and ratification",
+            "evidenceRefs": [
+              "p-6f8087d30fe7dc6f055357d0",
+              "p-7a3b7d9c4ceabaf187d71e15",
+              "p-02aec9e7e2ea257c2fdd7422",
+              "p-ebb9373f791752ee191b1ecd",
+              "p-9ce741cc68e0330fbc0e610b",
+              "p-19273ba75e908ab8f13d4061"
+            ],
+            "missingSources": [
+              "Authentic current art. 12, art. 62 and art. 61 referred benefits, current DABM 16.1.3 and VCRO 1.4.9 competence scope and case-specific settlement/deed."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Direct statutory context examined; remaining material context: Authentic current art. 12, art. 62 and art. 61 referred benefits, current DABM 16.1.3 and VCRO 1.4.9 competence scope and case-specific settlement/deed.",
+            "reviewedScope": "Flemish environmental enforcement art. 12 local restoration settlement and ratification",
+            "evidenceRefs": [
+              "p-6f8087d30fe7dc6f055357d0",
+              "p-7a3b7d9c4ceabaf187d71e15",
+              "p-02aec9e7e2ea257c2fdd7422",
+              "p-ebb9373f791752ee191b1ecd",
+              "p-9ce741cc68e0330fbc0e610b",
+              "p-19273ba75e908ab8f13d4061"
+            ],
+            "missingSources": [
+              "Authentic current art. 12, art. 62 and art. 61 referred benefits, current DABM 16.1.3 and VCRO 1.4.9 competence scope and case-specific settlement/deed."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Reviewed archived provisions support scoped findings; unresolved material sources and temporal verification remain.",
+            "reviewedScope": "Flemish environmental enforcement art. 12 local restoration settlement and ratification",
+            "evidenceRefs": [
+              "p-6f8087d30fe7dc6f055357d0",
+              "p-7a3b7d9c4ceabaf187d71e15",
+              "p-02aec9e7e2ea257c2fdd7422",
+              "p-ebb9373f791752ee191b1ecd",
+              "p-9ce741cc68e0330fbc0e610b",
+              "p-19273ba75e908ab8f13d4061"
+            ],
+            "missingSources": [
+              "Authentic current art. 12, art. 62 and art. 61 referred benefits, current DABM 16.1.3 and VCRO 1.4.9 competence scope and case-specific settlement/deed."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Archived wording identified; authentic complete amendment and commencement chain as of 21 December remains unverified.",
+            "reviewedScope": "Flemish environmental enforcement art. 12 local restoration settlement and ratification",
+            "evidenceRefs": [
+              "p-6f8087d30fe7dc6f055357d0",
+              "p-7a3b7d9c4ceabaf187d71e15",
+              "p-02aec9e7e2ea257c2fdd7422",
+              "p-ebb9373f791752ee191b1ecd",
+              "p-9ce741cc68e0330fbc0e610b",
+              "p-19273ba75e908ab8f13d4061"
+            ],
+            "missingSources": [
+              "Authentic current art. 12, art. 62 and art. 61 referred benefits, current DABM 16.1.3 and VCRO 1.4.9 competence scope and case-specific settlement/deed."
+            ]
+          },
+          "applicability": {
+            "value": "UNKNOWN",
+            "rationale": "The archived rule's scope is identified, but current actor/activity applicability cannot be certified without remaining evidence.",
+            "reviewedScope": "Flemish environmental enforcement art. 12 local restoration settlement and ratification",
+            "evidenceRefs": [
+              "p-6f8087d30fe7dc6f055357d0",
+              "p-7a3b7d9c4ceabaf187d71e15",
+              "p-02aec9e7e2ea257c2fdd7422",
+              "p-ebb9373f791752ee191b1ecd",
+              "p-9ce741cc68e0330fbc0e610b",
+              "p-19273ba75e908ab8f13d4061"
+            ],
+            "missingSources": [
+              "Authentic current art. 12, art. 62 and art. 61 referred benefits, current DABM 16.1.3 and VCRO 1.4.9 competence scope and case-specific settlement/deed."
+            ]
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Distinct legal duties or regulatory regimes are combined.",
+            "reviewedScope": "Flemish environmental enforcement art. 12 local restoration settlement and ratification",
+            "evidenceRefs": [
+              "p-6f8087d30fe7dc6f055357d0",
+              "p-7a3b7d9c4ceabaf187d71e15",
+              "p-02aec9e7e2ea257c2fdd7422",
+              "p-ebb9373f791752ee191b1ecd",
+              "p-9ce741cc68e0330fbc0e610b",
+              "p-19273ba75e908ab8f13d4061"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No exhaustive semantic corpus comparison; no duplicate asserted.",
+            "reviewedScope": "Flemish environmental enforcement art. 12 local restoration settlement and ratification",
+            "evidenceRefs": [
+              "p-6f8087d30fe7dc6f055357d0",
+              "p-7a3b7d9c4ceabaf187d71e15",
+              "p-02aec9e7e2ea257c2fdd7422",
+              "p-ebb9373f791752ee191b1ecd",
+              "p-9ce741cc68e0330fbc0e610b",
+              "p-19273ba75e908ab8f13d4061"
+            ],
+            "missingSources": [
+              "Corpus-wide semantic duplicate verification not completed."
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Recorded defects or unresolved legal context preclude complete operational logic.",
+            "reviewedScope": "Flemish environmental enforcement art. 12 local restoration settlement and ratification",
+            "evidenceRefs": [
+              "p-6f8087d30fe7dc6f055357d0",
+              "p-7a3b7d9c4ceabaf187d71e15",
+              "p-02aec9e7e2ea257c2fdd7422",
+              "p-ebb9373f791752ee191b1ecd",
+              "p-9ce741cc68e0330fbc0e610b",
+              "p-19273ba75e908ab8f13d4061"
+            ],
+            "missingSources": [
+              "Authentic current art. 12, art. 62 and art. 61 referred benefits, current DABM 16.1.3 and VCRO 1.4.9 competence scope and case-specific settlement/deed."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONDITIONAL",
+            "rationale": "Relevant where a construction company is negotiating public-damage restoration; a workflow may record authority approval and authentic deed, not declare regularisation.",
+            "reviewedScope": "Flemish environmental enforcement art. 12 local restoration settlement and ratification",
+            "evidenceRefs": [
+              "p-6f8087d30fe7dc6f055357d0",
+              "p-7a3b7d9c4ceabaf187d71e15",
+              "p-02aec9e7e2ea257c2fdd7422",
+              "p-ebb9373f791752ee191b1ecd",
+              "p-9ce741cc68e0330fbc0e610b",
+              "p-19273ba75e908ab8f13d4061"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "UNKNOWN",
+            "rationale": "The candidate sector's applicability has not been independently established.",
+            "reviewedScope": "Flemish environmental enforcement art. 12 local restoration settlement and ratification",
+            "evidenceRefs": [
+              "p-6f8087d30fe7dc6f055357d0",
+              "p-7a3b7d9c4ceabaf187d71e15",
+              "p-02aec9e7e2ea257c2fdd7422",
+              "p-ebb9373f791752ee191b1ecd",
+              "p-9ce741cc68e0330fbc0e610b",
+              "p-19273ba75e908ab8f13d4061"
+            ],
+            "missingSources": [
+              "Sector-specific activity and actor mapping: cleaning"
+            ]
+          },
+          "maintenance": {
+            "value": "UNKNOWN",
+            "rationale": "The candidate sector's applicability has not been independently established.",
+            "reviewedScope": "Flemish environmental enforcement art. 12 local restoration settlement and ratification",
+            "evidenceRefs": [
+              "p-6f8087d30fe7dc6f055357d0",
+              "p-7a3b7d9c4ceabaf187d71e15",
+              "p-02aec9e7e2ea257c2fdd7422",
+              "p-ebb9373f791752ee191b1ecd",
+              "p-9ce741cc68e0330fbc0e610b",
+              "p-19273ba75e908ab8f13d4061"
+            ],
+            "missingSources": [
+              "Sector-specific activity and actor mapping: maintenance"
+            ]
+          },
+          "logistics": {
+            "value": "UNKNOWN",
+            "rationale": "The candidate sector's applicability has not been independently established.",
+            "reviewedScope": "Flemish environmental enforcement art. 12 local restoration settlement and ratification",
+            "evidenceRefs": [
+              "p-6f8087d30fe7dc6f055357d0",
+              "p-7a3b7d9c4ceabaf187d71e15",
+              "p-02aec9e7e2ea257c2fdd7422",
+              "p-ebb9373f791752ee191b1ecd",
+              "p-9ce741cc68e0330fbc0e610b",
+              "p-19273ba75e908ab8f13d4061"
+            ],
+            "missingSources": [
+              "Sector-specific activity and actor mapping: logistics"
+            ]
+          },
+          "employment-agencies": {
+            "value": "UNKNOWN",
+            "rationale": "The candidate sector's applicability has not been independently established.",
+            "reviewedScope": "Flemish environmental enforcement art. 12 local restoration settlement and ratification",
+            "evidenceRefs": [
+              "p-6f8087d30fe7dc6f055357d0",
+              "p-7a3b7d9c4ceabaf187d71e15",
+              "p-02aec9e7e2ea257c2fdd7422",
+              "p-ebb9373f791752ee191b1ecd",
+              "p-9ce741cc68e0330fbc0e610b",
+              "p-19273ba75e908ab8f13d4061"
+            ],
+            "missingSources": [
+              "Sector-specific activity and actor mapping: employment-agencies"
+            ]
+          },
+          "manufacturing": {
+            "value": "UNKNOWN",
+            "rationale": "The candidate sector's applicability has not been independently established.",
+            "reviewedScope": "Flemish environmental enforcement art. 12 local restoration settlement and ratification",
+            "evidenceRefs": [
+              "p-6f8087d30fe7dc6f055357d0",
+              "p-7a3b7d9c4ceabaf187d71e15",
+              "p-02aec9e7e2ea257c2fdd7422",
+              "p-ebb9373f791752ee191b1ecd",
+              "p-9ce741cc68e0330fbc0e610b",
+              "p-19273ba75e908ab8f13d4061"
+            ],
+            "missingSources": [
+              "Sector-specific activity and actor mapping: manufacturing"
+            ]
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_CONDITION"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "NON_ATOMIC"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-d59ca806-784f-4312-a1fe-bf89256118b7",
+        "propositionDigest": "442c14c9bfb78e59401fb7f692f8b969ceef61356282a1fbb98ce329fd6f369a",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-gipod-decree-2014": "fd37a1c0dd5abfe0fb65a182bde22304a4c313821e1c831d25aa31e7bcfc47cf",
+          "flemish-gipod-government-decree-2016": "4c24587d0440ca9241f7a795b4b2057ebaf77973b08327ddeb0adb071c2b3c49",
+          "flemish-environmental-enforcement-government-decree-2025-05-23": "243711fd0d4249eca37cbc0b92cd8afdc6ceb13cf16da4cbf45776c67178a87b",
+          "flemish-dabm-decree-1995": "a2208b6263bf1be44a2d42d64e6ab494da806be93749e5c7f7855600190428eb",
+          "flemish-enforcement-framework-decree-2023": "75117e5f78e18cd79c1e0546c0ca3778b58eb4a9fffffed7dda73dff95a3cf8e",
+          "flemish-enforcement-framework-decree-2023-codex": "014894f16f31b55916b7d62a13583b363dc24d380a63a81a6bda8f42f9d103b9"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-21",
+        "reviewerSession": "chatgpt-lr7c-20261220-1725-7e4c",
+        "resultReference": "docs/legal-knowledge/review/results/lp-cb05997ce2e2e250a5223d24-INITIAL_REVIEW-chatgpt-lr7c-20261220-1725-7e4c.json",
+        "resultSha256": "b997e9e786edea20a2f58f276e259857b03616da0ed2d1492a060886b46980d1",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "The dated annex row directly supports at least five-year retention and supervisor access under 4.1.4.2, worker representation access under 4.1.5.2, annual reporting rows and at least five-year report/annex retention and access under 4.1.8.3 §4. The action omits the fallback to the enterprise union delegation when both works council and prevention committee are absent. It also narrows 'annual environmental report duties' to retention despite separately listed annual sending and form contents/permit-report separate dispatch rows. The new-installation first full calendar year and applicability under art. 4.1.8.1 are supported. Exact substantive VLAREM II scope, annual reporting instrument and versions not independently established; known prior review exposure.",
+            "reviewedScope": "Environmental enforcement annex 1 art. 12 listed VLAREM II operator measurement, employee-representation and annual-report infringements",
+            "evidenceRefs": [
+              "p-ebe74952adfbc4561d38629c"
+            ],
+            "missingSources": [
+              "Authentic current annex and underlying VLAREM II articles 4.1.4.2, 4.1.5.2, 4.1.8.1–3, integrated annual environmental report decree and installation-specific facts."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Direct statutory context examined; remaining material context: Authentic current annex and underlying VLAREM II articles 4.1.4.2, 4.1.5.2, 4.1.8.1–3, integrated annual environmental report decree and installation-specific facts.",
+            "reviewedScope": "Environmental enforcement annex 1 art. 12 listed VLAREM II operator measurement, employee-representation and annual-report infringements",
+            "evidenceRefs": [
+              "p-ebe74952adfbc4561d38629c"
+            ],
+            "missingSources": [
+              "Authentic current annex and underlying VLAREM II articles 4.1.4.2, 4.1.5.2, 4.1.8.1–3, integrated annual environmental report decree and installation-specific facts."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Reviewed archived provisions support scoped findings; unresolved material sources and temporal verification remain.",
+            "reviewedScope": "Environmental enforcement annex 1 art. 12 listed VLAREM II operator measurement, employee-representation and annual-report infringements",
+            "evidenceRefs": [
+              "p-ebe74952adfbc4561d38629c"
+            ],
+            "missingSources": [
+              "Authentic current annex and underlying VLAREM II articles 4.1.4.2, 4.1.5.2, 4.1.8.1–3, integrated annual environmental report decree and installation-specific facts."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Archived wording identified; authentic complete amendment and commencement chain as of 21 December remains unverified.",
+            "reviewedScope": "Environmental enforcement annex 1 art. 12 listed VLAREM II operator measurement, employee-representation and annual-report infringements",
+            "evidenceRefs": [
+              "p-ebe74952adfbc4561d38629c"
+            ],
+            "missingSources": [
+              "Authentic current annex and underlying VLAREM II articles 4.1.4.2, 4.1.5.2, 4.1.8.1–3, integrated annual environmental report decree and installation-specific facts."
+            ]
+          },
+          "applicability": {
+            "value": "UNKNOWN",
+            "rationale": "The archived rule's scope is identified, but current actor/activity applicability cannot be certified without remaining evidence.",
+            "reviewedScope": "Environmental enforcement annex 1 art. 12 listed VLAREM II operator measurement, employee-representation and annual-report infringements",
+            "evidenceRefs": [
+              "p-ebe74952adfbc4561d38629c"
+            ],
+            "missingSources": [
+              "Authentic current annex and underlying VLAREM II articles 4.1.4.2, 4.1.5.2, 4.1.8.1–3, integrated annual environmental report decree and installation-specific facts."
+            ]
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Distinct legal duties or regulatory regimes are combined.",
+            "reviewedScope": "Environmental enforcement annex 1 art. 12 listed VLAREM II operator measurement, employee-representation and annual-report infringements",
+            "evidenceRefs": [
+              "p-ebe74952adfbc4561d38629c"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No exhaustive semantic corpus comparison; no duplicate asserted.",
+            "reviewedScope": "Environmental enforcement annex 1 art. 12 listed VLAREM II operator measurement, employee-representation and annual-report infringements",
+            "evidenceRefs": [
+              "p-ebe74952adfbc4561d38629c"
+            ],
+            "missingSources": [
+              "Corpus-wide semantic duplicate verification not completed."
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Recorded defects or unresolved legal context preclude complete operational logic.",
+            "reviewedScope": "Environmental enforcement annex 1 art. 12 listed VLAREM II operator measurement, employee-representation and annual-report infringements",
+            "evidenceRefs": [
+              "p-ebe74952adfbc4561d38629c"
+            ],
+            "missingSources": [
+              "Authentic current annex and underlying VLAREM II articles 4.1.4.2, 4.1.5.2, 4.1.8.1–3, integrated annual environmental report decree and installation-specific facts."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONDITIONAL",
+            "rationale": "Relevant for firms whose classified installation has imposed environmental measurement and reporting duties; not a universal site data retention mandate.",
+            "reviewedScope": "Environmental enforcement annex 1 art. 12 listed VLAREM II operator measurement, employee-representation and annual-report infringements",
+            "evidenceRefs": [
+              "p-ebe74952adfbc4561d38629c"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "UNKNOWN",
+            "rationale": "The candidate sector's applicability has not been independently established.",
+            "reviewedScope": "Environmental enforcement annex 1 art. 12 listed VLAREM II operator measurement, employee-representation and annual-report infringements",
+            "evidenceRefs": [
+              "p-ebe74952adfbc4561d38629c"
+            ],
+            "missingSources": [
+              "Sector-specific activity and actor mapping: cleaning"
+            ]
+          },
+          "maintenance": {
+            "value": "UNKNOWN",
+            "rationale": "The candidate sector's applicability has not been independently established.",
+            "reviewedScope": "Environmental enforcement annex 1 art. 12 listed VLAREM II operator measurement, employee-representation and annual-report infringements",
+            "evidenceRefs": [
+              "p-ebe74952adfbc4561d38629c"
+            ],
+            "missingSources": [
+              "Sector-specific activity and actor mapping: maintenance"
+            ]
+          },
+          "logistics": {
+            "value": "UNKNOWN",
+            "rationale": "The candidate sector's applicability has not been independently established.",
+            "reviewedScope": "Environmental enforcement annex 1 art. 12 listed VLAREM II operator measurement, employee-representation and annual-report infringements",
+            "evidenceRefs": [
+              "p-ebe74952adfbc4561d38629c"
+            ],
+            "missingSources": [
+              "Sector-specific activity and actor mapping: logistics"
+            ]
+          },
+          "employment-agencies": {
+            "value": "UNKNOWN",
+            "rationale": "The candidate sector's applicability has not been independently established.",
+            "reviewedScope": "Environmental enforcement annex 1 art. 12 listed VLAREM II operator measurement, employee-representation and annual-report infringements",
+            "evidenceRefs": [
+              "p-ebe74952adfbc4561d38629c"
+            ],
+            "missingSources": [
+              "Sector-specific activity and actor mapping: employment-agencies"
+            ]
+          },
+          "manufacturing": {
+            "value": "UNKNOWN",
+            "rationale": "The candidate sector's applicability has not been independently established.",
+            "reviewedScope": "Environmental enforcement annex 1 art. 12 listed VLAREM II operator measurement, employee-representation and annual-report infringements",
+            "evidenceRefs": [
+              "p-ebe74952adfbc4561d38629c"
+            ],
+            "missingSources": [
+              "Sector-specific activity and actor mapping: manufacturing"
+            ]
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_EXCEPTION"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "MISSING_CONTEXT"
+          },
+          {
+            "findingId": "f3",
+            "subcode": "NON_ATOMIC"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-dfa51f10-9bd5-43f2-bc4b-2f1434426565",
+        "propositionDigest": "0ce5de07666c9926b1943a5d3718fd59602696af876a542e3fcc4c636d36a025",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-gipod-decree-2014": "fd37a1c0dd5abfe0fb65a182bde22304a4c313821e1c831d25aa31e7bcfc47cf",
+          "flemish-gipod-government-decree-2016": "4c24587d0440ca9241f7a795b4b2057ebaf77973b08327ddeb0adb071c2b3c49",
+          "flemish-environmental-enforcement-government-decree-2025-05-23": "243711fd0d4249eca37cbc0b92cd8afdc6ceb13cf16da4cbf45776c67178a87b",
+          "flemish-dabm-decree-1995": "a2208b6263bf1be44a2d42d64e6ab494da806be93749e5c7f7855600190428eb",
+          "flemish-enforcement-framework-decree-2023": "75117e5f78e18cd79c1e0546c0ca3778b58eb4a9fffffed7dda73dff95a3cf8e",
+          "flemish-enforcement-framework-decree-2023-codex": "014894f16f31b55916b7d62a13583b363dc24d380a63a81a6bda8f42f9d103b9"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-21",
+        "reviewerSession": "chatgpt-lr7c-20261220-1725-7e4c",
+        "resultReference": "docs/legal-knowledge/review/results/lp-cb05997ce2e2e250a5223d24-INITIAL_REVIEW-chatgpt-lr7c-20261220-1725-7e4c.json",
+        "resultSha256": "b997e9e786edea20a2f58f276e259857b03616da0ed2d1492a060886b46980d1",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "The annex 1 art. 25 row specifies permit lapse under decree art. 99 or voluntary partial/full definitive cessation, within two months after event, secured dispatch to competent authority under decree art. 15. It expressly requires both annex 20 form and designated addenda from annex 2 library. The action omits the required addenda and precise permit-lapse cross-reference; omitted portions of underlying art. 98 remain unresolved. No automatic application to temporary works or calculation of permit expiry; prior review exposure.",
+            "reviewedScope": "Environmental enforcement annex 1 art. 25 listed permit-lapse/definitive cessation notification infringement",
+            "evidenceRefs": [
+              "p-7609550279961aa2042ad3d8"
+            ],
+            "missingSources": [
+              "Authentic current annex and full underlying environmental permit implementing decree art. 98, permit decree arts. 15 and 99, current forms/addenda and actual permit/event facts."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Direct statutory context examined; remaining material context: Authentic current annex and full underlying environmental permit implementing decree art. 98, permit decree arts. 15 and 99, current forms/addenda and actual permit/event facts.",
+            "reviewedScope": "Environmental enforcement annex 1 art. 25 listed permit-lapse/definitive cessation notification infringement",
+            "evidenceRefs": [
+              "p-7609550279961aa2042ad3d8"
+            ],
+            "missingSources": [
+              "Authentic current annex and full underlying environmental permit implementing decree art. 98, permit decree arts. 15 and 99, current forms/addenda and actual permit/event facts."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Reviewed archived provisions support scoped findings; unresolved material sources and temporal verification remain.",
+            "reviewedScope": "Environmental enforcement annex 1 art. 25 listed permit-lapse/definitive cessation notification infringement",
+            "evidenceRefs": [
+              "p-7609550279961aa2042ad3d8"
+            ],
+            "missingSources": [
+              "Authentic current annex and full underlying environmental permit implementing decree art. 98, permit decree arts. 15 and 99, current forms/addenda and actual permit/event facts."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Archived wording identified; authentic complete amendment and commencement chain as of 21 December remains unverified.",
+            "reviewedScope": "Environmental enforcement annex 1 art. 25 listed permit-lapse/definitive cessation notification infringement",
+            "evidenceRefs": [
+              "p-7609550279961aa2042ad3d8"
+            ],
+            "missingSources": [
+              "Authentic current annex and full underlying environmental permit implementing decree art. 98, permit decree arts. 15 and 99, current forms/addenda and actual permit/event facts."
+            ]
+          },
+          "applicability": {
+            "value": "UNKNOWN",
+            "rationale": "The archived rule's scope is identified, but current actor/activity applicability cannot be certified without remaining evidence.",
+            "reviewedScope": "Environmental enforcement annex 1 art. 25 listed permit-lapse/definitive cessation notification infringement",
+            "evidenceRefs": [
+              "p-7609550279961aa2042ad3d8"
+            ],
+            "missingSources": [
+              "Authentic current annex and full underlying environmental permit implementing decree art. 98, permit decree arts. 15 and 99, current forms/addenda and actual permit/event facts."
+            ]
+          },
+          "atomicity": {
+            "value": "ATOMIC",
+            "rationale": "One scoped legal norm is expressed.",
+            "reviewedScope": "Environmental enforcement annex 1 art. 25 listed permit-lapse/definitive cessation notification infringement",
+            "evidenceRefs": [
+              "p-7609550279961aa2042ad3d8"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No exhaustive semantic corpus comparison; no duplicate asserted.",
+            "reviewedScope": "Environmental enforcement annex 1 art. 25 listed permit-lapse/definitive cessation notification infringement",
+            "evidenceRefs": [
+              "p-7609550279961aa2042ad3d8"
+            ],
+            "missingSources": [
+              "Corpus-wide semantic duplicate verification not completed."
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Recorded defects or unresolved legal context preclude complete operational logic.",
+            "reviewedScope": "Environmental enforcement annex 1 art. 25 listed permit-lapse/definitive cessation notification infringement",
+            "evidenceRefs": [
+              "p-7609550279961aa2042ad3d8"
+            ],
+            "missingSources": [
+              "Authentic current annex and full underlying environmental permit implementing decree art. 98, permit decree arts. 15 and 99, current forms/addenda and actual permit/event facts."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "DIRECT",
+            "rationale": "Useful for permit close-out administration when a classified activity definitively ceases or permit lapses; a finished construction task alone is not proof notification applies.",
+            "reviewedScope": "Environmental enforcement annex 1 art. 25 listed permit-lapse/definitive cessation notification infringement",
+            "evidenceRefs": [
+              "p-7609550279961aa2042ad3d8"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "UNKNOWN",
+            "rationale": "The candidate sector's applicability has not been independently established.",
+            "reviewedScope": "Environmental enforcement annex 1 art. 25 listed permit-lapse/definitive cessation notification infringement",
+            "evidenceRefs": [
+              "p-7609550279961aa2042ad3d8"
+            ],
+            "missingSources": [
+              "Sector-specific activity and actor mapping: cleaning"
+            ]
+          },
+          "maintenance": {
+            "value": "UNKNOWN",
+            "rationale": "The candidate sector's applicability has not been independently established.",
+            "reviewedScope": "Environmental enforcement annex 1 art. 25 listed permit-lapse/definitive cessation notification infringement",
+            "evidenceRefs": [
+              "p-7609550279961aa2042ad3d8"
+            ],
+            "missingSources": [
+              "Sector-specific activity and actor mapping: maintenance"
+            ]
+          },
+          "logistics": {
+            "value": "UNKNOWN",
+            "rationale": "The candidate sector's applicability has not been independently established.",
+            "reviewedScope": "Environmental enforcement annex 1 art. 25 listed permit-lapse/definitive cessation notification infringement",
+            "evidenceRefs": [
+              "p-7609550279961aa2042ad3d8"
+            ],
+            "missingSources": [
+              "Sector-specific activity and actor mapping: logistics"
+            ]
+          },
+          "employment-agencies": {
+            "value": "UNKNOWN",
+            "rationale": "The candidate sector's applicability has not been independently established.",
+            "reviewedScope": "Environmental enforcement annex 1 art. 25 listed permit-lapse/definitive cessation notification infringement",
+            "evidenceRefs": [
+              "p-7609550279961aa2042ad3d8"
+            ],
+            "missingSources": [
+              "Sector-specific activity and actor mapping: employment-agencies"
+            ]
+          },
+          "manufacturing": {
+            "value": "UNKNOWN",
+            "rationale": "The candidate sector's applicability has not been independently established.",
+            "reviewedScope": "Environmental enforcement annex 1 art. 25 listed permit-lapse/definitive cessation notification infringement",
+            "evidenceRefs": [
+              "p-7609550279961aa2042ad3d8"
+            ],
+            "missingSources": [
+              "Sector-specific activity and actor mapping: manufacturing"
+            ]
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_CONTEXT"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-f95167f1-f79e-4de7-a345-614f90e0836c",
+        "propositionDigest": "218feea63a3b5a937f67e0490a96cada6272170e34c0f7492ad93c4535a9bf6a",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-gipod-decree-2014": "fd37a1c0dd5abfe0fb65a182bde22304a4c313821e1c831d25aa31e7bcfc47cf",
+          "flemish-gipod-government-decree-2016": "4c24587d0440ca9241f7a795b4b2057ebaf77973b08327ddeb0adb071c2b3c49",
+          "flemish-environmental-enforcement-government-decree-2025-05-23": "243711fd0d4249eca37cbc0b92cd8afdc6ceb13cf16da4cbf45776c67178a87b",
+          "flemish-dabm-decree-1995": "a2208b6263bf1be44a2d42d64e6ab494da806be93749e5c7f7855600190428eb",
+          "flemish-enforcement-framework-decree-2023": "75117e5f78e18cd79c1e0546c0ca3778b58eb4a9fffffed7dda73dff95a3cf8e",
+          "flemish-enforcement-framework-decree-2023-codex": "014894f16f31b55916b7d62a13583b363dc24d380a63a81a6bda8f42f9d103b9"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-21",
+        "reviewerSession": "chatgpt-lr7c-20261220-1725-7e4c",
+        "resultReference": "docs/legal-knowledge/review/results/lp-cb05997ce2e2e250a5223d24-INITIAL_REVIEW-chatgpt-lr7c-20261220-1725-7e4c.json",
+        "resultSha256": "b997e9e786edea20a2f58f276e259857b03616da0ed2d1492a060886b46980d1",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "The annex 4.1.5.4 row explicitly covers definitive decommissioning of groundwater extraction OR artificial recharge or a part thereof, regardless of class; formal actor and action refer only to extraction and omit partial cessation/recharge. 5.53.3.3 §9 says last calendar day of each year in which groundwater was pumped plus each removal/replacement; 'pumping year' could be misread as rolling operational year. 5.53.4.6 §2 ties register to data under art. 5.53.4.5 and §1; those data definitions not established. The >30,000 m³/year threshold applies to annual reporting and ninety-day data delivery, not all listed duties; 5.53.4.8 additionally specifies expert pumping test report from 1,000,000 m³/year permitted flow. No conclusion that every temporary dewatering requires these records. Prior review exposure.",
+            "reviewedScope": "Environmental enforcement annex 1 art. 12 listed groundwater extraction and artificial recharge reporting/registration infringements",
+            "evidenceRefs": [
+              "p-ebe74952adfbc4561d38629c",
+              "p-ffbbea7a86eed6579fcb7ceb"
+            ],
+            "missingSources": [
+              "Authentic current annex, underlying VLAREM II 4.1.5.4 and 5.53.3.3/5.53.4.5–8, rubric 53 and permit classification, actual activity and metering facts."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Direct statutory context examined; remaining material context: Authentic current annex, underlying VLAREM II 4.1.5.4 and 5.53.3.3/5.53.4.5–8, rubric 53 and permit classification, actual activity and metering facts.",
+            "reviewedScope": "Environmental enforcement annex 1 art. 12 listed groundwater extraction and artificial recharge reporting/registration infringements",
+            "evidenceRefs": [
+              "p-ebe74952adfbc4561d38629c",
+              "p-ffbbea7a86eed6579fcb7ceb"
+            ],
+            "missingSources": [
+              "Authentic current annex, underlying VLAREM II 4.1.5.4 and 5.53.3.3/5.53.4.5–8, rubric 53 and permit classification, actual activity and metering facts."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Reviewed archived provisions support scoped findings; unresolved material sources and temporal verification remain.",
+            "reviewedScope": "Environmental enforcement annex 1 art. 12 listed groundwater extraction and artificial recharge reporting/registration infringements",
+            "evidenceRefs": [
+              "p-ebe74952adfbc4561d38629c",
+              "p-ffbbea7a86eed6579fcb7ceb"
+            ],
+            "missingSources": [
+              "Authentic current annex, underlying VLAREM II 4.1.5.4 and 5.53.3.3/5.53.4.5–8, rubric 53 and permit classification, actual activity and metering facts."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Archived wording identified; authentic complete amendment and commencement chain as of 21 December remains unverified.",
+            "reviewedScope": "Environmental enforcement annex 1 art. 12 listed groundwater extraction and artificial recharge reporting/registration infringements",
+            "evidenceRefs": [
+              "p-ebe74952adfbc4561d38629c",
+              "p-ffbbea7a86eed6579fcb7ceb"
+            ],
+            "missingSources": [
+              "Authentic current annex, underlying VLAREM II 4.1.5.4 and 5.53.3.3/5.53.4.5–8, rubric 53 and permit classification, actual activity and metering facts."
+            ]
+          },
+          "applicability": {
+            "value": "UNKNOWN",
+            "rationale": "The archived rule's scope is identified, but current actor/activity applicability cannot be certified without remaining evidence.",
+            "reviewedScope": "Environmental enforcement annex 1 art. 12 listed groundwater extraction and artificial recharge reporting/registration infringements",
+            "evidenceRefs": [
+              "p-ebe74952adfbc4561d38629c",
+              "p-ffbbea7a86eed6579fcb7ceb"
+            ],
+            "missingSources": [
+              "Authentic current annex, underlying VLAREM II 4.1.5.4 and 5.53.3.3/5.53.4.5–8, rubric 53 and permit classification, actual activity and metering facts."
+            ]
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Distinct legal duties or regulatory regimes are combined.",
+            "reviewedScope": "Environmental enforcement annex 1 art. 12 listed groundwater extraction and artificial recharge reporting/registration infringements",
+            "evidenceRefs": [
+              "p-ebe74952adfbc4561d38629c",
+              "p-ffbbea7a86eed6579fcb7ceb"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No exhaustive semantic corpus comparison; no duplicate asserted.",
+            "reviewedScope": "Environmental enforcement annex 1 art. 12 listed groundwater extraction and artificial recharge reporting/registration infringements",
+            "evidenceRefs": [
+              "p-ebe74952adfbc4561d38629c",
+              "p-ffbbea7a86eed6579fcb7ceb"
+            ],
+            "missingSources": [
+              "Corpus-wide semantic duplicate verification not completed."
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Recorded defects or unresolved legal context preclude complete operational logic.",
+            "reviewedScope": "Environmental enforcement annex 1 art. 12 listed groundwater extraction and artificial recharge reporting/registration infringements",
+            "evidenceRefs": [
+              "p-ebe74952adfbc4561d38629c",
+              "p-ffbbea7a86eed6579fcb7ceb"
+            ],
+            "missingSources": [
+              "Authentic current annex, underlying VLAREM II 4.1.5.4 and 5.53.3.3/5.53.4.5–8, rubric 53 and permit classification, actual activity and metering facts."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "DIRECT",
+            "rationale": "Direct relevance to classified construction dewatering administration; actual rubric, permit and measurement requirements must be independently determined.",
+            "reviewedScope": "Environmental enforcement annex 1 art. 12 listed groundwater extraction and artificial recharge reporting/registration infringements",
+            "evidenceRefs": [
+              "p-ebe74952adfbc4561d38629c",
+              "p-ffbbea7a86eed6579fcb7ceb"
+            ],
+            "missingSources": []
+          },
+          "cleaning": {
+            "value": "UNKNOWN",
+            "rationale": "The candidate sector's applicability has not been independently established.",
+            "reviewedScope": "Environmental enforcement annex 1 art. 12 listed groundwater extraction and artificial recharge reporting/registration infringements",
+            "evidenceRefs": [
+              "p-ebe74952adfbc4561d38629c",
+              "p-ffbbea7a86eed6579fcb7ceb"
+            ],
+            "missingSources": [
+              "Sector-specific activity and actor mapping: cleaning"
+            ]
+          },
+          "maintenance": {
+            "value": "UNKNOWN",
+            "rationale": "The candidate sector's applicability has not been independently established.",
+            "reviewedScope": "Environmental enforcement annex 1 art. 12 listed groundwater extraction and artificial recharge reporting/registration infringements",
+            "evidenceRefs": [
+              "p-ebe74952adfbc4561d38629c",
+              "p-ffbbea7a86eed6579fcb7ceb"
+            ],
+            "missingSources": [
+              "Sector-specific activity and actor mapping: maintenance"
+            ]
+          },
+          "logistics": {
+            "value": "UNKNOWN",
+            "rationale": "The candidate sector's applicability has not been independently established.",
+            "reviewedScope": "Environmental enforcement annex 1 art. 12 listed groundwater extraction and artificial recharge reporting/registration infringements",
+            "evidenceRefs": [
+              "p-ebe74952adfbc4561d38629c",
+              "p-ffbbea7a86eed6579fcb7ceb"
+            ],
+            "missingSources": [
+              "Sector-specific activity and actor mapping: logistics"
+            ]
+          },
+          "employment-agencies": {
+            "value": "UNKNOWN",
+            "rationale": "The candidate sector's applicability has not been independently established.",
+            "reviewedScope": "Environmental enforcement annex 1 art. 12 listed groundwater extraction and artificial recharge reporting/registration infringements",
+            "evidenceRefs": [
+              "p-ebe74952adfbc4561d38629c",
+              "p-ffbbea7a86eed6579fcb7ceb"
+            ],
+            "missingSources": [
+              "Sector-specific activity and actor mapping: employment-agencies"
+            ]
+          },
+          "manufacturing": {
+            "value": "UNKNOWN",
+            "rationale": "The candidate sector's applicability has not been independently established.",
+            "reviewedScope": "Environmental enforcement annex 1 art. 12 listed groundwater extraction and artificial recharge reporting/registration infringements",
+            "evidenceRefs": [
+              "p-ebe74952adfbc4561d38629c",
+              "p-ffbbea7a86eed6579fcb7ceb"
+            ],
+            "missingSources": [
+              "Sector-specific activity and actor mapping: manufacturing"
+            ]
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "INCORRECT_SCOPE"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "INCORRECT_TIMING"
+          },
+          {
+            "findingId": "f3",
+            "subcode": "MISSING_CONTEXT"
+          },
+          {
+            "findingId": "f4",
+            "subcode": "NON_ATOMIC"
+          }
+        ]
+      }
+    ]
+  }
+}
