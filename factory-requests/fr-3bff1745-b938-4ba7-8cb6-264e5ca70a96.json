@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-3bff1745-b938-4ba7-8cb6-264e5ca70a96",
+  "sessionId": "gpt62-annex-reconcile-20261221-2058",
+  "operation": "defects.report",
+  "parameters": {
+    "component": "issue-admission",
+    "defectKey": "submitted-issue-pr-head-cannot-be-reregistered-after-ci-failure",
+    "title": "Submitted issue PR cannot register a corrected head after CI failure",
+    "expected": "An agent can correct a failed CI regression on the same registered PR through a fenced operation, preserving exact-head validation and closure safeguards.",
+    "actual": "The accepted submission sets state SUBMITTED and leaseUsable false. issueclaims.live accepts only CLAIMED; submit requires a live fence. Admission binds the original head. Code inspection therefore reveals no safe agent re-registration route. No changed-head submission was attempted.",
+    "reproduction": "Claim #1063, register PR #1111 with issues.submit, observe issues.status showing SUBMITTED and leaseUsable false, then inspect scripts/legalfactory/issueclaims.py live and submit conditions and issueadmission.py exact-head checks. Hosted CI run 50888081240 failed on the registered regression fixture. Same-PR correction would need a new authenticated head binding.",
+    "impact": "Agents must abandon failed PRs and reclaim issues to safely correct CI failures, despite instructions to update the same PR; closure and admission otherwise risk stale head bindings.",
+    "evidenceRequestIds": [
+      "fr-3bff1745-b938-4ba7-8cb6-264e5ca70a84",
+      "fr-3bff1745-b938-4ba7-8cb6-264e5ca70a89",
+      "fr-3bff1745-b938-4ba7-8cb6-264e5ca70a92"
+    ]
+  },
+  "baseCommit": "ff3fabb4fe6dd68326b2eddc5e8dfcf7d9f6c002",
+  "createdAt": "2026-12-21T20:15:25Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
