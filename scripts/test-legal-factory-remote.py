@@ -6193,5 +6193,112 @@ class IndependentIssueClaimTests(unittest.TestCase):
             self.assertEqual(run("claim", "agent-c", "six")["claim"]["fence"], 3)
 
 
+
+class IssueClosureReconciliationTests(unittest.TestCase):
+    def setUp(self):
+        from legalfactory import issueclosure
+        self.closure = issueclosure
+        self.repo = "owner/repo"
+        self.row = {"issue": 12, "fence": 3, "session": "agent-a", "state": "SUBMITTED",
+                    "resolution": "COMPLETE", "closureDirective": "Closes #12",
+                    "branch": "legal-factory/fix/issue-12-3", "headSha": "a" * 40,
+                    "pullRequest": 99, "submittedAt": "2026-12-21T12:00:00Z"}
+        self.issue = {"number": 12, "state": "open", "updated_at": "2026-12-21T11:00:00Z"}
+        self.pr = {"number": 99, "state": "closed", "merged": True, "merged_at": "2026-12-21T12:01:00Z",
+                   "merge_commit_sha": "b" * 40, "body": "Closes #12", "title": "Fix defect",
+                   "head": {"ref": self.row["branch"], "sha": "a" * 40, "repo": {"full_name": self.repo}},
+                   "base": {"ref": "main", "repo": {"full_name": self.repo}}}
+        self.ancestry = {"status": "ahead", "behind_by": 0, "merge_base_commit": {"sha": "b" * 40}}
+        self.events = []
+        self.writes = []
+        self.reports = []
+
+    def data(self):
+        return {"issues": {"12": self.row}, "issueReceipts": {
+            "receipt": {"digest": "request-digest", "result": {"claim": copy.deepcopy(self.row)}}}}
+
+    def get(self, path, query=None):
+        if path == "issues/12":
+            return copy.deepcopy(self.issue)
+        if path == "pulls/99":
+            return copy.deepcopy(self.pr)
+        if path == "compare/" + "b" * 40 + "...main":
+            return copy.deepcopy(self.ancestry)
+        if path == "issues/12/events":
+            return self.events
+        self.fail(path)
+
+    def close(self, issue):
+        self.writes.append(issue)
+        self.issue.update(state="closed")
+        return copy.deepcopy(self.issue)
+
+    def run_reconciliation(self, data=None, enabled=True):
+        return self.closure.reconcile(self.data() if data is None else data,
+                                      self.get, self.close, self.repo, enabled, self.reports.append)
+
+    def test_exact_complete_closure_idempotent_and_dry_run(self):
+        self.assertEqual(self.run_reconciliation(enabled=False), 0)
+        self.assertIn("WOULD_CLOSE", self.reports[-1])
+        self.assertEqual(self.writes, [])
+        self.assertEqual(self.run_reconciliation(), 0)
+        self.assertIn("CLOSED", self.reports[-1])
+        self.assertEqual(self.run_reconciliation(), 0)
+        self.assertIn("ALREADY_CLOSED", self.reports[-1])
+        self.assertEqual(self.writes, [12])
+
+    def test_partial_missing_receipt_and_tampered_fence_never_close(self):
+        data = self.data()
+        data["issueReceipts"] = {}
+        self.run_reconciliation(data)
+        data = self.data()
+        data["issueReceipts"]["receipt"]["result"]["claim"]["fence"] = 2
+        self.run_reconciliation(data)
+        self.row.update(resolution="PARTIAL", closureDirective="Refs #12")
+        self.run_reconciliation()
+        self.assertEqual(self.writes, [])
+
+    def test_unmerged_changed_head_base_directive_and_unreachable_merge_refused(self):
+        cases = [
+            ("merged", False, "AWAITING_CONFIRMED_MERGE"),
+            ("head", dict(self.pr["head"], sha="c" * 40), "MERGED_PR_BINDING_CHANGED"),
+            ("base", dict(self.pr["base"], ref="other"), "MERGED_PR_BINDING_CHANGED"),
+            ("body", "Refs #12", "CLOSURE_DIRECTIVE_CHANGED"),
+            ("merged_at", "2026-12-21T11:59:00Z", "MERGE_PREDATES_REGISTRATION"),
+        ]
+        for key, value, reason in cases:
+            with self.subTest(reason=reason):
+                old = self.pr[key]
+                self.pr[key] = value
+                self.run_reconciliation()
+                self.assertIn(reason, self.reports[-1])
+                self.pr[key] = old
+        self.ancestry["behind_by"] = 1
+        self.run_reconciliation()
+        self.assertIn("MERGE_NOT_REACHABLE_FROM_MAIN", self.reports[-1])
+        self.assertEqual(self.writes, [])
+
+    def test_reopened_issue_and_incomplete_event_history_never_close(self):
+        self.events = [{"event": "reopened", "created_at": "2026-12-21T12:02:00Z"}]
+        self.run_reconciliation()
+        self.assertIn("CLOSURE_OR_REOPEN_EVENT_PRESENT", self.reports[-1])
+        self.events = [{"event": "closed", "created_at": "2026-12-21T12:01:00Z"}]
+        self.run_reconciliation()
+        self.assertEqual(self.writes, [])
+        self.events = [{"event": "labeled"}] * 100
+        self.assertEqual(self.run_reconciliation(), 1)
+        self.assertIn("RECONCILIATION_DEFERRED", self.reports[-1])
+        self.assertEqual(self.writes, [])
+
+    def test_ambiguous_write_recovered_by_read_not_repeated(self):
+        def ambiguous(issue):
+            self.close(issue)
+            raise claims.LedgerError("unknown write outcome")
+        self.assertEqual(self.closure.reconcile(self.data(), self.get, ambiguous, self.repo,
+                                                report=self.reports.append), 1)
+        self.run_reconciliation()
+        self.assertEqual(self.writes, [12])
+
+
 if __name__ == "__main__":
     unittest.main()
