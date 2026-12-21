@@ -491,7 +491,8 @@ def rubric_block_labels(source_id, blocks):
     """Return per-block (version occurrence, locator) or None, never legal force.
 
     Restrict this layout to the registered VLAREM II consolidation. Only an
-    explicit dated rubric or numbered annex header activates it; any other\n    version header ends it.
+    explicit dated rubric or numbered annex header activates it; any other
+    version header ends it.
     """
     if not (source_id == "flemish-vlarem-ii-1995" or source_id.startswith("flemish-vlarem-ii-1995-")):
         return None
