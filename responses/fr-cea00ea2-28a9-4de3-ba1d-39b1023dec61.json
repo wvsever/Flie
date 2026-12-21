@@ -1,0 +1,70 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-21T19:55:04Z",
+  "executorCommit": "bad80ac188fc493948a6419ea730f2a257d95003",
+  "requestCommit": "1e32dbd894e365977231e1fcd0be78cd7ea0cbb8",
+  "runAttempt": "1",
+  "runId": "50885360733",
+  "startedAt": "2026-12-21T19:54:02Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "publish.sync",
+ "requestId": "fr-cea00ea2-28a9-4de3-ba1d-39b1023dec61",
+ "requestSha256": "2ea3de818cbab4c01324dbd664356b3d10f5d210579c0525360eb9d529a0a680",
+ "result": {
+  "after": "9e73cc9f5ee63add7b570d2aa5c55634a0992937",
+  "baseCommit": "bad80ac188fc493948a6419ea730f2a257d95003",
+  "before": "a3d10e8293e60a8bcadf5f00e6252dce3ed734a2",
+  "branch": "legal-factory/publish/fr-9f4d2a43-76c8-4a51-b7e2-0d8c65f31ab9",
+  "checks": [
+   {
+    "command": "python3 scripts/legal-factory.py guard --base bad80ac188fc493948a6419ea730f2a257d95003 --worktree",
+    "exitCode": 0,
+    "name": "guard",
+    "output": "guard: ok; 9 changed file(s) checked in 0.1s\n",
+    "seconds": 0.1
+   },
+   {
+    "command": "python3 scripts/legal-factory.py validate",
+    "exitCode": 0,
+    "name": "results",
+    "output": "2644 valid result file(s), 0 invalid\n",
+    "seconds": 1.9
+   },
+   {
+    "command": "python3 scripts/legal-factory.py graph",
+    "exitCode": 0,
+    "name": "graph",
+    "output": "warning: lk-0080b41b-efcd-4abf-8aee-7cfc59376363 UNRESOLVED_REFERENCES: 1 unresolved reference(s) are research gaps\nwarning: lk-138d7efb-e296-4da6-908d-b6dccf6f4f6f UNRESOLVED_REFERENCES: 1 unresolved reference(s) are research gaps\nwarning: lk-1ba03ece-a18f-4b53-ba04-6ee971a44f32 UNRESOLVED_REFERENCES: 1 unresolved reference(s) are research gaps\nwarning: lk-20da07c3-f72b-41ab-b3c8-5cef954a4a14 UNRESOLVED_REFERENCES: 1 unresolved reference(s) are research gaps\nwarning: lk-2e2aca63-c412-4f4c-877f-2a95b418d83a UNRESOLVED_REFERENCES: 1 unresolved reference(s) are research gaps\nwarning: lk-69297d33-c7b2-4397-a554-7641c3d4e5f6 UNRESOLVED_REFERENCES: 1 unresolved reference(s) are research gaps\nwarning: lk-723b0032-09d7-4e51-87d3-cd60bcdcd217 UNRESOLVED_REFERENCES: 1 unresolved reference(s) are research gaps\nwarning: lk-8c36bf70-d50a-4c91-b7e3-2a6f8c13d954 UNRESOLVED_REFERENCES: 1 unresolved reference(s) are research gaps\nwarning: lk-98b0c6b9-5280-4fd7-97dc-b02a1ac01ab1 UNRESOLVED_REFERENCES: 1 unresolved reference(s) are research gaps\nwarning: lk-98bdb417-219e-4e16-a98c-53cfbd27000d UNRESOLVED_REFERENCES: 1 unresolved reference(s) are research gaps\nwarning: lk-99b7f10a-841d-49bc-8c25-5127eca62621 UNRESOLVED_REFERENCES: 1 unresolved reference(s) are research gaps\nwarning: lk-9d5a10b1-96d2-4c12-8f02-3a1c88d8a004 UNRESOLVED_REFERENCES: 1 unresolved reference(s) are research gaps\nwarning: lk-bd72e6f4-2c31-4d7b-b9f0-56a8e1c4d302 UNRESOLVED_REFERENCES: 1 unresolved reference(s) are research gaps\nwarning: lk-cec56ed6-a256-4e25-8a79-29a19e5f77d6 UNRESOLVED_REFERENCES: 1 unresolved reference(s) are research gaps\nwarning: lk-d1a0d09a-3f1d-4aa0-9c69-e3bbbbfe5628 UNRESOLVED_REFERENCES: 1 unresolved reference(s) are research gaps\nwarning: lk-db446cc7-9391-4144-9873-c8fdbe55272a UNRESOLVED_REFERENCES: 1 unresolved reference(s) are research gaps\nwarning: lk-f2b89e3c-a8fe-4b16-8a27-dc5e371f209b UNRESOLVED_REFERENCES: 1 unresolved reference(s) are research gaps\nwarning: lk-fb1e71d5-7358-4e5d-b203-776d1cec766f UNRESOLVED_REFERENCES: 1 unresolved reference(s) are research gaps\nwarning: lk-fd82c7a6-9b32-4e6a-a19c-df7258a0b461 UNRESOLVED_REFERENCES: 2 unresolved reference(s) are research gaps\n8502 records, 2404 edges: 0 error(s), 19 warning(s), 0 dependency cycle(s), 20 unresolved dependenc(ies); register {'errors': 0, 'warnings': 0}\n",
+    "seconds": 5.9
+   },
+   {
+    "command": "python3 scripts/legal-factory.py navindex --check",
+    "exitCode": 0,
+    "name": "navigation index",
+    "output": "navigation index is current\n",
+    "seconds": 5.9
+   },
+   {
+    "command": "python3 scripts/legal-review.py check --blind --validation-cache docs/legal-knowledge/review/.cache/evidence-validation.json",
+    "exitCode": 0,
+    "name": "evidence",
+    "output": "[...]\nwaste wa\nwarning: lk-d504a903-dbd9-4052-98d0-78575e0a1e94 ENDED (quoted version 2026-01-01 to 2026-12-10): VLAREL art. 41 (recognised environmental coordinator, wording from 5 September 2016 to 31 December 2\nwarning: lk-d746e7e0-b03e-4b82-9678-7737b85b8ef0 ENDS_SOON (quoted version 2024-08-01 to 2026-12-31): VLAREMA art. 4.3.2 §§ 1 and 5 (version from 1 August 2024 to 31 December 2026): the producer of busi\nwarning: lk-da941e86-a9af-44d6-a9c1-d05515fed7a7 NOT_YET_IN_FORCE (quoted version 3000-01-01 to ?): Soil Decree art. 12 future version (Codex 1429110, commencement unknown): § 4, which now allows any \nwarning: lk-e02e53fb-ad1b-40e3-a139-fb5d8029bd16 NOT_YET_IN_FORCE (quoted version 3000-01-01 to ?): Soil Decree art. 11 future version (Codex 1429109, commencement unknown): the second paragraph keeps\nwarning: lk-e258fab1-61b2-4dd3-997f-cbb327f247f1 ENDS_SOON (quoted version 2025-04-08 to 2026-12-31): VLAREL art. 53/6, 1° to 6° (wording from 8 April 2025 to 31 December 2026; repeated in the version f\nwarning: lk-e42e3712-a434-4791-9bef-c9c32a96ee9d ENDS_SOON (quoted version 2025-01-01 to 2026-12-31): VLAREL art. 40/1, 3° to 6°, and art. 55, §§ 2/3, 3 and 3/0 (art. 40/1 wording from 26 November 2022;\nwarning: lk-e65287e7-ce3b-4225-b490-9e40b8d51c05 ENDED (quoted version 2007-03-16 to 2026-12-10): Archived ambient monitoring point selection and minimum count\nwarning: lk-ee1a482c-c1b6-4391-9932-d61462887b58 ENDED (quoted version 2026-01-01 to 2026-12-10): VLAREL arts. 6, 2°, d), 17 and 32, § 2, 4° (art. 17 wording from 26 November 2022; art. 6 wording un\nwarning: lk-effb53c3-be6d-4cf9-8b60-f2adf872e029 ENDS_SOON (quoted version 2024-07-01 to 2026-12-31): VLAREMA art. 5.5.4.4 (version from 1 July 2024 to 31 December 2026): where the result requirements o\nwarning: lk-f22a4af5-4e14-412a-ac37-ae9cd27ad88e ENDED (quoted version 2026-01-01 to 2026-12-10): VLAREL art. 6, 2°, a), b), c) and d) (wording from 1 January 2026; unchanged in the versions from 11\nwarning: lk-f3397c4e-74f6-4c53-91c5-d8efa76caf22 NOT_YET_IN_FORCE (quoted version 2027-06-01 to ?): Code of the public road (royal decree of 3 June 2024, in force 1 June 2027), art. 77, § 10 as amende\nwarning: lk-f5dd9441-ad12-4822-bb2e-a4a05cc4610c ENDED (quoted version 2025-01-23 to 2026-12-05): VLAREBO: remediation organisation subsidy programme procedure\nwarning: lk-f82ea037-9697-4344-ae9c-89892ed720d8 NOT_YET_IN_FORCE (quoted version 3000-01-01 to ?): Immovable Heritage Decree art. 5.4.4, third paragraph (future version, commencement unknown; publish\nwarning: lk-fe4cb416-2d88-43ce-8909-a44bf828749b ENDS_SOON (quoted version 2024-08-01 to 2026-12-31): VLAREMA art. 4.3.2 § 2 (version from 1 August 2024 to 31 December 2026) and arts. 5.5.2.1 to 5.5.2.4\nwarning: lk-ffd6353d-e799-4525-a826-e03746455450 NOT_YET_IN_FORCE (quoted version 2027-01-01 to ?): Flemish Energiebesluit: Pre-July 2025 invoice reuse restriction (version from 1 January 2027)\nEvidence validation: 8502 cache hit(s), 0 full validation(s)\n",
+    "seconds": 6.9
+   },
+   {
+    "command": "python3 scripts/legal-factory.py quality-assessment --as-of 2026-12-21 --output /tmp/tmp1_82zxw6",
+    "exitCode": 0,
+    "name": "quality assessments",
+    "output": "[...]\n| 4 | READINESS_NOT_VERIFIED, CONSTRUCTION_SCOPE_UNKNOWN, LIVE_CLAIMS_NOT_CHECKED |\n| P0 | lk-1cb57e61-3553-4a69-8fea-31acb32f27f5 | 4 | READINESS_NOT_VERIFIED, CONSTRUCTION_SCOPE_UNKNOWN, LIVE_CLAIMS_NOT_CHECKED |\n| P0 | lk-1de2e5d6-d16b-4247-a0f5-96386f64244c | 4 | READINESS_NOT_VERIFIED, CONSTRUCTION_SCOPE_UNKNOWN, LIVE_CLAIMS_NOT_CHECKED |\n| P0 | lk-1e0a77f8-2b09-4a89-9c29-13ef04dbfcbd | 4 | READINESS_NOT_VERIFIED, CONSTRUCTION_SCOPE_UNKNOWN, LIVE_CLAIMS_NOT_CHECKED |\n\nFull quotation/evidence validation was not run; readiness without that check is not a measured corpus readiness rate.\n\nNo live ledger snapshot supplied; IN_REVIEW cannot be inferred.\n\n| Dimension | State | Count | Denominator |\n|---|---|---:|---:|\n| applicability | NOT_APPLICABLE | 2 | 8502 |\n| applicability | PARTIAL | 40 | 8502 |\n| applicability | UNKNOWN | 8460 | 8502 |\n| atomicity | ATOMIC | 82 | 8502 |\n| atomicity | COMPOUND | 102 | 8502 |\n| atomicity | UNKNOWN | 8318 | 8502 |\n| contextCompleteness | PARTIAL | 185 | 8502 |\n| contextCompleteness | UNKNOWN | 8317 | 8502 |\n| correctness | DISPUTED | 1 | 8502 |\n| correctness | PARTIALLY_CORRECT | 155 | 8502 |\n| correctness | UNVERIFIED | 8346 | 8502 |\n| evidenceCompleteness | PARTIAL | 185 | 8502 |\n| evidenceCompleteness | UNKNOWN | 8317 | 8502 |\n| legalForce | FUTURE | 9 | 8502 |\n| legalForce | REPEALED | 1 | 8502 |\n| legalForce | UNKNOWN | 8492 | 8502 |\n| logicalCompleteness | AMBIGUOUS | 1 | 8502 |\n| logicalCompleteness | PARTIAL | 184 | 8502 |\n| logicalCompleteness | UNKNOWN | 8317 | 8502 |\n| productRelevance/cleaning | CONDITIONAL | 6 | 8502 |\n| productRelevance/cleaning | CONTEXTUAL | 4 | 8502 |\n| productRelevance/cleaning | UNKNOWN | 8492 | 8502 |\n| productRelevance/construction | CONDITIONAL | 68 | 8502 |\n| productRelevance/construction | CONTEXTUAL | 59 | 8502 |\n| productRelevance/construction | DIRECT | 22 | 8502 |\n| productRelevance/construction | INDIRECT | 30 | 8502 |\n| productRelevance/construction | IRRELEVANT | 6 | 8502 |\n| productRelevance/construction | UNKNOWN | 8317 | 8502 |\n| productRelevance/employment-agencies | CONDITIONAL | 6 | 8502 |\n| productRelevance/employment-agencies | CONTEXTUAL | 4 | 8502 |\n| productRelevance/employment-agencies | UNKNOWN | 8492 | 8502 |\n| productRelevance/logistics | CONDITIONAL | 6 | 8502 |\n| productRelevance/logistics | CONTEXTUAL | 4 | 8502 |\n| productRelevance/logistics | UNKNOWN | 8492 | 8502 |\n| productRelevance/maintenance | CONDITIONAL | 6 | 8502 |\n| productRelevance/maintenance | CONTEXTUAL | 4 | 8502 |\n| productRelevance/maintenance | UNKNOWN | 8492 | 8502 |\n| productRelevance/manufacturing | CONDITIONAL | 6 | 8502 |\n| productRelevance/manufacturing | CONTEXTUAL | 4 | 8502 |\n| productRelevance/manufacturing | UNKNOWN | 8492 | 8502 |\n| reviewStatus | BLOCKED | 4633 | 8502 |\n| reviewStatus | FAILED | 1637 | 8502 |\n| reviewStatus | PENDING | 1612 | 8502 |\n| reviewStatus | STALE | 620 | 8502 |\n| uniqueness | DUPLICATE | 1 | 8502 |\n| uniqueness | UNKNOWN | 8501 | 8502 |\n\n",
+    "seconds": 22.4
+   }
+  ],
+  "merged": true
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "flie-merge-queue",
+ "status": "OK"
+}
