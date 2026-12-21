@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-0f5a21a2-a256-4f37-96d2-8b5fe9ecb155",
+  "sessionId": "gpt62-lr7c-20261221-1015-context",
+  "operation": "defects.report",
+  "parameters": {
+    "action": "REPORT",
+    "existingIssueNumber": 1049,
+    "component": "bundle.review",
+    "defectKey": "annex-rubric-inherits-body-article-locator",
+    "title": "VLAREM II annex rubrics inherit unrelated Article 5.59.1.2 locator",
+    "expected": "Annex classification passages resolve to their own rubric and version boundaries; targeted review context follows the annex rather than an unrelated body article.",
+    "actual": "Archived passage metadata for annex rubrics 19.6 and 29.5.4 carries Art. 5.59.1.2 §3; generated member context consequently expands the unrelated body article. Observed in the previous preparation, not independently retested on current main.",
+    "reproduction": "Read the prepared review referenced by the allocation receipt and compare metadata and actual annex boundaries in the immutable passage files. Existing issue #1049 documents exact reproduction. Associate native defect fingerprint with that issue, rather than opening a duplicate.",
+    "impact": "Irrelevant context expansion increases review effort and can obscure material annex context; legal reviews must verify original material independently.",
+    "evidenceRequestIds": [
+      "fr-96d028d9-ec17-4e42-9ba2-7b6f0fa131db",
+      "fr-7b6fc625-9418-422a-8bb9-fc570e2271d9"
+    ]
+  },
+  "baseCommit": "106446e5dd04e117df2608a1028e576f55cc1e81",
+  "createdAt": "2026-12-21T14:44:00Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
