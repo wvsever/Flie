@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-472654c0-7da1-4ee5-8ac4-f89c1dd3186b",
+  "sessionId": "gpt62-native-issue-e2e-20261221",
+  "operation": "defects.report",
+  "parameters": {
+    "component": "merge-queue",
+    "defectKey": "unadmitted-fenced-fix-wake-deadlock",
+    "title": "Queue wake skips unadmitted registered issue fixes when queue is empty",
+    "expected": "A durable accepted fenced issue fix can wake trusted queue admission recovery even when no PR has queue:ready; no mutation before the existing receipt and head guards pass.",
+    "actual": "PR 1095 has an accepted COMPLETE receipt and successful CI but no ready label. The wake-up run exits No queued PR or integration group. Recovery therefore relies on best-effort cron.",
+    "reproduction": "Read the issues.submit and issues.status evidence receipts, CI run 50875988745, and wake-up run 50876577981 job 157036903919. Inspect merge-queue-wake.yml's workflow_run membership filter. The independent worker configuration fix is tracked separately in #1086.",
+    "impact": "Accepted fixes can remain unqueued and open indefinitely if scheduled recovery is delayed. Preserve withdrawal and exact-head safeguards.",
+    "evidenceRequestIds": [
+      "fr-c7bc6ab1-2be2-4efb-9055-82f5723c9f21",
+      "fr-9254ac02-58fa-47cc-a8da-a8548d87d70e"
+    ]
+  },
+  "baseCommit": "a2410026f0b52bd6baba6ff35dce4075b371be53",
+  "createdAt": "2026-12-21T19:07:00Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
