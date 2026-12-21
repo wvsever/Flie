@@ -5997,6 +5997,75 @@ class RemoteRepairTests(unittest.TestCase):
 
 
 class IndependentIssueClaimTests(unittest.TestCase):
+    def test_issue_resolution_directives(self):
+        from legalfactory import issueclaims
+        for body in ("Closes #12", "Fixes #12", "Resolves #12"):
+            issueclaims.validate_resolution({"body": body}, 12, "COMPLETE", "owner/repo")
+        for body in ("    Closes #12", "\x60\x60\x60\nCloses #12\n\x60\x60\x60",
+                     "<!--\nCloses #12\n-->", "Refs #12", "Closes #123",
+                     "Closes #12\nFixes #13", "Closes #12\nFixes other/repo#12"):
+            with self.subTest(body=body), self.assertRaises(claims.ConflictError):
+                issueclaims.validate_resolution({"body": body}, 12, "COMPLETE", "owner/repo")
+        issueclaims.validate_resolution({"body": "Refs #12\nRemaining checks: hosted verification"},
+                                        12, "PARTIAL", "owner/repo")
+        for pr in ({"body": "Refs #12\nCloses #12"}, {"body": "Refs #12", "title": "Fix #12"},
+                   {"body": "Refs #12\nResolves https://github.com/owner/repo/issues/12"},
+                   {"body": "Refs #13"}):
+            with self.subTest(pr=pr), self.assertRaises(claims.ConflictError):
+                issueclaims.validate_resolution(pr, 12, "PARTIAL", "owner/repo")
+
+    def test_partial_issue_merge_can_be_reclaimed_but_complete_merge_cannot(self):
+        from legalfactory import issueclaims
+        now = datetime.datetime(2026, 12, 21, tzinfo=datetime.timezone.utc)
+        issue = {"state": "open"}
+        pr = {"state": "open", "head": {"ref": "legal-factory/fix/issue-12-1",
+              "repo": {"full_name": "owner/repo"}, "sha": "a" * 40},
+              "base": {"ref": "main", "repo": {"full_name": "owner/repo"}}, "body": "Refs #12"}
+        messages = [{"commit": {"message": "Closes #12"}}]
+
+        def get(path, query=None):
+            if path == "issues/12":
+                return issue
+            if path == "pulls":
+                return []
+            if path == "pulls/99":
+                return copy.deepcopy(pr)
+            if path == "pulls/99/commits":
+                return messages
+            self.fail(path)
+
+        with tempfile.TemporaryDirectory() as temp:
+            ledger = issueclaims.IssueLedger(claims.FileBackend(pathlib.Path(temp) / "claims.json"),
+                                             lambda: now, get, "owner/repo")
+            def run(op, session, rid, **kwargs):
+                return ledger.transition(op, 12, session, rid, rid, **kwargs)
+            first = run("claim", "agent-a", "one")
+            self.assertEqual(first["pullRequestDirectives"], {"COMPLETE": "Closes #12", "PARTIAL": "Refs #12"})
+            args = dict(fence=1, pull_request=99, head_sha="a" * 40, resolution="PARTIAL")
+            with self.assertRaises(claims.ConflictError):
+                run("submit", "agent-a", "two", **args)
+            messages[0]["commit"]["message"] = "Fix part of the implementation"
+            submitted = run("submit", "agent-a", "two", **args)
+            self.assertEqual(submitted["claim"]["resolution"], "PARTIAL")
+            self.assertEqual(ledger.status(12)["github"]["closureStatus"], "AWAITING_MERGE")
+            self.assertTrue(run("submit", "agent-a", "two", **args)["replayed"])
+            with self.assertRaises(claims.ConflictError):
+                run("claim", "agent-b", "three")
+            pr.update(state="closed", merged_at="2026-12-21T12:00:00Z")
+            self.assertEqual(ledger.status(12)["github"]["closureStatus"], "PARTIAL_MERGED_ISSUE_OPEN")
+            second = run("claim", "agent-b", "three")
+            self.assertEqual(second["claim"]["fence"], 2)
+            pr.update(state="open", merged_at=None, body="Closes #12")
+            pr["head"]["ref"] = "legal-factory/fix/issue-12-2"
+            complete = run("submit", "agent-b", "four", fence=2, pull_request=99, head_sha="a" * 40)
+            self.assertEqual(complete["claim"]["resolution"], "COMPLETE")
+            pr.update(state="closed", merged_at="2026-12-21T13:00:00Z")
+            self.assertEqual(ledger.status(12)["github"]["closureStatus"], "COMPLETE_MERGED_ISSUE_OPEN")
+            with self.assertRaises(claims.ConflictError):
+                run("claim", "agent-c", "five")
+            issue["state"] = "closed"
+            self.assertEqual(ledger.status(12)["github"]["closureStatus"], "ISSUE_CLOSED")
+
     def test_issue_claim_fences_replay_and_pr_recovery(self):
         import datetime
         from legalfactory import issueclaims
