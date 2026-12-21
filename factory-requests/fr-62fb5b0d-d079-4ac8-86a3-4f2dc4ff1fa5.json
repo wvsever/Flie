@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-62fb5b0d-d079-4ac8-86a3-4f2dc4ff1fa5",
+  "sessionId": "chatgpt-20261221-1645-issuefix",
+  "operation": "defects.report",
+  "parameters": {
+    "action": "REPORT",
+    "component": "issues.submit",
+    "defectKey": "issue-lane-missing-queue-admission-environment",
+    "title": "Dedicated issue lane does not automatically admit accepted issue submissions",
+    "expected": "After a fenced issue submission is accepted, the dedicated hosted issue lane attempts guarded queue:ready admission when FLIE_MERGE_QUEUE_ENABLED is true.",
+    "actual": "PR #1083 had an OK PARTIAL submission receipt for the exact head but no labels or prior ready-label events. The dedicated issue job omits QUEUE_ENABLED and has issues: read; issueadmission.after_submit requires QUEUE_ENABLED=true and the label POST requires issues write.",
+    "reproduction": "Inspect request fr-e02a3f51-ffab-4e16-8935-e9fefc938603, Actions run 50859712418 job 156978184014, .github/workflows/legal-factory-requests.yml at executor 7902ae62 lines 223–239, and scripts/legalfactory/issueadmission.py after_submit. PR #1083 was manually labelled only after verifying the accepted exact-head receipt and absence of withdrawal/blocker.",
+    "impact": "Accepted issue PRs may remain unqueued until separate trusted recovery or explicit agent admission. Do not weaken existing exact-head or withdrawal checks.",
+    "evidenceRequestIds": [
+      "fr-e02a3f51-ffab-4e16-8935-e9fefc938603"
+    ]
+  },
+  "baseCommit": "7902ae6280dd07f5c3c77bda397380e9e32bfe62",
+  "createdAt": "2026-12-21T17:39:00Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
