@@ -92,9 +92,19 @@ class WakeRouting(unittest.TestCase):
         stub = """
 gh() {
   case "$*" in
+    *"/contents/claims.json"*)
+      [[ "$TEST_FAIL_LEDGER" != true ]] || return 1
+      printf '%s\\n' "$TEST_LEDGER" ;;
+    *"/issues/"*"/events?"*)
+      [[ "$TEST_FAIL_EVENTS" != true ]] || return 1
+      jq -r "${@: -1}" <<<"$TEST_EVENTS" ;;
     *"pulls?state=open"*)
       [[ "$TEST_FAIL_MEMBERS" != true ]] || return 1
-      printf '%s\\n' "$TEST_MEMBERS" ;;
+      if [[ "$*" == *"legal-factory/fix/issue-"* ]]; then
+        jq -r "${@: -1}" <<<"$TEST_FACTORY_PRS"
+      else
+        printf '%s\\n' "$TEST_MEMBERS"
+      fi ;;
     *"/dispatches"*) echo TEST_DISPATCH ;;
     *"runs?per_page=100"*) printf '%s\\n' "$TEST_RUNS" ;;
     *) return 1 ;;
@@ -104,7 +114,9 @@ gh() {
         env = dict(os.environ, GITHUB_REPOSITORY="test/Flie", EVENT="workflow_run",
                    CI_BRANCH="research/a", CI_HEAD="a" * 40,
                    TEST_MEMBERS="research/a\t" + "a" * 40,
-                   TEST_RUNS='{"workflow_runs":[]}', TEST_FAIL_MEMBERS="false")
+                   TEST_RUNS='{"workflow_runs":[]}', TEST_FAIL_MEMBERS="false",
+                   TEST_LEDGER='{"issues":{},"issueReceipts":{}}', TEST_FACTORY_PRS="[]",
+                   TEST_EVENTS="[]", TEST_FAIL_LEDGER="false", TEST_FAIL_EVENTS="false")
         def dispatched(**changes):
             result = subprocess.run(["bash", "-c", stub + script], env=dict(env, **changes),
                                     capture_output=True, text=True, timeout=10)
@@ -141,6 +153,50 @@ gh() {
         self.assertFalse(dispatched(**import_event, TEST_MEMBERS=import_member,
                                     TEST_RUNS='{"workflow_runs":[{"status":"queued"}]}'))
         self.assertTrue(dispatched(**import_event, TEST_FAIL_MEMBERS="true"))
+        # Native fix submission: CI may complete before or after a durable
+        # receipt, and an automatic ready-label write emits no PR wake event.
+        branch = "legal-factory/fix/issue-42-2"
+        head = "c" * 40
+        row = {"issue": 42, "fence": 2, "state": "SUBMITTED", "resolution": "COMPLETE",
+               "closureDirective": "Closes #42", "branch": branch, "headSha": head,
+               "pullRequest": 99, "session": "agent"}
+        ledger = {"issues": {"42": row}, "issueReceipts": {
+            "request": {"digest": "a" * 64, "result": {"claim": row}}}}
+        fix = {"number": 99, "draft": False, "labels": [],
+               "head": {"ref": branch, "sha": head, "repo": {"full_name": "test/Flie"}},
+               "base": {"ref": "main", "repo": {"full_name": "test/Flie"}}}
+        candidate = {"TEST_MEMBERS": "", "TEST_FACTORY_PRS": json.dumps([fix]),
+                     "TEST_LEDGER": json.dumps(ledger)}
+        factory_event = {"COMPLETED_WORKFLOW": "Legal factory requests", "CI_BRANCH": "legal-factory/requests/session",
+                         "CI_HEAD": "d" * 40, "CI_CONCLUSION": "success"}
+        self.assertTrue(dispatched(**candidate, **factory_event))
+        self.assertTrue(dispatched(**candidate, **dict(factory_event, CI_CONCLUSION="failure")))
+        self.assertTrue(dispatched(**candidate, CI_BRANCH=branch, CI_HEAD=head))
+        self.assertFalse(dispatched(**candidate, CI_BRANCH=branch, CI_HEAD="e" * 40))
+        self.assertFalse(dispatched(**candidate, CI_BRANCH="unrelated"))
+        self.assertFalse(dispatched(**dict(candidate, TEST_LEDGER='{"issues":{},"issueReceipts":{}}'),
+                                    **factory_event))
+        self.assertFalse(dispatched(**dict(candidate, TEST_LEDGER=json.dumps(dict(ledger, issueReceipts={}))),
+                                    **factory_event))
+        stale = dict(row, headSha="e" * 40)
+        self.assertFalse(dispatched(**dict(candidate, TEST_LEDGER=json.dumps(dict(
+            ledger, issues={"42": stale}))), **factory_event))
+        for excluded in (dict(fix, draft=True), dict(fix, labels=[{"name": "queue:blocked"}]),
+                         dict(fix, head=dict(fix["head"], repo={"full_name": "other/Flie"}))):
+            self.assertFalse(dispatched(**dict(candidate, TEST_FACTORY_PRS=json.dumps([excluded])),
+                                        **factory_event))
+        # Never wake an otherwise empty queue to restore an intentional withdrawal.
+        withdrawn = json.dumps([{"id": 1, "event": "unlabeled", "label": {"name": "queue:ready"}}])
+        self.assertFalse(dispatched(**candidate, **factory_event, TEST_EVENTS=withdrawn))
+        ready = dict(fix, labels=[{"name": "queue:ready"}])
+        self.assertTrue(dispatched(**dict(candidate, TEST_FACTORY_PRS=json.dumps([ready])),
+                                   **factory_event, TEST_EVENTS=withdrawn))
+        self.assertFalse(dispatched(**candidate, **factory_event,
+                                    TEST_RUNS='{"workflow_runs":[{"status":"queued"}]}'))
+        self.assertTrue(dispatched(**candidate, **factory_event, TEST_FAIL_LEDGER="true"))
+        self.assertTrue(dispatched(**candidate, **factory_event, TEST_FAIL_EVENTS="true"))
+        self.assertTrue(dispatched(**candidate, CI_BRANCH=branch, CI_HEAD=head, TEST_FAIL_LEDGER="true"))
+
 
 
 class PolicyReload(unittest.TestCase):
