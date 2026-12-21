@@ -51831,7 +51831,7 @@
    "claimedAt": "2026-12-21T07:23:34Z",
    "completion": null,
    "exclusiveLR7C": true,
-   "expiresAt": "2026-12-21T11:23:34Z",
+   "expiresAt": null,
    "fence": 641,
    "heartbeatAt": "2026-12-21T07:23:34Z",
    "history": [
@@ -51844,6 +51844,16 @@
      "requestDigest": "5231740821f04e137b041c34b3fa033976c83e3962896047f5df42348bdb1382",
      "requestId": "fr-9dcf1ef3-34e0-49d5-936e-9f25246ac5be",
      "to": "CLAIMED"
+    },
+    {
+     "actor": "chatgpt-20261220-1731-8c4f",
+     "at": "2026-12-21T07:43:48Z",
+     "baseCommit": "90a437f1b5931cc7f8c0f91bcde2f1ad0fabc407",
+     "from": "CLAIMED",
+     "reason": "All ten exact proposition digests already accepted in this session under fr-46d4a9fb-0e91-4bd3-82a9-672b51e8cf30; avoid duplicate reassessment.",
+     "requestDigest": "cf95b0b14a307c0c963749acf4f7001ac2eae281ee7a45c8d489369450e9861f",
+     "requestId": "fr-213b9738-68d9-4f3a-a509-7a8a06a2780a",
+     "to": "QUEUED"
     }
    ],
    "members": [
@@ -51916,7 +51926,7 @@
    },
    "role": "REVIEWER",
    "session": "chatgpt-20261220-1731-8c4f",
-   "state": "CLAIMED",
+   "state": "QUEUED",
    "ttl": 14400
   },
   {
@@ -52980,5 +52990,5 @@
  },
  "fence": 653,
  "ledgerVersion": "1.0.0",
- "revision": 967
+ "revision": 968
 }
