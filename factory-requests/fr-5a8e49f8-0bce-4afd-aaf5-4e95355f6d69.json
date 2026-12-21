@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-5a8e49f8-0bce-4afd-aaf5-4e95355f6d69",
+  "sessionId": "gpt62-issue-allocation-20261221",
+  "operation": "defects.report",
+  "parameters": {
+    "component": "issues.status",
+    "defectKey": "trusted-synchronized-closure-git-replay-unavailable",
+    "title": "Verified synchronized COMPLETE fix repeatedly defers closure with GitUnavailable",
+    "expected": "Trusted closure recovery independently replays the signed clean synchronization tree and closes the registered COMPLETE issue after merge, or reports an actionable redacted replay-stage diagnostic.",
+    "actual": "Issue 1124 remains open after PR 1127 merged. Three trusted recovery jobs emitted RECONCILIATION_DEFERRED:GitUnavailable, even after the immediate-closure fix for 1128 merged. The status receipt confirms COMPLETE_MERGED_ISSUE_OPEN. The exception type alone does not identify which Git replay step failed.",
+    "reproduction": "Read canonical status fr-4dfc23d5-498b-48ef-8038-6af13668fd92 and trusted jobs 157123673398, 157134369633 and 157141724421 (runs 50901728044, 50901842059, 50905009146). Registered head 3b90da79121a2419b0195dac12b14f1952abfba4, signed sync d53ba3c6b6d1fc7ac79d1e4eceab0e758909c66d, merge 5f5aa551425acc9b8b6a5f1333bd45677fea8f46. GitHub commit metadata confirms valid signature and expected parents; overlapping changed files remote.py and test-legal-factory-remote.py. Distinct from scheduling delay 1128: actual recovery attempted repeatedly and failed.",
+    "impact": "Verified merged COMPLETE fixes remain open indefinitely when replay cannot run; no manual closure or weaker verification is acceptable.",
+    "evidenceRequestIds": [
+      "fr-4dfc23d5-498b-48ef-8038-6af13668fd92",
+      "fr-0f47b2ed-a1f3-4f4d-b063-fc31df7d59eb"
+    ],
+    "action": "FIND"
+  },
+  "baseCommit": "ca8803d778cfe0d290ecbf83ac3a82b2a951d109",
+  "createdAt": "2026-12-21T22:04:00Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
