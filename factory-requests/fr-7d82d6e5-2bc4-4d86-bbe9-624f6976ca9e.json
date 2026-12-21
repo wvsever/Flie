@@ -1,0 +1,2559 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-7d82d6e5-2bc4-4d86-bbe9-624f6976ca9e",
+  "sessionId": "gpt62-lr7c-20261220-1724-6f9c",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 661,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-97af373d06da532d3f9f5aa7",
+      "phase": "INITIAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "GPT-6.2",
+        "sessionId": "gpt62-lr7c-20261220-1724-6f9c"
+      },
+      "baseCommit": "90a437f1b5931cc7f8c0f91bcde2f1ad0fabc407",
+      "startedAt": "2026-12-21T07:59:02Z",
+      "completedAt": "2026-12-21T08:18:11Z",
+      "assigned": [
+        "lk-1f5ade70-6d9e-46a5-a50e-dd95b3ecf9d5",
+        "lk-27ec93fb-9008-4aeb-9b90-730c892299f0",
+        "lk-32b7c52c-c59e-4f59-8800-471756cac39b",
+        "lk-534f0f60-a344-4248-a1ce-965bc1ec622c",
+        "lk-58110c8a-7e2a-4691-9e5c-4619a233c91c",
+        "lk-73f76e0c-e2f7-4865-bf49-bc99fbbb66fb",
+        "lk-7822fcd6-6d80-4f87-a320-30860391c93d",
+        "lk-9236a9be-0aee-4a11-bfcf-5517816ea5ce",
+        "lk-fe8a217b-4f6c-4e21-b7d9-08ac35e1f692",
+        "lk-ff94d783-341c-4a56-aed6-c931f6aac2b0"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-1f5ade70-6d9e-46a5-a50e-dd95b3ecf9d5",
+          "inputSha256": "44256fa892e013225e4b29d09c09203c204c3b1fd24fedd05c9528a9e7867fe1",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "Article 2(10) defines environmental enforcement supervisors by competence for the spatial-planning code and/or the specified DABM rules or parts thereof, not necessarily both. Article 6 §3 also allows restriction to supervisors lacking judicial-police-agent status. Article 8 §4 of the framework decree requires actual appointment scope, oath, reasonable necessity, independence and proportionality. Article 6 §4 excludes listed local categories from oversight/investigation of environmental prescriptions for class 1 installations, not every spatial-planning function; sensory findings and necessary inspection/entry are retained. The actor list is not proof of any individual's authority.",
+              "proposedCorrection": "Use and/or scope, preserve judicial-police-status restriction and exact class 1 environmental exception, bind appointment and oath conditions; separate appointment eligibility from operational powers.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6",
+                "e7",
+                "e8",
+                "e9"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-7cbe20897bfbece1a8e09a80",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-548a34ad5d3120a2ee3a649a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-cbfc212d3baa59eb8e754aae",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1698f167eae7aac6f3de50cc",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-32192f1329247c675410b099",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Gazette publication of the 23 May 2025 decree, complete amendment chain and exact applicable version/transition under the Kaderdecreet; archived Codex versions do not independently establish current force.",
+            "Actual appointment order, art. 6 §1 and arts. 7–8; framework arts. 15 and 18 and classification list."
+          ],
+          "dependencyDigests": {},
+          "attestation": {
+            "propositionSha256": "44256fa892e013225e4b29d09c09203c204c3b1fd24fedd05c9528a9e7867fe1",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "notes": "Cited original passages read; context and current temporal authority incomplete. Prepared-pool prior-review exposure retained; no blind or legal PASS claim."
+        },
+        {
+          "propositionId": "lk-27ec93fb-9008-4aeb-9b90-730c892299f0",
+          "inputSha256": "2a77f5fec1b5fa709fb6c2716342d713a3943a7a9af31c1623a59c819e841341",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/conditions",
+              "explanation": "Article 9 §2 prescribes the stated hierarchy, including reasoned departure only from b–e; it also explicitly permits a supervisor-accepted method if no reference method exists and an accredited laboratory or accepted person/entity if no recognized person/entity exists. Annex 2 art. 19 requires a dated signed report, countersignature by the other supervisor or summoned witness, and delivery to the person against whom the result can be invoked or representative, not automatically any operator. The regulation permits measurement or testing by instruction and calibration of legally or permit-imposed equipment at the operator's expense after invitation. These qualifications are material.",
+              "proposedCorrection": "Separate reference-method hierarchy and fallback, measurement/testing, calibration and dated report delivery; name the precise report recipient and signature conditions.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6",
+                "e7",
+                "e8",
+                "e9",
+                "e10",
+                "e11"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-860fb2936e9bbed7f7bc840b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f887a08741e058994cab5f96",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f3ca0b3d3928636b26013834",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-54e23e96ac45b8b2f670fc55",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-cac19e0f9dde2d1f02fc4dbe",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c958bd1e1682107331b47aa3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-de6241b9042ddc585700e848",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ec957f8218bf12426b6c4866",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Gazette publication of the 23 May 2025 decree, complete amendment chain and exact applicable version/transition under the Kaderdecreet; archived Codex versions do not independently establish current force.",
+            "Applicable reference method and applicable nuisance limits; framework technical-control powers and any counter-measurement rule."
+          ],
+          "dependencyDigests": {},
+          "attestation": {
+            "propositionSha256": "2a77f5fec1b5fa709fb6c2716342d713a3943a7a9af31c1623a59c819e841341",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "notes": "Cited original passages read; context and current temporal authority incomplete. Prepared-pool prior-review exposure retained; no blind or legal PASS claim."
+        },
+        {
+          "propositionId": "lk-32b7c52c-c59e-4f59-8800-471756cac39b",
+          "inputSha256": "9503f43cd9dbcc9b756cb0e0cfd1ed4678fab545b9bb63399959918a573fb14e",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MAJOR",
+              "path": "/conditions",
+              "explanation": "Annex 1 art. 24 classifies breach of specified VLAREMA obligations as infringements. The 7.1.3 first-lid obligation is subject to 'unless otherwise provided in this chapter', omitted in the structured claim. The 7.3.1.2 annual report is selection-based for waste producers, but §2 excludes comparable household business waste collected by or for the municipality and requires differentiated annual totals per site. The same row separately covers raw-material producers without licensed waste-treatment facilities. The cited annex confirms electronic reporting of registered-data changes but does not itself establish the registrant categories of arts. 6.1.2 and 6.1.3. These are distinct predicates, not a universal contractor obligation.",
+              "proposedCorrection": "Add statutory exception, precise reporting scope and site breakdown; verify the underlying VLAREMA registration provisions and split distinct infringement predicates without inferring sanctions for unlisted provisions.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-3f4ff264ea5735b07ab2361b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7f3ee4ef34cf42ca67fcc971",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Gazette publication of the 23 May 2025 decree, complete amendment chain and exact applicable version/transition under the Kaderdecreet; archived Codex versions do not independently establish current force.",
+            "Current VLAREMA arts. 6.1.2.4, 6.1.3.4, 7.1.3, 7.3.1.1–2 and DABM art. 16.6.6; registration and selection evidence."
+          ],
+          "dependencyDigests": {},
+          "attestation": {
+            "propositionSha256": "9503f43cd9dbcc9b756cb0e0cfd1ed4678fab545b9bb63399959918a573fb14e",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "notes": "Cited original passages read; context and current temporal authority incomplete. Prepared-pool prior-review exposure retained; no blind or legal PASS claim."
+        },
+        {
+          "propositionId": "lk-534f0f60-a344-4248-a1ce-965bc1ec622c",
+          "inputSha256": "83806f2fe4a19d531e16f7ce1e4537afc86b2d44443508bfd0a9983e2a7da42a",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "Annex 2 art. 13 §1 requires on-site packaging and sealing of parts NOT analyzed on site, rather than all samples being sealed. Article 16 specifies the recognized laboratory employing the registered sampler, not any recognized laboratory, and prompt notification when a counter-sample cannot be accepted. Article 15 has a fallback recipient when the target or representative is unknown; art. 17 requires preservation conditions and delivery to the analytical laboratory no later than first working day unless the reference method states otherwise. Single-part air/fertilizer/dead-animal samples are permissions, not universal exclusions. The ten-day hold and five-working-day report period are supported.",
+              "proposedCorrection": "Correct conditional sealing and precise recipient; distinguish sampling, custody, report and counter-analysis, and include preservation, dispatch, prompt-notification and fallback recipient conditions.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6",
+                "e7",
+                "e8",
+                "e9",
+                "e10",
+                "e11",
+                "e12",
+                "e13"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-1d3d0b442baafc410ee58c78",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a48d70146be15a7b570940cb",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1ee0f4fce9fa07dc93b99da2",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a76738b88a463dcc94c341c4",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ea13ec8377b75eb48ea50225",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9f1096434b59c22782126fd0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7bb821597235b53bf7a8604f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-93531ce05d954ecdca8e11c7",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-43804843b9d2660f1d93e816",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-12b99dd91338f2149f5856d2",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Gazette publication of the 23 May 2025 decree, complete amendment chain and exact applicable version/transition under the Kaderdecreet; archived Codex versions do not independently establish current force.",
+            "Full annex 2 arts. 9, 12 §2, 13–14, applicable reference methods and framework art. 15."
+          ],
+          "dependencyDigests": {},
+          "attestation": {
+            "propositionSha256": "83806f2fe4a19d531e16f7ce1e4537afc86b2d44443508bfd0a9983e2a7da42a",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "notes": "Cited original passages read; context and current temporal authority incomplete. Prepared-pool prior-review exposure retained; no blind or legal PASS claim."
+        },
+        {
+          "propositionId": "lk-58110c8a-7e2a-4691-9e5c-4619a233c91c",
+          "inputSha256": "1eb20661831b48aaa32aeaa3f79a99917505b2556b50065c95edeb61d4ebefb0",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MAJOR",
+              "path": "/timing/1/text",
+              "explanation": "Article 14 §5 expressly suspends the 90-day decision period from the advice request until advice or expiry of the advice period for public restoration measures concerning interests protected by the spatial-planning code. The advice period is 45 days, with non-binding advice. Extension by 60 days requires notification sent within the initial 90-day period; untimely extension notification also causes lapse. The stated deadlines omit both qualifications. Section 1 further requires identity/address, signature and representative authorization unless counsel is a registered lawyer/trainee, and permits seven-day regularization after notice. A bare twenty-day reminder cannot determine admissibility.",
+              "proposedCorrection": "Add exact suspension and extension-notification predicates and lapse consequences; separate appeal admissibility, suspensive effect and minister decision deadline, and include applicable identity/signature/regularization conditions.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6",
+                "e7",
+                "e8",
+                "e9",
+                "e10",
+                "e11"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-c761ede7bd4616f2e73087bc",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-14e01bf6b56e7d02f3cf6193",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-11ce53f04c9226d4540ca20d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c5086fa5552281050bb9fa48",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Gazette publication of the 23 May 2025 decree, complete amendment chain and exact applicable version/transition under the Kaderdecreet; archived Codex versions do not independently establish current force.",
+            "Framework arts. 52, 98, 102/2 and applicable computation rules; art. 14 §§3–4 and actual advice/notification events."
+          ],
+          "dependencyDigests": {},
+          "attestation": {
+            "propositionSha256": "1eb20661831b48aaa32aeaa3f79a99917505b2556b50065c95edeb61d4ebefb0",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "notes": "Cited original passages read; context and current temporal authority incomplete. Prepared-pool prior-review exposure retained; no blind or legal PASS claim."
+        },
+        {
+          "propositionId": "lk-73f76e0c-e2f7-4865-bf49-bc99fbbb66fb",
+          "inputSha256": "104ceaf943caf435131a3d3b65bd71b1e487544eb8d5d58937877bbda8e9183e",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MAJOR",
+              "path": "/conditions",
+              "explanation": "Article 13 §2 makes the framework art. 96 second-lid items 1–3 part of admissibility: plausible breach and direct harm (subject to eligible authority/legal-person exception), plausible remedial mitigation/end of harm, and overview of previous same-damage requests. Article 96 additionally excludes requests conflicting with existing judicial or final administrative decisions even if not yet definitive. Article 13 §1 expressly allows forwarding from an incompetent authority and joint decision for a disclosed combined environmental/spatial-planning breach submitted to one competent authority. Signature authorization/inventory and mayor substitute also matter. The current record omits these material conditions, while the 60-day notification and 7-day regularization are supported.",
+              "proposedCorrection": "Add all applicable admissibility conditions with exception for eligible public/legal-person requests; distinguish misdirected and combined requests from impermissible multiple filing, and preserve formal signature and evidence requirements.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6",
+                "e7",
+                "e8",
+                "e9",
+                "e10",
+                "e11"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-1ecc46eabb83423188ee081a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1b4639623f3c5c5728cfb6ed",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ce6793b8698d91cad06208b5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a04b348dab61a45307585196",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Gazette publication of the 23 May 2025 decree, complete amendment chain and exact applicable version/transition under the Kaderdecreet; archived Codex versions do not independently establish current force.",
+            "DABM art. 16.1.3, Act of 12 January 1993 art. 1, precise notification rules and competent authority appointments."
+          ],
+          "dependencyDigests": {},
+          "attestation": {
+            "propositionSha256": "104ceaf943caf435131a3d3b65bd71b1e487544eb8d5d58937877bbda8e9183e",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "notes": "Cited original passages read; context and current temporal authority incomplete. Prepared-pool prior-review exposure retained; no blind or legal PASS claim."
+        },
+        {
+          "propositionId": "lk-7822fcd6-6d80-4f87-a320-30860391c93d",
+          "inputSha256": "400f28c55d765052463dab8a3e25dce38310434549f428af1ecaf12e728018f8",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions",
+              "explanation": "Article 17 §3 makes transfer without consideration or destruction alternatives ONLY when sale is not possible. It requires reasonable efforts to identify the right holder and notify that person in time of intended transfer or destruction, not represented in the structured action. The 90-day period runs from removal and may be shortened where combined storage and estimated disposition costs become disproportionate; the 14-day protection from provision of custody report is distinct, subject to hazardous/perishable substances. Section 2 restricts withholding to storage costs when none of the right holders is a restoration-liable offender or specified rights holder.",
+              "proposedCorrection": "Explicitly preserve sale-first hierarchy, reasonable identification/notice efforts, separate cost and timing conditions, and distinguish custody documentation from subsequent disposition.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6",
+                "e7",
+                "e8",
+                "e9"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-50262597b9939577d1552427",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a1cda132b27b724c7d918d11",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-76aea3365bdd8ad7183fccf9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Gazette publication of the 23 May 2025 decree, complete amendment chain and exact applicable version/transition under the Kaderdecreet; archived Codex versions do not independently establish current force.",
+            "Framework art. 71 §§1–2, full enforcement decision and actual custody/notice evidence."
+          ],
+          "dependencyDigests": {},
+          "attestation": {
+            "propositionSha256": "400f28c55d765052463dab8a3e25dce38310434549f428af1ecaf12e728018f8",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "notes": "Cited original passages read; context and current temporal authority incomplete. Prepared-pool prior-review exposure retained; no blind or legal PASS claim."
+        },
+        {
+          "propositionId": "lk-9236a9be-0aee-4a11-bfcf-5517816ea5ce",
+          "inputSha256": "cb37965a1a19d99f260a31716eafe82aa7b05d79e21ee018e380f1b77e0328a4",
+          "digestVersion": "2",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "Article 20 repeals six listed instruments, including the three cited; art. 25 separately brings specified chapters of the 26 April 2024 decree, art. 57ter of the nature decree and the enforcement decree into force on 1 April 2026 except art. 18 the day following publication. The 29 July 2025 version heading for art. 18 supports a date reading but not the article's allocation subject; cited p-12346 contains the heading only. Commencement and repeal have distinct legal effects and should not be combined with a generalized claim that earlier conduct is governed by new measures.",
+              "proposedCorrection": "Split commencement by instrument and individual repeals; retain exact exception for art. 18, bind full article and authentic publication, and verify transitional application for pre-April 2026 facts.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-4c9897f575ba170c8670cff4",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-12346bfad00a80e84e5d5947",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Gazette publication of the 23 May 2025 decree, complete amendment chain and exact applicable version/transition under the Kaderdecreet; archived Codex versions do not independently establish current force.",
+            "Authentic art. 18 full text and publication date, 26 April 2024 implementation provisions and transitional framework."
+          ],
+          "dependencyDigests": {},
+          "attestation": {
+            "propositionSha256": "cb37965a1a19d99f260a31716eafe82aa7b05d79e21ee018e380f1b77e0328a4",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "notes": "Cited original passages read; context and current temporal authority incomplete. Prepared-pool prior-review exposure retained; no blind or legal PASS claim."
+        },
+        {
+          "propositionId": "lk-fe8a217b-4f6c-4e21-b7d9-08ac35e1f692",
+          "inputSha256": "d773cbb1b0d085f36f9e339f44c3b1a8a49566cdd85909d94d7b4ed77f0fe3cb",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MAJOR",
+              "path": "/conditions",
+              "explanation": "Archived art. 6.4.2 §3 version 1449251 expressly sets registration before 1 January 2023 on pain of inadmissibility. This is a historical application window, not a present entitlement. Paragraph 3 is tied to the premium in §1 and includes mandatory identifying/contact information, payment account, EAN of decentralized production and a signed declaration of prosumer tariff payment. The narrow deadline is supported, but full eligibility, any extensions or transitional provisions and exact historical validity are not independently established.",
+              "proposedCorrection": "Retain as a historical deadline only; bind §1 eligibility and §3 required data, amendment and closing history before any historical audit use. Never generate an open subsidy reminder.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-0594c8c73e1e78cbcd78d7f9",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "Authentic versions of article 6.4.2 §§1–3, commencement/expiry and any extension or transitional amendment after publisher version 1449251."
+          ],
+          "dependencyDigests": {},
+          "attestation": {
+            "propositionSha256": "d773cbb1b0d085f36f9e339f44c3b1a8a49566cdd85909d94d7b4ed77f0fe3cb",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "notes": "Cited original passages read; context and current temporal authority incomplete. Prepared-pool prior-review exposure retained; no blind or legal PASS claim."
+        },
+        {
+          "propositionId": "lk-ff94d783-341c-4a56-aed6-c931f6aac2b0",
+          "inputSha256": "31a42b778aa3dfb3d13882d5ac7e01549a748d6c7931ceb025fc91268385c0f4",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MAJOR",
+              "path": "/conditions",
+              "explanation": "Art. 6.7.2 version 1508299 supports delivery within 60 days AFTER the day of receiving the VEKA request. Its first lid restricts request scope to horizontal roof area and other data necessary for monitoring chapter obligations, for named building right holders or electricity customers of buildings connected to the same offtake point, with gross electricity offtake exceeding 1 GWh per calendar year from 2021. Merely referencing persons 'described in article 6.7.2' leaves this threshold and connection predicate implicit and risks applying the deadline to all roof owners. The exact starting day should be preserved.",
+              "proposedCorrection": "Encode the same-offtake-point and strict greater-than-1-GWh threshold, request purpose and named actors; specify day after receipt as the start and verify chapter scope/current version.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-3e8c750b8a27bbf7adc7bf86",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "Authentic current art. 6.7.2 and chapter obligations, amendments after version 1508299, applicable definitions of gross offtake and connection, actual request/consumption evidence."
+          ],
+          "dependencyDigests": {},
+          "attestation": {
+            "propositionSha256": "31a42b778aa3dfb3d13882d5ac7e01549a748d6c7931ceb025fc91268385c0f4",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "notes": "Cited original passages read; context and current temporal authority incomplete. Prepared-pool prior-review exposure retained; no blind or legal PASS claim."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at 90a437f1b5931cc7f8c0f91bcde2f1ad0fabc407",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 10.4
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at 90a437f1b5931cc7f8c0f91bcde2f1ad0fabc407",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 4.1
+        }
+      ],
+      "notes": "Independent LR7-C semantic reassessment of ten exclusively allocated members; reused immutable shared preparation receipt and read all 41 cited passages. Known exposure, context omissions and temporal uncertainties explicitly retained; no legal PASS or verified current validity inferred."
+    },
+    "assessments": [
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-1f5ade70-6d9e-46a5-a50e-dd95b3ecf9d5",
+        "propositionDigest": "44256fa892e013225e4b29d09c09203c204c3b1fd24fedd05c9528a9e7867fe1",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-environmental-enforcement-government-decree-2025-05-23": "243711fd0d4249eca37cbc0b92cd8afdc6ceb13cf16da4cbf45776c67178a87b",
+          "flemish-enforcement-framework-decree-2023": "75117e5f78e18cd79c1e0546c0ca3778b58eb4a9fffffed7dda73dff95a3cf8e"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-21",
+        "reviewerSession": "gpt62-lr7c-20261220-1724-6f9c",
+        "resultReference": "docs/legal-knowledge/review/results/lp-97af373d06da532d3f9f5aa7-INITIAL_REVIEW-gpt62-lr7c-20261220-1724-6f9c.json",
+        "resultSha256": "7601587cddbb146bd732e66f372950a1a7a817ac4cbf9e1ec0cccd4fe554e367",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "Article 2(10) defines environmental enforcement supervisors by competence for the spatial-planning code and/or the specified DABM rules or parts thereof, not necessarily both. Article 6 §3 also allows restriction to supervisors lacking judicial-police-agent status. Article 8 §4 of the framework decree requires actual appointment scope, oath, reasonable necessity, independence and proportionality. Article 6 §4 excludes listed local categories from oversight/investigation of environmental prescriptions for class 1 installations, not every spatial-planning function; sensory findings and necessary inspection/entry are retained. The actor list is not proof of any individual's authority.",
+            "reviewedScope": "Omgevingshandhavingsbesluit arts. 2, 10° and 6: supervisors competent for environmental enforcement include designated staff of the Department of Environment, ANB, OVAM, VEKA, VMM, VLM, Department of Care, AWV, MOW, MDK and De Vlaamse Waterweg; their remit can be limited to spatial planning, environmental management, environmental hygiene or noise rules; municipal, intermunicipal, police, special field warden and provincial supervisors are not competent for class 1 installations except for findings by sensory observation and the related inspection and entry",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9"
+            ],
+            "missingSources": [
+              "Authentic Gazette publication of the 23 May 2025 decree, complete amendment chain and exact applicable version/transition under the Kaderdecreet; archived Codex versions do not independently establish current force.",
+              "Actual appointment order, art. 6 §1 and arts. 7–8; framework arts. 15 and 18 and classification list."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Article 2(10) defines environmental enforcement supervisors by competence for the spatial-planning code and/or the specified DABM rules or parts thereof, not necessarily both. Article 6 §3 also allows restriction to supervisors lacking judicial-police-agent status. Article 8 §4 of the framework decree requires actual appointment scope, oath, reasonable necessity, independence and proportionality. Article 6 §4 excludes listed local categories from oversight/investigation of environmental prescriptions for class 1 installations, not every spatial-planning function; sensory findings and necessary inspection/entry are retained. The actor list is not proof of any individual's authority.",
+            "reviewedScope": "Omgevingshandhavingsbesluit arts. 2, 10° and 6: supervisors competent for environmental enforcement include designated staff of the Department of Environment, ANB, OVAM, VEKA, VMM, VLM, Department of Care, AWV, MOW, MDK and De Vlaamse Waterweg; their remit can be limited to spatial planning, environmental management, environmental hygiene or noise rules; municipal, intermunicipal, police, special field warden and provincial supervisors are not competent for class 1 installations except for findings by sensory observation and the related inspection and entry",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9"
+            ],
+            "missingSources": [
+              "Authentic Gazette publication of the 23 May 2025 decree, complete amendment chain and exact applicable version/transition under the Kaderdecreet; archived Codex versions do not independently establish current force.",
+              "Actual appointment order, art. 6 §1 and arts. 7–8; framework arts. 15 and 18 and classification list."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Cited originals read; material current authority or context is not fully established.",
+            "reviewedScope": "Omgevingshandhavingsbesluit arts. 2, 10° and 6: supervisors competent for environmental enforcement include designated staff of the Department of Environment, ANB, OVAM, VEKA, VMM, VLM, Department of Care, AWV, MOW, MDK and De Vlaamse Waterweg; their remit can be limited to spatial planning, environmental management, environmental hygiene or noise rules; municipal, intermunicipal, police, special field warden and provincial supervisors are not competent for class 1 installations except for findings by sensory observation and the related inspection and entry",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9"
+            ],
+            "missingSources": [
+              "Authentic Gazette publication of the 23 May 2025 decree, complete amendment chain and exact applicable version/transition under the Kaderdecreet; archived Codex versions do not independently establish current force.",
+              "Actual appointment order, art. 6 §1 and arts. 7–8; framework arts. 15 and 18 and classification list."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "The archived text and dated annotations establish a reading, not an independently verified current validity interval. Authentic Gazette publication of the 23 May 2025 decree, complete amendment chain and exact applicable version/transition under the Kaderdecreet; archived Codex versions do not independently establish current force.",
+            "reviewedScope": "Omgevingshandhavingsbesluit arts. 2, 10° and 6: supervisors competent for environmental enforcement include designated staff of the Department of Environment, ANB, OVAM, VEKA, VMM, VLM, Department of Care, AWV, MOW, MDK and De Vlaamse Waterweg; their remit can be limited to spatial planning, environmental management, environmental hygiene or noise rules; municipal, intermunicipal, police, special field warden and provincial supervisors are not competent for class 1 installations except for findings by sensory observation and the related inspection and entry",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9"
+            ],
+            "missingSources": [
+              "Authentic Gazette publication of the 23 May 2025 decree, complete amendment chain and exact applicable version/transition under the Kaderdecreet; archived Codex versions do not independently establish current force.",
+              "Actual appointment order, art. 6 §1 and arts. 7–8; framework arts. 15 and 18 and classification list."
+            ]
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "Flemish site with an actual appointed supervisor; applicable regulatory package, class of installation, jurisdiction and task determine authority.",
+            "reviewedScope": "Omgevingshandhavingsbesluit arts. 2, 10° and 6: supervisors competent for environmental enforcement include designated staff of the Department of Environment, ANB, OVAM, VEKA, VMM, VLM, Department of Care, AWV, MOW, MDK and De Vlaamse Waterweg; their remit can be limited to spatial planning, environmental management, environmental hygiene or noise rules; municipal, intermunicipal, police, special field warden and provincial supervisors are not competent for class 1 installations except for findings by sensory observation and the related inspection and entry",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9"
+            ],
+            "missingSources": [
+              "Authentic Gazette publication of the 23 May 2025 decree, complete amendment chain and exact applicable version/transition under the Kaderdecreet; archived Codex versions do not independently establish current force.",
+              "Actual appointment order, art. 6 §1 and arts. 7–8; framework arts. 15 and 18 and classification list."
+            ],
+            "scenario": {
+              "actor": "Supervisors competent for environmental enforcement (toezichthouders, bevoegd voor omgevingshandhaving): Flemish staff designated by the head of their entity, and supervisors appointed by municipalities, intermunicipal bodies, police services, provinces and special field wardens under art. 8, § 2 of the Kaderdecreet.",
+              "jurisdiction": "BE",
+              "facts": [
+                "Flemish site with an actual appointed supervisor; applicable regulatory package, class of installation, jurisdiction and task determine authority."
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Distinct operative predicates, actors, conditions or time regimes. Article 2(10) defines environmental enforcement supervisors by competence for the spatial-planning code and/or the specified DABM rules or parts thereof, not necessarily both. Article 6 §3 also allows restriction to supervisors lacking judicial-police-agent status. Article 8 §4 of the framework decree requires actual appointment scope, oath, reasonable necessity, independence and proportionality. Article 6 §4 excludes listed local categories from oversight/investigation of environmental prescriptions for class 1 installations, not every spatial-planning function; sensory findings and necessary inspection/entry are retained. The actor list is not proof of any individual's authority.",
+            "reviewedScope": "Omgevingshandhavingsbesluit arts. 2, 10° and 6: supervisors competent for environmental enforcement include designated staff of the Department of Environment, ANB, OVAM, VEKA, VMM, VLM, Department of Care, AWV, MOW, MDK and De Vlaamse Waterweg; their remit can be limited to spatial planning, environmental management, environmental hygiene or noise rules; municipal, intermunicipal, police, special field warden and provincial supervisors are not competent for class 1 installations except for findings by sensory observation and the related inspection and entry",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No complete semantic comparison of the surrounding corpus was performed.",
+            "reviewedScope": "Omgevingshandhavingsbesluit arts. 2, 10° and 6: supervisors competent for environmental enforcement include designated staff of the Department of Environment, ANB, OVAM, VEKA, VMM, VLM, Department of Care, AWV, MOW, MDK and De Vlaamse Waterweg; their remit can be limited to spatial planning, environmental management, environmental hygiene or noise rules; municipal, intermunicipal, police, special field warden and provincial supervisors are not competent for class 1 installations except for findings by sensory observation and the related inspection and entry",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9"
+            ],
+            "missingSources": [
+              "Corpus-wide semantic duplicate and overlap verification."
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Use and/or scope, preserve judicial-police-status restriction and exact class 1 environmental exception, bind appointment and oath conditions; separate appointment eligibility from operational powers.",
+            "reviewedScope": "Omgevingshandhavingsbesluit arts. 2, 10° and 6: supervisors competent for environmental enforcement include designated staff of the Department of Environment, ANB, OVAM, VEKA, VMM, VLM, Department of Care, AWV, MOW, MDK and De Vlaamse Waterweg; their remit can be limited to spatial planning, environmental management, environmental hygiene or noise rules; municipal, intermunicipal, police, special field warden and provincial supervisors are not competent for class 1 installations except for findings by sensory observation and the related inspection and entry",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9"
+            ],
+            "missingSources": [
+              "Authentic Gazette publication of the 23 May 2025 decree, complete amendment chain and exact applicable version/transition under the Kaderdecreet; archived Codex versions do not independently establish current force.",
+              "Actual appointment order, art. 6 §1 and arts. 7–8; framework arts. 15 and 18 and classification list."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONDITIONAL",
+            "rationale": "Supports logging inspectors and the basis of an inspection without adjudicating their legal authority.",
+            "reviewedScope": "Omgevingshandhavingsbesluit arts. 2, 10° and 6: supervisors competent for environmental enforcement include designated staff of the Department of Environment, ANB, OVAM, VEKA, VMM, VLM, Department of Care, AWV, MOW, MDK and De Vlaamse Waterweg; their remit can be limited to spatial planning, environmental management, environmental hygiene or noise rules; municipal, intermunicipal, police, special field warden and provincial supervisors are not competent for class 1 installations except for findings by sensory observation and the related inspection and entry",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": []
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-27ec93fb-9008-4aeb-9b90-730c892299f0",
+        "propositionDigest": "2a77f5fec1b5fa709fb6c2716342d713a3943a7a9af31c1623a59c819e841341",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-environmental-enforcement-government-decree-2025-05-23": "243711fd0d4249eca37cbc0b92cd8afdc6ceb13cf16da4cbf45776c67178a87b"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-21",
+        "reviewerSession": "gpt62-lr7c-20261220-1724-6f9c",
+        "resultReference": "docs/legal-knowledge/review/results/lp-97af373d06da532d3f9f5aa7-INITIAL_REVIEW-gpt62-lr7c-20261220-1724-6f9c.json",
+        "resultSha256": "7601587cddbb146bd732e66f372950a1a7a817ac4cbf9e1ec0cccd4fe554e367",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "Article 9 §2 prescribes the stated hierarchy, including reasoned departure only from b–e; it also explicitly permits a supervisor-accepted method if no reference method exists and an accredited laboratory or accepted person/entity if no recognized person/entity exists. Annex 2 art. 19 requires a dated signed report, countersignature by the other supervisor or summoned witness, and delivery to the person against whom the result can be invoked or representative, not automatically any operator. The regulation permits measurement or testing by instruction and calibration of legally or permit-imposed equipment at the operator's expense after invitation. These qualifications are material.",
+            "reviewedScope": "Omgevingshandhavingsbesluit art. 9 § 2 and annex 2, arts. 5-7, 18 and 19: technical controls of noise, vibration and light nuisance consist of measuring the sound level, vibrations and light intensity; supervisors decide when and under which operating conditions measurements take place, may use measuring equipment imposed on the operator and have it calibrated at the operator's cost after inviting the operator, and send a copy of the measurement report within five working days; reference methods follow a fixed hierarchy (law, NBN, CEN, ISO, VITO)",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11"
+            ],
+            "missingSources": [
+              "Authentic Gazette publication of the 23 May 2025 decree, complete amendment chain and exact applicable version/transition under the Kaderdecreet; archived Codex versions do not independently establish current force.",
+              "Applicable reference method and applicable nuisance limits; framework technical-control powers and any counter-measurement rule."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Article 9 §2 prescribes the stated hierarchy, including reasoned departure only from b–e; it also explicitly permits a supervisor-accepted method if no reference method exists and an accredited laboratory or accepted person/entity if no recognized person/entity exists. Annex 2 art. 19 requires a dated signed report, countersignature by the other supervisor or summoned witness, and delivery to the person against whom the result can be invoked or representative, not automatically any operator. The regulation permits measurement or testing by instruction and calibration of legally or permit-imposed equipment at the operator's expense after invitation. These qualifications are material.",
+            "reviewedScope": "Omgevingshandhavingsbesluit art. 9 § 2 and annex 2, arts. 5-7, 18 and 19: technical controls of noise, vibration and light nuisance consist of measuring the sound level, vibrations and light intensity; supervisors decide when and under which operating conditions measurements take place, may use measuring equipment imposed on the operator and have it calibrated at the operator's cost after inviting the operator, and send a copy of the measurement report within five working days; reference methods follow a fixed hierarchy (law, NBN, CEN, ISO, VITO)",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11"
+            ],
+            "missingSources": [
+              "Authentic Gazette publication of the 23 May 2025 decree, complete amendment chain and exact applicable version/transition under the Kaderdecreet; archived Codex versions do not independently establish current force.",
+              "Applicable reference method and applicable nuisance limits; framework technical-control powers and any counter-measurement rule."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Cited originals read; material current authority or context is not fully established.",
+            "reviewedScope": "Omgevingshandhavingsbesluit art. 9 § 2 and annex 2, arts. 5-7, 18 and 19: technical controls of noise, vibration and light nuisance consist of measuring the sound level, vibrations and light intensity; supervisors decide when and under which operating conditions measurements take place, may use measuring equipment imposed on the operator and have it calibrated at the operator's cost after inviting the operator, and send a copy of the measurement report within five working days; reference methods follow a fixed hierarchy (law, NBN, CEN, ISO, VITO)",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11"
+            ],
+            "missingSources": [
+              "Authentic Gazette publication of the 23 May 2025 decree, complete amendment chain and exact applicable version/transition under the Kaderdecreet; archived Codex versions do not independently establish current force.",
+              "Applicable reference method and applicable nuisance limits; framework technical-control powers and any counter-measurement rule."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "The archived text and dated annotations establish a reading, not an independently verified current validity interval. Authentic Gazette publication of the 23 May 2025 decree, complete amendment chain and exact applicable version/transition under the Kaderdecreet; archived Codex versions do not independently establish current force.",
+            "reviewedScope": "Omgevingshandhavingsbesluit art. 9 § 2 and annex 2, arts. 5-7, 18 and 19: technical controls of noise, vibration and light nuisance consist of measuring the sound level, vibrations and light intensity; supervisors decide when and under which operating conditions measurements take place, may use measuring equipment imposed on the operator and have it calibrated at the operator's cost after inviting the operator, and send a copy of the measurement report within five working days; reference methods follow a fixed hierarchy (law, NBN, CEN, ISO, VITO)",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11"
+            ],
+            "missingSources": [
+              "Authentic Gazette publication of the 23 May 2025 decree, complete amendment chain and exact applicable version/transition under the Kaderdecreet; archived Codex versions do not independently establish current force.",
+              "Applicable reference method and applicable nuisance limits; framework technical-control powers and any counter-measurement rule."
+            ]
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "Competent supervisor conducting or commissioning a technical control; operator's equipment and recognized entities only under stated predicates.",
+            "reviewedScope": "Omgevingshandhavingsbesluit art. 9 § 2 and annex 2, arts. 5-7, 18 and 19: technical controls of noise, vibration and light nuisance consist of measuring the sound level, vibrations and light intensity; supervisors decide when and under which operating conditions measurements take place, may use measuring equipment imposed on the operator and have it calibrated at the operator's cost after inviting the operator, and send a copy of the measurement report within five working days; reference methods follow a fixed hierarchy (law, NBN, CEN, ISO, VITO)",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11"
+            ],
+            "missingSources": [
+              "Authentic Gazette publication of the 23 May 2025 decree, complete amendment chain and exact applicable version/transition under the Kaderdecreet; archived Codex versions do not independently establish current force.",
+              "Applicable reference method and applicable nuisance limits; framework technical-control powers and any counter-measurement rule."
+            ],
+            "scenario": {
+              "actor": "Supervisors competent for environmental enforcement carrying out measurements, and the operator of a classified installation or activity.",
+              "jurisdiction": "BE",
+              "facts": [
+                "Competent supervisor conducting or commissioning a technical control; operator's equipment and recognized entities only under stated predicates."
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Distinct operative predicates, actors, conditions or time regimes. Article 9 §2 prescribes the stated hierarchy, including reasoned departure only from b–e; it also explicitly permits a supervisor-accepted method if no reference method exists and an accredited laboratory or accepted person/entity if no recognized person/entity exists. Annex 2 art. 19 requires a dated signed report, countersignature by the other supervisor or summoned witness, and delivery to the person against whom the result can be invoked or representative, not automatically any operator. The regulation permits measurement or testing by instruction and calibration of legally or permit-imposed equipment at the operator's expense after invitation. These qualifications are material.",
+            "reviewedScope": "Omgevingshandhavingsbesluit art. 9 § 2 and annex 2, arts. 5-7, 18 and 19: technical controls of noise, vibration and light nuisance consist of measuring the sound level, vibrations and light intensity; supervisors decide when and under which operating conditions measurements take place, may use measuring equipment imposed on the operator and have it calibrated at the operator's cost after inviting the operator, and send a copy of the measurement report within five working days; reference methods follow a fixed hierarchy (law, NBN, CEN, ISO, VITO)",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No complete semantic comparison of the surrounding corpus was performed.",
+            "reviewedScope": "Omgevingshandhavingsbesluit art. 9 § 2 and annex 2, arts. 5-7, 18 and 19: technical controls of noise, vibration and light nuisance consist of measuring the sound level, vibrations and light intensity; supervisors decide when and under which operating conditions measurements take place, may use measuring equipment imposed on the operator and have it calibrated at the operator's cost after inviting the operator, and send a copy of the measurement report within five working days; reference methods follow a fixed hierarchy (law, NBN, CEN, ISO, VITO)",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11"
+            ],
+            "missingSources": [
+              "Corpus-wide semantic duplicate and overlap verification."
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Separate reference-method hierarchy and fallback, measurement/testing, calibration and dated report delivery; name the precise report recipient and signature conditions.",
+            "reviewedScope": "Omgevingshandhavingsbesluit art. 9 § 2 and annex 2, arts. 5-7, 18 and 19: technical controls of noise, vibration and light nuisance consist of measuring the sound level, vibrations and light intensity; supervisors decide when and under which operating conditions measurements take place, may use measuring equipment imposed on the operator and have it calibrated at the operator's cost after inviting the operator, and send a copy of the measurement report within five working days; reference methods follow a fixed hierarchy (law, NBN, CEN, ISO, VITO)",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11"
+            ],
+            "missingSources": [
+              "Authentic Gazette publication of the 23 May 2025 decree, complete amendment chain and exact applicable version/transition under the Kaderdecreet; archived Codex versions do not independently establish current force.",
+              "Applicable reference method and applicable nuisance limits; framework technical-control powers and any counter-measurement rule."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONDITIONAL",
+            "rationale": "Inspection recordkeeping for site noise, vibration and light controls; no automated finding of nuisance.",
+            "reviewedScope": "Omgevingshandhavingsbesluit art. 9 § 2 and annex 2, arts. 5-7, 18 and 19: technical controls of noise, vibration and light nuisance consist of measuring the sound level, vibrations and light intensity; supervisors decide when and under which operating conditions measurements take place, may use measuring equipment imposed on the operator and have it calibrated at the operator's cost after inviting the operator, and send a copy of the measurement report within five working days; reference methods follow a fixed hierarchy (law, NBN, CEN, ISO, VITO)",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": []
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-32b7c52c-c59e-4f59-8800-471756cac39b",
+        "propositionDigest": "9503f43cd9dbcc9b756cb0e0cfd1ed4678fab545b9bb63399959918a573fb14e",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-environmental-enforcement-government-decree-2025-05-23": "243711fd0d4249eca37cbc0b92cd8afdc6ceb13cf16da4cbf45776c67178a87b"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-21",
+        "reviewerSession": "gpt62-lr7c-20261220-1724-6f9c",
+        "resultReference": "docs/legal-knowledge/review/results/lp-97af373d06da532d3f9f5aa7-INITIAL_REVIEW-gpt62-lr7c-20261220-1724-6f9c.json",
+        "resultSha256": "7601587cddbb146bd732e66f372950a1a7a817ac4cbf9e1ec0cccd4fe554e367",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "Annex 1 art. 24 classifies breach of specified VLAREMA obligations as infringements. The 7.1.3 first-lid obligation is subject to 'unless otherwise provided in this chapter', omitted in the structured claim. The 7.3.1.2 annual report is selection-based for waste producers, but §2 excludes comparable household business waste collected by or for the municipality and requires differentiated annual totals per site. The same row separately covers raw-material producers without licensed waste-treatment facilities. The cited annex confirms electronic reporting of registered-data changes but does not itself establish the registrant categories of arts. 6.1.2 and 6.1.3. These are distinct predicates, not a universal contractor obligation.",
+            "reviewedScope": "Omgevingshandhavingsbesluit annex 1, art. 24 (VLAREMA, version from 23 July 2026): it is an administrative infringement for a producer of business waste (among other actors) not to supply waste and material data on simple request of OVAM (VLAREMA art. 7.1.3), for a selected waste producer not to report the waste produced in the previous calendar year (art. 7.3.1.2 § 1), and for a registered collector or waste transporter not to report changes in its registered data electronically to OVAM (arts. 6.1.2.4 and 6.1.3.4)",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ],
+            "missingSources": [
+              "Authentic Gazette publication of the 23 May 2025 decree, complete amendment chain and exact applicable version/transition under the Kaderdecreet; archived Codex versions do not independently establish current force.",
+              "Current VLAREMA arts. 6.1.2.4, 6.1.3.4, 7.1.3, 7.3.1.1–2 and DABM art. 16.6.6; registration and selection evidence."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Annex 1 art. 24 classifies breach of specified VLAREMA obligations as infringements. The 7.1.3 first-lid obligation is subject to 'unless otherwise provided in this chapter', omitted in the structured claim. The 7.3.1.2 annual report is selection-based for waste producers, but §2 excludes comparable household business waste collected by or for the municipality and requires differentiated annual totals per site. The same row separately covers raw-material producers without licensed waste-treatment facilities. The cited annex confirms electronic reporting of registered-data changes but does not itself establish the registrant categories of arts. 6.1.2 and 6.1.3. These are distinct predicates, not a universal contractor obligation.",
+            "reviewedScope": "Omgevingshandhavingsbesluit annex 1, art. 24 (VLAREMA, version from 23 July 2026): it is an administrative infringement for a producer of business waste (among other actors) not to supply waste and material data on simple request of OVAM (VLAREMA art. 7.1.3), for a selected waste producer not to report the waste produced in the previous calendar year (art. 7.3.1.2 § 1), and for a registered collector or waste transporter not to report changes in its registered data electronically to OVAM (arts. 6.1.2.4 and 6.1.3.4)",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ],
+            "missingSources": [
+              "Authentic Gazette publication of the 23 May 2025 decree, complete amendment chain and exact applicable version/transition under the Kaderdecreet; archived Codex versions do not independently establish current force.",
+              "Current VLAREMA arts. 6.1.2.4, 6.1.3.4, 7.1.3, 7.3.1.1–2 and DABM art. 16.6.6; registration and selection evidence."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Cited originals read; material current authority or context is not fully established.",
+            "reviewedScope": "Omgevingshandhavingsbesluit annex 1, art. 24 (VLAREMA, version from 23 July 2026): it is an administrative infringement for a producer of business waste (among other actors) not to supply waste and material data on simple request of OVAM (VLAREMA art. 7.1.3), for a selected waste producer not to report the waste produced in the previous calendar year (art. 7.3.1.2 § 1), and for a registered collector or waste transporter not to report changes in its registered data electronically to OVAM (arts. 6.1.2.4 and 6.1.3.4)",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ],
+            "missingSources": [
+              "Authentic Gazette publication of the 23 May 2025 decree, complete amendment chain and exact applicable version/transition under the Kaderdecreet; archived Codex versions do not independently establish current force.",
+              "Current VLAREMA arts. 6.1.2.4, 6.1.3.4, 7.1.3, 7.3.1.1–2 and DABM art. 16.6.6; registration and selection evidence."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "The archived text and dated annotations establish a reading, not an independently verified current validity interval. Authentic Gazette publication of the 23 May 2025 decree, complete amendment chain and exact applicable version/transition under the Kaderdecreet; archived Codex versions do not independently establish current force.",
+            "reviewedScope": "Omgevingshandhavingsbesluit annex 1, art. 24 (VLAREMA, version from 23 July 2026): it is an administrative infringement for a producer of business waste (among other actors) not to supply waste and material data on simple request of OVAM (VLAREMA art. 7.1.3), for a selected waste producer not to report the waste produced in the previous calendar year (art. 7.3.1.2 § 1), and for a registered collector or waste transporter not to report changes in its registered data electronically to OVAM (arts. 6.1.2.4 and 6.1.3.4)",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ],
+            "missingSources": [
+              "Authentic Gazette publication of the 23 May 2025 decree, complete amendment chain and exact applicable version/transition under the Kaderdecreet; archived Codex versions do not independently establish current force.",
+              "Current VLAREMA arts. 6.1.2.4, 6.1.3.4, 7.1.3, 7.3.1.1–2 and DABM art. 16.6.6; registration and selection evidence."
+            ]
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "Flemish business-waste producer or registered actor within the specific VLAREMA duty, applicable selection and waste type.",
+            "reviewedScope": "Omgevingshandhavingsbesluit annex 1, art. 24 (VLAREMA, version from 23 July 2026): it is an administrative infringement for a producer of business waste (among other actors) not to supply waste and material data on simple request of OVAM (VLAREMA art. 7.1.3), for a selected waste producer not to report the waste produced in the previous calendar year (art. 7.3.1.2 § 1), and for a registered collector or waste transporter not to report changes in its registered data electronically to OVAM (arts. 6.1.2.4 and 6.1.3.4)",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ],
+            "missingSources": [
+              "Authentic Gazette publication of the 23 May 2025 decree, complete amendment chain and exact applicable version/transition under the Kaderdecreet; archived Codex versions do not independently establish current force.",
+              "Current VLAREMA arts. 6.1.2.4, 6.1.3.4, 7.1.3, 7.3.1.1–2 and DABM art. 16.6.6; registration and selection evidence."
+            ],
+            "scenario": {
+              "actor": "Producers of business waste, collectors, dealers and brokers, waste-treatment installations and registered actors under VLAREMA chapter 6.1.",
+              "jurisdiction": "BE",
+              "facts": [
+                "Flemish business-waste producer or registered actor within the specific VLAREMA duty, applicable selection and waste type."
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Distinct operative predicates, actors, conditions or time regimes. Annex 1 art. 24 classifies breach of specified VLAREMA obligations as infringements. The 7.1.3 first-lid obligation is subject to 'unless otherwise provided in this chapter', omitted in the structured claim. The 7.3.1.2 annual report is selection-based for waste producers, but §2 excludes comparable household business waste collected by or for the municipality and requires differentiated annual totals per site. The same row separately covers raw-material producers without licensed waste-treatment facilities. The cited annex confirms electronic reporting of registered-data changes but does not itself establish the registrant categories of arts. 6.1.2 and 6.1.3. These are distinct predicates, not a universal contractor obligation.",
+            "reviewedScope": "Omgevingshandhavingsbesluit annex 1, art. 24 (VLAREMA, version from 23 July 2026): it is an administrative infringement for a producer of business waste (among other actors) not to supply waste and material data on simple request of OVAM (VLAREMA art. 7.1.3), for a selected waste producer not to report the waste produced in the previous calendar year (art. 7.3.1.2 § 1), and for a registered collector or waste transporter not to report changes in its registered data electronically to OVAM (arts. 6.1.2.4 and 6.1.3.4)",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No complete semantic comparison of the surrounding corpus was performed.",
+            "reviewedScope": "Omgevingshandhavingsbesluit annex 1, art. 24 (VLAREMA, version from 23 July 2026): it is an administrative infringement for a producer of business waste (among other actors) not to supply waste and material data on simple request of OVAM (VLAREMA art. 7.1.3), for a selected waste producer not to report the waste produced in the previous calendar year (art. 7.3.1.2 § 1), and for a registered collector or waste transporter not to report changes in its registered data electronically to OVAM (arts. 6.1.2.4 and 6.1.3.4)",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ],
+            "missingSources": [
+              "Corpus-wide semantic duplicate and overlap verification."
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Add statutory exception, precise reporting scope and site breakdown; verify the underlying VLAREMA registration provisions and split distinct infringement predicates without inferring sanctions for unlisted provisions.",
+            "reviewedScope": "Omgevingshandhavingsbesluit annex 1, art. 24 (VLAREMA, version from 23 July 2026): it is an administrative infringement for a producer of business waste (among other actors) not to supply waste and material data on simple request of OVAM (VLAREMA art. 7.1.3), for a selected waste producer not to report the waste produced in the previous calendar year (art. 7.3.1.2 § 1), and for a registered collector or waste transporter not to report changes in its registered data electronically to OVAM (arts. 6.1.2.4 and 6.1.3.4)",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ],
+            "missingSources": [
+              "Authentic Gazette publication of the 23 May 2025 decree, complete amendment chain and exact applicable version/transition under the Kaderdecreet; archived Codex versions do not independently establish current force.",
+              "Current VLAREMA arts. 6.1.2.4, 6.1.3.4, 7.1.3, 7.3.1.1–2 and DABM art. 16.6.6; registration and selection evidence."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "DIRECT",
+            "rationale": "Waste register and reporting evidence for construction enterprises; classification and sanction decisions remain outside automatic enforcement.",
+            "reviewedScope": "Omgevingshandhavingsbesluit annex 1, art. 24 (VLAREMA, version from 23 July 2026): it is an administrative infringement for a producer of business waste (among other actors) not to supply waste and material data on simple request of OVAM (VLAREMA art. 7.1.3), for a selected waste producer not to report the waste produced in the previous calendar year (art. 7.3.1.2 § 1), and for a registered collector or waste transporter not to report changes in its registered data electronically to OVAM (arts. 6.1.2.4 and 6.1.3.4)",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": []
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-534f0f60-a344-4248-a1ce-965bc1ec622c",
+        "propositionDigest": "83806f2fe4a19d531e16f7ce1e4537afc86b2d44443508bfd0a9983e2a7da42a",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-environmental-enforcement-government-decree-2025-05-23": "243711fd0d4249eca37cbc0b92cd8afdc6ceb13cf16da4cbf45776c67178a87b"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-21",
+        "reviewerSession": "gpt62-lr7c-20261220-1724-6f9c",
+        "resultReference": "docs/legal-knowledge/review/results/lp-97af373d06da532d3f9f5aa7-INITIAL_REVIEW-gpt62-lr7c-20261220-1724-6f9c.json",
+        "resultSha256": "7601587cddbb146bd732e66f372950a1a7a817ac4cbf9e1ec0cccd4fe554e367",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "Annex 2 art. 13 §1 requires on-site packaging and sealing of parts NOT analyzed on site, rather than all samples being sealed. Article 16 specifies the recognized laboratory employing the registered sampler, not any recognized laboratory, and prompt notification when a counter-sample cannot be accepted. Article 15 has a fallback recipient when the target or representative is unknown; art. 17 requires preservation conditions and delivery to the analytical laboratory no later than first working day unless the reference method states otherwise. Single-part air/fertilizer/dead-animal samples are permissions, not universal exclusions. The ten-day hold and five-working-day report period are supported.",
+            "reviewedScope": "Omgevingshandhavingsbesluit art. 9 and annex 2, arts. 10-17: supervisors decide when and under which operating conditions samples are taken, may require the holder's technical means and staff free of charge, take each sample in two identical sealed parts (one for a possible counter-analysis, except air, fertiliser and dead-animal samples), hand the counter-sample on site against receipt to the person against whom the result can be used, the operator or the recognised laboratory (or keep it ten working days), send a copy of the sampling report within five working days; a counter-analysis is at the cost of that person or the operator, by a recognised laboratory",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11",
+              "e12",
+              "e13"
+            ],
+            "missingSources": [
+              "Authentic Gazette publication of the 23 May 2025 decree, complete amendment chain and exact applicable version/transition under the Kaderdecreet; archived Codex versions do not independently establish current force.",
+              "Full annex 2 arts. 9, 12 §2, 13–14, applicable reference methods and framework art. 15."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Annex 2 art. 13 §1 requires on-site packaging and sealing of parts NOT analyzed on site, rather than all samples being sealed. Article 16 specifies the recognized laboratory employing the registered sampler, not any recognized laboratory, and prompt notification when a counter-sample cannot be accepted. Article 15 has a fallback recipient when the target or representative is unknown; art. 17 requires preservation conditions and delivery to the analytical laboratory no later than first working day unless the reference method states otherwise. Single-part air/fertilizer/dead-animal samples are permissions, not universal exclusions. The ten-day hold and five-working-day report period are supported.",
+            "reviewedScope": "Omgevingshandhavingsbesluit art. 9 and annex 2, arts. 10-17: supervisors decide when and under which operating conditions samples are taken, may require the holder's technical means and staff free of charge, take each sample in two identical sealed parts (one for a possible counter-analysis, except air, fertiliser and dead-animal samples), hand the counter-sample on site against receipt to the person against whom the result can be used, the operator or the recognised laboratory (or keep it ten working days), send a copy of the sampling report within five working days; a counter-analysis is at the cost of that person or the operator, by a recognised laboratory",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11",
+              "e12",
+              "e13"
+            ],
+            "missingSources": [
+              "Authentic Gazette publication of the 23 May 2025 decree, complete amendment chain and exact applicable version/transition under the Kaderdecreet; archived Codex versions do not independently establish current force.",
+              "Full annex 2 arts. 9, 12 §2, 13–14, applicable reference methods and framework art. 15."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Cited originals read; material current authority or context is not fully established.",
+            "reviewedScope": "Omgevingshandhavingsbesluit art. 9 and annex 2, arts. 10-17: supervisors decide when and under which operating conditions samples are taken, may require the holder's technical means and staff free of charge, take each sample in two identical sealed parts (one for a possible counter-analysis, except air, fertiliser and dead-animal samples), hand the counter-sample on site against receipt to the person against whom the result can be used, the operator or the recognised laboratory (or keep it ten working days), send a copy of the sampling report within five working days; a counter-analysis is at the cost of that person or the operator, by a recognised laboratory",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11",
+              "e12",
+              "e13"
+            ],
+            "missingSources": [
+              "Authentic Gazette publication of the 23 May 2025 decree, complete amendment chain and exact applicable version/transition under the Kaderdecreet; archived Codex versions do not independently establish current force.",
+              "Full annex 2 arts. 9, 12 §2, 13–14, applicable reference methods and framework art. 15."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "The archived text and dated annotations establish a reading, not an independently verified current validity interval. Authentic Gazette publication of the 23 May 2025 decree, complete amendment chain and exact applicable version/transition under the Kaderdecreet; archived Codex versions do not independently establish current force.",
+            "reviewedScope": "Omgevingshandhavingsbesluit art. 9 and annex 2, arts. 10-17: supervisors decide when and under which operating conditions samples are taken, may require the holder's technical means and staff free of charge, take each sample in two identical sealed parts (one for a possible counter-analysis, except air, fertiliser and dead-animal samples), hand the counter-sample on site against receipt to the person against whom the result can be used, the operator or the recognised laboratory (or keep it ten working days), send a copy of the sampling report within five working days; a counter-analysis is at the cost of that person or the operator, by a recognised laboratory",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11",
+              "e12",
+              "e13"
+            ],
+            "missingSources": [
+              "Authentic Gazette publication of the 23 May 2025 decree, complete amendment chain and exact applicable version/transition under the Kaderdecreet; archived Codex versions do not independently establish current force.",
+              "Full annex 2 arts. 9, 12 §2, 13–14, applicable reference methods and framework art. 15."
+            ]
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "Holder of sampled substance, operator and actual affected person in a competent environmental technical control; method and sample type govern custody.",
+            "reviewedScope": "Omgevingshandhavingsbesluit art. 9 and annex 2, arts. 10-17: supervisors decide when and under which operating conditions samples are taken, may require the holder's technical means and staff free of charge, take each sample in two identical sealed parts (one for a possible counter-analysis, except air, fertiliser and dead-animal samples), hand the counter-sample on site against receipt to the person against whom the result can be used, the operator or the recognised laboratory (or keep it ten working days), send a copy of the sampling report within five working days; a counter-analysis is at the cost of that person or the operator, by a recognised laboratory",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11",
+              "e12",
+              "e13"
+            ],
+            "missingSources": [
+              "Authentic Gazette publication of the 23 May 2025 decree, complete amendment chain and exact applicable version/transition under the Kaderdecreet; archived Codex versions do not independently establish current force.",
+              "Full annex 2 arts. 9, 12 §2, 13–14, applicable reference methods and framework art. 15."
+            ],
+            "scenario": {
+              "actor": "Supervisors competent for environmental enforcement taking samples, and the holder of the sampled substances, the operator, or the person against whom the sampling result can be used.",
+              "jurisdiction": "BE",
+              "facts": [
+                "Holder of sampled substance, operator and actual affected person in a competent environmental technical control; method and sample type govern custody."
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Distinct operative predicates, actors, conditions or time regimes. Annex 2 art. 13 §1 requires on-site packaging and sealing of parts NOT analyzed on site, rather than all samples being sealed. Article 16 specifies the recognized laboratory employing the registered sampler, not any recognized laboratory, and prompt notification when a counter-sample cannot be accepted. Article 15 has a fallback recipient when the target or representative is unknown; art. 17 requires preservation conditions and delivery to the analytical laboratory no later than first working day unless the reference method states otherwise. Single-part air/fertilizer/dead-animal samples are permissions, not universal exclusions. The ten-day hold and five-working-day report period are supported.",
+            "reviewedScope": "Omgevingshandhavingsbesluit art. 9 and annex 2, arts. 10-17: supervisors decide when and under which operating conditions samples are taken, may require the holder's technical means and staff free of charge, take each sample in two identical sealed parts (one for a possible counter-analysis, except air, fertiliser and dead-animal samples), hand the counter-sample on site against receipt to the person against whom the result can be used, the operator or the recognised laboratory (or keep it ten working days), send a copy of the sampling report within five working days; a counter-analysis is at the cost of that person or the operator, by a recognised laboratory",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11",
+              "e12",
+              "e13"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No complete semantic comparison of the surrounding corpus was performed.",
+            "reviewedScope": "Omgevingshandhavingsbesluit art. 9 and annex 2, arts. 10-17: supervisors decide when and under which operating conditions samples are taken, may require the holder's technical means and staff free of charge, take each sample in two identical sealed parts (one for a possible counter-analysis, except air, fertiliser and dead-animal samples), hand the counter-sample on site against receipt to the person against whom the result can be used, the operator or the recognised laboratory (or keep it ten working days), send a copy of the sampling report within five working days; a counter-analysis is at the cost of that person or the operator, by a recognised laboratory",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11",
+              "e12",
+              "e13"
+            ],
+            "missingSources": [
+              "Corpus-wide semantic duplicate and overlap verification."
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Correct conditional sealing and precise recipient; distinguish sampling, custody, report and counter-analysis, and include preservation, dispatch, prompt-notification and fallback recipient conditions.",
+            "reviewedScope": "Omgevingshandhavingsbesluit art. 9 and annex 2, arts. 10-17: supervisors decide when and under which operating conditions samples are taken, may require the holder's technical means and staff free of charge, take each sample in two identical sealed parts (one for a possible counter-analysis, except air, fertiliser and dead-animal samples), hand the counter-sample on site against receipt to the person against whom the result can be used, the operator or the recognised laboratory (or keep it ten working days), send a copy of the sampling report within five working days; a counter-analysis is at the cost of that person or the operator, by a recognised laboratory",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11",
+              "e12",
+              "e13"
+            ],
+            "missingSources": [
+              "Authentic Gazette publication of the 23 May 2025 decree, complete amendment chain and exact applicable version/transition under the Kaderdecreet; archived Codex versions do not independently establish current force.",
+              "Full annex 2 arts. 9, 12 §2, 13–14, applicable reference methods and framework art. 15."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "DIRECT",
+            "rationale": "Site inspection evidence, counter-sample receipt and report tracking without determining lawfulness.",
+            "reviewedScope": "Omgevingshandhavingsbesluit art. 9 and annex 2, arts. 10-17: supervisors decide when and under which operating conditions samples are taken, may require the holder's technical means and staff free of charge, take each sample in two identical sealed parts (one for a possible counter-analysis, except air, fertiliser and dead-animal samples), hand the counter-sample on site against receipt to the person against whom the result can be used, the operator or the recognised laboratory (or keep it ten working days), send a copy of the sampling report within five working days; a counter-analysis is at the cost of that person or the operator, by a recognised laboratory",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11",
+              "e12",
+              "e13"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": []
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-58110c8a-7e2a-4691-9e5c-4619a233c91c",
+        "propositionDigest": "1eb20661831b48aaa32aeaa3f79a99917505b2556b50065c95edeb61d4ebefb0",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-environmental-enforcement-government-decree-2025-05-23": "243711fd0d4249eca37cbc0b92cd8afdc6ceb13cf16da4cbf45776c67178a87b"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-21",
+        "reviewerSession": "gpt62-lr7c-20261220-1724-6f9c",
+        "resultReference": "docs/legal-knowledge/review/results/lp-97af373d06da532d3f9f5aa7-INITIAL_REVIEW-gpt62-lr7c-20261220-1724-6f9c.json",
+        "resultSha256": "7601587cddbb146bd732e66f372950a1a7a817ac4cbf9e1ec0cccd4fe554e367",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "Article 14 §5 expressly suspends the 90-day decision period from the advice request until advice or expiry of the advice period for public restoration measures concerning interests protected by the spatial-planning code. The advice period is 45 days, with non-binding advice. Extension by 60 days requires notification sent within the initial 90-day period; untimely extension notification also causes lapse. The stated deadlines omit both qualifications. Section 1 further requires identity/address, signature and representative authorization unless counsel is a registered lawyer/trainee, and permits seven-day regularization after notice. A bare twenty-day reminder cannot determine admissibility.",
+            "reviewedScope": "Omgevingshandhavingsbesluit art. 14: the offender may appeal against an administrative restoration decision imposing a public restoration or restricting measure to the Flemish minister for environment within a time bar of twenty days from notification, via the measures register or by secured dispatch; the appeal suspends the decision except restricting measures and administrative coercion outside a restoration order; the minister decides within ninety days (once extendable by sixty), failing which the restoration decision lapses",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11"
+            ],
+            "missingSources": [
+              "Authentic Gazette publication of the 23 May 2025 decree, complete amendment chain and exact applicable version/transition under the Kaderdecreet; archived Codex versions do not independently establish current force.",
+              "Framework arts. 52, 98, 102/2 and applicable computation rules; art. 14 §§3–4 and actual advice/notification events."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Article 14 §5 expressly suspends the 90-day decision period from the advice request until advice or expiry of the advice period for public restoration measures concerning interests protected by the spatial-planning code. The advice period is 45 days, with non-binding advice. Extension by 60 days requires notification sent within the initial 90-day period; untimely extension notification also causes lapse. The stated deadlines omit both qualifications. Section 1 further requires identity/address, signature and representative authorization unless counsel is a registered lawyer/trainee, and permits seven-day regularization after notice. A bare twenty-day reminder cannot determine admissibility.",
+            "reviewedScope": "Omgevingshandhavingsbesluit art. 14: the offender may appeal against an administrative restoration decision imposing a public restoration or restricting measure to the Flemish minister for environment within a time bar of twenty days from notification, via the measures register or by secured dispatch; the appeal suspends the decision except restricting measures and administrative coercion outside a restoration order; the minister decides within ninety days (once extendable by sixty), failing which the restoration decision lapses",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11"
+            ],
+            "missingSources": [
+              "Authentic Gazette publication of the 23 May 2025 decree, complete amendment chain and exact applicable version/transition under the Kaderdecreet; archived Codex versions do not independently establish current force.",
+              "Framework arts. 52, 98, 102/2 and applicable computation rules; art. 14 §§3–4 and actual advice/notification events."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Cited originals read; material current authority or context is not fully established.",
+            "reviewedScope": "Omgevingshandhavingsbesluit art. 14: the offender may appeal against an administrative restoration decision imposing a public restoration or restricting measure to the Flemish minister for environment within a time bar of twenty days from notification, via the measures register or by secured dispatch; the appeal suspends the decision except restricting measures and administrative coercion outside a restoration order; the minister decides within ninety days (once extendable by sixty), failing which the restoration decision lapses",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11"
+            ],
+            "missingSources": [
+              "Authentic Gazette publication of the 23 May 2025 decree, complete amendment chain and exact applicable version/transition under the Kaderdecreet; archived Codex versions do not independently establish current force.",
+              "Framework arts. 52, 98, 102/2 and applicable computation rules; art. 14 §§3–4 and actual advice/notification events."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "The archived text and dated annotations establish a reading, not an independently verified current validity interval. Authentic Gazette publication of the 23 May 2025 decree, complete amendment chain and exact applicable version/transition under the Kaderdecreet; archived Codex versions do not independently establish current force.",
+            "reviewedScope": "Omgevingshandhavingsbesluit art. 14: the offender may appeal against an administrative restoration decision imposing a public restoration or restricting measure to the Flemish minister for environment within a time bar of twenty days from notification, via the measures register or by secured dispatch; the appeal suspends the decision except restricting measures and administrative coercion outside a restoration order; the minister decides within ninety days (once extendable by sixty), failing which the restoration decision lapses",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11"
+            ],
+            "missingSources": [
+              "Authentic Gazette publication of the 23 May 2025 decree, complete amendment chain and exact applicable version/transition under the Kaderdecreet; archived Codex versions do not independently establish current force.",
+              "Framework arts. 52, 98, 102/2 and applicable computation rules; art. 14 §§3–4 and actual advice/notification events."
+            ]
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "Offender notified of a qualifying administrative restoration decision; measure type, notification dates, required advice and appeal form matter.",
+            "reviewedScope": "Omgevingshandhavingsbesluit art. 14: the offender may appeal against an administrative restoration decision imposing a public restoration or restricting measure to the Flemish minister for environment within a time bar of twenty days from notification, via the measures register or by secured dispatch; the appeal suspends the decision except restricting measures and administrative coercion outside a restoration order; the minister decides within ninety days (once extendable by sixty), failing which the restoration decision lapses",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11"
+            ],
+            "missingSources": [
+              "Authentic Gazette publication of the 23 May 2025 decree, complete amendment chain and exact applicable version/transition under the Kaderdecreet; archived Codex versions do not independently establish current force.",
+              "Framework arts. 52, 98, 102/2 and applicable computation rules; art. 14 §§3–4 and actual advice/notification events."
+            ],
+            "scenario": {
+              "actor": "The offender on whom an administrative restoration decision (public restoration measure or restricting measure) was imposed.",
+              "jurisdiction": "BE",
+              "facts": [
+                "Offender notified of a qualifying administrative restoration decision; measure type, notification dates, required advice and appeal form matter."
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Distinct operative predicates, actors, conditions or time regimes. Article 14 §5 expressly suspends the 90-day decision period from the advice request until advice or expiry of the advice period for public restoration measures concerning interests protected by the spatial-planning code. The advice period is 45 days, with non-binding advice. Extension by 60 days requires notification sent within the initial 90-day period; untimely extension notification also causes lapse. The stated deadlines omit both qualifications. Section 1 further requires identity/address, signature and representative authorization unless counsel is a registered lawyer/trainee, and permits seven-day regularization after notice. A bare twenty-day reminder cannot determine admissibility.",
+            "reviewedScope": "Omgevingshandhavingsbesluit art. 14: the offender may appeal against an administrative restoration decision imposing a public restoration or restricting measure to the Flemish minister for environment within a time bar of twenty days from notification, via the measures register or by secured dispatch; the appeal suspends the decision except restricting measures and administrative coercion outside a restoration order; the minister decides within ninety days (once extendable by sixty), failing which the restoration decision lapses",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No complete semantic comparison of the surrounding corpus was performed.",
+            "reviewedScope": "Omgevingshandhavingsbesluit art. 14: the offender may appeal against an administrative restoration decision imposing a public restoration or restricting measure to the Flemish minister for environment within a time bar of twenty days from notification, via the measures register or by secured dispatch; the appeal suspends the decision except restricting measures and administrative coercion outside a restoration order; the minister decides within ninety days (once extendable by sixty), failing which the restoration decision lapses",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11"
+            ],
+            "missingSources": [
+              "Corpus-wide semantic duplicate and overlap verification."
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Add exact suspension and extension-notification predicates and lapse consequences; separate appeal admissibility, suspensive effect and minister decision deadline, and include applicable identity/signature/regularization conditions.",
+            "reviewedScope": "Omgevingshandhavingsbesluit art. 14: the offender may appeal against an administrative restoration decision imposing a public restoration or restricting measure to the Flemish minister for environment within a time bar of twenty days from notification, via the measures register or by secured dispatch; the appeal suspends the decision except restricting measures and administrative coercion outside a restoration order; the minister decides within ninety days (once extendable by sixty), failing which the restoration decision lapses",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11"
+            ],
+            "missingSources": [
+              "Authentic Gazette publication of the 23 May 2025 decree, complete amendment chain and exact applicable version/transition under the Kaderdecreet; archived Codex versions do not independently establish current force.",
+              "Framework arts. 52, 98, 102/2 and applicable computation rules; art. 14 §§3–4 and actual advice/notification events."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "DIRECT",
+            "rationale": "Tracks recorded restoration decisions and procedural events; legal deadline and appeal admissibility must be professionally checked.",
+            "reviewedScope": "Omgevingshandhavingsbesluit art. 14: the offender may appeal against an administrative restoration decision imposing a public restoration or restricting measure to the Flemish minister for environment within a time bar of twenty days from notification, via the measures register or by secured dispatch; the appeal suspends the decision except restricting measures and administrative coercion outside a restoration order; the minister decides within ninety days (once extendable by sixty), failing which the restoration decision lapses",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": []
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-73f76e0c-e2f7-4865-bf49-bc99fbbb66fb",
+        "propositionDigest": "104ceaf943caf435131a3d3b65bd71b1e487544eb8d5d58937877bbda8e9183e",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-environmental-enforcement-government-decree-2025-05-23": "243711fd0d4249eca37cbc0b92cd8afdc6ceb13cf16da4cbf45776c67178a87b",
+          "flemish-enforcement-framework-decree-2023": "75117e5f78e18cd79c1e0546c0ca3778b58eb4a9fffffed7dda73dff95a3cf8e"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-21",
+        "reviewerSession": "gpt62-lr7c-20261220-1724-6f9c",
+        "resultReference": "docs/legal-knowledge/review/results/lp-97af373d06da532d3f9f5aa7-INITIAL_REVIEW-gpt62-lr7c-20261220-1724-6f9c.json",
+        "resultSha256": "7601587cddbb146bd732e66f372950a1a7a817ac4cbf9e1ec0cccd4fe554e367",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "Article 13 §2 makes the framework art. 96 second-lid items 1–3 part of admissibility: plausible breach and direct harm (subject to eligible authority/legal-person exception), plausible remedial mitigation/end of harm, and overview of previous same-damage requests. Article 96 additionally excludes requests conflicting with existing judicial or final administrative decisions even if not yet definitive. Article 13 §1 expressly allows forwarding from an incompetent authority and joint decision for a disclosed combined environmental/spatial-planning breach submitted to one competent authority. Signature authorization/inventory and mayor substitute also matter. The current record omits these material conditions, while the 60-day notification and 7-day regularization are supported.",
+            "reviewedScope": "Omgevingshandhavingsbesluit art. 13: a third party harmed by an environmental or spatial-planning breach (for example a neighbour of a site) files an enforcement request (handhavingsverzoek, art. 96 Kaderdecreet) by secured dispatch with a competent restoration authority for environmental rules, or with the municipal urban-planning inspector or the mayor for the Spatial Planning Code; the request must name and be signed by the requester; the authority decides within sixty days; a request filed with more than one competent authority is inadmissible, and no new request for the same damage can be filed while an earlier one is pending",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11"
+            ],
+            "missingSources": [
+              "Authentic Gazette publication of the 23 May 2025 decree, complete amendment chain and exact applicable version/transition under the Kaderdecreet; archived Codex versions do not independently establish current force.",
+              "DABM art. 16.1.3, Act of 12 January 1993 art. 1, precise notification rules and competent authority appointments."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Article 13 §2 makes the framework art. 96 second-lid items 1–3 part of admissibility: plausible breach and direct harm (subject to eligible authority/legal-person exception), plausible remedial mitigation/end of harm, and overview of previous same-damage requests. Article 96 additionally excludes requests conflicting with existing judicial or final administrative decisions even if not yet definitive. Article 13 §1 expressly allows forwarding from an incompetent authority and joint decision for a disclosed combined environmental/spatial-planning breach submitted to one competent authority. Signature authorization/inventory and mayor substitute also matter. The current record omits these material conditions, while the 60-day notification and 7-day regularization are supported.",
+            "reviewedScope": "Omgevingshandhavingsbesluit art. 13: a third party harmed by an environmental or spatial-planning breach (for example a neighbour of a site) files an enforcement request (handhavingsverzoek, art. 96 Kaderdecreet) by secured dispatch with a competent restoration authority for environmental rules, or with the municipal urban-planning inspector or the mayor for the Spatial Planning Code; the request must name and be signed by the requester; the authority decides within sixty days; a request filed with more than one competent authority is inadmissible, and no new request for the same damage can be filed while an earlier one is pending",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11"
+            ],
+            "missingSources": [
+              "Authentic Gazette publication of the 23 May 2025 decree, complete amendment chain and exact applicable version/transition under the Kaderdecreet; archived Codex versions do not independently establish current force.",
+              "DABM art. 16.1.3, Act of 12 January 1993 art. 1, precise notification rules and competent authority appointments."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Cited originals read; material current authority or context is not fully established.",
+            "reviewedScope": "Omgevingshandhavingsbesluit art. 13: a third party harmed by an environmental or spatial-planning breach (for example a neighbour of a site) files an enforcement request (handhavingsverzoek, art. 96 Kaderdecreet) by secured dispatch with a competent restoration authority for environmental rules, or with the municipal urban-planning inspector or the mayor for the Spatial Planning Code; the request must name and be signed by the requester; the authority decides within sixty days; a request filed with more than one competent authority is inadmissible, and no new request for the same damage can be filed while an earlier one is pending",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11"
+            ],
+            "missingSources": [
+              "Authentic Gazette publication of the 23 May 2025 decree, complete amendment chain and exact applicable version/transition under the Kaderdecreet; archived Codex versions do not independently establish current force.",
+              "DABM art. 16.1.3, Act of 12 January 1993 art. 1, precise notification rules and competent authority appointments."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "The archived text and dated annotations establish a reading, not an independently verified current validity interval. Authentic Gazette publication of the 23 May 2025 decree, complete amendment chain and exact applicable version/transition under the Kaderdecreet; archived Codex versions do not independently establish current force.",
+            "reviewedScope": "Omgevingshandhavingsbesluit art. 13: a third party harmed by an environmental or spatial-planning breach (for example a neighbour of a site) files an enforcement request (handhavingsverzoek, art. 96 Kaderdecreet) by secured dispatch with a competent restoration authority for environmental rules, or with the municipal urban-planning inspector or the mayor for the Spatial Planning Code; the request must name and be signed by the requester; the authority decides within sixty days; a request filed with more than one competent authority is inadmissible, and no new request for the same damage can be filed while an earlier one is pending",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11"
+            ],
+            "missingSources": [
+              "Authentic Gazette publication of the 23 May 2025 decree, complete amendment chain and exact applicable version/transition under the Kaderdecreet; archived Codex versions do not independently establish current force.",
+              "DABM art. 16.1.3, Act of 12 January 1993 art. 1, precise notification rules and competent authority appointments."
+            ]
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "Third party or eligible authority/legal person filing a Flemish enforcement request; harm, prior decisions, breach type and competent authority must be established.",
+            "reviewedScope": "Omgevingshandhavingsbesluit art. 13: a third party harmed by an environmental or spatial-planning breach (for example a neighbour of a site) files an enforcement request (handhavingsverzoek, art. 96 Kaderdecreet) by secured dispatch with a competent restoration authority for environmental rules, or with the municipal urban-planning inspector or the mayor for the Spatial Planning Code; the request must name and be signed by the requester; the authority decides within sixty days; a request filed with more than one competent authority is inadmissible, and no new request for the same damage can be filed while an earlier one is pending",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11"
+            ],
+            "missingSources": [
+              "Authentic Gazette publication of the 23 May 2025 decree, complete amendment chain and exact applicable version/transition under the Kaderdecreet; archived Codex versions do not independently establish current force.",
+              "DABM art. 16.1.3, Act of 12 January 1993 art. 1, precise notification rules and competent authority appointments."
+            ],
+            "scenario": {
+              "actor": "A third party directly harmed in its interests by an offence, infringement or norm violation, or an authority or a legal person that meets the conditions of art. 1 of the Act of 12 January 1993 on a right of action for the protection of the environment (for which direct harm is not required).",
+              "jurisdiction": "BE",
+              "facts": [
+                "Third party or eligible authority/legal person filing a Flemish enforcement request; harm, prior decisions, breach type and competent authority must be established."
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Distinct operative predicates, actors, conditions or time regimes. Article 13 §2 makes the framework art. 96 second-lid items 1–3 part of admissibility: plausible breach and direct harm (subject to eligible authority/legal-person exception), plausible remedial mitigation/end of harm, and overview of previous same-damage requests. Article 96 additionally excludes requests conflicting with existing judicial or final administrative decisions even if not yet definitive. Article 13 §1 expressly allows forwarding from an incompetent authority and joint decision for a disclosed combined environmental/spatial-planning breach submitted to one competent authority. Signature authorization/inventory and mayor substitute also matter. The current record omits these material conditions, while the 60-day notification and 7-day regularization are supported.",
+            "reviewedScope": "Omgevingshandhavingsbesluit art. 13: a third party harmed by an environmental or spatial-planning breach (for example a neighbour of a site) files an enforcement request (handhavingsverzoek, art. 96 Kaderdecreet) by secured dispatch with a competent restoration authority for environmental rules, or with the municipal urban-planning inspector or the mayor for the Spatial Planning Code; the request must name and be signed by the requester; the authority decides within sixty days; a request filed with more than one competent authority is inadmissible, and no new request for the same damage can be filed while an earlier one is pending",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No complete semantic comparison of the surrounding corpus was performed.",
+            "reviewedScope": "Omgevingshandhavingsbesluit art. 13: a third party harmed by an environmental or spatial-planning breach (for example a neighbour of a site) files an enforcement request (handhavingsverzoek, art. 96 Kaderdecreet) by secured dispatch with a competent restoration authority for environmental rules, or with the municipal urban-planning inspector or the mayor for the Spatial Planning Code; the request must name and be signed by the requester; the authority decides within sixty days; a request filed with more than one competent authority is inadmissible, and no new request for the same damage can be filed while an earlier one is pending",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11"
+            ],
+            "missingSources": [
+              "Corpus-wide semantic duplicate and overlap verification."
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Add all applicable admissibility conditions with exception for eligible public/legal-person requests; distinguish misdirected and combined requests from impermissible multiple filing, and preserve formal signature and evidence requirements.",
+            "reviewedScope": "Omgevingshandhavingsbesluit art. 13: a third party harmed by an environmental or spatial-planning breach (for example a neighbour of a site) files an enforcement request (handhavingsverzoek, art. 96 Kaderdecreet) by secured dispatch with a competent restoration authority for environmental rules, or with the municipal urban-planning inspector or the mayor for the Spatial Planning Code; the request must name and be signed by the requester; the authority decides within sixty days; a request filed with more than one competent authority is inadmissible, and no new request for the same damage can be filed while an earlier one is pending",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11"
+            ],
+            "missingSources": [
+              "Authentic Gazette publication of the 23 May 2025 decree, complete amendment chain and exact applicable version/transition under the Kaderdecreet; archived Codex versions do not independently establish current force.",
+              "DABM art. 16.1.3, Act of 12 January 1993 art. 1, precise notification rules and competent authority appointments."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "INDIRECT",
+            "rationale": "Neighbor complaints may affect construction sites; this is the requester's procedure rather than the contractor's own duty.",
+            "reviewedScope": "Omgevingshandhavingsbesluit art. 13: a third party harmed by an environmental or spatial-planning breach (for example a neighbour of a site) files an enforcement request (handhavingsverzoek, art. 96 Kaderdecreet) by secured dispatch with a competent restoration authority for environmental rules, or with the municipal urban-planning inspector or the mayor for the Spatial Planning Code; the request must name and be signed by the requester; the authority decides within sixty days; a request filed with more than one competent authority is inadmissible, and no new request for the same damage can be filed while an earlier one is pending",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": []
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-7822fcd6-6d80-4f87-a320-30860391c93d",
+        "propositionDigest": "400f28c55d765052463dab8a3e25dce38310434549f428af1ecaf12e728018f8",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-environmental-enforcement-government-decree-2025-05-23": "243711fd0d4249eca37cbc0b92cd8afdc6ceb13cf16da4cbf45776c67178a87b"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-21",
+        "reviewerSession": "gpt62-lr7c-20261220-1724-6f9c",
+        "resultReference": "docs/legal-knowledge/review/results/lp-97af373d06da532d3f9f5aa7-INITIAL_REVIEW-gpt62-lr7c-20261220-1724-6f9c.json",
+        "resultSha256": "7601587cddbb146bd732e66f372950a1a7a817ac4cbf9e1ec0cccd4fe554e367",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "Article 17 §3 makes transfer without consideration or destruction alternatives ONLY when sale is not possible. It requires reasonable efforts to identify the right holder and notify that person in time of intended transfer or destruction, not represented in the structured action. The 90-day period runs from removal and may be shortened where combined storage and estimated disposition costs become disproportionate; the 14-day protection from provision of custody report is distinct, subject to hazardous/perishable substances. Section 2 restricts withholding to storage costs when none of the right holders is a restoration-liable offender or specified rights holder.",
+            "reviewedScope": "Omgevingshandhavingsbesluit art. 17: goods removed and stored during ex officio execution of a restoration or security decision (art. 71 Kaderdecreet) are recorded in a custody report, a copy of which goes to the person who controlled them and the known right holder; return may be withheld until execution and storage costs are paid; goods not claimed within ninety days may be sold, given away or destroyed, never within fourteen days of the copy unless hazardous or perishable",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9"
+            ],
+            "missingSources": [
+              "Authentic Gazette publication of the 23 May 2025 decree, complete amendment chain and exact applicable version/transition under the Kaderdecreet; archived Codex versions do not independently establish current force.",
+              "Framework art. 71 §§1–2, full enforcement decision and actual custody/notice evidence."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Article 17 §3 makes transfer without consideration or destruction alternatives ONLY when sale is not possible. It requires reasonable efforts to identify the right holder and notify that person in time of intended transfer or destruction, not represented in the structured action. The 90-day period runs from removal and may be shortened where combined storage and estimated disposition costs become disproportionate; the 14-day protection from provision of custody report is distinct, subject to hazardous/perishable substances. Section 2 restricts withholding to storage costs when none of the right holders is a restoration-liable offender or specified rights holder.",
+            "reviewedScope": "Omgevingshandhavingsbesluit art. 17: goods removed and stored during ex officio execution of a restoration or security decision (art. 71 Kaderdecreet) are recorded in a custody report, a copy of which goes to the person who controlled them and the known right holder; return may be withheld until execution and storage costs are paid; goods not claimed within ninety days may be sold, given away or destroyed, never within fourteen days of the copy unless hazardous or perishable",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9"
+            ],
+            "missingSources": [
+              "Authentic Gazette publication of the 23 May 2025 decree, complete amendment chain and exact applicable version/transition under the Kaderdecreet; archived Codex versions do not independently establish current force.",
+              "Framework art. 71 §§1–2, full enforcement decision and actual custody/notice evidence."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Cited originals read; material current authority or context is not fully established.",
+            "reviewedScope": "Omgevingshandhavingsbesluit art. 17: goods removed and stored during ex officio execution of a restoration or security decision (art. 71 Kaderdecreet) are recorded in a custody report, a copy of which goes to the person who controlled them and the known right holder; return may be withheld until execution and storage costs are paid; goods not claimed within ninety days may be sold, given away or destroyed, never within fourteen days of the copy unless hazardous or perishable",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9"
+            ],
+            "missingSources": [
+              "Authentic Gazette publication of the 23 May 2025 decree, complete amendment chain and exact applicable version/transition under the Kaderdecreet; archived Codex versions do not independently establish current force.",
+              "Framework art. 71 §§1–2, full enforcement decision and actual custody/notice evidence."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "The archived text and dated annotations establish a reading, not an independently verified current validity interval. Authentic Gazette publication of the 23 May 2025 decree, complete amendment chain and exact applicable version/transition under the Kaderdecreet; archived Codex versions do not independently establish current force.",
+            "reviewedScope": "Omgevingshandhavingsbesluit art. 17: goods removed and stored during ex officio execution of a restoration or security decision (art. 71 Kaderdecreet) are recorded in a custody report, a copy of which goes to the person who controlled them and the known right holder; return may be withheld until execution and storage costs are paid; goods not claimed within ninety days may be sold, given away or destroyed, never within fourteen days of the copy unless hazardous or perishable",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9"
+            ],
+            "missingSources": [
+              "Authentic Gazette publication of the 23 May 2025 decree, complete amendment chain and exact applicable version/transition under the Kaderdecreet; archived Codex versions do not independently establish current force.",
+              "Framework art. 71 §§1–2, full enforcement decision and actual custody/notice evidence."
+            ]
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "Goods removed under framework art. 71 §1 second lid; lawful authority, right holder, dates, cost/value and substance classification determine consequences.",
+            "reviewedScope": "Omgevingshandhavingsbesluit art. 17: goods removed and stored during ex officio execution of a restoration or security decision (art. 71 Kaderdecreet) are recorded in a custody report, a copy of which goes to the person who controlled them and the known right holder; return may be withheld until execution and storage costs are paid; goods not claimed within ninety days may be sold, given away or destroyed, never within fourteen days of the copy unless hazardous or perishable",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9"
+            ],
+            "missingSources": [
+              "Authentic Gazette publication of the 23 May 2025 decree, complete amendment chain and exact applicable version/transition under the Kaderdecreet; archived Codex versions do not independently establish current force.",
+              "Framework art. 71 §§1–2, full enforcement decision and actual custody/notice evidence."
+            ],
+            "scenario": {
+              "actor": "The bailiff, supervisor or restoration authority that removes and stores goods, and the person who controlled them or the right holder (for example a contractor whose equipment or materials are removed from a site).",
+              "jurisdiction": "BE",
+              "facts": [
+                "Goods removed under framework art. 71 §1 second lid; lawful authority, right holder, dates, cost/value and substance classification determine consequences."
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Distinct operative predicates, actors, conditions or time regimes. Article 17 §3 makes transfer without consideration or destruction alternatives ONLY when sale is not possible. It requires reasonable efforts to identify the right holder and notify that person in time of intended transfer or destruction, not represented in the structured action. The 90-day period runs from removal and may be shortened where combined storage and estimated disposition costs become disproportionate; the 14-day protection from provision of custody report is distinct, subject to hazardous/perishable substances. Section 2 restricts withholding to storage costs when none of the right holders is a restoration-liable offender or specified rights holder.",
+            "reviewedScope": "Omgevingshandhavingsbesluit art. 17: goods removed and stored during ex officio execution of a restoration or security decision (art. 71 Kaderdecreet) are recorded in a custody report, a copy of which goes to the person who controlled them and the known right holder; return may be withheld until execution and storage costs are paid; goods not claimed within ninety days may be sold, given away or destroyed, never within fourteen days of the copy unless hazardous or perishable",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No complete semantic comparison of the surrounding corpus was performed.",
+            "reviewedScope": "Omgevingshandhavingsbesluit art. 17: goods removed and stored during ex officio execution of a restoration or security decision (art. 71 Kaderdecreet) are recorded in a custody report, a copy of which goes to the person who controlled them and the known right holder; return may be withheld until execution and storage costs are paid; goods not claimed within ninety days may be sold, given away or destroyed, never within fourteen days of the copy unless hazardous or perishable",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9"
+            ],
+            "missingSources": [
+              "Corpus-wide semantic duplicate and overlap verification."
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Explicitly preserve sale-first hierarchy, reasonable identification/notice efforts, separate cost and timing conditions, and distinguish custody documentation from subsequent disposition.",
+            "reviewedScope": "Omgevingshandhavingsbesluit art. 17: goods removed and stored during ex officio execution of a restoration or security decision (art. 71 Kaderdecreet) are recorded in a custody report, a copy of which goes to the person who controlled them and the known right holder; return may be withheld until execution and storage costs are paid; goods not claimed within ninety days may be sold, given away or destroyed, never within fourteen days of the copy unless hazardous or perishable",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9"
+            ],
+            "missingSources": [
+              "Authentic Gazette publication of the 23 May 2025 decree, complete amendment chain and exact applicable version/transition under the Kaderdecreet; archived Codex versions do not independently establish current force.",
+              "Framework art. 71 §§1–2, full enforcement decision and actual custody/notice evidence."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONDITIONAL",
+            "rationale": "Equipment/material custody records and actual notices may be documented for a construction site; no automated disposal determination.",
+            "reviewedScope": "Omgevingshandhavingsbesluit art. 17: goods removed and stored during ex officio execution of a restoration or security decision (art. 71 Kaderdecreet) are recorded in a custody report, a copy of which goes to the person who controlled them and the known right holder; return may be withheld until execution and storage costs are paid; goods not claimed within ninety days may be sold, given away or destroyed, never within fourteen days of the copy unless hazardous or perishable",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": []
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-9236a9be-0aee-4a11-bfcf-5517816ea5ce",
+        "propositionDigest": "cb37965a1a19d99f260a31716eafe82aa7b05d79e21ee018e380f1b77e0328a4",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-environmental-enforcement-government-decree-2025-05-23": "243711fd0d4249eca37cbc0b92cd8afdc6ceb13cf16da4cbf45776c67178a87b"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-21",
+        "reviewerSession": "gpt62-lr7c-20261220-1724-6f9c",
+        "resultReference": "docs/legal-knowledge/review/results/lp-97af373d06da532d3f9f5aa7-INITIAL_REVIEW-gpt62-lr7c-20261220-1724-6f9c.json",
+        "resultSha256": "7601587cddbb146bd732e66f372950a1a7a817ac4cbf9e1ec0cccd4fe554e367",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "UNVERIFIED",
+            "rationale": "Article 20 repeals six listed instruments, including the three cited; art. 25 separately brings specified chapters of the 26 April 2024 decree, art. 57ter of the nature decree and the enforcement decree into force on 1 April 2026 except art. 18 the day following publication. The 29 July 2025 version heading for art. 18 supports a date reading but not the article's allocation subject; cited p-12346 contains the heading only. Commencement and repeal have distinct legal effects and should not be combined with a generalized claim that earlier conduct is governed by new measures.",
+            "reviewedScope": "Omgevingshandhavingsbesluit arts. 20 and 25: the decree applies from 1 April 2026 (art. 18 from the day after publication in the Belgian Official Gazette) and from that date repeals the decree of 28 April 2000 on the administrative fine for breaching a stop order (stakingsbevel), the Milieuhandhavingsbesluit of 12 December 2008 implementing title XVI DABM, and the Handhavingsbesluit Ruimtelijke Ordening of 9 February 2018",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6"
+            ],
+            "missingSources": [
+              "Authentic Gazette publication of the 23 May 2025 decree, complete amendment chain and exact applicable version/transition under the Kaderdecreet; archived Codex versions do not independently establish current force.",
+              "Authentic art. 18 full text and publication date, 26 April 2024 implementation provisions and transitional framework."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Article 20 repeals six listed instruments, including the three cited; art. 25 separately brings specified chapters of the 26 April 2024 decree, art. 57ter of the nature decree and the enforcement decree into force on 1 April 2026 except art. 18 the day following publication. The 29 July 2025 version heading for art. 18 supports a date reading but not the article's allocation subject; cited p-12346 contains the heading only. Commencement and repeal have distinct legal effects and should not be combined with a generalized claim that earlier conduct is governed by new measures.",
+            "reviewedScope": "Omgevingshandhavingsbesluit arts. 20 and 25: the decree applies from 1 April 2026 (art. 18 from the day after publication in the Belgian Official Gazette) and from that date repeals the decree of 28 April 2000 on the administrative fine for breaching a stop order (stakingsbevel), the Milieuhandhavingsbesluit of 12 December 2008 implementing title XVI DABM, and the Handhavingsbesluit Ruimtelijke Ordening of 9 February 2018",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6"
+            ],
+            "missingSources": [
+              "Authentic Gazette publication of the 23 May 2025 decree, complete amendment chain and exact applicable version/transition under the Kaderdecreet; archived Codex versions do not independently establish current force.",
+              "Authentic art. 18 full text and publication date, 26 April 2024 implementation provisions and transitional framework."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Cited originals read; material current authority or context is not fully established.",
+            "reviewedScope": "Omgevingshandhavingsbesluit arts. 20 and 25: the decree applies from 1 April 2026 (art. 18 from the day after publication in the Belgian Official Gazette) and from that date repeals the decree of 28 April 2000 on the administrative fine for breaching a stop order (stakingsbevel), the Milieuhandhavingsbesluit of 12 December 2008 implementing title XVI DABM, and the Handhavingsbesluit Ruimtelijke Ordening of 9 February 2018",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6"
+            ],
+            "missingSources": [
+              "Authentic Gazette publication of the 23 May 2025 decree, complete amendment chain and exact applicable version/transition under the Kaderdecreet; archived Codex versions do not independently establish current force.",
+              "Authentic art. 18 full text and publication date, 26 April 2024 implementation provisions and transitional framework."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "The archived text and dated annotations establish a reading, not an independently verified current validity interval. Authentic Gazette publication of the 23 May 2025 decree, complete amendment chain and exact applicable version/transition under the Kaderdecreet; archived Codex versions do not independently establish current force.",
+            "reviewedScope": "Omgevingshandhavingsbesluit arts. 20 and 25: the decree applies from 1 April 2026 (art. 18 from the day after publication in the Belgian Official Gazette) and from that date repeals the decree of 28 April 2000 on the administrative fine for breaching a stop order (stakingsbevel), the Milieuhandhavingsbesluit of 12 December 2008 implementing title XVI DABM, and the Handhavingsbesluit Ruimtelijke Ordening of 9 February 2018",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6"
+            ],
+            "missingSources": [
+              "Authentic Gazette publication of the 23 May 2025 decree, complete amendment chain and exact applicable version/transition under the Kaderdecreet; archived Codex versions do not independently establish current force.",
+              "Authentic art. 18 full text and publication date, 26 April 2024 implementation provisions and transitional framework."
+            ]
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "Flemish enforcement matter with actual date and transitional posture; repeal date does not alone settle treatment of past facts.",
+            "reviewedScope": "Omgevingshandhavingsbesluit arts. 20 and 25: the decree applies from 1 April 2026 (art. 18 from the day after publication in the Belgian Official Gazette) and from that date repeals the decree of 28 April 2000 on the administrative fine for breaching a stop order (stakingsbevel), the Milieuhandhavingsbesluit of 12 December 2008 implementing title XVI DABM, and the Handhavingsbesluit Ruimtelijke Ordening of 9 February 2018",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6"
+            ],
+            "missingSources": [
+              "Authentic Gazette publication of the 23 May 2025 decree, complete amendment chain and exact applicable version/transition under the Kaderdecreet; archived Codex versions do not independently establish current force.",
+              "Authentic art. 18 full text and publication date, 26 April 2024 implementation provisions and transitional framework."
+            ],
+            "scenario": {
+              "actor": "The Flemish Government.",
+              "jurisdiction": "BE",
+              "facts": [
+                "Flemish enforcement matter with actual date and transitional posture; repeal date does not alone settle treatment of past facts."
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Distinct operative predicates, actors, conditions or time regimes. Article 20 repeals six listed instruments, including the three cited; art. 25 separately brings specified chapters of the 26 April 2024 decree, art. 57ter of the nature decree and the enforcement decree into force on 1 April 2026 except art. 18 the day following publication. The 29 July 2025 version heading for art. 18 supports a date reading but not the article's allocation subject; cited p-12346 contains the heading only. Commencement and repeal have distinct legal effects and should not be combined with a generalized claim that earlier conduct is governed by new measures.",
+            "reviewedScope": "Omgevingshandhavingsbesluit arts. 20 and 25: the decree applies from 1 April 2026 (art. 18 from the day after publication in the Belgian Official Gazette) and from that date repeals the decree of 28 April 2000 on the administrative fine for breaching a stop order (stakingsbevel), the Milieuhandhavingsbesluit of 12 December 2008 implementing title XVI DABM, and the Handhavingsbesluit Ruimtelijke Ordening of 9 February 2018",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No complete semantic comparison of the surrounding corpus was performed.",
+            "reviewedScope": "Omgevingshandhavingsbesluit arts. 20 and 25: the decree applies from 1 April 2026 (art. 18 from the day after publication in the Belgian Official Gazette) and from that date repeals the decree of 28 April 2000 on the administrative fine for breaching a stop order (stakingsbevel), the Milieuhandhavingsbesluit of 12 December 2008 implementing title XVI DABM, and the Handhavingsbesluit Ruimtelijke Ordening of 9 February 2018",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6"
+            ],
+            "missingSources": [
+              "Corpus-wide semantic duplicate and overlap verification."
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Split commencement by instrument and individual repeals; retain exact exception for art. 18, bind full article and authentic publication, and verify transitional application for pre-April 2026 facts.",
+            "reviewedScope": "Omgevingshandhavingsbesluit arts. 20 and 25: the decree applies from 1 April 2026 (art. 18 from the day after publication in the Belgian Official Gazette) and from that date repeals the decree of 28 April 2000 on the administrative fine for breaching a stop order (stakingsbevel), the Milieuhandhavingsbesluit of 12 December 2008 implementing title XVI DABM, and the Handhavingsbesluit Ruimtelijke Ordening of 9 February 2018",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6"
+            ],
+            "missingSources": [
+              "Authentic Gazette publication of the 23 May 2025 decree, complete amendment chain and exact applicable version/transition under the Kaderdecreet; archived Codex versions do not independently establish current force.",
+              "Authentic art. 18 full text and publication date, 26 April 2024 implementation provisions and transitional framework."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "INDIRECT",
+            "rationale": "Version selection for construction compliance research, not a direct operator duty.",
+            "reviewedScope": "Omgevingshandhavingsbesluit arts. 20 and 25: the decree applies from 1 April 2026 (art. 18 from the day after publication in the Belgian Official Gazette) and from that date repeals the decree of 28 April 2000 on the administrative fine for breaching a stop order (stakingsbevel), the Milieuhandhavingsbesluit of 12 December 2008 implementing title XVI DABM, and the Handhavingsbesluit Ruimtelijke Ordening of 9 February 2018",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": []
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-fe8a217b-4f6c-4e21-b7d9-08ac35e1f692",
+        "propositionDigest": "d773cbb1b0d085f36f9e339f44c3b1a8a49566cdd85909d94d7b4ed77f0fe3cb",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-energy-decree-2010": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-21",
+        "reviewerSession": "gpt62-lr7c-20261220-1724-6f9c",
+        "resultReference": "docs/legal-knowledge/review/results/lp-97af373d06da532d3f9f5aa7-INITIAL_REVIEW-gpt62-lr7c-20261220-1724-6f9c.json",
+        "resultSha256": "7601587cddbb146bd732e66f372950a1a7a817ac4cbf9e1ec0cccd4fe554e367",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "UNVERIFIED",
+            "rationale": "Archived art. 6.4.2 §3 version 1449251 expressly sets registration before 1 January 2023 on pain of inadmissibility. This is a historical application window, not a present entitlement. Paragraph 3 is tied to the premium in §1 and includes mandatory identifying/contact information, payment account, EAN of decentralized production and a signed declaration of prosumer tariff payment. The narrow deadline is supported, but full eligibility, any extensions or transitional provisions and exact historical validity are not independently established.",
+            "reviewedScope": "Historical distribution tariff compensation premium deadline",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Authentic versions of article 6.4.2 §§1–3, commencement/expiry and any extension or transitional amendment after publisher version 1449251."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Archived art. 6.4.2 §3 version 1449251 expressly sets registration before 1 January 2023 on pain of inadmissibility. This is a historical application window, not a present entitlement. Paragraph 3 is tied to the premium in §1 and includes mandatory identifying/contact information, payment account, EAN of decentralized production and a signed declaration of prosumer tariff payment. The narrow deadline is supported, but full eligibility, any extensions or transitional provisions and exact historical validity are not independently established.",
+            "reviewedScope": "Historical distribution tariff compensation premium deadline",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Authentic versions of article 6.4.2 §§1–3, commencement/expiry and any extension or transitional amendment after publisher version 1449251."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Cited originals read; material current authority or context is not fully established.",
+            "reviewedScope": "Historical distribution tariff compensation premium deadline",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Authentic versions of article 6.4.2 §§1–3, commencement/expiry and any extension or transitional amendment after publisher version 1449251."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "The archived text and dated annotations establish a reading, not an independently verified current validity interval. Authentic versions of article 6.4.2 §§1–3, commencement/expiry and any extension or transitional amendment after publisher version 1449251.",
+            "reviewedScope": "Historical distribution tariff compensation premium deadline",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Authentic versions of article 6.4.2 §§1–3, commencement/expiry and any extension or transitional amendment after publisher version 1449251."
+            ]
+          },
+          "applicability": {
+            "value": "NOT_APPLICABLE",
+            "rationale": "Historical applicant meeting art. 6.4.2 §1 conditions before the recorded January 2023 deadline, not a current prospective applicant.",
+            "reviewedScope": "Historical distribution tariff compensation premium deadline",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [],
+            "scenario": {
+              "actor": "Applicant for article 6.4.2 premium",
+              "jurisdiction": "BE",
+              "facts": [
+                "Historical applicant meeting art. 6.4.2 §1 conditions before the recorded January 2023 deadline, not a current prospective applicant."
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "ATOMIC",
+            "rationale": "Bounded legal predicate with dependent conditions or exceptions; no approval inferred.",
+            "reviewedScope": "Historical distribution tariff compensation premium deadline",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No complete semantic comparison of the surrounding corpus was performed.",
+            "reviewedScope": "Historical distribution tariff compensation premium deadline",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Corpus-wide semantic duplicate and overlap verification."
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Retain as a historical deadline only; bind §1 eligibility and §3 required data, amendment and closing history before any historical audit use. Never generate an open subsidy reminder.",
+            "reviewedScope": "Historical distribution tariff compensation premium deadline",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Authentic versions of article 6.4.2 §§1–3, commencement/expiry and any extension or transitional amendment after publisher version 1449251."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Historical subsidy audit context only, no current administrative feature justified.",
+            "reviewedScope": "Historical distribution tariff compensation premium deadline",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": []
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-ff94d783-341c-4a56-aed6-c931f6aac2b0",
+        "propositionDigest": "31a42b778aa3dfb3d13882d5ac7e01549a748d6c7931ceb025fc91268385c0f4",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-energy-decree-2010": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-21",
+        "reviewerSession": "gpt62-lr7c-20261220-1724-6f9c",
+        "resultReference": "docs/legal-knowledge/review/results/lp-97af373d06da532d3f9f5aa7-INITIAL_REVIEW-gpt62-lr7c-20261220-1724-6f9c.json",
+        "resultSha256": "7601587cddbb146bd732e66f372950a1a7a817ac4cbf9e1ec0cccd4fe554e367",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "Art. 6.7.2 version 1508299 supports delivery within 60 days AFTER the day of receiving the VEKA request. Its first lid restricts request scope to horizontal roof area and other data necessary for monitoring chapter obligations, for named building right holders or electricity customers of buildings connected to the same offtake point, with gross electricity offtake exceeding 1 GWh per calendar year from 2021. Merely referencing persons 'described in article 6.7.2' leaves this threshold and connection predicate implicit and risks applying the deadline to all roof owners. The exact starting day should be preserved.",
+            "reviewedScope": "Flemish Energiebesluit: Roof data response deadline under article 6.7.2",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Authentic current art. 6.7.2 and chapter obligations, amendments after version 1508299, applicable definitions of gross offtake and connection, actual request/consumption evidence."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Art. 6.7.2 version 1508299 supports delivery within 60 days AFTER the day of receiving the VEKA request. Its first lid restricts request scope to horizontal roof area and other data necessary for monitoring chapter obligations, for named building right holders or electricity customers of buildings connected to the same offtake point, with gross electricity offtake exceeding 1 GWh per calendar year from 2021. Merely referencing persons 'described in article 6.7.2' leaves this threshold and connection predicate implicit and risks applying the deadline to all roof owners. The exact starting day should be preserved.",
+            "reviewedScope": "Flemish Energiebesluit: Roof data response deadline under article 6.7.2",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Authentic current art. 6.7.2 and chapter obligations, amendments after version 1508299, applicable definitions of gross offtake and connection, actual request/consumption evidence."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Cited originals read; material current authority or context is not fully established.",
+            "reviewedScope": "Flemish Energiebesluit: Roof data response deadline under article 6.7.2",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Authentic current art. 6.7.2 and chapter obligations, amendments after version 1508299, applicable definitions of gross offtake and connection, actual request/consumption evidence."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "The archived text and dated annotations establish a reading, not an independently verified current validity interval. Authentic current art. 6.7.2 and chapter obligations, amendments after version 1508299, applicable definitions of gross offtake and connection, actual request/consumption evidence.",
+            "reviewedScope": "Flemish Energiebesluit: Roof data response deadline under article 6.7.2",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Authentic current art. 6.7.2 and chapter obligations, amendments after version 1508299, applicable definitions of gross offtake and connection, actual request/consumption evidence."
+            ]
+          },
+          "applicability": {
+            "value": "PARTIAL",
+            "rationale": "A named building right holder or electricity customer within the same connection/consumption threshold who actually received a qualifying VEKA request.",
+            "reviewedScope": "Flemish Energiebesluit: Roof data response deadline under article 6.7.2",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Authentic current art. 6.7.2 and chapter obligations, amendments after version 1508299, applicable definitions of gross offtake and connection, actual request/consumption evidence."
+            ],
+            "scenario": {
+              "actor": "Owners, emphyteutic lessees, superficies holders or electricity customers described in article 6.7.2",
+              "jurisdiction": "BE",
+              "facts": [
+                "A named building right holder or electricity customer within the same connection/consumption threshold who actually received a qualifying VEKA request."
+              ]
+            }
+          },
+          "atomicity": {
+            "value": "ATOMIC",
+            "rationale": "Bounded legal predicate with dependent conditions or exceptions; no approval inferred.",
+            "reviewedScope": "Flemish Energiebesluit: Roof data response deadline under article 6.7.2",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "No complete semantic comparison of the surrounding corpus was performed.",
+            "reviewedScope": "Flemish Energiebesluit: Roof data response deadline under article 6.7.2",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Corpus-wide semantic duplicate and overlap verification."
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Encode the same-offtake-point and strict greater-than-1-GWh threshold, request purpose and named actors; specify day after receipt as the start and verify chapter scope/current version.",
+            "reviewedScope": "Flemish Energiebesluit: Roof data response deadline under article 6.7.2",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": [
+              "Authentic current art. 6.7.2 and chapter obligations, amendments after version 1508299, applicable definitions of gross offtake and connection, actual request/consumption evidence."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONDITIONAL",
+            "rationale": "Project data gathering for affected large-energy-use premises, not an unconditional roofing-contractor obligation.",
+            "reviewedScope": "Flemish Energiebesluit: Roof data response deadline under article 6.7.2",
+            "evidenceRefs": [
+              "e1"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": []
+      }
+    ]
+  },
+  "baseCommit": "15ebeaf0f404ecfa44ec98e378bd26bc59c36f16",
+  "createdAt": "2026-12-21T08:18:11Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
