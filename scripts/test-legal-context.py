@@ -874,6 +874,43 @@ class LegalContextTests(unittest.TestCase):
         self.assertNotIn("Unrelated body text", annex["text"])
         self.assertIsNone(context.legal_index.rubric_block_labels("example-act", blocks))
 
+    def test_body_only_context_discovers_explicit_own_annex_references(self):
+        sid = "flemish-vlarem-ii-1995"
+        source = {"id": sid, "title": "Synthetic VLAREM consolidation", "authority": "LEGISLATION"}
+        rows, units = unit_rows(sid, [
+            ("Art. 4.5.4.1", "Zie bijlage 4.5.4 bij dit besluit, "
+             "bijlage 4.5.5 van dit besluit en bijlage 4.2.5.2. (deel 4) bij dit reglement. "
+             "Zie bijlage 99 bij dit besluit. Zie bijlage 8 van de wet van 1 januari 1980. "
+             "Zie bijlage 7 zonder nadere aanduiding."),
+            ("Bijlage 4.5.4 · vanaf 2014-10-04 tot unspecified", "Synthetic first noise annex"),
+            ("Bijlage 4.5.4 · vanaf 2026-01-01 tot unspecified", "Synthetic later noise annex"),
+            ("Bijlage 4.5.5 · vanaf 2014-10-04 tot unspecified", "Synthetic second noise annex"),
+            ("Bijlage 4.2.5.2 deel 4 · vanaf 2019-10-01 tot unspecified", "Synthetic part four"),
+            ("Bijlage 4.2.5.2 deel 5 · vanaf 2019-10-01 tot unspecified", "Synthetic different part"),
+            ("Bijlage 8 · vanaf 2014-10-04 tot unspecified", "Unrelated same-number local annex"),
+            ("Bijlage 7 · vanaf 2014-10-04 tot unspecified", "Identity-ambiguous local annex"),
+        ])
+        args = ({sid: units[0].passages}, {sid: source}, lambda _: (rows, units), {})
+        bundle = context.gather(*args, limits={"neighbours": 0})
+        self.assertEqual([u["article"] for u in bundle["target"]], ["Art. 4.5.4.1"])
+        candidates = {u["article"]: u for u in bundle["outbound"]}
+        self.assertEqual(set(candidates), {u.article for u in units[1:5]})
+        for unit in units[1:5]:
+            self.assertEqual(candidates[unit.article]["passages"], unit.passages)
+            self.assertEqual(candidates[unit.article]["text"], unit.text)
+            self.assertIn("verify instrument and version", candidates[unit.article]["why"])
+        self.assertIn(f"{sid}: cited annex 99 not resolved in the extracted text", bundle["missing"])
+        self.assertFalse(any("cited annex 8 " in m or "cited annex 7 " in m for m in bundle["missing"]))
+        self.assertFalse(bundle["versions"])
+        limited = context.gather(*args, limits={"neighbours": 0, "outbound": 1})
+        omitted = [u for u in limited["omitted"] if u["section"] == "outbound"]
+        self.assertEqual(len(omitted), 3)
+        self.assertEqual({u["article"] for u in omitted} |
+                         {u["article"] for u in limited["outbound"]}, set(candidates))
+        for unit in omitted:
+            self.assertEqual(unit["passages"], candidates[unit["article"]]["passages"])
+        self.assertTrue(all(u["passages"] for u in omitted))
+
     def test_budget_omissions_keep_every_passage_locator(self):
         target = ARCHIVE["example-act-1990"][2].passages[:1]
         bundle = context.gather({"example-act-1990": target}, SOURCES, load, mentions())
