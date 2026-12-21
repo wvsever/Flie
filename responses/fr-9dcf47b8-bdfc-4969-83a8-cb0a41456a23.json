@@ -1,0 +1,103 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-21T07:42:25Z",
+  "executorCommit": "90a437f1b5931cc7f8c0f91bcde2f1ad0fabc407",
+  "requestCommit": "4c62f1b278dea07b35b12607c768924d45b57d59",
+  "runAttempt": "1",
+  "runId": "50753447621",
+  "startedAt": "2026-12-21T07:42:25Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "claims.status",
+ "requestId": "fr-9dcf47b8-bdfc-4969-83a8-cb0a41456a23",
+ "requestSha256": "5cfb827a7679947f598a8a7c1c8e14697e1b3f3fcfd78e93b3cd91cd5d9303fe",
+ "result": {
+  "ownClaims": [
+   {
+    "attempt": 4,
+    "expiresAt": null,
+    "fence": 583,
+    "packageId": "lp-ab6382d4a3ca8860a33b056d",
+    "role": "REVIEWER",
+    "state": "COMPLETE"
+   },
+   {
+    "attempt": 3,
+    "expiresAt": null,
+    "fence": 599,
+    "packageId": "lp-3061a5a18e95f28de8060677",
+    "role": "REVIEWER",
+    "state": "COMPLETE"
+   },
+   {
+    "attempt": 1,
+    "expiresAt": null,
+    "fence": 613,
+    "packageId": "lp-8d217216d4cb2447c96da10a",
+    "role": "REVIEWER",
+    "state": "COMPLETE"
+   },
+   {
+    "attempt": 1,
+    "expiresAt": null,
+    "fence": 629,
+    "packageId": "lp-cb05997ce2e2e250a5223d24",
+    "role": "REVIEWER",
+    "state": "QUEUED"
+   }
+  ],
+  "status": {
+   "expired": [],
+   "live": [],
+   "stale": []
+  },
+  "summary": {
+   "attemptProjection": {
+    "distinctSessionPackageRoleDigestBindings": 536,
+    "earlierAttemptStates": {
+     "AWAITING_REVIEW": 0,
+     "BLOCKED": 0,
+     "CLAIMED": 0,
+     "COMPLETE": 0,
+     "IMPROVING": 0,
+     "QUEUED": 114,
+     "READY": 0,
+     "REVIEWING": 0,
+     "STALE": 0
+    },
+    "latestAttemptStates": {
+     "AWAITING_REVIEW": 0,
+     "BLOCKED": 1,
+     "CLAIMED": 11,
+     "COMPLETE": 222,
+     "IMPROVING": 0,
+     "QUEUED": 302,
+     "READY": 0,
+     "REVIEWING": 0,
+     "STALE": 0
+    },
+    "notice": "Latest attempt states are diagnostic, not eligible work, live leases, unique accepted propositions or legal acceptance. Use claims.status and current-digest planning for operational eligibility.",
+    "totalAttempts": 650
+   },
+   "membersBlocked": 34,
+   "membersCompleted": 2242,
+   "revision": 964,
+   "states": {
+    "AWAITING_REVIEW": 0,
+    "BLOCKED": 1,
+    "CLAIMED": 11,
+    "COMPLETE": 222,
+    "IMPROVING": 0,
+    "QUEUED": 416,
+    "READY": 0,
+    "REVIEWING": 0,
+    "STALE": 0
+   }
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "chatgpt-20261220-1724-lr7c-8e26e",
+ "status": "OK"
+}
