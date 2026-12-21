@@ -235,6 +235,88 @@ class ContextTelemetryTests(unittest.TestCase):
         self.assertIn("CONTEXT_INCOMPLETE", diag["states"])
 
 
+class DefectIntakeTests(unittest.TestCase):
+    class API:
+        def __init__(self):
+            self.issues = []
+            self.comments = {}
+            self.writes = []
+            self.fail_inventory = False
+
+        def pages(self, path, query):
+            from legalfactory import defect_intake
+            if self.fail_inventory:
+                raise defect_intake.IntakeError("ISSUE_INVENTORY_LIMIT")
+            yield from self.issues if path == "/issues" else self.comments.get(path, [])
+
+        def call(self, path, payload):
+            self.writes.append((path, payload))
+            if path == "/issues":
+                row = dict(payload, number=123, state="open")
+                self.issues.append(row)
+                return row
+            self.comments.setdefault(path, []).append(payload)
+            return payload
+
+    def setUp(self):
+        from legalfactory import defect_intake
+        self.intake = defect_intake
+        self.api = self.API()
+        self.params = {"component": "bundle.review", "defectKey": "target-article-omitted",
+                       "title": "Target article omitted from review context",
+                       "expected": "Assigned article present", "actual": "Assigned article missing",
+                       "reproduction": "Request prepared bundle", "impact": "Review delayed"}
+        self.evidence = [{"requestId": "fr-1", "operation": "bundle.review",
+                          "status": "OK", "executorCommit": "a" * 40}]
+
+    def test_create_deduplicate_and_append_distinct_observation(self):
+        created = self.intake.intake(self.api, self.params, self.evidence)
+        self.assertEqual(created["outcome"], "CREATED")
+        self.assertEqual(created["issue"]["number"], 123)
+        self.assertEqual(len(self.api.writes), 1)
+        self.assertEqual(self.intake.intake(self.api, self.params, self.evidence)["outcome"], "ALREADY_REPORTED")
+        self.api.issues[0]["state"] = "closed"
+        next_evidence = [dict(self.evidence[0], requestId="fr-2")]
+        result = self.intake.intake(self.api, self.params, next_evidence)
+        self.assertEqual(result["outcome"], "EVIDENCE_ADDED")
+        self.assertEqual(result["issue"]["state"], "closed")
+        self.assertEqual(self.intake.intake(self.api, self.params, next_evidence)["outcome"], "ALREADY_REPORTED")
+        self.assertEqual(len(self.api.writes), 2)
+        self.assertFalse(result["legalApproval"])
+
+    def test_possible_duplicates_require_explicit_resolution_and_ignore_pull_requests(self):
+        self.api.issues = [{"number": 7, "title": self.params["title"], "state": "open", "body": ""},
+                           {"number": 8, "title": self.params["title"], "state": "open", "pull_request": {}}]
+        found = self.intake.intake(self.api, dict(self.params, action="FIND"), self.evidence)
+        self.assertEqual(found["outcome"], "FOUND")
+        self.assertEqual([x["number"] for x in found["possibleMatches"]], [7])
+        self.assertEqual(self.intake.intake(self.api, self.params, self.evidence)["outcome"], "POSSIBLE_DUPLICATE")
+        self.assertFalse(self.api.writes)
+        result = self.intake.intake(self.api, dict(self.params, existingIssueNumber=7), self.evidence)
+        self.assertEqual(result["outcome"], "EVIDENCE_ADDED")
+        self.assertEqual(self.api.writes[0][0], "/issues/7/comments")
+        result = self.intake.intake(self.api, dict(self.params, distinctFrom=[7]), self.evidence)
+        self.assertEqual(result["outcome"], "CREATED")
+
+    def test_inventory_failure_and_exact_match_conflict_do_not_write(self):
+        self.api.fail_inventory = True
+        with self.assertRaises(self.intake.IntakeError):
+            self.intake.intake(self.api, self.params, self.evidence)
+        self.assertFalse(self.api.writes)
+        self.api.fail_inventory = False
+        self.intake.intake(self.api, self.params, self.evidence)
+        result = self.intake.intake(self.api, dict(self.params, existingIssueNumber=7), self.evidence)
+        self.assertEqual(result["outcome"], "EXACT_MATCH_REQUIRED")
+        self.assertEqual(len(self.api.writes), 1)
+
+    def test_untrusted_markup_is_neutralized(self):
+        safe = self.intake.safe_text("@everyone <!-- marker --> [link](x) `code`")
+        self.assertNotIn("@everyone", safe)
+        self.assertNotIn("<!--", safe)
+        self.assertNotIn("[link]", safe)
+        self.assertNotIn("`", safe)
+
+
 class Fixture(unittest.TestCase):
     def setUp(self):
         self.dir = tempfile.TemporaryDirectory()
@@ -1278,6 +1360,87 @@ class PublicationCheckpointTest(unittest.TestCase):
         with mock.patch.object(health, "exact_git_read", return_value=None):
             result = health.merged_tree_reconciliation(store, publications[:1], pulls, main)
         self.assertEqual(result["rows"][0]["state"], "MERGE_PROVENANCE_UNKNOWN")
+
+    def test_historical_content_distinguishes_attribution_from_exact_tree(self):
+        spec = importlib.util.spec_from_file_location(
+            "publication_health", HERE / "legal-factory-publication-health.py")
+        health = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(health)
+        store = mock.Mock()
+        rid, sid, other = (f"fr-{uuid.uuid4()}" for _ in range(3))
+        base, prepared, merged, main = ("a" * 40, "b" * 40, "c" * 40, "d" * 40)
+        path = remote.queue.RESULTS + "/example.json"
+        entry = "100644 blob " + "e" * 40
+        row = {"publicationRequestId": rid, "state": "PREPARED_PR_CLOSED_WITHOUT_MERGE",
+               "preparedCommit": prepared, "submissionRequestIds": [sid], "markerMismatches": []}
+        store.read.return_value = json.dumps({"result": {"baseCommit": base}}).encode()
+        pulls = [{"number": 123, "merged_at": "2026-12-20T00:00:00Z",
+                  "base": {"ref": "main"}, "merge_commit_sha": merged}]
+        now = datetime.datetime(2026, 12, 21, tzinfo=datetime.timezone.utc)
+
+        def run(owner, submissions, ancestor=None, main_entry=entry):
+            message = f"{merged}\n{base}\n" + owner + "\n" + submissions
+            def git_read(_store, *args):
+                if "log" in args:
+                    return (merged + "\n").encode()
+                if args[0] == "show":
+                    return message.encode()
+                if args[0] == "merge-base":
+                    return ancestor.encode() if ancestor else None
+                raise AssertionError(args)
+            def tree(_store, commit, _paths):
+                return {} if commit == base else {path: main_entry if commit == main else entry}
+            with mock.patch.object(health, "prepared_path_inventory", return_value=(({path}, {path: entry}), None)), \
+                    mock.patch.object(health, "exact_tree_entries", side_effect=tree), \
+                    mock.patch.object(health, "exact_git_read", side_effect=git_read), \
+                    mock.patch.object(health, "original_claim_observation",
+                                      return_value={"state": "EXPIRED_FENCE"}):
+                return health.historical_content_reconciliation(store, [row], pulls, main, [], now)["rows"][0]
+
+        exact = run(f"Published by the remote factory executor for request {rid}.", f"Submissions: {sid}")
+        self.assertEqual(exact["state"], "EXACT_CONTENT_IN_MAIN")
+        self.assertEqual(exact["attribution"], "EXACT_COMMIT_TRAILERS")
+        self.assertEqual(exact["mergedPullRequests"], [123])
+        self.assertEqual(exact["claims"], [{"state": "EXPIRED_FENCE"}])
+        self.assertEqual(exact["recoveryDisposition"], "DO_NOT_REPUBLISH_IDENTICAL_CONTENT")
+        self.assertEqual(run(f"Published by the remote factory executor for request {other}.",
+                             f"Submissions: {other}")["attribution"], "DIFFERENT_OR_AMBIGUOUS_TRAILERS")
+        self.assertEqual(run("", "")["attribution"], "EXACT_CONTENT_ONLY")
+        self.assertEqual(run("", "", ancestor=prepared)["attribution"], "ORIGINAL_PREPARED_COMMIT_ANCESTRY")
+        self.assertEqual(run("", "", main_entry="100644 blob " + "f" * 40)["state"],
+                         "PARTIAL_OR_ABSENT_IN_MAIN")
+
+    def test_historical_claim_observation_never_completes_expired_fence(self):
+        spec = importlib.util.spec_from_file_location(
+            "publication_health", HERE / "legal-factory-publication-health.py")
+        health = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(health)
+        sid = f"fr-{uuid.uuid4()}"
+        package = "lp-" + "a" * 24
+        result = {"packageId": package, "actor": {"sessionId": SESSION_A, "role": "REVIEWER"}}
+        raw = json.dumps({"requestId": sid, "operation": "submit.result", "sessionId": SESSION_A,
+                          "parameters": {"fence": 63, "result": result}}).encode()
+        staged = json.dumps(result).encode()
+        path = f"submissions/{sid}/result.json"
+        receipt = {"requestId": sid, "operation": "submit.result", "sessionId": SESSION_A, "status": "OK",
+                   "requestSha256": hashlib.sha256(raw).hexdigest(),
+                   "execution": {"requestCommit": "b" * 40}, "result": {"packageId": package},
+                   "files": [{"path": path, "bytes": len(staged), "sha256": hashlib.sha256(staged).hexdigest()}]}
+        store = mock.Mock()
+        store.read.side_effect = {remote.response_path(sid): json.dumps(receipt).encode(), path: staged}.get
+        claim = {"packageId": package, "session": SESSION_A, "fence": 63, "role": "REVIEWER",
+                 "state": "QUEUED", "completion": None, "expiresAt": None,
+                 "history": [{"actor": "ledger", "to": "QUEUED", "reason": "lease expired"}]}
+        now = datetime.datetime(2026, 12, 21, tzinfo=datetime.timezone.utc)
+        with mock.patch.object(health, "exact_git_read", return_value=raw):
+            row = health.original_claim_observation(store, sid, [claim], now)
+            self.assertEqual(row["state"], "EXPIRED_FENCE")
+            self.assertEqual(row["completionTransition"], "NO_SUPPORTED_EXPIRED_FENCE_COMPLETION")
+            self.assertIsNone(row["completion"])
+            self.assertEqual(health.original_claim_observation(store, sid, [{**claim, "fence": 64}], now)["state"],
+                             "CLAIM_BINDING_UNKNOWN")
+        self.assertEqual(claim["state"], "QUEUED")
+        self.assertTrue(all(call[0] == "read" for call in store.method_calls))
 
     def test_prepared_path_inventory_rejects_receipt_path_omission(self):
         spec = importlib.util.spec_from_file_location(
@@ -2922,6 +3085,35 @@ class RequestValidationTest(Fixture):
         self.assertIn(".github/evil.yml", cli.branch_problem("HEAD", "origin/main"))
         self.assertEqual([p for _, p, _ in cli.requests_at("HEAD")],
                          [f"{remote.REQUEST_DIR}/{body['requestId']}.json"])
+
+    def test_defect_reporting_binds_own_request_at_pinned_commit_and_is_serialized(self):
+        ex = self.runner()
+        prior = self.request("bundle.review", {"propositionIds": [pid(1)]})
+        path = ex.root / remote.REQUEST_DIR / (prior["requestId"] + ".json")
+        write_json(path, prior)
+        git(ex.root, "add", "-A")
+        git(ex.root, "commit", "-m", "synthetic request evidence")
+        commit = ex.head()
+        report = self.request("defects.report", {
+            "component": "bundle.review", "defectKey": "target-context-omitted",
+            "title": "Target context omitted", "expected": "Target present", "actual": "Target missing",
+            "reproduction": "Prepare a bundle", "impact": "Review blocked",
+            "evidenceRequestIds": [prior["requestId"]]})
+        raw = json.dumps(report).encode()
+        self.assertEqual(remote.lane_of(raw), "serialized")
+        with mock.patch.dict(os.environ, {"GITHUB_ACTIONS": "true", "FACTORY_ISSUE_TOKEN": "synthetic"}), \
+                mock.patch.object(remote.defect_intake, "GitHub"), \
+                mock.patch.object(remote.defect_intake, "intake", return_value={"outcome": "CREATED"}) as intake:
+            response, _ = ex.process(raw, report["requestId"] + ".json", SESSION_A, commit)
+            self.assertEqual(response["status"], "OK", response["errors"])
+            self.assertEqual(intake.call_args.args[2][0]["status"], "RESPONSE_NOT_OBSERVED")
+            changed = dict(report, sessionId=SESSION_B)
+            bad, _ = ex.process(json.dumps(changed).encode(), report["requestId"] + ".json", SESSION_B, commit)
+            self.assertEqual(bad["status"], "INVALID")
+            self.assertEqual(intake.call_count, 1)
+            bad, _ = ex.process(raw, report["requestId"] + ".json", SESSION_A, "a" * 40)
+            self.assertEqual(bad["status"], "INVALID")
+            self.assertEqual(intake.call_count, 1)
 
     def test_documented_schema_matches_the_allowlist(self):
         schema = json.loads((HERE.parent / "docs/legal-knowledge/review/remote/request.schema.json").read_text())
