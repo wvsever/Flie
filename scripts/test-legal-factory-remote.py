@@ -1866,6 +1866,43 @@ class LeaseOnlySchedulingTest(Fixture):
         git(self.seed, "commit", "-m", "request")
         git(self.seed, "push", "origin", branch)
 
+
+    def test_issue_lane_routes_and_sweeps_without_legal_ledger_or_corpus(self):
+        cli = self.cli()
+        ex = self.runner()
+        branch = remote.REQUEST_PREFIX + SESSION_A
+        issue_request = self.request("issues.status", {"issue": 123})
+        legal_request = self.request("claims.expire", {})
+        self.push(issue_request, branch, create=True)
+        self.push(legal_request, branch)
+        output = self.base / "issue-route-output"
+        issue_raw = json.dumps(issue_request).encode()
+        with mock.patch.dict(os.environ, {"FACTORY_DEDICATED_ISSUE_LANE": ""}):
+            self.assertEqual(remote.lane_of(issue_raw), "serialized")
+        with mock.patch.object(cli, "ROOT", ex.root), mock.patch.object(cli, "executor", return_value=ex), \
+                mock.patch.object(ex, "ledger_factory", side_effect=AssertionError("legal ledger touched")), \
+                mock.patch.object(ex, "snapshot", side_effect=AssertionError("corpus loaded")), \
+                mock.patch.dict(os.environ, {"FACTORY_DEDICATED_ISSUE_LANE": "true", "GITHUB_OUTPUT": str(output)}):
+            self.assertEqual(remote.lane_of(issue_raw), "issue")
+            self.assertEqual(remote.lane_of(json.dumps(legal_request).encode()), "serialized")
+            self.assertEqual(cli.main(["pending", "--branch", branch]), 0)
+            self.assertEqual(output.read_text(), "pending=2\nread_only=0\nserialized=1\npublication=0\nissue=1\n")
+            self.assertEqual(cli.main(["--lane", "issue", "sweep", "--adaptive"]), 0)
+            self.assertIsNotNone(ex.store.read(remote.response_path(issue_request["requestId"])))
+            response = json.loads(ex.store.read(remote.response_path(issue_request["requestId"])))
+            self.assertEqual(response["status"], "OK")
+            self.assertIsNone(ex.store.read(remote.response_path(legal_request["requestId"])))
+
+    def test_dedicated_issue_lane_classification_is_exact_and_legacy_safe(self):
+        for flag, lane in (("true", "issue"), ("", "serialized")):
+            with mock.patch.dict(os.environ, {"FACTORY_DEDICATED_ISSUE_LANE": flag}):
+                for operation in remote.ISSUE_OPERATIONS:
+                    self.assertEqual(remote.lane_of(json.dumps({"operation": operation}).encode()), lane)
+                self.assertEqual(remote.lane_of(b'{"operation":"defects.report"}'), "serialized")
+                self.assertEqual(remote.lane_of(b'{"operation":"claims.claim"}'), "serialized")
+                self.assertEqual(remote.lane_of(b'{"operation":"publish.prepare"}'), "publication")
+                self.assertEqual(remote.lane_of(b'{"operation":"issues.notAnOperation"}'), "read-only")
+
     def test_renewal_uses_sparse_worker_and_does_not_load_corpus(self):
         ex = self.runner()
         package, fence = self.claim(ex, [1])
