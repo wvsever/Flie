@@ -24,7 +24,7 @@ import threading
 import time
 
 from . import acquisition, claims, contextview, guard, history_reconciliation, improvement, pilot, protocol, queue, results as results_mod, temporal_attestation
-from . import repair_publication, review_preparation
+from . import defect_intake, repair_publication, review_preparation
 from .remotestore import AlreadyExists, git_env
 
 SCHEMA_VERSION = "1.0.0"
@@ -432,7 +432,10 @@ class Executor:
             response["operation"] = request["operation"]
             handler, _ = OPERATIONS[request["operation"]]
             try:
-                result, out_files = handler(self, request, request["parameters"])
+                if request["operation"] == "defects.report":
+                    result, out_files = handler(self, request, request["parameters"], request_commit=request_commit)
+                else:
+                    result, out_files = handler(self, request, request["parameters"])
             except claims.ReplayedRequest:
                 # The durable ledger won a same-request race after preflight.
                 # Re-enter the handler's replay path; never repeat the mutation.
@@ -690,29 +693,39 @@ def lr7c_queue(data):
             and 1 <= maximum <= 10)
 
 
-def staged_lr7c_coverage(ex, snap, wanted):
+def staged_lr7c_coverage(ex, snap, wanted, *, same_day=None, digests=None):
     """Scheduling suppression only, never legal approval or temporal validity.
 
-    Count complete same-day REASSESSMENT sidecars bound to accepted immutable
-    receipts. Revalidate exact source/dependency/assessment bindings against
-    pinned main, including already-published retained submissions. Unknown
-    dimensions count as explicitly assessed, not as legally qualified.
+    Count complete REASSESSMENT sidecars bound to accepted immutable receipts,
+    globally across reviewer sessions and UTC dates. Revalidate exact source,
+    dependency and policy bindings against pinned main, including retained
+    published submissions. A reviewed member of a partially blocked package
+    can count, but an unreviewed member cannot. Unknown dimensions count as
+    explicitly assessed, not as legally qualified. Never project historical
+    legal force onto today: temporal verification is a separate operation.
+    Optionally collect the legacy same-day diagnostic as a strict subset.
     """
     if not wanted:
         return set()
     from . import quality
     covered = set()
+    # The executor may have read an older immutable response tree earlier in
+    # this run. Refresh before deciding eligibility across all sessions.
+    ex.store.refresh()
     staged = ex.staged_results()
+    # Avoid loading the full pinned corpus until an authenticated overlapping review requires it.
+    if digests is None:
+        digests = {pid: snap["records"].get(pid, {}).get("digest") for pid in wanted}
     # Read expensive assessment inputs only if a candidate intersects the scope.
     candidates = []
     for name, result in staged:
-        if result.get("phase") not in REVIEW_PHASES or result.get("blocked"):
+        if result.get("phase") not in REVIEW_PHASES:
             continue
         if result.get("reviewPurpose") == "ADVERSARIAL":
             continue
         hits = {i["propositionId"] for i in result["items"]
                 if i["propositionId"] in wanted
-                and i["inputSha256"] == snap["records"][i["propositionId"]]["digest"]}
+                and i["inputSha256"] == digests.get(i["propositionId"])}
         if hits:
             candidates.append((name, result, hits))
     if not candidates:
@@ -740,7 +753,7 @@ def staged_lr7c_coverage(ex, snap, wanted):
             meta = (receipt or {}).get("result") or {}
             if (not receipt or receipt.get("requestId") != rid or receipt.get("status") != "OK"
                     or receipt.get("operation") != "submit.result"
-                    or meta.get("publicationMode") != "BULK_CANDIDATE"
+                    or meta.get("publicationMode") not in {"BULK_CANDIDATE", "EXPLICIT"}
                     or meta.get("resultFile") != name or meta.get("phase") != result["phase"]
                     or meta.get("packageId") != result["packageId"] or type(meta.get("fence")) is not int
                     or meta.get("reviewerSession") != result["actor"]["sessionId"]
@@ -757,21 +770,32 @@ def staged_lr7c_coverage(ex, snap, wanted):
             authenticated.append((name, result, hits, rid, receipt, aids))
         except (Refusal, ValueError, KeyError, TypeError, UnicodeError, OSError):
             continue
+    if not authenticated:
+        return covered
     ex.store.prefetch_paths(assessment_paths, purpose="lr7c-assessments")
+    if snap is None:
+        snap = ex.snapshot(False)
     writers = protocol.writer_index(results_mod.plain(snap["results"]) + [r for _, r in staged])
     ctx = None
-    today = ex.now().date().isoformat()
+    today = ex.now().date()
     for name, result, hits, rid, receipt, aids in authenticated:
-        if not hits - covered:
-            continue
         try:
+            completed = protocol._instant(result["completedAt"]).date()
+            if completed > today:
+                continue
+            remaining = hits - covered
+            if same_day is not None and completed == today:
+                remaining |= hits - same_day
+            if not remaining:
+                continue
             for aid in aids:
                 a = json.loads(repair_bound_file(ex, receipt, f"submissions/{rid}/assessments/{aid}.json"))
                 pid = a.get("propositionId")
-                if (pid not in hits - covered or a.get("lifecycleStage") != "REASSESSMENT"
-                        or a.get("asOf") != today or a.get("provenance") != "INDEPENDENT_SEMANTIC"
+                if (pid not in remaining or a.get("lifecycleStage") != "REASSESSMENT"
+                        or quality.day(a["asOf"]) > today or a.get("provenance") != "INDEPENDENT_SEMANTIC"
+                        or (pid in covered and a["asOf"] != today.isoformat())
                         or a.get("resultReference") != f"{queue.RESULTS}/{name}"
-                        or a.get("propositionDigest") != snap["records"][pid]["digest"]
+                        or a.get("propositionDigest") != snap["records"].get(pid, {}).get("digest")
                         or set(a.get("dimensions", {})) != set(quality.DIMENSIONS)
                         or "construction" not in a.get("productRelevance", {})
                         or quality.assessment_id(a) != aid):
@@ -784,12 +808,31 @@ def staged_lr7c_coverage(ex, snap, wanted):
                         a, schema, domains, snap["raw"], digests, snap["sources"], indexed, policies, passages,
                         writers=protocol.indexed_writers(writers, pid, a["propositionDigest"]), incoming=incoming):
                     covered.add(pid)
-            if wanted <= covered:
+                    if same_day is not None and a["asOf"] == today.isoformat():
+                        same_day.add(pid)
+            if wanted <= covered and (same_day is None or wanted <= same_day):
                 break
         except (Refusal, ValueError, KeyError, TypeError, UnicodeError, OSError):
             # Unreadable/invalid evidence cannot suppress a new reassessment.
             continue
     return covered
+
+
+def exclusive_lr7c_candidates(ex, request, snap, selected_scope):
+    """Compute eligible membership once; package grouping is unnecessary here."""
+    wanted = set(queue.eligible_records(snap, selected_scope, include_rejected=True))
+    ledger = ex.ledger(request).load()
+    active = {m["id"] for c in ledger["claims"] if ex.live_claim_view(c, ex.now()) is not None
+              for m in c["members"]} & wanted
+    same_day = set()
+    staged = staged_lr7c_coverage(ex, snap, wanted - active, same_day=same_day)
+    eligible = wanted - active - staged
+    return eligible, {"mode": "EXCLUSIVE_LR7C", "ledgerRevision": ledger["revision"],
+                      "eligibleBeforeAllocation": len(wanted), "activeExcluded": len(active),
+                      "acceptedReassessmentsExcluded": len(staged),
+                      "sameDayReassessmentsExcluded": len(same_day),
+                      "historicalReassessmentsExcluded": len(staged - same_day),
+                      "eligibleAfterAllocation": len(eligible)}
 
 
 def op_queue_build(ex, request, given):
@@ -803,24 +846,19 @@ def op_queue_build(ex, request, given):
     snap = ex.snapshot(True)
     snapshot_seconds = time.monotonic() - started
     allocation_started = time.monotonic()
-    built = queue.build_queue(snap, p.get("scope", "all"), size, max_size,
-                              protocol.CURRENT_PROTOCOL_VERSION, include_rejected=p.get("includeRejected", False))
+    selected_scope = p.get("scope", "all")
+    include_rejected = p.get("includeRejected", False)
     allocation = None
-    if lr7c_queue(built):
-        wanted = {m["id"] for k in built["packages"] for m in k["members"]}
-        ledger = ex.ledger(request).load()
-        active = {m["id"] for c in ledger["claims"] if ex.live_claim_view(c, ex.now()) is not None
-                  for m in c["members"]} & wanted
-        staged = staged_lr7c_coverage(ex, snap, wanted - active)
-        built = queue.build_queue(snap, p.get("scope", "all"), size, max_size,
-                                  protocol.CURRENT_PROTOCOL_VERSION, include_rejected=True,
-                                  exclude_ids=active | staged)
+    excluded = ()
+    if lr7c_queue({"includeRejected": include_rejected, "maxSize": max_size}):
+        eligible, allocation = exclusive_lr7c_candidates(ex, request, snap, selected_scope)
+        excluded = set(snap["records"]) - eligible
+    built = queue.build_queue(snap, selected_scope, size, max_size,
+                              protocol.CURRENT_PROTOCOL_VERSION, include_rejected=include_rejected,
+                              exclude_ids=excluded)
+    if allocation is not None:
         for k in built["packages"]:
             k["exclusiveLR7C"] = True
-        allocation = {"mode": "EXCLUSIVE_LR7C", "ledgerRevision": ledger["revision"],
-                      "eligibleBeforeAllocation": len(wanted), "activeExcluded": len(active),
-                      "sameDayReassessmentsExcluded": len(staged),
-                      "eligibleAfterAllocation": built["snapshot"]["counts"]["queued"]}
         built["allocation"] = allocation
     allocation_seconds = time.monotonic() - allocation_started
     preparation_started = time.monotonic()
@@ -1005,13 +1043,13 @@ def pool_available(ex, manifest, data):
         return []
     active = {m["id"] for c in data["claims"] if ex.live_claim_view(c, ex.now()) is not None
               for m in c["members"]}
-    snap = ex.snapshot(False)
     candidates = [e for e in manifest["entries"]
-                  if not active.intersection(m["id"] for m in e["package"]["members"])
-                  and all(snap["records"].get(m["id"], {}).get("digest") == m["digest"]
-                          for m in e["package"]["members"])]
+                  if not active.intersection(m["id"] for m in e["package"]["members"])]
+    digests = ex.member_digests({m["id"] for e in candidates for m in e["package"]["members"]})
+    candidates = [e for e in candidates if all(digests.get(m["id"]) == m["digest"]
+                                                for m in e["package"]["members"])]
     wanted = {m["id"] for e in candidates for m in e["package"]["members"]}
-    covered = staged_lr7c_coverage(ex, snap, wanted)
+    covered = staged_lr7c_coverage(ex, None, wanted, digests=digests)
     return [e for e in candidates if not covered.intersection(m["id"] for m in e["package"]["members"])]
 
 
@@ -1077,11 +1115,9 @@ def op_prepare_pool(ex, request, given):
     target = p.get("target", PREPARED_POOL_TARGET)
     old = pool_current(ex, base)
     started = time.monotonic()
-    _, queue_files = op_queue_build(ex, request, {"scope": "all", "size": 10, "maxSize": 10,
-                                                 "includeRejected": True})
-    built = json.loads(queue_files["queue.json"])
-    current = [pool_package(pack) for pack in built["packages"]]
-    eligible = {m["id"] for pack in current for m in pack["members"]}
+    snap = ex.snapshot(True)
+    eligible, allocation = exclusive_lr7c_candidates(ex, request, snap, "all")
+    eligibility_seconds = time.monotonic() - started
     # Preserve still-eligible preparations even if repacking adjacent work
     # would shift package boundaries. Never carry a stale or partially claimed
     # package forward, and never reserve a lease at preparation time.
@@ -1093,13 +1129,14 @@ def op_prepare_pool(ex, request, given):
         if ids <= eligible and not ids & used:
             carry.append(entry)
             used.update(ids)
-    snap = ex.snapshot(True)
+    grouping_started = time.monotonic()
     fresh = queue.build_queue(snap, "all", 10, 10, protocol.CURRENT_PROTOCOL_VERSION,
                               include_rejected=True, exclude_ids=(set(snap["records"]) - eligible) | used)
     candidates = [(entry["package"], entry) for entry in carry] + [
         (pool_package(pack), None) for pack in fresh["packages"]]
     candidates.sort(key=lambda pair: (pair[0]["rank"], queue.ORDER.index(pair[0]["priority"]),
                                       min(queue._key(snap["records"][m["id"]]) for m in pair[0]["members"])))
+    grouping_seconds = time.monotonic() - grouping_started
     entries, files, skipped = [], {}, []
     count = size = reused = 0
     limited = False
@@ -1167,6 +1204,12 @@ def op_prepare_pool(ex, request, given):
         print("Factory prepared pool v1: " + json.dumps(
             {k: v for k, v in manifest.items() if k not in {"entries", "skipped"}}
             | {"seconds": round(time.monotonic() - started, 3),
+               "eligibilitySeconds": round(eligibility_seconds, 3),
+               "groupingSeconds": round(grouping_seconds, 3),
+               "activeExcluded": allocation["activeExcluded"],
+               "acceptedReassessmentsExcluded": allocation["acceptedReassessmentsExcluded"],
+               "sameDayReassessmentsExcluded": allocation["sameDayReassessmentsExcluded"],
+               "historicalReassessmentsExcluded": allocation["historicalReassessmentsExcluded"],
                "contextBatches": context_batches, "contextBatchPackages": context_batch_packages,
                "contextBatchFailures": context_batch_failures,
                "contextBatchSeconds": round(context_batch_seconds, 3)}, sort_keys=True), flush=True)
@@ -1220,13 +1263,13 @@ def op_next_prepared(ex, request, given):
         return empty, {}
     phase_started = time.monotonic()
     wanted = {m["id"] for e in candidates for m in e["package"]["members"]}
-    snap = ex.snapshot(False)
-    covered = staged_lr7c_coverage(ex, snap, wanted)
+    digests = ex.member_digests(wanted)
+    covered = staged_lr7c_coverage(ex, None, wanted, digests=digests)
     phases["coverageSeconds"] = round(time.monotonic() - phase_started, 3)
     counts["coveredPropositions"] = len(covered)
     counts["coveredPackagesSkipped"] = counts["digestPackagesSkipped"] = 0
     eligible_count = sum(not covered.intersection(m["id"] for m in e["package"]["members"])
-                         and all(snap["records"].get(m["id"], {}).get("digest") == m["digest"]
+                         and all(digests.get(m["id"]) == m["digest"]
                                  for m in e["package"]["members"]) for e in candidates)
     counts["eligiblePackages"] = eligible_count
     target = pool_target(data, ex.now())
@@ -1239,7 +1282,7 @@ def op_next_prepared(ex, request, given):
         if covered.intersection(m["id"] for m in pack["members"]):
             counts["coveredPackagesSkipped"] += 1
             continue
-        if any(snap["records"].get(m["id"], {}).get("digest") != m["digest"] for m in pack["members"]):
+        if any(digests.get(m["id"]) != m["digest"] for m in pack["members"]):
             counts["digestPackagesSkipped"] += 1
             continue
         phase_started = time.monotonic()
@@ -1254,7 +1297,7 @@ def op_next_prepared(ex, request, given):
         allocation = dict(pack, preparedPool=reference)
         phase_started = time.monotonic()
         revision = led.retrying(lambda: led.claim(allocation, request["sessionId"], "REVIEWER",
-                                                  p.get("ttl", 3600), None, base))
+                                                  p.get("ttl", 3600), data["revision"], base))
         view = ex.claim_view(led, pack["packageId"], request["sessionId"], led.last_fence)
         phases["ledgerSeconds"] = round(time.monotonic() - phase_started, 3)
         counts["allocatedPropositions"] = pack["size"] if view else 0
@@ -1568,16 +1611,21 @@ def op_claim(ex, request, given):
                 package.get("findingTargets") != improvement.finding_targets(recheck["items"])):
             raise Refusal("CONFLICT", "REMEDIATION_HANDOFF_CHANGED", "replan the rejected records and finding scope",
                           {"items": recheck["items"]})
+    allocation_revision = None
     if package.get("exclusiveLR7C"):
         if p["role"] != "REVIEWER":
             raise invalid("exclusive LR7-C queue packages require REVIEWER; use remediation for improvements")
         # A previously issued queue may be stale even while member digests
         # are unchanged. Recheck durable coverage before claiming.
+        # Fence the ledger revision before refreshing durable coverage. If a
+        # concurrent completion releases a claim, rediscover rather than admit
+        # using a response snapshot taken before that completion.
+        allocation_revision = led.load()["revision"]
         wanted = {m["id"] for m in package["members"]}
         covered = staged_lr7c_coverage(ex, ex.snapshot(False), wanted)
         if covered:
             raise Refusal("CONFLICT", "LR7C_ALREADY_REASSESSED",
-                          "rediscover work: package contains accepted same-day reassessments",
+                          "rediscover work: package contains accepted unchanged reassessments",
                           {"propositionIds": sorted(covered)})
     from . import quality
     evidence_blockers = quality.package_binding_blockers(ex.root, package["members"])
@@ -1588,7 +1636,7 @@ def op_claim(ex, request, given):
                 ("adversarial:", "temporal:", "reconciliation:", "remediation:")):
             raise invalid("preparedRequestId is only supported for ordinary semantic review claims")
         preparation = prepared_claim_reference(ex, request, p, package, base)
-    revision = led.retrying(lambda: led.claim(package, request["sessionId"], p["role"], p.get("ttl", 3600), None, base))
+    revision = led.retrying(lambda: led.claim(package, request["sessionId"], p["role"], p.get("ttl", 3600), allocation_revision, base))
     view = ex.claim_view(led, package["packageId"], request["sessionId"], led.last_fence)
     result = {"revision": revision, "fence": led.last_fence, "claim": view,
               "leaseUsable": view is not None, "replayed": False, "evidenceBindingBlockers": evidence_blockers}
@@ -4379,7 +4427,95 @@ def op_executor_report(ex, request, given):
     return report, {"executor-report.json": pretty(report)}
 
 
+def op_defect_report(ex, request, given, *, request_commit=None):
+    """Report a reproducible operational defect without changing a legal claim.
+
+    Only own requests present at the pinned request-branch commit can be cited.
+    Missing responses may be reported, but are explicitly distinguished from
+    an authenticated executor response. All evidence is locator-only.
+    """
+    def issue_numbers(value, name):
+        if (not isinstance(value, list) or not 1 <= len(value) <= 20
+                or any(type(n) is not int or not 1 <= n <= 2 ** 31 - 1 for n in value)
+                or len(set(value)) != len(value)):
+            raise invalid(f"{name} must list 1 to 20 distinct issue numbers")
+        return value
+
+    def redacted_text(limit):
+        def check(value, name):
+            value = text(limit)(value, name)
+            if re.search(r"https?://|github_pat_|gh[pousr]_|-----BEGIN|bearer\s+", value, re.IGNORECASE):
+                raise invalid(f"{name} must contain redacted diagnostic text, not URLs or credentials")
+            return value
+        return check
+
+    p = params(given, required={
+        "component": pattern(re.compile(r"[a-zA-Z][a-zA-Z0-9.-]{1,63}"), "a Factory component or operation"),
+        "defectKey": pattern(re.compile(r"[a-z0-9][a-z0-9-]{2,79}"), "a stable lowercase defect slug"),
+        "title": redacted_text(120), "expected": redacted_text(600),
+        "actual": redacted_text(600), "reproduction": redacted_text(800),
+        "impact": redacted_text(400),
+        "evidenceRequestIds": id_list(REQUEST_ID, "own Factory request IDs", high=5)},
+        optional={"action": ("FIND", "REPORT"), "existingIssueNumber": integer(1, 2 ** 31 - 1),
+                  "distinctFrom": issue_numbers})
+    if p["component"] not in OPERATIONS and p["component"] not in {"executor", "workflow", "merge-queue"}:
+        raise invalid("unknown affected Factory component")
+    if p["component"] == "defects.report":
+        # Reports may diagnose intake itself through the executor component,
+        # but must not cite a recursive reporting request as sole evidence.
+        raise invalid("use executor for defect-intake infrastructure problems")
+    if "existingIssueNumber" in p and "distinctFrom" in p:
+        raise invalid("choose an existing issue or explicitly distinguish possible duplicates, not both")
+    if not isinstance(request_commit, str) or not re.fullmatch(r"[a-f0-9]{40}", request_commit):
+        raise Refusal("FAILED", "DEFECT_EVIDENCE_UNAVAILABLE", "pinned request branch commit required")
+    evidence = []
+    for rid in sorted(p["evidenceRequestIds"]):
+        if rid == request["requestId"]:
+            raise invalid("a defect report cannot cite itself")
+        path = f"{request_commit}:{REQUEST_DIR}/{rid}.json"
+        size = ex.git("cat-file", "-s", path, check=False)
+        if not size.isdigit() or int(size) > MAX_REQUEST_BYTES:
+            raise invalid("evidence request not present on this session's pinned request branch")
+        prior_raw = ex.git("show", path, check=False)
+        # git() strips whitespace; validation of the envelope uses parsed JSON.
+        # For a response digest comparison read the original blob bytes.
+        prior = validate_request(prior_raw.encode(), rid + ".json", request["sessionId"])
+        if prior["operation"] == "defects.report":
+            raise invalid("cite the underlying Factory operation, not another defect report")
+        receipt = ex.stored_response(rid)
+        row = {"requestId": rid, "operation": prior["operation"], "status": "RESPONSE_NOT_OBSERVED",
+               "requestCommit": request_commit}
+        if receipt is not None:
+            raw = subprocess.run(["git", "cat-file", "blob", path], cwd=ex.root,
+                                 capture_output=True, env=git_env(), check=True).stdout
+            if (receipt.get("requestId") != rid or receipt.get("sessionId") != request["sessionId"]
+                    or receipt.get("operation") != prior["operation"] or receipt.get("requestSha256") != sha256(raw)
+                    or receipt.get("status") not in STATUSES):
+                raise Refusal("CONFLICT", "DEFECT_EVIDENCE_BINDING_MISMATCH",
+                              "evidence response does not bind to the exact own request")
+            row["status"] = receipt["status"]
+            commit = receipt.get("execution", {}).get("executorCommit")
+            if isinstance(commit, str) and re.fullmatch(r"[a-f0-9]{40}", commit):
+                row["executorCommit"] = commit
+            run_id = receipt.get("execution", {}).get("runId")
+            if isinstance(run_id, str) and re.fullmatch(r"[0-9]{1,20}", run_id):
+                row["runId"] = run_id
+        evidence.append(row)
+    if p["component"] in OPERATIONS and not any(e["operation"] == p["component"] for e in evidence):
+        raise invalid("cite at least one own request for the affected operation")
+    if os.environ.get("GITHUB_ACTIONS") != "true":
+        raise Refusal("FAILED", "ISSUE_TRANSPORT_UNAVAILABLE", "issue intake runs only in hosted Actions")
+    try:
+        api = defect_intake.GitHub(ex.repository, os.environ.get("FACTORY_ISSUE_TOKEN"))
+        result = defect_intake.intake(api, p, evidence)
+    except defect_intake.IntakeError as error:
+        raise Refusal("FAILED", str(error),
+                      "issue intake could not establish a safe outcome; inspect duplicates before any new report") from None
+    return result, {}
+
+
 OPERATIONS = {
+    "defects.report": (op_defect_report, "find duplicate Factory defects and report operational evidence"),
     "mapping.discover": (op_mapping_discover, "discover verified candidates for manual semantic mapping"),
     "mapping.prepare": (op_mapping_prepare, "retain a digest-bound candidate mapping for independent review"),
     "mapping.verify": (op_mapping_verify, "authenticate a fenced independent semantic review and retain a receipt"),
@@ -4444,7 +4580,7 @@ OPERATIONS = {
 # Never run an all-lane worker concurrently with these two writer groups.
 PUBLICATION = frozenset({"publish.prepare", "publish.sync"})
 SERIALIZED = frozenset({"claims.claim", "claims.nextPrepared", "claims.renew", "claims.release", "claims.complete", "claims.expire",
-                        "submit.result", "submit.temporal", "submit.reconciliation", "submit.repair"})
+                        "submit.result", "submit.temporal", "submit.reconciliation", "submit.repair", "defects.report"})
 READ_ONLY = frozenset(OPERATIONS) - SERIALIZED - PUBLICATION
 LANES = ("all", "read-only", "serialized", "publication", "core")
 
