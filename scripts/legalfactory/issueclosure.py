@@ -5,8 +5,10 @@ No agent request, PR text alone, or PARTIAL registration grants closure authorit
 """
 import base64
 import datetime
+import importlib.util
 import json
 import os
+from pathlib import Path
 import re
 
 from . import claims, issueclaims
@@ -14,6 +16,9 @@ from . import claims, issueclaims
 LEDGER_REF = "refs/heads/legal-factory/issue-claims"
 SHA = re.compile(r"[0-9a-f]{40}")
 MAX_EVENT_PAGES = 20
+MAX_SYNC_COMMITS = 8
+MAX_SYNC_PATHS = 1000
+MAX_SYNC_OVERLAP = 64
 
 
 def valid_sha(value):
@@ -108,7 +113,105 @@ def reopened_or_closed_since_merge(get, issue, merged_at):
     raise ValueError("issue event inventory exceeded limit")
 
 
-def reconcile_one(row, get, close, repo, enabled=True):
+def merge_parents(commit, expected):
+    parents = commit.get("parents")
+    if commit.get("sha") != expected or not isinstance(parents, list) or len(parents) != 2:
+        return None
+    ids = tuple(p.get("sha") for p in parents if isinstance(p, dict))
+    if len(ids) != 2 or not all(valid_sha(p) for p in ids) or ids[0] == ids[1]:
+        return None
+    return ids
+
+
+def ancestor(get, older, newer):
+    if older == newer:
+        return True
+    result = get(f"compare/{older}...{newer}", {"per_page": 1})
+    return (result.get("status") in ("ahead", "identical") and result.get("behind_by") == 0
+            and (result.get("merge_base_commit") or {}).get("sha") == older)
+
+
+def verified_synchronized_head(row, pr, get, replay):
+    """Prove a bounded chain of clean GitHub update-branch merges, never a new fix.
+
+    A signed bot identity or descendant relationship alone does not establish
+    authorization. Require every exact merge tree to be independently replayed,
+    every second parent to precede the actual main merge, and the original
+    registered head to terminate the first-parent chain.
+    """
+    registered, head = row["headSha"], pr["head"]["sha"]
+    merge = pr["merge_commit_sha"]
+    final = merge_parents(get(f"commits/{merge}"), merge)
+    if final is None or final[1] != head:
+        return False
+    main_before_merge = final[0]
+    submitted, merged_at = timestamp(row["submittedAt"]), timestamp(pr["merged_at"])
+    chain = []
+    seen = set()
+    while head != registered:
+        if len(chain) >= MAX_SYNC_COMMITS or head in seen or not valid_sha(head):
+            return False
+        seen.add(head)
+        commit = get(f"commits/{head}")
+        parents = merge_parents(commit, head)
+        detail = commit.get("commit") or {}
+        verification = detail.get("verification") or {}
+        author, committer = commit.get("author") or {}, commit.get("committer") or {}
+        if (parents is None or author.get("login") != "github-actions[bot]"
+                or author.get("id") != 41898282 or committer.get("login") != "web-flow"
+                or verification.get("verified") is not True or verification.get("reason") != "valid"
+                or detail.get("message") != f"Merge branch 'main' into {row['branch']}"):
+            return False
+        date = timestamp((detail.get("committer") or {}).get("date"))
+        if not submitted <= date <= merged_at or not ancestor(get, parents[1], main_before_merge):
+            return False
+        chain.append((parents[0], parents[1], head))
+        head = parents[0]
+    return bool(chain) and all(replay(left, right, merged) for left, right, merged in reversed(chain))
+
+
+def new_sync_store(remote, token):
+    # Reuse the queue's isolated, pinned, bounded, checkout-free object reader.
+    path = Path(__file__).resolve().parents[2] / ".github/scripts/merge-queue-git.py"
+    spec = importlib.util.spec_from_file_location("factory_issue_sync_git", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module.GitStore(remote, token, max_files=MAX_SYNC_PATHS, timeout=20)
+
+
+def replay_clean_sync(store, left, right, merged):
+    """Reconstruct the clean merge and compare the entire Git tree identity.
+
+    No branch code is checked out or executed. The existing GitStore suppresses
+    hooks, external configuration and replace refs. Fetch only pinned objects;
+    a conflict, unsupported shape, missing object or resource limit fails closed.
+    """
+    store.ensure(merged)
+    a, b = store.compare(right, left), store.compare(left, right)
+    if a["merge_base_commit"] != b["merge_base_commit"]:
+        return False
+    changes = {row["filename"]: row for row in a["files"]}
+    other = {row["filename"]: row for row in b["files"]}
+    common = changes.keys() & other.keys()
+    if len(changes) + len(other) > MAX_SYNC_PATHS or len(common) > MAX_SYNC_OVERLAP:
+        return False
+    blobs = set()
+    for path in common:
+        for entry in (changes[path], other[path]):
+            for mode, sha in ((entry["old_mode"], entry["old_sha"]), (entry["mode"], entry["sha"])):
+                if mode == "000000" and sha == "0" * 40:
+                    continue
+                if mode not in ("100644", "100755") or not valid_sha(sha):
+                    return False
+                blobs.add(sha)
+    store.read_blobs(blobs)
+    # Disabling rename heuristics bounds blob reads; any mismatch with GitHub's
+    # merge algorithm defers rather than accepting a different tree.
+    actual = store.run("-c", "merge.renames=false", "merge-tree", "--write-tree", left, right)
+    return actual == (store.tree(merged) + "\n").encode("ascii")
+
+
+def reconcile_one(row, get, close, repo, enabled=True, replay=None):
     issue, number = row["issue"], row["pullRequest"]
     info = get(f"issues/{issue}")
     if info.get("number") != issue or "pull_request" in info:
@@ -121,9 +224,12 @@ def reconcile_one(row, get, close, repo, enabled=True):
     if pr.get("number") != number or pr.get("state") != "closed" or pr.get("merged") is not True:
         return "AWAITING_CONFIRMED_MERGE"
     head, base = pr.get("head") or {}, pr.get("base") or {}
-    if (head.get("ref") != row["branch"] or head.get("sha") != row["headSha"]
+    if (head.get("ref") != row["branch"] or not valid_sha(head.get("sha"))
             or (head.get("repo") or {}).get("full_name") != repo
             or base.get("ref") != "main" or (base.get("repo") or {}).get("full_name") != repo):
+        return "MERGED_PR_BINDING_CHANGED"
+    changed_head = head["sha"] != row["headSha"]
+    if changed_head and replay is None:
         return "MERGED_PR_BINDING_CHANGED"
     merged_at = timestamp(pr.get("merged_at"))
     if merged_at < timestamp(row.get("submittedAt")):
@@ -142,6 +248,8 @@ def reconcile_one(row, get, close, repo, enabled=True):
         return "MERGE_NOT_REACHABLE_FROM_MAIN"
     if reopened_or_closed_since_merge(get, issue, merged_at):
         return "CLOSURE_OR_REOPEN_EVENT_PRESENT"
+    if changed_head and not verified_synchronized_head(row, pr, get, replay):
+        return "MERGED_PR_BINDING_CHANGED"
     # Last live read narrows the race with a concurrent human close/reopen.
     # GitHub has no atomic conditional issue-state PATCH; do not retry an
     # ambiguous write here. A later sweep repeats the event-history check.
@@ -158,11 +266,11 @@ def reconcile_one(row, get, close, repo, enabled=True):
     return "CLOSED"
 
 
-def reconcile(data, get, close, repo, enabled=True, report=print):
+def reconcile(data, get, close, repo, enabled=True, report=print, replay=None):
     failures = 0
     for row in complete_rows(data):
         try:
-            outcome = reconcile_one(row, get, close, repo, enabled)
+            outcome = reconcile_one(row, get, close, repo, enabled, replay)
         except (claims.LedgerError, claims.ConflictError, ValueError, TypeError, KeyError) as error:
             # Never include response bodies or tokens in Actions annotations.
             outcome = "RECONCILIATION_DEFERRED:" + type(error).__name__
@@ -177,7 +285,20 @@ def main():
         raise SystemExit("issue closure requires trusted Flie main")
     enabled = os.environ.get("QUEUE_ENABLED", "").lower() == "true"
     data = read_ledger(issueclaims.github_get)
-    return int(bool(reconcile(data, issueclaims.github_get, issueclaims.github_close, repo, enabled)))
+    store = None
+
+    def replay(left, right, merged):
+        nonlocal store
+        if store is None:
+            store = new_sync_store("https://github.com/" + repo + ".git", os.environ.get("GH_TOKEN", ""))
+        return replay_clean_sync(store, left, right, merged)
+
+    try:
+        return int(bool(reconcile(data, issueclaims.github_get, issueclaims.github_close, repo, enabled,
+                                  replay=replay)))
+    finally:
+        if store is not None:
+            store.close()
 
 
 if __name__ == "__main__":
