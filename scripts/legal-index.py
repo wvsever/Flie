@@ -493,6 +493,11 @@ RUBRIC_RANGE = re.compile(
 ANNEX_HEADER = re.compile(r"^\[?BIJLAGE\s+(\d+(?:\.\d+)*)\.?(?=\s+\(vanaf )", re.I)
 
 
+ANNEX_PART_HEADER = re.compile(
+    r"^\[?BIJLAGE\s+(\d+(?:\.\d+)*)\.?\s*\(deel\s+(\d+)\)(?=\s+\(vanaf )", re.I)
+ANNEX_PART_LOCATOR = re.compile(r"^Bijlage (\d+(?:\.\d+)* deel \d+) · vanaf ")
+
+
 def rubric_position(number):
     return tuple(int(part) for part in number.rstrip(".").split("."))
 
@@ -552,6 +557,8 @@ def rubric_block_labels(source_id, blocks):
                 if declared := RUBRIC_RANGE.match(block.text):
                     bounds = (rubric_position(declared[1]), rubric_position(declared[2] or declared[1]))
                 current = (i, "Bijlage 1 · Versieblok " + block.text)
+            elif header and (part := ANNEX_PART_HEADER.match(block.text)):
+                current = (i, f"Bijlage {part[1]} deel {part[2]} · vanaf {header[1] or 'unknown'} tot {header[2] or 'unspecified'}")
             elif header and (annex := ANNEX_HEADER.match(block.text)):
                 current = (i, f"Bijlage {annex[1]} · vanaf {header[1] or 'unknown'} tot {header[2] or 'unspecified'}")
         elif active:
@@ -576,7 +583,8 @@ def navigation_row(row, labels):
         corrected.insert(0, "Adjacent text (inspect original boundary)")
     rubric_locators = [label for label in corrected if label.startswith("Bijlage 1 · Rubriek ")
                        or label.startswith("Bijlage 1 · Versieblok ")]
-    annex_locators = [label for label in corrected if re.match(r"^Bijlage \d+(?:\.\d+)* · vanaf ", label)]
+    annex_locators = [label for label in corrected if re.match(r"^Bijlage \d+(?:\.\d+)* · vanaf ", label)
+                      or ANNEX_PART_LOCATOR.match(label)]
     result = {**row, "article": " / ".join(corrected), "paragraph": "",
               "legacyArticle": row["article"], "legacyParagraph": row["paragraph"],
               "locatorStatus": "ANNEX_NAVIGATION_PROJECTION" if annex_locators else "RUBRIC_NAVIGATION_PROJECTION"}

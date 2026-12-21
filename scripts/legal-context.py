@@ -44,7 +44,7 @@ SPEC.loader.exec_module(legal_index)
 CACHE = ROOT / ".cache/legal-context"
 PROPOSITIONS = ROOT / "docs/legal-knowledge/propositions"
 RESEARCH = ROOT / "docs/legal-knowledge/research"
-CACHE_VERSION = "4-rubric-hierarchy"
+CACHE_VERSION = "5-multipart-annex"
 
 MONTHS = {
     # Dutch, French, German, English month names → month number
@@ -178,11 +178,15 @@ def projected_context_units(source_id, rows, blocks, labels):
 
 
 def annex_number(label):
-    match = re.match(r"^Bijlage (\d+(?:\.\d+)*) · vanaf ", label or "")
+    match = legal_index.ANNEX_PART_LOCATOR.match(label or "") or re.match(r"^Bijlage (\d+(?:\.\d+)*) · vanaf ", label or "")
     return match[1] if match else ""
 
 
-ANNEX_REFERENCE = re.compile(r"\b(?:bijlage|annexe)\s+(\d+(?:\.\d+)*)", re.I)
+ANNEX_REFERENCE = re.compile(r"\b(?:bijlage|annexe)\s+(\d+(?:\.\d+)*)(?:\.?\s*\(deel\s+(\d+)\))?", re.I)
+
+
+def annex_reference_number(match):
+    return match[1] + (f" deel {match[2]}" if match[2] else "")
 
 
 def rubric_number(label):
@@ -595,11 +599,15 @@ def gather(targets, sources, load, mentions, limits=None):
                 number = annex_number(unit.article)
                 if number:
                     annex_units[number].append(unit)
-            explicit = {m[1] for u in wanted for m in ANNEX_REFERENCE.finditer(u.text)}
+            explicit = {annex_reference_number(m) for u in wanted for m in ANNEX_REFERENCE.finditer(u.text)}
             for number in sorted(explicit - annex_targets):
-                if number not in annex_units:
+                candidates = list(annex_units.get(number, []))
+                if " " not in number:
+                    candidates.extend(unit for key, part_units in annex_units.items()
+                                      if key.startswith(number + " deel ") for unit in part_units)
+                if not candidates:
                     out["missing"].append(f"{sid}: cited annex {number} not resolved in the extracted text")
-                for candidate in annex_units.get(number, []):
+                for candidate in candidates:
                     add_limited("outbound", candidate, f"literal annex {number} reference; verify instrument and version",
                                 target_source=sid)
             for number in sorted(annex_targets):
