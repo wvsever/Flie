@@ -250,6 +250,27 @@ class PreparedPoolTest(Fixture):
         self.assertEqual(empty["fallback"]["operation"], "queue.build")
         self.assertEqual(len(self.runner().ledger_factory().load()["claims"]), 2)
 
+    def test_prepared_refill_groups_once_without_serializing_full_queue(self):
+        self.seed_more()
+        ex = self.runner()
+        with mock.patch.object(queue, "build_queue", wraps=queue.build_queue) as build, \
+                mock.patch.object(queue, "dump", side_effect=AssertionError("unused full queue serialization")):
+            first = self.refill(ex, 2)
+        self.assertEqual(first["status"], "OK", first["errors"])
+        self.assertEqual(first["result"]["preparedPackages"], 2)
+        self.assertEqual(build.call_count, 1)
+        self.assertEqual(first["result"]["eligiblePropositions"], 21)
+
+    def test_cold_prepared_allocation_avoids_full_projection_without_staged_overlap(self):
+        ex = self.runner()
+        self.assertEqual(self.refill(ex)["status"], "OK")
+        fresh = self.runner()
+        fresh._snapshot_fn = None
+        with mock.patch.object(fresh, "snapshot", side_effect=AssertionError("unexpected full projection")):
+            allocated = self.ok(fresh, "claims.nextPrepared", {})["result"]
+        self.assertTrue(allocated["leaseUsable"])
+        self.assertEqual({m["id"] for m in allocated["claim"]["members"]}, {pid(1), pid(2), pid(3)})
+
     def test_pool_context_batch_failure_falls_back_to_package_preparation(self):
         self.seed_more()
         ex = self.runner()
@@ -3411,6 +3432,13 @@ class AssessmentTest(Fixture):
         self.assertEqual({call.kwargs["purpose"] for call in hydrate.call_args_list},
                          {"lr7c-markers", "lr7c-receipts", "lr7c-assessments"})
         self.assertEqual(updated["result"]["allocation"]["sameDayReassessmentsExcluded"], 1)
+        fresh = self.runner()
+        fresh._snapshot_fn = None
+        wanted = {pid(1)}
+        with mock.patch.object(fresh, "snapshot", wraps=fresh.snapshot) as projection:
+            covered = remote.staged_lr7c_coverage(fresh, None, wanted, digests=fresh.member_digests(wanted))
+            self.assertEqual(covered, wanted)
+            projection.assert_called_once_with(False)
         retry = self.send(ex, self.request("claims.claim", {"packageId": package["packageId"],
                           "queueRequestId": original["requestId"], "role": "REVIEWER"}))
         self.assertEqual(retry["errors"][0]["code"], "LR7C_ALREADY_REASSESSED")
@@ -4912,6 +4940,38 @@ class ReadOperationsTest(Fixture):
 
 
 class BatchedPersistenceTest(Fixture):
+    def test_single_receipt_subtree_matches_full_index_tree(self):
+        store = self.runner().store
+        initial = {"responses/old.json": b"old", "responses/nested/keep.bin": b"\x00\xff",
+                   "submissions/one/result.json": b"result", "payloads/large/keep.bin": b"keep"}
+        base = store.write(initial, "seed")
+        added = {"responses/new.json": b"new"}
+        with tempfile.TemporaryDirectory() as temp:
+            env = {"GIT_INDEX_FILE": str(pathlib.Path(temp) / "index")}
+            store.git("read-tree", base, env=env)
+            store.git("update-index", "-z", "--index-info", input=store.index_entries(added), env=env)
+            expected = store.git("write-tree", env=env).stdout.decode().strip()
+        with mock.patch.object(store, "git", wraps=store.git) as calls:
+            head = store.write(added, "append receipt")
+            commands = [c.args[0] for c in calls.call_args_list if c.args]
+        self.assertNotIn("read-tree", commands)
+        self.assertEqual(commands.count("mktree"), 2)
+        self.assertEqual(git(store.repo, "rev-parse", head + "^{tree}"), expected)
+        self.assertEqual(git(store.repo, "rev-list", "--parents", "-n", "1", head).split(), [head, base])
+        fresh = self.runner().store
+        for path, data in (initial | added).items():
+            self.assertEqual(fresh.read(path), data)
+
+    def test_single_receipt_refuses_directory_collision_without_replacing_content(self):
+        from legalfactory.remotestore import AlreadyExists
+        store = self.runner().store
+        path = "responses/occupied.json/child"
+        base = store.write({path: b"original"}, "directory collision seed")
+        with self.assertRaises(AlreadyExists):
+            store.write({"responses/occupied.json": b"replacement"}, "collision")
+        self.assertEqual(git(self.origin, "rev-parse", store.branch), base)
+        self.assertEqual(self.runner().store.read(path), b"original")
+
     def test_batch_blob_hashing_keeps_exact_bytes_and_write_once(self):
         store = self.runner().store
         files = {"responses/a.json": b"{}\n", "responses/b/data.bin": b"\x00\xff\r\n",
