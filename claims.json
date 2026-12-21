@@ -1,6 +1,26 @@
 {
  "claims": [],
  "issueReceipts": {
+  "fr-0be5afcb-8656-47ef-ae19-b21b0a78cc9b": {
+   "digest": "b41b9a5682f0559107a729e8e6fcff9bb617513a83971c32865e1127fbba2928",
+   "result": {
+    "claim": {
+     "branch": "legal-factory/fix/issue-630-2",
+     "claimedAt": "2026-12-21T16:57:25Z",
+     "expiresAt": "2026-12-21T17:57:25Z",
+     "fence": 2,
+     "issue": 630,
+     "session": "chatgpt-20261221-1645-issuefix",
+     "state": "CLAIMED"
+    },
+    "leaseUsable": true,
+    "pullRequestDirectives": {
+     "COMPLETE": "Closes #630",
+     "PARTIAL": "Refs #630"
+    },
+    "replayed": false
+   }
+  },
   "fr-0f65ee3c-6e39-49c7-a203-24c182f5169e": {
    "digest": "f839b18db27fd4312d87c3a3a981f8073d6e7cd1e680f14a9df677fbdcf9e516",
    "result": {
@@ -636,18 +656,13 @@
    "state": "CLAIMED"
   },
   "630": {
-   "branch": "legal-factory/fix/issue-630-1",
-   "claimedAt": "2026-12-21T15:06:19Z",
-   "closureDirective": "Refs #630",
-   "expiresAt": "2026-12-21T16:06:19Z",
-   "fence": 1,
-   "headSha": "23d4b9cd70951afcf5bbdd5f7389f93a3555c61d",
+   "branch": "legal-factory/fix/issue-630-2",
+   "claimedAt": "2026-12-21T16:57:25Z",
+   "expiresAt": "2026-12-21T17:57:25Z",
+   "fence": 2,
    "issue": 630,
-   "pullRequest": 1058,
-   "resolution": "PARTIAL",
-   "session": "gpt62-20261221-1536-issues",
-   "state": "SUBMITTED",
-   "submittedAt": "2026-12-21T15:09:21Z"
+   "session": "chatgpt-20261221-1645-issuefix",
+   "state": "CLAIMED"
   },
   "976": {
    "branch": "legal-factory/fix/issue-976-3",
@@ -660,5 +675,5 @@
   }
  },
  "ledgerVersion": "1.0.0",
- "revision": 26
+ "revision": 27
 }
