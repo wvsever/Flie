@@ -911,6 +911,30 @@ class LegalContextTests(unittest.TestCase):
             self.assertEqual(unit["passages"], candidates[unit["article"]]["passages"])
         self.assertTrue(all(u["passages"] for u in omitted))
 
+    def test_body_only_context_renders_cited_annex_and_budget_locators(self):
+        sid = "flemish-vlarem-ii-1995"
+        source = {"id": sid, "title": "Synthetic VLAREM consolidation", "authority": "LEGISLATION"}
+        rows, units = unit_rows(sid, [
+            ("Art. 4.5.4.1", "Zie bijlage 4.5.4 bij dit besluit en bijlage 2.2.2 bij dit besluit."),
+            ("Bijlage 2.2.2 · vanaf unknown tot unspecified", "Synthetic undated annex"),
+            ("Bijlage 4.5.4 · vanaf 2014-10-04 tot unspecified", "Synthetic noise annex"),
+        ])
+        bundle = context.gather({sid: units[0].passages}, {sid: source},
+                                lambda _: (rows, units), {}, limits={"neighbours": 0})
+        full = context.render(bundle, {}, "test")
+        outbound = full.split("## Same instrument: articles the target cites", 1)[1]
+        for unit in units[1:]:
+            self.assertIn(unit.article, outbound)
+            self.assertIn(unit.text, outbound)
+            for passage in unit.passages:
+                self.assertIn(passage, outbound)
+        limited = context.render(bundle, {}, "test", budget=1)
+        self.assertIn("Not shown: budget reached", limited)
+        for unit in units[1:]:
+            for passage in unit.passages:
+                self.assertIn(passage, limited)
+        self.assertIn("retrieve all listed passages with source.passages", limited)
+
     def test_budget_omissions_keep_every_passage_locator(self):
         target = ARCHIVE["example-act-1990"][2].passages[:1]
         bundle = context.gather({"example-act-1990": target}, SOURCES, load, mentions())
