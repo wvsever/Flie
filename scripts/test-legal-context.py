@@ -15,12 +15,13 @@ context = importlib.util.module_from_spec(spec)
 sys.modules[spec.name] = context
 spec.loader.exec_module(context)
 
-ACT = {"id": "example-act-1990", "title": "Act of 3 May 1990 on example work", "authority": "LEGISLATION"}
+ACT = {"id": "example-act-1990", "title": "Act of 3 May 1990 on example work", "authority": "LEGISLATION",
+       "url": "https://www.ejustice.just.fgov.be/eli/wet/1990/05/03/1990000001/justel"}
 DECREE = {"id": "example-royal-decree-2001", "title": "Royal decree of 5 June 2001 implementing the example act",
           "authority": "LEGISLATION"}
 GUIDE = {"id": "example-guidance", "title": "Example administration information sheet", "authority": "INSTRUCTION"}
 COPY = {"id": "example-act-1990-gazette", "title": "Act of 3 May 1990 on example work, first publication",
-        "authority": "LEGISLATION"}
+        "authority": "LEGISLATION", "url": "https://www.ejustice.just.fgov.be/eli/wet/1990/05/03/1990000001/staatsblad"}
 OTHER = {"id": "unrelated-act-1990", "title": "Ordinance of 3 May 1990 on something else", "authority": "LEGISLATION"}
 SOURCES = {s["id"]: s for s in (ACT, DECREE, GUIDE, COPY, OTHER)}
 
@@ -136,6 +137,36 @@ class LegalContextTests(unittest.TestCase):
         self.assertTrue(words.search("het koninklijk besluit van "))
         self.assertFalse(words.search("de wet van "))
         self.assertIsNone(context.type_words(GUIDE))
+
+    def test_same_date_decrees_require_explicit_instrument_identity(self):
+        def decree(sid, numac):
+            return {"id": sid, "title": "Flemish government decree of 1 October 2026 on " + sid,
+                    "authority": "LEGISLATION", "status": "VERIFIED",
+                    "url": f"https://www.ejustice.just.fgov.be/eli/besluit/2026/10/01/{numac}/justel"}
+        air = decree("air", "2026008291")
+        emissions = decree("industrial", "2026008277")
+        copy = dict(air, id="air-codex",
+                    title="Flemish government decree of 1 October 2026 (Gazette 1 December 2026, numac 2026008291), Codex text",
+                    url="https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1042471/VolledigDocument")
+        unknown = dict(air, id="unknown", url="https://example.invalid/same-date")
+        other_copy = dict(copy, id="other-codex", title=copy["title"].replace("2026008291", "2026008277"),
+                          url=copy["url"].replace("1042471", "1042467"))
+        self.assertTrue(context.same_instrument_version(air, copy))
+        self.assertTrue(context.same_instrument_version(emissions, other_copy))
+        self.assertFalse(context.same_instrument_version(air, emissions))
+        self.assertFalse(context.same_instrument_version(air, unknown))
+        self.assertFalse(context.same_instrument_version(air, other_copy))
+        self.assertFalse(context.same_instrument_version(copy, dict(copy, title=other_copy["title"])))
+        self.assertFalse(context.same_instrument_version(air, dict(copy, status="SECONDARY_SOURCE")))
+        self.assertFalse(context.same_instrument_version(air, dict(copy, title=copy["title"].replace("Gazette", "Cites Gazette"))))
+        sources = {s["id"]: s for s in (air, emissions, copy, unknown, other_copy)}
+        archive = {sid: unit_rows(sid, [("Art. 1", "Synthetic operative article for " + sid)])
+                   for sid in sources}
+        bundle = context.gather({"air": [archive["air"][0][0]["id"]]}, sources,
+                                archive.__getitem__, {})
+        self.assertEqual([u["source"] for u in bundle["versions"]], ["air-codex"])
+        self.assertFalse(any(u["section"] == "versions" and u["source"] != "air-codex"
+                             for u in bundle["omitted"]))
 
     def test_bundle_collects_whole_article_derogations_citations_and_versions(self):
         target = ARCHIVE["example-act-1990"][2].passages[:1]
