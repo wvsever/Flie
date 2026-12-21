@@ -1,0 +1,1124 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-9e4b7f6a-211e-48f5-8e06-d6f2ae3b854a",
+  "sessionId": "gpt62-lr7c-20261221-1015-context",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 699,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-e25aea53d9c9eceefb425996",
+      "phase": "INITIAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "GPT-6.2",
+        "sessionId": "gpt62-lr7c-20261221-1015-context"
+      },
+      "baseCommit": "f018742d9827f1c409771a5a481f81af9c939966",
+      "startedAt": "2026-12-21T14:47:02Z",
+      "completedAt": "2026-12-21T15:21:21Z",
+      "assigned": [
+        "lk-2ce894b0-b9be-4117-9ff5-4d2bf168573a",
+        "lk-394430ff-54aa-450b-a0c7-e4f68cf480d6",
+        "lk-5c93db48-5fe4-40b6-ba36-38dc661e3d55",
+        "lk-5cc97ebc-1d0f-4615-a917-b32d4aba77d9",
+        "lk-5dffd995-ad28-42e5-8f5e-7872e194c7f3",
+        "lk-60643400-7e62-4f74-84bf-e408f16e89f6",
+        "lk-644eca9e-32fe-49be-be9d-c3509adfcbab",
+        "lk-65e84a79-e0e6-4a6c-b9f1-71f8e0f72cde",
+        "lk-6a423174-6f15-4e72-90dc-389daaaace73",
+        "lk-6faaf053-4b7f-42a2-8935-2174a0f0eeb1"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-2ce894b0-b9be-4117-9ff5-4d2bf168573a",
+          "inputSha256": "448feaeacc79fc9bffc49f38c70e7036737a0b22b9c0519c27c6dac8109cd4ed",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "severity": "MAJOR",
+              "resolution": "OPEN",
+              "rootCause": "MISSING_CONTEXT",
+              "code": "EXCEPTIONS",
+              "path": "/exceptions",
+              "evidenceIds": [
+                "e1",
+                "e8"
+              ],
+              "explanation": "Article 6.1.2.1 requires proof on demand for a carrier deemed registered under article 6.1.4.1. The record mentions deemed registration but omits its eligibility conditions, and its general action implies a separate electronic application. The original article 6.1.4.1 text recognizes qualifying Brussels, Walloon and EEA registrations or recognition subject to the applicable enterprise or VAT number.",
+              "proposedCorrection": "Distinguish deemed registration under article 6.1.4.1 from a new OVAM electronic application; specify the eligibility predicates and proof-on-demand requirement."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-7ba4fac81b153dd72a1dfaca",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-be01e6a2ede72a0d4baa74ad",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-cc71289d54a6887fa5d70a19",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-867f74acdd7bc689d2ffdc24",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1e5fa9937a4ce347a11bc178",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-bde5aea1c8e6ae8b253fd14c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ad1f9981b8ee2565b67030a9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7ea746ca4eaceab8636be53d",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "VLAREMA art. 6.1.1.1 and art. 6.1.1.3 transport conditions and identification-form duties for own-waste producers, and allocation of producer status in contractor/client scenarios.",
+            "Independent verification of the applicable amendment and transition chain through 21 December 2026 has not been completed; archived version headings alone are not proof of current force."
+          ],
+          "dependencyDigests": {},
+          "attestation": {
+            "propositionSha256": "448feaeacc79fc9bffc49f38c70e7036737a0b22b9c0519c27c6dac8109cd4ed",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "notes": "Bounded independent archived-text finding; current legal force and complete context not attested."
+        },
+        {
+          "propositionId": "lk-5c93db48-5fe4-40b6-ba36-38dc661e3d55",
+          "inputSha256": "64294e9e6e998feca8b68a97307faaf0f8e236a2491ab79437c782973a3c9385",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "severity": "MAJOR",
+              "resolution": "OPEN",
+              "rootCause": "MISSING_CONTEXT",
+              "code": "CONDITIONS",
+              "path": "/conditions/0",
+              "evidenceIds": [
+                "e3"
+              ],
+              "explanation": "The original article 4.5.2 §1 2° includes the qualification that suitability for reuse or recycling is assessed in accordance with the most appropriate and available techniques. The condition paraphrase omits this qualification, potentially expanding the prohibition.",
+              "proposedCorrection": "Preserve the techniques qualification in the reuse/recycling suitability predicate; do not make a blanket prohibition based only on theoretical recyclability."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-25671b7be07839f285fc56ea",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-bc6957d7fe149e803d4f172f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-39017511f6cc8f214b79f0c2",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "Full current versions of Materials Decree articles 4 and 46, VLAREMA article 4.5.3 individual derogations, section 5.5, subsection 5.2.16 and VLAREM II article 6.11.1 must be reconciled before relying on the full exceptions or applicability.",
+            "Independent verification of the applicable amendment and transition chain through 21 December 2026 has not been completed; archived version headings alone are not proof of current force."
+          ],
+          "dependencyDigests": {},
+          "attestation": {
+            "propositionSha256": "64294e9e6e998feca8b68a97307faaf0f8e236a2491ab79437c782973a3c9385",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "notes": "Bounded independent archived-text finding; current legal force and complete context not attested."
+        },
+        {
+          "propositionId": "lk-5dffd995-ad28-42e5-8f5e-7872e194c7f3",
+          "inputSha256": "d55bfd98360f44f10b05f4619d7c58ab31ddbf8113240f5a5393939ed43c3c5f",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "severity": "MAJOR",
+              "resolution": "OPEN",
+              "rootCause": "MISSING_CONTEXT",
+              "code": "EXCEPTIONS",
+              "path": "/action/text",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "Article 5.5.3.1 expressly permits inspection during emptying by a demonstrably more performant camera system approved by OVAM. The action mandates checking before loading without this exception.",
+              "proposedCorrection": "Limit the pre-loading requirement to the applicable regime and explicitly retain the OVAM-approved camera-based alternative and its performance condition."
+            },
+            {
+              "id": "f2",
+              "severity": "MAJOR",
+              "resolution": "OPEN",
+              "rootCause": "MISSING_CONTEXT",
+              "code": "SCOPE",
+              "path": "/action/text",
+              "evidenceIds": [
+                "e1",
+                "e8",
+                "e10",
+                "e11"
+              ],
+              "explanation": "The combined action gives the pre-loading inspection duty and optional refusal across the actor list. Article 5.5.3.6 makes refusal mandatory when hazardous waste is observed; article 5.5.3.7 concerns non-hazardous sorted fractions, and article 5.5.5.1 has a direct-delivery processor regime. These are materially different conditions, not a single discretionary refusal.",
+              "proposedCorrection": "Separate the applicable collection/processing regimes and the mandatory hazardous-waste refusal from discretionary non-hazardous refusal; retain the distinct producer take-back consequence."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-2066c36fb08e4da78d182688",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-90eeb527fd467758cc27710e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f74ac3fa10fe68fa7a898b7d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2a304bfa8860d8b819899652",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b64f24340b271064fe43e691",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-46b672e302a16e7e2c2770cb",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9c4125a6f86801415c79de18",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2bb47cb7147d59dea3836b96",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f8b55085cb1296314994b909",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-30676c7506b7b276b6797f7a",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Full applicability of subsections 5.5.3–5.5.5, article 5.5.6.1 default and mixed collection rules, and complete current article 5.5.4.4 sorting-result requirements remain to be reconciled; do not apply the pre-loading regime universally.",
+            "Independent verification of the applicable amendment and transition chain through 21 December 2026 has not been completed; archived version headings alone are not proof of current force."
+          ],
+          "dependencyDigests": {},
+          "attestation": {
+            "propositionSha256": "d55bfd98360f44f10b05f4619d7c58ab31ddbf8113240f5a5393939ed43c3c5f",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "notes": "Bounded independent archived-text finding; current legal force and complete context not attested."
+        },
+        {
+          "propositionId": "lk-60643400-7e62-4f74-84bf-e408f16e89f6",
+          "inputSha256": "3d62e0a72b2af61153e34abc224ef1be26320a096e5afd0d7446c3bde4cbad4b",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "severity": "MAJOR",
+              "resolution": "OPEN",
+              "rootCause": "MISSING_CONTEXT",
+              "code": "TIME",
+              "path": "/title",
+              "evidenceIds": [
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e7",
+                "e8"
+              ],
+              "explanation": "The title groups the five-working-day processing authorization with the two 30-working-day deadlines and states generally that periods are suspended while additions are requested. The original §3 2°/1 and 8° suspend the respective 30-day periods; §3 4° states the five-day period after receipt of the executor's application, before removal and processing, without those suspension rules. The timing array also omits that five-day trigger.",
+              "proposedCorrection": "State all three distinct triggers and deadlines, limiting the express suspension rules to the two 30-working-day periods. Retain the five-day processing authorization as a separate procedural condition."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-d20245a7032a40666e3a4b65",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5d36d7d7d0e10300824aebc2",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "Ministerial standard procedure under article 4.3.5 §3 and complete current article 4.3.3 §1 and §4 scope, allocation of duties and version history remain unverified.",
+            "Independent verification of the applicable amendment and transition chain through 21 December 2026 has not been completed; archived version headings alone are not proof of current force."
+          ],
+          "dependencyDigests": {},
+          "attestation": {
+            "propositionSha256": "3d62e0a72b2af61153e34abc224ef1be26320a096e5afd0d7446c3bde4cbad4b",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "notes": "Bounded independent archived-text finding; current legal force and complete context not attested."
+        },
+        {
+          "propositionId": "lk-65e84a79-e0e6-4a6c-b9f1-71f8e0f72cde",
+          "inputSha256": "8eebcce4a4a0ff9eb22eea2db9a3f4590babe831d31f6a26a1253fc119ae3250",
+          "digestVersion": "2",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "severity": "MAJOR",
+              "resolution": "OPEN",
+              "rootCause": "COMPOUND",
+              "code": "ATOMICITY",
+              "path": "/action/text",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4"
+              ],
+              "explanation": "Articles 4.6.1 and 4.6.2 establish distinct prohibitions with separate statutory definitions: deliberately evading waste collection and creating litter. The triggers and provisions are independently amendable; the composite combines both in one action.",
+              "proposedCorrection": "Retain historical composite and separate the two independently reviewable prohibitions with their respective definitions and successor relationships; do not add a blanket worker-monitoring duty."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-bd6903efacd8a7d94611490d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-483a7feb88a9f61dad92e702",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-77b86ac4a5256143eb42db1e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1e5fa9937a4ce347a11bc178",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "Current amendment chain and any material scope exceptions have not been independently established; enforcement and sanctions remain outside this bounded review.",
+            "Independent verification of the applicable amendment and transition chain through 21 December 2026 has not been completed; archived version headings alone are not proof of current force."
+          ],
+          "dependencyDigests": {},
+          "attestation": {
+            "propositionSha256": "8eebcce4a4a0ff9eb22eea2db9a3f4590babe831d31f6a26a1253fc119ae3250",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "notes": "Bounded independent archived-text finding; current legal force and complete context not attested."
+        }
+      ],
+      "blocked": [
+        {
+          "propositionId": "lk-394430ff-54aa-450b-a0c7-e4f68cf480d6",
+          "inputSha256": "a833f4cea8e81a052138bc56747e6fd65883a454aba537fcd30f7841ff3c0076",
+          "reason": "REVIEW_INCOMPLETE: archived arts. 5.3.6.1–5.3.6.4 read; independent verification remains of any ministerial leaching standards/deadlines under arts. 5.3.6.2 and 5.3.6.4, and REACH Annex XVII entry 78 application and transition for recycled tyre infill. These instruments were not independently resolved in the retrieved material."
+        },
+        {
+          "propositionId": "lk-5cc97ebc-1d0f-4615-a917-b32d4aba77d9",
+          "inputSha256": "2ac52e319f4f6116ca223ac937c3d93ab59c638a8fb08ffbcd22a92a87335039",
+          "reason": "LEGISLATIVE_CONTEXT_INCOMPLETE: archived VLAREMA art. 5.2.13.1 (version 1431652) and art. 1.2.1 §2 1°/1 (1546414) match the core prohibition; targeted context retrieval has not established the amendment/transition chain and applicable versions through 21 December 2026, or reconciled the separate collection duty of art. 4.3.2 §1 10°. No current-force attestation."
+        },
+        {
+          "propositionId": "lk-644eca9e-32fe-49be-be9d-c3509adfcbab",
+          "inputSha256": "f742e4b261bcf946a69d05cb251a1a8ab20787ed6c4e980d6049d21a6f438d7a",
+          "reason": "REVIEW_INCOMPLETE: Materials Decree art. 13 §1 and VLAREMA arts. 6.1.2.1, 6.1.3.1 read; full current article 11 processor notification predicates and interaction with professional own-waste carriage remain unverified. Relevant article 11 passage locators p-041a4bde82f483f62fa9f1f3, p-76f5328973bcc47739e854f1, p-d35b5861ae089dba24cf85f3 are identified but not yet read."
+        },
+        {
+          "propositionId": "lk-6a423174-6f15-4e72-90dc-389daaaace73",
+          "inputSha256": "630a1ec9afc92c4a8d50c86c57df94ae625e02ec394ff033770d21b9a2347956",
+          "reason": "REVIEW_INCOMPLETE: archived art. 3.4.4.4 2° read, but targeted context leaves article 3.4.4.1 scope/exclusions and applicable professional/household equipment classification unresolved; current WEEE Directive 2012/19/EU article 13 amendment/transitional interaction, including equipment categories, not yet verified."
+        },
+        {
+          "propositionId": "lk-6faaf053-4b7f-42a2-8935-2174a0f0eeb1",
+          "inputSha256": "02398234c32889c9b97a0c37db3638a71dd477d080ab3d4520d17db3a11b4449",
+          "reason": "REVIEW_INCOMPLETE: archived art. 5.2.8.4 and July 2026 infringement list read; full current PCB scope under VLAREMA art. 5.2.8.1 and applicable EU POP Regulation 2019/1021 annex I PCB elimination deadline and transitional interaction remain unverified. No conclusion that general 'as soon as possible' language displaces EU deadlines."
+        }
+      ],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at 106446e5dd04e117df2608a1028e576f55cc1e81",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 10.2
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at 106446e5dd04e117df2608a1028e576f55cc1e81",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 4.2
+        }
+      ],
+      "notes": "Partial LR7-C independent reassessment. Five bounded, evidence-supported non-PASS findings sets; five explicitly unfinished/blocked members. No legal approval, remediation, temporal attestation or blind certification."
+    },
+    "assessments": [
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-2ce894b0-b9be-4117-9ff5-4d2bf168573a",
+        "propositionDigest": "448feaeacc79fc9bffc49f38c70e7036737a0b22b9c0519c27c6dac8109cd4ed",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-vlarema-2012": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+          "flemish-materials-decree-2011": "5775fd240433226087bde89bda8b62f4fdd5151bdc76da873413d966ac084398"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-21",
+        "reviewerSession": "gpt62-lr7c-20261221-1015-context",
+        "resultReference": "docs/legal-knowledge/review/results/lp-e25aea53d9c9eceefb425996-INITIAL_REVIEW-gpt62-lr7c-20261221-1015-context.json",
+        "resultSha256": "57178997c465f2aa7dfd7bf9a3c48e88654977184113559dfc19b10972880330",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "Article 6.1.2.1 requires proof on demand for a carrier deemed registered under article 6.1.4.1. The record mentions deemed registration but omits its eligibility conditions, and its general action implies a separate electronic application. The original article 6.1.4.1 text recognizes qualifying Brussels, Walloon and EEA registrations or recognition subject to the applicable enterprise or VAT number.",
+            "reviewedScope": "Carrier registration, transit, deemed registration and registration application; not a determination of the producer in an actual construction contract.",
+            "evidenceRefs": [
+              "e1",
+              "e8"
+            ],
+            "missingSources": [
+              "Independent verification of the applicable amendment and transition chain through 21 December 2026 has not been completed; archived version headings alone are not proof of current force."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Direct archived provisions read; material cross-references and temporal scope remain unresolved.",
+            "reviewedScope": "Carrier registration, transit, deemed registration and registration application; not a determination of the producer in an actual construction contract.",
+            "evidenceRefs": [
+              "e1",
+              "e8"
+            ],
+            "missingSources": [
+              "VLAREMA art. 6.1.1.1 and art. 6.1.1.3 transport conditions and identification-form duties for own-waste producers, and allocation of producer status in contractor/client scenarios.",
+              "Independent verification of the applicable amendment and transition chain through 21 December 2026 has not been completed; archived version headings alone are not proof of current force."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Cited original passages support the stated bounded findings, not the complete operative legal context.",
+            "reviewedScope": "Carrier registration, transit, deemed registration and registration application; not a determination of the producer in an actual construction contract.",
+            "evidenceRefs": [
+              "e1",
+              "e8"
+            ],
+            "missingSources": [
+              "VLAREMA art. 6.1.1.1 and art. 6.1.1.3 transport conditions and identification-form duties for own-waste producers, and allocation of producer status in contractor/client scenarios.",
+              "Independent verification of the applicable amendment and transition chain through 21 December 2026 has not been completed; archived version headings alone are not proof of current force."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Independent verification of the applicable amendment and transition chain through 21 December 2026 has not been completed; archived version headings alone are not proof of current force.",
+            "reviewedScope": "Carrier registration, transit, deemed registration and registration application; not a determination of the producer in an actual construction contract.",
+            "evidenceRefs": [
+              "e1",
+              "e8"
+            ],
+            "missingSources": [
+              "Independent verification of the applicable amendment and transition chain through 21 December 2026 has not been completed; archived version headings alone are not proof of current force."
+            ]
+          },
+          "applicability": {
+            "value": "UNKNOWN",
+            "rationale": "Construction businesses can be waste carriers or their customers; applicability turns on who produces the waste, transport for third parties and registration status.",
+            "reviewedScope": "Carrier registration, transit, deemed registration and registration application; not a determination of the producer in an actual construction contract.",
+            "evidenceRefs": [
+              "e1",
+              "e8"
+            ],
+            "missingSources": [
+              "VLAREMA art. 6.1.1.1 and art. 6.1.1.3 transport conditions and identification-form duties for own-waste producers, and allocation of producer status in contractor/client scenarios.",
+              "Independent verification of the applicable amendment and transition chain through 21 December 2026 has not been completed; archived version headings alone are not proof of current force."
+            ]
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Distinct duties, triggers or consequences are grouped in the record; any justified retention or splitting must be assessed separately.",
+            "reviewedScope": "Carrier registration, transit, deemed registration and registration application; not a determination of the producer in an actual construction contract.",
+            "evidenceRefs": [
+              "e1",
+              "e8"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "Complete current corpus comparison not performed.",
+            "reviewedScope": "Carrier registration, transit, deemed registration and registration application; not a determination of the producer in an actual construction contract.",
+            "evidenceRefs": [],
+            "missingSources": [
+              "Current semantic duplicate and overlap comparison"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Distinguish deemed registration under article 6.1.4.1 from a new OVAM electronic application; specify the eligibility predicates and proof-on-demand requirement.",
+            "reviewedScope": "Carrier registration, transit, deemed registration and registration application; not a determination of the producer in an actual construction contract.",
+            "evidenceRefs": [
+              "e1",
+              "e8"
+            ],
+            "missingSources": [
+              "VLAREMA art. 6.1.1.1 and art. 6.1.1.3 transport conditions and identification-form duties for own-waste producers, and allocation of producer status in contractor/client scenarios."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONDITIONAL",
+            "rationale": "Construction businesses can be waste carriers or their customers; applicability turns on who produces the waste, transport for third parties and registration status.",
+            "reviewedScope": "Carrier registration, transit, deemed registration and registration application; not a determination of the producer in an actual construction contract.",
+            "evidenceRefs": [
+              "e1",
+              "e8"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_EXCEPTION"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-5c93db48-5fe4-40b6-ba36-38dc661e3d55",
+        "propositionDigest": "64294e9e6e998feca8b68a97307faaf0f8e236a2491ab79437c782973a3c9385",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-vlarema-2012": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-21",
+        "reviewerSession": "gpt62-lr7c-20261221-1015-context",
+        "resultReference": "docs/legal-knowledge/review/results/lp-e25aea53d9c9eceefb425996-INITIAL_REVIEW-gpt62-lr7c-20261221-1015-context.json",
+        "resultSha256": "57178997c465f2aa7dfd7bf9a3c48e88654977184113559dfc19b10972880330",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "The original article 4.5.2 §1 2° includes the qualification that suitability for reuse or recycling is assessed in accordance with the most appropriate and available techniques. The condition paraphrase omits this qualification, potentially expanding the prohibition.",
+            "reviewedScope": "Archived incineration and landfilling prohibitions, their stated waste categories and exceptions; not a final determination of a particular waste stream.",
+            "evidenceRefs": [
+              "e3"
+            ],
+            "missingSources": [
+              "Independent verification of the applicable amendment and transition chain through 21 December 2026 has not been completed; archived version headings alone are not proof of current force."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Direct archived provisions read; material cross-references and temporal scope remain unresolved.",
+            "reviewedScope": "Archived incineration and landfilling prohibitions, their stated waste categories and exceptions; not a final determination of a particular waste stream.",
+            "evidenceRefs": [
+              "e3"
+            ],
+            "missingSources": [
+              "Full current versions of Materials Decree articles 4 and 46, VLAREMA article 4.5.3 individual derogations, section 5.5, subsection 5.2.16 and VLAREM II article 6.11.1 must be reconciled before relying on the full exceptions or applicability.",
+              "Independent verification of the applicable amendment and transition chain through 21 December 2026 has not been completed; archived version headings alone are not proof of current force."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Cited original passages support the stated bounded findings, not the complete operative legal context.",
+            "reviewedScope": "Archived incineration and landfilling prohibitions, their stated waste categories and exceptions; not a final determination of a particular waste stream.",
+            "evidenceRefs": [
+              "e3"
+            ],
+            "missingSources": [
+              "Full current versions of Materials Decree articles 4 and 46, VLAREMA article 4.5.3 individual derogations, section 5.5, subsection 5.2.16 and VLAREM II article 6.11.1 must be reconciled before relying on the full exceptions or applicability.",
+              "Independent verification of the applicable amendment and transition chain through 21 December 2026 has not been completed; archived version headings alone are not proof of current force."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Independent verification of the applicable amendment and transition chain through 21 December 2026 has not been completed; archived version headings alone are not proof of current force.",
+            "reviewedScope": "Archived incineration and landfilling prohibitions, their stated waste categories and exceptions; not a final determination of a particular waste stream.",
+            "evidenceRefs": [
+              "e3"
+            ],
+            "missingSources": [
+              "Independent verification of the applicable amendment and transition chain through 21 December 2026 has not been completed; archived version headings alone are not proof of current force."
+            ]
+          },
+          "applicability": {
+            "value": "UNKNOWN",
+            "rationale": "Mixed demolition waste and business residual waste can arise in construction. Specific processing route, sorting and derogation predicates remain essential.",
+            "reviewedScope": "Archived incineration and landfilling prohibitions, their stated waste categories and exceptions; not a final determination of a particular waste stream.",
+            "evidenceRefs": [
+              "e3"
+            ],
+            "missingSources": [
+              "Full current versions of Materials Decree articles 4 and 46, VLAREMA article 4.5.3 individual derogations, section 5.5, subsection 5.2.16 and VLAREM II article 6.11.1 must be reconciled before relying on the full exceptions or applicability.",
+              "Independent verification of the applicable amendment and transition chain through 21 December 2026 has not been completed; archived version headings alone are not proof of current force."
+            ]
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Distinct duties, triggers or consequences are grouped in the record; any justified retention or splitting must be assessed separately.",
+            "reviewedScope": "Archived incineration and landfilling prohibitions, their stated waste categories and exceptions; not a final determination of a particular waste stream.",
+            "evidenceRefs": [
+              "e3"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "Complete current corpus comparison not performed.",
+            "reviewedScope": "Archived incineration and landfilling prohibitions, their stated waste categories and exceptions; not a final determination of a particular waste stream.",
+            "evidenceRefs": [],
+            "missingSources": [
+              "Current semantic duplicate and overlap comparison"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Preserve the techniques qualification in the reuse/recycling suitability predicate; do not make a blanket prohibition based only on theoretical recyclability.",
+            "reviewedScope": "Archived incineration and landfilling prohibitions, their stated waste categories and exceptions; not a final determination of a particular waste stream.",
+            "evidenceRefs": [
+              "e3"
+            ],
+            "missingSources": [
+              "Full current versions of Materials Decree articles 4 and 46, VLAREMA article 4.5.3 individual derogations, section 5.5, subsection 5.2.16 and VLAREM II article 6.11.1 must be reconciled before relying on the full exceptions or applicability."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONDITIONAL",
+            "rationale": "Mixed demolition waste and business residual waste can arise in construction. Specific processing route, sorting and derogation predicates remain essential.",
+            "reviewedScope": "Archived incineration and landfilling prohibitions, their stated waste categories and exceptions; not a final determination of a particular waste stream.",
+            "evidenceRefs": [
+              "e3"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_CONDITION"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-5dffd995-ad28-42e5-8f5e-7872e194c7f3",
+        "propositionDigest": "d55bfd98360f44f10b05f4619d7c58ab31ddbf8113240f5a5393939ed43c3c5f",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-vlarema-2012": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-21",
+        "reviewerSession": "gpt62-lr7c-20261221-1015-context",
+        "resultReference": "docs/legal-knowledge/review/results/lp-e25aea53d9c9eceefb425996-INITIAL_REVIEW-gpt62-lr7c-20261221-1015-context.json",
+        "resultSha256": "57178997c465f2aa7dfd7bf9a3c48e88654977184113559dfc19b10972880330",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "Article 5.5.3.1 expressly permits inspection during emptying by a demonstrably more performant camera system approved by OVAM. The action mandates checking before loading without this exception. The combined action gives the pre-loading inspection duty and optional refusal across the actor list. Article 5.5.3.6 makes refusal mandatory when hazardous waste is observed; article 5.5.3.7 concerns non-hazardous sorted fractions, and article 5.5.5.1 has a direct-delivery processor regime. These are materially different conditions, not a single discretionary refusal.",
+            "reviewedScope": "Residual waste inspection, non-conformities, optional versus mandatory refusal; no approval of the remaining collection-regime thresholds.",
+            "evidenceRefs": [
+              "e1",
+              "e8",
+              "e10",
+              "e11"
+            ],
+            "missingSources": [
+              "Independent verification of the applicable amendment and transition chain through 21 December 2026 has not been completed; archived version headings alone are not proof of current force."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Direct archived provisions read; material cross-references and temporal scope remain unresolved.",
+            "reviewedScope": "Residual waste inspection, non-conformities, optional versus mandatory refusal; no approval of the remaining collection-regime thresholds.",
+            "evidenceRefs": [
+              "e1",
+              "e8",
+              "e10",
+              "e11"
+            ],
+            "missingSources": [
+              "Full applicability of subsections 5.5.3–5.5.5, article 5.5.6.1 default and mixed collection rules, and complete current article 5.5.4.4 sorting-result requirements remain to be reconciled; do not apply the pre-loading regime universally.",
+              "Independent verification of the applicable amendment and transition chain through 21 December 2026 has not been completed; archived version headings alone are not proof of current force."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Cited original passages support the stated bounded findings, not the complete operative legal context.",
+            "reviewedScope": "Residual waste inspection, non-conformities, optional versus mandatory refusal; no approval of the remaining collection-regime thresholds.",
+            "evidenceRefs": [
+              "e1",
+              "e8",
+              "e10",
+              "e11"
+            ],
+            "missingSources": [
+              "Full applicability of subsections 5.5.3–5.5.5, article 5.5.6.1 default and mixed collection rules, and complete current article 5.5.4.4 sorting-result requirements remain to be reconciled; do not apply the pre-loading regime universally.",
+              "Independent verification of the applicable amendment and transition chain through 21 December 2026 has not been completed; archived version headings alone are not proof of current force."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Independent verification of the applicable amendment and transition chain through 21 December 2026 has not been completed; archived version headings alone are not proof of current force.",
+            "reviewedScope": "Residual waste inspection, non-conformities, optional versus mandatory refusal; no approval of the remaining collection-regime thresholds.",
+            "evidenceRefs": [
+              "e1",
+              "e8",
+              "e10",
+              "e11"
+            ],
+            "missingSources": [
+              "Independent verification of the applicable amendment and transition chain through 21 December 2026 has not been completed; archived version headings alone are not proof of current force."
+            ]
+          },
+          "applicability": {
+            "value": "UNKNOWN",
+            "rationale": "A construction waste producer can receive a refusal or non-conformity notice; collector/processor obligations are not automatically the contractor's obligations.",
+            "reviewedScope": "Residual waste inspection, non-conformities, optional versus mandatory refusal; no approval of the remaining collection-regime thresholds.",
+            "evidenceRefs": [
+              "e1",
+              "e8",
+              "e10",
+              "e11"
+            ],
+            "missingSources": [
+              "Full applicability of subsections 5.5.3–5.5.5, article 5.5.6.1 default and mixed collection rules, and complete current article 5.5.4.4 sorting-result requirements remain to be reconciled; do not apply the pre-loading regime universally.",
+              "Independent verification of the applicable amendment and transition chain through 21 December 2026 has not been completed; archived version headings alone are not proof of current force."
+            ]
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Distinct duties, triggers or consequences are grouped in the record; any justified retention or splitting must be assessed separately.",
+            "reviewedScope": "Residual waste inspection, non-conformities, optional versus mandatory refusal; no approval of the remaining collection-regime thresholds.",
+            "evidenceRefs": [
+              "e1",
+              "e8",
+              "e10",
+              "e11"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "Complete current corpus comparison not performed.",
+            "reviewedScope": "Residual waste inspection, non-conformities, optional versus mandatory refusal; no approval of the remaining collection-regime thresholds.",
+            "evidenceRefs": [],
+            "missingSources": [
+              "Current semantic duplicate and overlap comparison"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Limit the pre-loading requirement to the applicable regime and explicitly retain the OVAM-approved camera-based alternative and its performance condition. Separate the applicable collection/processing regimes and the mandatory hazardous-waste refusal from discretionary non-hazardous refusal; retain the distinct producer take-back consequence.",
+            "reviewedScope": "Residual waste inspection, non-conformities, optional versus mandatory refusal; no approval of the remaining collection-regime thresholds.",
+            "evidenceRefs": [
+              "e1",
+              "e8",
+              "e10",
+              "e11"
+            ],
+            "missingSources": [
+              "Full applicability of subsections 5.5.3–5.5.5, article 5.5.6.1 default and mixed collection rules, and complete current article 5.5.4.4 sorting-result requirements remain to be reconciled; do not apply the pre-loading regime universally."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONDITIONAL",
+            "rationale": "A construction waste producer can receive a refusal or non-conformity notice; collector/processor obligations are not automatically the contractor's obligations.",
+            "reviewedScope": "Residual waste inspection, non-conformities, optional versus mandatory refusal; no approval of the remaining collection-regime thresholds.",
+            "evidenceRefs": [
+              "e1",
+              "e8",
+              "e10",
+              "e11"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "MISSING_EXCEPTION"
+          },
+          {
+            "findingId": "f2",
+            "subcode": "INCORRECT_SCOPE"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-60643400-7e62-4f74-84bf-e408f16e89f6",
+        "propositionDigest": "3d62e0a72b2af61153e34abc224ef1be26320a096e5afd0d7446c3bde4cbad4b",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-vlarema-2012": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-21",
+        "reviewerSession": "gpt62-lr7c-20261221-1015-context",
+        "resultReference": "docs/legal-knowledge/review/results/lp-e25aea53d9c9eceefb425996-INITIAL_REVIEW-gpt62-lr7c-20261221-1015-context.json",
+        "resultSha256": "57178997c465f2aa7dfd7bf9a3c48e88654977184113559dfc19b10972880330",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "PARTIALLY_CORRECT",
+            "rationale": "The title groups the five-working-day processing authorization with the two 30-working-day deadlines and states generally that periods are suspended while additions are requested. The original §3 2°/1 and 8° suspend the respective 30-day periods; §3 4° states the five-day period after receipt of the executor's application, before removal and processing, without those suspension rules. The timing array also omits that five-day trigger.",
+            "reviewedScope": "Demolition-certificate requirement and statutory content requirements for the traceability standard procedure; no determination of an individual project's scope.",
+            "evidenceRefs": [
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e7",
+              "e8"
+            ],
+            "missingSources": [
+              "Independent verification of the applicable amendment and transition chain through 21 December 2026 has not been completed; archived version headings alone are not proof of current force."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Direct archived provisions read; material cross-references and temporal scope remain unresolved.",
+            "reviewedScope": "Demolition-certificate requirement and statutory content requirements for the traceability standard procedure; no determination of an individual project's scope.",
+            "evidenceRefs": [
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e7",
+              "e8"
+            ],
+            "missingSources": [
+              "Ministerial standard procedure under article 4.3.5 §3 and complete current article 4.3.3 §1 and §4 scope, allocation of duties and version history remain unverified.",
+              "Independent verification of the applicable amendment and transition chain through 21 December 2026 has not been completed; archived version headings alone are not proof of current force."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Cited original passages support the stated bounded findings, not the complete operative legal context.",
+            "reviewedScope": "Demolition-certificate requirement and statutory content requirements for the traceability standard procedure; no determination of an individual project's scope.",
+            "evidenceRefs": [
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e7",
+              "e8"
+            ],
+            "missingSources": [
+              "Ministerial standard procedure under article 4.3.5 §3 and complete current article 4.3.3 §1 and §4 scope, allocation of duties and version history remain unverified.",
+              "Independent verification of the applicable amendment and transition chain through 21 December 2026 has not been completed; archived version headings alone are not proof of current force."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Independent verification of the applicable amendment and transition chain through 21 December 2026 has not been completed; archived version headings alone are not proof of current force.",
+            "reviewedScope": "Demolition-certificate requirement and statutory content requirements for the traceability standard procedure; no determination of an individual project's scope.",
+            "evidenceRefs": [
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e7",
+              "e8"
+            ],
+            "missingSources": [
+              "Independent verification of the applicable amendment and transition chain through 21 December 2026 has not been completed; archived version headings alone are not proof of current force."
+            ]
+          },
+          "applicability": {
+            "value": "UNKNOWN",
+            "rationale": "Relevant to qualifying construction demolition and renovation projects, with the organization issuing the certificate and the contractor subject to distinct procedural responsibilities.",
+            "reviewedScope": "Demolition-certificate requirement and statutory content requirements for the traceability standard procedure; no determination of an individual project's scope.",
+            "evidenceRefs": [
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e7",
+              "e8"
+            ],
+            "missingSources": [
+              "Ministerial standard procedure under article 4.3.5 §3 and complete current article 4.3.3 §1 and §4 scope, allocation of duties and version history remain unverified.",
+              "Independent verification of the applicable amendment and transition chain through 21 December 2026 has not been completed; archived version headings alone are not proof of current force."
+            ]
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Distinct duties, triggers or consequences are grouped in the record; any justified retention or splitting must be assessed separately.",
+            "reviewedScope": "Demolition-certificate requirement and statutory content requirements for the traceability standard procedure; no determination of an individual project's scope.",
+            "evidenceRefs": [
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e7",
+              "e8"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "Complete current corpus comparison not performed.",
+            "reviewedScope": "Demolition-certificate requirement and statutory content requirements for the traceability standard procedure; no determination of an individual project's scope.",
+            "evidenceRefs": [],
+            "missingSources": [
+              "Current semantic duplicate and overlap comparison"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "State all three distinct triggers and deadlines, limiting the express suspension rules to the two 30-working-day periods. Retain the five-day processing authorization as a separate procedural condition.",
+            "reviewedScope": "Demolition-certificate requirement and statutory content requirements for the traceability standard procedure; no determination of an individual project's scope.",
+            "evidenceRefs": [
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e7",
+              "e8"
+            ],
+            "missingSources": [
+              "Ministerial standard procedure under article 4.3.5 §3 and complete current article 4.3.3 §1 and §4 scope, allocation of duties and version history remain unverified."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONDITIONAL",
+            "rationale": "Relevant to qualifying construction demolition and renovation projects, with the organization issuing the certificate and the contractor subject to distinct procedural responsibilities.",
+            "reviewedScope": "Demolition-certificate requirement and statutory content requirements for the traceability standard procedure; no determination of an individual project's scope.",
+            "evidenceRefs": [
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e7",
+              "e8"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "INCORRECT_TIMING"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "propositionId": "lk-65e84a79-e0e6-4a6c-b9f1-71f8e0f72cde",
+        "propositionDigest": "8eebcce4a4a0ff9eb22eea2db9a3f4590babe831d31f6a26a1253fc119ae3250",
+        "digestVersion": "2",
+        "dependencyDigests": {},
+        "sourceDigests": {
+          "flemish-vlarema-2012": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a"
+        },
+        "policyVersion": "2.1.0",
+        "asOf": "2026-12-21",
+        "reviewerSession": "gpt62-lr7c-20261221-1015-context",
+        "resultReference": "docs/legal-knowledge/review/results/lp-e25aea53d9c9eceefb425996-INITIAL_REVIEW-gpt62-lr7c-20261221-1015-context.json",
+        "resultSha256": "57178997c465f2aa7dfd7bf9a3c48e88654977184113559dfc19b10972880330",
+        "provenance": "INDEPENDENT_SEMANTIC",
+        "lifecycleStage": "REASSESSMENT",
+        "dimensions": {
+          "correctness": {
+            "value": "UNVERIFIED",
+            "rationale": "The two direct archived prohibitions and definitions are supported, but no current-force or complete context assessment is made.",
+            "reviewedScope": "Distinct archived anti-dumping and anti-littering rules and their statutory definitions; no sanctions or surveillance inference.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Independent verification of the applicable amendment and transition chain through 21 December 2026 has not been completed; archived version headings alone are not proof of current force."
+            ]
+          },
+          "contextCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Direct archived provisions read; material cross-references and temporal scope remain unresolved.",
+            "reviewedScope": "Distinct archived anti-dumping and anti-littering rules and their statutory definitions; no sanctions or surveillance inference.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Current amendment chain and any material scope exceptions have not been independently established; enforcement and sanctions remain outside this bounded review.",
+              "Independent verification of the applicable amendment and transition chain through 21 December 2026 has not been completed; archived version headings alone are not proof of current force."
+            ]
+          },
+          "evidenceCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Cited original passages support the stated bounded findings, not the complete operative legal context.",
+            "reviewedScope": "Distinct archived anti-dumping and anti-littering rules and their statutory definitions; no sanctions or surveillance inference.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Current amendment chain and any material scope exceptions have not been independently established; enforcement and sanctions remain outside this bounded review.",
+              "Independent verification of the applicable amendment and transition chain through 21 December 2026 has not been completed; archived version headings alone are not proof of current force."
+            ]
+          },
+          "legalForce": {
+            "value": "UNKNOWN",
+            "rationale": "Independent verification of the applicable amendment and transition chain through 21 December 2026 has not been completed; archived version headings alone are not proof of current force.",
+            "reviewedScope": "Distinct archived anti-dumping and anti-littering rules and their statutory definitions; no sanctions or surveillance inference.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Independent verification of the applicable amendment and transition chain through 21 December 2026 has not been completed; archived version headings alone are not proof of current force."
+            ]
+          },
+          "applicability": {
+            "value": "UNKNOWN",
+            "rationale": "Potentially relevant to site and road conduct in construction, but does not support automated worker monitoring or a general compliance decision.",
+            "reviewedScope": "Distinct archived anti-dumping and anti-littering rules and their statutory definitions; no sanctions or surveillance inference.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Current amendment chain and any material scope exceptions have not been independently established; enforcement and sanctions remain outside this bounded review.",
+              "Independent verification of the applicable amendment and transition chain through 21 December 2026 has not been completed; archived version headings alone are not proof of current force."
+            ]
+          },
+          "atomicity": {
+            "value": "COMPOUND",
+            "rationale": "Distinct duties, triggers or consequences are grouped in the record; any justified retention or splitting must be assessed separately.",
+            "reviewedScope": "Distinct archived anti-dumping and anti-littering rules and their statutory definitions; no sanctions or surveillance inference.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": []
+          },
+          "uniqueness": {
+            "value": "UNKNOWN",
+            "rationale": "Complete current corpus comparison not performed.",
+            "reviewedScope": "Distinct archived anti-dumping and anti-littering rules and their statutory definitions; no sanctions or surveillance inference.",
+            "evidenceRefs": [],
+            "missingSources": [
+              "Current semantic duplicate and overlap comparison"
+            ]
+          },
+          "logicalCompleteness": {
+            "value": "PARTIAL",
+            "rationale": "Retain historical composite and separate the two independently reviewable prohibitions with their respective definitions and successor relationships; do not add a blanket worker-monitoring duty.",
+            "reviewedScope": "Distinct archived anti-dumping and anti-littering rules and their statutory definitions; no sanctions or surveillance inference.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": [
+              "Current amendment chain and any material scope exceptions have not been independently established; enforcement and sanctions remain outside this bounded review."
+            ]
+          }
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONDITIONAL",
+            "rationale": "Potentially relevant to site and road conduct in construction, but does not support automated worker monitoring or a general compliance decision.",
+            "reviewedScope": "Distinct archived anti-dumping and anti-littering rules and their statutory definitions; no sanctions or surveillance inference.",
+            "evidenceRefs": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "missingSources": []
+          }
+        },
+        "findingSubcodes": [
+          {
+            "findingId": "f1",
+            "subcode": "NON_ATOMIC"
+          }
+        ]
+      }
+    ]
+  },
+  "baseCommit": "f018742d9827f1c409771a5a481f81af9c939966",
+  "createdAt": "2026-12-21T15:21:21Z",
+  "actor": {
+    "family": "GPT-6.2"
+  },
+  "note": "Partial bounded LR7-C review; five non-PASS items and five explicitly blocked members. Do not approve or remediate."
+}
