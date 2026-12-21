@@ -1096,8 +1096,11 @@ def original_claim_observation(store, sid, ledger, now):
 
 def historical_content_reconciliation(store, publications, pulls, main_commit, ledger, now):
     """Compare verified append-only result additions, not legal validity or claim completion."""
+    # PR pagination is independent of immutable Git tree evidence. Retain the
+    # incomplete publication state, but still reconcile the exact result paths.
     eligible = {"PREPARED_PR_CLOSED_WITHOUT_MERGE", "PREPARED_BRANCH_MISSING",
-                "PREPARED_WITHOUT_PR", "OPEN_PR_AT_OBSERVED_HEAD", "OPEN_PR_HEAD_MISMATCH"}
+                "PREPARED_WITHOUT_PR", "OPEN_PR_AT_OBSERVED_HEAD", "OPEN_PR_HEAD_MISMATCH",
+                "PR_INVENTORY_INCOMPLETE"}
     rows, candidates, paths_all = [], [], set()
     merged_pulls = collections.defaultdict(list)
     for pull in pulls:
@@ -1193,6 +1196,7 @@ def historical_content_reconciliation(store, publications, pulls, main_commit, l
             "rows": rows, "limitations": [
                 "Only verified append-only result additions and bounded first-parent history are compared.",
                 "Exact content, commit attribution and claim lifecycle are distinct observations.",
+                "Incomplete PR inventory does not establish PR absence; listed merge PRs may be incomplete.",
                 "An expired fence cannot be completed by the existing claims.complete operation.",
                 "No ledger changes, claim completions, legal validity or finding closure inferred."]}
 
