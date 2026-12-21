@@ -522,6 +522,70 @@ class FindingLedgerTests(unittest.TestCase):
         transition["completedAt"] = "2026-12-16T10:00:00Z"
         self.assertEqual(report()["observations"][0]["lifecycleFollowups"], [])
 
+    def test_later_successor_transition_requires_unambiguous_revision_chain(self):
+        import copy
+        p, rows, history = self.make()
+        pid = "lk-test"
+        origin = history[pid][0]
+        origin["resultSha256"] = "1" * 64
+        origin["item"]["inputSha256"] = "a" * 64
+        p["records"][0]["propositionDigest"] = "d" * 64
+        p["asOf"] = "2026-12-17"
+        successor = copy.deepcopy(p["records"][0])
+        successor.update(propositionId="lk-successor", propositionDigest="e" * 64,
+                         lifecycle="ACTIVE", assessments=[])
+        p["records"].append(successor)
+
+        def revision(name, day, input_digest, output_digest, disposition="CORRECT"):
+            return {"reference":f"review/{name}.json", "resultSha256":str(day % 10) * 64,
+                    "actor":{"role":"IMPROVER","sessionId":"improver-a"},
+                    "phase":"IMPROVEMENT","completedAt":f"2026-12-{day}T10:00:00Z",
+                    "item":{"inputSha256":input_digest * 64,"outputSha256":output_digest * 64,
+                            "disposition":disposition,"changeKind":"SUBSTANTIVE","findings":[]}}
+
+        first = revision("first", 14, "a", "b")
+        second = revision("second", 15, "b", "c")
+        transition = revision("transition", 16, "c", "d", "SUPERSEDE")
+        transition["item"]["successorIds"] = ["lk-successor"]
+        # History need not arrive in chronological order.
+        history[pid].extend([transition, second, first])
+
+        def leads():
+            report = mod.finding_ledger.build(p, rows, history)
+            self.assertEqual(report["summary"]["verifiedClosures"], 0)
+            obs = report["observations"][0]
+            self.assertFalse(obs["closureVerified"])
+            return obs["lifecycleFollowups"]
+
+        lead, = leads()
+        self.assertEqual(lead["transitionInputDigest"], "c" * 64)
+        self.assertEqual([x["resultReference"] for x in lead["priorRevisionChain"]],
+                         [first["reference"], second["reference"]])
+        self.assertEqual([x["inputDigest"] for x in lead["priorRevisionChain"]],
+                         ["a" * 64, "b" * 64])
+        self.assertEqual(lead["state"], "INDEPENDENT_SUCCESSOR_RECONCILIATION_REQUIRED")
+
+        # A competing predecessor, even if it cannot be traced to the origin,
+        # must not be silently discarded to manufacture a unique chain.
+        competitor = revision("competing", 15, "f", "c")
+        history[pid].append(competitor)
+        self.assertEqual(leads(), [])
+        history[pid].pop()
+        second["resultSha256"] = None
+        self.assertEqual(leads(), [])
+        second["resultSha256"] = "5" * 64
+        second["completedAt"] = transition["completedAt"]
+        self.assertEqual(leads(), [])
+        second["completedAt"] = "2026-12-15T10:00:00Z"
+        first["item"]["inputSha256"] = "c" * 64
+        self.assertEqual(leads(), [])
+        first["item"]["inputSha256"] = "a" * 64
+        first["item"]["successorIds"] = ["lk-other"]
+        self.assertEqual(leads(), [])
+        first["item"].pop("successorIds")
+        p["asOf"] = "2026-12-15"
+        self.assertEqual(leads(), [])
+
     def test_findings_preserved_across_date_and_digest_change(self):
         p, rows, history = self.make()
         first = mod.finding_ledger.build(p, rows, history)
