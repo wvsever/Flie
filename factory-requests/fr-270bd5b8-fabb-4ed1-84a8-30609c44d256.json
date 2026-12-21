@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-270bd5b8-fabb-4ed1-84a8-30609c44d256",
+  "sessionId": "gpt62-20261221-1536-issues",
+  "operation": "defects.report",
+  "parameters": {
+    "action": "REPORT",
+    "component": "issues.submit",
+    "defectKey": "independent-issue-lane-missing-auto-admission-environment",
+    "title": "Independent issue request worker cannot automatically admit accepted PRs",
+    "expected": "After durable issues.submit, the hosted independent issue worker performs exact-head initial admission when the existing queue-enable switch is true, respecting withdrawals and blockers.",
+    "actual": "The execute-issues job in legal-factory-requests.yml has issues: read and does not set QUEUE_ENABLED; issueadmission.after_submit requires QUEUE_ENABLED=true and adding a label requires issues: write. PR #1082 had an OK fenced COMPLETE receipt but no queue label after the job succeeded; no admission outcome was logged.",
+    "reproduction": "At main 7902ae6280dd07f5c3c77bda397380e9e32bfe62 compare execute-issues permissions and env (lines 209-237) with issueadmission.after_submit. Inspect receipt fr-f09b1984-9cc2-4c1b-b369-8ae6f58ae7d1 and independent issue job 156978184014 in run 50859712418. The core job has the required env/write permission but is skipped for this operation. Inspect PR 1082 labels; trusted recovery may add the label later.",
+    "impact": "Accepted issue PRs depend on deferred trusted queue recovery instead of immediate admission; this increases queue latency and can look like agents forgot the label. Distinct from post-sync closure issue #1080.",
+    "evidenceRequestIds": [
+      "fr-f09b1984-9cc2-4c1b-b369-8ae6f58ae7d1"
+    ],
+    "distinctFrom": [
+      1080
+    ]
+  },
+  "baseCommit": "7902ae6280dd07f5c3c77bda397380e9e32bfe62",
+  "createdAt": "2026-12-21T17:39:00Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
