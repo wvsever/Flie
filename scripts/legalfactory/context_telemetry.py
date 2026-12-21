@@ -8,6 +8,8 @@ import collections
 import datetime
 import re
 
+from . import claims
+
 BLOCK_REASON_PREFIX = "LEGISLATIVE_CONTEXT_INCOMPLETE:"
 PROP = re.compile(r"lk-[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}")
 DIGEST = re.compile(r"[a-f0-9]{64}")
@@ -180,7 +182,7 @@ def live_review_claims(ledger, now):
     for claim in ledger["claims"]:
         if claim.get("role") != "REVIEWER" or not claim.get("exclusiveLR7C"):
             continue
-        if claim.get("state") not in {"CLAIMED", "IN_PROGRESS", "READY"}:
+        if claim.get("state") not in claims.ACTIVE:
             continue
         expires = epoch(claim.get("expiresAt"))
         if expires is None:
@@ -191,6 +193,7 @@ def live_review_claims(ledger, now):
         live.append(claim)
         prepared = claim.get("preparedPool")
         states = prepared.get("states") if isinstance(prepared, dict) else None
+        has_warning = False
         if not isinstance(states, list) or not states:
             unknown.append(claim)
         else:
@@ -198,11 +201,12 @@ def live_review_claims(ledger, now):
                 blind.append(claim)
             if CONTEXT_STATES.intersection(states):
                 warned.append(claim)
+                has_warning = True
         last = epoch(claim.get("heartbeatAt"))
         if last is not None and last <= now:
             age = now - last
             aged.append(age)
-            if claim in warned:
+            if has_warning:
                 warning_ages.append(age)
     return {
         "ledgerRevision": ledger["revision"],
