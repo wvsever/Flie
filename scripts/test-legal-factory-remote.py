@@ -6368,6 +6368,73 @@ class RemoteRepairTests(unittest.TestCase):
 
 
 class IndependentIssueClaimTests(unittest.TestCase):
+    def test_automatic_issue_claim_is_fenced_replayed_and_scope_aware(self):
+        from legalfactory import issueclaims
+        now = [datetime.datetime(2026, 12, 21, tzinfo=datetime.timezone.utc)]
+
+        def issue(number, component):
+            return {"number": number, "state": "open", "created_at": "2026-12-20T00:00:00Z",
+                    "labels": [{"name": "bug"}], "comments": 0,
+                    "user": {"id": 41898282, "login": "github-actions[bot]"},
+                    "body": "<!-- flie-factory-defect:v1:" + f"{number:064x}" + " -->\n"
+                            + "Affected component: " + component}
+
+        items = [issue(3, "source.context"), issue(1, "source.context"), issue(2, "issues.claim")]
+        prs = []
+
+        def get(path, query=None):
+            if path == "issues":
+                return copy.deepcopy(items)
+            if path == "pulls":
+                return copy.deepcopy(prs)
+            if path.startswith("issues/"):
+                return copy.deepcopy(next(i for i in items if i["number"] == int(path.split("/")[1])))
+            self.fail(path)
+
+        with tempfile.TemporaryDirectory() as temp:
+            ledger = issueclaims.IssueLedger(claims.FileBackend(pathlib.Path(temp) / "claims.json"),
+                                             lambda: now[0], get, "owner/repo")
+
+            def next_issue(session, rid, **kwargs):
+                return ledger.transition("claim", None, session, rid, rid, **kwargs)
+
+            first = next_issue("agent-a", "one", ttl=60)
+            self.assertEqual(first["claim"]["issue"], 1)
+            self.assertEqual(next_issue("agent-a", "one")["claim"], first["claim"])
+            with self.assertRaises(claims.ConflictError):
+                next_issue("agent-a", "new")
+            second = next_issue("agent-b", "two")
+            self.assertEqual(second["claim"]["issue"], 2)
+            with self.assertRaises(claims.ConflictError):
+                next_issue("agent-c", "three")
+            now[0] += datetime.timedelta(seconds=61)
+            self.assertFalse(next_issue("agent-a", "one")["leaseUsable"])
+            recovered = next_issue("agent-c", "four")
+            self.assertEqual((recovered["claim"]["issue"], recovered["claim"]["fence"]), (1, 2))
+
+    def test_automatic_issue_claim_respects_open_pr_and_exclusions(self):
+        from legalfactory import issueclaims
+        now = datetime.datetime(2026, 12, 21, tzinfo=datetime.timezone.utc)
+        items = [{"number": n, "state": "open", "created_at": "2026-12-20T00:00:00Z",
+                  "labels": [{"name": "bug"}], "comments": 0} for n in (1, 2, 3)]
+        prs = [{"number": 99, "body": "Refs #1", "head": {
+            "ref": "legal-factory/fix/issue-1-1", "repo": {"full_name": "owner/repo"}}}]
+
+        def get(path, query=None):
+            if path == "issues":
+                return copy.deepcopy(items)
+            if path == "pulls":
+                return copy.deepcopy(prs)
+            if path.startswith("issues/"):
+                return copy.deepcopy(next(i for i in items if i["number"] == int(path.split("/")[1])))
+            self.fail(path)
+
+        with tempfile.TemporaryDirectory() as temp:
+            ledger = issueclaims.IssueLedger(claims.FileBackend(pathlib.Path(temp) / "claims.json"),
+                                             lambda: now, get, "owner/repo")
+            answer = ledger.transition("claim", None, "agent-a", "one", "one", exclude_issues=[2])
+            self.assertEqual(answer["claim"]["issue"], 3)
+
     def test_issue_resolution_directives(self):
         from legalfactory import issueclaims
         for body in ("Closes #12", "Fixes #12", "Resolves #12"):
@@ -6558,6 +6625,135 @@ class IndependentIssueClaimTests(unittest.TestCase):
             self.assertEqual(corrected["claim"]["closureDirective"], "Closes #12")
             self.assertEqual(list(issueclosure.complete_rows(ledger.backend.read())), [corrected["claim"]])
             self.assertEqual(ledger.status(12)["github"]["headSha"], new)
+
+    def test_automatic_issue_claim_reselects_after_cas_loss_and_replays_winner(self):
+        from legalfactory import issueclaims
+        now = datetime.datetime(2026, 12, 21, tzinfo=datetime.timezone.utc)
+        items = [{"number": n, "state": "open", "created_at": "2026-12-20T00:00:00Z",
+                  "labels": [{"name": "bug"}], "comments": 0} for n in (1, 2)]
+
+        def get(path, query=None):
+            if path == "issues":
+                return copy.deepcopy(items)
+            if path == "pulls":
+                return []
+            if path.startswith("issues/"):
+                return copy.deepcopy(items[int(path.split("/")[1]) - 1])
+            self.fail(path)
+
+        with tempfile.TemporaryDirectory() as temp:
+            durable = claims.FileBackend(pathlib.Path(temp) / "claims.json")
+            winner = issueclaims.IssueLedger(durable, lambda: now, get, "owner/repo")
+
+            class RacingBackend:
+                rejected = False
+
+                def transaction(self, apply, message):
+                    if not self.rejected:
+                        self.rejected = True
+                        proposed = durable.read()
+                        apply(proposed)
+                        self.assertion = proposed["issues"]["1"]["session"]
+                        winner.transition("claim", None, "agent-b", "winner", "winner")
+                        raise claims.PushRejected("simulated concurrent ledger write")
+                    return durable.transaction(apply, message)
+
+            backend = RacingBackend()
+            ledger = issueclaims.IssueLedger(backend, lambda: now, get, "owner/repo")
+            answer = ledger.transition("claim", None, "agent-a", "one", "one")
+            self.assertEqual(backend.assertion, "agent-a")
+            self.assertEqual(answer["claim"]["issue"], 2)
+            self.assertEqual(durable.read()["issues"]["1"]["session"], "agent-b")
+            self.assertEqual(ledger.transition("claim", None, "agent-a", "one", "one")["claim"],
+                             answer["claim"])
+            self.assertEqual(durable.read()["revision"], 2)
+
+    def test_automatic_issue_claim_honors_trusted_alias_and_component_workload(self):
+        from legalfactory import issueclaims
+        now = datetime.datetime(2026, 12, 21, tzinfo=datetime.timezone.utc)
+        bot = {"id": 41898282, "login": "github-actions[bot]"}
+        root = "a" * 64
+
+        def issue(number, component, fingerprint, comments=0):
+            return {"number": number, "state": "open", "created_at": "2026-12-20T00:00:00Z",
+                    "labels": [{"name": "bug"}], "comments": comments, "user": bot,
+                    "body": f"<!-- flie-factory-defect:v1:{fingerprint} -->\n"
+                            + "Affected component: " + component}
+
+        items = [issue(1, "source.context", root), issue(2, "claims.claim", "b" * 64, 1),
+                 issue(3, "source.search", "c" * 64), issue(4, "queue.build", "d" * 64, 1)]
+        alias = f"<!-- flie-factory-defect-alias:v1:{root} -->"
+
+        def get(path, query=None):
+            if path == "issues":
+                return copy.deepcopy(items)
+            if path == "pulls":
+                return []
+            if path == "issues/2/comments":
+                return [{"id": 100, "user": bot, "body": alias}]
+            if path == "issues/4/comments":
+                return [{"id": 101, "user": {"id": 123, "login": "other"}, "body": alias}]
+            if path.startswith("issues/"):
+                return copy.deepcopy(items[int(path.split("/")[1]) - 1])
+            self.fail(path)
+
+        with tempfile.TemporaryDirectory() as temp:
+            ledger = issueclaims.IssueLedger(claims.FileBackend(pathlib.Path(temp) / "claims.json"),
+                                             lambda: now, get, "owner/repo")
+            ledger.transition("claim", 1, "agent-a", "one", "one")
+            # Trusted alias on #2 prevents cross-component duplication. The
+            # untrusted alias on #4 does not. Less-loaded queue wins over source.
+            result = ledger.transition("claim", None, "agent-b", "two", "two")
+            self.assertEqual(result["claim"]["issue"], 4)
+
+    def test_automatic_issue_claim_prioritizes_accepted_partial_and_respects_registered_prs(self):
+        from legalfactory import issueclaims
+        now = datetime.datetime(2026, 12, 21, tzinfo=datetime.timezone.utc)
+        items = [{"number": n, "state": "open", "created_at": "2026-12-20T00:00:00Z",
+                  "labels": [{"name": "bug"}], "comments": 0} for n in (1, 2, 3, 4)]
+        prs = {}
+
+        def get(path, query=None):
+            if path == "issues":
+                return copy.deepcopy(items)
+            if path == "pulls":
+                result = [p for p in prs.values() if p["state"] == "open"]
+                if query and "head" in query:
+                    result = [p for p in result if "owner:" + p["head"]["ref"] == query["head"]]
+                return copy.deepcopy(result)
+            if path.startswith("issues/"):
+                return copy.deepcopy(items[int(path.split("/")[1]) - 1])
+            if path.endswith("/commits"):
+                return [{"commit": {"message": "Implement independent regression fix"}}]
+            if path.startswith("pulls/"):
+                return copy.deepcopy(prs[int(path.split("/")[1])])
+            self.fail(path)
+
+        with tempfile.TemporaryDirectory() as temp:
+            ledger = issueclaims.IssueLedger(claims.FileBackend(pathlib.Path(temp) / "claims.json"),
+                                             lambda: now, get, "owner/repo")
+            for number, resolution, merged in ((1, "COMPLETE", True), (2, "PARTIAL", True),
+                                               (3, "COMPLETE", False)):
+                session = f"agent-{number}"
+                claim = ledger.transition("claim", number, session, f"claim-{number}", f"claim-{number}")
+                pr_number = number + 100
+                prs[pr_number] = {"number": pr_number, "state": "open", "merged": False,
+                                  "merged_at": None, "labels": [],
+                                  "head": {"ref": claim["claim"]["branch"],
+                                           "repo": {"full_name": "owner/repo"}, "sha": "a" * 40},
+                                  "base": {"ref": "main", "repo": {"full_name": "owner/repo"}},
+                                  "body": issueclaims.directives(number)[resolution]}
+                ledger.transition("submit", number, session, f"submit-{number}", f"submit-{number}",
+                                  fence=1, pull_request=pr_number, head_sha="a" * 40, resolution=resolution)
+                if merged:
+                    prs[pr_number].update(state="closed", merged=True, merged_at="2026-12-21T00:00:00Z")
+
+            first = ledger.transition("claim", None, "agent-a", "one", "one")
+            self.assertEqual((first["claim"]["issue"], first["claim"]["fence"]), (2, 2))
+            second = ledger.transition("claim", None, "agent-b", "two", "two")
+            self.assertEqual(second["claim"]["issue"], 4)
+            with self.assertRaises(claims.ConflictError):
+                ledger.transition("claim", None, "agent-c", "three", "three")
 
     def test_issue_claim_fences_replay_and_pr_recovery(self):
         import datetime
