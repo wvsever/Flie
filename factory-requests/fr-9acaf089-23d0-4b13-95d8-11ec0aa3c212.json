@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-9acaf089-23d0-4b13-95d8-11ec0aa3c212",
+  "sessionId": "gpt-adversarial-reliability-20261221",
+  "operation": "defects.report",
+  "parameters": {
+    "component": "executor",
+    "defectKey": "guarded-response-write-once-invariant",
+    "title": "Guarded response persistence fails immutable record preservation fixture",
+    "expected": "All response persistence strategies preserve existing immutable records and reject conflicting batches atomically.",
+    "actual": "Hosted isolated fixture fails the expected refusal assertion in guarded persistence. The two other adversarial persistence scenarios pass.",
+    "reproduction": "GitHub Actions CI run 50904430471, job 157133687876, diagnostic draft PR 1134, test test_guarded_full_index_rejects_file_directory_collisions_without_losing_work. The remote fixture suite ran 293 tests with one failure. The cited executor request is a context locator only; the hosted fixture run is the reproduction.",
+    "impact": "Write-once integrity invariant is not consistently enforced in synthetic fixtures; no live data impact established.",
+    "evidenceRequestIds": [
+      "fr-9acaf089-23d0-4b13-95d8-11ec0aa3c211"
+    ]
+  },
+  "baseCommit": "ca8803d778cfe0d290ecbf83ac3a82b2a951d109",
+  "createdAt": "2026-12-21T21:40:00Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
