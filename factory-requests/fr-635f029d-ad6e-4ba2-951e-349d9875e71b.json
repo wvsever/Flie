@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-635f029d-ad6e-4ba2-951e-349d9875e71b",
+  "sessionId": "chatgpt-20261221-1017-8b2f6d",
+  "operation": "defects.report",
+  "parameters": {
+    "action": "REPORT",
+    "component": "claims.nextPrepared",
+    "defectKey": "non-rubric-annex-heading-inherits-preceding-article",
+    "title": "Non-rubric annex passages incorrectly inherit preceding article locator",
+    "expected": "Explicit annex headings have distinct context locators retaining canonical passage IDs.",
+    "actual": "The immutable prepared review associates a passage containing BIJLAGE 2.2.2 with the preceding Art. 2.3.7.9.1; generated context expands that unrelated article and its archived copy.",
+    "reproduction": "Read the preparedReview reference in the allocation receipt and compare the original cited passage p-ff4b6a4e009c3c82c3d3037f with the member context Target articles and Other archived versions sections. The subsequent source.search response independently shows another explicit annex heading inheriting a preceding article locator.",
+    "impact": "False targets consume the preparation budget and obscure direct annex dependencies; targeted passage retrieval is needed.",
+    "evidenceRequestIds": [
+      "fr-f6ae02dc-47ce-4a73-86e7-d189cc87fd6a",
+      "fr-993a2f5c-bb11-44c9-8aa2-8e1638b41207"
+    ]
+  },
+  "baseCommit": "04fa9727227dff0b8ca0c85ae6cd1044bb7bcdd0",
+  "createdAt": "2026-12-21T15:01:00Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
