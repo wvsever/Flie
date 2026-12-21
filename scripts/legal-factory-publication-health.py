@@ -338,7 +338,13 @@ def reconcile(store, heads, pulls, pulls_complete, repository, marker_limit=MARK
             if rid in sampled:
                 malformed.append(rid)
     rows = []
-    for rid in sorted(set(heads) | {marker_owners[s] for s in sampled if s in marker_owners}):
+    # Retain closed recovery PRs even when their branch was deleted or the
+    # marker owner falls outside the ordinary deleted-branch sample.
+    retained_owners = set(marker_owners.values())
+    closed_recoveries = {rid for rid, pr_rows in by_publication.items()
+                         if rid in retained_owners and any(p.get("state") == "closed" for p in pr_rows)
+                         and not any(p.get("merged_at") for p in pr_rows)}
+    for rid in sorted(set(heads) | closed_recoveries | {marker_owners[s] for s in sampled if s in marker_owners}):
         raw = store.read(remote.response_path(rid))
         try:
             receipt = json.loads(raw) if raw is not None else None
@@ -1029,6 +1035,168 @@ def merged_tree_reconciliation(store, publications, pulls, main_commit):
                             "No ledger synchronization, claim transition or legal validity inferred."]}
 
 
+def original_claim_observation(store, sid, ledger, now):
+    """Report a historical fence without transitioning it or inferring completion."""
+    out = {"submissionRequestId": sid, "state": "CLAIM_BINDING_UNKNOWN"}
+    receipt = json_object(store.read(remote.response_path(sid)))
+    if (not receipt or receipt.get("requestId") != sid or receipt.get("operation") != "submit.result"
+            or receipt.get("status") != "OK" or not isinstance(receipt.get("result"), dict)):
+        return out
+    summary = receipt["result"]
+    commit = (receipt.get("execution") or {}).get("requestCommit")
+    if not isinstance(commit, str) or not re.fullmatch(r"[0-9a-f]{40}", commit):
+        return out
+    raw = exact_git_read(store, "show", f"{commit}:{remote.REQUEST_DIR}/{sid}.json")
+    request = json_object(raw)
+    if (not request or hashlib.sha256(raw).hexdigest() != receipt.get("requestSha256")
+            or request.get("requestId") != sid or request.get("operation") != "submit.result"
+            or request.get("sessionId") != receipt.get("sessionId")
+            or not isinstance(request.get("parameters"), dict)):
+        return out
+    params = request["parameters"]
+    fence, package, session = params.get("fence"), summary.get("packageId"), receipt.get("sessionId")
+    if (type(fence) is not int or fence < 1 or not isinstance(package, str)
+            or not isinstance(session, str) or ("fence" in summary and summary["fence"] != fence)):
+        return out
+    result = params.get("result")
+    staged_path = f"submissions/{sid}/result.json"
+    staged = store.read(staged_path)
+    files = receipt.get("files")
+    bindings = [f for f in files if isinstance(f, dict) and f.get("path") == staged_path] if isinstance(files, list) else []
+    if (not isinstance(result, dict) or result.get("packageId") != package
+            or not isinstance(result.get("actor"), dict) or result["actor"].get("sessionId") != session
+            or result["actor"].get("role") != "REVIEWER" or staged is None or len(bindings) != 1
+            or bindings[0].get("sha256") != hashlib.sha256(staged).hexdigest()
+            or bindings[0].get("bytes") != len(staged) or json_object(staged) != result):
+        return out
+    out.update(packageId=package, fence=fence, sessionId=session)
+    matches = [c for c in ledger if c.get("packageId") == package and c.get("session") == session
+               and c.get("fence") == fence and c.get("role") == "REVIEWER"]
+    if len(matches) != 1:
+        return out
+    claim = matches[0]
+    out.update(claimState=claim.get("state"), completion=claim.get("completion"), expiresAt=claim.get("expiresAt"))
+    expired = any(h.get("actor") == "ledger" and h.get("to") == "QUEUED"
+                  and h.get("reason") == "lease expired" for h in claim.get("history", []))
+    if claim.get("state") in claims.ACTIVE:
+        try:
+            expired = claims._parse(claim["expiresAt"]) <= now
+        except (ValueError, KeyError, TypeError):
+            return out
+    if expired and claim.get("state") != "COMPLETE":
+        out.update(state="EXPIRED_FENCE", completionTransition="NO_SUPPORTED_EXPIRED_FENCE_COMPLETION")
+    elif claim.get("state") == "COMPLETE":
+        out["state"] = "COMPLETE_RECORDED"
+    elif claim.get("state") in claims.ACTIVE:
+        out.update(state="LIVE_FENCE", completionTransition="ORIGINAL_LIVE_OWNER_REQUIRED")
+    else:
+        out["state"] = "NON_LIVE_FENCE"
+    return out
+
+
+def historical_content_reconciliation(store, publications, pulls, main_commit, ledger, now):
+    """Compare verified append-only result additions, not legal validity or claim completion."""
+    eligible = {"PREPARED_PR_CLOSED_WITHOUT_MERGE", "PREPARED_BRANCH_MISSING",
+                "PREPARED_WITHOUT_PR", "OPEN_PR_AT_OBSERVED_HEAD", "OPEN_PR_HEAD_MISMATCH"}
+    rows, candidates, paths_all = [], [], set()
+    merged_pulls = collections.defaultdict(list)
+    for pull in pulls:
+        if pull.get("merged_at") and (pull.get("base") or {}).get("ref") == "main":
+            merged_pulls[pull.get("merge_commit_sha")].append(pull.get("number"))
+    for row in publications:
+        if row["state"] not in eligible or row.get("markerMismatches") or not row.get("submissionRequestIds"):
+            continue
+        evidence = {"publicationRequestId": row["publicationRequestId"],
+                    "publicationState": row["state"], "state": "PREPARED_INVENTORY_UNKNOWN",
+                    "attribution": "NOT_ESTABLISHED"}
+        rows.append(evidence)
+        inventory, issue = prepared_path_inventory(store, row)
+        if issue:
+            evidence["state"] = issue
+            continue
+        paths, prepared = inventory
+        if (not paths or set(prepared) != paths
+                or any(not p.startswith(remote.queue.RESULTS + "/") or not p.endswith(".json")
+                       or not prepared[p].startswith("100644 blob ") for p in paths)):
+            evidence["state"] = "NOT_IMMUTABLE_RESULT_ONLY"
+            continue
+        receipt = json_object(store.read(remote.response_path(row["publicationRequestId"])))
+        base_entries = exact_tree_entries(store, receipt["result"]["baseCommit"], paths)
+        if base_entries is None:
+            evidence["state"] = "PREPARED_OBJECT_UNAVAILABLE"
+            continue
+        if base_entries:
+            evidence["state"] = "NOT_APPEND_ONLY_ADDITION"
+            continue
+        paths_all.update(paths)
+        candidates.append((row, evidence, paths, prepared))
+    main_entries = {}
+    ordered = sorted(paths_all)
+    for start in range(0, len(ordered), 128):
+        entries = exact_tree_entries(store, main_commit, set(ordered[start:start + 128]))
+        if entries is None:
+            for _, evidence, _, _ in candidates:
+                evidence["state"] = "MAIN_TREE_UNAVAILABLE"
+            break
+        main_entries.update(entries)
+    else:
+        for row, evidence, paths, prepared in candidates:
+            matched = sum(main_entries.get(p) == prepared[p] for p in paths)
+            evidence.update(pathCount=len(paths), matchedPathCount=matched)
+            if matched != len(paths):
+                evidence["state"] = "PARTIAL_OR_ABSENT_IN_MAIN"
+                continue
+            evidence["state"] = "EXACT_CONTENT_IN_MAIN"
+            evidence["claims"] = [original_claim_observation(store, sid, ledger, now)
+                                  for sid in row["submissionRequestIds"]]
+            evidence["recoveryDisposition"] = "DO_NOT_REPUBLISH_IDENTICAL_CONTENT"
+            # Locate the actual first-parent introduction, never a later no-op.
+            history = exact_git_read(store, "--literal-pathspecs", "log", "--first-parent",
+                                     "--format=%H", "--max-count=20", main_commit, "--", min(paths))
+            evidence["historicalMergeState"] = "HISTORY_UNAVAILABLE" if history is None else "NOT_LOCATED_IN_BOUNDED_HISTORY"
+            if history is None:
+                continue
+            for line in history.decode("ascii").splitlines():
+                if not re.fullmatch(r"[0-9a-f]{40}", line):
+                    continue
+                metadata = exact_git_read(store, "show", "-s", "--format=%H%n%P%n%B", line)
+                if metadata is None:
+                    continue
+                lines = metadata.decode("utf-8", errors="replace").splitlines()
+                if len(lines) < 2 or lines[0] != line or not lines[1].split():
+                    continue
+                before = exact_tree_entries(store, lines[1].split()[0], paths)
+                after = exact_tree_entries(store, line, paths)
+                if before is None or after is None or after != prepared or before:
+                    continue
+                evidence.update(historicalMergeState="EXACT_INTRODUCTION_LOCATED",
+                                introductionCommit=line, mergedPullRequests=sorted(
+                                    n for n in merged_pulls.get(line, []) if type(n) is int))
+                rid = row["publicationRequestId"]
+                owners = [s for s in lines[2:] if s.startswith("Published by the remote factory executor for request ")]
+                submissions = [s[len("Submissions: "):] for s in lines[2:] if s.startswith("Submissions: ")]
+                wanted = f"Published by the remote factory executor for request {rid}."
+                if owners == [wanted] and len(submissions) == 1 and inventory_ids(
+                        submissions[0].split(", ")) == row["submissionRequestIds"]:
+                    evidence["attribution"] = "EXACT_COMMIT_TRAILERS"
+                else:
+                    ancestor = exact_git_read(store, "merge-base", row["preparedCommit"], line)
+                    if ancestor is not None and ancestor.decode("ascii").strip() == row["preparedCommit"]:
+                        evidence["attribution"] = "ORIGINAL_PREPARED_COMMIT_ANCESTRY"
+                    elif owners or submissions:
+                        evidence["attribution"] = "DIFFERENT_OR_AMBIGUOUS_TRAILERS"
+                    else:
+                        evidence["attribution"] = "EXACT_CONTENT_ONLY"
+                break
+    return {"mainCommit": main_commit, "classified": len(rows),
+            "states": dict(sorted(collections.Counter(r["state"] for r in rows).items())),
+            "rows": rows, "limitations": [
+                "Only verified append-only result additions and bounded first-parent history are compared.",
+                "Exact content, commit attribution and claim lifecycle are distinct observations.",
+                "An expired fence cannot be completed by the existing claims.complete operation.",
+                "No ledger changes, claim completions, legal validity or finding closure inferred."]}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--remote", default="origin")
@@ -1051,6 +1219,10 @@ def main():
     report["mergedTreeReconciliation"] = merged_tree_reconciliation(store, report["publications"], pulls, main_commit)
     print(f"Merged publication trees reconciled in {time.monotonic() - phase:.1f}s", file=sys.stderr, flush=True)
     phase = time.monotonic()
+    claim_commit, ledger = claims.GitBackend(ROOT, args.remote, remote.CLAIMS_BRANCH).fetch()
+    report["historicalContentReconciliation"] = historical_content_reconciliation(
+        store, report["publications"], pulls, main_commit, ledger["claims"], datetime.datetime.now(datetime.timezone.utc))
+    report["historicalContentReconciliation"]["claimCommit"] = claim_commit
     report["stagedReconciliation"] = staged_report(store, ROOT, args.remote, main_commit,
                                                    report["stagedWithoutMarkerSample"])
     report["stagedReconciliation"]["sampleComplete"] = (
@@ -1066,6 +1238,8 @@ def main():
         summary["stagedReconciliation"] = {k: v for k, v in report["stagedReconciliation"].items() if k != "rows"}
         summary["mergedTreeReconciliation"] = {k: v for k, v in report["mergedTreeReconciliation"].items()
                                                 if k != "rows"}
+        summary["historicalContentReconciliation"] = {
+            k: v for k, v in report["historicalContentReconciliation"].items() if k != "rows"}
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as out:
             out.write("\n### Factory publication checkpoints (read-only)\n\n```json\n")
             out.write(json.dumps(summary, indent=2, sort_keys=True))
