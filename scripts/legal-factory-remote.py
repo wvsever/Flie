@@ -30,7 +30,7 @@ import time
 import uuid
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from legalfactory import claims, remote, scheduling  # noqa: E402
+from legalfactory import claims, context_telemetry, remote, scheduling  # noqa: E402
 from legalfactory.remotestore import Store, git_env  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -1212,7 +1212,7 @@ def response_windows(log, answered, now, hours, statuses):
     return current, previous, duplicates
 
 
-def sample_response_window(args, store, responses):
+def sample_response_window(args, store, responses, combined_context=None):
     """Apply identical bounded sampling to each response publication cohort."""
     durations, delays, queue_delays = [], [], []
     timelines = []
@@ -1227,6 +1227,7 @@ def sample_response_window(args, store, responses):
     persistence_by_operation = collections.defaultdict(list)
     operation_statuses = collections.defaultdict(collections.Counter)
     verified_outcomes = {}
+    context = context_telemetry.ContextTelemetry()
     run_intervals = collections.defaultdict(list)
     unavailable = 0
     mismatches = 0
@@ -1280,7 +1281,11 @@ def sample_response_window(args, store, responses):
                         verified_outcomes[operation] = {"requestId": request_id, "baseCommit": result.get("baseCommit"),
                             "responsePublishedAtEpoch": published, "counts": {k: values.get(k) for k in
                             ("authenticatedCurrentRepairRecords", "authenticatedNotFreshnessChecked", "affectedCurrentAssessments")}}
-            created = timestamp(json.loads(done.stdout).get("createdAt"))
+            request = json.loads(done.stdout)
+            context.observe(request, response, published)
+            if combined_context is not None:
+                combined_context.observe(request, response, published)
+            created = timestamp(request.get("createdAt"))
             if created is None or started is None or not created <= started <= published:
                 unavailable += 1
                 continue
@@ -1322,6 +1327,7 @@ def sample_response_window(args, store, responses):
                 for spans in run_intervals.values()), 2), "distinctRunAttempts": len(run_intervals),
                 "measurement": "SUM_OF_SAMPLED_HANDLER_WALL_SECONDS_NOT_CPU_OR_RUNNER_UTILIZATION"},
             "legalOutcomeSnapshots": verified_outcomes,
+            "legislativeContextTelemetry": context.report(),
             "queueDelayTail": timelines[:20],
             "claimQueueDelayTail": [row for row in timelines if row["operation"] == "claims.claim"][:20],
             "queueDelayTailBasis": "digest-bound agent createdAt to executor start; correlate runId and requestCommit with Actions; not isolated runner wait"}
@@ -1366,12 +1372,13 @@ def health_report(args, now=None):
     responses, previous, duplicate_observations = response_windows(log, answered, now, args.hours, statuses)
     previous_outcomes = collections.Counter(status for _, status in previous.values())
     outcomes = collections.Counter(status for _, status in responses.values())
-    current_sample = sample_response_window(args, store, responses)
-    previous_sample = sample_response_window(args, store, previous)
+    combined_context = context_telemetry.ContextTelemetry()
+    current_sample = sample_response_window(args, store, responses, combined_context)
+    previous_sample = sample_response_window(args, store, previous, combined_context)
     def utc(epoch):
         return datetime.datetime.fromtimestamp(epoch, datetime.timezone.utc).isoformat()
 
-    return {"snapshotAt": utc(now), "reportingSchemaVersion": "1.4.0",
+    return {"snapshotAt": utc(now), "reportingSchemaVersion": "1.5.0",
             "window": {"startExclusive": utc(since), "endInclusive": utc(now)},
             "previousWindow": {"startExclusive": utc(previous_start), "endInclusive": utc(since),
                                "recentResponses": len(previous) if store.tip else None,
@@ -1379,6 +1386,7 @@ def health_report(args, now=None):
                                "responseStatuses": {status: previous_outcomes[status] for status in sorted(statuses)}
                                if store.tip else None,
                                **previous_sample},
+            "legislativeContextAcrossBothSampledWindows": combined_context.report(),
             "responseCountDelta": len(responses) - len(previous) if store.tip else None,
             "duplicateResponseObservationsInWindows": duplicate_observations,
             "provenance": {"responseCommit": store.tip, "requestBranchCount": len(heads),

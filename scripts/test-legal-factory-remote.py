@@ -108,6 +108,87 @@ def result(package, phase, session, items, family="Opus"):
             "assigned": [i["propositionId"] for i in items], "items": items, "blocked": [], "checks": []}
 
 
+class ContextTelemetryTests(unittest.TestCase):
+    def setUp(self):
+        from legalfactory import context_telemetry
+        self.telemetry = context_telemetry.ContextTelemetry()
+
+    def allocation(self, rid, at, states, digest="a" * 64, session=SESSION_A, ref=None, replayed=False):
+        request = {"requestId": rid, "sessionId": session, "operation": "claims.nextPrepared"}
+        response = dict(request, status="OK", result={
+            "replayed": replayed, "leaseUsable": True,
+            "claim": {"session": session, "role": "REVIEWER", "packageId": "p",
+                      "members": [{"id": pid(1), "digest": digest}, {"id": pid(2), "digest": digest}]},
+            "preparedReview": {"packageId": "p", "requestId": ref or rid, "states": states}})
+        self.telemetry.observe(request, response, at)
+
+    def submission(self, rid, at, *, blocked=False, digest="a" * 64, reason=None,
+                   session=SESSION_A, status="OK", request_matches=True):
+        row = {"propositionId": pid(1)}
+        if digest is not None:
+            row["inputSha256"] = digest
+        if blocked:
+            row["reason"] = reason or "LEGISLATIVE_CONTEXT_INCOMPLETE: missing article 5 definition"
+        submitted = {"phase": "INITIAL_REVIEW", "packageId": "p",
+                     "actor": {"role": "REVIEWER", "sessionId": session},
+                     "items": [] if blocked else [row], "blocked": [row] if blocked else []}
+        request = {"requestId": rid, "sessionId": session, "operation": "submit.result",
+                   "parameters": {"result": submitted}}
+        response = dict(request, status=status, result={"phase": "INITIAL_REVIEW", "packageId": "p",
+                                                        "reviewerSession": session})
+        if not request_matches:
+            response["requestId"] = "different"
+        self.telemetry.observe(request, response, at)
+
+    def test_warning_is_not_blocker_and_replays_do_not_count(self):
+        self.allocation("a", 1, ["CONTEXT_INCOMPLETE", "SOURCE_MISSING"])
+        self.allocation("a", 1, ["CONTEXT_INCOMPLETE", "SOURCE_MISSING"])
+        self.allocation("replay", 2, ["CONTEXT_INCOMPLETE"], replayed=True)
+        self.allocation("b", 3, ["READY_FOR_REVIEW"])
+        report = self.telemetry.report()
+        self.assertEqual(report["preparedReviewerAllocationsObserved"], 2)
+        self.assertEqual(report["allocationsWithContextWarnings"], 1)
+        self.assertEqual(report["distinctMemberDigestsInWarningPackages"], 2)
+        self.assertEqual(report["memberDigestSetsWithLaterReadyPreparation"], 1)
+        self.assertEqual(report["reportedContextBlockedItems"], 0)
+        self.assertIsNone(report["currentlyStoppedAgents"])
+
+    def test_exact_digest_and_later_accepted_review_required(self):
+        self.submission("block", 10, blocked=True)
+        self.submission("stale", 11, digest="b" * 64)
+        self.submission("equal-time", 10)
+        self.submission("failed", 12, status="STALE")
+        self.submission("unbound-response", 12, request_matches=False)
+        self.assertEqual(self.telemetry.report()["contextBlockedMemberDigestsWithLaterAcceptedReview"], 0)
+        self.submission("recovered", 13, session=SESSION_B)
+        report = self.telemetry.report()
+        self.assertEqual(report["contextBlockedMemberDigestsWithLaterAcceptedReview"], 1)
+        self.assertEqual(report["contextBlockedMemberDigestsWithoutLaterObservedReview"], 0)
+        self.assertEqual(report["acceptedReviewedItems"], 3)
+        self.assertEqual(report["reportedContextBlockedItems"], 1)
+        self.assertEqual(report["contextBlockedItemFraction"], .25)
+        self.submission("blocked-again", 14, blocked=True)
+        self.assertEqual(self.telemetry.report()["contextBlockedMemberDigestsWithLaterAcceptedReview"], 0)
+
+    def test_unbound_and_unclassified_blockers_are_not_invented_recovery(self):
+        self.submission("unbound", 1, blocked=True, digest=None)
+        self.submission("legacy", 2, blocked=True, reason="insufficient context")
+        self.submission("review", 3)
+        report = self.telemetry.report()
+        self.assertEqual(report["reportedContextBlockedItems"], 1)
+        self.assertEqual(report["reportedContextBlockedItemsWithoutDigest"], 1)
+        self.assertEqual(report["otherOrUnclassifiedBlockedItems"], 1)
+        self.assertEqual(report["distinctContextBlockedMemberDigests"], 0)
+        self.assertEqual(report["distinctSessionsReportingContextBlockers"], 1)
+        self.assertIsNone(report["actualReviewSecondsLost"])
+
+    def test_same_preparation_reference_or_changed_members_is_not_recovery(self):
+        self.allocation("warn", 1, ["CONTEXT_INCOMPLETE"], ref="original")
+        self.allocation("same", 2, ["READY_FOR_REVIEW"], ref="original")
+        self.allocation("changed", 3, ["READY_FOR_REVIEW"], digest="b" * 64)
+        self.assertEqual(self.telemetry.report()["memberDigestSetsWithLaterReadyPreparation"], 0)
+
+
 class Fixture(unittest.TestCase):
     def setUp(self):
         self.dir = tempfile.TemporaryDirectory()
