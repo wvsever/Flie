@@ -168,6 +168,29 @@ class LegalContextTests(unittest.TestCase):
         self.assertFalse(any(u["section"] == "versions" and u["source"] != "air-codex"
                              for u in bundle["omitted"]))
 
+        # Both operational reports selected multiple articles in the Codex
+        # copy. Budget truncation must not reintroduce a false version lead.
+        articles = [1, 22, 41, 42]
+        archive = {sid: unit_rows(sid, [(f"Art. {n}", f"Synthetic text {sid} provision {n}")
+                                       for n in articles])
+                   for sid in sources}
+        for target, counterpart in (("air-codex", "air"), ("air", "air-codex"),
+                                    ("other-codex", "industrial"), ("industrial", "other-codex")):
+            for selected in ([1, 42], [22, 41, 42]):
+                pids = [archive[target][0][articles.index(n)]["id"] for n in selected]
+                for limit in (0, 1, 6):
+                    with self.subTest(target=target, selected=selected, limit=limit):
+                        bundle = context.gather({target: pids}, sources, archive.__getitem__,
+                                                {}, {"versions": limit})
+                        emitted = bundle["versions"]
+                        omitted = [u for u in bundle["omitted"] if u["section"] == "versions"]
+                        self.assertEqual(len(emitted), min(limit, len(selected)))
+                        self.assertEqual(len(omitted), max(0, len(selected) - limit))
+                        self.assertEqual({(u["source"], u["article"]) for u in emitted + omitted},
+                                         {(counterpart, f"Art. {n}") for n in selected})
+                        self.assertEqual({u["article"] for u in bundle["target"]},
+                                         {f"Art. {n}" for n in selected})
+
     def test_bundle_collects_whole_article_derogations_citations_and_versions(self):
         target = ARCHIVE["example-act-1990"][2].passages[:1]
         bundle = context.gather({"example-act-1990": target}, SOURCES, load, mentions())
