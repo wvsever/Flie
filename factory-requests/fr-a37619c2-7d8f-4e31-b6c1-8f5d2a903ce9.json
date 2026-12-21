@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-a37619c2-7d8f-4e31-b6c1-8f5d2a903ce9",
+  "sessionId": "chatgpt-20261221-convergence",
+  "operation": "defects.report",
+  "parameters": {
+    "action": "FIND",
+    "component": "issues.status",
+    "defectKey": "complete-merged-issue-remains-open-after-sync",
+    "title": "Verified COMPLETE merge remains open after main synchronization",
+    "expected": "A merged COMPLETE issue registration reaches verified closure or reports a precise terminal reconciliation blocker.",
+    "actual": "At 22:08:34 UTC issue 1124 is still open 41 minutes after PR 1127 merged. Registered head differs from merged head following trusted main synchronization. Current status is COMPLETE_MERGED_ISSUE_OPEN. Root cause equivalence with prior issues 1080 and 1128 needs reconciliation.",
+    "reproduction": "Read canonical issues.status receipt fr-a37619c2-7d8f-4e31-b6c1-8f5d2a903ce8 and PR 1127. Compare registered head 3b90da79121a2419b0195dac12b14f1952abfba4 with merged PR head d53ba3c6b6d1fc7ac79d1e4eceab0e758909c66d; inspect trusted closure logs.",
+    "impact": "Merged COMPLETE work remains open and fenced against reallocation; closure throughput cannot be established from PR merge counts.",
+    "evidenceRequestIds": [
+      "fr-a37619c2-7d8f-4e31-b6c1-8f5d2a903ce8"
+    ]
+  },
+  "baseCommit": "ca8803d778cfe0d290ecbf83ac3a82b2a951d109",
+  "createdAt": "2026-12-21T22:09:00Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
