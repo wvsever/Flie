@@ -119,7 +119,7 @@ class IssueLedger:
                             or pr.get("base", {}).get("ref") != self.base
                             or (pr.get("base", {}).get("repo") or {}).get("full_name", "").lower() != self.repo.lower()
                             or pr.get("head", {}).get("sha") != head_sha
-                            or not re.search(rf"(?im)^\\s*(?:fixes|closes|resolves)\\s+#{issue}\\s*$", pr.get("body") or "")):
+                            or not re.search(rf"(?im)^\s*(?:fixes|closes|resolves)\s+#{issue}\s*$", pr.get("body") or "")):
                         raise claims.ConflictError("PR must be open, on the claimed branch and expected head/base, with Fixes #issue")
                     row.update(state="SUBMITTED", pullRequest=pull_request, headSha=head_sha,
                                submittedAt=claims._stamp(now))
