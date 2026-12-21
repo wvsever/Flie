@@ -1,0 +1,769 @@
+# Blind review bundle
+
+Other reviewers' conclusions (`review`, `secondOpinions`) are removed. Do not open `docs/legal-knowledge/review/results/` or `docs/legal-knowledge/research-results/` for these IDs before your own assessment is written. Digest-bearing claims and limitations remain intact and may contain prior reviewer commentary; never attest blindness after seeing such conclusions.
+
+## Checks run by the orchestrator
+
+The orchestrator ran these corpus checks at the base commit. Copy the entries unchanged into the result's `checks` array and do not run the two checks yourself.
+
+```json
+[
+ {
+  "command": "python3 scripts/legal-review.py check --blind",
+  "result": "PASS",
+  "kind": "EVIDENCE",
+  "seconds": 12.7,
+  "detail": "run by the remote factory executor at 44f4f2656acb03b560a677d22f9515e901b50960"
+ },
+ {
+  "command": "python3 scripts/legal-factory.py graph",
+  "result": "PASS",
+  "kind": "GRAPH",
+  "seconds": 5.3,
+  "detail": "run by the remote factory executor at 44f4f2656acb03b560a677d22f9515e901b50960"
+ }
+]
+```
+
+## lk-bb2e65f0-9266-49b8-8a8f-f41cb782ff2d
+
+- inputSha256: `4ddbc491bfd136ebba62e54a8ce0a0966cb2f5e3990c11d8b63881d13a6eb68d`
+- dependencyDigests: `{}`
+- passages: flemish-vlarem-ii-1995/p-375bf48a47d8423da93e5437 (context), flemish-vlarem-ii-1995/p-1ca963a84c7bc9fb9dbc9d02 (cited), flemish-vlarem-ii-1995/p-3bb42b0e213471dd661c5486 (context), flemish-vlarem-ii-1995/p-7c7852cc8c59ebee2e49227c (cited), flemish-vlarem-ii-1995/p-a0ab3a78ce993e442259a040 (cited), flemish-vlarem-ii-1995/p-7abf0e23b10167dd5dc7bc9d (context), flemish-vlarem-ii-1995/p-b1247c6feb969ab80e2f4e4b (context), flemish-vlarem-ii-1995/p-324cd789d45b6f698ef64d1a (cited), flemish-vlarem-ii-1995/p-a524a4fb5ada49b4727ecf03 (context)
+
+```json
+{"schemaVersion":"1.1.0","id":"lk-bb2e65f0-9266-49b8-8a8f-f41cb782ff2d","kind":"obligation","title":"VLAREM II art. 5.32.8.2.1.2 (version from 1 October 2019): swimming pool and therapy bath basin, grab rail, depth marking and drainage, for classified baths (rubric 32.8)","jurisdiction":"BE-VLG","regulatoryIds":["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],"evidence":[{"id":"e1","sourceId":"flemish-vlarem-ii-1995","passageId":"p-1ca963a84c7bc9fb9dbc9d02","versionStart":"2019-10-01","quote":"§ 1. De wanden zijn vanaf 1,35 meter diep voorzien van een grijprand of touw."},{"id":"e2","sourceId":"flemish-vlarem-ii-1995","passageId":"p-7c7852cc8c59ebee2e49227c","versionStart":"2019-10-01","quote":"1° de diepte van het water wordt op regelmatige afstanden aangeduid. Elke plotse verandering van diepte wordt op een opvallende wijze zichtbaar gemaakt."},{"id":"e3","sourceId":"flemish-vlarem-ii-1995","passageId":"p-7c7852cc8c59ebee2e49227c","versionStart":"2019-10-01","quote":"2° de diepte in het therapiebad is maximaal 1,5 meter."},{"id":"e4","sourceId":"flemish-vlarem-ii-1995","passageId":"p-a0ab3a78ce993e442259a040","versionStart":"2019-10-01","quote":"Het badwater wordt voor ten minste 30% gerecycleerd via de bovenafvoer."},{"id":"e5","sourceId":"flemish-vlarem-ii-1995","passageId":"p-a0ab3a78ce993e442259a040","versionStart":"2019-10-01","quote":"Het diepste punt van de badbodem is voorzien van een afvoer om het bad volledig te ledigen. In baden van inrichtingen die voor 1 juli 2014 vergund of geakteerd zijn, mag het restwater ook verwijderd worden met een pomp of een alternatief systeem."},{"id":"e6","sourceId":"flemish-vlarem-ii-1995","passageId":"p-a0ab3a78ce993e442259a040","versionStart":"2019-10-01","quote":"§ 4. De aan- en afvoer van het water zijn zodanig uitgevoerd dat in het bad geen dode hoeken met stagnerend water aanwezig zijn."},{"id":"e7","sourceId":"flemish-vlarem-ii-1995","passageId":"p-324cd789d45b6f698ef64d1a","versionStart":"2024-03-09","quote":"Deze afdeling is van toepassing op de inrichtingen, vermeld in rubriek 32.8 van de indelingslijst, met uitzondering van de inrichtingen die verbonden zijn aan hotels of appartementsgebouwen die niet voor het publiek worden opengesteld."},{"id":"e8","sourceId":"flemish-vlarem-ii-1995","passageId":"p-324cd789d45b6f698ef64d1a","versionStart":"2024-03-09","quote":"De voormelde inrichtingen die verbonden zijn aan hotels of appartementsgebouwen die niet voor het publiek worden opengesteld, moeten wel voldoen aan de bepalingen van deze afdeling die betrekking hebben op het waterbehandelingssysteem alsook op de kwaliteitsvereisten van het water en de opslag van chemicaliën."}],"actor":{"text":"Operator of a classified swimming pool or therapy bath (rubric 32.8).","evidenceIds":["e1","e7"]},"action":{"text":"Provide a grab rail or rope on walls from 1.35 m depth, mark water depth and sudden depth changes, design inflow and outflow without dead corners, recycle at least 30% via the top outlet, and provide a drain at the deepest point.","evidenceIds":["e1","e2","e4","e5","e6"]},"conditions":[{"text":"Section 5.32.8 applies to installations in rubric 32.8, except baths of hotels or apartment buildings not open to the public (art. 5.32.8.1.1, version from 9 March 2024); those baths must still meet the section's provisions on the water treatment system, the water quality requirements and the storage of chemicals.","evidenceIds":["e7","e8"]}],"exceptions":[{"text":"Baths in facilities permitted or acknowledged before 1 July 2014 may remove residual water by pump or alternative system.","evidenceIds":["e5"]}],"quantities":[{"text":"Grab rail from 1.35 m depth.","evidenceIds":["e1"]},{"text":"Therapy bath maximum 1.5 m deep.","evidenceIds":["e3"]},{"text":"At least 30% via the top outlet.","evidenceIds":["e4"]}],"limitations":["Section 5.32.8 applies to classified fixed baths and swimming facilities; the obligations fall on the operator. A builder or renovator of a pool is named here only as the party likely to execute the design, which the text does not state.","Transitional dates for indoor pools and therapy baths first permitted before 1 October 2019 (from 1 October 2022) appear in the same passages and were not separately analysed.","Read in the Codex copy of VLAREM II (`flemish-vlarem-ii-1995`, SHA-256 1acee144…), which holds the article versions in force on 6 December 2026. Its table of contents lists section 5.32.8 with no end date, and the saved VLAREM II amendment decrees of 12 September 2025 and 1 October 2026 do not touch them. Future article versions that Codex lists but the copy leaves out were not checked one by one. Verify the authentic Gazette text, the classification rubric and any permit-specific conditions before use.","Register entry: the environmental permit conditions of a classified installation (REG-21d350fa). The rules bind the operator; a contractor who builds or renovates such a pool is bound only through the operator's order.","Research proposition reviewed by Fable against the saved texts, not validated; not legal advice and not an executable rule. Empty arrays do not establish the absence of conditions, exceptions or deadlines."]}
+```
+
+## lk-bb590064-21a2-48c1-a13f-4500e422c68e
+
+- inputSha256: `c0f6c303c92170aee3ed47a85b707910377181d6e7f8361bfa5adc7a0d9e640f`
+- dependencyDigests: `{}`
+- passages: flemish-vlarem-ii-1995/p-e3c10cc98e4a645217a341a4 (context), flemish-vlarem-ii-1995/p-54ff44ac08f26944db24fb6e (cited), flemish-vlarem-ii-1995/p-4f8b3198ac9d0c083b26ed41 (context), flemish-vlarem-ii-1995/p-9f032c885f5f4c0eaf3a4c3f (context), flemish-vlarem-ii-1995/p-9ed01e47fe7b27bb9dc23111 (cited), flemish-vlarem-ii-1995/p-4be669dc62386a80440ae33e (cited), flemish-vlarem-ii-1995/p-e4620d838f664fc18710ea44 (context)
+
+```json
+{"schemaVersion":"1.1.0","id":"lk-bb590064-21a2-48c1-a13f-4500e422c68e","kind":"obligation","title":"VLAREM II annex 5.17.7, points 3.2 and 3.4 (hydrocarbon separators at tank installations, version from 1 January 2025): without prejudice to art. 4.2.3bis, a hydrocarbon (KWS) separator prevents discharge of hydrocarbon-polluted rainwater, has a coalescence filter or equivalent when discharging to surface water, meets European standards and carries CE marking; its nominal size and class are calculated before installation; it is installed to the producer's instructions with a sampling point and an alarm; single-walled separators get an internal inspection by an expert at least every six years (double-walled ones with leak detection, automatic valve and alarm are exempt); the operator keeps a logbook of maintenance, cleaning dates and effluent measurements and holds the sizing calculation and CE declaration; separators comply by 1 January 2028","jurisdiction":"BE-VLG","regulatoryIds":["REG-21d350fa-36ce-433c-9ee8-9e67afa27362","REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"],"evidence":[{"id":"e1","sourceId":"flemish-vlarem-ii-1995","passageId":"p-54ff44ac08f26944db24fb6e","versionStart":"2025-01-01","quote":"BIJLAGE 5.17.7. (vanaf 2025-01-01)"},{"id":"e2","sourceId":"flemish-vlarem-ii-1995","passageId":"p-9ed01e47fe7b27bb9dc23111","versionStart":"2025-01-01","quote":"Met behoud van de toepassing van de bepalingen die opgenomen zijn in artikel 4.2.3.bis van dit besluit over de werking en het onderhoud van een koolwaterstofafscheider, en de bepalingen die opgenomen zijn in punt 52 of punt 53 van bijlage 5.3.2 bij dit besluit, gelden de onderstaande bepalingen voor KWS- afscheiders."},{"id":"e3","sourceId":"flemish-vlarem-ii-1995","passageId":"p-9ed01e47fe7b27bb9dc23111","versionStart":"2025-01-01","quote":"Een KWS-afscheider is vereist om te beletten dat met koolwaterstoffen verontreinigd hemelwater afgevoerd wordt. Bij lozing op oppervlaktewater is de koolwaterstofafscheider bovendien uitgerust met een coalescentiefilter of een gelijkwaardig systeem."},{"id":"e4","sourceId":"flemish-vlarem-ii-1995","passageId":"p-9ed01e47fe7b27bb9dc23111","versionStart":"2025-01-01","quote":"De KWS-afscheider voldoet aan de geldende Europese normen, onder andere qua nominale afmeting en inspecties. Alleen KWS-afscheiders die voorzien zijn van CE- markering, zijn toegelaten."},{"id":"e5","sourceId":"flemish-vlarem-ii-1995","passageId":"p-9ed01e47fe7b27bb9dc23111","versionStart":"2025-01-01","quote":"Een correcte berekening van de nominale afmeting en de klasse van de KWS- afscheider is vóór de installatie ervan beschikbaar."},{"id":"e6","sourceId":"flemish-vlarem-ii-1995","passageId":"p-4be669dc62386a80440ae33e","versionStart":"2025-01-01","quote":"Naast een correcte nominale afmeting is ook een correcte installatie van het grootste belang. De installatievoorschriften van de producent worden gerespecteerd.\nBij de installatie wordt ook rekening gehouden met het volgende:\n1° het ondergrondse leidingwerk waardoor water loopt dat potentieel vervuild is met gevaarlijke vloeistoffen, voldoet aan de eisen van dit besluit;\n2° aangezien KWS-afscheiders veelal enkelwandig zijn, worden ze conform de geldende normering binnen de daarin vastgelegde termijnen inwendig onderzocht op lekdichtheid en goede werking van de onderdelen. De installatie is zo geconstrueerd dat die onderzoeken uitgevoerd kunnen worden;\n3° er wordt in een afname-/controlepunt voorzien waar op elk moment een monster van het effluent genomen kan worden;\n4° KWS-afscheiders zijn uitgerust met een alarmsysteem."},{"id":"e7","sourceId":"flemish-vlarem-ii-1995","passageId":"p-4be669dc62386a80440ae33e","versionStart":"2025-01-01","quote":"De inspectie van de KWS-afscheider gebeurt overeenkomstig artikel 4.2.3.bis.4. en volgens de termijnen voor periodieke controles van dit besluit."},{"id":"e8","sourceId":"flemish-vlarem-ii-1995","passageId":"p-4be669dc62386a80440ae33e","versionStart":"2025-01-01","quote":"De enkelwandige KWS-afscheiders ondergaan minstens om de zes jaar tijdens het beperkte onderzoek een inwendig onderzoek door een deskundige om hun algemene toestand en lekdichtheid te controleren conform een code van goede praktijk. Dubbelwandige KWS-afscheiders die voorzien zijn van een sonore lekdetectie, een automatische afsluiter en een alarmsysteem, zijn vrijgesteld van dat inwendige onderzoek."},{"id":"e9","sourceId":"flemish-vlarem-ii-1995","passageId":"p-4be669dc62386a80440ae33e","versionStart":"2025-01-01","quote":"De exploitant registreert alle onderhoud en tussentijdse controles op de goede werking van de onderdelen (coalescentiefilter, afsluiter en dergelijke). Er wordt een logboek aangelegd waarin de reinigingsdata van de KWS-afscheider worden opgenomen, alsook de resultaten van de effluentmetingen ter hoogte van het afnamepunt."},{"id":"e10","sourceId":"flemish-vlarem-ii-1995","passageId":"p-4be669dc62386a80440ae33e","versionStart":"2025-01-01","quote":"De exploitant houdt de berekening van de nominale afmeting en de CE- prestatieverklaring ter beschikking van de deskundige die de indienststellingskeuring van de installatie uitvoert."},{"id":"e11","sourceId":"flemish-vlarem-ii-1995","passageId":"p-4be669dc62386a80440ae33e","versionStart":"2025-01-01","quote":"Uiterlijk 1 januari 2028 voldoen KWS-afscheiders aan de bepalingen van deze bijlage."},{"id":"e12","sourceId":"flemish-vlarem-ii-1995","passageId":"p-4be669dc62386a80440ae33e","versionStart":"2025-01-01","quote":"De resultaten van die controles worden opgenomen in de verslagen van periodieke keuring."}],"actor":{"text":"Operator of a tank installation whose liquid-tight areas drain through a hydrocarbon separator.","evidenceIds":["e3","e9"]},"action":{"text":"Uses a correctly sized, CE-marked hydrocarbon separator meeting European standards, installed with a sampling point and alarm, has it inspected, and keeps a maintenance and cleaning logbook.","evidenceIds":["e3","e4","e5","e6","e8","e9"]},"conditions":[{"text":"When discharging to surface water the separator also has a coalescence filter or equivalent system.","evidenceIds":["e3"]},{"text":"The correct calculation of nominal size and class is available before installation; underground pipes carrying potentially polluted water meet the decree; the installation allows the internal inspections required by the standards.","evidenceIds":["e5","e6"]},{"text":"Inspection follows art. 4.2.3bis.4 and the periodic-control terms; single-walled separators get an internal inspection of general condition and tightness by an expert during the limited inspection at least every six years.","evidenceIds":["e7","e8"]},{"text":"The logbook records all maintenance and interim functional checks, cleaning dates and effluent measurements at the sampling point; results go into the periodic-inspection reports; the sizing calculation and CE declaration of performance are kept for the expert doing the commissioning inspection.","evidenceIds":["e9","e10","e12"]}],"exceptions":[{"text":"Double-walled separators with an audible leak detection, an automatic valve and an alarm system are exempt from the internal inspection.","evidenceIds":["e8"]},{"text":"Without prejudice to art. 4.2.3bis on operation and maintenance of separators and to points 52 or 53 of annex 5.3.2.","evidenceIds":["e2"]}],"timing":[{"text":"Internal inspection at least every six years for single-walled separators; compliance with the annex by 1 January 2028; annex version from 1 January 2025.","evidenceIds":["e8","e11","e1"]}],"quantities":[{"text":"Six years.","evidenceIds":["e8"]}],"limitations":["Archived Codex Vlaanderen consolidation of VLAREM II (SHA-256 1acee144…); annex 5.17.7 is shown in the version 'vanaf 2025-01-01', the only version of these provisions in the archived text. Whether that version is still in force on 9 December 2026, and any later amendment, was not verified.","The annexes 5.17.2, 5.17.3 and 5.17.7 apply to classified tanks of chapter 5.6 and section 5.17.4 and to private heating-oil tanks of chapter 6.5 as the articles refer to them; much of their text addresses tank and system builders and the recognised experts who inspect them.","Extraction anomaly: the annex text is mechanically labelled 'Art. 6.5.7.2' in the passage index because it follows that article; the annex headings in the text ('BIJLAGE 5.17.x. (vanaf 2025-01-01)') show the real location.","Art. 4.2.3bis (general separator rules) and annex 5.3.2 points 52-53 were not re-read. The six-yearly inspection sits in 'the limited inspection', whose own interval depends on the tank regime.","Practical for construction depots with refuelling or wash areas: a recurring maintenance and logbook task Flie could hold as the company's own record; it must not certify the separator.","Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."]}
+```
+
+## lk-bd46f66e-0b59-477d-a37f-9db270fe2f26
+
+- inputSha256: `36d64e387fa5ef153a2f5e60790ddcca632dbfaca40882e4280b67f4b447344f`
+- dependencyDigests: `{}`
+- passages: flemish-vlarem-ii-1995/p-8c947bf759a4d40ece351b1a (context), flemish-vlarem-ii-1995/p-57f9242f2f2c88889da5e59f (cited), flemish-vlarem-ii-1995/p-6afd0505d69ba0ef67324c24 (cited), flemish-vlarem-ii-1995/p-a415c60624b0f3d74a573ed0 (context), flemish-vlarem-ii-1995/p-a430c144d87dbdee2cd50dd1 (context), flemish-vlarem-ii-1995/p-bf6830a23512227aff866b4e (cited), flemish-vlarem-ii-1995/p-ad2057b3fb29f367f1e29850 (context)
+
+```json
+{"schemaVersion":"1.1.0","id":"lk-bd46f66e-0b59-477d-a37f-9db270fe2f26","kind":"obligation","title":"VLAREM II arts. 6.5.4.1/1, 6.5.4.2 and 6.5.6.1 (private heating-oil storage, versions from 1 January 2025): the tank is made under a code of good practice of annex 5.17.2 with construction control under that annex (report for an individually built tank, declaration of conformity per series-built tank after one prototype inspection per model); only products and parts whose conformity with the applicable code is certified by a recognised certification body, or that passed a test under that code, may be used, and for a prefabricated concrete cylinder with a single-walled metal tank at least a manufacturer's declaration after prototype approval is needed; certified parts are those with a certificate of conformity under the law of 20 July 1990 on accreditation or another procedure approved by the Flemish Government","jurisdiction":"BE-VLG","regulatoryIds":["REG-21d350fa-36ce-433c-9ee8-9e67afa27362","REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"],"evidence":[{"id":"e1","sourceId":"flemish-vlarem-ii-1995","passageId":"p-57f9242f2f2c88889da5e59f","versionStart":"2025-01-01","quote":"ART 6.5.4.1/1. (vanaf 2025-01-01)"},{"id":"e2","sourceId":"flemish-vlarem-ii-1995","passageId":"p-57f9242f2f2c88889da5e59f","versionStart":"2025-01-01","quote":"De houder wordt vervaardigd conform een code van goede praktijk als vermeld in bijlage 5.17.2, die bij dit besluit is gevoegd."},{"id":"e3","sourceId":"flemish-vlarem-ii-1995","passageId":"p-57f9242f2f2c88889da5e59f","versionStart":"2025-01-01","quote":"De controle op de bouw van een afzonderlijk gebouwde houder wordt uitgevoerd conform bijlage 5.17.2, die bij dit besluit is gevoegd. De exploitant beschikt over het verslag van de controle op de bouw, vermeld in bijlage 5.17.2, die bij dit besluit is gevoegd."},{"id":"e4","sourceId":"flemish-vlarem-ii-1995","passageId":"p-57f9242f2f2c88889da5e59f","versionStart":"2025-01-01","quote":"De controle op de bouw van in serie gebouwde houders kan beperkt worden tot één prototypekeuring per model en wordt uitgevoerd conform bijlage 5.17.2, die bij dit besluit is gevoegd. De exploitant beschikt voor elke in serie gebouwde houder over een verklaring van conformiteit, rekening houdend met de bepalingen, vermeld in bijlage 5.17.2, die bij dit besluit is gevoegd."},{"id":"e5","sourceId":"flemish-vlarem-ii-1995","passageId":"p-6afd0505d69ba0ef67324c24","versionStart":"2025-01-01","quote":"ART. 6.5.4.2. (vanaf 2025-01-01)"},{"id":"e6","sourceId":"flemish-vlarem-ii-1995","passageId":"p-6afd0505d69ba0ef67324c24","versionStart":"2025-01-01","quote":"Voor de bouw van een opslaginstallatie mag enkel gebruik gemaakt zijn van producten en onderdelen waarvan ofwel de overeenkomst met de toepasselijke code van goede praktijk gecertificeerd is door een erkende certificeringsinstelling ofwel na een beproeving overeenkomstig de toepasselijke code van goede praktijk."},{"id":"e7","sourceId":"flemish-vlarem-ii-1995","passageId":"p-6afd0505d69ba0ef67324c24","versionStart":"2025-01-01","quote":"Voor wat betreft de prefabconstructie bestaande uit een prefab betonnen cilindrische houder waarin een enkelwandige metalen houder is geplaatst, bestaat het attest op zijn minst uit een verklaring van de fabrikant welke hij gemachtigd is af te leveren na keuring van een prototype."},{"id":"e8","sourceId":"flemish-vlarem-ii-1995","passageId":"p-bf6830a23512227aff866b4e","versionStart":"2025-01-01","quote":"ART. 6.5.6.1. (vanaf 2025-01-01)"},{"id":"e9","sourceId":"flemish-vlarem-ii-1995","passageId":"p-bf6830a23512227aff866b4e","versionStart":"2025-01-01","quote":"Onder gecertificeerde onderdelen van een installatie wordt verstaan de onderdelen waarvoor in uitvoering van ofwel de wet van 20 juli 1990 betreffende de accreditatie van instellingen voor de conformiteitsbeoordeling, ofwel een andere door de Vlaamse Regering goedgekeurde certificeringprocedure een attest van overeenkomst met de code van goede praktijk of technische specificatie werd afgeleverd."}],"actor":{"text":"Installer and owner of a private heating-oil storage installation (operator holding the documents).","evidenceIds":["e3","e6"]},"action":{"text":"Uses a tank made and construction-controlled under annex 5.17.2, and only parts with certified conformity or a passed test under the applicable code of good practice.","evidenceIds":["e2","e3","e4","e6"]},"conditions":[{"text":"The operator holds the construction-control report (individually built tank) or a declaration of conformity per series-built tank.","evidenceIds":["e3","e4"]},{"text":"For a prefabricated concrete cylinder with a single-walled metal tank, the certificate is at least a manufacturer's declaration issued after a prototype inspection.","evidenceIds":["e7"]},{"text":"Certified parts are parts with a certificate of conformity with the code of good practice or technical specification under the law of 20 July 1990 on accreditation of conformity-assessment bodies or another procedure approved by the Flemish Government.","evidenceIds":["e9"]}],"timing":[{"text":"Article versions from 1 January 2025.","evidenceIds":["e1","e5","e8"]}],"limitations":["Archived Codex Vlaanderen consolidation of VLAREM II (SHA-256 1acee144…); arts. 6.5.4.1/1, 6.5.4.2 and 6.5.6.1 are shown in the version 'vanaf 2025-01-01', the only version of these provisions in the archived text. Whether that version is still in force on 9 December 2026, and any later amendment, was not verified.","Chapter 6.5 (part 6, rules for installations that are not classified) applies to private storage installations whose fuel-oil tank holds less than 5,000 kg and serves to heat a building used mainly as a dwelling (art. 6.5.1.1); it is the regime most relevant to heating installers and renovation contractors. Whether an installation falls under chapter 6.5 or a classified regime was not verified for any case.","Annex 5.17.2 applies to tanks built from 1 January 2025 (annex point 6, separate proposition).","Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."]}
+```
+
+## lk-bd62db85-b202-47f2-be85-d3ba2b67c161
+
+- inputSha256: `9ea236ab19f97b0d3ae845fde3042d400ac0b5bbfbcf4661bc30139834c19ad4`
+- dependencyDigests: `{}`
+- passages: flemish-vlarem-ii-1995/p-2d5ecdb1b1193f4e9643fb90 (context), flemish-vlarem-ii-1995/p-1a4c4b4a236960aa177e98a8 (cited), flemish-vlarem-ii-1995/p-bac9655d73b7a06f5f25f927 (cited), flemish-vlarem-ii-1995/p-9f7cbb6acb8603031a222b6b (context)
+
+```json
+{"schemaVersion":"1.1.0","id":"lk-bd62db85-b202-47f2-be85-d3ba2b67c161","kind":"obligation","title":"VLAREM II art. 4.2.1.3 §§ 4-5: for classified installations, wastewater and rainwater from roofs and ground surfaces must be fully separated when a separated sewer is laid or relaid (for buildings existing before 1 February 2005 only if no pipes must be laid under or through the building), and rainwater is to be disposed of in decreasing priority by collection for reuse, infiltration on own land, buffering with delayed discharge into surface water or a rainwater drain, and discharge into the street's rainwater pipe; only if best available techniques allow none of these may rainwater go to the public sewer","jurisdiction":"BE-VLG","regulatoryIds":["REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c","REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],"evidence":[{"id":"e1","sourceId":"flemish-vlarem-ii-1995","passageId":"p-1a4c4b4a236960aa177e98a8","versionStart":"2019-10-01","quote":"§ 4. Een volledige scheiding tussen het afvalwater en het hemelwater, afkomstig van dakvlakken en grondvlakken, is verplicht op het ogenblik dat een gescheiden riolering wordt aangelegd of heraangelegd, tenzij het anders bepaald is in de omgevingsvergunning voor de exploitatie van de ingedeelde inrichting of activiteit of in het uitvoeringsplan."},{"id":"e2","sourceId":"flemish-vlarem-ii-1995","passageId":"p-1a4c4b4a236960aa177e98a8","versionStart":"2019-10-01","quote":"Voor bestaande gebouwen is de scheiding tussen het afvalwater en het hemelwater, afkomstig van dakvlakken en grondvlakken, enkel verplicht indien daarvoor geen leidingen onder of door het gebouw moeten worden aangelegd.\nOnder bestaande gebouwen wordt verstaan: de gebouwen die gebouwd zijn voor de inwerkingtreding van de gewestelijke verordening inzake hemelwaterputten, infiltratievoorzieningen, buffervoorzieningen en gescheiden lozen van afvalwater en hemelwater van 1 oktober 2004, zijnde 1 februari 2005, of de gebouwen die niet het voorwerp van die verordening uitmaken."},{"id":"e3","sourceId":"flemish-vlarem-ii-1995","passageId":"p-bac9655d73b7a06f5f25f927","versionStart":"2019-10-01","quote":"§ 5. Onverminderd andere wettelijke bepalingen, bijzondere milieuvoorwaarden in de omgevingsvergunning uit dit reglement of milieuvergunningsvoorwaarden, moet voor de afvoer van hemelwater de voorkeur gegeven worden aan de afvoerwijzen zoals hierna in afnemende graad van prioriteit vermeld :\n1° opvang voor hergebruik;\n2° infiltratie op eigen terrein;\n3° buffering met vertraagd lozen in een oppervlaktewater of een kunstmatige afvoerweg voor hemelwater;\n4° lozing in de regenwaterafvoerleiding (RWA) in de straat.\nSlechts wanneer de beste beschikbare technieken geen van de voornoemde afvoerwijzen toelaten, mag het hemelwater overeenkomstig de wettelijke bepalingen worden geloosd in de openbare riolering."}],"actor":{"text":"Operator of a classified installation or activity (relevant to contractors who build or adapt drainage for such installations or operate a classified yard).","evidenceIds":["e1","e3"]},"action":{"text":"Separate wastewater and rainwater fully when a separated sewer is (re)laid, and give rainwater disposal priority in the order reuse, infiltration, buffering with delayed discharge, street rainwater pipe; public sewer only as last resort.","evidenceIds":["e1","e3"]},"exceptions":[{"text":"The environmental permit or the implementation plan provides otherwise.","evidenceIds":["e1"]},{"text":"Existing buildings: separation only required if no pipes must be laid under or through the building; existing means built before 1 February 2005 (entry into force of the 1 October 2004 regional rainwater regulation) or not subject to that regulation.","evidenceIds":["e2"]},{"text":"The hierarchy applies without prejudice to other legal provisions and special permit conditions.","evidenceIds":["e3"]}],"timing":[{"text":"Separation becomes required at the moment a separated sewer is laid or relaid.","evidenceIds":["e1"]}],"limitations":["The regional rainwater regulation (now the 2023 rainwater decree sources in the archive) and municipal rules may impose further requirements; this proposition does not reconcile them.","Archived VLAREM II consolidation (Codex Vlaanderen open data) only; passages carry no version ID. The quoted article versions are marked as applying from the date in their heading with no recorded end in the archived table of contents, but force on 9 December 2026, later amendments (several VLAREM II provisions change from 11 December 2026) and the authentic Belgian Official Gazette text were not verified.","Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish absence of conditions. No executable rule and no legal advice."]}
+```
+
+## lk-bf16207c-ecb7-474a-a97b-111ca3df459a
+
+- inputSha256: `89d68505f3eaed3c9a962349c474797606fc592c1b43630e0d16f3f2dbd493ce`
+- dependencyDigests: `{}`
+- passages: flemish-vlarem-ii-1995/p-2adbd23d3881a754c05b052d (context), flemish-vlarem-ii-1995/p-0c16efa622a21cc35d4efaa5 (cited), flemish-vlarem-ii-1995/p-e81a5ebb6b77c37ef6410193 (context)
+
+```json
+{"schemaVersion":"1.1.0","id":"lk-bf16207c-ecb7-474a-a97b-111ca3df459a","kind":"threshold","title":"VLAREM II annex 1, rubric 50 (version from 3 November 2026 to 25 September 2027): a store of de-icing salt (strooizout) of more than 20 tonnes, other than stores of rubric 48 (sea-port transit stores), is a class 2 installation needing an environmental permit","jurisdiction":"BE-VLG","regulatoryIds":["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],"evidence":[{"id":"e1","sourceId":"flemish-vlarem-ii-1995","passageId":"p-0c16efa622a21cc35d4efaa5","versionStart":"2026-11-03","versionEnd":"2027-09-25","quote":"50. | Zout (strooizout) opslagplaatsen van strooizout, met uitzondering van de opslagplaatsen, vermeld in rubriek 48, van meer dan 20 ton | 2 | | | | A"}],"actor":{"text":"The operator of a de-icing salt store, for example a road contractor or depot holding salt for winter maintenance.","evidenceIds":["e1"]},"action":{"text":"Needs an environmental permit for a class 2 installation when the store holds more than 20 tonnes of de-icing salt.","evidenceIds":["e1"]},"exceptions":[{"text":"Stores of rubric 48 (sea-port and harbour transit stores) are excluded from rubric 50.","evidenceIds":["e1"]}],"quantities":[{"text":"More than 20 tonnes of de-icing salt: class 2.","evidenceIds":["e1"]}],"limitations":["Source: plain-text Codex Vlaanderen consolidation of VLAREM II archived with SHA-256 1acee144…dedbe744c. The classification list (annex 1, formerly VLAREM I) is embedded in this text and its rows are mechanically labelled 'Art. 5.59.1.2 §3' by the extraction; the label is wrong and the passage is annex 1 text, not art. 5.59.1.2.","Rubrics 46 to 56.2 are shown in the annex 1 version headed 'Rubriek 46 tot 56.2. (vanaf 2026-11-03 tot 2027-09-25)'. Codex lists a later version from 26 September 2027 whose text is not archived, so the thresholds may change from that date. Whether the archived version is in force on 9 December 2026 was not verified against the Belgian Official Gazette.","Only the description and the class (1, 2 or 3; class 3 is a notification, classes 1 and 2 need an environmental permit) are read from each row; the further columns (codes such as W, T, N, M, A, B, O) were not interpreted.","No lower class is listed for 20 tonnes or less; whether such stores fall under another rubric was not checked.","Sectoral conditions for de-icing salt stores (if any in part 5) were not read.","Whether a given site activity is classified, in which class, and who is the operator (contractor, specialised subcontractor or client) depends on the facts and on the permit or notification; Flie must not decide classification.","Research proposition only (PROPOSED, review null): not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."]}
+```
+
+## lk-e04c5bbd-a55b-40e6-868b-4396e89cf4ee
+
+- inputSha256: `7f8cda8b028d380843feea5cc84e39a72e99b3875869546817f39cfbacae8544`
+- dependencyDigests: `{}`
+- passages: flemish-vlarem-ii-1995/p-03e73f6c3f5f174fa8148992 (context), flemish-vlarem-ii-1995/p-0f774482b41e248fe316019b (cited), flemish-vlarem-ii-1995/p-28bbdbf39532d9e4451d2714 (cited), flemish-vlarem-ii-1995/p-c2725fe15e6d8116eaf96dcb (context)
+
+```json
+{"schemaVersion":"1.1.0","id":"lk-e04c5bbd-a55b-40e6-868b-4396e89cf4ee","kind":"obligation","title":"VLAREM II arts. 6.5.1.1 and 6.5.1.3 (private heating-oil storage installations under 5,000 kg for dwellings, versions from 1 January 2025): the installation and its parts are built, transported, placed and connected under annex 5.17.2 and the applicable codes of good practice; the tank has an overfill system under annex 5.17.7 (an audible warning at 95% audible for the supplier, or automatic shut-off at no more than 98%; an alarm whistle on a tank placed before 1 January 2025 suffices until 31 December 2035), a vent ending where nuisance to neighbours is as limited as possible with measures against water entering, and a level-measuring facility","jurisdiction":"BE-VLG","regulatoryIds":["REG-21d350fa-36ce-433c-9ee8-9e67afa27362","REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"],"evidence":[{"id":"e1","sourceId":"flemish-vlarem-ii-1995","passageId":"p-0f774482b41e248fe316019b","versionStart":"2025-01-01","quote":"ART. 6.5.1.1. (vanaf 2025-01-01)"},{"id":"e2","sourceId":"flemish-vlarem-ii-1995","passageId":"p-0f774482b41e248fe316019b","versionStart":"2025-01-01","quote":"De bepalingen van dit hoofdstuk zijn van toepassing op particuliere opslaginstallaties waarvan de stookolietank een inhoud heeft van minder dan 5.000 kg. Met opslaginstallatie wordt bedoeld het geheel van vaste houder(s), het systeem tegen overvulling, leidingen, in voorkomend geval inkuiping en lekdetectiesysteem en alle toebehoren tot aan de verbrandingsinstallatie en dienstig voor de verwarming van een onroerend goed dat hoofdzakelijk als woongelegenheid wordt gebruikt."},{"id":"e3","sourceId":"flemish-vlarem-ii-1995","passageId":"p-0f774482b41e248fe316019b","versionStart":"2025-01-01","quote":"De opslaginstallaties en hun onderdelen dienen gebouwd, getransporteerd, geplaatst en aangesloten volgens bijlage 5.17.2 en de toepasselijke codes van goede praktijk."},{"id":"e4","sourceId":"flemish-vlarem-ii-1995","passageId":"p-28bbdbf39532d9e4451d2714","versionStart":"2025-01-01","quote":"ART. 6.5.1.3. (vanaf 2025-01-01)"},{"id":"e5","sourceId":"flemish-vlarem-ii-1995","passageId":"p-28bbdbf39532d9e4451d2714","versionStart":"2025-01-01","quote":"De houder is uitgerust met:\n1° een van de volgende systemen conform bijlage 5.17.7:\na) een overvulwaarschuwingssysteem met een akoestisch signaal dat verwittigt zodra de te vullen houder voor 95% is gevuld, en dat hoorbaar is voor de leverancier. Het voormelde systeem kan mechanisch of elektronisch zijn. Een houder die geplaatst is voor 1 januari 2025, met alleen een alarmfluit als waarschuwingssysteem is maar afdoende tot en met 31 december 2035;\nb) een overvulbeveiligingssysteem waarbij de vloeistoftoevoer automatisch wordt afgesloten zodra de te vullen houder voor maximaal 98% is gevuld. Het voormelde systeem kan mechanisch of elektronisch zijn;"},{"id":"e6","sourceId":"flemish-vlarem-ii-1995","passageId":"p-28bbdbf39532d9e4451d2714","versionStart":"2025-01-01","quote":"2° een ontluchtingssysteem dat uitmondt op een plaats waar de mogelijke hinder voor de buurt zo beperkt mogelijk is. Alle nodige maatregelen worden getroffen om waterinfiltratie via het ontluchtingssysteem te voorkomen;"},{"id":"e7","sourceId":"flemish-vlarem-ii-1995","passageId":"p-28bbdbf39532d9e4451d2714","versionStart":"2025-01-01","quote":"3° een mogelijkheid tot peilmeting."}],"actor":{"text":"Owner or user of a private storage installation with a fuel-oil tank of less than 5,000 kg heating a building used mainly as a dwelling, and the installer placing it.","evidenceIds":["e2","e3"]},"action":{"text":"Builds, transports, places and connects the installation under annex 5.17.2 and the applicable codes of good practice and equips the tank with an overfill system, a vent and a level-measuring facility.","evidenceIds":["e3","e5","e6","e7"]},"conditions":[{"text":"Overfill system under annex 5.17.7: an audible warning when the tank is 95% full that the supplier can hear, or automatic shut-off at no more than 98% (mechanical or electronic).","evidenceIds":["e5"]},{"text":"The vent ends where possible nuisance to the neighbourhood is as limited as possible, with all necessary measures against water infiltration through it.","evidenceIds":["e6"]}],"exceptions":[{"text":"A tank placed before 1 January 2025 with only an alarm whistle as warning system complies until 31 December 2035.","evidenceIds":["e5"]}],"timing":[{"text":"Alarm-whistle transition until 31 December 2035; article versions from 1 January 2025.","evidenceIds":["e5","e1","e4"]}],"quantities":[{"text":"Less than 5,000 kg fuel-oil tank; 95% warning; at most 98% shut-off.","evidenceIds":["e2","e5"]}],"limitations":["Archived Codex Vlaanderen consolidation of VLAREM II (SHA-256 1acee144…); arts. 6.5.1.1 and 6.5.1.3 are shown in the version 'vanaf 2025-01-01', the only version of these provisions in the archived text. Whether that version is still in force on 9 December 2026, and any later amendment, was not verified.","Chapter 6.5 (part 6, rules for installations that are not classified) applies to private storage installations whose fuel-oil tank holds less than 5,000 kg and serves to heat a building used mainly as a dwelling (art. 6.5.1.1); it is the regime most relevant to heating installers and renovation contractors. Whether an installation falls under chapter 6.5 or a classified regime was not verified for any case.","lk-910f502f-5d67-4930-a03c-85dcdc6a481b already cites art. 6.5.1.1 for the permitted above-ground tank types (art. 6.5.2.1). Annex 5.17.7 repeats the private-tank alarm-whistle transition to 31 December 2035 (separate proposition).","For a heating installer, these are installation checklist items; Flie could offer them as a configurable office checklist, not as a compliance statement.","Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."]}
+```
+
+## lk-e0d29f2e-73d6-46f7-a981-6d4c35100d1a
+
+- inputSha256: `973aed594883754630514075ed56faa6437bdbca514de1b085a52b32898263f3`
+- dependencyDigests: `{}`
+- passages: flemish-vlarem-ii-1995/p-057439a9494883b3b4b750ab (context), flemish-vlarem-ii-1995/p-aebfeaa35e2e35ad48ad398b (cited), flemish-vlarem-ii-1995/p-bb132bcccdcf5aa0f9698a4a (context), flemish-vlarem-ii-1995/p-e1c7d90d00c103fc8f7291b2 (context), flemish-vlarem-ii-1995/p-0b005421b0bf524ab8e5bcd0 (cited), flemish-vlarem-ii-1995/p-61bf4941f949521bf1d92da1 (context), flemish-vlarem-ii-1995/p-2bebc1da23844a1b6dccd45b (context), flemish-vlarem-ii-1995/p-37eed3bb264da00dfff1e590 (cited), flemish-vlarem-ii-1995/p-f983229eba08444a4a6e629f (cited), flemish-vlarem-ii-1995/p-1309ce0598ea5f664496fa23 (context)
+
+```json
+{"schemaVersion":"1.1.0","id":"lk-e0d29f2e-73d6-46f7-a981-6d4c35100d1a","kind":"prohibition","title":"VLAREM II art. 5.17.3.3.9 §§ 1, 4 and 5 (stores of dangerous gases in fixed tanks): precise written instructions are given to the person filling and that person keeps constant attentive supervision; filling hoses are used only in the open air unless the permit says otherwise (for class 3 stores an approved expert may allow part of the hose indoors, stated in the examination report); filling a fixed tank with visible defects that may affect safety, or without a report of an approved body or expert showing that the store meets the rules and conditions, is prohibited","jurisdiction":"BE-VLG","regulatoryIds":["REG-21d350fa-36ce-433c-9ee8-9e67afa27362","REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46"],"evidence":[{"id":"e1","sourceId":"flemish-vlarem-ii-1995","passageId":"p-aebfeaa35e2e35ad48ad398b","versionStart":"2014-10-04","quote":"is deze subafdeling van toepassing op de opslagplaatsen voor gevaarlijke gassen, vermeld in rubriek 17.1.2.2 van de indelingslijst, in vaste houders."},{"id":"e2","sourceId":"flemish-vlarem-ii-1995","passageId":"p-0b005421b0bf524ab8e5bcd0","versionStart":"2017-02-23","quote":"§1. Nauwkeurige en schriftelijke onderrichtingen worden aan de aangestelde gegeven voor de verschillende te verrichten handelingen. Een aangestelde moet voortdurend aandachtig toezicht houden op de behandelingen die aan de gang zijn."},{"id":"e3","sourceId":"flemish-vlarem-ii-1995","passageId":"p-37eed3bb264da00dfff1e590","versionStart":"2017-02-23","quote":"Tenzij anders vermeld in de omgevingsvergunning voor de exploitatie van de ingedeelde inrichting of activiteit, mogen de slangen die voor het vullen aangewend worden slechts in open lucht gebruikt worden."},{"id":"e4","sourceId":"flemish-vlarem-ii-1995","passageId":"p-37eed3bb264da00dfff1e590","versionStart":"2017-02-23","quote":"Voor de opslagplaatsen, ingedeeld in klasse 3, kan de erkende milieudeskundige toestemming verlenen om een gedeelte van de slang niet in open lucht te gebruiken. Deze toestemming dient uitdrukkelijk vermeld in het verslag van onderzoek van de opslagplaats."},{"id":"e5","sourceId":"flemish-vlarem-ii-1995","passageId":"p-f983229eba08444a4a6e629f","versionStart":"2017-02-23","quote":"§5. Het is verboden een vaste houder te vullen die zichtbare gebreken vertoont die de veiligheid kunnen schaden of die niet het voorwerp uitmaakt van een verslag opgesteld door een erkend organisme of een milieudeskundige in de discipline houders voor gassen of gevaarlijke stoffen, verslag waaruit blijkt dat de opslagplaats voldoet aan de reglementaire voorschriften en aan de opgelegde voorwaarden."}],"actor":{"text":"Operator of a store of dangerous gases in fixed tanks (rubric 17.1.2.2), and the person ('aangestelde') who fills it.","evidenceIds":["e1","e2"]},"action":{"text":"Give precise written instructions and keep constant supervision during filling; use filling hoses only in the open air; do not fill a fixed tank that shows safety-relevant visible defects or that has no report showing compliance.","evidenceIds":["e2","e3","e5"]},"conditions":[{"text":"The hose rule applies unless the environmental permit provides otherwise.","evidenceIds":["e3"]}],"exceptions":[{"text":"For class 3 stores an approved environmental expert may allow part of the hose not to be in the open air, if stated expressly in the examination report.","evidenceIds":["e4"]}],"limitations":["Read from the Codex Vlaanderen plain-text copy of VLAREM II (SHA-256 1acee144…), whose table of contents lists art. 5.17.3.3.9 with the version '23/02/2017 - ...' (no end date recorded in the copy); the effective period on 9 December 2026, later amendments and the authentic Belgian Official Gazette text were not verified.","The scope article 5.17.3.3.1 is listed with the version '04/10/2014 - ...'. Its § 2 excludes stores existing on 1 May 1999 except as provided in art. 5.17.3.3.17, which makes art. 5.17.3.3.9 apply to them as well; §§ 2-3 of art. 5.17.3.3.9 (filling percentages and vapour pressure) were read but are not claimed here. The federal royal decree of 21 October 1968 on LPG stores, preserved by art. 5.17.3.3.1, is saved (source propane-butane-stores-royal-decree-1968) but was not compared for this proposition.","The similar rule for portable cylinders with an expired inspection date is an earlier proposition on another article and is not repeated.","Research proposition reviewed by Fable against the saved texts, not validated, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."]}
+```
+
+## lk-e6206e3f-adda-464a-9e9d-2ab0fa1ded1c
+
+- inputSha256: `407b38b23f9a265e0538975e01d90a3499ee71fc53f81e90fcabca90c1203776`
+- dependencyDigests: `{}`
+- passages: flemish-vlarem-ii-1995/p-4c038979db98f02370a19dbc (context), flemish-vlarem-ii-1995/p-8cc892f45fc83f89f3ac4353 (cited), flemish-vlarem-ii-1995/p-130414d4b37045b82d239545 (cited), flemish-vlarem-ii-1995/p-964d7cdaa6087cbe5e19ac4c (context), flemish-vlarem-ii-1995/p-236d1a6e0ea211886920556c (cited), flemish-vlarem-ii-1995/p-8c947bf759a4d40ece351b1a (context), flemish-vlarem-ii-1995/p-03e73f6c3f5f174fa8148992 (context), flemish-vlarem-ii-1995/p-0f774482b41e248fe316019b (cited), flemish-vlarem-ii-1995/p-28bbdbf39532d9e4451d2714 (context)
+
+```json
+{"schemaVersion":"1.1.0","id":"lk-e6206e3f-adda-464a-9e9d-2ab0fa1ded1c","kind":"obligation","title":"VLAREM II art. 6.5.3.1 §§ 1 and 3 (private heating-oil storage, tanks buried directly in the ground, version from 1 January 2025): without prejudice to the rules for water-catchment areas and protection zones, fuel may be stored in directly buried tanks only in double-walled metal tanks, reinforced thermosetting plastic tanks, stainless steel tanks, prefabricated concrete cylinders with a single-walled metal tank, or systems accepted by a recognised environmental expert for gas or dangerous-substance tanks as offering the same guarantees (signed certificate kept for the supervisor); the top of the tank lies at least 0.50 m below ground level, and loads above it are avoided or, if present, carried by a sufficiently strong cover that does not transfer them to the tank","jurisdiction":"BE-VLG","regulatoryIds":["REG-21d350fa-36ce-433c-9ee8-9e67afa27362","REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"],"evidence":[{"id":"e1","sourceId":"flemish-vlarem-ii-1995","passageId":"p-8cc892f45fc83f89f3ac4353","versionStart":"2025-01-01","quote":"ART. 6.5.3.1. (vanaf 2025-01-01)"},{"id":"e2","sourceId":"flemish-vlarem-ii-1995","passageId":"p-130414d4b37045b82d239545","versionStart":"2025-01-01","quote":"§ 1. Met behoud van toepassing van de bepalingen van het besluit van de Vlaamse Regering van 27 maart 1985 houdende reglementering van de handelingen binnen de waterwingebieden en de beschermingszones is de opslag van brandstoffen in rechtstreeks in de grond ingegraven houders toegelaten in :\n1° dubbelwandige houders uit metaal;\n2° houders uit gewapend thermohardende kunststoffen;\n3° houders uit roestvrij staal;\n4° prefabconstructies bestaande uit een prefab betonnen cilindrische houder waarin een enkelwandige metalen houder is geplaatst;"},{"id":"e3","sourceId":"flemish-vlarem-ii-1995","passageId":"p-130414d4b37045b82d239545","versionStart":"2025-01-01","quote":"5° opslagsystemen die naar voorkoming van bodem- en/of grondwaterverontreiniging toe dezelfde waarborgen bieden als voormelde houders; deze opslagsystemen moeten worden aanvaard door een milieudeskundige erkend in de discipline houders voor gassen of gevaarlijke stoffen; een attest van deze aanvaarding wordt opgesteld en ondertekend door de voormelde milieudeskundige; dit attest wordt ter inzage gehouden van de toezichthouder."},{"id":"e4","sourceId":"flemish-vlarem-ii-1995","passageId":"p-236d1a6e0ea211886920556c","versionStart":"2025-01-01","quote":"§ 3. Het hoogste punt van de houder moet minstens 0,50 m onder het maaiveld liggen. Het plaatsen van roerende of onroerende lasten boven de houder moet vermeden worden."},{"id":"e5","sourceId":"flemish-vlarem-ii-1995","passageId":"p-236d1a6e0ea211886920556c","versionStart":"2025-01-01","quote":"Indien dit toch gebeurt moeten alle maatregelen genomen zijn om beschadigingen aan de houder te voorkomen o.a. door een voldoende draagkrachtige afdekking die de lasten (met uitzondering van het eventuele opvullings- en afdekkingsmateriaal) niet overdraagt op de houder."},{"id":"e6","sourceId":"flemish-vlarem-ii-1995","passageId":"p-0f774482b41e248fe316019b","versionStart":"2025-01-01","quote":"De bepalingen van dit hoofdstuk zijn van toepassing op particuliere opslaginstallaties waarvan de stookolietank een inhoud heeft van minder dan 5.000 kg. Met opslaginstallatie wordt bedoeld het geheel van vaste houder(s), het systeem tegen overvulling, leidingen, in voorkomend geval inkuiping en lekdetectiesysteem en alle toebehoren tot aan de verbrandingsinstallatie en dienstig voor de verwarming van een onroerend goed dat hoofdzakelijk als woongelegenheid wordt gebruikt."}],"actor":{"text":"Owner or user of a private heating-oil storage installation with a tank buried directly in the ground, and the installer or groundworks contractor placing it.","evidenceIds":["e2","e6"]},"action":{"text":"Uses only a permitted tank type for direct burial and places the top of the tank at least 0.50 m below ground level, avoiding loads above it.","evidenceIds":["e2","e4"]},"conditions":[{"text":"Permitted types: double-walled metal tanks; reinforced thermosetting plastic tanks; stainless steel tanks; prefabricated concrete cylindrical tanks containing a single-walled metal tank.","evidenceIds":["e2"]},{"text":"Other storage systems only if a recognised environmental expert for gas or dangerous-substance tanks accepts that they give the same guarantees against soil and groundwater pollution; the expert's signed certificate is kept available for the supervisor.","evidenceIds":["e3"]},{"text":"If movable or immovable loads are nevertheless placed above the tank, a sufficiently load-bearing cover must keep the loads (apart from backfill and cover material) off the tank.","evidenceIds":["e5"]}],"exceptions":[{"text":"Without prejudice to the decree of 27 March 1985 on activities in water-catchment areas and protection zones.","evidenceIds":["e2"]}],"timing":[{"text":"Article version from 1 January 2025.","evidenceIds":["e1"]}],"quantities":[{"text":"Top of the tank at least 0.50 m below ground level.","evidenceIds":["e4"]}],"limitations":["Archived Codex Vlaanderen consolidation of VLAREM II (SHA-256 1acee144…); art. 6.5.3.1 is shown in the version 'vanaf 2025-01-01', the only version of these provisions in the archived text. Whether that version is still in force on 9 December 2026, and any later amendment, was not verified.","Chapter 6.5 (part 6, rules for installations that are not classified) applies to private storage installations whose fuel-oil tank holds less than 5,000 kg and serves to heat a building used mainly as a dwelling (art. 6.5.1.1); it is the regime most relevant to heating installers and renovation contractors. Whether an installation falls under chapter 6.5 or a classified regime was not verified for any case.","Whether a site lies in a water-catchment area (waterwingebied) or protection zone is decided under the decree of 27 March 1985 and its delimitations, which were not consulted; Flie must not infer it.","Art. 6.5.3.1 § 2 lies outside this batch and is not quoted; it allows, for tanks placed in a pit, the storage types of § 1 and also single-walled metal tanks. § 3 is not worded as limited to directly buried tanks, so the 0.50 m depth and load rule may also cover tanks in a pit; that was not settled here. Single-walled metal tanks buried directly are not in the list; existing tanks first filled before 1 August 1995 are exempt from construction rules (art. 6.5.7.1, separate proposition).","Directly relevant to groundworks, driveways and paving over buried heating-oil tanks in renovation projects.","Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."]}
+```
+
+## lk-e6905fb2-d89c-4a1a-b4aa-d77281c0dc05
+
+- inputSha256: `d79cdcffeee152dbca73564b183ee9eb05028ab8a20ec07561a42a24cd378957`
+- dependencyDigests: `{}`
+- passages: flemish-vlarem-ii-1995/p-e1ca23c8a38977fa17a37636 (context), flemish-vlarem-ii-1995/p-992db88cff6442d32d8578d1 (cited), flemish-vlarem-ii-1995/p-48a0550df67653b66af3af60 (context), flemish-vlarem-ii-1995/p-04dafe22e5658c84e9462a04 (context), flemish-vlarem-ii-1995/p-0f950b68798d1248e52b8b98 (cited), flemish-vlarem-ii-1995/p-ff4ebce8410efaade897122f (context)
+
+```json
+{"schemaVersion":"1.1.0","id":"lk-e6905fb2-d89c-4a1a-b4aa-d77281c0dc05","kind":"exception","title":"VLAREM II arts. 5.2.2.4.1 and 5.2.2.4.2 § 3: at an installation for storing and treating non-hazardous solid waste, solid waste may be processed if the environmental permit expressly says so, and, by way of derogation from the liquid-tight concrete floor otherwise required for treatment and storage, inert waste and non-tar asphalt are stored and treated on a hardened ground that need not be liquid-tight","jurisdiction":"BE-VLG","regulatoryIds":["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],"evidence":[{"id":"e1","sourceId":"flemish-vlarem-ii-1995","passageId":"p-992db88cff6442d32d8578d1","versionStart":"2019-10-01","quote":"In de inrichting voor de opslag en behandeling van ongevaarlijke afvalstoffen kunnen vaste afvalstoffen worden verwerkt, als dat uitdrukkelijk vermeld is in de omgevingsvergunning voor de exploitatie van de ingedeelde inrichting of activiteit."},{"id":"e2","sourceId":"flemish-vlarem-ii-1995","passageId":"p-0f950b68798d1248e52b8b98","versionStart":"2019-10-01","quote":"§ 3. In afwijking van § 1 en § 2 gebeurt het opslaan en behandelen van inerte afvalstoffen en niet-teerhoudend asfalt op een verharde niet-vloeistofdichte bodem, zonder dat die moet uitgerust zijn met een vloeistofdichte verharding."}],"actor":{"text":"Operator of an installation for the storage and treatment of non-hazardous solid waste (subsection 5.2.2.4).","evidenceIds":["e1","e2"]},"action":{"text":"Store and treat inert waste and non-tar asphalt on a hardened ground; a liquid-tight paving is not required for these materials.","evidenceIds":["e2"]},"conditions":[{"text":"Solid waste may only be processed in the installation if the environmental permit expressly mentions it.","evidenceIds":["e1"]},{"text":"The materials are inert waste or asphalt that does not contain tar.","evidenceIds":["e2"]}],"exceptions":[{"text":"Derogation from § 1 and § 2 of art. 5.2.2.4.2, which otherwise require a liquid-tight concrete or equivalent floor with drainage for treatment and storage.","evidenceIds":["e2"]}],"limitations":["Archived Codex Vlaanderen plain-text VLAREM II (Flemish government decree of 1 June 1995), article version marked '(vanaf 2019-10-01)' with an open end in the archive's table of contents; whether this wording is still in force on 9 December 2026, later amendments and the authentic Belgian Official Gazette text were not verified.","§§ 1, 2 and 5 of art. 5.2.2.4.2 (liquid-tight floor, orderly storage, avoiding long storage and large quantities) were read as context only; they are in another passage.","Tar-containing asphalt and non-inert construction waste are not covered by the derogation; how 'inert' and 'teerhoudend' are determined (definitions, VLAREMA, tar tests) was not checked.","Subsection 5.2.2.4bis (temporary treatment on one construction or demolition site or road work) has its own rules, which were not read.","Research proposition reviewed by Fable against the saved texts, not validated, not legal advice and not an executable rule; empty arrays do not establish the absence of conditions, exceptions or deadlines."]}
+```
+
+## lk-ea14b4b9-0162-4c74-a709-bd91fa48dd35
+
+- inputSha256: `c180a24f04deeeaa9e14237a57340d77f9bc8d0d87865cf5f5ca8315ab66fc32`
+- dependencyDigests: `{}`
+- passages: flemish-vlarem-ii-1995/p-3340c756cf5afaa201905541 (context), flemish-vlarem-ii-1995/p-a4ed681011992ca30c57a707 (cited), flemish-vlarem-ii-1995/p-7d314b9acf0840189715b82b (context), flemish-vlarem-ii-1995/p-1acc7ee22447b3f8741188ea (cited), flemish-vlarem-ii-1995/p-217d48b76433010c864bc9e1 (context)
+
+```json
+{"schemaVersion":"1.1.0","id":"lk-ea14b4b9-0162-4c74-a709-bd91fa48dd35","kind":"exception","title":"VLAREM II art. 5.29.0.6 (version from 4 November 2026, metal-working installations of rubric 29): the article 4.4.2.2 rule that vapours, mists and waste gases are captured where they arise does not apply to work on voluminous metal structures that must necessarily be done in the open air, such as ship hulls, engineering structures (kunstwerken) and masts; the environmental permit may impose specific measures instead","jurisdiction":"BE-VLG","regulatoryIds":["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],"evidence":[{"id":"e1","sourceId":"flemish-vlarem-ii-1995","passageId":"p-a4ed681011992ca30c57a707","versionStart":"2026-11-04","quote":"ART. 5.29.0.6. (vanaf 2026-11-04)"},{"id":"e2","sourceId":"flemish-vlarem-ii-1995","passageId":"p-1acc7ee22447b3f8741188ea","versionStart":"2026-11-04","quote":"Artikel 4.4.2.2 is niet van toepassing bij handelingen aan volumineuze metalen constructies, die noodzakelijkerwijs worden uitgevoerd in open lucht, zoals scheepsrompen, boven- en onderbouw van schepen, kunstwerken, masten, en dergelijke. Daarvoor kunnen in de omgevingsvergunning voor de exploitatie van de ingedeelde inrichting of activiteit evenwel specifieke maatregelen worden opgelegd."}],"actor":{"text":"Operator of a classified metal-working installation carrying out work on voluminous metal structures in the open air.","evidenceIds":["e1","e2"]},"action":{"text":"Is not bound by article 4.4.2.2 for that work; the environmental permit for the classified installation may instead impose specific measures.","evidenceIds":["e2"]},"conditions":[{"text":"The work concerns voluminous metal structures that necessarily have to be treated in the open air (examples given: ship hulls, superstructure and substructure of ships, engineering structures, masts and the like).","evidenceIds":["e2"]}],"timing":[{"text":"The archived heading shows the article version applicable from 4 November 2026.","evidenceIds":["e1"]}],"limitations":["Archived Codex Vlaanderen consolidation of VLAREM II (SHA-256 1acee144…); art. 5.29.0.6 is shown in its version 'vanaf 2026-11-04'. Whether that version is still in force on 9 December 2026, and any later amendment, was not verified.","The extracted text is out of document order: the sentence sits under the heading of art. 5.29.0.6 but its passage is mechanically labelled art. 4.4.2.2 and is followed in the same block by dioxin limits for rubrics 20.2 and 29.4. Which paragraph of art. 5.29.0.6 contains the sentence, and that it disapplies art. 4.4.2.2 (capture of emissions at source and discharge via a chimney, see p-e85c0067bd23f992b20a1f36), must be checked in the authentic text.","Only relevant where the company itself operates a classified installation under rubric 29 of the VLAREM I classification list; work on a client's bridge or mast by a contractor is not shown here to be a classified activity of the contractor.","Research proposition reviewed by Fable against the saved texts, not validated, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."]}
+```
+
+## Passages
+
+Each passage once. Evidence source hashes and empty fields are left out of the records above; `legal-review.py check` verifies the hashes.
+
+### flemish-vlarem-ii-1995 p-375bf48a47d8423da93e5437 (context by lk-bb2e65f0-9266-49b8-8a8f-f41cb782ff2d)
+
+```text
+ART 5.32.8.2.1.2. (vanaf 2019-10-01)
+Het bad
+```
+
+### flemish-vlarem-ii-1995 p-1ca963a84c7bc9fb9dbc9d02 (cited by lk-bb2e65f0-9266-49b8-8a8f-f41cb782ff2d)
+
+```text
+§ 1. De wanden zijn vanaf 1,35 meter diep voorzien van een grijprand of touw. Bij overdekte zwembaden en therapiebaden waarvoor de eerste vergunning is verleend vóór 1 oktober 2019, geldt dit artikel vanaf 1 oktober 2022.
+```
+
+### flemish-vlarem-ii-1995 p-3bb42b0e213471dd661c5486 (context by lk-bb2e65f0-9266-49b8-8a8f-f41cb782ff2d)
+
+```text
+§ 2. De bodem van het bad is in zijn ondiepe gedeelte ten minste tot op een diepte van 1,35 meter slipwerend.
+```
+
+### flemish-vlarem-ii-1995 p-7c7852cc8c59ebee2e49227c (cited by lk-bb2e65f0-9266-49b8-8a8f-f41cb782ff2d)
+
+```text
+§ 3. De diepte van het bad voldoet aan de volgende voorwaarden:
+1° de diepte van het water wordt op regelmatige afstanden aangeduid. Elke plotse verandering van diepte wordt op een opvallende wijze zichtbaar gemaakt. Bij therapiebaden waarvoor de eerste vergunning is verleend vóór 1 oktober 2019, geldt deze bepaling vanaf 1 oktober 2022;
+2° de diepte in het therapiebad is maximaal 1,5 meter.
+```
+
+### flemish-vlarem-ii-1995 p-a0ab3a78ce993e442259a040 (cited by lk-bb2e65f0-9266-49b8-8a8f-f41cb782ff2d)
+
+```text
+§ 4. De aan- en afvoer van het water zijn zodanig uitgevoerd dat in het bad geen dode hoeken met stagnerend water aanwezig zijn.
+Het badwater wordt voor ten minste 30% gerecycleerd via de bovenafvoer.
+Het diepste punt van de badbodem is voorzien van een afvoer om het bad volledig te ledigen. In baden van inrichtingen die voor 1 juli 2014 vergund of geakteerd zijn, mag het restwater ook verwijderd worden met een pomp of een alternatief systeem.
+```
+
+### flemish-vlarem-ii-1995 p-7abf0e23b10167dd5dc7bc9d (context by lk-bb2e65f0-9266-49b8-8a8f-f41cb782ff2d)
+
+```text
+ART 5.32.8.2.1.3. (vanaf 2019-10-01)
+Kaden en vloeren
+```
+
+### flemish-vlarem-ii-1995 p-b1247c6feb969ab80e2f4e4b (context by lk-bb2e65f0-9266-49b8-8a8f-f41cb782ff2d)
+
+```text
+§3. Tenzij het anders vermeld is in de omgevingsvergunning voor de exploitatie van de ingedeelde inrichting of activiteit, zijn de geluidsnormen, vermeld in hoofdstuk 4.5, van toepassing op de inrichtingen, vermeld in paragraaf 1.
+De exploitant treft de nodige maatregelen om de geluidsproductie aan de bron en de geluidsoverdracht naar de omgeving te beperken en vermeldt die in een register of, in voorkomend geval, in een project-MER. Ook de controle en de wijze van de controle op de maatregelen worden in het register, in voorkomend geval in het project-MER, vermeld. Naargelang van de omstandigheden en de technologisch verantwoorde mogelijkheden volgens de huidige stand van de techniek wordt daarbij gebruikgemaakt van de oordeelkundige schikking van de geluidsbronnen, geluidsarme installaties, geluidsisolatie of -absorptie of -afscherming.
+In afwijking van het eerste lid, zijn de geluidsnormen, vermeld in hoofdstuk 4.5, niet van toepassing op de inrichtingen bedoeld in punt 1° van subrubriek 32.9 van de indelingslijst.
+```
+
+### flemish-vlarem-ii-1995 p-324cd789d45b6f698ef64d1a (cited by lk-bb2e65f0-9266-49b8-8a8f-f41cb782ff2d)
+
+```text
+ART. 5.32.8.1.1. (vanaf 2024-03-09)
+Deze afdeling is van toepassing op de inrichtingen, vermeld in rubriek 32.8 van de indelingslijst, met uitzondering van de inrichtingen die verbonden zijn aan hotels of appartementsgebouwen die niet voor het publiek worden opengesteld. De voormelde inrichtingen die verbonden zijn aan hotels of appartementsgebouwen die niet voor het publiek worden opengesteld, moeten wel voldoen aan de bepalingen van deze afdeling die betrekking hebben op het waterbehandelingssysteem alsook op de kwaliteitsvereisten van het water en de opslag van chemicaliën.
+Specifiek voor open zwemgelegenheden en zones voor waterrecreatie zijn, wat deze subafdeling betreft, alleen artikel 5.32.8.1.1 en artikel 5.32.8.1.10, §1 en §4, van toepassing.
+Specifiek voor vrije zwemzones is, wat deze subafdeling betreft, alleen dit artikel van toepassing.
+```
+
+### flemish-vlarem-ii-1995 p-a524a4fb5ada49b4727ecf03 (context by lk-bb2e65f0-9266-49b8-8a8f-f41cb782ff2d)
+
+```text
+ART 5.32.8.4.1.5. (vanaf 2024-03-09)
+Als er stortbaden aanwezig zijn, zijn die voorzien van water met aangepaste temperatuur, dat afkomstig is van een warmwaterinstallatie met water van ten minste 60°C. Het mengventiel is in de onmiddellijke nabijheid van het stortbad geplaatst.
+```
+
+### flemish-vlarem-ii-1995 p-e3c10cc98e4a645217a341a4 (context by lk-bb590064-21a2-48c1-a13f-4500e422c68e)
+
+```text
+De plaats van de peilputten alsook de kenmerken ervan (diepte, aard van de bodem enzovoort) worden vermeld op een plan dat ter beschikking blijft in de inrichting. Het lekdetectietoestel met kwantitatieve registratie moet in principe het verschil tussen het toevallige morsen van het opgeslagen product (afnemende concentratie na een piek) en een lek in de houder (stijgende concentratie) kunnen aanduiden. Om de herkomst van een lek zo goed mogelijk te kunnen lokaliseren, moeten de peilputten oordeelkundig rond elke houder worden aangebracht.
+5.2. Lekdetectie in het grondwater
+Als de grondwaterstand ongeveer gelijk is aan of hoger is dan de bodem van de uitgraving, zullen eventuele lekken van het opgeslagen product opgespoord kunnen worden aan de oppervlakte van de grondwatertafel.
+Het grondwaterlekdetectiesysteem bestaat uit een peilbuis en een lekdetectiesysteem. De diameter van de peilbuis varieert van 50 tot 100 millimeter en de diepte in de laagste grondwatertafel bedraagt enkele tientallen centimeters.
+Het zeefgedeelte van de peilbuis reikt van de bodem tot enkele tientallen centimeters boven de grondwatertafel.
+Eventuele lekken van het product dat in de houder aanwezig is, zullen zich op de grondwatertafel verzamelen en afdrijven naar de peilbuis. Een lek dat in de peilbuis aanwezig is, kan automatisch of manueel worden gedetecteerd. Alleen een automatische detectie voldoet.
+Het ontwerp, de constructie en het plaatsen van een grondwaterlekdetectiesysteem kan herleid worden tot de volgende zes stappen:
+1° het bodemonderzoek van de opslagplaats;
+2° de keuze van het monitorsysteem;
+3° het ontwerp van het monitornetwerk;
+4° de bouw en het plaatsen van de peilbuis;
+5° de werking en het onderhoud van het monitorsysteem;
+6° de interpretatie van de monitorgegevens.
+Bij het verloop van die stappen moet rekening worden gehouden met de volgende opmerkingen:
+1° het grondwaterlekdetectiesysteem is aangewezen als de grondwatertafel minstens de uitgraving evenaart. De peilbuis wordt geplaatst in de aanvulzone van de uitgraving. Het systeem is minder geschikt bij een te diepe grondwatertafel wegens het risico op een te grote lekverspreiding en een te lange detectietijd. Een te hoge stand van de grondwatertafel kan anderzijds het indringen in de peilbuis verhinderen. Het indringen van verontreinigingen in de peilbuis kan verhinderd worden door het afsluiten met een schroefdeksel. De hydraulische geleidbaarheid van het opvulmateriaal tussen de houder en de peilbuis moet groter zijn dan 0,01 centimeter/seconde (EPA) zodat een eventueel lek zo snel mogelijk de peilbuis bereikt. Peilbuizen worden bij voorkeur aangebracht in de richting van de grondwaterstroming. Als de stromingsrichting niet bekend is, worden peilbuizen aangebracht aan de vier zijden van de opslaghouder;
+2° keuze van de sensor: de sensor wordt aangepast aan het opgeslagen product. De volgende principes (EPA) kunnen toegepast worden in het meetsysteem:
+a) meetsystemen die steunen op het verschil in dichtheid tussen het grondwater en de lekvloeistof;
+b) meetsystemen met een element waarvan de eigenschappen (bijvoorbeeld weerstand) veranderen door het lek;
+c) systemen die het verschil meten in thermische geleidbaarheid;
+3° omvang van het netwerk: het aantal peilputten wordt bepaald op basis van de hydrogeologische gegevens van de opslagplaats en van het aantal houders. Er moet rekening worden gehouden met vreemde bronnen en met bestaande ingegraven leidingen die een gemakkelijke weg kunnen vormen voor lekken;
+```
+
+### flemish-vlarem-ii-1995 p-54ff44ac08f26944db24fb6e (cited by lk-bb590064-21a2-48c1-a13f-4500e422c68e)
+
+```text
+4° constructie en plaatsing: de meest geschikte materialen voor een peilbuis zijn roestvast staal of PVC (EPA). De binnendiameter varieert tussen 50 en 100 millimeter.
+De afmetingen van de filteropeningen moeten gekozen worden op basis van het opvulmateriaal (0,2 - 3,0 millimeter). De lengte van de filter wordt bepaald op basis van de hoogste en de laagste stand van de grondwatertafel. De filterbuis wordt omringd door aangepast proper poreus materiaal;
+5° boven de filter wordt een dichte ringvormige stop aangebracht tussen de wand van de boorholte en de peilbuis. Voor die stop komen bentoniet of cement in aanmerking. De ruimte boven de ringvormige stop wordt verder tot aan de grondoppervlakte aangevuld met bentoniet. Bovenaan kan nog een beschermd deksel uit staal of pvc aangebracht worden om mechanische beschadiging te voorkomen;
+6° werking en onderhoud: een regelmatig onderhoud van het monitorsysteem is noodzakelijk om vals alarm of gebrekkige werking te voorkomen. De ijking moet verricht worden door de constructeur in aanwezigheid van de erkende milieudeskundige;
+7° interpretatie van de meetresultaten: vals alarm kan veroorzaakt worden door defecten in het netwerk, door verontreiniging die afkomstig is van het morsen bij overslag, door vroegere lekken of door lekken die afkomstig zijn van andere opslagplaatsen.
+6. Overgangsbepalingen en uitzonderingen
+Deze bijlage is van toepassing op lekdetectiesystemen die gebouwd zijn vanaf 1 januari 2025.
+Behoudens andersluidende bepalingen voldoen lekdetectiesystemen die vóór 1 januari 2025 gebouwd zijn, met uitzondering van de bepalingen rond het akoestische of visuele signaal, aan de bepalingen van bijlage 5.17.3, zoals van toepassing vóór 1 januari 2025.
+Lekdetectiesystemen die gebouwd zijn vóór 1 januari 2025, die alleen een akoestisch of alleen een visueel signaal geven, mogen verder ingezet worden tot en met 31 december 2027. Uiterlijk 1 januari 2028 zijn die lekdetectiesystemen vervangen door een permanent lekdetectiesysteem met een akoestisch en een visueel signaal, conform deze bijlage.
+In afwijking van het vorige lid mogen lekdetectiesystemen bij particuliere stookolietanks met een inhoud van minder dan 5000 kilogram die alleen een akoestisch of alleen een visueel signaal geven verder ingezet worden tot en met 31 december 2035. Uiterlijk 1 januari 2036 zijn die lekdetectiesystemen vervangen door een permanent lekdetectiesysteem met een akoestisch én een visueel signaal, conform deze bijlage.
+Deze bijlage is van toepassing op nieuwe prototypekeuringen die uitgevoerd worden vanaf 1 januari 2025. Lopende prototypekeuringen worden aangepast conform de eisen van deze bijlage uiterlijk op 1 januari 2026.
+BIJLAGE 5.17.7. (vanaf 2025-01-01)
+Bijlage 5.17.7. Bouw en controle van een systeem om overvulling te voorkomen; KWS-afscheiders en andere opvangsystemen
+1. Algemeen
+Veel verontreinigingen door gevaarlijke vloeistoffen of brandbare vloeistoffen worden veroorzaakt door morsen bij het vullen van houders. Om dat te voorkomen, bevat de reglementering algemene voorzorgsmaatregelen, zoals de verplichting dat de vuloperatie moet gebeuren onder het toezicht van de exploitant of zijn aangestelde.
+Bij het vullen van houders kan verontreiniging ontstaan ten gevolge van onder andere:
+1° een foutieve of onzorgvuldige aansluiting van de bevoorradende leiding, met morsen van gevaarlijke vloeistoffen of brandbare vloeistoffen als gevolg;
+2° de overvulling van de houder;
+3° het lekken van pompen of aansluitingen;
+4° het falen van pompen of leidingen.
+```
+
+### flemish-vlarem-ii-1995 p-4f8b3198ac9d0c083b26ed41 (context by lk-bb590064-21a2-48c1-a13f-4500e422c68e)
+
+```text
+Door een geschikt systeem tegen overvulling aan te brengen op een houder, zal de vuloperatie tijdig gestopt kunnen worden, zodat het overvullen uitgesloten wordt. Er wordt benadrukt dat het systeem tegen overvulling een noodsysteem is dat menselijke fouten beperkt. Het systeem tegen overvulling mag geen systeem zijn om maximale vulling van de houder te verkrijgen. Bijgevolg zal bij een correcte vuloperatie het systeem tegen overvulling niet geactiveerd worden.
+Als in deze bijlage wordt verwezen naar een deskundige, wordt hier specifiek bedoeld een bevoegde deskundige of een milieudeskundige in de discipline houders voor gassen en gevaarlijke stoffen, erkend in de toepasselijke (deel)domeinen.
+De bouw en de controle op de bouw van alle systemen tegen overvulling voor de opslag van brandbare vloeistoffen en gevaarlijke vloeistoffen moeten gebeuren overeenkomstig de geldende Belgische of Europese normen of een andere code van goede praktijk, aanvaard door een deskundige.
+Voor de codes van goede praktijk die van toepassing zijn, moet voor deze bijlage gebruikgemaakt worden van bijlage 5.17.2 en de volgorde die daarin vermeld wordt.
+Het verkrijgen van een prototypekeuring ontslaat niet van andere wettelijke verplichtingen.
+De bovenvermelde systemen moeten zodanig ontworpen en afgestemd worden dat een controle van de goede werking van de installatie mogelijk is vóór het starten van de vuloperatie.
+Gezien het brand- en ontploffingsgevaar moet het systeem tegen overvulling voldoen aan de bepalingen van het Algemeen Reglement op de Elektrische Installaties (AREI).
+De maximale vullingsgraad (dat is de nuttige inhoud) van de houder wordt bepaald door de constructiecode die van toepassing is of die opgegeven is in de verklaring van conformiteit van de in serie gebouwde houder of in het verslag van de deskundige van het onderzoek van de afzonderlijk gebouwde houder.
+Om overvulling te voorkomen, voorziet de reglementering in de plaatsing van een systeem tegen overvulling dat ingesteld moet worden op maximaal 95% van het nominale waterinhoudsvermogen als het gaat om een waarschuwingssysteem dat een akoestisch signaal geeft, of op maximaal 98% van het nominale waterinhoudsvermogen als het gaat om een beveiligingssysteem dat automatisch de vloeistoftoevoer zal afsluiten, als de houder de maximale vullingsgraad bereikt heeft.
+Het nominale waterinhoudsvermogen van een houder is de berekende theoretische totale inhoud. Als het gaat om een houder met een conisch of bol dak, mag de inhoud van het dak niet meegerekend worden voor de bepaling van het nominale waterinhoudsvermogen tegenover dewelke de nuttige inhoud berekend moet worden.
+Daarnaast moet rekening gehouden worden met het feit dat de nuttige inhoud of het nominale waterinhoudsvermogen om constructieredenen of normvereisten gelimiteerd kan zijn, onder andere om de volgende redenen:
+1° de hoogte van de lekdetectieruimte bij dubbelwandige houders: in sommige gevallen is de hoogte van de buitenwand lager dan de hoogte van de binnenwand en is de houder dus niet volledig dubbelwandig;
+2° de houder is voorzien van een overloop;
+3° de norm laat maar een maximale vullingsgraad van 95% toe;
+4° de sterkteberekening laat maar een lagere vulling toe.
+Er moet ook rekening gehouden worden met de maximaal vergunde hoeveelheden en het nominale waterinhoudsvermogen, zoals opgenomen en toegestaan in de omgevingsvergunning.
+Voor het vullen mag beginnen, moet de maximaal toegelaten toe te voegen hoeveelheid vloeistof van een houder voorafgaandelijk bepaald worden aan de hand van een geschikt niveaumetingssysteem en de eventueel bijbehorende peiltabel. Bijgevolg moet het vloeistofniveau in de houder beschikbaar zijn ter hoogte van de vulzone.
+Een systeem tegen overvulling en een peilmeting zijn twee aparte, van elkaar onafhankelijke systemen.
+De goede werking van het systeem tegen overvulling wordt jaarlijks getest door de exploitant of zijn aangestelde.
+De controle van de goede werking van het systeem tegen overvulling maakt deel uit van het periodieke onderzoek door de erkende milieudeskundige, de bevoegde deskundige of de erkende technicus.
+```
+
+### flemish-vlarem-ii-1995 p-9f032c885f5f4c0eaf3a4c3f (context by lk-bb590064-21a2-48c1-a13f-4500e422c68e)
+
+```text
+originele einddatum prototypekeuring:
+5. Wijzigingen/verlengingen/uitbreidingen van het geldigheidsgebied:
+datum verlenging: van … tot …
+geldigheidsgebied verlenging:
+datum uitbreiding: van … tot …
+geldigheidsgebied uitbreiding:
+datum wijziging: van … tot …
+geldigheidsgebied wijziging:
+6. Met deze verklaring van conformiteit wordt bevestigd dat het systeem tegen overvulling, gebouwd en onderzocht in de werkplaats in … (adres), conform is met de volgende bepalingen van titel II van het VLAREM*:
+- hoofdstuk 5.6;
+- hoofdstuk 5.17;
+- hoofdstuk 6.5;
+- bijlage 5.17.7.
+( *Schrap wat niet van toepassing is.)
+De constructeur (met titel ondergetekende) De deskundige (handtekening)
+Bijlagen: gebruikshandleiding met inbouw-, gebruiks- en onderhoudsaanwijzingen.
+2.6. Overgangsbepalingen en uitzonderingen
+Deze bijlage is van toepassing op systemen om overvulling te voorkomen, die gebouwd zijn vanaf 1 januari 2025.
+Behoudens andersluidende bepalingen voldoen systemen om overvulling te voorkomen die vóór 1 januari 2025 gebouwd zijn, aan de bepalingen van bijlage 5.17.7, zoals van toepassing vóór 1 januari 2025.
+Houders die gebouwd zijn vóór 1 januari 2025, met alleen een alarmfluit als systeem tegen overvulling, mogen verder ingezet worden tot en met 31 december 2027. Uiterlijk 1 januari 2028 is de alarmfluit vervangen door een systeem tegen overvulling conform deze bijlage.
+```
+
+### flemish-vlarem-ii-1995 p-9ed01e47fe7b27bb9dc23111 (cited by lk-bb590064-21a2-48c1-a13f-4500e422c68e)
+
+```text
+In afwijking van het vorige lid mogen particuliere stookolietanks met een inhoud van minder dan 5000 kilogram die gebouwd zijn vóór 1 januari 2025 verder gebruikmaken van louter een alarmfluit tot en met 31 december 2035.
+Deze bijlage is van toepassing op nieuwe prototypekeuringen die uitgevoerd worden vanaf 1 januari 2025. Lopende prototypekeuringen worden aangepast conform de eisen van deze bijlage uiterlijk op 1 januari 2026.
+3. KWS-afscheiders en andere opvangsystemen
+3.1. Algemeen
+Omdat zelfs met al die voorzorgsmaatregelen lekincidenten niet uit te sluiten zijn, voorziet de reglementering in specifieke maatregelen om eventuele lekken zo goed mogelijk op te vangen en te verzamelen. Het meest geschikte middel daarvoor is al de verlaadoperaties (vullen van de houders, vullen van de tankwagens en bevoorrading bij de verdeelpompen) alleen te laten plaatsvinden op een vloeistofdichte standplaats. De vloeistofdichtheid kan verkregen worden door een kunststoffolie, een kleilaag of een evenwaardige afdichting onder de rijvloer aan te brengen. Een evenwaardige afdichting kan ook verwezenlijkt worden door de voegen tussen de tegels van de rijvloer vloeistofdicht te maken of door gebruik te maken van vloeistofdichte beton, vloeistofdichte asfalt of vloeistofdichte resistente coating. In beide gevallen moet in de nodige hellingen of greppels worden voorzien, zodat alle gemorste vloeistoffen afvloeien naar een opvangsysteem.
+De opgevangen vloeistoffen worden verwijderd overeenkomstig de reglementaire bepalingen, inzonderheid inzake de verwijdering van afvalstoffen.
+Hemelwater dat op de vloeistofdichte vloeren terechtkomt, wordt via een koolwaterstofafscheider of een ander geschikt opvangsysteem geleid en gecontroleerd afgevoerd. Tijdens de verlading worden rechtstreekse verbindingen met de openbare riolering voor afvoer van hemelwater of met oppervlaktewater afgesloten. Een koolwaterstofafscheider kan daarbij ook beschouwd worden als een ‘opvangsysteem’, met doorgaans voldoende capaciteit bij zones met beperkt risico. Bij grotere risico’s (bijvoorbeeld vullen van de tankwagen) is een uitgebreider opvangsysteem aangewezen, zoals een calamiteitenopvang. Een koolwaterstofafscheider is ook niet geschikt in combinatie met schuimblussing. Daarvoor is een calamiteitenopvang aangewezen.
+Een calamiteitenopvang kan de volledige tankinhoud van de tankwagen of -wagon (tijdelijk) opvangen, hetzij in een afgelegen opvangvoorziening die zich niet in de vul- en loszone bevindt, hetzij door de vul- en loszone zelf in te richten als voldoende grote vloeistofdichte opvangvoorziening.
+De afgelegen opvangvoorziening is zo gedimensioneerd dat er geen overloop van vloeistof mogelijk is bij eventuele aankomst in de voorziening. De aanleg en de helling van de grond rondom de tankwagen of -wagon is zo dat lekkages van gevaarlijke of brandbare vloeistoffen alleen in de richting van de afgelegen opvangvoorziening geleid worden. Het traject van de accidentele stroom tussen de tankwagen of -wagon en de afgelegen opvangvoorziening kruist niet met een zone met open vuur en onderbreekt de toegangswegen tot de tanks niet.
+Een andere manier om vloeistoffen op te vangen bij calamiteiten zoals een fatale tankbreuk is de vul- en loszone zelf in te richten als voldoende grote vloeistofdichte opvangvoorziening. Dat kan door rond de los- of laadplaats in de nodige hellingen te voorzien of door een put aan te brengen onder de verlaadplaats van de tankwagen. Dat systeem bespaart plaats en kan om die reden interessanter zijn dan de afgelegen opvangvoorziening. Daarbij moet er wel bijzondere aandacht zijn voor het brandrisico en het risico op ongewenste chemische reacties.
+In beide gevallen van calamiteitenopvang moeten het ruimtebeslag en de kostprijs afgewogen worden tegen het risico dat de volledige inhoud van de tankwagen vrijkomt. Het risico kan worden beperkt door onder andere preventieve maatregelen. In bepaalde gevallen waarbij zeer frequent grote hoeveelheden verladen worden (bijvoorbeeld installaties voor het vullen van tankwagens of - wagons bij op- en overslagbedrijven), en afhankelijk van de gevaareigenschappen van het product, kan het nodig zijn in een calamiteitenopvang voor de volledige inhoud van de tankwagen of -wagon te voorzien.
+Bij overdekte vul- en loszones, waar geen hemelwater op de vloeistofdichte pistes kan komen, kan de capaciteit van het opvangsysteem beperkt worden.
+3.2. KWS-afscheiders
+Met behoud van de toepassing van de bepalingen die opgenomen zijn in artikel 4.2.3.bis van dit besluit over de werking en het onderhoud van een koolwaterstofafscheider, en de bepalingen die opgenomen zijn in punt 52 of punt 53 van bijlage 5.3.2 bij dit besluit, gelden de onderstaande bepalingen voor KWS- afscheiders.
+Een KWS-afscheider is vereist om te beletten dat met koolwaterstoffen verontreinigd hemelwater afgevoerd wordt. Bij lozing op oppervlaktewater is de koolwaterstofafscheider bovendien uitgerust met een coalescentiefilter of een gelijkwaardig systeem.
+De KWS-afscheider voldoet aan de geldende Europese normen, onder andere qua nominale afmeting en inspecties. Alleen KWS-afscheiders die voorzien zijn van CE- markering, zijn toegelaten.
+3.2.1 Nominale afmeting van een KWS-afscheider
+Om de goede werking van de KWS-afscheider te kunnen garanderen, wordt die aangepast aan de situatie waarin de KWS-afscheider gebruikt wordt. Als die te klein wordt gebouwd, zal er een risico op vervuiling van oppervlaktewateren of de riolering bestaan. Om die reden wordt rekening gehouden met een aantal parameters bij de berekening van de noodzakelijke nominale afmeting, zoals de hoeveelheid regen, het debiet van het effluent, de densiteit van de koolwaterstoffen en de aanwezigheid van substanties die de afscheiding kunnen vertragen (bijvoorbeeld detergent van een carwash).
+Een correcte berekening van de nominale afmeting en de klasse van de KWS- afscheider is vóór de installatie ervan beschikbaar.
+3.2.2. Installatie van een KWS-afscheider
+```
+
+### flemish-vlarem-ii-1995 p-4be669dc62386a80440ae33e (cited by lk-bb590064-21a2-48c1-a13f-4500e422c68e)
+
+```text
+Naast een correcte nominale afmeting is ook een correcte installatie van het grootste belang. De installatievoorschriften van de producent worden gerespecteerd.
+Bij de installatie wordt ook rekening gehouden met het volgende:
+1° het ondergrondse leidingwerk waardoor water loopt dat potentieel vervuild is met gevaarlijke vloeistoffen, voldoet aan de eisen van dit besluit;
+2° aangezien KWS-afscheiders veelal enkelwandig zijn, worden ze conform de geldende normering binnen de daarin vastgelegde termijnen inwendig onderzocht op lekdichtheid en goede werking van de onderdelen. De installatie is zo geconstrueerd dat die onderzoeken uitgevoerd kunnen worden;
+3° er wordt in een afname-/controlepunt voorzien waar op elk moment een monster van het effluent genomen kan worden;
+4° KWS-afscheiders zijn uitgerust met een alarmsysteem.
+3.2.3. Inspectie van een KWS-afscheider
+De inspectie van de KWS-afscheider gebeurt overeenkomstig artikel 4.2.3.bis.4. en volgens de termijnen voor periodieke controles van dit besluit.
+De enkelwandige KWS-afscheiders ondergaan minstens om de zes jaar tijdens het beperkte onderzoek een inwendig onderzoek door een deskundige om hun algemene toestand en lekdichtheid te controleren conform een code van goede praktijk. Dubbelwandige KWS-afscheiders die voorzien zijn van een sonore lekdetectie, een automatische afsluiter en een alarmsysteem, zijn vrijgesteld van dat inwendige onderzoek.
+De exploitant registreert alle onderhoud en tussentijdse controles op de goede werking van de onderdelen (coalescentiefilter, afsluiter en dergelijke). Er wordt een logboek aangelegd waarin de reinigingsdata van de KWS-afscheider worden opgenomen, alsook de resultaten van de effluentmetingen ter hoogte van het afnamepunt.
+De resultaten van die controles worden opgenomen in de verslagen van periodieke keuring.
+De exploitant houdt de berekening van de nominale afmeting en de CE- prestatieverklaring ter beschikking van de deskundige die de indienststellingskeuring van de installatie uitvoert.
+3.3. Andere opvangsystemen
+KWS-afscheiders kunnen niet gebruikt worden voor hemelwater dat met andere stoffen dan koolwaterstoffen verontreinigd is, noch voor goed in water oplosbare koolwaterstoffen of voor koolwaterstoffen waarvan de dichtheid die van water benadert. In die gevallen wordt in alternatieven voor opvang voorzien.
+Tijdens de verlaadoperatie is er geen rechtstreekse verbinding met de openbare riolering voor de afvoer van hemelwater of met oppervlaktewateren. De vloeistofdichte piste is voorzien van greppels, hellingen of opstaande randen voor opvang of afvoer van lekvloeistoffen. Alternatieven voor opvang op de piste zelf kunnen zijn: een piste die verbonden is met een calamiteitenopvang of de interne waterzuivering. Als de piste rechtstreeks in verbinding staat met de openbare riolering voor afvoer van hemelwater of met oppervlaktewateren, wordt die verbinding afgesloten vooraleer wordt gestart met de vuloperatie, zodat lekvloeistoffen niet in de riolering kunnen terechtkomen. Via een sluitkraan wordt de afvoer naar de riolering afgesloten ofwel automatisch, ofwel manueel met de nodige instructies om te verzekeren dat de lekvloeistoffen opgevangen worden.
+Na het voltooien van de vuloperatie mag de afsluitkraan niet automatisch opnieuw geopend worden, maar alleen manueel, na controle op de aanwezigheid van vervuiling.
+3.4 Overgangsbepaling
+Uiterlijk 1 januari 2028 voldoen KWS-afscheiders aan de bepalingen van deze bijlage.
+```
+
+### flemish-vlarem-ii-1995 p-e4620d838f664fc18710ea44 (context by lk-bb590064-21a2-48c1-a13f-4500e422c68e)
+
+```text
+ART 5.2.2.5bis.4. (vanaf 2025-06-02)
+Afgedankte batterijen worden opgeslagen en verwerkt conform artikel 70, lid 1 tot en met lid 3, artikel 71, lid 1 tot en met lid 3, en bijlage XII van verordening (EU) 2023/1542 van het Europees Parlement en de Raad van 12 juli 2023 inzake batterijen en afgedankte batterijen, tot wijziging van Richtlijn 2008/98/EG en Verordening (EU) 2019/1020 en tot intrekking van Richtlijn 2006/66/EG.
+Voor de opslag en verwerking van afgedankte lithiumbatterijen neemt de exploitant gepaste voorzorgs- en veiligheidsmaatregelen om de afgedankte batterijen te beschermen tegen blootstelling aan overmatige hitte, water, breken of andere fysieke schade, en om de risico’s op verhitting en brand te beheersen. De voorzorgs- en veiligheidsmaatregelen voldoen aan al de volgende voorwaarden:
+1° ze zijn afgestemd op de activiteit;
+2° ze zijn opgesteld in overleg met de hulpverleningszone of een onafhankelijke expert;
+3° ze zijn minstens in overeenstemming met de voorschriften voor opslag en verwerking, vermeld in bijlage XII, deel A, van de voormelde verordening.
+De voorzorgs- en veiligheidsmaatregelen, vermeld in het tweede lid, en de contactgegevens van de hulpverleningszone of de onafhankelijke expert, vermeld in het tweede lid, 2°, worden als document gevoegd bij het werkplan, vermeld in artikel 5.2.1.3 van dit besluit. Het document ligt ter inzage van de toezichthouder, en wordt geactualiseerd in geval van wijzigingen.
+```
+
+### flemish-vlarem-ii-1995 p-8c947bf759a4d40ece351b1a (context by lk-bd46f66e-0b59-477d-a37f-9db270fe2f26, lk-e6206e3f-adda-464a-9e9d-2ab0fa1ded1c)
+
+```text
+ART. 6.5.4.1. (vanaf 2025-01-01)
+Opslaginstallaties worden geplaatst onder toezicht van een erkende technicus of een milieudeskundige in de discipline houders voor gassen of gevaarlijke stoffen. Na de plaatsing maar vóór de ingebruikname stelt de erkende technicus of een milieudeskundige in de discipline houders voor gassen of gevaarlijke stoffen een attest op waaruit ondubbelzinnig moet blijken dat de opslaginstallatie voldoet aan de bepalingen van dit hoofdstuk. Dit attest vermeldt de naam en het erkenningsnummer van de erkende technicus of een milieudeskundige in de discipline houders voor gassen of gevaarlijke stoffen. De Vlaamse minister kan de verdere minimaal vereiste inhoud en de vorm van het attest vaststellen.
+```
+
+### flemish-vlarem-ii-1995 p-57f9242f2f2c88889da5e59f (cited by lk-bd46f66e-0b59-477d-a37f-9db270fe2f26)
+
+```text
+ART 6.5.4.1/1. (vanaf 2025-01-01)
+De houder wordt vervaardigd conform een code van goede praktijk als vermeld in bijlage 5.17.2, die bij dit besluit is gevoegd.
+De controle op de bouw van een afzonderlijk gebouwde houder wordt uitgevoerd conform bijlage 5.17.2, die bij dit besluit is gevoegd. De exploitant beschikt over het verslag van de controle op de bouw, vermeld in bijlage 5.17.2, die bij dit besluit is gevoegd.
+De controle op de bouw van in serie gebouwde houders kan beperkt worden tot één prototypekeuring per model en wordt uitgevoerd conform bijlage 5.17.2, die bij dit besluit is gevoegd. De exploitant beschikt voor elke in serie gebouwde houder over een verklaring van conformiteit, rekening houdend met de bepalingen, vermeld in bijlage 5.17.2, die bij dit besluit is gevoegd.
+```
+
+### flemish-vlarem-ii-1995 p-6afd0505d69ba0ef67324c24 (cited by lk-bd46f66e-0b59-477d-a37f-9db270fe2f26)
+
+```text
+ART. 6.5.4.2. (vanaf 2025-01-01)
+Voor de bouw van een opslaginstallatie mag enkel gebruik gemaakt zijn van producten en onderdelen waarvan ofwel de overeenkomst met de toepasselijke code van goede praktijk gecertificeerd is door een erkende certificeringsinstelling ofwel na een beproeving overeenkomstig de toepasselijke code van goede praktijk. Voor wat betreft de prefabconstructie bestaande uit een prefab betonnen cilindrische houder waarin een enkelwandige metalen houder is geplaatst, bestaat het attest op zijn minst uit een verklaring van de fabrikant welke hij gemachtigd is af te leveren na keuring van een prototype.
+```
+
+### flemish-vlarem-ii-1995 p-a415c60624b0f3d74a573ed0 (context by lk-bd46f66e-0b59-477d-a37f-9db270fe2f26)
+
+```text
+ART. 6.5.4.4. (vanaf 2025-01-01)
+Bij de oplevering van de opslaginstallatie bezorgt de erkende technicus of een milieudeskundige in de discipline houders voor gassen of gevaarlijke stoffen aan de eigenaar het attest van de installatie samen met de attesten of de beproevingsverslagen van de onderdelen ervan. De eigenaar van de opslaginstallatie draagt er zorg voor dat de exploitant(en) in het bezit is (zijn) van een kopie van het attest van de installatie.
+```
+
+### flemish-vlarem-ii-1995 p-a430c144d87dbdee2cd50dd1 (context by lk-bd46f66e-0b59-477d-a37f-9db270fe2f26)
+
+```text
+ART. 6.5.5.5. (vanaf 2025-01-01)
+Met behoud van de toepassing van het decreet van 23 december 2011 betreffende het duurzaam beheer van materiaalkringlopen en afvalstoffen worden de houders van een opslaginstallatie die de eigenaar definitief buiten gebruik stelt, binnen 36 maanden na de buitengebruikstelling, geledigd en gereinigd.
+Als de bovengrondse houder ook wordt verwijderd, stelt de erkende technicus of milieudeskundige in de discipline houders voor gassen of gevaarlijke stoffen vanaf 1 oktober 2019 een attest op waaruit ondubbelzinnig blijkt dat de buitengebruikstelling is uitgevoerd volgens de regels van het vak. Dat attest vermeldt bovendien de naam en het erkenningsnummer van de erkende technicus of milieudeskundige in de discipline houders voor gassen of gevaarlijke stoffen. De Vlaamse minister kan de verdere minimaal vereiste inhoud en de vorm van het attest vaststellen.
+Rechtstreeks in de grond ingegraven houders worden verwijderd. Als het onmogelijk is om de houder te verwijderen, wordt in overleg met een erkende technicus of milieudeskundige in de discipline houders voor gassen of gevaarlijke stoffen de houder gevuld met zand, schuim of een ander inert materiaal. Alle nodige maatregelen worden genomen om milieuverontreiniging te voorkomen.
+Naar aanleiding van de buitengebruikstelling van de rechtstreeks in de grond ingegraven houder stelt de erkende technicus of milieudeskundige in de discipline houders voor gassen of gevaarlijke stoffen vanaf 1 maart 2009 een attest op waaruit ondubbelzinnig blijkt dat de buitengebruikstelling is uitgevoerd volgens de regels van het vak. Als de houder wordt opgevuld, motiveert de erkende technicus of milieudeskundige in de discipline houders voor gassen of gevaarlijke stoffen op het attest waarom de houder niet kan worden verwijderd. Het attest vermeldt bovendien de naam en het erkenningsnummer van de erkende technicus. De Vlaamse minister kan de verdere minimaal vereiste inhoud en de vorm van het attest vaststellen.
+```
+
+### flemish-vlarem-ii-1995 p-bf6830a23512227aff866b4e (cited by lk-bd46f66e-0b59-477d-a37f-9db270fe2f26)
+
+```text
+ART. 6.5.6.1. (vanaf 2025-01-01)
+Onder gecertificeerde onderdelen van een installatie wordt verstaan de onderdelen waarvoor in uitvoering van ofwel de wet van 20 juli 1990 betreffende de accreditatie van instellingen voor de conformiteitsbeoordeling, ofwel een andere door de Vlaamse Regering goedgekeurde certificeringprocedure een attest van overeenkomst met de code van goede praktijk of technische specificatie werd afgeleverd.
+```
+
+### flemish-vlarem-ii-1995 p-ad2057b3fb29f367f1e29850 (context by lk-bd46f66e-0b59-477d-a37f-9db270fe2f26)
+
+```text
+ART. 6.5.7.1. (vanaf 2025-01-01)
+Als bestaande houders worden beschouwd de houders die vóór 1 augustus 1995 een eerste maal zijn gevuld.
+Onverminderd de overige bepalingen van dit hoofdstuk zijn de bepalingen van dit hoofdstuk betreffende de verbods- en/of afstandsregels alsmede de constructie- en de installatiewijzen niet van toepassing op bestaande houders.
+Bij vervanging van de bestaande houder dient de nieuwe houder aan de voorschriften van dit hoofdstuk te voldoen, behalve voor wat betreft de verbods- en/of afstandsregels.
+```
+
+### flemish-vlarem-ii-1995 p-2d5ecdb1b1193f4e9643fb90 (context by lk-bd62db85-b202-47f2-be85-d3ba2b67c161)
+
+```text
+§ 3. De lozing van huishoudelijk afvalwater in de gewone oppervlaktewateren of in een kunstmatige afvoerweg voor hemelwater is verboden, wanneer de openbare weg van openbare riolering is voorzien, tenzij dat uitdrukkelijk anders is vermeld in de omgevingsvergunning voor de exploitatie van de ingedeelde inrichting of activiteit en op voorwaarde dat de lozingsvoorwaarden voor lozingen in het individueel te optimaliseren buitengebied, vermeld in subafdeling 4.2.8.1, worden nageleefd.
+```
+
+### flemish-vlarem-ii-1995 p-1a4c4b4a236960aa177e98a8 (cited by lk-bd62db85-b202-47f2-be85-d3ba2b67c161)
+
+```text
+§ 4. Een volledige scheiding tussen het afvalwater en het hemelwater, afkomstig van dakvlakken en grondvlakken, is verplicht op het ogenblik dat een gescheiden riolering wordt aangelegd of heraangelegd, tenzij het anders bepaald is in de omgevingsvergunning voor de exploitatie van de ingedeelde inrichting of activiteit of in het uitvoeringsplan.
+Voor bestaande gebouwen is de scheiding tussen het afvalwater en het hemelwater, afkomstig van dakvlakken en grondvlakken, enkel verplicht indien daarvoor geen leidingen onder of door het gebouw moeten worden aangelegd.
+Onder bestaande gebouwen wordt verstaan: de gebouwen die gebouwd zijn voor de inwerkingtreding van de gewestelijke verordening inzake hemelwaterputten, infiltratievoorzieningen, buffervoorzieningen en gescheiden lozen van afvalwater en hemelwater van 1 oktober 2004, zijnde 1 februari 2005, of de gebouwen die niet het voorwerp van die verordening uitmaken.
+```
+
+### flemish-vlarem-ii-1995 p-bac9655d73b7a06f5f25f927 (cited by lk-bd62db85-b202-47f2-be85-d3ba2b67c161)
+
+```text
+§ 5. Onverminderd andere wettelijke bepalingen, bijzondere milieuvoorwaarden in de omgevingsvergunning uit dit reglement of milieuvergunningsvoorwaarden, moet voor de afvoer van hemelwater de voorkeur gegeven worden aan de afvoerwijzen zoals hierna in afnemende graad van prioriteit vermeld :
+1° opvang voor hergebruik;
+2° infiltratie op eigen terrein;
+3° buffering met vertraagd lozen in een oppervlaktewater of een kunstmatige afvoerweg voor hemelwater;
+4° lozing in de regenwaterafvoerleiding (RWA) in de straat.
+Slechts wanneer de beste beschikbare technieken geen van de voornoemde afvoerwijzen toelaten, mag het hemelwater overeenkomstig de wettelijke bepalingen worden geloosd in de openbare riolering.
+```
+
+### flemish-vlarem-ii-1995 p-9f7cbb6acb8603031a222b6b (context by lk-bd62db85-b202-47f2-be85-d3ba2b67c161)
+
+```text
+§ 6. Voor de lozingen van afvalwater die niet zijn opgenomen in een van de op de zoneringsplannen aangeduide zuiveringszones, gelden - tenzij anders bepaald in de omgevingsvergunning voor de exploitatie van de ingedeelde inrichting of activiteit - de lozingsvoorwaarden die in deel 4 en 5 van dit besluit zijn vastgesteld voor lozingen gelegen in het individueel te optimaliseren buitengebied.
+```
+
+### flemish-vlarem-ii-1995 p-2adbd23d3881a754c05b052d (context by lk-bf16207c-ecb7-474a-a97b-111ca3df459a)
+
+```text
+1° meer dan 10 ton in een lokaal | 2 | T
+2° meer dan 100 ton in openlucht | 2 | T
+Art. Rubriek 46 tot 56.2. (vanaf 2026-11-03 tot 2027-09-25)
+46. | Wasserijen Met een geïnstalleerde totale drijfkracht van:
+1° | a) | 5 kW tot en met 200 kW, als de inrichting volledig is gelegen in een industriegebied | 3
+b) | 5 kW tot en met 100 kW, als de inrichting volledig of gedeeltelijk is gelegen in een ander gebied dan industriegebied | 3
+2° | a) | meer dan 200 kW tot en met 1000 kW, als de inrichting volledig is gelegen in een industriegebied | 2 | | | | O
+b) | meer dan 100 kW tot en met 500 kW, als de inrichting volledig of gedeeltelijk is gelegen in een ander gebied dan industriegebied | 2 | | | | O
+3° | a) | meer dan 1000 kW, als de inrichting volledig is gelegen in een industriegebied | 1 | | B | M2 | O
+b) | meer dan 500 kW, als de inrichting volledig of gedeeltelijk is gelegen in een ander gebied dan industriegebied | 1 | | B | M2 | O
+47. | ...
+...
+48. | Zeehavengebieden en havens
+48.1. | Doorvoeropslagplaatsen in zeehavengebieden, met uitsluiting van de doorvoeropslagplaatsen op de voorkaaien die uitsluitend worden benut voor kortstondige opslag in afwachting van de verscheping of van de uiteindelijke bestemming na lossing:
+48.1.1. | IMDG (International Maritime Dangerous Goods Code)-goederen
+1° | opslagplaatsen voor IMDG-goederen, waarbij gevaarlijke producten:
+a) | in hoeveelheden gelijk aan of groter dan de hoeveelheid, vermeld in bijlage 5, deel 1 en 2, kolom 2, bij dit besluit, aanwezig zijn, in voorkomend geval gebruikmakend van de sommatieregel, vermeld in noot 4 bij bijlage 5, deel 1 en deel 2 noot: lagedrempelinrichting | 2 | | | | A
+b) | in hoeveelheden gelijk aan of groter dan de hoeveelheid, vermeld in bijlage 5, deel 1 en 2, kolom 3, bij dit besluit, aanwezig zijn, in voorkomend geval gebruikmakend van de sommatieregel, vermeld in noot 4 bij bijlage 5, deel 1 en deel 2 noot: hogedrempelinrichting | 1 | | A | M2 | A
+2° | overige opslagplaatsen voor IMDG-goederen | 2 | | | | A
+48.1.2. | opslagplaatsen voor andere goederen dan IMDG-goederen | 3
+```
+
+### flemish-vlarem-ii-1995 p-0c16efa622a21cc35d4efaa5 (cited by lk-bf16207c-ecb7-474a-a97b-111ca3df459a)
+
+```text
+48.2. | ...
+48.3. | ...
+49. | Verzorgingsinstellingen
+49.1. | poliklinieken en woonzorgcentra die erkend zijn door de Vlaamse Gemeenschap conform artikel 38 van het Woonzorgdecreet van 15 februari 2019 | 3
+49.2. | ziekenhuizen, erkend door de Vlaamse Gemeenschap met toepassing van het koninklijk besluit van 10 juli 2008 houdende coördinatie van de wet betreffende de ziekenhuizen en andere verzorgingsinrichtingen | 2 | G
+49.3. | […] | 2 | G
+50. | Zout (strooizout) opslagplaatsen van strooizout, met uitzondering van de opslagplaatsen, vermeld in rubriek 48, van meer dan 20 ton | 2 | | | | A
+51. | INGEPERKT GEBRUIK VAN GENETISCH GEMODIFICEERDE OF PATHOGENE ORGANISMEN In deze rubriek wordt verstaan onder risiconiveau het risiconiveau dat resulteert uit de analyse van de risico’s van het gebruik van genetisch gemodificeerde organismen of pathogene organismen op de gezondheid van de mens en op het leefmilieu, volgens de voorschriften van afdeling 5.51.3 van dit besluit.
+51.1. | genetisch gemodificeerde organismen (ggo’s): inrichtingen voor activiteiten, waarbij organismen genetisch worden gemodificeerd, of waar dergelijke genetisch gemodificeerde organismen worden gekweekt, opgeslagen, getransporteerd, vernietigd, verwijderd of anderszins gebruikt
+Uitzondering: Deze rubriek is niet van toepassing op inrichtingen: - waar micro-organismen ontstaan door de aanwending van technieken of methoden van genetische modificatie, die opgesomd staan in bijlage 1.5.1.1.B van dit besluit; - waar ingeperkt gebruik plaatsvindt van uitsluitend typen van genetisch gemodificeerde micro-organismen (ggm’s) die op basis van de criteria van bijlage 1.5.1.2.A van dit besluit onschadelijk zijn voor de menselijke gezondheid en het milieu, opgesomd in bijlage 1.5.1.2.B van dit besluit; - waar de opslag, de kweek, het transport, de vernietiging, de verwijdering of het gebruik plaatsvindt van genetisch gemodificeerde organismen die op de markt zijn gebracht overeenkomstig richtlijn 2001/18/EG of krachtens andere communautaire wetgeving die voorziet in een specifieke milieurisicobeoordeling die vergelijkbaar is met die van richtlijn 2001/18/EG, op voorwaarde dat het ingeperkte gebruik in overeenstemming is met de voorwaarden die eventueel aan de toestemming of vergunning tot op de markt brengen zijn verbonden.
+1° | inrichtingen voor activiteiten van risiconiveau 1 | 3
+2° | inrichtingen voor activiteiten van maximaal risiconiveau 2 | 1 | G | N
+3° | inrichtingen voor activiteiten van maximaal risiconiveau 3 | 1 | G | A | M2
+4° | inrichtingen voor activiteiten van maximaal risiconiveau 4 | 1 | G | A | M2
+51.2. | Pathogene organismen
+andere inrichtingen dan de inrichtingen, vermeld in rubriek 51.1, voor activiteiten waarbij doelbewust pathogene organismen worden gekweekt, opgeslagen, getransporteerd, vernietigd, verwijderd of anderszins gebruikt :
+1° | inrichtingen voor activiteiten van maximaal risiconiveau 2 | 1 | G | N
+2° | inrichtingen voor activiteiten van maximaal risiconiveau 3 | 1 | G | A | M2
+3° | inrichtingen voor activiteiten van maximaal risiconiveau 4 | 1 | G | A | M2
+52. | Indirecte lozingen in grondwater Uitzonderingen: 1° indirecte lozingen in grondwater waarvoor een toelating verleend is of een melding met aktename gedaan is overeenkomstig het besluit van de Vlaamse Regering van 14 juli 2023 houdende reglementering inzake de kwaliteit en de productie, de levering en het gebruik van teruggewonnen water; 2° op voorwaarde dat de wettelijke bepalingen worden toegepast: a) de uitspreiding van meststoffen en pesticiden; b) de injectie van kooldioxidestromen met het oog op opslag in geologische formaties die door hun aard blijvend ongeschikt zijn voor andere doeleinden; c) het terugvoeren van bij de winning van aardwarmte opgepompt water in hetzelfde geothermische reservoir.
+```
+
+### flemish-vlarem-ii-1995 p-e81a5ebb6b77c37ef6410193 (context by lk-bf16207c-ecb7-474a-a97b-111ca3df459a)
+
+```text
+52.1. | handelingen binnen de waterwingebieden en de beschermingszone type I, II of III
+52.1.1. | indirecte lozing in grondwater:
+1° | indirecte lozing van huishoudelijk afvalwater in grondwater | 2 | W
+2° | indirecte lozing van bedrijfsafvalwater in grondwater | 1 | M,W | A | M2 | O
+52.1.2. | binnen de beschermingszones type III: niet elders ingedeelde handelingen die krachtens artikel 3 van het besluit van de Vlaamse Regering van 27 maart 1985 houdende reglementering van de handelingen binnen de waterwingebieden en de beschermingszones verboden zijn binnen de beschermingszones type II | 2 | W | | | A
+52.2. | handelingen buiten de waterwingebieden en de beschermingszones type I, II of III: Uitzondering: 1° indirecte lozing van huishoudelijk afvalwater in grondwater is niet ingedeeld. 2° indirecte lozing van bedrijfsafvalwater in grondwater | 2 | W | | | O
+53. | Winning van grondwater (De hierna vermelde debieten betreffen de totale capaciteit van alle grondwaterwinningen die samen met andere inrichtingen als een geheel moet worden beschouwd overeenkomstig de definitie van milieutechnische eenheid, vermeld in artikel 1.1.2 van van dit besluit.) Uitzondering: De hierna vermelde inrichtingen die buiten beschermingszone type III liggen zijn niet ingedeeld: a. een grondwaterwinning waaruit het water uitsluitend met een hand-, voet-, of neuspomp wordt opgepompt b. een grondwaterwinning tot maximaal 150 m³ per jaar, waarvan het water uitsluitend voor huishoudelijke doeleinden wordt gebruikt; c. een bemaling met een netto opgepompt debiet van maximaal 150 m³ per jaar, noodzakelijk om een van de volgende activiteiten uit te voeren: 1) het gebruik of de exploitatie van constructies of terreinen mogelijk maken of houden; 2) onderhoudswerken uitvoeren aan die constructies die op het terrein aanwezig zijn, en voor andere toepassingen dan de toepassingen die ingedeeld zijn in rubriek 53.5, 1°, of 53.5, 2°, van de indelingslijst; d. een bemaling die technisch noodzakelijk is voor de volledige verwezenlijking van werken of de aanleg van nutsvoorzieningen, of die uitgevoerd wordt in het kader van een archeologisch vooronderzoek als vermeld in en conform het Onroerenderfgoeddecreet van 12 juli 2013, met inbegrip van het opnieuw in de ondergrond brengen van bemalingswater, met een opgepompt debiet van minder dan 1000 m³ per dag en minder dan 10.000 m³ per jaar en een verlaging van het grondwaterpeil tot maximaal vier meter onder het maaiveld gedurende een periode van maximaal veertien dagen na de opstart van de bemaling. Het nuttige gebruik tot 5000 m³ bemalingswater per jaar is inbegrepen in deze uitzondering.
+| De hierna vermelde inrichtingen zijn niet ingedeeld, ongeacht de ligging in beschermingszone type III: een drainering bij particuliere wooneenheden uitvoeren of ter naleving van wettelijke verplichtingen voor de exploitatie van inrichtingen of voor de exploitatie van openbare wegen (met inbegrip van tunnels) of infrastructuur voor openbaar vervoer
+53.1. | aanleg en exploitatie van een grondwaterwinning, met inbegrip van het weer in de ondergrond brengen van grondwater in dezelfde watervoerende laag en het nuttige gebruik tot maximaal 5000 m³ grondwater, voor de uitvoering van:
+| 1° proefbemalingen gedurende minder dan één maand; | 3
+| 2° proefpompingen voor andere grondwaterwinningen dan bemalingen gedurende minder dan drie maanden. | 3
+53.2. | bemaling die technisch noodzakelijk is voor de verwezenlijking van werken of de aanleg van nutsvoorzieningen, allebei met inbegrip van het weer in de ondergrond brengen van bemalingswater en het nuttige gebruik tot maximaal 5000 m³ bemalingswater per jaar:
+1° | met een netto opgepompt volume per IIOA van maximaal 30.000 m3 | 3
+2° | met een netto opgepompt volume per IIOA van meer dan 30.000 m3 en maximaal 180.000 m³, en
+a) | de verlaging van het grondwaterpeil wordt beperkt tot maximaal vier meter onder het maaiveld, en
+| 1° het netto opgepompt volume per dag bedraagt maximaal 1000 m³; | 3
+| 2° het netto opgepompt volume per dag bedraagt meer dan 1000 m³; | 2 | W, T | N
+b) | de verlaging van het grondwaterpeil bedraagt minstens voor een deel van de bemaling meer dan vier meter onder het maaiveld | 2 | W, T | N
+| 3° | met een netto opgepompt volume per IIOA van meer dan 180.000 m³ | 1 | W, T | N
+53.3. | drainering om het gebruik of de exploitatie van gronden of terreinen mogelijk te maken of te houden, met inbegrip van herinfiltratie en lozing van drainagewater. Als het gedraineerde grondwater niet gravitair wordt afgevoerd, geldt naargelang de toepassing rubriek 53.2, 53.5, 53.8, 53.10 of 53.11, en niet rubriek 53.3.
+```
+
+### flemish-vlarem-ii-1995 p-03e73f6c3f5f174fa8148992 (context by lk-e04c5bbd-a55b-40e6-868b-4396e89cf4ee, lk-e6206e3f-adda-464a-9e9d-2ab0fa1ded1c)
+
+```text
+§3. Bij definitieve buitengebruikstelling van houders, al dan niet wegens lekken, wordt binnen een termijn van 36 maanden de houder geledigd, gereinigd en verwijderd met behoud van de toepassing van het besluit van de Vlaamse Regering van 17 februari 2012 tot vaststelling van het Vlaams reglement betreffende het duurzaam beheer van materiaalkringlopen en afvalstoffen.
+Bij materiële onmogelijkheid tot verwijderen van de houder, wordt binnen dezelfde termijn, in overleg met een milieudeskundige in de discipline houders voor gassen of gevaarlijke stoffen of met een bevoegd deskundige of voor de opslag van gevaarlijke vloeistoffen van groep 2 bestemd voor de verwarming van gebouwen met een erkende stookolietechnicus, de houder geledigd, gereinigd en worden de nodige maatregelen getroffen voor explosiebeveiliging en om bodem- en grondwaterverontreiniging te voorkomen..
+Vanaf 1 juni 2015 stelt de deskundige of de erkende stookolietechnicus naar aanleiding van de buitengebruikstelling van de houder een attest op waaruit ondubbelzinnig moet blijken dat de buitengebruikstelling werd uitgevoerd volgens de regels van het vak. Dit attest vermeldt bovendien de naam en het erkenningsnummer van de deskundige of de erkende stookolietechnicus. De Vlaamse minister kan de verdere minimaal vereiste inhoud en de vorm van het attest vaststellen.
+```
+
+### flemish-vlarem-ii-1995 p-0f774482b41e248fe316019b (cited by lk-e04c5bbd-a55b-40e6-868b-4396e89cf4ee, lk-e6206e3f-adda-464a-9e9d-2ab0fa1ded1c)
+
+```text
+ART. 6.5.1.1. (vanaf 2025-01-01)
+De bepalingen van dit hoofdstuk zijn van toepassing op particuliere opslaginstallaties waarvan de stookolietank een inhoud heeft van minder dan 5.000 kg. Met opslaginstallatie wordt bedoeld het geheel van vaste houder(s), het systeem tegen overvulling, leidingen, in voorkomend geval inkuiping en lekdetectiesysteem en alle toebehoren tot aan de verbrandingsinstallatie en dienstig voor de verwarming van een onroerend goed dat hoofdzakelijk als woongelegenheid wordt gebruikt.
+De opslaginstallaties en hun onderdelen dienen gebouwd, getransporteerd, geplaatst en aangesloten volgens bijlage 5.17.2 en de toepasselijke codes van goede praktijk.
+```
+
+### flemish-vlarem-ii-1995 p-28bbdbf39532d9e4451d2714 (cited by lk-e04c5bbd-a55b-40e6-868b-4396e89cf4ee, lk-e6206e3f-adda-464a-9e9d-2ab0fa1ded1c)
+
+```text
+ART. 6.5.1.3. (vanaf 2025-01-01)
+De houder is uitgerust met:
+1° een van de volgende systemen conform bijlage 5.17.7:
+a) een overvulwaarschuwingssysteem met een akoestisch signaal dat verwittigt zodra de te vullen houder voor 95% is gevuld, en dat hoorbaar is voor de leverancier. Het voormelde systeem kan mechanisch of elektronisch zijn. Een houder die geplaatst is voor 1 januari 2025, met alleen een alarmfluit als waarschuwingssysteem is maar afdoende tot en met 31 december 2035;
+b) een overvulbeveiligingssysteem waarbij de vloeistoftoevoer automatisch wordt afgesloten zodra de te vullen houder voor maximaal 98% is gevuld. Het voormelde systeem kan mechanisch of elektronisch zijn;
+2° een ontluchtingssysteem dat uitmondt op een plaats waar de mogelijke hinder voor de buurt zo beperkt mogelijk is. Alle nodige maatregelen worden getroffen om waterinfiltratie via het ontluchtingssysteem te voorkomen;
+3° een mogelijkheid tot peilmeting.
+```
+
+### flemish-vlarem-ii-1995 p-c2725fe15e6d8116eaf96dcb (context by lk-e04c5bbd-a55b-40e6-868b-4396e89cf4ee)
+
+```text
+ART. 6.5.1.5. (vanaf 2025-01-01)
+De houder mag alleen gevuld zijn met die brandstoffen waarvoor hij gebouwd is. De nodige maatregelen dienen genomen om het morsen van brandstof tijdens het vullen te voorkomen. Elke vulverrichting gebeurt onder het toezicht van de persoon, rechtspersoon of zijn aangestelde die instaat voor het gebruik of het in stand houden van de houder.
+Een houder met een rode merkplaat of een houder waarvan de merkplaat ontbreekt, kan niet worden gevuld. Vóór de levering wordt op verzoek van de brandstofleverancier het attest van de installatie of het attest van de laatste periodieke controle voorgelegd.
+```
+
+### flemish-vlarem-ii-1995 p-057439a9494883b3b4b750ab (context by lk-e0d29f2e-73d6-46f7-a981-6d4c35100d1a)
+
+```text
+ART. 5.17.3.3.1. (vanaf 2014-10-04)
+```
+
+### flemish-vlarem-ii-1995 p-aebfeaa35e2e35ad48ad398b (cited by lk-e0d29f2e-73d6-46f7-a981-6d4c35100d1a)
+
+```text
+§1. Met behoud van de toepasing van het koninklijk besluit van 21 oktober 1968 betreffende de opslagplaatsen voor vloeibaar gemaakte handelspropaan, handelsbutaan of mengsels daarvan in vaste ongekoelde houders, gewijzigd bij latere koninklijke besluiten, is deze subafdeling van toepassing op de opslagplaatsen voor gevaarlijke gassen, vermeld in rubriek 17.1.2.2 van de indelingslijst, in vaste houders.<?xml:namespace prefix = o ns = "urn:schemas-microsoft-com:office:office" />
+```
+
+### flemish-vlarem-ii-1995 p-bb132bcccdcf5aa0f9698a4a (context by lk-e0d29f2e-73d6-46f7-a981-6d4c35100d1a)
+
+```text
+§2. Behoudens wat bepaald is in artikel 5.17.3.3.17, is deze subafdeling niet van toepassing op de op 1 mei 1999 bestaande opslagplaatsen.
+```
+
+### flemish-vlarem-ii-1995 p-e1c7d90d00c103fc8f7291b2 (context by lk-e0d29f2e-73d6-46f7-a981-6d4c35100d1a)
+
+```text
+ART. 5.17.3.3.9. (vanaf 2017-02-23)
+Vullen van de houders
+```
+
+### flemish-vlarem-ii-1995 p-0b005421b0bf524ab8e5bcd0 (cited by lk-e0d29f2e-73d6-46f7-a981-6d4c35100d1a)
+
+```text
+§1. Nauwkeurige en schriftelijke onderrichtingen worden aan de aangestelde gegeven voor de verschillende te verrichten handelingen. Een aangestelde moet voortdurend aandachtig toezicht houden op de behandelingen die aan de gang zijn.
+```
+
+### flemish-vlarem-ii-1995 p-61bf4941f949521bf1d92da1 (context by lk-e0d29f2e-73d6-46f7-a981-6d4c35100d1a)
+
+```text
+§2. Bij het vullen van de houders mag het percentage van vulling van de hierna opgegeven tabel in functie van de dichtheid van de vloeistof op 15 °C niet overschreden worden, het percentage van vulling zijnde het quotiënt van het gewicht van de ingehouden vloeistof en het gewicht water dat de houder zou kunnen bevatten:
+1° maximaal percentage van vulling van de houders voor vloeibaar gemaakt handelspropaan, handelsbutaan of mengsels daarvan:
+Dichtheid van het gas of van het mengsel op 15 °C kg/l | bovengrondse houders | ingegraven houders alle inhoudsvermogens
+| van 0 tot 4,5 m³ | groter dan 4,5 m³
+0,497 - 0,504 | 41% | 44% | 45%
+0,505 - 0,511 | 42% | 45% | 46%
+0,512 - 0,520 | 43% | 46% | 47%
+0,521 - 0,528 | 44% | 47% | 48%
+0,529 - 0,537 | 45% | 48% | 49%
+0,538 - 0,545 | 46% | 49% | 50%
+0,546 - 0,553 | 47% | 50% | 51%
+0,554 - 0,561 | 48% | 51% | 52%
+0,562 - 0,568 | 49% | 52% | 53%
+0,569 - 0,576 | 50% | 53% | 54%
+0,577 - 0,585 | 51% | 54% | 55%
+0,586 - 0,592 | 52% | 55% | 56%
+0,593 - 0,601 | 53% | 56% | 57%
+0,602 - 0,609 | 54% | 57% | 58%
+0,610 - 0,618 | 55% | 58% | 59%
+0,619 - 0,627 | 56% | 59% | 60%
+```
+
+### flemish-vlarem-ii-1995 p-2bebc1da23844a1b6dccd45b (context by lk-e0d29f2e-73d6-46f7-a981-6d4c35100d1a)
+
+```text
+§3. Het is verboden een niet gekoelde en niet-vacuüm-geïsoleerde houder, zelfs gedeeltelijk, te vullen met een vloeistof waarvan de dampspanning, bij 50 °C voor de houders met een inhoudsvermogen van minder dan 5000 l, en bij 40 °C voor de houders met een inhoudsvermogen van minstens 5000 l, hoger is dan de maximale dienstdruk waarvoor de houder werd afgenomen.
+Lpg-systemen mogen slechts met vloeistof worden gevuld nadat ze vooreerst met de gasfase op minimale druk zijn gebracht.
+```
+
+### flemish-vlarem-ii-1995 p-37eed3bb264da00dfff1e590 (cited by lk-e0d29f2e-73d6-46f7-a981-6d4c35100d1a)
+
+```text
+§4. Tenzij anders vermeld in de omgevingsvergunning voor de exploitatie van de ingedeelde inrichting of activiteit, mogen de slangen die voor het vullen aangewend worden slechts in open lucht gebruikt worden.
+Voor de opslagplaatsen, ingedeeld in klasse 3, kan de erkende milieudeskundige toestemming verlenen om een gedeelte van de slang niet in open lucht te gebruiken. Deze toestemming dient uitdrukkelijk vermeld in het verslag van onderzoek van de opslagplaats.
+```
+
+### flemish-vlarem-ii-1995 p-f983229eba08444a4a6e629f (cited by lk-e0d29f2e-73d6-46f7-a981-6d4c35100d1a)
+
+```text
+§5. Het is verboden een vaste houder te vullen die zichtbare gebreken vertoont die de veiligheid kunnen schaden of die niet het voorwerp uitmaakt van een verslag opgesteld door een erkend organisme of een milieudeskundige in de discipline houders voor gassen of gevaarlijke stoffen, verslag waaruit blijkt dat de opslagplaats voldoet aan de reglementaire voorschriften en aan de opgelegde voorwaarden.
+```
+
+### flemish-vlarem-ii-1995 p-1309ce0598ea5f664496fa23 (context by lk-e0d29f2e-73d6-46f7-a981-6d4c35100d1a)
+
+```text
+ART. 5.17.3.3.12. (vanaf 2017-02-23)
+Herstelling van de houders voor vloeibaar gemaakt handelspropaan, handelsbutaan of mengsels daarvan in vaste ongekoelde houders
+```
+
+### flemish-vlarem-ii-1995 p-4c038979db98f02370a19dbc (context by lk-e6206e3f-adda-464a-9e9d-2ab0fa1ded1c)
+
+```text
+ART. 6.5.2.2. (vanaf 2025-01-01)
+De houders dienen in of boven een inkuiping geplaatst.
+Dubbelwandige houders en prefabconstructies als vermeld in artikel 6.5.2.1., dienen niet in of boven een inkuiping geplaatst mits ze uitgerust zijn met een permanent lekdetectiesysteem. Het lekdetectiesysteem beantwoordt aan de bepalingen, vermeld in bijlage 5.17.3, die bij dit besluit is gevoegd.
+Een inkuiping mag alleen de houder en zijn toebehoren omvatten. Enkel de leidingen vereist voor de exploitatie van de houder mogen door de inkuiping gevoerd worden en wel boven het peil dat bereikt zou zijn wanneer de inkuiping gevuld zou zijn met de totale nominale inhoud van de erin geplaatste houders.
+Indien zich hemelwater in de inkuiping kan bevinden dienen de nodige maatregelen getroffen om dit regelmatig te verwijderen zonder vervuiling van het milieu. Ongeacht de hoeveelheid water die zich eventueel in de inkuiping bevindt, moet deze steeds de totale maximale inhoud van de erin geplaatste houders kunnen opvangen.
+```
+
+### flemish-vlarem-ii-1995 p-8cc892f45fc83f89f3ac4353 (cited by lk-e6206e3f-adda-464a-9e9d-2ab0fa1ded1c)
+
+```text
+ART. 6.5.3.1. (vanaf 2025-01-01)
+```
+
+### flemish-vlarem-ii-1995 p-130414d4b37045b82d239545 (cited by lk-e6206e3f-adda-464a-9e9d-2ab0fa1ded1c)
+
+```text
+§ 1. Met behoud van toepassing van de bepalingen van het besluit van de Vlaamse Regering van 27 maart 1985 houdende reglementering van de handelingen binnen de waterwingebieden en de beschermingszones is de opslag van brandstoffen in rechtstreeks in de grond ingegraven houders toegelaten in :
+1° dubbelwandige houders uit metaal;
+2° houders uit gewapend thermohardende kunststoffen;
+3° houders uit roestvrij staal;
+4° prefabconstructies bestaande uit een prefab betonnen cilindrische houder waarin een enkelwandige metalen houder is geplaatst;
+5° opslagsystemen die naar voorkoming van bodem- en/of grondwaterverontreiniging toe dezelfde waarborgen bieden als voormelde houders; deze opslagsystemen moeten worden aanvaard door een milieudeskundige erkend in de discipline houders voor gassen of gevaarlijke stoffen; een attest van deze aanvaarding wordt opgesteld en ondertekend door de voormelde milieudeskundige; dit attest wordt ter inzage gehouden van de toezichthouder.
+```
+
+### flemish-vlarem-ii-1995 p-964d7cdaa6087cbe5e19ac4c (context by lk-e6206e3f-adda-464a-9e9d-2ab0fa1ded1c)
+
+```text
+§ 2. Met behoud van toepassing van de bepalingen van het besluit van de Vlaamse Regering van 27 maart 1985 houdende reglementering van de handelingen binnen de waterwingebieden en de beschermingszones is de opslag van brandstoffen in houders geplaatst in een groeve toegelaten in :
+1° de opslagwijzen vermeld in § 1;
+2° enkelwandige houders uit metaal.
+```
+
+### flemish-vlarem-ii-1995 p-236d1a6e0ea211886920556c (cited by lk-e6206e3f-adda-464a-9e9d-2ab0fa1ded1c)
+
+```text
+§ 3. Het hoogste punt van de houder moet minstens 0,50 m onder het maaiveld liggen. Het plaatsen van roerende of onroerende lasten boven de houder moet vermeden worden. Indien dit toch gebeurt moeten alle maatregelen genomen zijn om beschadigingen aan de houder te voorkomen o.a. door een voldoende draagkrachtige afdekking die de lasten (met uitzondering van het eventuele opvullings- en afdekkingsmateriaal) niet overdraagt op de houder.
+```
+
+### flemish-vlarem-ii-1995 p-e1ca23c8a38977fa17a37636 (context by lk-e6905fb2-d89c-4a1a-b4aa-d77281c0dc05)
+
+```text
+§ 4. Composteerinstallaties met een composteerruimte groter dan 10 m3; dienen voorzien te zijn van een vloeistofdichte vloer, die is uitgerust met een afwateringssysteem. Het afvloeiwater wordt opgevangen, indien nodig behandeld, en opgeslagen met het oog op het gebruik ervan voor het bevochtigen van de te composteren afvalstoffen.
+```
+
+### flemish-vlarem-ii-1995 p-992db88cff6442d32d8578d1 (cited by lk-e6905fb2-d89c-4a1a-b4aa-d77281c0dc05)
+
+```text
+ART. 5.2.2.4.1. (vanaf 2019-10-01)
+In de inrichting voor de opslag en behandeling van ongevaarlijke afvalstoffen kunnen vaste afvalstoffen worden verwerkt, als dat uitdrukkelijk vermeld is in de omgevingsvergunning voor de exploitatie van de ingedeelde inrichting of activiteit.
+```
+
+### flemish-vlarem-ii-1995 p-48a0550df67653b66af3af60 (context by lk-e6905fb2-d89c-4a1a-b4aa-d77281c0dc05)
+
+```text
+ART. 5.2.2.4.2. (vanaf 2019-10-01)
+```
+
+### flemish-vlarem-ii-1995 p-04dafe22e5658c84e9462a04 (context by lk-e6905fb2-d89c-4a1a-b4aa-d77281c0dc05)
+
+```text
+§ 2. De opslag geschiedt op ordelijke en veilige wijze op daartoe aangewezen vloeren of in containers, voor zover dit geen aanleiding geeft tot hinder en overeenkomstig het goedgekeurde werkplan. De opslag van de afval-stoffen, al dan niet in containers, gebeurt op een vloeistofdichte vloer die bestaat uit een betonnen of gelijkwaardige verharding met een afwateringssysteem.
+```
+
+### flemish-vlarem-ii-1995 p-0f950b68798d1248e52b8b98 (cited by lk-e6905fb2-d89c-4a1a-b4aa-d77281c0dc05)
+
+```text
+§ 3. In afwijking van § 1 en § 2 gebeurt het opslaan en behandelen van inerte afvalstoffen en niet-teerhoudend asfalt op een verharde niet-vloeistofdichte bodem, zonder dat die moet uitgerust zijn met een vloeistofdichte verharding.
+```
+
+### flemish-vlarem-ii-1995 p-ff4ebce8410efaade897122f (context by lk-e6905fb2-d89c-4a1a-b4aa-d77281c0dc05)
+
+```text
+§ 4. Om stof en lawaai te beperken kan in de omgevingsvergunning voor de exploitatie van de ingedeelde inrichting of activiteit, al dan niet ter aanvulling van het groenscherm, de aanleg van een aarden wal worden opgelegd.
+```
+
+### flemish-vlarem-ii-1995 p-3340c756cf5afaa201905541 (context by lk-ea14b4b9-0162-4c74-a709-bd91fa48dd35)
+
+```text
+ART 6.14.4. (vanaf 2023-10-14)
+De meetprocedure en de meetstrategie voor magnetische velden die afkomstig zijn van hoogspanningsverbindingen, zijn vastgelegd in bijlage 6.14.
+```
+
+### flemish-vlarem-ii-1995 p-a4ed681011992ca30c57a707 (cited by lk-ea14b4b9-0162-4c74-a709-bd91fa48dd35)
+
+```text
+ART. 5.29.0.6. (vanaf 2026-11-04)
+```
+
+### flemish-vlarem-ii-1995 p-7d314b9acf0840189715b82b (context by lk-ea14b4b9-0162-4c74-a709-bd91fa48dd35)
+
+```text
+§1. Dampen, nevels en afgassen worden op de plaats waar ze ontstaan opgevangen en zo nodig naar een afgasbehandelingsinstallatie geleid.
+```
+
+### flemish-vlarem-ii-1995 p-1acc7ee22447b3f8741188ea (cited by lk-ea14b4b9-0162-4c74-a709-bd91fa48dd35)
+
+```text
+Artikel 4.4.2.2 is niet van toepassing bij handelingen aan volumineuze metalen constructies, die noodzakelijkerwijs worden uitgevoerd in open lucht, zoals scheepsrompen, boven- en onderbouw van schepen, kunstwerken, masten, en dergelijke. Daarvoor kunnen in de omgevingsvergunning voor de exploitatie van de ingedeelde inrichting of activiteit evenwel specifieke maatregelen worden opgelegd.
+Voor installaties die ingedeeld zijn in de eerste klasse in de rubrieken 20.2 of 29.4 van de indelingslijst, zijn voor dioxinen en furanen de volgende emissiegrenswaarden en emissierichtwaarden van toepassing. De gemiddelden worden bepaald over een bemonsteringsperiode van minimaal zes uur en maximaal acht uur. De emissiewaarde heeft betrekking op de totale concentratie van dioxinen en furanen, berekend aan de hand van het begrip “toxische equivalentie”.
+a) nieuwe inrichtingen: emissiegrenswaarde: 0,1 ng TEQ/Nm³;
+b) bestaande inrichtingen: emissierichtwaarde: 0,1 ng TEQ/Nm³ en emissiegrenswaarde: 0,5 ng TEQ/Nm³;
+De richtwaarde wordt nagestreefd door toepassing van de beste beschikbare technieken zowel op het vlak van de ingezette grond- en hulpstoffen, wijziging of optimalisatie van de procesvoering, als door het gebruik van een efficiënte afgasbehandelingsinstallatie.
+De massaconcentratie dioxinen en furanen wordt gemeten volgens de voorschriften van de Belgische norm NBN EN 1948. Die concentratie wordt gemeten gedurende ten minste drie dagen per jaar, gelijkmatig gespreid over het jaar. Het tijdstip en de uitvoerder van de metingen worden uiterlijk 72 uur voor de aanvang van de metingen per faxbericht gemeld aan de toezichthouder.
+Deze metingen zijn evenwel niet verplicht voor bronnen die niet, of niet significant, bijdragen tot de emissies. Tenzij anders vermeld in de omgevingsvergunning voor de exploitatie van de ingedeelde inrichting of activiteit wordt het verlagen van de meetfrequentie of het geheel weglaten van de metingen op bepaalde bronnen alleen aanvaard als dat vooraf is goedgekeurd door de toezichthouder.
+Elke gemeten emissiegrenswaarde van dioxinen en furanen voldoet na verrekening van de nauwkeurigheid, vermeld in artikel 4.4.4.2, §5, aan de voorgeschreven emissiegrenswaarde. Als de gemeten concentratie, na verrekening van voormelde nauwkeurigheid, de emissiegrenswaarde overschrijdt, neemt de exploitant onmiddellijk de nodige maatregelen om de dioxine-emissie te verlagen en laat hij zo snel mogelijk en uiterlijk binnen de drie maanden na de vorige meting de volgende emissiemeting uitvoeren.
+Als de overschrijding van de emissiegrenswaarde meer dan 100% bedraagt, na verrekening van voormelde nauwkeurigheid, kan de toezichthouder de verplichte basisfrequentie van deze metingen verhogen, waarbij wordt rekening gehouden met de volgende beoordelingscriteria:
+a) de aanwezige processen en hun inherent risico op dioxinevorming;
+b) de productie- of smeltcapaciteit;
+c) de geschatte vuilvracht van de dioxine-uitstoot;
+d) de bestaande afgasbehandeling;
+e) alle meetresultaten van de voorbije jaren, de naleving van de emissiegrenswaarde en de mate waarin die eventueel werd overschreden;
+f) de stabiliteit van de procesvoering;
+g) de mogelijkheden tot bewaking van het proces en van de afgasbehandeling, zoals opvolging van de dosering van adsorbentia in de afgasbehandeling, ….
+Als bij de verhoogde basisfrequentie alle metingen van het jaar dat volgt op de beslissing tot verhoging van de frequentie, voldoen aan de emissiegrenswaarde, kan de toezichthouder beslissen om terug te vallen op de basisfrequentie van drie metingen per jaar.
+Als de overschrijding van de emissiegrenswaarde meer dan 150% bedraagt, kan de vergunningverlenende overheid ambtshalve, op basis van een evaluatieverslag van de toezichthouder, de exploitant verplichten om de dioxinen en furanen op continue wijze te bemonsteren met ten minste tweewekelijkse analyses. Die beslissing houdt ook rekening met de beoordelingscriteria, vermeld in het achtste lid. De vergunningverlenende overheid kan vervolgens, op vraag van de exploitant en op basis van een evaluatieverslag van de toezichthouder, in de omgevingsvergunning voor de exploitatie van de ingedeelde inrichting of activiteit toestaan dat de continue bemonstering mag worden beëindigd of dat de bemonsterings- of analysefrequentie mag worden verminderd. Een minimumvoorwaarde voor het verlenen van die toestemming is dat er in het voorgaande jaar geen overschrijdingen waren van de emissiegrenswaarde voor dioxinen en furanen bij periodieke metingen en van de drempelwaarde bij continue bemonstering.
+De basisfrequentie van drie metingen per jaar mag verminderd worden als alle metingen van drie opeenvolgende jaren voldeden aan de emissiegrenswaarde. In dat geval wordt vanaf het vierde jaar maar twee maal per jaar gemeten. Als de metingen in het vierde jaar ook voldoen aan de emissiegrenswaarde, mag vanaf het vijfde jaar maar een maal per jaar gemeten worden. Bij overschrijdingen van de emissiegrenswaarde wordt minstens de basisfrequentie van drie metingen per jaar opnieuw van kracht.
+Voor de processen waar afgasbehandeling noodzakelijk is, worden alle voorzorgen genomen om de bedrijfszekerheid van die zuivering te garanderen en op te volgen. Als de afgasbehandeling is gebaseerd op de injectie van adsorbentia, wordt die injectie continu opgevolgd en geregistreerd.
+```
+
+### flemish-vlarem-ii-1995 p-217d48b76433010c864bc9e1 (context by lk-ea14b4b9-0162-4c74-a709-bd91fa48dd35)
+
+```text
+In afwijking van het derde lid zijn voor sinterinstallaties voor dioxinen en furanen de volgende emissiegrenswaarden en emissierichtwaarden van toepassing op de geloosde afgassen bij een referentiezuurstofgehalte van 16%. De gemiddelden worden bepaald over een bemonsteringsperiode van minimaal zes uur en maximaal acht uur. De emissiewaarde heeft betrekking op de totale concentratie van dioxinen en furanen, berekend aan de hand van het begrip ‘toxische equivalentie’.
+1° nieuwe inrichtingen: emissierichtwaarde: 0,1 ng TEQ/Nm³ en emissiegrenswaarde: 0,5 ng TEQ/Nm³;
+2° bestaande inrichtingen: emissierichtwaarde: 0,4 ng TEQ/Nm³ en emissiegrenswaarde: 2,5 ng TEQ/Nm³ .
+De richtwaarde wordt nagestreefd door toepassing van de beste beschikbare technieken zowel op het vlak van de ingezette grond- en hulpstoffen, wijziging of optimalisatie van de procesvoering als door het gebruik van een efficiënte afgasbehandelingsinstallatie.
+```
+
