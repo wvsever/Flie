@@ -392,6 +392,59 @@ class LegalContextTests(unittest.TestCase):
                 self.assertTrue(candidates)
                 self.assertTrue(all(tuple(u["passages"]) in valid_four for u in candidates))
 
+    def test_vlarem_rubric_16_numeric_subitems_never_become_root_one(self):
+        # #1063: the archived range 47660–47680 mixes numbered
+        # subitems with bare classification cells and a genuine new rubric.
+        sid = "flemish-vlarem-ii-1995"
+        source = {"id": sid, "title": "Synthetic VLAREM consolidation",
+                  "authority": "LEGISLATION", "status": "VERIFIED", "sha256": "a" * 64}
+        lines = [
+            "ARTIKELEN", "Art. Rubriek 1. (vanaf 2026-11-03)",
+            "1. | Genuine unrelated root",
+            *[f"Root one continuation {i}" for i in range(25)],
+            "Art. Rubriek 15 tot 15.6. (vanaf 2026-11-03)",
+            "15. | Vehicle facilities", "15.6. | Vehicle storage",
+            "1° | Local storage threshold | 3 | | | | A",
+            "2° | Another local threshold | 2 | | | | B",
+            "Art. Rubriek 16 tot 18.7. (vanaf 2026-11-03)",
+            "16. | Gas facilities", "16.1 | Gas production",
+            "1° Local gas production item | 1 | M,X | A | M1 | O,S",
+            "2° Local hydrogen production item",
+            "3", "2", "1 | | B | M2", "1 | M,X | A | M1 | O,S",
+            "3° Other production item", "3", "2", "1 | | A | M2 | B",
+            "16.2. | Genuine next rubric",
+            "17. | Dangerous products", "17.4. | Synthetic storage threshold",
+        ]
+        blocks = [context.legal_index.Block(s, f"text line {i+1}", line=i+1)
+                  for i, s in enumerate(lines)]
+        context.legal_index.codex_text_dates(blocks)
+        rows = context.legal_index.passages(source, blocks)
+        labels = context.legal_index.rubric_block_labels(sid, blocks)
+        start = lines.index("16.1 | Gas production")
+        end = lines.index("16.2. | Genuine next rubric")
+        self.assertTrue(all(context.rubric_number(label[1]) == "16.1"
+                            for label in labels[start:end]))
+        self.assertEqual(context.rubric_number(labels[end][1]), "16.2")
+        units = context.projected_context_units(sid, rows, blocks, labels)
+        genuine_one, = [u for u in units if context.rubric_number(u.article) == "1"]
+        self.assertIn("Genuine unrelated root", genuine_one.text)
+        self.assertNotIn("Local gas production item", genuine_one.text)
+        local_row = next(row for row in rows
+                         if row["firstBlock"] <= start + 2 <= row["lastBlock"])
+        projected = context.legal_index.navigation_row(local_row, labels)
+        numbers = {context.rubric_number(label) for label in projected["rubricLocators"]}
+        self.assertIn("16.1", numbers)
+        self.assertNotIn("1", numbers)
+        for key in ("id", "firstBlock", "lastBlock", "sourceSha256", "versionStart", "versionEnd"):
+            self.assertEqual(projected[key], local_row[key])
+        self.assertEqual({row["id"] for row in rows}, {p for u in units for p in u.passages})
+        bundle = context.gather({sid: [local_row["id"]]}, {sid: source},
+                                lambda _: (rows, units), {})
+        self.assertFalse(any(context.rubric_number(u["article"]) == "1"
+                             for u in bundle["target"] + bundle["versions"]))
+        self.assertTrue(any(context.rubric_number(u["article"]) == "16.1"
+                            for u in bundle["target"]))
+
     def test_dated_non_rubric_annexes_keep_original_passages_and_versions(self):
         sid = "flemish-vlarem-ii-1995"
         source = {"id": sid, "title": "Synthetic VLAREM consolidation",
