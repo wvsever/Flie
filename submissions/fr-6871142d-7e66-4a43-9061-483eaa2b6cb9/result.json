@@ -1,0 +1,713 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-a3495ff0ced89c217108eaf9",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-20261220-1724-c9e8"
+  },
+  "baseCommit": "90a437f1b5931cc7f8c0f91bcde2f1ad0fabc407",
+  "startedAt": "2026-12-21T07:58:08Z",
+  "completedAt": "2026-12-21T08:40:27Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+    }
+  ],
+  "assigned": [
+    "lk-e8d354b7-09b3-4f8e-b5a1-726e3c9df04a",
+    "lk-eaaef543-8fe8-4bbe-8522-4e51e16b22dd",
+    "lk-eed6af13-dd44-4343-9f89-0cfb637f06d0",
+    "lk-f2920043-ee89-4f94-89af-c178dfe2187d",
+    "lk-f2b89e3c-a8fe-4b16-8a27-dc5e371f209b",
+    "lk-f7e21c94-7c2b-4e19-9a3f-5e86d02bc174",
+    "lk-f9cec5b0-5ad8-4681-aaee-022bd4e5f6a7",
+    "lk-fbd8a1e7-756a-47eb-ad45-d496ae2cb260",
+    "lk-fd82c7a6-9b32-4e6a-a19c-df7258a0b461",
+    "lk-fdf047de-d842-4f20-89cb-af114da55468"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-e8d354b7-09b3-4f8e-b5a1-726e3c9df04a",
+      "inputSha256": "4de929e6b5f684af75c427532d3818ed922de5707495d46b1836389344cfc674",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "For point 2 changes and installations above 1 MW, a new art. 6.1.4 inspection report must accompany notification. Link this distinct conditional evidence duty and distinguish standard dossiers.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current operative legal force and authoritative amendment/transition chain remain unresolved; recorded archive version dates alone do not establish applicability.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "missingSource": "Current authentic art. 6.1.5 and amendment chain; arts. 6.1.2-6.1.4 and 6.1.8-6.1.13, Energy Decree arts. 7.1.1 and 7.1.6."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-67f230aaeb9a8ccd6a5b87ac",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Current authentic art. 6.1.5 and amendment chain; arts. 6.1.2-6.1.4 and 6.1.8-6.1.13, Energy Decree arts. 7.1.1 and 7.1.6.",
+        "Duplicate check returned zero pairs but skipped one comparison bucket; exhaustive semantic uniqueness not established."
+      ],
+      "notes": "Immediate reporting by an expertise-dossier certificate beneficiary covers changes potentially affecting eligibility, number of certificates, minimum support or beneficiary identity. Art. 6.1.5 also requires a new inspection report with a point 2 change for renewable-electricity production installations strictly above 1 MW; standard dossiers report to network operator, not VEKA. VEKA can revoke or revise decisions, with retroactive correction where specified and a reasoned registered appeal within 20 days after receipt. The narrow notification predicate is supported.",
+      "attestation": {
+        "propositionSha256": "4de929e6b5f684af75c427532d3818ed922de5707495d46b1836389344cfc674",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-eaaef543-8fe8-4bbe-8522-4e51e16b22dd",
+      "inputSha256": "90897c02a233418100622a666386978516e433e4c91933a2e97aa7013b92d8e7",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Generic subject-to-derogations does not encode additional one- or two-percentage-point reductions for the specified borrower and income categories.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0/text",
+          "explanation": "The rate can never be negative; the statutory zero-percent floor must qualify the baseline formula.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current operative legal force and authoritative amendment/transition chain remain unresolved; recorded archive version dates alone do not establish applicability.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "missingSource": "Authentic current statutory rate publication and applicable date, Housing Code income thresholds and definitions, current amendment/transition and borrower eligibility."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b3b72802621e5c71832fbe30",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e9e1025af070038fe3c98c2c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8964b8e3f7dc529049cf371",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic current statutory rate publication and applicable date, Housing Code income thresholds and definitions, current amendment/transition and borrower eligibility.",
+        "Duplicate check returned zero pairs but skipped one comparison bucket; exhaustive semantic uniqueness not established."
+      ],
+      "notes": "The stated baseline is statutory interest minus three percentage points, from the second working day after publication of statutory rate by competent federal authority in Belgian Gazette. Paragraphs 2-3 specify an additional one or two points reduction for specified applicant and income categories. Paragraph 4 floors all rates at zero. VEKA notifies PMV/z-Leningen. New application category, eligible borrower and works are essential; rate is not an entitlement.",
+      "attestation": {
+        "propositionSha256": "90897c02a233418100622a666386978516e433e4c91933a2e97aa7013b92d8e7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-eed6af13-dd44-4343-9f89-0cfb637f06d0",
+      "inputSha256": "ae540fe4a7445016288f2caa871e4978ab810479b6a8bda40a022fac07416df6",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The payment clock depends on valid proof accepted under ministerial rules and an eligible, admissible dossier; do not infer payment merely from completion or a newly filed claim.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current operative legal force and authoritative amendment/transition chain remain unresolved; recorded archive version dates alone do not establish applicability.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "missingSource": "Full current paragraphs 1-3 and closure/transition provisions, accepted proof implementing rules, project permit cohort and budget."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9125c5f996f99e1a7d9b42e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-392321e7d6a1387349e0ccac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2732c95c51ef3bb9e5f7f41",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full current paragraphs 1-3 and closure/transition provisions, accepted proof implementing rules, project permit cohort and budget.",
+        "Duplicate check returned zero pairs but skipped one comparison bucket; exhaustive semantic uniqueness not established."
+      ],
+      "notes": "Paragraph 5 requires VEKA payment within three months after applicant supplies evidence of end of demolition. Minister may determine accepted documents. Paragraph 4 requires timely registration within three months of permit grant on pain of inadmissibility and specified declarations/evidence. Paragraph 6 includes recovery triggers for unfulfilled conditions, permit and ownership changes and noncompliant EPB. The narrow payment deadline is not a new grant entitlement.",
+      "attestation": {
+        "propositionSha256": "ae540fe4a7445016288f2caa871e4978ab810479b6a8bda40a022fac07416df6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-f2920043-ee89-4f94-89af-c178dfe2187d",
+      "inputSha256": "66b4765ef5f30d8cb6d66efcac33d62f6e4eee3f954fb636417c9aa3fb33bde5",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0/text",
+          "explanation": "Bind the relevant works and target-group commencement and substantive federal VAT eligibility, not a generic VAT commencement date. The exact cohorts remain unresolved.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current operative legal force and authoritative amendment/transition chain remain unresolved; recorded archive version dates alone do not establish applicability.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "missingSource": "Current federal reduced-VAT provisions, target-group and project-specific commencement dates, full grant closure/transition and current authentic amendment chain."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-215ae05d9965497802c88c0a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2732c95c51ef3bb9e5f7f41",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Current federal reduced-VAT provisions, target-group and project-specific commencement dates, full grant closure/transition and current authentic amendment chain.",
+        "Duplicate check returned zero pairs but skipped one comparison bucket; exhaustive semantic uniqueness not established."
+      ],
+      "notes": "Paragraph 7 excludes dossiers with permit application from the commencement date of reduced VAT for the relevant works and target group, where eligible under federal VAT law for a rate below 21 percent. This is eligibility, not actual election of reduced VAT. Relevant permit date and target group may vary; no single commencement date established. Paragraph 6 recovery is separate.",
+      "attestation": {
+        "propositionSha256": "66b4765ef5f30d8cb6d66efcac33d62f6e4eee3f954fb636417c9aa3fb33bde5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-f2b89e3c-a8fe-4b16-8a27-dc5e371f209b",
+      "inputSha256": "2328f67c07de0da2585093fa4b3429f80c7e62217698c772920e738e9fb4717d",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The joint E-level must comply with the applicable paragraph 1 cohort, not a uniform E-level; unknown existing characteristics follow paragraph 4 default-value rules. Keep the cross-referenced calculation requirements linked.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current operative legal force and authoritative amendment/transition chain remain unresolved; recorded archive version dates alone do not establish applicability.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "missingSource": "Authentic applicable EPB definitions, permit transition and calculation annexes, ministerial default specifications, current amendment chain."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-73851119b8901827a81f2cb6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-55c8933a5bc2911c750ed602",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08a8560d341315166bbe3d52",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-057c0ef4ec012298d977a8dd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic applicable EPB definitions, permit transition and calculation annexes, ministerial default specifications, current amendment chain.",
+        "Duplicate check returned zero pairs but skipped one comparison bucket; exhaustive semantic uniqueness not established."
+      ],
+      "notes": "Art. 9.1.11(6) default applies with one or more additional dwellings OR additional protected volume strictly greater than 800 m3, including prior demolition. Major energy renovation exception requires additional protected volume strictly above 800 m3 AND exactly one dwelling total, with whole dwelling calculation. Art. 9.1.17(3) imposes joint E-level meeting paragraph 1, which sets E90/E70/E60 by permit/notification cohort. Paragraph 4 uses ministerial default values where existing characteristics unknown. Threshold and exception are accurately bounded, but actual EPB duty and applicable cohort remain unverified.",
+      "attestation": {
+        "propositionSha256": "2328f67c07de0da2585093fa4b3429f80c7e62217698c772920e738e9fb4717d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-f7e21c94-7c2b-4e19-9a3f-5e86d02bc174",
+      "inputSha256": "7b1b3b12da859b9ec9fac6f77490cdc0031c6fa9bd713e68ec649ddad843fae5",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "Apply the EUR 100000 overall annual ceiling per agreement in addition to the FTE and percentage cost formulas.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "Applicant must be eligible under the sector-federation call and agreement framework; ordinary member contractors are not automatically subsidy recipients.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current operative legal force and authoritative amendment/transition chain remain unresolved; recorded archive version dates alone do not establish applicability.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "missingSource": "Current call specifications, eligible applicant definitions and budget, current authentic provisions and implementation chain."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-df8cbde6c67b63fa63f0f8b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a41a8213268cb83adc13ffbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-842b7e7a3df3776c9e4b351b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Current call specifications, eligible applicant definitions and budget, current authentic provisions and implementation chain.",
+        "Duplicate check returned zero pairs but skipped one comparison bucket; exhaustive semantic uniqueness not established."
+      ],
+      "notes": "Direct and exclusive project costs only, accepted personnel at up to two annual FTE and 100 percent, flat rate for operating and investment costs of 15 percent of accepted personnel subsidy. Paragraph 1 imposes call selection and overall EUR 100000 per sector federation agreement per year, and paragraph 3 maximum four years. This is a scheme for sector federation agreements aimed at non-energy-intensive member enterprises, not a direct general construction-company subsidy.",
+      "attestation": {
+        "propositionSha256": "7b1b3b12da859b9ec9fac6f77490cdc0031c6fa9bd713e68ec649ddad843fae5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-f9cec5b0-5ad8-4681-aaee-022bd4e5f6a7",
+      "inputSha256": "aacfd262ba6101c62dbd5170b55dbad3d26e4be19ba6d82ff4ba5344ff6cd11d",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The cross-reference contains substantive result obligations, including timed renovation and label thresholds. A reference alone does not establish when the interest exemption is earned; verify every applicable cohort.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current operative legal force and authoritative amendment/transition chain remain unresolved; recorded archive version dates alone do not establish applicability.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "missingSource": "Full article 7.9.2/0/1 original paragraphs and all amount/label/eligibility conditions, scheme closure and transition, authentic amendment history."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f9cec5b05ad8d6811aee022b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf445c85783899851a888001",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e9325c44f942e1f53ae711a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full article 7.9.2/0/1 original paragraphs and all amount/label/eligibility conditions, scheme closure and transition, authentic amendment history.",
+        "Duplicate check returned zero pairs but skipped one comparison bucket; exhaustive semantic uniqueness not established."
+      ],
+      "notes": "Archived paragraph 3 waives interest if borrower meets art. 7.9.2/0/1 conditions. Paragraph 2 otherwise applies statutory rate at credit agreement conclusion with minimum 2 percent. Targeted archive search identifies article 7.9.2/0/1 paragraph 2 result commitment within five years from inheritance opening or acceptance of gift and energy-label targets by loan amount and dwelling type; full original text not read. No historical or current entitlement inferred.",
+      "attestation": {
+        "propositionSha256": "aacfd262ba6101c62dbd5170b55dbad3d26e4be19ba6d82ff4ba5344ff6cd11d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-fbd8a1e7-756a-47eb-ad45-d496ae2cb260",
+      "inputSha256": "f97907ca59cc2a51964d107c393f06089f42c2d6a3a666f6860ab14265fbada1",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "Explicitly constrain the threshold to qualifying sole public organisation ownership/emphyteusis/superficies or electricity customer of those buildings, on the same access point.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Distinguish at-least 100 MWh from 2026 and previous strictly above 250 MWh cohort, and link the separate 60-day response duty; do not apply general-building threshold.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current operative legal force and authoritative amendment/transition chain remain unresolved; recorded archive version dates alone do not establish applicability.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "missingSource": "Current authentic article and applicable definition of public organisation and access point, actual ownership/offtake facts, chapter monitoring scope and amendment chain."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-50e8d67d7e72e0df5501297c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e8c750b8a27bbf7adc7bf86",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Current authentic article and applicable definition of public organisation and access point, actual ownership/offtake facts, chapter monitoring scope and amendment chain.",
+        "Duplicate check returned zero pairs but skipped one comparison bucket; exhaustive semantic uniqueness not established."
+      ],
+      "notes": "Art. 6.7.7 uses at least 100 MWh gross annual electricity offtake from 2026 for buildings connected to same access point and public organisations as sole owner, emphyteutic lessee or superficies holder, or electricity customers of those buildings. Previously more than 250 MWh from 2021. VEKA may request roof area and other necessary chapter monitoring data; recipients respond within 60 days after day of receipt. Art. 6.7.2 separately uses strictly more than 1 GWh. This data-request threshold is not a standalone PV installation obligation.",
+      "attestation": {
+        "propositionSha256": "f97907ca59cc2a51964d107c393f06089f42c2d6a3a666f6860ab14265fbada1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-fd82c7a6-9b32-4e6a-a19c-df7258a0b461",
+      "inputSha256": "c7d50f5bad74df60de8733397cf2ea0fae8525d24b93cfb8fe4d6290154a781b",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "General EPB scope exemptions and the separate EPN major-energy-renovation regime require checking, not only the EPW derogation.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Full dated Annex VII numeric tables and footnotes are not verified; a compliance workflow must not treat generic U/R reference as sufficient to calculate a specific component requirement.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "missingSource": "Full Annex VII applicable tables and footnotes, current EPB scope/definitions and EPN classification, authentic heritage and permit-cohort transition chain."
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current operative legal force and authoritative amendment/transition chain remain unresolved; recorded archive version dates alone do not establish applicability.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "missingSource": "Full Annex VII applicable tables and footnotes, current EPB scope/definitions and EPN classification, authentic heritage and permit-cohort transition chain."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-934b696d12b08179bd6f16da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6b6c7e2cea067d78e571d59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e9d81d8ca86855053b497fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08a8560d341315166bbe3d52",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a1ee4ad800e1e551cfa4c48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6dacdbcb13c083f40cd39c3c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full Annex VII applicable tables and footnotes, current EPB scope/definitions and EPN classification, authentic heritage and permit-cohort transition chain.",
+        "Duplicate check returned zero pairs but skipped one comparison bucket; exhaustive semantic uniqueness not established."
+      ],
+      "notes": "Art. 9.1.15(1) supports Annex VII maximum U/minimum R for new, renewed and post-insulated components. Both motivated VEKA derogations have the stated envelope percentages and generator conditions. Arts. 9.1.23 and .24 distinguish protected heritage and inventoried heritage exemptions, limited to existing non-rebuilt parts and relevant component types. Separate general EPB exclusions include standalone buildings below 50 m2 and qualifying small EPN units. Art. 9.1.17 also has EPN major-energy-renovation requirements, not only EPW. Annex VII search identified Gazette-linked numeric tables and footnotes, but full annex table not read; cannot assert actual U/R thresholds.",
+      "attestation": {
+        "propositionSha256": "c7d50f5bad74df60de8733397cf2ea0fae8525d24b93cfb8fe4d6290154a781b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-fdf047de-d842-4f20-89cb-af114da55468",
+      "inputSha256": "c03c663a82d4e07796dd6b92a26e99198e836d13ccb8c50ffd9052262ca4c5b5",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Explicitly encode the co-owner association financing-call evidence derogation for /8 points 2 and 5, including absence-of-association fallback.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing/0/text",
+          "explanation": "Invoice-date baseline is not the full drawdown window: the outer deadline is 36 months after signing. Link separately to avoid confusion between application and signing dates.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current operative legal force and authoritative amendment/transition chain remain unresolved; recorded archive version dates alone do not establish applicability.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "missingSource": "Current /8 category and co-ownership conditions, applicable drawdown and documentation rules, current authentic amendment/transition and eligibility."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e12647bdc7177f90a6d9ee10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9618b334e0927385f9876041",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-865aea62023f1ea43f94911e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Current /8 category and co-ownership conditions, applicable drawdown and documentation rules, current authentic amendment/transition and eligibility.",
+        "Duplicate check returned zero pairs but skipped one comparison bucket; exhaustive semantic uniqueness not established."
+      ],
+      "notes": "Art. 7.9.2/0/16 provides invoice-date baseline from application and last drawdown 36 months after signing. For individual borrowers in /8 points 2 and 5, where co-owner association exists, payout requires evidence of specific calls for financing by association; absent association, invoice baseline applies. Earlier application uses quotes or bills of quantities with separate six/twelve-month ages and max three tranches. Certain grants must repay loan early; recovery applies if not used that way. These are separate financing predicates.",
+      "attestation": {
+        "propositionSha256": "c03c663a82d4e07796dd6b92a26e99198e836d13ccb8c50ffd9052262ca4c5b5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 90a437f1b5931cc7f8c0f91bcde2f1ad0fabc407",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 10.4
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 90a437f1b5931cc7f8c0f91bcde2f1ad0fabc407",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.1
+    }
+  ],
+  "notes": "Independent bounded review of ten exact-digest shared prepared pool records. Original receipt/index match and refreshed evidence validation passed at 15ebeaf0f404ecfa44ec98e378bd26bc59c36f16. No known prior-review exposure in preparation, but no affirmative blindness attestation made. Cross-reference searches identify source gaps; excerpts are not attested as full passage reads. All dispositions remain INCOMPLETE. No legal approval or remediation."
+}
