@@ -219,7 +219,7 @@ jobs:
       cancel-in-progress: false
     permissions:
       contents: write
-      issues: read
+      issues: write # bounded defect intake, serialized with other Factory mutations
       pull-requests: read
     env:
       GH_TOKEN: ${{ github.token }}
@@ -300,6 +300,7 @@ jobs:
         id: answer
         if: steps.full_setup.outputs.required == '1'
         env:
+          FACTORY_ISSUE_TOKEN: ${{ github.token }}
           EVENT: ${{ github.event_name }}
           MODE: ${{ inputs.mode }}
           REQUEST_BRANCH: ${{ github.ref_name }}

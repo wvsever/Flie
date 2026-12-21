@@ -12,7 +12,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-from . import claims
+from . import claims, defect_intake
 
 
 def github_get(path, query=None):
@@ -28,8 +28,11 @@ def github_get(path, query=None):
         "X-GitHub-Api-Version": "2022-11-28",
     })
     try:
-        with urllib.request.urlopen(req, timeout=30) as response:
-            return json.load(response)
+        with urllib.request.build_opener(defect_intake.NoRedirect()).open(req, timeout=10) as response:
+            raw = response.read(12 * 1024 * 1024 + 1)
+            if len(raw) > 12 * 1024 * 1024:
+                raise claims.LedgerError("GitHub issue response too large")
+            return json.loads(raw)
     except (OSError, ValueError) as error:
         if isinstance(error, urllib.error.HTTPError) and error.code == 404:
             raise claims.ConflictError("GitHub issue or pull request not found") from None
