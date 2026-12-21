@@ -1827,23 +1827,33 @@ def op_bundle_review(ex, request, given, *, prefetched_context=None):
         raise invalid("contextBudget and prefetchLimit require prepared=true")
     if prepared and ("withFindingsFrom" in p or ("packageId" in p and "propositionIds" in p)):
         raise invalid("prepared review requires one selection and no previous findings")
+    package = None
     if "packageId" in p:
-        package = ex.find_package(request, p)
+        # A pool allocation deliberately does not appear in the ordinary queue
+        # or its queue.json files. A live, fenced REVIEWER claim is the durable
+        # membership authority for refreshing this package on a new main.
+        claim = (ex.require_live_claim(request, p["packageId"], p["fence"], "REVIEWER")
+                 if prepared and "fence" in p else None)
+        reference = claim.get("preparedPool") if claim else None
+        if reference is not None:
+            if ("queueRequestId" in p and p["queueRequestId"] != reference["requestId"]):
+                raise pool_refusal("queueRequestId differs from the claimed preparation")
+            package = {"packageId": claim["packageId"], "members": claim["members"]}
+        else:
+            package = ex.find_package(request, p)
         if package.get("scope", "").startswith("adversarial:"):
             if "propositionIds" in p or "withFindingsFrom" in p or p.get("includeChecks") or "fence" not in p:
                 raise invalid("adversarial bundle requires a live fence and no prior conclusions or alternate IDs")
-            claim = ex.require_live_claim(request, package["packageId"], p["fence"], "REVIEWER")
+            claim = claim or ex.require_live_claim(request, package["packageId"], p["fence"], "REVIEWER")
             if claim.get("adversarialBinding") != package["adversarialBinding"]:
                 raise invalid("adversarial bundle must match the claimed binding")
             verify_adversarial_binding(ex, ex.snapshot(False), claim["adversarialBinding"])
-    ids = package_ids(ex, request, p)
+    ids = p["propositionIds"] if "propositionIds" in p else (
+        [m["id"] for m in package["members"]] if package is not None else package_ids(ex, request, p))
     digests = ex.member_digests(ids)
-    if prepared and "packageId" in p:
-        package = ex.find_package(request, p)
+    if prepared and package is not None:
         if any(digests.get(m["id"]) != results_mod.member_digest(m) for m in package["members"]):
             raise Refusal("STALE", "PACKAGE_STALE", "prepare a fresh package before review")
-        if "fence" in p:
-            ex.require_live_claim(request, package["packageId"], p["fence"], "REVIEWER")
     with tempfile.TemporaryDirectory() as temp:
         out = pathlib.Path(temp) / "bundle.md"
         index = pathlib.Path(temp) / "bundle-index.json"
@@ -4525,6 +4535,7 @@ def op_issue(ex, request, given):
     if operation == "submit":
         required.update(pullRequest=integer(1, 2147483647),
                         headSha=pattern(re.compile(r"[0-9a-f]{40}"), "a commit SHA"))
+        optional["resolution"] = pattern(re.compile(r"(?:COMPLETE|PARTIAL)"), "COMPLETE or PARTIAL")
     p = params(given, required, optional)
     ledger = issueclaims.IssueLedger(
         claims.GitBackend(ex.root, ex.remote, branch="legal-factory/issue-claims"), ex.now,
@@ -4533,7 +4544,8 @@ def op_issue(ex, request, given):
         return ledger.status(p["issue"]), {}
     return ledger.transition(operation, p["issue"], request["sessionId"], request["requestId"],
                              sha256(dumps(request)), fence=p.get("fence"), ttl=p.get("ttl", 3600),
-                             pull_request=p.get("pullRequest"), head_sha=p.get("headSha")), {}
+                             pull_request=p.get("pullRequest"), head_sha=p.get("headSha"),
+                             resolution=p.get("resolution", "COMPLETE")), {}
 
 
 OPERATIONS = {
@@ -4610,7 +4622,15 @@ SERIALIZED = frozenset({"issues.claim", "issues.renew", "issues.release", "issue
                         "claims.claim", "claims.nextPrepared", "claims.renew", "claims.release", "claims.complete", "claims.expire",
                         "submit.result", "submit.temporal", "submit.reconciliation", "submit.repair", "defects.report"})
 READ_ONLY = frozenset(OPERATIONS) - SERIALIZED - PUBLICATION
-LANES = ("all", "read-only", "serialized", "publication", "core")
+ISSUE_OPERATIONS = frozenset({"issues.claim", "issues.renew", "issues.release", "issues.submit", "issues.status"})
+LANES = ("all", "read-only", "serialized", "publication", "issue", "core")
+
+
+def dedicated_issue_lane():
+    # The workflow definition comes from the pushed request commit. Older
+    # definitions have no issue job; keep their original serialized routing
+    # until refreshed. New definitions set this for every router and worker.
+    return os.environ.get("FACTORY_DEDICATED_ISSUE_LANE") == "true"
 
 # Only explicitly audited handlers that never need PDF extraction or evidence caches.
 # Package definition performs advisory source/passage binding checks, so it
@@ -4637,6 +4657,8 @@ def lane_of(raw):
     if isinstance(operation, str):
         if operation in PUBLICATION:
             return "publication"
+        if operation in ISSUE_OPERATIONS and dedicated_issue_lane():
+            return "issue"
         if operation in SERIALIZED:
             return "serialized"
     return "read-only"

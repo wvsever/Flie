@@ -216,6 +216,60 @@ class LegalContextTests(unittest.TestCase):
                              "opslagplaatsen van hout" in u["text"] for u in bundle["target"]))
         self.assertIn("uitgezonderd het stralen van een gebouw", context.render(bundle, {}, "test"))
 
+    def test_dated_non_rubric_annexes_keep_original_passages_and_versions(self):
+        sid = "flemish-vlarem-ii-1995"
+        source = {"id": sid, "title": "Synthetic VLAREM consolidation",
+                  "authority": "LEGISLATION", "status": "VERIFIED", "sha256": "a" * 64}
+        lines = [
+            "INHOUDSTAFEL", "ARTIKELEN", "Art. 6.5.7.2. (vanaf 2020-01-01)",
+            "Unrelated body text", "BIJLAGE 5.17.3. (vanaf 2025-01-01)",
+            "Synthetic leak detection requirements",
+            "BIJLAGE 5.17.7. (vanaf 2025-01-01)",
+            "Bijlage 5.17.7. Synthetic overfill requirements",
+            "Met behoud van de bepalingen van bijlage 5.17.3 bij dit besluit.",
+            *[f"Continuation of overfill annex {i}" for i in range(25)],
+            "BIJLAGE 5.17.8. (vanaf 2025-01-01)", "Different annex text",
+            "BIJLAGE 5.17.7. (vanaf 2026-01-01)", "Second overfill version",
+            "Art. 60. (vanaf 2026-01-01)", "Ordinary article restored",
+        ]
+        blocks = [context.legal_index.Block(s, f"text line {i+1}", line=i+1)
+                  for i, s in enumerate(lines)]
+        context.legal_index.codex_text_dates(blocks)
+        rows = context.legal_index.passages(source, blocks)
+        labels = context.legal_index.rubric_block_labels(sid, blocks)
+        units = context.projected_context_units(sid, rows, blocks, labels)
+        annexes = [u for u in units if context.annex_number(u.article) == "5.17.7"]
+        self.assertEqual(len(annexes), 2)
+        first = annexes[0]
+        self.assertIn("Continuation of overfill annex 24", first.text)
+        self.assertNotIn("Unrelated body text", first.text)
+        self.assertNotIn("Different annex text", first.text)
+        self.assertNotIn("Second overfill version", first.text)
+        self.assertNotIn("Art. 6.5.7.2", first.article)
+        self.assertIn("2025-01-01", first.article)
+        self.assertIn("2026-01-01", annexes[1].article)
+        self.assertTrue(any(u.article == "Art. 60" for u in units))
+        self.assertEqual({row["id"] for row in rows}, {pid for u in units for pid in u.passages})
+        self.assertEqual(rows, context.legal_index.passages(source, blocks))
+        canonical = next(row for row in rows if row["id"] == first.passages[-1])
+        nav = context.legal_index.navigation_row(canonical, labels)
+        self.assertEqual(nav["id"], canonical["id"])
+        self.assertEqual(nav["firstBlock"], canonical["firstBlock"])
+        self.assertEqual(nav["lastBlock"], canonical["lastBlock"])
+        self.assertEqual(nav["sourceSha256"], canonical["sourceSha256"])
+        self.assertEqual(nav["locatorStatus"], "ANNEX_NAVIGATION_PROJECTION")
+        self.assertTrue(any("Bijlage 5.17.7" in a for a in nav["annexLocators"]))
+        bundle = context.gather({sid: first.passages[:1]}, {sid: source},
+                                lambda _: (rows, units), {})
+        self.assertTrue(any(context.annex_number(u["article"]) == "5.17.7"
+                            for u in bundle["target"]))
+        self.assertTrue(any(context.annex_number(u["article"]) == "5.17.3"
+                            for u in bundle["outbound"] + bundle["target"]))
+        self.assertTrue(any("2026-01-01" in u["article"] and
+                            context.annex_number(u["article"]) == "5.17.7"
+                            for u in bundle["versions"] + bundle["target"]))
+        self.assertIsNone(context.legal_index.rubric_block_labels("example-act", blocks))
+
     def test_budget_omissions_keep_every_passage_locator(self):
         target = ARCHIVE["example-act-1990"][2].passages[:1]
         bundle = context.gather({"example-act-1990": target}, SOURCES, load, mentions())

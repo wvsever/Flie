@@ -694,10 +694,66 @@ def compare_material_baseline(ledger, baseline=None, baseline_commit=None,
     }
 
 
+def lifecycle_followups(obs, observations, records):
+    """Expose direct published successor transitions without transferring closure.
+
+    A result's declared successor IDs are leads, not proof of finding-specific
+    coverage. Current successor digests describe the pinned projection only.
+    """
+    if obs["closureVerified"]:
+        return []
+    matches = []
+    references = collections.Counter(h["reference"] for h in observations)
+    for h in observations:
+        i = h.get("item", {})
+        if (h["phase"] != "IMPROVEMENT" or h["actor"].get("role") != "IMPROVER"
+                or i.get("disposition") not in ("SPLIT", "MERGE", "SUPERSEDE")
+                or i.get("inputSha256") != obs["inputDigest"]
+                or protocol._instant(h["completedAt"]) <= protocol._instant(obs["completedAt"])):
+            continue
+        successors = []
+        for pid in sorted(set(i.get("successorIds", []))):
+            q = records.get(pid)
+            successors.append({
+                "propositionId": pid,
+                "currentDigest": q.get("propositionDigest") if q else None,
+                "lifecycle": q.get("lifecycle") if q else None,
+                "formalStatus": q.get("formalStatus") if q else None,
+                "evidenceValidation": q.get("evidenceValidation") if q else None,
+                "graphValidation": q.get("graphValidation") if q else None,
+                "state": "CURRENT_RECORD_LOCATED" if q else "CURRENT_RECORD_MISSING",
+            })
+        original = obs["finding"]
+        hashes_present = all(isinstance(d, str) and protocol.SHA.fullmatch(d) for d in (
+            obs.get("resultSha256"), h.get("resultSha256"), obs["inputDigest"], i.get("outputSha256")))
+        complete = (hashes_present and references[obs["resultReference"]] == references[h["reference"]] == 1
+                    and i.get("changeKind") == "SUBSTANTIVE" and successors
+                    and all(isinstance(x["currentDigest"], str) and protocol.SHA.fullmatch(x["currentDigest"])
+                            for x in successors))
+        matches.append({
+            "observationId": obs["observationId"],
+            "originResultReference": obs["resultReference"],
+            "originResultSha256": obs.get("resultSha256"),
+            "originFindingId": original["id"],
+            "originFindingSha256": queue.sha(original),
+            "originInputDigest": obs["inputDigest"],
+            "transitionResultReference": h["reference"],
+            "transitionResultSha256": h.get("resultSha256"),
+            "transitionOutputDigest": i.get("outputSha256"),
+            "transitionOutputMatchesCurrent": i.get("outputSha256") == obs["currentDigest"],
+            "disposition": i["disposition"],
+            "successors": successors,
+            "state": ("INDEPENDENT_SUCCESSOR_RECONCILIATION_REQUIRED"
+                      if complete else "TRANSITION_BINDING_INCOMPLETE"),
+        })
+    return sorted(matches, key=lambda x: (x["transitionResultReference"], x["disposition"]))
+
+
 def build(projection, report_rows, history, registry=None, checklist=""):
     """Use the existing result index and projection; no additional corpus or source parsing."""
     as_of = projection["asOf"]
     rows = {r["propositionId"]:r for r in report_rows}
+    records = {q["propositionId"]: q for q in projection["records"]}
     ledger = []
     for q in projection["records"]:
         pid = q["propositionId"]
@@ -763,6 +819,7 @@ def build(projection, report_rows, history, registry=None, checklist=""):
                 elif any(r["outcome"] == "RESOLVED" for r in obs["resolutionHistory"]):
                     obs["state"] = "RESOLUTION_REVERIFICATION_REQUIRED"
                 obs["correctionFollowups"] = correction_followups(obs, observations)
+                obs["lifecycleFollowups"] = lifecycle_followups(obs, observations, records)
                 ledger.append(obs)
     ledger.sort(key=lambda f:f["observationId"])
     grouped, overlaps = collections.defaultdict(list), collections.defaultdict(set)
@@ -788,6 +845,8 @@ def build(projection, report_rows, history, registry=None, checklist=""):
                        "correctionFollowupCounts":dict(sorted(collections.Counter(
                            c["nextAction"] for f in ledger for c in f["correctionFollowups"]).items())),
                        "resolutionReviewTargetSummary": {k: v for k, v in review_targets.items() if k != "groups"},
+                       "lifecycleFollowupCounts": dict(sorted(collections.Counter(
+                           c["state"] for f in ledger for c in f["lifecycleFollowups"]).items())),
                        "scopeMetrics":scope_metrics(ledger, gaps, rows),
                        "sourceCandidates":len(gaps),
                        "constructionBlockingClassification":"CONSERVATIVE_CANDIDATE_NOT_VERIFIED",
@@ -818,6 +877,11 @@ def markdown(report):
                   "Counts are correction links, not distinct findings or live claim eligibility.", "",
                   "| Next action | Count |", "|---|---:|"]
         lines += [f"| {k} | {v} |" for k, v in sorted(s["correctionFollowupCounts"].items())]
+    if s.get("lifecycleFollowupCounts"):
+        lines += ["", "## Historical successor transition leads", "",
+                  "Direct published transition links only; no finding-specific coverage or closure inferred.", "",
+                  "| State | Count |", "|---|---:|"]
+        lines += [f"| {k} | {v} |" for k, v in sorted(s["lifecycleFollowupCounts"].items())]
     targets = s.get("resolutionReviewTargetSummary")
     if targets:
         lines += ["", "## Digest-bound resolution review targets", "",
