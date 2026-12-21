@@ -1375,10 +1375,21 @@ def health_report(args, now=None):
     combined_context = context_telemetry.ContextTelemetry()
     current_sample = sample_response_window(args, store, responses, combined_context)
     previous_sample = sample_response_window(args, store, previous, combined_context)
+    # One independent read of the authoritative ledger; never renew or expire
+    # claims from the health reporter. Reporting remains useful if unavailable.
+    try:
+        ledger_commit, ledger_data = claims.GitBackend(ROOT, args.remote, remote.CLAIMS_BRANCH).fetch()
+        live_context = context_telemetry.live_review_claims(ledger_data, now)
+        live_context.update(ledgerCommit=ledger_commit, available=True)
+    except (claims.LedgerError, ValueError, TypeError, KeyError, OSError):
+        live_context = {"available": False, "reason": "LEDGER_SNAPSHOT_UNAVAILABLE",
+                        "currentlyStoppedAgents": None}
+
     def utc(epoch):
         return datetime.datetime.fromtimestamp(epoch, datetime.timezone.utc).isoformat()
 
-    return {"snapshotAt": utc(now), "reportingSchemaVersion": "1.5.0",
+    return {"snapshotAt": utc(now), "reportingSchemaVersion": "1.6.0",
+            "liveLegislativeContextExposure": live_context,
             "window": {"startExclusive": utc(since), "endInclusive": utc(now)},
             "previousWindow": {"startExclusive": utc(previous_start), "endInclusive": utc(since),
                                "recentResponses": len(previous) if store.tip else None,

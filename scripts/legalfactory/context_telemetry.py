@@ -5,7 +5,10 @@ not proof that its session stopped, and a subsequent review is not legal approva
 No source excerpts, free-text reasons or session identifiers are reported.
 """
 import collections
+import datetime
 import re
+
+from . import claims
 
 BLOCK_REASON_PREFIX = "LEGISLATIVE_CONTEXT_INCOMPLETE:"
 PROP = re.compile(r"lk-[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}")
@@ -157,3 +160,70 @@ class ContextTelemetry:
                         "Later accepted review is recovery of observed review work, not legal approval. "
                         "No heartbeat or measured agent idle time is available.",
         }
+
+
+def live_review_claims(ledger, now):
+    """Pinned ledger snapshot; a renewal is not an agent heartbeat.
+
+    Do not infer agent liveness, reallocate work or treat warning flags as
+    reviewer-reported blockers. Count active leases separately from expired ones.
+    """
+    def epoch(value):
+        if not isinstance(value, str):
+            return None
+        try:
+            dt = datetime.datetime.fromisoformat(value.replace("Z", "+00:00"))
+            return dt.timestamp() if dt.tzinfo is not None else None
+        except (ValueError, OverflowError):
+            return None
+
+    live, warned, unknown, blind, aged, expired = [], [], [], [], [], 0
+    warning_ages = []
+    for claim in ledger["claims"]:
+        if claim.get("role") != "REVIEWER" or not claim.get("exclusiveLR7C"):
+            continue
+        if claim.get("state") not in claims.ACTIVE:
+            continue
+        expires = epoch(claim.get("expiresAt"))
+        if expires is None:
+            continue
+        if expires <= now:
+            expired += 1
+            continue
+        live.append(claim)
+        prepared = claim.get("preparedPool")
+        states = prepared.get("states") if isinstance(prepared, dict) else None
+        has_warning = False
+        if not isinstance(states, list) or not states:
+            unknown.append(claim)
+        else:
+            if "INDEPENDENCE_BLOCKED" in states:
+                blind.append(claim)
+            if CONTEXT_STATES.intersection(states):
+                warned.append(claim)
+                has_warning = True
+        last = epoch(claim.get("heartbeatAt"))
+        if last is not None and last <= now:
+            age = now - last
+            aged.append(age)
+            if has_warning:
+                warning_ages.append(age)
+    return {
+        "ledgerRevision": ledger["revision"],
+        "liveExclusiveLR7CReviewerClaims": len(live),
+        "distinctLiveReviewerSessions": len({c["session"] for c in live}),
+        "liveAssignedMemberCount": sum(len(c["members"]) for c in live),
+        "liveClaimsWithPreparationContextWarnings": len(warned),
+        "liveClaimsWithUnknownPreparationState": len(unknown),
+        "liveClaimsWithIndependenceWarnings": len(blind),
+        "liveWarningMemberCount": sum(len(c["members"]) for c in warned),
+        "expiredButNotTransitionedReviewerClaims": expired,
+        "leaseActivityAgeSamples": len(aged),
+        "liveClaimsWithoutLeaseActivityFor30Minutes": sum(age >= 1800 for age in aged),
+        "liveWarningClaimsWithoutLeaseActivityFor30Minutes": sum(age >= 1800 for age in warning_ages),
+        "oldestLeaseActivityAgeSeconds": round(max(aged), 2) if aged else None,
+        "currentlyStoppedAgents": None,
+        "coverage": "Pinned ledger, exclusive LR7-C reviewer leases only. Preparation flags are historical "
+                    "at allocation; lease activity is acquisition or renewal, not a model heartbeat. "
+                    "No inference of agent inactivity or legal completeness.",
+    }
