@@ -1561,8 +1561,10 @@ def reconcile_group(q, pr, owner, owner_token, listed=None):
         require(not q.unresolved_threads(fresh["number"])
                 and q.owner_merge_allowed(fresh, BOT, list(q.pages(f"/pulls/{fresh['number']}/reviews"))),
                 "group review changed")
+        sources = []
         for number, sha in data["members"]:
             source = q.api("GET", f"/pulls/{number}")
+            sources.append(source)
             require(eligible(q, source, owner) and source["head"]["sha"] == sha
                     and not q.unresolved_threads(number)
                     and q.queue_merge_allowed(source, owner, list(q.pages(f"/pulls/{number}/reviews")))
@@ -1601,6 +1603,11 @@ def reconcile_group(q, pr, owner, owner_token, listed=None):
         q.notice(f"Merged group #{fresh['number']}: " + ", ".join(f"#{n}" for n, _ in data["members"]))
         batch_diagnostic(q, "merged", group=fresh["number"], base=data["base"], head=head, tree=tree,
                          members=[n for n, _ in data["members"]])
+        # Group integration does not itself prove a constituent PR was merged.
+        # The targeted closure reconciler independently checks every source.
+        post_merge = getattr(q, "post_merge_issue_closures", None)
+        if post_merge is not None:
+            post_merge(sources, True)
         return "merged"
     except _recovery.InfrastructureFailure as error:
         return close(q, pr, f"infrastructure: {error}", infrastructure=error)
