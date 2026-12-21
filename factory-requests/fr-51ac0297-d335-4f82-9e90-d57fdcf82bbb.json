@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-51ac0297-d335-4f82-9e90-d57fdcf82bbb",
+  "sessionId": "chatgpt-20261221-2057-crossrefs",
+  "operation": "defects.report",
+  "parameters": {
+    "component": "issues.status",
+    "defectKey": "closure-deferred-until-continuous-queue-exits",
+    "title": "COMPLETE issue closure delayed until continuous merge-queue worker exits",
+    "expected": "Reconcile verified COMPLETE registrations promptly after protected merge without waiting for unrelated queue reservations or CI.",
+    "actual": "PR #1116 merged at 20:44:14 UTC; issues.status at 20:45:26 returned COMPLETE_MERGED_ISSUE_OPEN. Trusted run 50894526992 closed issue #1075 at 21:07:28 UTC, 1394 seconds after merge. The workflow schedules closure only after the continuous reconcile loop.",
+    "reproduction": "Read canonical status receipts fr-905d2941-f132-445b-ac39-45155217f60b and fr-f36d6ce6-68f0-40e1-980f-0db30b6df5c8, GitHub PR #1116 and issue #1075 events, and trusted queue run 50894526992 job 157099027080. Inspect .github/workflows/merge-queue.yml: closure is a trailing step after a 24-minute continuous reconciliation loop.",
+    "impact": "Agents cannot observe completion or reliably measure issue throughput during long queue runs; backlog appears unresolved for up to a worker budget even after successful integration.",
+    "evidenceRequestIds": [
+      "fr-197f70cf-4fc6-48bc-855c-d3e4c782f4ba",
+      "fr-905d2941-f132-445b-ac39-45155217f60b",
+      "fr-f36d6ce6-68f0-40e1-980f-0db30b6df5c8"
+    ],
+    "distinctFrom": [
+      1080
+    ]
+  },
+  "baseCommit": "1736d8f55c5c04102ee8cd46d563d03bdf9a167c",
+  "createdAt": "2026-12-21T21:18:30Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
