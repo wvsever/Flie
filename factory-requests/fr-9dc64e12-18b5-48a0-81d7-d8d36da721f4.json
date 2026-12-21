@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-9dc64e12-18b5-48a0-81d7-d8d36da721f4",
+  "sessionId": "chatgpt-20261221-ctx-7f28d1",
+  "operation": "defects.report",
+  "parameters": {
+    "component": "source.search",
+    "defectKey": "annex-passages-inherit-unrelated-article",
+    "title": "VLAREM annex passages inherit unrelated article locator",
+    "expected": "Annex text has its own provision locator; context groups and target selection respect annex boundaries.",
+    "actual": "Searching for Annex 4.2.5.1 returns its explicit heading in passage p-b01703d4ebd0ddb668b0d53e with unrelated article metadata Art. 5.32.7bis. Consecutive annex passages in the prepared package carry the same wrong metadata.",
+    "reproduction": "Read the successful source.search response and search.txt for query bijlage 4.2.5.1 in flemish-vlarem-ii-1995. Compare the explicit annex heading in p-b01703d4ebd0ddb668b0d53e with article metadata. In the prepared allocation receipt, inspect p-3e2fb30f90c3006e2632bb96 and p-0a70006077381400491dd36a and the context target grouping.",
+    "impact": "Incorrect provision navigation, unrelated target context, inflated omission counts and risk of missing material annex context.",
+    "evidenceRequestIds": [
+      "fr-637d49ac-d80a-4cb7-b862-c4a5e0dc8192",
+      "fr-96c8a314-257f-4b79-9d6a-e2b4f8d71035"
+    ]
+  },
+  "baseCommit": "04fa9727227dff0b8ca0c85ae6cd1044bb7bcdd0",
+  "createdAt": "2026-12-21T14:47:00Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
