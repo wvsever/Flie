@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-3bff1745-b938-4ba7-8cb6-264e5ca70b59",
+  "sessionId": "gpt62-annex-reconcile-20261221-2058",
+  "operation": "defects.report",
+  "parameters": {
+    "component": "merge-queue",
+    "defectKey": "synchronized-complete-closure-rejects-octopus-merge-group",
+    "title": "Synchronized COMPLETE issue closure rejects valid batch merge commits",
+    "expected": "A trusted reconciler can verify a registered COMPLETE source head synchronized by signed clean main merges when it is an exact member parent of a protected multi-PR merge group.",
+    "actual": "Issue 1125 is still open after merged COMPLETE PR 1132. Queue run 50905009146 emitted MERGED_PR_BINDING_CHANGED. The merged commit 0b73a8112c534d96cdf1dd7b24b447dafa5ac0e0 has three parents: pre-merge main and exact source heads of 1132 and 1133. verified_synchronized_head uses merge_parents, which rejects any final commit other than two parents.",
+    "reproduction": "Read issues.status for 1125 and 1129; inspect the shared merge commit parents, signed synchronization commit a5989069f5ece4e675b4cae4c4c1ec89f093ab68 and trusted queue job 157141724421. Compare issueclosure.verified_synchronized_head with the merge group commit construction. Distinct from issue 1128: reconciliation ran and refused the binding, not merely delayed execution.",
+    "impact": "Valid completed issue fixes remain open indefinitely when synchronized source PRs are integrated in protected merge groups. Do not bypass ancestry, exact head membership, signed synchronization or clean tree replay.",
+    "evidenceRequestIds": [
+      "fr-3bff1745-b938-4ba7-8cb6-264e5ca70b53",
+      "fr-3bff1745-b938-4ba7-8cb6-264e5ca70b57",
+      "fr-3bff1745-b938-4ba7-8cb6-264e5ca70b58"
+    ]
+  },
+  "baseCommit": "ca8803d778cfe0d290ecbf83ac3a82b2a951d109",
+  "createdAt": "2026-12-21T21:47:13Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
