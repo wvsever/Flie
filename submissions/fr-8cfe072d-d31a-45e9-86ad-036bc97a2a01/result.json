@@ -1,0 +1,766 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-8f048236bff49d34308cde89",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "gpt62-lr7c-20261220-1723"
+  },
+  "baseCommit": "bd9ccb3df1763eba7026f936c39a1e464fbf6271",
+  "startedAt": "2026-12-21T08:43:56Z",
+  "completedAt": "2026-12-21T09:01:47Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-permit-free-acts-amendment-decree-2016-07-15",
+      "sourceSha256": "b81f5c79d02ed4bab1050559bcaf18f0bd2a59e18c64dbcd4fdeb6927c077cc8"
+    },
+    {
+      "sourceId": "flemish-permit-free-acts-amendment-decree-2026-02-06",
+      "sourceSha256": "86cf19c1ed7fa768c58cc8d316e7cb3e8dc0239739dc610dcdcf6be86087c657"
+    },
+    {
+      "sourceId": "flemish-permit-free-acts-architect-amendment-decree-2026-07-10",
+      "sourceSha256": "e72f2002172483d6d7ac46c8543ae968b8ce7519dfde9c8768e2da16189bdcb7"
+    },
+    {
+      "sourceId": "flemish-permit-free-acts-decree-2010-07-16",
+      "sourceSha256": "6a35a78aaa9341d0ed053abfaf21d83cd851478e198a675b40a67f480a9db688"
+    },
+    {
+      "sourceId": "flemish-permit-free-acts-decree-2010-07-16-codex",
+      "sourceSha256": "ce0e2a7423767d22f1927775adf3f322bb637f7ffa9b8fad08c44ee2161f3d8a"
+    },
+    {
+      "sourceId": "flemish-permit-government-decree-2015",
+      "sourceSha256": "e59bf004a362ca1fc567824c31ea42270f7ce6cbdb717db23103cd11aaf2955e"
+    }
+  ],
+  "assigned": [
+    "lk-37918b28-150f-45ba-89e1-b637527bc4bf",
+    "lk-37e9d586-bb62-4535-84c5-998610ba3c5e",
+    "lk-44311a43-16ed-4519-bd6e-ccdd6460d09f",
+    "lk-4f6ad5e4-9c75-4e6f-99dc-657469c37cee",
+    "lk-7c49be52-b2ac-41c1-a4ea-802e398bcdc5",
+    "lk-9eb4fc78-583d-4c17-87bb-2ff364c97ac6",
+    "lk-c2687d0a-492a-4e32-97b2-782ba483e9da",
+    "lk-db306c74-cdbd-4750-8bbd-c4eb36f7c7b2",
+    "lk-dc8a2a02-aa06-4e78-a633-7ba36b355ddf",
+    "lk-e13cab2c-e8ed-4448-8753-ad2bcf503c93"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-37918b28-150f-45ba-89e1-b637527bc4bf",
+      "inputSha256": "d82707338f7d9f9890c27b3a43477605e0ad7fdab62f7473b0d5c9d907cbaff0",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Article 11.1 first paragraph exempts government-placed or government-commissioned small technical infrastructure with the particular purpose of collecting or publishing health, environmental or safety data. Second paragraph separately exempts technical constructions of general interest with 5 m height and 30/60 m³ above-ground volume conditions by domain. The private-domain clause uses 'en wanneer' in the heritage/distance exclusion; interpretation of that conjunction needs authoritative confirmation rather than silently changing the logical operator. Article 11.9 is an additional EIA annex exclusion applying to all Articles 11.1–11.8. The distinct eligibility mechanisms should not be combined.",
+          "proposedCorrection": "Separate the public-authority data infrastructure exemption from technical constructions of general interest. Preserve precise domain, volume/height and heritage conditions and Article 11.9 exclusion; resolve the private-domain wording against authentic source and official interpretation.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d8980cd901f08830c10c119d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b36c2d9b6f1ccd35642071a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-455822b4f5ba35909e6d3c0c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-832f8972fd17603d4384827f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3a030b9950e11441a623c65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-605c949c5f9e5c928b77d09d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full authentic text and subsequent amendment/commencement chain of the Flemish permit-exemption decree, including general conditions Articles 1.2–1.6 and applicable VCRO, heritage, environmental assessment and local planning instruments; verify the concrete site and permit facts.",
+        "Authoritative definition of general-interest technical construction; Annex 1 to EIA decree of 24 October 2025 and applicable heritage definitions; interpretation of Article 11.1 second paragraph private-domain conjunction."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "d82707338f7d9f9890c27b3a43477605e0ad7fdab62f7473b0d5c9d907cbaff0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Original prepared pool evidence reused. Assigned operative and adjacent bundle passages examined; full omitted context and original source layouts not verified. Prior-review exposure reported for every member; no blind review asserted. Proposition digests revalidated against latest main; intervening commits changed Factory code/documentation only. Article 11.1 first paragraph exempts government-placed or government-commissioned small technical infrastructure with the particular purpose of collecting or publishing health, environmental or safety data. Second paragraph separately exempts technical constructions of general interest with 5 m height and 30/60 m³ above-ground volume conditions by domain. The private-domain clause uses 'en wanneer' in the heritage/distance exclusion; interpretation of that conjunction needs authoritative confirmation rather than silently changing the logical operator. Article 11.9 is an additional EIA annex exclusion applying to all Articles 11.1–11.8. The distinct eligibility mechanisms should not be combined."
+    },
+    {
+      "propositionId": "lk-37e9d586-bb62-4535-84c5-998610ba3c5e",
+      "inputSha256": "6d22401e536d256605c1c223461b19dc95f6a1aeb02f4072eaefb0391192c292",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The Codex Article 1.3 and operative amendments of 2015 Article 664 and 2016 Article 2 support the proposition's identification of a misplacement in the Justel consolidation. The 2016 explanatory report supports but does not itself impose the rule. Article 1.4 expressly includes both subdivision permits and environmental permits for subdivision of land less than fifteen years old, not on the municipal list under VCRO Article 4.4.1 §3. Article 1.6 covers acts wholly or partly within classified watercourse beds/strips, ditch servitudes or riparian zones and refers to the watercourse OR ditch manager for the derogation. The combined title and conditions need the exact permit categories and linked definitions rather than generic subdivision terminology; no broad exemption from other legislation follows.",
+          "proposedCorrection": "Preserve the resolved Article 1.3 textual conflict and its amending evidence; explicitly distinguish both subdivision permit types and statutory municipal list, and bind the watercourse/ditch-manager exceptions and current source versions. Split general limits into separately reusable prerequisite records.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5e852954790032a399c3d2f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32e33dc16e3d55ae29dc54c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4fca4e60d9b76ab34f1a436",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7586c4a72d68980d67d91330",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1b569eaf483168d9cd65c91",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-413f6dff82de3eb96e2d2524",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db62df27f549c3d1595f9a97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ca809d0683194046d32f895",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c0164bf024c85d4d3b0c00c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9552c33c2fc2862b760b576",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7a4fccf269555d4f8f83cd0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03c47f66de1acf65fdf8a19a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0429990d80e1b406a810b27",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5f92665e9bd4c39ee58ae73",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b41d391572d3f468a95d5425",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fff6dbcbbd1b6f0504f76b6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5e1dfb8ffe3504d59ace167",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b64ca42d38b6b67f6895f3df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc44b9d31c668224be67d042",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full authentic text and subsequent amendment/commencement chain of the Flemish permit-exemption decree, including general conditions Articles 1.2–1.6 and applicable VCRO, heritage, environmental assessment and local planning instruments; verify the concrete site and permit facts.",
+        "VCRO Articles 4.2.3 and 4.4.1 §3; statutory watercourse and riparian definitions; authentic commencement evidence for Article 1.2 uncertain amendment."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "6d22401e536d256605c1c223461b19dc95f6a1aeb02f4072eaefb0391192c292",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Original prepared pool evidence reused. Assigned operative and adjacent bundle passages examined; full omitted context and original source layouts not verified. Prior-review exposure reported for every member; no blind review asserted. Proposition digests revalidated against latest main; intervening commits changed Factory code/documentation only. The Codex Article 1.3 and operative amendments of 2015 Article 664 and 2016 Article 2 support the proposition's identification of a misplacement in the Justel consolidation. The 2016 explanatory report supports but does not itself impose the rule. Article 1.4 expressly includes both subdivision permits and environmental permits for subdivision of land less than fifteen years old, not on the municipal list under VCRO Article 4.4.1 §3. Article 1.6 covers acts wholly or partly within classified watercourse beds/strips, ditch servitudes or riparian zones and refers to the watercourse OR ditch manager for the derogation. The combined title and conditions need the exact permit categories and linked definitions rather than generic subdivision terminology; no broad exemption from other legislation follows."
+    },
+    {
+      "propositionId": "lk-44311a43-16ed-4519-bd6e-ccdd6460d09f",
+      "inputSha256": "95ee1938faac195fec8dad089c1537cd13a9dedf6600e2ad21f76b0e635abfd3",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Article 2.1(8) expressly excludes above-ground heat pump and air-conditioner components, which are covered separately by (8/1), and permits swimming-pool overflow connection to the sewer as a specific exception to the on-site rainwater condition. Article 2.2(1) requires a 30 m radius for items 5, 8–9 and 11 (not all fence or small-garden items); the record relegates this essential condition to limitations. Article 1.1 defines open fences as wire or wire mesh and 'goed' includes adjoining same-owner cadastral parcels. The exemption for 40 m² includes existing detached outbuildings, not only new construction.",
+          "proposedCorrection": "Add precise radius applicability, the pool overflow exception, heat-pump exclusion and separate 8/1 rule, definition of open fence/property and cumulative total including existing outbuildings. Split distinct garden-work exemptions and retain Article 12/1.3 road-ditch reference.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-413f6dff82de3eb96e2d2524",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db62df27f549c3d1595f9a97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-198352833445d4dccfdc8429",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c42d51a7592efffe0efb834",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38265b790236627d547b1344",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8875e1801c927d596c64b197",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc97b77cfc8a04a3df02d513",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e852954790032a399c3d2f7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full authentic text and subsequent amendment/commencement chain of the Flemish permit-exemption decree, including general conditions Articles 1.2–1.6 and applicable VCRO, heritage, environmental assessment and local planning instruments; verify the concrete site and permit facts.",
+        "VCRO spatially vulnerable area definition; current rainwater rules and Article 12/1.3 conditions."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "95ee1938faac195fec8dad089c1537cd13a9dedf6600e2ad21f76b0e635abfd3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Original prepared pool evidence reused. Assigned operative and adjacent bundle passages examined; full omitted context and original source layouts not verified. Prior-review exposure reported for every member; no blind review asserted. Proposition digests revalidated against latest main; intervening commits changed Factory code/documentation only. Article 2.1(8) expressly excludes above-ground heat pump and air-conditioner components, which are covered separately by (8/1), and permits swimming-pool overflow connection to the sewer as a specific exception to the on-site rainwater condition. Article 2.2(1) requires a 30 m radius for items 5, 8–9 and 11 (not all fence or small-garden items); the record relegates this essential condition to limitations. Article 1.1 defines open fences as wire or wire mesh and 'goed' includes adjoining same-owner cadastral parcels. The exemption for 40 m² includes existing detached outbuildings, not only new construction."
+    },
+    {
+      "propositionId": "lk-4f6ad5e4-9c75-4e6f-99dc-657469c37cee",
+      "inputSha256": "855a18fd471ee1571e62c18c8f24ae9451e3452883c088d0dbb08870ba334a02",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Article 7.2 consolidated text supports all four enumerated conditions, the advertising-device exclusion, four nonoverlapping 30-day periods per calendar year and the first-day anchor even if the construction is removed early. Article 7.1 is a separate exemption for works necessary for permitted, notified or exempt activities; Article 7.3 is temporary change of function, not temporary construction. The general restrictions and property definition remain material; adjacent same-owner parcels are counted together under Article 1.1(4). The cited archive and footnotes alone do not authenticate the complete current/historic interval.",
+          "proposedCorrection": "Retain the supported four conditions and distinguish Articles 7.1/7.3; bind the legal property definition, general limitations and complete temporal chain before applying the exemption to a particular site.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ed5e1ae7866cf652e1b9ccb1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d99b55289ffa103f47c16146",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-415c8a8feaa7de46905f3b29",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full authentic text and subsequent amendment/commencement chain of the Flemish permit-exemption decree, including general conditions Articles 1.2–1.6 and applicable VCRO, heritage, environmental assessment and local planning instruments; verify the concrete site and permit facts.",
+        "Article 1.1(4) property definition and applicable spatially vulnerable area classification; authentic 2014/2016/2017 amendment versions."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "855a18fd471ee1571e62c18c8f24ae9451e3452883c088d0dbb08870ba334a02",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Original prepared pool evidence reused. Assigned operative and adjacent bundle passages examined; full omitted context and original source layouts not verified. Prior-review exposure reported for every member; no blind review asserted. Proposition digests revalidated against latest main; intervening commits changed Factory code/documentation only. Article 7.2 consolidated text supports all four enumerated conditions, the advertising-device exclusion, four nonoverlapping 30-day periods per calendar year and the first-day anchor even if the construction is removed early. Article 7.1 is a separate exemption for works necessary for permitted, notified or exempt activities; Article 7.3 is temporary change of function, not temporary construction. The general restrictions and property definition remain material; adjacent same-owner parcels are counted together under Article 1.1(4). The cited archive and footnotes alone do not authenticate the complete current/historic interval."
+    },
+    {
+      "propositionId": "lk-7c49be52-b2ac-41c1-a4ea-802e398bcdc5",
+      "inputSha256": "da1b1bd76095436418ab52c9da7107760fabf3c26b5b400219917ec2297f2db9",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Article 13.1 demolition/removal of installations or constructions covered by the exemption decree is distinct from Article 13.2 complete demolition of free-standing structures and its separate full/partial pavement-demolition exemption. The latter requires pavement not be included in the established architectural heritage inventory. The structural exemption excludes cultural, historical or aesthetic areas designated in regional plans OR comparable urban-development prescriptions, not only regional plans. The thresholds are strict 'greater than' exclusions and the single-family exception belongs to the residential volume limit; they do not waive heritage and other conditions. Article 13.3 is separate for pylons and masts.",
+          "proposedCorrection": "Split the three distinct exemptions; include comparable planning prescriptions and exact cumulative legal conditions. Do not equate demolition exemption with permission under heritage, waste or asbestos requirements.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a3775510372d460760d7d5e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efc534bfca2b33939fbe954b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0887e8391b47c67ebce7d3c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b71a12493a95ced571d2f1a6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full authentic text and subsequent amendment/commencement chain of the Flemish permit-exemption decree, including general conditions Articles 1.2–1.6 and applicable VCRO, heritage, environmental assessment and local planning instruments; verify the concrete site and permit facts.",
+        "Authoritative heritage inventory, demolition-related environmental/waste and asbestos rules, exact volume definition and amended Article 13.2 temporal chain."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "da1b1bd76095436418ab52c9da7107760fabf3c26b5b400219917ec2297f2db9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Original prepared pool evidence reused. Assigned operative and adjacent bundle passages examined; full omitted context and original source layouts not verified. Prior-review exposure reported for every member; no blind review asserted. Proposition digests revalidated against latest main; intervening commits changed Factory code/documentation only. Article 13.1 demolition/removal of installations or constructions covered by the exemption decree is distinct from Article 13.2 complete demolition of free-standing structures and its separate full/partial pavement-demolition exemption. The latter requires pavement not be included in the established architectural heritage inventory. The structural exemption excludes cultural, historical or aesthetic areas designated in regional plans OR comparable urban-development prescriptions, not only regional plans. The thresholds are strict 'greater than' exclusions and the single-family exception belongs to the residential volume limit; they do not waive heritage and other conditions. Article 13.3 is separate for pylons and masts."
+    },
+    {
+      "propositionId": "lk-9eb4fc78-583d-4c17-87bb-2ff364c97ac6",
+      "inputSha256": "8fca7f2b2d498f5f1417daeba9d2f944dafed8d8f773573c86367eeabc07e16d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Article 12.1(1) includes matching-appearance radio-transparent materials where applicable; (3) requires accompanying installation inside building, underground or on roof; (5) requires technical installation underground or immediately adjoining the permitted high-voltage pylon, with at most 30 m³ per public operator. These are omitted. The ground-based provision includes associated underground constructions and exact 3/5/10/30 m³ thresholds for highest antenna below 15/25/35 m or above 35 m; the wording does not expressly cover exactly 35 m. Item 9 applies per public operator. Article 11.9 is expressly limited to Chapter 11 and must not be extended to Article 12.1 as if directly applicable.",
+          "proposedCorrection": "Split installation locations and conditions, add ancillary equipment placement, volume thresholds and per-public-operator qualifiers. Resolve exact antenna-height boundaries without interpolation; preserve general limits and separate operating/radiation permits.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b3a030b9950e11441a623c65",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-605c949c5f9e5c928b77d09d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e12af729958e11f0e97f1e9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full authentic text and subsequent amendment/commencement chain of the Flemish permit-exemption decree, including general conditions Articles 1.2–1.6 and applicable VCRO, heritage, environmental assessment and local planning instruments; verify the concrete site and permit facts.",
+        "Authentic Article 12.1 wording and boundary interpretation; applicable VLAREM radiation and operating permit provisions."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "8fca7f2b2d498f5f1417daeba9d2f944dafed8d8f773573c86367eeabc07e16d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Original prepared pool evidence reused. Assigned operative and adjacent bundle passages examined; full omitted context and original source layouts not verified. Prior-review exposure reported for every member; no blind review asserted. Proposition digests revalidated against latest main; intervening commits changed Factory code/documentation only. Article 12.1(1) includes matching-appearance radio-transparent materials where applicable; (3) requires accompanying installation inside building, underground or on roof; (5) requires technical installation underground or immediately adjoining the permitted high-voltage pylon, with at most 30 m³ per public operator. These are omitted. The ground-based provision includes associated underground constructions and exact 3/5/10/30 m³ thresholds for highest antenna below 15/25/35 m or above 35 m; the wording does not expressly cover exactly 35 m. Item 9 applies per public operator. Article 11.9 is expressly limited to Chapter 11 and must not be extended to Article 12.1 as if directly applicable."
+    },
+    {
+      "propositionId": "lk-c2687d0a-492a-4e32-97b2-782ba483e9da",
+      "inputSha256": "4bbba9cfc52eb0a0938df3f7776b1c407ba60f667e8ed545866bb598fc8b6615",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Article 8.1(4) applies to public railway domain where track numbers do not increase OR where tracks are rearranged within existing track bundles; the record reduces this to no increase. Item 4/1 expressly includes public carpool/park-and-ride facilities and Hoppin points. Airport eligibility is conditional on runway not changing. Article 8.2(7) concerns rainwater falling on buildings, constructions and pavements, and the 2026 wording preserves existing buffer/green zones around the site. Site classes and conditions should not be generalized to any utility or sports site.",
+          "proposedCorrection": "Restore exact public-railway disjunction, Hoppin points and conditional airport scope; bind listed site categories and all Article 8.2 prerequisites, including precise rainwater condition and current versions.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-477e9be3f82bd2897ab5a1a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f52c36f1694baf6daa770830",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b1acf7eddd53505303ef8b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa137cd6d2f0c5231ed05703",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full authentic text and subsequent amendment/commencement chain of the Flemish permit-exemption decree, including general conditions Articles 1.2–1.6 and applicable VCRO, heritage, environmental assessment and local planning instruments; verify the concrete site and permit facts.",
+        "Authoritative current Article 8.1–8.2 amendments, site category and zone facts."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "4bbba9cfc52eb0a0938df3f7776b1c407ba60f667e8ed545866bb598fc8b6615",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Original prepared pool evidence reused. Assigned operative and adjacent bundle passages examined; full omitted context and original source layouts not verified. Prior-review exposure reported for every member; no blind review asserted. Proposition digests revalidated against latest main; intervening commits changed Factory code/documentation only. Article 8.1(4) applies to public railway domain where track numbers do not increase OR where tracks are rearranged within existing track bundles; the record reduces this to no increase. Item 4/1 expressly includes public carpool/park-and-ride facilities and Hoppin points. Airport eligibility is conditional on runway not changing. Article 8.2(7) concerns rainwater falling on buildings, constructions and pavements, and the 2026 wording preserves existing buffer/green zones around the site. Site classes and conditions should not be generalized to any utility or sports site."
+    },
+    {
+      "propositionId": "lk-db306c74-cdbd-4750-8bbd-c4eb36f7c7b2",
+      "inputSha256": "d36e25adda6cdeeb72df38cb81c51ad2c2d0bfae225fd68c7d137fac32f6accf",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Article 2.1(1),(2),(2/1),(3),(4) are distinct exemptions with different conditions and heritage exclusions. The February 2026 amendment and July 2026 Article 14 independently support the change in stability-work architect condition only for points 2 and 4, not insulation or solar. The July decree Article 19 retroactive effect applies to other listed provisions, not Article 14; the Justel footnote dates Article 14 to 5 September 2026. Preserve the March–September text distinction but do not infer no separate architect obligation during that period. Article 2.2(6) excludes points 2, 2/1, 3(c,d) specifically; 30 m radius applies to these listed acts and other exact conditions. Pending annulment mentioned in limitations is not proof of annulment.",
+          "proposedCorrection": "Split underground works, façade/roof and interior works with version-specific stability conditions, insulation, and each relevant solar arrangement. Keep the existing temporal findings and verify publication/default commencement and subsequent litigation/current architect law separately.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-413f6dff82de3eb96e2d2524",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db62df27f549c3d1595f9a97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-198352833445d4dccfdc8429",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c42d51a7592efffe0efb834",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38265b790236627d547b1344",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f00e2a788c2e6ac134a12140",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ec7e2272857d66f9ddc5c96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d54638ea71939790ebb0e894",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f1ceaf5104b91dd7644a623a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71edb344e542537ab763445b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da2dda6a8509d14dfed9e7f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3f15c4b9fc86725c1d9fe40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-241d78e420519f38a6642a94",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c31a0b43a5a54e9b870430c0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full authentic text and subsequent amendment/commencement chain of the Flemish permit-exemption decree, including general conditions Articles 1.2–1.6 and applicable VCRO, heritage, environmental assessment and local planning instruments; verify the concrete site and permit facts.",
+        "Authentic July 2026 decree publication/commencement, subsequent judicial decisions and applicable architect law; EPB, heritage and building-line rules."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "d36e25adda6cdeeb72df38cb81c51ad2c2d0bfae225fd68c7d137fac32f6accf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Original prepared pool evidence reused. Assigned operative and adjacent bundle passages examined; full omitted context and original source layouts not verified. Prior-review exposure reported for every member; no blind review asserted. Proposition digests revalidated against latest main; intervening commits changed Factory code/documentation only. Article 2.1(1),(2),(2/1),(3),(4) are distinct exemptions with different conditions and heritage exclusions. The February 2026 amendment and July 2026 Article 14 independently support the change in stability-work architect condition only for points 2 and 4, not insulation or solar. The July decree Article 19 retroactive effect applies to other listed provisions, not Article 14; the Justel footnote dates Article 14 to 5 September 2026. Preserve the March–September text distinction but do not infer no separate architect obligation during that period. Article 2.2(6) excludes points 2, 2/1, 3(c,d) specifically; 30 m radius applies to these listed acts and other exact conditions. Pending annulment mentioned in limitations is not proof of annulment."
+    },
+    {
+      "propositionId": "lk-dc8a2a02-aa06-4e78-a633-7ba36b355ddf",
+      "inputSha256": "778785e65b7c20263c32b9a3f4233b65c2f67ef0bc4d5f8ebf5ef8220cbde17b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Article 6.1(5), (6), and (7) each require trees not be part of a forest, not just item 1; public-domain replanting condition alone is insufficient. Item 3 requires felling be included in the approved environmental/nature management plan or vision. Item 4 requires qualifying agricultural land and both registration via the combined application and planting after 1 June 2012. Item 6 requires action by or on request of railway manager and conflict with Article 20 of the 2018 railway police law. Acute danger is tied to risk of falling on buildings or third parties and prior written mayor consent. Distinct scopes and actors cannot be merged into a universal felling exemption.",
+          "proposedCorrection": "Split all seven cases or explicitly limit covered cases; preserve each nonforest requirement, agroforestry time/registration, approved plan and railway conditions. Verify forest/nature/species and local authorization rules.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3709dc3476f70a80f8c7b245",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a849d529521069655837167a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b230a92c460bcded3c909a33",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full authentic text and subsequent amendment/commencement chain of the Flemish permit-exemption decree, including general conditions Articles 1.2–1.6 and applicable VCRO, heritage, environmental assessment and local planning instruments; verify the concrete site and permit facts.",
+        "Forest and Nature Decrees, species-protection rules, applicable 2006 agricultural land definition and 2018 railway police Article 20."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "778785e65b7c20263c32b9a3f4233b65c2f67ef0bc4d5f8ebf5ef8220cbde17b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Original prepared pool evidence reused. Assigned operative and adjacent bundle passages examined; full omitted context and original source layouts not verified. Prior-review exposure reported for every member; no blind review asserted. Proposition digests revalidated against latest main; intervening commits changed Factory code/documentation only. Article 6.1(5), (6), and (7) each require trees not be part of a forest, not just item 1; public-domain replanting condition alone is insufficient. Item 3 requires felling be included in the approved environmental/nature management plan or vision. Item 4 requires qualifying agricultural land and both registration via the combined application and planting after 1 June 2012. Item 6 requires action by or on request of railway manager and conflict with Article 20 of the 2018 railway police law. Acute danger is tied to risk of falling on buildings or third parties and prior written mayor consent. Distinct scopes and actors cannot be merged into a universal felling exemption."
+    },
+    {
+      "propositionId": "lk-e13cab2c-e8ed-4448-8753-ad2bcf503c93",
+      "inputSha256": "059fe3b240fffc53e4a0e62e9592137f10d7035dc43b3fc8de680db647317d24",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Article 10(15) specifies strictly less than 30 m from the boundary of the road surfacing or railway rail, not an inclusive 'within 30 m' threshold, and includes solar accessories on motorway or railway verge or slope. Article 10(6) is a total maximum 100 m² cycle-shed area and on-site soil infiltration. Article 10(14) is restricted to nonnavigable watercourses and ditches, on behalf of or after approval/authorization of the manager. Item 16 requires manifestly the same structures, including comparable structures beyond bridges/tunnels. These independent conditions must not be generalized; the omitted categories are not assessed as part of this bounded proposition.",
+          "proposedCorrection": "Preserve strict solar distance and site/manager scope; specify total cycle-shed area and infiltration, nonnavigable watercourse/ditch qualifier and exact replacement criteria. Split independent public-domain categories and retain separate road-manager permissions.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d9a609972057f6d38647bd17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-768bbeec3c015f9fc1e3feaf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8980cd901f08830c10c119d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full authentic text and subsequent amendment/commencement chain of the Flemish permit-exemption decree, including general conditions Articles 1.2–1.6 and applicable VCRO, heritage, environmental assessment and local planning instruments; verify the concrete site and permit facts.",
+        "Applicable public-domain definition and road-manager consent/coordination rules; current waterway and railway requirements."
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "059fe3b240fffc53e4a0e62e9592137f10d7035dc43b3fc8de680db647317d24",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Original prepared pool evidence reused. Assigned operative and adjacent bundle passages examined; full omitted context and original source layouts not verified. Prior-review exposure reported for every member; no blind review asserted. Proposition digests revalidated against latest main; intervening commits changed Factory code/documentation only. Article 10(15) specifies strictly less than 30 m from the boundary of the road surfacing or railway rail, not an inclusive 'within 30 m' threshold, and includes solar accessories on motorway or railway verge or slope. Article 10(6) is a total maximum 100 m² cycle-shed area and on-site soil infiltration. Article 10(14) is restricted to nonnavigable watercourses and ditches, on behalf of or after approval/authorization of the manager. Item 16 requires manifestly the same structures, including comparable structures beyond bridges/tunnels. These independent conditions must not be generalized; the omitted categories are not assessed as part of this bounded proposition."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 25aea64338cd812174641936e4cdf7e54b52160b",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 10.7
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 25aea64338cd812174641936e4cdf7e54b52160b",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.5
+    }
+  ],
+  "notes": "Independent semantic reassessment under exclusive fence 672; immutable prepared receipt retained. Current proposition digests verified by fr-7b6e4a95-85a3-4c16-a17b-62dab6c237d2. Preparation index declares no direct dependencies; intervening changes are Factory-only. No PASS or blind attestation; contextual/temporal gaps explicitly retained."
+}
