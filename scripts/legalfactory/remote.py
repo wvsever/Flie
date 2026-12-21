@@ -690,29 +690,36 @@ def lr7c_queue(data):
             and 1 <= maximum <= 10)
 
 
-def staged_lr7c_coverage(ex, snap, wanted):
+def staged_lr7c_coverage(ex, snap, wanted, *, same_day=None):
     """Scheduling suppression only, never legal approval or temporal validity.
 
-    Count complete same-day REASSESSMENT sidecars bound to accepted immutable
-    receipts. Revalidate exact source/dependency/assessment bindings against
-    pinned main, including already-published retained submissions. Unknown
-    dimensions count as explicitly assessed, not as legally qualified.
+    Count complete REASSESSMENT sidecars bound to accepted immutable receipts,
+    globally across reviewer sessions and UTC dates. Revalidate exact source,
+    dependency and policy bindings against pinned main, including retained
+    published submissions. A reviewed member of a partially blocked package
+    can count, but an unreviewed member cannot. Unknown dimensions count as
+    explicitly assessed, not as legally qualified. Never project historical
+    legal force onto today: temporal verification is a separate operation.
+    Optionally collect the legacy same-day diagnostic as a strict subset.
     """
     if not wanted:
         return set()
     from . import quality
     covered = set()
+    # The executor may have read an older immutable response tree earlier in
+    # this run. Refresh before deciding eligibility across all sessions.
+    ex.store.refresh()
     staged = ex.staged_results()
     # Read expensive assessment inputs only if a candidate intersects the scope.
     candidates = []
     for name, result in staged:
-        if result.get("phase") not in REVIEW_PHASES or result.get("blocked"):
+        if result.get("phase") not in REVIEW_PHASES:
             continue
         if result.get("reviewPurpose") == "ADVERSARIAL":
             continue
         hits = {i["propositionId"] for i in result["items"]
                 if i["propositionId"] in wanted
-                and i["inputSha256"] == snap["records"][i["propositionId"]]["digest"]}
+                and i["inputSha256"] == snap["records"].get(i["propositionId"], {}).get("digest")}
         if hits:
             candidates.append((name, result, hits))
     if not candidates:
@@ -740,7 +747,7 @@ def staged_lr7c_coverage(ex, snap, wanted):
             meta = (receipt or {}).get("result") or {}
             if (not receipt or receipt.get("requestId") != rid or receipt.get("status") != "OK"
                     or receipt.get("operation") != "submit.result"
-                    or meta.get("publicationMode") != "BULK_CANDIDATE"
+                    or meta.get("publicationMode") not in {"BULK_CANDIDATE", "EXPLICIT"}
                     or meta.get("resultFile") != name or meta.get("phase") != result["phase"]
                     or meta.get("packageId") != result["packageId"] or type(meta.get("fence")) is not int
                     or meta.get("reviewerSession") != result["actor"]["sessionId"]
@@ -760,16 +767,23 @@ def staged_lr7c_coverage(ex, snap, wanted):
     ex.store.prefetch_paths(assessment_paths, purpose="lr7c-assessments")
     writers = protocol.writer_index(results_mod.plain(snap["results"]) + [r for _, r in staged])
     ctx = None
-    today = ex.now().date().isoformat()
+    today = ex.now().date()
     for name, result, hits, rid, receipt, aids in authenticated:
-        if not hits - covered:
-            continue
         try:
+            completed = protocol._instant(result["completedAt"]).date()
+            if completed > today:
+                continue
+            remaining = hits - covered
+            if same_day is not None and completed == today:
+                remaining |= hits - same_day
+            if not remaining:
+                continue
             for aid in aids:
                 a = json.loads(repair_bound_file(ex, receipt, f"submissions/{rid}/assessments/{aid}.json"))
                 pid = a.get("propositionId")
-                if (pid not in hits - covered or a.get("lifecycleStage") != "REASSESSMENT"
-                        or a.get("asOf") != today or a.get("provenance") != "INDEPENDENT_SEMANTIC"
+                if (pid not in remaining or a.get("lifecycleStage") != "REASSESSMENT"
+                        or quality.day(a["asOf"]) > today or a.get("provenance") != "INDEPENDENT_SEMANTIC"
+                        or (pid in covered and a["asOf"] != today.isoformat())
                         or a.get("resultReference") != f"{queue.RESULTS}/{name}"
                         or a.get("propositionDigest") != snap["records"][pid]["digest"]
                         or set(a.get("dimensions", {})) != set(quality.DIMENSIONS)
@@ -784,7 +798,9 @@ def staged_lr7c_coverage(ex, snap, wanted):
                         a, schema, domains, snap["raw"], digests, snap["sources"], indexed, policies, passages,
                         writers=protocol.indexed_writers(writers, pid, a["propositionDigest"]), incoming=incoming):
                     covered.add(pid)
-            if wanted <= covered:
+                    if same_day is not None and a["asOf"] == today.isoformat():
+                        same_day.add(pid)
+            if wanted <= covered and (same_day is None or wanted <= same_day):
                 break
         except (Refusal, ValueError, KeyError, TypeError, UnicodeError, OSError):
             # Unreadable/invalid evidence cannot suppress a new reassessment.
@@ -811,7 +827,8 @@ def op_queue_build(ex, request, given):
         ledger = ex.ledger(request).load()
         active = {m["id"] for c in ledger["claims"] if ex.live_claim_view(c, ex.now()) is not None
                   for m in c["members"]} & wanted
-        staged = staged_lr7c_coverage(ex, snap, wanted - active)
+        same_day = set()
+        staged = staged_lr7c_coverage(ex, snap, wanted - active, same_day=same_day)
         built = queue.build_queue(snap, p.get("scope", "all"), size, max_size,
                                   protocol.CURRENT_PROTOCOL_VERSION, include_rejected=True,
                                   exclude_ids=active | staged)
@@ -819,7 +836,9 @@ def op_queue_build(ex, request, given):
             k["exclusiveLR7C"] = True
         allocation = {"mode": "EXCLUSIVE_LR7C", "ledgerRevision": ledger["revision"],
                       "eligibleBeforeAllocation": len(wanted), "activeExcluded": len(active),
-                      "sameDayReassessmentsExcluded": len(staged),
+                      "acceptedReassessmentsExcluded": len(staged),
+                      "sameDayReassessmentsExcluded": len(same_day),
+                      "historicalReassessmentsExcluded": len(staged - same_day),
                       "eligibleAfterAllocation": built["snapshot"]["counts"]["queued"]}
         built["allocation"] = allocation
     allocation_seconds = time.monotonic() - allocation_started
@@ -1254,7 +1273,7 @@ def op_next_prepared(ex, request, given):
         allocation = dict(pack, preparedPool=reference)
         phase_started = time.monotonic()
         revision = led.retrying(lambda: led.claim(allocation, request["sessionId"], "REVIEWER",
-                                                  p.get("ttl", 3600), None, base))
+                                                  p.get("ttl", 3600), data["revision"], base))
         view = ex.claim_view(led, pack["packageId"], request["sessionId"], led.last_fence)
         phases["ledgerSeconds"] = round(time.monotonic() - phase_started, 3)
         counts["allocatedPropositions"] = pack["size"] if view else 0
@@ -1568,16 +1587,21 @@ def op_claim(ex, request, given):
                 package.get("findingTargets") != improvement.finding_targets(recheck["items"])):
             raise Refusal("CONFLICT", "REMEDIATION_HANDOFF_CHANGED", "replan the rejected records and finding scope",
                           {"items": recheck["items"]})
+    allocation_revision = None
     if package.get("exclusiveLR7C"):
         if p["role"] != "REVIEWER":
             raise invalid("exclusive LR7-C queue packages require REVIEWER; use remediation for improvements")
         # A previously issued queue may be stale even while member digests
         # are unchanged. Recheck durable coverage before claiming.
+        # Fence the ledger revision before refreshing durable coverage. If a
+        # concurrent completion releases a claim, rediscover rather than admit
+        # using a response snapshot taken before that completion.
+        allocation_revision = led.load()["revision"]
         wanted = {m["id"] for m in package["members"]}
         covered = staged_lr7c_coverage(ex, ex.snapshot(False), wanted)
         if covered:
             raise Refusal("CONFLICT", "LR7C_ALREADY_REASSESSED",
-                          "rediscover work: package contains accepted same-day reassessments",
+                          "rediscover work: package contains accepted unchanged reassessments",
                           {"propositionIds": sorted(covered)})
     from . import quality
     evidence_blockers = quality.package_binding_blockers(ex.root, package["members"])
@@ -1588,7 +1612,7 @@ def op_claim(ex, request, given):
                 ("adversarial:", "temporal:", "reconciliation:", "remediation:")):
             raise invalid("preparedRequestId is only supported for ordinary semantic review claims")
         preparation = prepared_claim_reference(ex, request, p, package, base)
-    revision = led.retrying(lambda: led.claim(package, request["sessionId"], p["role"], p.get("ttl", 3600), None, base))
+    revision = led.retrying(lambda: led.claim(package, request["sessionId"], p["role"], p.get("ttl", 3600), allocation_revision, base))
     view = ex.claim_view(led, package["packageId"], request["sessionId"], led.last_fence)
     result = {"revision": revision, "fence": led.last_fence, "claim": view,
               "leaseUsable": view is not None, "replayed": False, "evidenceBindingBlockers": evidence_blockers}
