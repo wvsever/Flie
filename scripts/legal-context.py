@@ -341,6 +341,55 @@ def resolve_amendment(marker, article, candidates, sources):
             "dateCandidates": [sid for sid in candidates if sid not in exact]}
 
 
+def version_identity_keys(source):
+    """Explicit publisher identities only; date, type and similar titles are not identity.
+
+    For registered Codex copies, a literal Gazette NUMAC annotation may bridge
+    the Codex document ID to its Justel original. Never derive a NUMAC from
+    an identifier, a cited instrument, or a filename.
+    """
+    if source.get("authority") not in {"LEGISLATION", "CAO"}:
+        return set()
+    url = source.get("url") or ""
+    parsed = urlsplit(url)
+    if parsed.scheme != "https" or parsed.username or parsed.password:
+        return set()
+    keys = set()
+    publisher = source_dependencies.publisher_key(url)
+    if publisher:
+        keys.add(publisher)
+    canonical = source_dependencies.sourcecoverage.instrument(source)
+    if canonical and canonical.startswith("EU:CELEX:"):
+        keys.add("celex:" + canonical.rsplit(":", 1)[-1])
+    if parsed.hostname == "codex.opendata.api.vlaanderen.be":
+        match = re.fullmatch(r"/api/WetgevingDocument/(\d+)/VolledigDocument/?", parsed.path)
+        if match:
+            keys.add("codex-document:" + match[1])
+            if source.get("status") in {"VERIFIED", "FUTURE_EFFECTIVE", "SUPERSEDED"}:
+                annotations = re.findall(r"\(Gazette [^();]*?,\s*NUMAC\s+(\d{4}[A-Za-z0-9]\d{5})\)",
+                                         source.get("title", ""), re.I)
+                if len(annotations) == 1:
+                    keys.add("numac:" + annotations[0].upper())
+    elif parsed.hostname == "codex.vlaanderen.be":
+        match = re.fullmatch(r"/portals/codex/documenten/(\d+)\.html", parsed.path, re.I)
+        if match:
+            keys.add("codex-document:" + match[1])
+    return keys
+
+
+def same_instrument_version(left, right):
+    """Require a shared explicit identity and reject conflicting identities."""
+    a, b = version_identity_keys(left), version_identity_keys(right)
+    if not a.intersection(b):
+        return False
+    for namespace in ("numac:", "codex-document:"):
+        x = {k for k in a if k.startswith(namespace)}
+        y = {k for k in b if k.startswith(namespace)}
+        if x and y and x.isdisjoint(y):
+            return False
+    return True
+
+
 def own_dates(source):
     """The instrument's own date: the first date in its title, else a date in its ID."""
     for match in DATE.finditer(source.get("title", "")):
@@ -599,18 +648,14 @@ def gather(targets, sources, load, mentions, limits=None):
         for rank, other_sid, number, found_unit in sorted(cited, key=lambda x: x[:3]):
             add_limited("cited", found_unit, f"art. {number} of another instrument, cited by the target",
                         target_source=sid)
-        # Other archived versions or copies of the same instrument (same date and type): the same article there.
-        words = type_words(sources.get(sid, {}))
-        for key in sorted(own):
-            for other_sid in dates_by_source.get(key, []):
-                other = sources[other_sid]
-                if other_sid == sid or type_words(other) is None or words is None or \
-                        type_words(other).pattern != words.pattern:
-                    continue
-                for number in sorted(numbers):
-                    for found_unit in article_units(other_sid, number):
-                        add_limited("versions", found_unit,
-                                    "same article in another archived version or copy of this instrument")
+        # A shared date/type only discovers candidates; explicit identity is mandatory.
+        for other_sid in sorted({other for key in own for other in dates_by_source.get(key, [])}):
+            if other_sid == sid or not same_instrument_version(sources[sid], sources[other_sid]):
+                continue
+            for number in sorted(numbers):
+                for found_unit in article_units(other_sid, number):
+                    add_limited("versions", found_unit,
+                                "same article in an explicitly identity-linked archive copy; verify version")
         # Neighbouring articles (or neighbouring passages when the source has no article labels).
         for unit in wanted:
             for step in range(1, lim["neighbours"] + 1):
