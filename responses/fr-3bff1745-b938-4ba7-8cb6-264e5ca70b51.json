@@ -1,0 +1,752 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-21T21:25:38Z",
+  "executorCommit": "ef740a6cfca595c9d41c96bebf98c8a2e4039c1a",
+  "requestCommit": "52ffffcef5421826f52fa329bfa5afabbd7a5a6e",
+  "runAttempt": "1",
+  "runId": "50902603625",
+  "startedAt": "2026-12-21T21:25:31Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 22015,
+   "path": "responses/fr-3bff1745-b938-4ba7-8cb6-264e5ca70b51/executor-report.json",
+   "sha256": "363ce5138762dd50c1272b5658fc10dadfc3f63439a684dd2c9060e7e5785210"
+  }
+ ],
+ "operation": "executor.report",
+ "requestId": "fr-3bff1745-b938-4ba7-8cb6-264e5ca70b51",
+ "requestSha256": "bbb585efffc2db1f10706a441c375e17ed250079c018ad74c4b1252f4967674d",
+ "result": {
+  "actualResourceUtilization": null,
+  "claimConflictInterpretation": "Semantic claim refusals; not CAS retries or measured contention time.",
+  "claimConflictResponsesInSample": 0,
+  "claimQueueDelayTail": [],
+  "currentAnsweredIds": 6219,
+  "currentRequestIds": 6224,
+  "currentUnansweredIds": 5,
+  "duplicateRequestIds": [],
+  "duplicateResponseObservationsInWindows": 0,
+  "executionSeconds": {
+   "max": 196.0,
+   "mean": 44.2,
+   "min": 2.0,
+   "p50": 6.0,
+   "p90": 196.0,
+   "p95": 196.0,
+   "p99": 196.0,
+   "samples": 5
+  },
+  "executionSecondsByOperation": {
+   "defects.report": {
+    "max": 14.0,
+    "mean": 14.0,
+    "min": 14.0,
+    "p50": 14.0,
+    "p90": 14.0,
+    "p95": 14.0,
+    "p99": 14.0,
+    "samples": 1
+   },
+   "issues.claim": {
+    "max": 3.0,
+    "mean": 2.5,
+    "min": 2.0,
+    "p50": 2.0,
+    "p90": 3.0,
+    "p95": 3.0,
+    "p99": 3.0,
+    "samples": 2
+   },
+   "issues.submit": {
+    "max": 6.0,
+    "mean": 6.0,
+    "min": 6.0,
+    "p50": 6.0,
+    "p90": 6.0,
+    "p95": 6.0,
+    "p99": 6.0,
+    "samples": 1
+   },
+   "queue.preparePool": {
+    "max": 196.0,
+    "mean": 196.0,
+    "min": 196.0,
+    "p50": 196.0,
+    "p90": 196.0,
+    "p95": 196.0,
+    "p99": 196.0,
+    "samples": 1
+   }
+  },
+  "executorErrorRate": 0.021739,
+  "latencySampleLimit": 5,
+  "latencySampleSize": 5,
+  "latencyUnavailable": 0,
+  "legalOutcomeSnapshots": {},
+  "legislativeContextAcrossBothSampledWindows": {
+   "acceptedReviewSubmissionsObserved": 0,
+   "acceptedReviewedItems": 0,
+   "actualReviewSecondsLost": null,
+   "allocationStates": {},
+   "allocationsWithContextWarnings": 0,
+   "contextBlockedItemFraction": null,
+   "contextBlockedMemberDigestsWithLaterAcceptedReview": 0,
+   "contextBlockedMemberDigestsWithoutLaterObservedReview": 0,
+   "coverage": "Bounded digest-bound accepted receipt sample; counts are not fleet totals. A package warning can affect only some members. Unclassified legacy reasons remain unknown. Later accepted review is recovery of observed review work, not legal approval. No heartbeat or measured agent idle time is available.",
+   "currentlyStoppedAgents": null,
+   "distinctContextBlockedMemberDigests": 0,
+   "distinctMemberDigestsInWarningPackages": 0,
+   "distinctSessionsAllocatedWithContextWarnings": 0,
+   "distinctSessionsReportingContextBlockers": 0,
+   "memberDigestSetsWithLaterReadyPreparation": 0,
+   "otherOrUnclassifiedBlockedItems": 0,
+   "preparedReviewerAllocationsObserved": 0,
+   "reportedContextBlockedItems": 0,
+   "reportedContextBlockedItemsWithoutDigest": 0
+  },
+  "legislativeContextTelemetry": {
+   "acceptedReviewSubmissionsObserved": 0,
+   "acceptedReviewedItems": 0,
+   "actualReviewSecondsLost": null,
+   "allocationStates": {},
+   "allocationsWithContextWarnings": 0,
+   "contextBlockedItemFraction": null,
+   "contextBlockedMemberDigestsWithLaterAcceptedReview": 0,
+   "contextBlockedMemberDigestsWithoutLaterObservedReview": 0,
+   "coverage": "Bounded digest-bound accepted receipt sample; counts are not fleet totals. A package warning can affect only some members. Unclassified legacy reasons remain unknown. Later accepted review is recovery of observed review work, not legal approval. No heartbeat or measured agent idle time is available.",
+   "currentlyStoppedAgents": null,
+   "distinctContextBlockedMemberDigests": 0,
+   "distinctMemberDigestsInWarningPackages": 0,
+   "distinctSessionsAllocatedWithContextWarnings": 0,
+   "distinctSessionsReportingContextBlockers": 0,
+   "memberDigestSetsWithLaterReadyPreparation": 0,
+   "otherOrUnclassifiedBlockedItems": 0,
+   "preparedReviewerAllocationsObserved": 0,
+   "reportedContextBlockedItems": 0,
+   "reportedContextBlockedItemsWithoutDigest": 0
+  },
+  "liveLegislativeContextExposure": {
+   "available": true,
+   "coverage": "Pinned ledger, exclusive LR7-C reviewer leases only. Preparation flags are historical at allocation; lease activity is acquisition or renewal, not a model heartbeat. No inference of agent inactivity or legal completeness.",
+   "currentlyStoppedAgents": null,
+   "distinctLiveReviewerSessions": 5,
+   "expiredButNotTransitionedReviewerClaims": 0,
+   "leaseActivityAgeSamples": 5,
+   "ledgerCommit": "e96fe875574bc1119e686507865875cd243ec1a9",
+   "ledgerRevision": 1082,
+   "liveAssignedMemberCount": 50,
+   "liveClaimsWithIndependenceWarnings": 5,
+   "liveClaimsWithPreparationContextWarnings": 5,
+   "liveClaimsWithUnknownPreparationState": 0,
+   "liveClaimsWithoutLeaseActivityFor30Minutes": 5,
+   "liveExclusiveLR7CReviewerClaims": 5,
+   "liveWarningClaimsWithoutLeaseActivityFor30Minutes": 5,
+   "liveWarningMemberCount": 50,
+   "oldestLeaseActivityAgeSeconds": 14120.79
+  },
+  "nonOkResponseRate": 0.076087,
+  "oldestUnanswered": [
+   {
+    "ageSeconds": 200.79,
+    "branch": "legal-factory/requests/gpt62-annex-reconcile-20261221-2058",
+    "lane": "issue",
+    "requestId": "fr-3bff1745-b938-4ba7-8cb6-264e5ca70b50"
+   },
+   {
+    "ageSeconds": 200.79,
+    "branch": "legal-factory/requests/gpt62-annex-reconcile-20261221-2058",
+    "lane": "read-only",
+    "requestId": "fr-3bff1745-b938-4ba7-8cb6-264e5ca70b51"
+   },
+   {
+    "ageSeconds": 200.79,
+    "branch": "legal-factory/requests/gpt62-annex-reconcile-20261221-2058",
+    "lane": "issue",
+    "requestId": "fr-3bff1745-b938-4ba7-8cb6-264e5ca70b52"
+   },
+   {
+    "ageSeconds": 71.79,
+    "branch": "legal-factory/requests/chatgpt-20261221-2057-crossrefs",
+    "lane": "issue",
+    "requestId": "fr-3bfe02bd-0eb7-446b-9eba-f6f23a38dfc0"
+   },
+   {
+    "ageSeconds": 54.79,
+    "branch": "legal-factory/requests/flie-prepared-review-pool",
+    "lane": "read-only",
+    "requestId": "fr-94363b55-3b03-4f39-87e4-bc24e7323365"
+   }
+  ],
+  "previousWindow": {
+   "claimConflictInterpretation": "Semantic claim refusals; not CAS retries or measured contention time.",
+   "claimConflictResponsesInSample": 0,
+   "claimQueueDelayTail": [],
+   "endInclusive": "2026-12-21T20:25:31.792153+00:00",
+   "executionSeconds": {
+    "max": 168.0,
+    "mean": 60.4,
+    "min": 2.0,
+    "p50": 18.0,
+    "p90": 168.0,
+    "p95": 168.0,
+    "p99": 168.0,
+    "samples": 5
+   },
+   "executionSecondsByOperation": {
+    "defects.report": {
+     "max": 18.0,
+     "mean": 18.0,
+     "min": 18.0,
+     "p50": 18.0,
+     "p90": 18.0,
+     "p95": 18.0,
+     "p99": 18.0,
+     "samples": 1
+    },
+    "queue.preparePool": {
+     "max": 168.0,
+     "mean": 137.5,
+     "min": 107.0,
+     "p50": 107.0,
+     "p90": 168.0,
+     "p95": 168.0,
+     "p99": 168.0,
+     "samples": 2
+    },
+    "source.passages": {
+     "max": 7.0,
+     "mean": 7.0,
+     "min": 7.0,
+     "p50": 7.0,
+     "p90": 7.0,
+     "p95": 7.0,
+     "p99": 7.0,
+     "samples": 1
+    },
+    "source.search": {
+     "max": 2.0,
+     "mean": 2.0,
+     "min": 2.0,
+     "p50": 2.0,
+     "p90": 2.0,
+     "p95": 2.0,
+     "p99": 2.0,
+     "samples": 1
+    }
+   },
+   "latencySampleLimit": 5,
+   "latencySampleSize": 5,
+   "latencyUnavailable": 0,
+   "legalOutcomeSnapshots": {},
+   "legislativeContextTelemetry": {
+    "acceptedReviewSubmissionsObserved": 0,
+    "acceptedReviewedItems": 0,
+    "actualReviewSecondsLost": null,
+    "allocationStates": {},
+    "allocationsWithContextWarnings": 0,
+    "contextBlockedItemFraction": null,
+    "contextBlockedMemberDigestsWithLaterAcceptedReview": 0,
+    "contextBlockedMemberDigestsWithoutLaterObservedReview": 0,
+    "coverage": "Bounded digest-bound accepted receipt sample; counts are not fleet totals. A package warning can affect only some members. Unclassified legacy reasons remain unknown. Later accepted review is recovery of observed review work, not legal approval. No heartbeat or measured agent idle time is available.",
+    "currentlyStoppedAgents": null,
+    "distinctContextBlockedMemberDigests": 0,
+    "distinctMemberDigestsInWarningPackages": 0,
+    "distinctSessionsAllocatedWithContextWarnings": 0,
+    "distinctSessionsReportingContextBlockers": 0,
+    "memberDigestSetsWithLaterReadyPreparation": 0,
+    "otherOrUnclassifiedBlockedItems": 0,
+    "preparedReviewerAllocationsObserved": 0,
+    "reportedContextBlockedItems": 0,
+    "reportedContextBlockedItemsWithoutDigest": 0
+   },
+   "queueDelaySeconds": {
+    "max": 96.0,
+    "mean": 45.8,
+    "min": 1.0,
+    "p50": 61.0,
+    "p90": 96.0,
+    "p95": 96.0,
+    "p99": 96.0,
+    "samples": 5
+   },
+   "queueDelaySecondsByOperation": {
+    "defects.report": {
+     "max": 96.0,
+     "mean": 96.0,
+     "min": 96.0,
+     "p50": 96.0,
+     "p90": 96.0,
+     "p95": 96.0,
+     "p99": 96.0,
+     "samples": 1
+    },
+    "queue.preparePool": {
+     "max": 1.0,
+     "mean": 1.0,
+     "min": 1.0,
+     "p50": 1.0,
+     "p90": 1.0,
+     "p95": 1.0,
+     "p99": 1.0,
+     "samples": 2
+    },
+    "source.passages": {
+     "max": 61.0,
+     "mean": 61.0,
+     "min": 61.0,
+     "p50": 61.0,
+     "p90": 61.0,
+     "p95": 61.0,
+     "p99": 61.0,
+     "samples": 1
+    },
+    "source.search": {
+     "max": 70.0,
+     "mean": 70.0,
+     "min": 70.0,
+     "p50": 70.0,
+     "p90": 70.0,
+     "p95": 70.0,
+     "p99": 70.0,
+     "samples": 1
+    }
+   },
+   "queueDelayTail": [
+    {
+     "completedAt": "2026-12-21T20:19:24+00:00",
+     "createdAt": "2026-12-21T20:17:30+00:00",
+     "executionSeconds": 18.0,
+     "executorCommit": "2091d608b19d0d42607fae84508f0ae9e93bd043",
+     "operation": "defects.report",
+     "persistenceSeconds": 1.0,
+     "publishedAt": "2026-12-21T20:19:25+00:00",
+     "queueSeconds": 96.0,
+     "requestCommit": "8683fe5a3ae672c1c67fede44638276fd5694550",
+     "requestId": "fr-3bff1745-b938-4ba7-8cb6-264e5ca70b00",
+     "runAttempt": "1",
+     "runId": "50889904698",
+     "startedAt": "2026-12-21T20:19:06+00:00",
+     "status": "OK"
+    },
+    {
+     "completedAt": "2026-12-21T20:19:32+00:00",
+     "createdAt": "2026-12-21T20:18:20+00:00",
+     "executionSeconds": 2.0,
+     "executorCommit": "2091d608b19d0d42607fae84508f0ae9e93bd043",
+     "operation": "source.search",
+     "persistenceSeconds": 0.0,
+     "publishedAt": "2026-12-21T20:19:32+00:00",
+     "queueSeconds": 70.0,
+     "requestCommit": "8683fe5a3ae672c1c67fede44638276fd5694550",
+     "requestId": "fr-3bff1745-b938-4ba7-8cb6-264e5ca70b02",
+     "runAttempt": "1",
+     "runId": "50890031848",
+     "startedAt": "2026-12-21T20:19:30+00:00",
+     "status": "OK"
+    },
+    {
+     "completedAt": "2026-12-21T20:19:28+00:00",
+     "createdAt": "2026-12-21T20:18:20+00:00",
+     "executionSeconds": 7.0,
+     "executorCommit": "2091d608b19d0d42607fae84508f0ae9e93bd043",
+     "operation": "source.passages",
+     "persistenceSeconds": 1.0,
+     "publishedAt": "2026-12-21T20:19:29+00:00",
+     "queueSeconds": 61.0,
+     "requestCommit": "8683fe5a3ae672c1c67fede44638276fd5694550",
+     "requestId": "fr-3bff1745-b938-4ba7-8cb6-264e5ca70b01",
+     "runAttempt": "1",
+     "runId": "50890031848",
+     "startedAt": "2026-12-21T20:19:21+00:00",
+     "status": "OK"
+    },
+    {
+     "completedAt": "2026-12-21T20:19:21+00:00",
+     "createdAt": "2026-12-21T20:17:33+00:00",
+     "executionSeconds": 107.0,
+     "executorCommit": "2091d608b19d0d42607fae84508f0ae9e93bd043",
+     "operation": "queue.preparePool",
+     "persistenceSeconds": 1.0,
+     "publishedAt": "2026-12-21T20:19:22+00:00",
+     "queueSeconds": 1.0,
+     "requestCommit": "0bb9d5ab548f51957c7927782482870379dce3b1",
+     "requestId": "fr-7aee954b-d077-4bf8-adab-98dd02579c38",
+     "runAttempt": "1",
+     "runId": "50889638201",
+     "startedAt": "2026-12-21T20:17:34+00:00",
+     "status": "OK"
+    },
+    {
+     "completedAt": "2026-12-21T20:22:14+00:00",
+     "createdAt": "2026-12-21T20:19:25+00:00",
+     "executionSeconds": 168.0,
+     "executorCommit": "2091d608b19d0d42607fae84508f0ae9e93bd043",
+     "operation": "queue.preparePool",
+     "persistenceSeconds": 1.0,
+     "publishedAt": "2026-12-21T20:22:15+00:00",
+     "queueSeconds": 1.0,
+     "requestCommit": "64412263153c711a7834f5bf97d6bfb1a7cec934",
+     "requestId": "fr-f11f0fac-039d-4d6a-b3be-34d50f576529",
+     "runAttempt": "1",
+     "runId": "50889638201",
+     "startedAt": "2026-12-21T20:19:26+00:00",
+     "status": "OK"
+    }
+   ],
+   "queueDelayTailBasis": "digest-bound agent createdAt to executor start; correlate runId and requestCommit with Actions; not isolated runner wait",
+   "recentResponses": 77,
+   "responsePersistenceDelaySecondsByOperation": {
+    "defects.report": {
+     "max": 1.0,
+     "mean": 1.0,
+     "min": 1.0,
+     "p50": 1.0,
+     "p90": 1.0,
+     "p95": 1.0,
+     "p99": 1.0,
+     "samples": 1
+    },
+    "queue.preparePool": {
+     "max": 1.0,
+     "mean": 1.0,
+     "min": 1.0,
+     "p50": 1.0,
+     "p90": 1.0,
+     "p95": 1.0,
+     "p99": 1.0,
+     "samples": 2
+    },
+    "source.passages": {
+     "max": 1.0,
+     "mean": 1.0,
+     "min": 1.0,
+     "p50": 1.0,
+     "p90": 1.0,
+     "p95": 1.0,
+     "p99": 1.0,
+     "samples": 1
+    },
+    "source.search": {
+     "max": 0.0,
+     "mean": 0.0,
+     "min": 0.0,
+     "p50": 0.0,
+     "p90": 0.0,
+     "p95": 0.0,
+     "p99": 0.0,
+     "samples": 1
+    }
+   },
+   "responseSeconds": {
+    "max": 170.0,
+    "mean": 107.0,
+    "min": 69.0,
+    "p50": 109.0,
+    "p90": 170.0,
+    "p95": 170.0,
+    "p99": 170.0,
+    "samples": 5
+   },
+   "responseStatuses": {
+    "CONFLICT": 1,
+    "ERROR": 0,
+    "FAILED": 0,
+    "INVALID": 1,
+    "NOT_FOUND": 0,
+    "OK": 75,
+    "STALE": 0
+   },
+   "responsesPerHour": 77.0,
+   "sampleBindingMismatches": 0,
+   "sampleResponseStatusesByOperation": {
+    "defects.report": {
+     "OK": 1
+    },
+    "queue.preparePool": {
+     "OK": 2
+    },
+    "source.passages": {
+     "OK": 1
+    },
+    "source.search": {
+     "OK": 1
+    }
+   },
+   "startExclusive": "2026-12-21T19:25:31.792153+00:00",
+   "workerOccupancyProxy": {
+    "distinctRunAttempts": 3,
+    "measurement": "SUM_OF_SAMPLED_HANDLER_WALL_SECONDS_NOT_CPU_OR_RUNNER_UTILIZATION",
+    "sampledExecutionSeconds": 302.0
+   }
+  },
+  "provenance": {
+   "coverage": "retained durable response history; request latency uses equally bounded most-recent samples from each publication window",
+   "latencyTimestampSource": "executor timestamps and digest-bound agent createdAt",
+   "nonAtomicSnapshot": true,
+   "repositoryCommit": "ef740a6cfca595c9d41c96bebf98c8a2e4039c1a",
+   "requestBranchCount": 298,
+   "responseCommit": "968d45f488b0071119b44e61cb237c26b43b29eb",
+   "timestampSource": "response Git committer timestamp"
+  },
+  "queueDelaySeconds": {
+   "max": 541.0,
+   "mean": 234.2,
+   "min": 1.0,
+   "p50": 122.0,
+   "p90": 541.0,
+   "p95": 541.0,
+   "p99": 541.0,
+   "samples": 5
+  },
+  "queueDelaySecondsByOperation": {
+   "defects.report": {
+    "max": 478.0,
+    "mean": 478.0,
+    "min": 478.0,
+    "p50": 478.0,
+    "p90": 478.0,
+    "p95": 478.0,
+    "p99": 478.0,
+    "samples": 1
+   },
+   "issues.claim": {
+    "max": 541.0,
+    "mean": 285.0,
+    "min": 29.0,
+    "p50": 29.0,
+    "p90": 541.0,
+    "p95": 541.0,
+    "p99": 541.0,
+    "samples": 2
+   },
+   "issues.submit": {
+    "max": 122.0,
+    "mean": 122.0,
+    "min": 122.0,
+    "p50": 122.0,
+    "p90": 122.0,
+    "p95": 122.0,
+    "p99": 122.0,
+    "samples": 1
+   },
+   "queue.preparePool": {
+    "max": 1.0,
+    "mean": 1.0,
+    "min": 1.0,
+    "p50": 1.0,
+    "p90": 1.0,
+    "p95": 1.0,
+    "p99": 1.0,
+    "samples": 1
+   }
+  },
+  "queueDelayTail": [
+   {
+    "completedAt": "2026-12-21T21:22:33+00:00",
+    "createdAt": "2026-12-21T21:13:29+00:00",
+    "executionSeconds": 3.0,
+    "executorCommit": "ef740a6cfca595c9d41c96bebf98c8a2e4039c1a",
+    "operation": "issues.claim",
+    "persistenceSeconds": 0.0,
+    "publishedAt": "2026-12-21T21:22:33+00:00",
+    "queueSeconds": 541.0,
+    "requestCommit": "3ca94f2e0019c30a19c042dcc32a56035ff9844b",
+    "requestId": "fr-3bff1745-b938-4ba7-8cb6-264e5ca70b48",
+    "runAttempt": "1",
+    "runId": "50902148802",
+    "startedAt": "2026-12-21T21:22:30+00:00",
+    "status": "OK"
+   },
+   {
+    "completedAt": "2026-12-21T21:21:41+00:00",
+    "createdAt": "2026-12-21T21:13:29+00:00",
+    "executionSeconds": 14.0,
+    "executorCommit": "1736d8f55c5c04102ee8cd46d563d03bdf9a167c",
+    "operation": "defects.report",
+    "persistenceSeconds": 0.0,
+    "publishedAt": "2026-12-21T21:21:41+00:00",
+    "queueSeconds": 478.0,
+    "requestCommit": "cc4576144913c9ad82d9d497f31a6fc012995dbe",
+    "requestId": "fr-3bff1745-b938-4ba7-8cb6-264e5ca70b47",
+    "runAttempt": "1",
+    "runId": "50901856344",
+    "startedAt": "2026-12-21T21:21:27+00:00",
+    "status": "OK"
+   },
+   {
+    "completedAt": "2026-12-21T21:24:19+00:00",
+    "createdAt": "2026-12-21T21:22:11+00:00",
+    "executionSeconds": 6.0,
+    "executorCommit": "ef740a6cfca595c9d41c96bebf98c8a2e4039c1a",
+    "operation": "issues.submit",
+    "persistenceSeconds": 1.0,
+    "publishedAt": "2026-12-21T21:24:20+00:00",
+    "queueSeconds": 122.0,
+    "requestCommit": "f504f249faf93e16c6b4b1d423db3d723867f5ba",
+    "requestId": "fr-3bff1745-b938-4ba7-8cb6-264e5ca70b49",
+    "runAttempt": "1",
+    "runId": "50902471178",
+    "startedAt": "2026-12-21T21:24:13+00:00",
+    "status": "OK"
+   },
+   {
+    "completedAt": "2026-12-21T21:20:46+00:00",
+    "createdAt": "2026-12-21T21:20:15+00:00",
+    "executionSeconds": 2.0,
+    "executorCommit": "1736d8f55c5c04102ee8cd46d563d03bdf9a167c",
+    "operation": "issues.claim",
+    "persistenceSeconds": 0.0,
+    "publishedAt": "2026-12-21T21:20:46+00:00",
+    "queueSeconds": 29.0,
+    "requestCommit": "e16549471e80bb48690efce609dfa90865f9fb8e",
+    "requestId": "fr-98584488-dde4-4fa2-b9e0-cf9be8ba6231",
+    "runAttempt": "1",
+    "runId": "50901784152",
+    "startedAt": "2026-12-21T21:20:44+00:00",
+    "status": "OK"
+   },
+   {
+    "completedAt": "2026-12-21T21:23:05+00:00",
+    "createdAt": "2026-12-21T21:19:48+00:00",
+    "executionSeconds": 196.0,
+    "executorCommit": "1736d8f55c5c04102ee8cd46d563d03bdf9a167c",
+    "operation": "queue.preparePool",
+    "persistenceSeconds": 0.0,
+    "publishedAt": "2026-12-21T21:23:05+00:00",
+    "queueSeconds": 1.0,
+    "requestCommit": "105c870d833803c7e624cf14d38daf55be01cee4",
+    "requestId": "fr-574a1ed9-a679-45aa-9be4-8af320f94908",
+    "runAttempt": "1",
+    "runId": "50900472494",
+    "startedAt": "2026-12-21T21:19:49+00:00",
+    "status": "OK"
+   }
+  ],
+  "queueDelayTailBasis": "digest-bound agent createdAt to executor start; correlate runId and requestCommit with Actions; not isolated runner wait",
+  "recentResponses": 92,
+  "recoverySuccess": null,
+  "reportingSchemaVersion": "1.6.0",
+  "requestBranches": 298,
+  "responseCountDelta": 15,
+  "responsePersistenceDelaySecondsByOperation": {
+   "defects.report": {
+    "max": 0.0,
+    "mean": 0.0,
+    "min": 0.0,
+    "p50": 0.0,
+    "p90": 0.0,
+    "p95": 0.0,
+    "p99": 0.0,
+    "samples": 1
+   },
+   "issues.claim": {
+    "max": 0.0,
+    "mean": 0.0,
+    "min": 0.0,
+    "p50": 0.0,
+    "p90": 0.0,
+    "p95": 0.0,
+    "p99": 0.0,
+    "samples": 2
+   },
+   "issues.submit": {
+    "max": 1.0,
+    "mean": 1.0,
+    "min": 1.0,
+    "p50": 1.0,
+    "p90": 1.0,
+    "p95": 1.0,
+    "p99": 1.0,
+    "samples": 1
+   },
+   "queue.preparePool": {
+    "max": 0.0,
+    "mean": 0.0,
+    "min": 0.0,
+    "p50": 0.0,
+    "p90": 0.0,
+    "p95": 0.0,
+    "p99": 0.0,
+    "samples": 1
+   }
+  },
+  "responseSeconds": {
+   "max": 544.0,
+   "mean": 278.6,
+   "min": 31.0,
+   "p50": 197.0,
+   "p90": 544.0,
+   "p95": 544.0,
+   "p99": 544.0,
+   "samples": 5
+  },
+  "responseStatuses": {
+   "CONFLICT": 3,
+   "ERROR": 2,
+   "FAILED": 0,
+   "INVALID": 2,
+   "NOT_FOUND": 0,
+   "OK": 85,
+   "STALE": 0
+  },
+  "responsesPerHour": 92.0,
+  "responsesPerMinute": 1.533,
+  "runnerSchedulingDelaySeconds": null,
+  "sampleBindingMismatches": 0,
+  "sampleResponseStatusesByOperation": {
+   "defects.report": {
+    "OK": 1
+   },
+   "issues.claim": {
+    "OK": 2
+   },
+   "issues.submit": {
+    "OK": 1
+   },
+   "queue.preparePool": {
+    "OK": 1
+   }
+  },
+  "snapshotAt": "2026-12-21T21:25:31.792153+00:00",
+  "unansweredAgeSeconds": {
+   "max": 200.79,
+   "mean": 145.79,
+   "min": 54.79,
+   "p50": 200.79,
+   "p90": 200.79,
+   "p95": 200.79,
+   "p99": 200.79,
+   "samples": 5
+  },
+  "unansweredByLane": {
+   "issue": 3,
+   "publication": 0,
+   "read-only": 2,
+   "serialized": 0
+  },
+  "unansweredOver15Minutes": 0,
+  "unansweredUnknownAge": 0,
+  "unavailableMetricReason": "No runner/job resource or recovery-attempt identity in durable response records.",
+  "verifiedMaterialFindingClosure": {
+   "count": null,
+   "perHour": null,
+   "reason": "NOT_MEASURED_BY_EXECUTOR_REPORT"
+  },
+  "window": {
+   "endInclusive": "2026-12-21T21:25:31.792153+00:00",
+   "startExclusive": "2026-12-21T20:25:31.792153+00:00"
+  },
+  "windowHours": 1,
+  "workerOccupancyProxy": {
+   "distinctRunAttempts": 5,
+   "measurement": "SUM_OF_SAMPLED_HANDLER_WALL_SECONDS_NOT_CPU_OR_RUNNER_UTILIZATION",
+   "sampledExecutionSeconds": 221.0
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "gpt62-annex-reconcile-20261221-2058",
+ "status": "OK"
+}
