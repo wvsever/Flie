@@ -529,6 +529,70 @@ class PreparedPoolTest(Fixture):
         self.assertEqual(replay["result"]["preparedReview"], response["result"]["preparedReview"])
         self.assertEqual(len(self.runner().ledger_factory().load()["claims"]), 1)
 
+    def test_live_pool_claim_refreshes_context_after_main_changes(self):
+        old = self.runner()
+        prepared = self.refill(old)
+        self.assertEqual(prepared["status"], "OK", prepared["errors"])
+        allocated = self.ok(self.runner(), "claims.nextPrepared", {})["result"]
+        claim = allocated["claim"]
+        self.assertTrue(allocated["leaseUsable"])
+        # A non-application change invalidates reuse of the old preparation,
+        # but must not erase the existing fenced package membership.
+        (self.seed / "unrelated.md").write_text("new main\n")
+        git(self.seed, "add", "-A")
+        git(self.seed, "commit", "-m", "advance main")
+        git(self.seed, "push", "origin", "main")
+        fresh = self.runner()
+        self.assertFalse(remote.pool_compatible(fresh, old.head(), fresh.head()))
+        parameters = {"packageId": claim["packageId"], "fence": claim["fence"],
+                      "prepared": True, "includeChecks": True}
+        before = fresh.ledger_factory().load()
+        for selection in ({}, {"queueRequestId": allocated["preparedReview"]["requestId"]}):
+            with mock.patch.object(fresh, "find_package",
+                                   side_effect=AssertionError("ordinary queue lookup")):
+                response = self.ok(fresh, "bundle.review", parameters | selection)
+            self.assertEqual(response["result"]["members"], claim["members"])
+            self.assertEqual(response["result"]["preparation"]["baseCommit"], fresh.head())
+            self.assertEqual(response["result"]["preparation"]["packageId"], claim["packageId"])
+            self.assertTrue(any(f["path"].endswith("review-bundle.md") for f in response["files"]))
+        self.assertEqual(fresh.ledger_factory().load(), before)
+        wrong_queue = self.send(fresh, self.request("bundle.review", parameters | {
+            "queueRequestId": "fr-" + str(uuid.uuid4())}))
+        self.assertEqual(wrong_queue["errors"][0]["code"], "PREPARED_POOL_NOT_BOUND")
+        wrong_fence = self.send(fresh, self.request("bundle.review", parameters | {
+            "fence": claim["fence"] + 1}))
+        self.assertEqual(wrong_fence["errors"][0]["code"], "STALE_FENCE")
+        other_session = self.send(fresh, self.request("bundle.review", parameters, SESSION_B))
+        self.assertEqual(other_session["errors"][0]["code"], "NO_LIVE_CLAIM")
+        self.clock.advance(3601)
+        expired = self.send(fresh, self.request("bundle.review", parameters))
+        self.assertEqual(expired["errors"][0]["code"], "LEASE_EXPIRED")
+
+    def test_live_pool_claim_refresh_rejects_changed_member_digest(self):
+        old = self.runner()
+        prepared = self.refill(old)
+        self.assertEqual(prepared["status"], "OK", prepared["errors"])
+        allocated = self.ok(self.runner(), "claims.nextPrepared", {})["result"]
+        self.assertTrue(allocated["leaseUsable"])
+        claim = allocated["claim"]
+        member = claim["members"][0]
+        path = self.seed / queue.PROP_DIR / f"{member['id']}.json"
+        changed = json.loads(path.read_text())
+        changed["title"] += " changed"
+        write_json(path, changed)
+        git(self.seed, "add", "-A")
+        git(self.seed, "commit", "-m", "change claimed proposition")
+        git(self.seed, "push", "origin", "main")
+        fresh = self.runner()
+        response = self.send(fresh, self.request("bundle.review", {
+            "packageId": claim["packageId"], "fence": claim["fence"], "prepared": True}))
+        self.assertEqual(response["status"], "STALE")
+        self.assertEqual(response["errors"][0]["code"], "PACKAGE_STALE")
+        self.assertEqual(response["files"], [])
+        self.assertEqual(fresh.require_live_claim({"sessionId": SESSION_A},
+                                                 claim["packageId"], claim["fence"])["members"],
+                         claim["members"])
+
     def test_pool_is_pinned_to_current_main_and_cannot_be_filled_by_agent(self):
         ex = self.runner()
         forbidden = self.send(ex, self.request("queue.preparePool", {}, SESSION_A, baseCommit=ex.head()))
@@ -1378,7 +1442,8 @@ class PublicationCheckpointTest(unittest.TestCase):
                   "base": {"ref": "main"}, "merge_commit_sha": merged}]
         now = datetime.datetime(2026, 12, 21, tzinfo=datetime.timezone.utc)
 
-        def run(owner, submissions, ancestor=None, main_entry=entry):
+        def run(owner, submissions, ancestor=None, main_entry=entry,
+                publication_state="PREPARED_PR_CLOSED_WITHOUT_MERGE", observed_pulls=None):
             message = f"{merged}\n{base}\n" + owner + "\n" + submissions
             def git_read(_store, *args):
                 if "log" in args:
@@ -1395,7 +1460,9 @@ class PublicationCheckpointTest(unittest.TestCase):
                     mock.patch.object(health, "exact_git_read", side_effect=git_read), \
                     mock.patch.object(health, "original_claim_observation",
                                       return_value={"state": "EXPIRED_FENCE"}):
-                return health.historical_content_reconciliation(store, [row], pulls, main, [], now)["rows"][0]
+                return health.historical_content_reconciliation(
+                    store, [{**row, "state": publication_state}],
+                    pulls if observed_pulls is None else observed_pulls, main, [], now)["rows"][0]
 
         exact = run(f"Published by the remote factory executor for request {rid}.", f"Submissions: {sid}")
         self.assertEqual(exact["state"], "EXACT_CONTENT_IN_MAIN")
@@ -1408,6 +1475,17 @@ class PublicationCheckpointTest(unittest.TestCase):
         self.assertEqual(run("", "")["attribution"], "EXACT_CONTENT_ONLY")
         self.assertEqual(run("", "", ancestor=prepared)["attribution"], "ORIGINAL_PREPARED_COMMIT_ANCESTRY")
         self.assertEqual(run("", "", main_entry="100644 blob " + "f" * 40)["state"],
+                         "PARTIAL_OR_ABSENT_IN_MAIN")
+        # A capped PR inventory must not suppress independent exact-tree diagnostics
+        # or turn the absence of an observed PR into proof of non-publication.
+        incomplete = run("", "", publication_state="PR_INVENTORY_INCOMPLETE", observed_pulls=[])
+        self.assertEqual(incomplete["publicationState"], "PR_INVENTORY_INCOMPLETE")
+        self.assertEqual(incomplete["state"], "EXACT_CONTENT_IN_MAIN")
+        self.assertEqual(incomplete["mergedPullRequests"], [])
+        self.assertEqual(incomplete["attribution"], "EXACT_CONTENT_ONLY")
+        self.assertEqual(incomplete["recoveryDisposition"], "DO_NOT_REPUBLISH_IDENTICAL_CONTENT")
+        self.assertEqual(run("", "", main_entry="100644 blob " + "f" * 40,
+                             publication_state="PR_INVENTORY_INCOMPLETE", observed_pulls=[])["state"],
                          "PARTIAL_OR_ABSENT_IN_MAIN")
 
     def test_historical_claim_observation_never_completes_expired_fence(self):
@@ -1787,6 +1865,43 @@ class LeaseOnlySchedulingTest(Fixture):
         git(self.seed, "add", "-A")
         git(self.seed, "commit", "-m", "request")
         git(self.seed, "push", "origin", branch)
+
+
+    def test_issue_lane_routes_and_sweeps_without_legal_ledger_or_corpus(self):
+        cli = self.cli()
+        ex = self.runner()
+        branch = remote.REQUEST_PREFIX + SESSION_A
+        issue_request = self.request("issues.status", {"issue": 123})
+        legal_request = self.request("claims.expire", {})
+        self.push(issue_request, branch, create=True)
+        self.push(legal_request, branch)
+        output = self.base / "issue-route-output"
+        issue_raw = json.dumps(issue_request).encode()
+        with mock.patch.dict(os.environ, {"FACTORY_DEDICATED_ISSUE_LANE": ""}):
+            self.assertEqual(remote.lane_of(issue_raw), "serialized")
+        with mock.patch.object(cli, "ROOT", ex.root), mock.patch.object(cli, "executor", return_value=ex), \
+                mock.patch.object(ex, "ledger_factory", side_effect=AssertionError("legal ledger touched")), \
+                mock.patch.object(ex, "snapshot", side_effect=AssertionError("corpus loaded")), \
+                mock.patch.dict(os.environ, {"FACTORY_DEDICATED_ISSUE_LANE": "true", "GITHUB_OUTPUT": str(output)}):
+            self.assertEqual(remote.lane_of(issue_raw), "issue")
+            self.assertEqual(remote.lane_of(json.dumps(legal_request).encode()), "serialized")
+            self.assertEqual(cli.main(["pending", "--branch", branch]), 0)
+            self.assertEqual(output.read_text(), "pending=2\nread_only=0\nserialized=1\npublication=0\nissue=1\n")
+            self.assertEqual(cli.main(["--lane", "issue", "sweep", "--adaptive"]), 0)
+            self.assertIsNotNone(ex.store.read(remote.response_path(issue_request["requestId"])))
+            response = json.loads(ex.store.read(remote.response_path(issue_request["requestId"])))
+            self.assertEqual(response["status"], "OK")
+            self.assertIsNone(ex.store.read(remote.response_path(legal_request["requestId"])))
+
+    def test_dedicated_issue_lane_classification_is_exact_and_legacy_safe(self):
+        for flag, lane in (("true", "issue"), ("", "serialized")):
+            with mock.patch.dict(os.environ, {"FACTORY_DEDICATED_ISSUE_LANE": flag}):
+                for operation in remote.ISSUE_OPERATIONS:
+                    self.assertEqual(remote.lane_of(json.dumps({"operation": operation}).encode()), lane)
+                self.assertEqual(remote.lane_of(b'{"operation":"defects.report"}'), "serialized")
+                self.assertEqual(remote.lane_of(b'{"operation":"claims.claim"}'), "serialized")
+                self.assertEqual(remote.lane_of(b'{"operation":"publish.prepare"}'), "publication")
+                self.assertEqual(remote.lane_of(b'{"operation":"issues.notAnOperation"}'), "read-only")
 
     def test_renewal_uses_sparse_worker_and_does_not_load_corpus(self):
         ex = self.runner()
@@ -5997,6 +6112,75 @@ class RemoteRepairTests(unittest.TestCase):
 
 
 class IndependentIssueClaimTests(unittest.TestCase):
+    def test_issue_resolution_directives(self):
+        from legalfactory import issueclaims
+        for body in ("Closes #12", "Fixes #12", "Resolves #12"):
+            issueclaims.validate_resolution({"body": body}, 12, "COMPLETE", "owner/repo")
+        for body in ("    Closes #12", "\x60\x60\x60\nCloses #12\n\x60\x60\x60",
+                     "<!--\nCloses #12\n-->", "Refs #12", "Closes #123",
+                     "Closes #12\nFixes #13", "Closes #12\nFixes other/repo#12"):
+            with self.subTest(body=body), self.assertRaises(claims.ConflictError):
+                issueclaims.validate_resolution({"body": body}, 12, "COMPLETE", "owner/repo")
+        issueclaims.validate_resolution({"body": "Refs #12\nRemaining checks: hosted verification"},
+                                        12, "PARTIAL", "owner/repo")
+        for pr in ({"body": "Refs #12\nCloses #12"}, {"body": "Refs #12", "title": "Fix #12"},
+                   {"body": "Refs #12\nResolves https://github.com/owner/repo/issues/12"},
+                   {"body": "Refs #13"}):
+            with self.subTest(pr=pr), self.assertRaises(claims.ConflictError):
+                issueclaims.validate_resolution(pr, 12, "PARTIAL", "owner/repo")
+
+    def test_partial_issue_merge_can_be_reclaimed_but_complete_merge_cannot(self):
+        from legalfactory import issueclaims
+        now = datetime.datetime(2026, 12, 21, tzinfo=datetime.timezone.utc)
+        issue = {"state": "open"}
+        pr = {"state": "open", "head": {"ref": "legal-factory/fix/issue-12-1",
+              "repo": {"full_name": "owner/repo"}, "sha": "a" * 40},
+              "base": {"ref": "main", "repo": {"full_name": "owner/repo"}}, "body": "Refs #12"}
+        messages = [{"commit": {"message": "Closes #12"}}]
+
+        def get(path, query=None):
+            if path == "issues/12":
+                return issue
+            if path == "pulls":
+                return []
+            if path == "pulls/99":
+                return copy.deepcopy(pr)
+            if path == "pulls/99/commits":
+                return messages
+            self.fail(path)
+
+        with tempfile.TemporaryDirectory() as temp:
+            ledger = issueclaims.IssueLedger(claims.FileBackend(pathlib.Path(temp) / "claims.json"),
+                                             lambda: now, get, "owner/repo")
+            def run(op, session, rid, **kwargs):
+                return ledger.transition(op, 12, session, rid, rid, **kwargs)
+            first = run("claim", "agent-a", "one")
+            self.assertEqual(first["pullRequestDirectives"], {"COMPLETE": "Closes #12", "PARTIAL": "Refs #12"})
+            args = dict(fence=1, pull_request=99, head_sha="a" * 40, resolution="PARTIAL")
+            with self.assertRaises(claims.ConflictError):
+                run("submit", "agent-a", "two", **args)
+            messages[0]["commit"]["message"] = "Fix part of the implementation"
+            submitted = run("submit", "agent-a", "two", **args)
+            self.assertEqual(submitted["claim"]["resolution"], "PARTIAL")
+            self.assertEqual(ledger.status(12)["github"]["closureStatus"], "AWAITING_MERGE")
+            self.assertTrue(run("submit", "agent-a", "two", **args)["replayed"])
+            with self.assertRaises(claims.ConflictError):
+                run("claim", "agent-b", "three")
+            pr.update(state="closed", merged_at="2026-12-21T12:00:00Z")
+            self.assertEqual(ledger.status(12)["github"]["closureStatus"], "PARTIAL_MERGED_ISSUE_OPEN")
+            second = run("claim", "agent-b", "three")
+            self.assertEqual(second["claim"]["fence"], 2)
+            pr.update(state="open", merged_at=None, body="Closes #12")
+            pr["head"]["ref"] = "legal-factory/fix/issue-12-2"
+            complete = run("submit", "agent-b", "four", fence=2, pull_request=99, head_sha="a" * 40)
+            self.assertEqual(complete["claim"]["resolution"], "COMPLETE")
+            pr.update(state="closed", merged_at="2026-12-21T13:00:00Z")
+            self.assertEqual(ledger.status(12)["github"]["closureStatus"], "COMPLETE_MERGED_ISSUE_OPEN")
+            with self.assertRaises(claims.ConflictError):
+                run("claim", "agent-c", "five")
+            issue["state"] = "closed"
+            self.assertEqual(ledger.status(12)["github"]["closureStatus"], "ISSUE_CLOSED")
+
     def test_issue_claim_fences_replay_and_pr_recovery(self):
         import datetime
         from legalfactory import issueclaims
@@ -6044,6 +6228,113 @@ class IndependentIssueClaimTests(unittest.TestCase):
                 run("claim", "agent-c", "six")
             pr["state"] = "closed"
             self.assertEqual(run("claim", "agent-c", "six")["claim"]["fence"], 3)
+
+
+
+class IssueClosureReconciliationTests(unittest.TestCase):
+    def setUp(self):
+        from legalfactory import issueclosure
+        self.closure = issueclosure
+        self.repo = "owner/repo"
+        self.row = {"issue": 12, "fence": 3, "session": "agent-a", "state": "SUBMITTED",
+                    "resolution": "COMPLETE", "closureDirective": "Closes #12",
+                    "branch": "legal-factory/fix/issue-12-3", "headSha": "a" * 40,
+                    "pullRequest": 99, "submittedAt": "2026-12-21T12:00:00Z"}
+        self.issue = {"number": 12, "state": "open", "updated_at": "2026-12-21T11:00:00Z"}
+        self.pr = {"number": 99, "state": "closed", "merged": True, "merged_at": "2026-12-21T12:01:00Z",
+                   "merge_commit_sha": "b" * 40, "body": "Closes #12", "title": "Fix defect",
+                   "head": {"ref": self.row["branch"], "sha": "a" * 40, "repo": {"full_name": self.repo}},
+                   "base": {"ref": "main", "repo": {"full_name": self.repo}}}
+        self.ancestry = {"status": "ahead", "behind_by": 0, "merge_base_commit": {"sha": "b" * 40}}
+        self.events = []
+        self.writes = []
+        self.reports = []
+
+    def data(self):
+        return {"issues": {"12": self.row}, "issueReceipts": {
+            "receipt": {"digest": "request-digest", "result": {"claim": copy.deepcopy(self.row)}}}}
+
+    def get(self, path, query=None):
+        if path == "issues/12":
+            return copy.deepcopy(self.issue)
+        if path == "pulls/99":
+            return copy.deepcopy(self.pr)
+        if path == "compare/" + "b" * 40 + "...main":
+            return copy.deepcopy(self.ancestry)
+        if path == "issues/12/events":
+            return self.events
+        self.fail(path)
+
+    def close(self, issue):
+        self.writes.append(issue)
+        self.issue.update(state="closed")
+        return copy.deepcopy(self.issue)
+
+    def run_reconciliation(self, data=None, enabled=True):
+        return self.closure.reconcile(self.data() if data is None else data,
+                                      self.get, self.close, self.repo, enabled, self.reports.append)
+
+    def test_exact_complete_closure_idempotent_and_dry_run(self):
+        self.assertEqual(self.run_reconciliation(enabled=False), 0)
+        self.assertIn("WOULD_CLOSE", self.reports[-1])
+        self.assertEqual(self.writes, [])
+        self.assertEqual(self.run_reconciliation(), 0)
+        self.assertIn("CLOSED", self.reports[-1])
+        self.assertEqual(self.run_reconciliation(), 0)
+        self.assertIn("ALREADY_CLOSED", self.reports[-1])
+        self.assertEqual(self.writes, [12])
+
+    def test_partial_missing_receipt_and_tampered_fence_never_close(self):
+        data = self.data()
+        data["issueReceipts"] = {}
+        self.run_reconciliation(data)
+        data = self.data()
+        data["issueReceipts"]["receipt"]["result"]["claim"]["fence"] = 2
+        self.run_reconciliation(data)
+        self.row.update(resolution="PARTIAL", closureDirective="Refs #12")
+        self.run_reconciliation()
+        self.assertEqual(self.writes, [])
+
+    def test_unmerged_changed_head_base_directive_and_unreachable_merge_refused(self):
+        cases = [
+            ("merged", False, "AWAITING_CONFIRMED_MERGE"),
+            ("head", dict(self.pr["head"], sha="c" * 40), "MERGED_PR_BINDING_CHANGED"),
+            ("base", dict(self.pr["base"], ref="other"), "MERGED_PR_BINDING_CHANGED"),
+            ("body", "Refs #12", "CLOSURE_DIRECTIVE_CHANGED"),
+            ("merged_at", "2026-12-21T11:59:00Z", "MERGE_PREDATES_REGISTRATION"),
+        ]
+        for key, value, reason in cases:
+            with self.subTest(reason=reason):
+                old = self.pr[key]
+                self.pr[key] = value
+                self.run_reconciliation()
+                self.assertIn(reason, self.reports[-1])
+                self.pr[key] = old
+        self.ancestry["behind_by"] = 1
+        self.run_reconciliation()
+        self.assertIn("MERGE_NOT_REACHABLE_FROM_MAIN", self.reports[-1])
+        self.assertEqual(self.writes, [])
+
+    def test_reopened_issue_and_incomplete_event_history_never_close(self):
+        self.events = [{"event": "reopened", "created_at": "2026-12-21T12:02:00Z"}]
+        self.run_reconciliation()
+        self.assertIn("CLOSURE_OR_REOPEN_EVENT_PRESENT", self.reports[-1])
+        self.events = [{"event": "closed", "created_at": "2026-12-21T12:01:00Z"}]
+        self.run_reconciliation()
+        self.assertEqual(self.writes, [])
+        self.events = [{"event": "labeled"}] * 100
+        self.assertEqual(self.run_reconciliation(), 1)
+        self.assertIn("RECONCILIATION_DEFERRED", self.reports[-1])
+        self.assertEqual(self.writes, [])
+
+    def test_ambiguous_write_recovered_by_read_not_repeated(self):
+        def ambiguous(issue):
+            self.close(issue)
+            raise claims.LedgerError("unknown write outcome")
+        self.assertEqual(self.closure.reconcile(self.data(), self.get, ambiguous, self.repo,
+                                                report=self.reports.append), 1)
+        self.run_reconciliation()
+        self.assertEqual(self.writes, [12])
 
 
 if __name__ == "__main__":
