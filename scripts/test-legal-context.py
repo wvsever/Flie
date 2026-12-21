@@ -15,12 +15,13 @@ context = importlib.util.module_from_spec(spec)
 sys.modules[spec.name] = context
 spec.loader.exec_module(context)
 
-ACT = {"id": "example-act-1990", "title": "Act of 3 May 1990 on example work", "authority": "LEGISLATION"}
+ACT = {"id": "example-act-1990", "title": "Act of 3 May 1990 on example work", "authority": "LEGISLATION",
+       "url": "https://www.ejustice.just.fgov.be/eli/wet/1990/05/03/1990000001/justel"}
 DECREE = {"id": "example-royal-decree-2001", "title": "Royal decree of 5 June 2001 implementing the example act",
           "authority": "LEGISLATION"}
 GUIDE = {"id": "example-guidance", "title": "Example administration information sheet", "authority": "INSTRUCTION"}
 COPY = {"id": "example-act-1990-gazette", "title": "Act of 3 May 1990 on example work, first publication",
-        "authority": "LEGISLATION"}
+        "authority": "LEGISLATION", "url": "https://www.ejustice.just.fgov.be/eli/wet/1990/05/03/1990000001/staatsblad"}
 OTHER = {"id": "unrelated-act-1990", "title": "Ordinance of 3 May 1990 on something else", "authority": "LEGISLATION"}
 SOURCES = {s["id"]: s for s in (ACT, DECREE, GUIDE, COPY, OTHER)}
 
@@ -137,6 +138,36 @@ class LegalContextTests(unittest.TestCase):
         self.assertFalse(words.search("de wet van "))
         self.assertIsNone(context.type_words(GUIDE))
 
+    def test_same_date_decrees_require_explicit_instrument_identity(self):
+        def decree(sid, numac):
+            return {"id": sid, "title": "Flemish government decree of 1 October 2026 on " + sid,
+                    "authority": "LEGISLATION", "status": "VERIFIED",
+                    "url": f"https://www.ejustice.just.fgov.be/eli/besluit/2026/10/01/{numac}/justel"}
+        air = decree("air", "2026008291")
+        emissions = decree("industrial", "2026008277")
+        copy = dict(air, id="air-codex",
+                    title="Flemish government decree of 1 October 2026 (Gazette 1 December 2026, numac 2026008291), Codex text",
+                    url="https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1042471/VolledigDocument")
+        unknown = dict(air, id="unknown", url="https://example.invalid/same-date")
+        other_copy = dict(copy, id="other-codex", title=copy["title"].replace("2026008291", "2026008277"),
+                          url=copy["url"].replace("1042471", "1042467"))
+        self.assertTrue(context.same_instrument_version(air, copy))
+        self.assertTrue(context.same_instrument_version(emissions, other_copy))
+        self.assertFalse(context.same_instrument_version(air, emissions))
+        self.assertFalse(context.same_instrument_version(air, unknown))
+        self.assertFalse(context.same_instrument_version(air, other_copy))
+        self.assertFalse(context.same_instrument_version(copy, dict(copy, title=other_copy["title"])))
+        self.assertFalse(context.same_instrument_version(air, dict(copy, status="SECONDARY_SOURCE")))
+        self.assertFalse(context.same_instrument_version(air, dict(copy, title=copy["title"].replace("Gazette", "Cites Gazette"))))
+        sources = {s["id"]: s for s in (air, emissions, copy, unknown, other_copy)}
+        archive = {sid: unit_rows(sid, [("Art. 1", "Synthetic operative article for " + sid)])
+                   for sid in sources}
+        bundle = context.gather({"air": [archive["air"][0][0]["id"]]}, sources,
+                                archive.__getitem__, {})
+        self.assertEqual([u["source"] for u in bundle["versions"]], ["air-codex"])
+        self.assertFalse(any(u["section"] == "versions" and u["source"] != "air-codex"
+                             for u in bundle["omitted"]))
+
     def test_bundle_collects_whole_article_derogations_citations_and_versions(self):
         target = ARCHIVE["example-act-1990"][2].passages[:1]
         bundle = context.gather({"example-act-1990": target}, SOURCES, load, mentions())
@@ -216,6 +247,81 @@ class LegalContextTests(unittest.TestCase):
                              "opslagplaatsen van hout" in u["text"] for u in bundle["target"]))
         self.assertIn("uitgezonderd het stralen van een gebouw", context.render(bundle, {}, "test"))
 
+    def test_vlarem_local_numbered_rows_do_not_create_false_root_rubrics(self):
+        sid = "flemish-vlarem-ii-1995"
+        source = {"id": sid, "title": "Synthetic VLAREM consolidation",
+                  "authority": "LEGISLATION", "status": "VERIFIED", "sha256": "a" * 64}
+        lines = [
+            "INHOUDSTAFEL", "ARTIKELEN", "Art. 5.59.1.2. (vanaf 2020-01-01)",
+            "Unrelated body article",
+            "Art. Rubriek 1 tot 2.3.4.1. (vanaf 2026-11-03)",
+            "1. | Petroleum", "1.5. | extraction", "2. | Waste",
+            "2.3.4. | Combustion", "1. | local heating exception",
+            "2. | local forest exception", "3. | local nature exception",
+            "4. | local agricultural exception", "5. | local fifth item",
+            "6. | local sixth item", "7. | local seventh item", "8. | local eighth item",
+            "2.3.4.1. | Combustion subrubric",
+            "Art. Rubriek 2.3.4.2. tot 3.7. (vanaf 2026-11-03)",
+            "2.3.4.2. | Co-combustion", "2.4.7. | Animal waste",
+            "3. | Wastewater", "1. | wastewater note one",
+            "2. | wastewater note two", "3. | wastewater definitions",
+            "3.1. | omitted", "3.6. | Treatment facilities",
+            "1. | local domestic treatment", "2. | omitted",
+            "3. | local industrial treatment", "4. | local public treatment",
+            "5. | local fifth treatment", "6. | local sixth treatment",
+            "3.7. | Thermal storage", "3.8 | | Dewatering",
+            "Art. Rubriek 4 tot 7.14. (vanaf 2026-11-03)",
+            "4. | Coatings", "4.3. | Coating facilities",
+            "1° | local threshold", "1 | | B | M2", "4.4. | Thermal treatment",
+            "5. | Pesticides", "6. | Fuels", "7. | Chemicals",
+            "Art. Rubriek 8 tot 9.9. (vanaf 2026-11-03)",
+            "8. | Diamonds", "9. | Animals", "9.3. | Larger animals",
+            "1. | local first animal", "2. | local second animal", "3. | local third animal",
+            "Art. Rubriek 57 tot 63. (vanaf 2026-11-03)",
+            "57. | Airfields", "63 | Dredged material", "64 | Irrigation",
+            "65 | Drainage projects",
+            "Art. Rubriek 4. (vanaf 2025-01-01)", "4. | Historical coatings",
+            "BIJLAGE 3.3. (vanaf 2026-11-03)", "Independent annex text",
+        ]
+        blocks = [context.legal_index.Block(s, f"text line {i+1}", line=i+1)
+                  for i, s in enumerate(lines)]
+        context.legal_index.codex_text_dates(blocks)
+        rows = context.legal_index.passages(source, blocks)
+        labels = context.legal_index.rubric_block_labels(sid, blocks)
+        units = context.projected_context_units(sid, rows, blocks, labels)
+        rubrics = {}
+        for unit in units:
+            if number := context.rubric_number(unit.article):
+                rubrics.setdefault(number, []).append(unit)
+        self.assertEqual(len(rubrics["1"]), 1)
+        self.assertEqual(len(rubrics["2"]), 1)
+        self.assertEqual(len(rubrics["3"]), 1)
+        self.assertEqual(len(rubrics["4"]), 2)  # genuine current and historical roots
+        for number, snippet in (("2.3.4", "local eighth item"),
+                                ("3", "wastewater definitions"),
+                                ("3.6", "local public treatment"),
+                                ("9.3", "local third animal"),
+                                ("4.3", "local threshold")):
+            self.assertIn(snippet, rubrics[number][0].text)
+        self.assertIn("Dewatering", rubrics["3.8"][0].text)
+        self.assertIn("Irrigation", rubrics["64"][0].text)
+        self.assertIn("Drainage projects", rubrics["65"][0].text)
+        self.assertNotIn("Independent annex text", rubrics["65"][0].text)
+        for row in rows:
+            nav = context.legal_index.navigation_row(row, labels)
+            for key in ("id", "firstBlock", "lastBlock", "sourceSha256"):
+                self.assertEqual(nav[key], row[key])
+        self.assertEqual(rows, context.legal_index.passages(source, blocks))
+        self.assertEqual({row["id"] for row in rows}, {pid for u in units for pid in u.passages})
+        # The real 4.3 context may include another genuine historical 4,
+        # but not a local fourth item from the waste/wastewater blocks.
+        bundle = context.gather({sid: rubrics["4.3"][0].passages}, {sid: source},
+                                lambda _: (rows, units), {})
+        for unit in bundle["versions"] + bundle["outbound"] + bundle["target"]:
+            if context.rubric_number(unit["article"]) == "4":
+                self.assertNotIn("local agricultural exception", unit["text"])
+                self.assertNotIn("local public treatment", unit["text"])
+
     def test_dated_non_rubric_annexes_keep_original_passages_and_versions(self):
         sid = "flemish-vlarem-ii-1995"
         source = {"id": sid, "title": "Synthetic VLAREM consolidation",
@@ -227,7 +333,8 @@ class LegalContextTests(unittest.TestCase):
             "BIJLAGE 5.17.7. (vanaf 2025-01-01)",
             "Bijlage 5.17.7. Synthetic overfill requirements",
             "Met behoud van de bepalingen van bijlage 5.17.3 bij dit besluit.",
-            *[f"Continuation of overfill annex {i}" for i in range(25)],
+            "Zie artikel 60 van dit besluit.",
+            *[f"Continuation of overfill annex {i}" for i in range(45)],
             "BIJLAGE 5.17.8. (vanaf 2025-01-01)", "Different annex text",
             "BIJLAGE 5.17.7. (vanaf 2026-01-01)", "Second overfill version",
             "Art. 60. (vanaf 2026-01-01)", "Ordinary article restored",
@@ -268,6 +375,33 @@ class LegalContextTests(unittest.TestCase):
         self.assertTrue(any("2026-01-01" in u["article"] and
                             context.annex_number(u["article"]) == "5.17.7"
                             for u in bundle["versions"] + bundle["target"]))
+        # A boundary passage legitimately identifies both annexes; a wholly
+        # contained continuation must not reintroduce the inherited body article.
+        boundary = next(row for row in rows
+                        if set(context.legal_index.navigation_row(row, labels).get("annexLocators", []))
+                        >= {first.article, next(u.article for u in units
+                                                if context.annex_number(u.article) == "5.17.3")})
+        self.assertEqual(context.legal_index.navigation_row(boundary, labels)["id"], boundary["id"])
+        contained = next(row for row in rows if all(
+            label is not None and label[1] == first.article
+            for label in labels[row["firstBlock"] - 1:row["lastBlock"]]))
+        projected = context.legal_index.navigation_row(contained, labels)
+        self.assertEqual(projected["annexLocators"], [first.article])
+        self.assertEqual(projected["article"], first.article)
+        self.assertEqual(projected["legacyArticle"], "Art. 6.5.7.2")
+        self.assertEqual(projected["id"], contained["id"])
+        exact = context.gather({sid: [contained["id"]]}, {sid: source},
+                               lambda _: (rows, units), {})
+        self.assertEqual([u["article"] for u in exact["target"]], [first.article])
+        self.assertIn(contained["id"], exact["target"][0]["passages"])
+        self.assertNotIn("Unrelated body text", exact["target"][0]["text"])
+        self.assertNotIn("Different annex text", exact["target"][0]["text"])
+        self.assertTrue(any(context.annex_number(u["article"]) == "5.17.3"
+                            for u in exact["outbound"]))
+        self.assertTrue(any(u["article"] == "Art. 60" for u in exact["outbound"]))
+        self.assertTrue(any(u["article"] == annexes[1].article for u in exact["versions"]))
+        self.assertFalse(any(u["article"] == "Art. 6.5.7.2"
+                             for u in exact["target"] + exact["versions"] + exact["outbound"]))
         self.assertIsNone(context.legal_index.rubric_block_labels("example-act", blocks))
 
     def test_budget_omissions_keep_every_passage_locator(self):
