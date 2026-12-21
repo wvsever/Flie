@@ -1529,15 +1529,19 @@ def cmd_pool_refill(args):
     if remote.remote_branch_tip(ex, args.main) != main or fetch_request_tip(args, branch) != tip:
         return 0
     data = ex.ledger_factory().load()
-    target = remote.pool_target(data, ex.now())
+    now = ex.now()
+    target = remote.pool_target(data, now)
+    low_water = remote.pool_low_water(data, now, target)
+    reviewers, acquisitions = remote.pool_demand(data, now)
     manifest = remote.pool_current(ex, main)
     available = len(remote.pool_available(ex, manifest, data))
     admission = {"targetPackages": target, "availablePackages": available,
-                 "baseCommit": main, "lowWaterPackages": (target + 1) // 2}
+                 "baseCommit": main, "lowWaterPackages": low_water,
+                 "recentReviewers": reviewers, "hourlyAcquisitions": acquisitions}
     # Recheck after queued wake-ups: avoid repeated preparation on a healthy
     # inventory. A current, fully evaluated empty corpus also needs no busy loop.
     if args.if_low and manifest and manifest["baseCommit"] == main:
-        if available * 2 >= target:
+        if available >= low_water:
             step_summary("Prepared review pool", dict(admission, trigger="ABOVE_LOW_WATER"))
             print("Factory prepared pool admission v1: " + json.dumps(
                 dict(admission, trigger="ABOVE_LOW_WATER"), sort_keys=True), flush=True)
