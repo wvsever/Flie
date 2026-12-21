@@ -474,6 +474,132 @@ class LegalContextTests(unittest.TestCase):
                              for u in exact["target"] + exact["versions"] + exact["outbound"]))
         self.assertIsNone(context.legal_index.rubric_block_labels("example-act", blocks))
 
+    def test_multipart_annex_boundary_does_not_restore_stale_body_article(self):
+        sid = "flemish-vlarem-ii-1995"
+        source = {"id": sid, "title": "Synthetic VLAREM consolidation",
+                  "authority": "LEGISLATION", "status": "VERIFIED", "sha256": "a" * 64}
+        lines = [
+            "INHOUDSTAFEL", "ARTIKELEN", "Art. 5.32.7bis. (vanaf 2019-10-01)",
+            "Unrelated body text", "BIJLAGE 4.2.5.1. (vanaf 2019-10-01)",
+            *[f"First annex continuation {i}" for i in range(20)],
+            "BIJLAGE 4.2.5.2.(deel 4) (vanaf 2019-10-01)",
+            "See bijlage 4.2.5.2. (deel 5).",
+            *[f"Part four continuation {i}" for i in range(25)],
+            "BIJLAGE 4.2.5.2. (deel 5) (vanaf 2019-10-01)", "Different part",
+            "BIJLAGE 4.2.5.2.(deel 4) (vanaf 2026-01-01)", "Later part four",
+            "Art. 60. (vanaf 2026-01-01)", "Ordinary article restored",
+        ]
+        blocks = [context.legal_index.Block(s, f"text line {i+1}", line=i+1)
+                  for i, s in enumerate(lines)]
+        context.legal_index.codex_text_dates(blocks)
+        rows = context.legal_index.passages(source, blocks)
+        labels = context.legal_index.rubric_block_labels(sid, blocks)
+        units = context.projected_context_units(sid, rows, blocks, labels)
+        first = next(u for u in units if context.annex_number(u.article) == "4.2.5.1")
+        parts = [u for u in units if context.annex_number(u.article) == "4.2.5.2 deel 4"]
+        self.assertEqual(len(parts), 2)
+        self.assertIn("Part four continuation 24", parts[0].text)
+        self.assertNotIn("Different part", parts[0].text)
+        self.assertNotIn("Later part four", parts[0].text)
+        self.assertNotIn("Part four continuation", first.text)
+        self.assertEqual({row["id"] for row in rows}, {p for u in units for p in u.passages})
+        self.assertEqual(rows, context.legal_index.passages(source, blocks))
+        boundary = next(row for row in rows if first.article in
+                        context.legal_index.navigation_row(row, labels).get("annexLocators", [])
+                        and parts[0].article in
+                        context.legal_index.navigation_row(row, labels).get("annexLocators", []))
+        projected = context.legal_index.navigation_row(boundary, labels)
+        self.assertEqual(projected["id"], boundary["id"])
+        self.assertEqual(projected["sourceSha256"], boundary["sourceSha256"])
+        self.assertNotIn("Art. 5.32.7bis", projected["article"])
+        bundle = context.gather({sid: [boundary["id"]]}, {sid: source},
+                                lambda _: (rows, units), {})
+        self.assertEqual({u["article"] for u in bundle["target"]}, {first.article, parts[0].article})
+        self.assertTrue(any(context.annex_number(u["article"]) == "4.2.5.2 deel 5"
+                            for u in bundle["outbound"]))
+        self.assertTrue(any(u["article"] == parts[1].article for u in bundle["versions"]))
+        self.assertFalse(any(context.annex_number(u["article"]) == "4.2.5.2 deel 5"
+                             for u in bundle["versions"]))
+        self.assertFalse(any(u["article"] == "Art. 5.32.7bis"
+                             for u in bundle["target"] + bundle["versions"]))
+        self.assertIsNone(context.legal_index.rubric_block_labels("example-act", blocks))
+
+    def test_vlarem_bare_annex_section_and_vos_note_end_previous_context(self):
+        # #1067: the original range ends rubric 65 with a classification-list
+        # VOS note and crosses into 1.1.2, 3.3 and the bare 5.3.2 section 4.
+        sid = "flemish-vlarem-ii-1995"
+        source = {"id": sid, "title": "Synthetic VLAREM consolidation",
+                  "authority": "LEGISLATION", "status": "VERIFIED", "sha256": "a" * 64}
+        lines = [
+            "ARTIKELEN", "Art. 5.59.1.2. (vanaf 2026-11-03)", "Unrelated body text",
+            "Art. Rubriek 57 tot 63. (vanaf 2026-11-03)",
+            "57. | Airfields", "63 | Dredged material", "64 | Irrigation",
+            "65 | Drainage projects", "1° | Local drainage threshold",
+            "noot: A. Maximale grenswaarden voor het VOS-gehalte van verven en vernissen",
+            *[f"Coating note continuation {i}" for i in range(25)],
+            "BIJLAGE 1.1.2. (vanaf 2026-11-03)", "...",
+            "BIJLAGE 3.3. (vanaf 2026-11-03)", "Synthetic criteria",
+            "BIJLAGE 5.3.2. 4 (vanaf 2026-11-03)", "4. Synthetic section",
+            "See bijlage 5.3.2. 5 at the next section.",
+            *[f"Section four continuation {i}" for i in range(25)],
+            "BIJLAGE 5.3.2. 5 (vanaf 2026-11-03)", "Different section",
+            "BIJLAGE 5.3.2. 4 (vanaf 2025-01-01)", "Historical section four",
+            "BIJLAGE 5.3.2. 48° (vanaf 2022-11-26)", "Ordinal section",
+            "Art. 60. (vanaf 2026-01-01)", "Restored ordinary article",
+        ]
+        blocks = [context.legal_index.Block(s, f"text line {i+1}", line=i+1)
+                  for i, s in enumerate(lines)]
+        context.legal_index.codex_text_dates(blocks)
+        rows = context.legal_index.passages(source, blocks)
+        labels = context.legal_index.rubric_block_labels(sid, blocks)
+        units = context.projected_context_units(sid, rows, blocks, labels)
+        rubric, = [u for u in units if context.rubric_number(u.article) == "65"]
+        note, = [u for u in units if context.annex_number(u.article) == "1 Noot VOS"]
+        criteria, = [u for u in units if context.annex_number(u.article) == "3.3"]
+        sections = [u for u in units if context.annex_number(u.article) == "5.3.2 4"]
+        self.assertEqual(len(sections), 2)
+        self.assertIn("Local drainage threshold", rubric.text)
+        self.assertNotIn("Coating note", rubric.text)
+        self.assertIn("Coating note continuation 24", note.text)
+        self.assertNotIn("Drainage projects", note.text)
+        self.assertNotIn("Synthetic criteria", note.text)
+        self.assertIn("Synthetic criteria", criteria.text)
+        self.assertNotIn("Synthetic section", criteria.text)
+        self.assertIn("Section four continuation 24", sections[0].text)
+        self.assertNotIn("Different section", sections[0].text)
+        self.assertNotIn("Historical section four", sections[0].text)
+        self.assertEqual({row["id"] for row in rows}, {p for u in units for p in u.passages})
+        boundary = next(row for row in rows if criteria.article in
+                        context.legal_index.navigation_row(row, labels).get("annexLocators", [])
+                        and sections[0].article in
+                        context.legal_index.navigation_row(row, labels).get("annexLocators", []))
+        projected = context.legal_index.navigation_row(boundary, labels)
+        for key in ("id", "firstBlock", "lastBlock", "sourceSha256", "versionStart", "versionEnd"):
+            self.assertEqual(projected[key], boundary[key])
+        self.assertNotIn("Art. 5.59.1.2", projected["article"])
+        self.assertNotIn(rubric.article, projected.get("rubricLocators", []))
+        bundle = context.gather({sid: [boundary["id"]]}, {sid: source},
+                                lambda _: (rows, units), {})
+        self.assertTrue(any(u["article"] == criteria.article for u in bundle["target"]))
+        self.assertTrue(any(u["article"] == sections[0].article for u in bundle["target"]))
+        self.assertFalse(any(u["article"] == "Art. 5.59.1.2"
+                             for u in bundle["target"] + bundle["versions"]))
+        self.assertTrue(any(u["article"] == sections[1].article for u in bundle["versions"]))
+        self.assertFalse(any(context.annex_number(u["article"]) == "5.3.2 5"
+                             for u in bundle["versions"]))
+        self.assertTrue(any(context.annex_number(u["article"]) == "5.3.2 5"
+                            for u in bundle["outbound"]))
+        self.assertIsNone(context.legal_index.rubric_block_labels("example-act", blocks))
+
+    def test_context_cache_tracks_navigation_implementation(self):
+        with tempfile.TemporaryDirectory() as folder:
+            parser = pathlib.Path(folder) / "legal-index.py"
+            parser.write_text("original navigation")
+            with mock.patch.object(context.legal_index, "__file__", str(parser)):
+                first = context.cache_dir(list(SOURCES.values()))
+                parser.write_text("corrected navigation")
+                self.assertNotEqual(first, context.cache_dir(list(SOURCES.values())))
+
     def test_qualified_annex_sections_and_classification_explanation(self):
         sid = "flemish-vlarem-ii-1995"
         source = {"id": sid, "title": "Synthetic VLAREM consolidation",
