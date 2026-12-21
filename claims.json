@@ -53827,7 +53827,7 @@
    "claimedAt": "2026-12-21T07:54:53Z",
    "completion": null,
    "exclusiveLR7C": true,
-   "expiresAt": "2026-12-21T11:54:53Z",
+   "expiresAt": null,
    "fence": 658,
    "heartbeatAt": "2026-12-21T07:54:53Z",
    "history": [
@@ -53840,6 +53840,16 @@
      "requestDigest": "175fed5556193bce6093eaaef45f318b0f365396500728092141a57653b2d418",
      "requestId": "fr-ff452ca3-c963-4d54-96c3-a5314f8d38b1",
      "to": "CLAIMED"
+    },
+    {
+     "actor": "chatgpt-20261220-1724-lr7c-f93b",
+     "at": "2026-12-21T08:09:49Z",
+     "baseCommit": "90a437f1b5931cc7f8c0f91bcde2f1ad0fabc407",
+     "from": "CLAIMED",
+     "reason": "All ten digests already accepted as LR7-C on 2026-12-20 by another session; source and dependency bindings unchanged. Avoid duplicate reassessment.",
+     "requestDigest": "4a7d3a4a82a1e4fec79750f08d269ffe6ea4d476327c57bc9ca9414a920402d3",
+     "requestId": "fr-aceba37d-cdad-4a2d-b1ab-f1d83b40aeb2",
+     "to": "QUEUED"
     }
    ],
    "members": [
@@ -53906,7 +53916,7 @@
    },
    "role": "REVIEWER",
    "session": "chatgpt-20261220-1724-lr7c-f93b",
-   "state": "CLAIMED",
+   "state": "QUEUED",
    "ttl": 14400
   },
   {
@@ -54368,5 +54378,5 @@
  },
  "fence": 663,
  "ledgerVersion": "1.0.0",
- "revision": 990
+ "revision": 991
 }
