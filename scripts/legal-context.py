@@ -336,8 +336,9 @@ def gather(targets, sources, load, mentions, limits=None):
         return matching_articles(other_units, number)
     out = {"target": [], "neighbours": [], "scope": [], "inbound": [], "outbound": [], "external": [], "cited": [],
            "versions": [],
-           "amendedBy": [], "externalMore": [], "linked": [], "missing": []}
+           "amendedBy": [], "externalMore": [], "linked": [], "missing": [], "omitted": []}
     seen = set()
+    omitted = {}
 
     def add(section, unit, why, offset=None):
         key = (unit.source, unit.index)
@@ -349,7 +350,20 @@ def gather(targets, sources, load, mentions, limits=None):
                              "why": why, "text": unit.text, "offset": offset})
         return True
 
-    for sid, pids in targets.items():
+    def add_limited(section, unit, why, offset=None):
+        key = (unit.source, unit.index)
+        if key in seen:
+            return False
+        if len(out[section]) >= lim[section]:
+            omitted.setdefault(key, {"section": section, "source": unit.source, "article": unit.article,
+                                     "passages": unit.passages, "why": why})
+            return False
+        return add(section, unit, why, offset)
+
+    # Reserve every assigned article before discovering supporting context. Otherwise a
+    # cross-reference from an earlier source can consume a later target's full-text slot.
+    assigned = {}
+    for sid, pids in sorted(targets.items()):
         _, units = load(sid)
         if not units:
             out["missing"].append(f"{sid}: no extracted text in the archive (read the original or record it as unread)")
@@ -359,7 +373,10 @@ def gather(targets, sources, load, mentions, limits=None):
         out["missing"] += [f"{sid}: passage {p} not in this source version" for p in pids if p not in by_passage]
         for unit in sorted(set(u.index for u in wanted)):
             add("target", units[unit], "assigned passage, whole article")
-        numbers = {article_number(u.article) for u in wanted} - {""}
+        assigned[sid] = (units, wanted)
+
+    for sid, (units, wanted) in assigned.items():
+        numbers = sorted({article_number(u.article) for u in wanted} - {""})
         own = own_dates(sources.get(sid, {"id": sid}))
         words = type_words(sources.get(sid, {}))
         # Same instrument: articles that refer to the target article (derogations first), and articles it refers to.
@@ -372,22 +389,24 @@ def gather(targets, sources, load, mentions, limits=None):
                 if hits and article_number(unit.article) != number:
                     derog = any(DEROGATION.search(unit.text[max(0, h - 120):h + 160]) for h in hits)
                     inbound.append((0 if derog else 1, unit.index, unit, number, hits[0], derog))
-        for _, _, unit, number, offset, derog in sorted(inbound, key=lambda x: x[:2])[:lim["inbound"]]:
-            add("inbound", unit, f"{'derogates from or limits' if derog else 'refers to'} art. {number} of this instrument",
+        for _, _, unit, number, offset, derog in sorted(inbound, key=lambda x: x[:2]):
+            add_limited("inbound", unit, f"{'derogates from or limits' if derog else 'refers to'} art. {number} of this instrument",
                 offset)
         refs = []
         for unit in wanted:
             refs += [r for r, _, external in references(unit.text) if not external and r not in numbers]
         for number in list(dict.fromkeys(refs)):
-            for candidate in matching_articles(units, number):
-                if len(out["outbound"]) >= lim["outbound"]:
-                    break
-                add("outbound", candidate, f"article cited by the target (art. {number})")
+            candidates = matching_articles(units, number)
+            if not candidates:
+                out["missing"].append(f"{sid}: cited art. {number} not resolved in the extracted text")
+            for candidate in candidates:
+                add_limited("outbound", candidate, f"article cited by the target (art. {number})")
         # Articles of other instruments that the target cites ('artikel 30bis van de wet van 27 juni 1969'): the
         # binding text behind guidance, or the act a decree implements. Binding sources first.
         cited = []
         for unit in wanted:
             for number, key, before in external_citations(unit.text):
+                resolved = False
                 for other_sid in dates_by_source.get(key, []):
                     other = sources[other_sid]
                     words = type_words(other)
@@ -396,8 +415,11 @@ def gather(targets, sources, load, mentions, limits=None):
                     for found_unit in article_units(other_sid, number):
                         rank = 1 if other.get("authority") in GUIDANCE else 0
                         cited.append((rank, other_sid, number, found_unit))
-        for rank, other_sid, number, found_unit in sorted(cited, key=lambda x: x[:3])[:lim["cited"]]:
-            add("cited", found_unit, f"art. {number} of another instrument, cited by the target")
+                        resolved = True
+                if not resolved:
+                    out["missing"].append(f"{sid}: cited art. {number} of instrument dated {key} not resolved")
+        for rank, other_sid, number, found_unit in sorted(cited, key=lambda x: x[:3]):
+            add_limited("cited", found_unit, f"art. {number} of another instrument, cited by the target")
         # Other archived versions or copies of the same instrument (same date and type): the same article there.
         words = type_words(sources.get(sid, {}))
         for key in sorted(own):
@@ -408,8 +430,8 @@ def gather(targets, sources, load, mentions, limits=None):
                     continue
                 for number in sorted(numbers):
                     for found_unit in article_units(other_sid, number):
-                        if len(out["versions"]) < lim["versions"]:
-                            add("versions", found_unit, "same article in another archived version or copy of this instrument")
+                        add_limited("versions", found_unit,
+                                    "same article in another archived version or copy of this instrument")
         # Neighbouring articles (or neighbouring passages when the source has no article labels).
         for unit in wanted:
             for step in range(1, lim["neighbours"] + 1):
@@ -417,12 +439,9 @@ def gather(targets, sources, load, mentions, limits=None):
                     if 0 <= j < len(units):
                         add("neighbours", units[j], "neighbouring article" if units[j].article else "neighbouring passage")
         # Scope and definition articles of the same instrument.
-        count = 0
         for unit in units:
-            if count >= lim["scope"]:
-                break
-            if article_number(unit.article) and SCOPE.search(unit.text[:400]) and add("scope", unit, "scope or definitions of the instrument"):
-                count += 1
+            if article_number(unit.article) and SCOPE.search(unit.text[:400]):
+                add_limited("scope", unit, "scope or definitions of the instrument")
         # Pointers: archived instruments the target passages cite, that this instrument cites, or that cite it.
         def resolve(keys_with_text):
             found = {}
@@ -468,15 +487,18 @@ def gather(targets, sources, load, mentions, limits=None):
                         auth = sources.get(other_sid, {}).get("authority", "")
                         rank = (0 if derog else 1, 1 if auth in GUIDANCE else 0)
                         found.append((rank, other_sid, index, unit, number, hits[0], derog, auth))
-        extra = {}
         for rank, other_sid, index, unit, number, offset, derog, auth in sorted(found, key=lambda x: x[:3]):
-            if len(out["external"]) < lim["external"]:
-                why = (f"{'derogates from, amends or limits' if derog else 'cites'} art. {number} of this instrument"
-                       + (" (guidance, not law)" if auth in GUIDANCE else ""))
-                add("external", unit, why, offset)
-            elif (other_sid, index) not in seen:
-                extra[other_sid] = extra.get(other_sid, 0) + 1
-        out["externalMore"] += [{"source": s, "units": n} for s, n in sorted(extra.items())]
+            why = (f"{'derogates from, amends or limits' if derog else 'cites'} art. {number} of this instrument"
+                   + (" (guidance, not law)" if auth in GUIDANCE else ""))
+            add_limited("external", unit, why, offset)
+    # A candidate shown in any section need not also be fetched as an omission.
+    out["omitted"] = [entry for key, entry in sorted(omitted.items()) if key not in seen]
+    out["missing"] = sorted(set(out["missing"]))
+    extra = {}
+    for item in out["omitted"]:
+        if item["section"] == "external":
+            extra[item["source"]] = extra.get(item["source"], 0) + 1
+    out["externalMore"] = [{"source": s, "units": n} for s, n in sorted(extra.items())]
     return out
 
 
@@ -537,11 +559,18 @@ def render(bundle, records, title, budget=60000):
                      f"{item['citedByTarget']}, by this instrument {item['citedByInstrument']}; cites it "
                      f"{item['citesInstrument']}.")
     if len(linked) > 40:
-        lines.append(f"- … {len(linked) - 40} more")
+        lines.append(f"- {len(linked) - 40} additional instrument locators: "
+                     + ", ".join(item["source"] for item in linked[40:]))
     if not linked:
         lines.append("None found mechanically.")
     lines += ["", "## Further archived texts citing the target article (not shown)", ""]
     lines += [f"- {x['source']}: {x['units']} more passage(s)" for x in bundle["externalMore"]] or ["None."]
+    if bundle.get("omitted"):
+        lines += ["", "## Additional context omitted by collection limits", "",
+                  "Retrieve every material passage with source.passages before concluding that context is complete."]
+        for item in bundle["omitted"]:
+            lines.append(f"- {item['section']}: {item['source']} {item['article']} "
+                         f"({', '.join(item['passages'])}): {item['why']}.")
     if bundle["missing"]:
         lines += ["", "## Not available", ""] + [f"- {m}" for m in bundle["missing"]]
     return "\n".join(lines) + "\n"
