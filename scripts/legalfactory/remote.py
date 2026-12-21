@@ -4622,7 +4622,15 @@ SERIALIZED = frozenset({"issues.claim", "issues.renew", "issues.release", "issue
                         "claims.claim", "claims.nextPrepared", "claims.renew", "claims.release", "claims.complete", "claims.expire",
                         "submit.result", "submit.temporal", "submit.reconciliation", "submit.repair", "defects.report"})
 READ_ONLY = frozenset(OPERATIONS) - SERIALIZED - PUBLICATION
-LANES = ("all", "read-only", "serialized", "publication", "core")
+ISSUE_OPERATIONS = frozenset({"issues.claim", "issues.renew", "issues.release", "issues.submit", "issues.status"})
+LANES = ("all", "read-only", "serialized", "publication", "issue", "core")
+
+
+def dedicated_issue_lane():
+    # The workflow definition comes from the pushed request commit. Older
+    # definitions have no issue job; keep their original serialized routing
+    # until refreshed. New definitions set this for every router and worker.
+    return os.environ.get("FACTORY_DEDICATED_ISSUE_LANE") == "true"
 
 # Only explicitly audited handlers that never need PDF extraction or evidence caches.
 # Package definition performs advisory source/passage binding checks, so it
@@ -4649,6 +4657,8 @@ def lane_of(raw):
     if isinstance(operation, str):
         if operation in PUBLICATION:
             return "publication"
+        if operation in ISSUE_OPERATIONS and dedicated_issue_lane():
+            return "issue"
         if operation in SERIALIZED:
             return "serialized"
     return "read-only"
