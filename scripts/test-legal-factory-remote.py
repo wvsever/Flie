@@ -1442,7 +1442,8 @@ class PublicationCheckpointTest(unittest.TestCase):
                   "base": {"ref": "main"}, "merge_commit_sha": merged}]
         now = datetime.datetime(2026, 12, 21, tzinfo=datetime.timezone.utc)
 
-        def run(owner, submissions, ancestor=None, main_entry=entry):
+        def run(owner, submissions, ancestor=None, main_entry=entry,
+                publication_state="PREPARED_PR_CLOSED_WITHOUT_MERGE", observed_pulls=None):
             message = f"{merged}\n{base}\n" + owner + "\n" + submissions
             def git_read(_store, *args):
                 if "log" in args:
@@ -1459,7 +1460,9 @@ class PublicationCheckpointTest(unittest.TestCase):
                     mock.patch.object(health, "exact_git_read", side_effect=git_read), \
                     mock.patch.object(health, "original_claim_observation",
                                       return_value={"state": "EXPIRED_FENCE"}):
-                return health.historical_content_reconciliation(store, [row], pulls, main, [], now)["rows"][0]
+                return health.historical_content_reconciliation(
+                    store, [{**row, "state": publication_state}],
+                    pulls if observed_pulls is None else observed_pulls, main, [], now)["rows"][0]
 
         exact = run(f"Published by the remote factory executor for request {rid}.", f"Submissions: {sid}")
         self.assertEqual(exact["state"], "EXACT_CONTENT_IN_MAIN")
@@ -1472,6 +1475,17 @@ class PublicationCheckpointTest(unittest.TestCase):
         self.assertEqual(run("", "")["attribution"], "EXACT_CONTENT_ONLY")
         self.assertEqual(run("", "", ancestor=prepared)["attribution"], "ORIGINAL_PREPARED_COMMIT_ANCESTRY")
         self.assertEqual(run("", "", main_entry="100644 blob " + "f" * 40)["state"],
+                         "PARTIAL_OR_ABSENT_IN_MAIN")
+        # A capped PR inventory must not suppress independent exact-tree diagnostics
+        # or turn the absence of an observed PR into proof of non-publication.
+        incomplete = run("", "", publication_state="PR_INVENTORY_INCOMPLETE", observed_pulls=[])
+        self.assertEqual(incomplete["publicationState"], "PR_INVENTORY_INCOMPLETE")
+        self.assertEqual(incomplete["state"], "EXACT_CONTENT_IN_MAIN")
+        self.assertEqual(incomplete["mergedPullRequests"], [])
+        self.assertEqual(incomplete["attribution"], "EXACT_CONTENT_ONLY")
+        self.assertEqual(incomplete["recoveryDisposition"], "DO_NOT_REPUBLISH_IDENTICAL_CONTENT")
+        self.assertEqual(run("", "", main_entry="100644 blob " + "f" * 40,
+                             publication_state="PR_INVENTORY_INCOMPLETE", observed_pulls=[])["state"],
                          "PARTIAL_OR_ABSENT_IN_MAIN")
 
     def test_historical_claim_observation_never_completes_expired_fence(self):
