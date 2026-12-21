@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-9dc8a92e-d345-48c4-8c12-89b490d9d312",
+  "sessionId": "chatgpt-lr7d-recovery-20261221-1958",
+  "operation": "defects.report",
+  "parameters": {
+    "component": "issues.status",
+    "defectKey": "complete-synchronized-constituent-octopus-merge-closure",
+    "title": "COMPLETE issue closure rejects synchronized constituent of protected merge group",
+    "expected": "A COMPLETE registered fix merged as a constituent of a protected integration group can close after bounded verification of signed synchronization, actual group membership, exact trees, trusted integration and main ancestry.",
+    "actual": "PR #1132 registered head 868844ab was synchronized by signed bot merge a5989069, then included in group #1135 with three-parent commit 0b73a811. Main merge ca8803d7 includes that group. #1125 remains open; trusted run 50905009146 records MERGED_PR_BINDING_CHANGED.",
+    "reproduction": "Read canonical status for #1125 and compare with PR #1132, group #1135, commits a5989069, 0b73a811 and ca8803d7. issueclosure.verified_synchronized_head calls merge_parents on the constituent's GitHub merge_commit_sha, which is the three-parent group commit, so it rejects before replay. Do not waive provenance or treat group success alone as authority.",
+    "impact": "COMPLETE issues remain open indefinitely after legitimate synchronized batch merges, even after the immediate and trailing closure sweeps. This differs from the worker-exit latency in #1128.",
+    "evidenceRequestIds": [
+      "fr-9a7cebd3-47bb-4383-8125-3d5eb1d698ba",
+      "fr-d3e1a3ae-5044-4a2c-a8ea-66f826fb67a1",
+      "fr-f61428a2-5463-4f20-bc7c-785ff8d8a682"
+    ],
+    "action": "REPORT"
+  },
+  "baseCommit": "ca8803d778cfe0d290ecbf83ac3a82b2a951d109",
+  "createdAt": "2026-12-21T22:02:30Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
