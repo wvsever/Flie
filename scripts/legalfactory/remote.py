@@ -24,7 +24,7 @@ import threading
 import time
 
 from . import acquisition, claims, contextview, guard, history_reconciliation, improvement, pilot, protocol, queue, results as results_mod, temporal_attestation
-from . import defect_intake, repair_publication, review_preparation
+from . import defect_intake, issueclaims, repair_publication, review_preparation
 from .remotestore import AlreadyExists, git_env
 
 SCHEMA_VERSION = "1.0.0"
@@ -4514,7 +4514,34 @@ def op_defect_report(ex, request, given, *, request_commit=None):
     return result, {}
 
 
+def op_issue(ex, request, given):
+    operation = request["operation"].split(".", 1)[1]
+    required = {"issue": integer(1, 2147483647)}
+    optional = {}
+    if operation in ("renew", "release", "submit"):
+        required["fence"] = integer(1, 2147483647)
+    if operation in ("claim", "renew"):
+        optional["ttl"] = integer(60, claims.MAX_TTL)
+    if operation == "submit":
+        required.update(pullRequest=integer(1, 2147483647),
+                        headSha=pattern(re.compile(r"[0-9a-f]{40}"), "a commit SHA"))
+    p = params(given, required, optional)
+    ledger = issueclaims.IssueLedger(
+        claims.GitBackend(ex.root, ex.remote, branch="legal-factory/issue-claims"), ex.now,
+        base=ex.main_ref.removeprefix("refs/heads/"))
+    if operation == "status":
+        return ledger.status(p["issue"]), {}
+    return ledger.transition(operation, p["issue"], request["sessionId"], request["requestId"],
+                             sha256(dumps(request)), fence=p.get("fence"), ttl=p.get("ttl", 3600),
+                             pull_request=p.get("pullRequest"), head_sha=p.get("headSha")), {}
+
+
 OPERATIONS = {
+    "issues.claim": (op_issue, "exclusive GitHub issue claim"),
+    "issues.renew": (op_issue, "exclusive GitHub issue renew"),
+    "issues.release": (op_issue, "exclusive GitHub issue release"),
+    "issues.submit": (op_issue, "exclusive GitHub issue submit"),
+    "issues.status": (op_issue, "exclusive GitHub issue status"),
     "defects.report": (op_defect_report, "find duplicate Factory defects and report operational evidence"),
     "mapping.discover": (op_mapping_discover, "discover verified candidates for manual semantic mapping"),
     "mapping.prepare": (op_mapping_prepare, "retain a digest-bound candidate mapping for independent review"),
@@ -4579,7 +4606,8 @@ OPERATIONS = {
 # write distinct publication branches; a separate single-writer group protects publication markers/replay.
 # Never run an all-lane worker concurrently with these two writer groups.
 PUBLICATION = frozenset({"publish.prepare", "publish.sync"})
-SERIALIZED = frozenset({"claims.claim", "claims.nextPrepared", "claims.renew", "claims.release", "claims.complete", "claims.expire",
+SERIALIZED = frozenset({"issues.claim", "issues.renew", "issues.release", "issues.submit", "issues.status",
+                        "claims.claim", "claims.nextPrepared", "claims.renew", "claims.release", "claims.complete", "claims.expire",
                         "submit.result", "submit.temporal", "submit.reconciliation", "submit.repair", "defects.report"})
 READ_ONLY = frozenset(OPERATIONS) - SERIALIZED - PUBLICATION
 LANES = ("all", "read-only", "serialized", "publication", "core")
