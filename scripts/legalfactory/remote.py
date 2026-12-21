@@ -4553,10 +4553,21 @@ def op_defect_report(ex, request, given, *, request_commit=None):
     return result, {}
 
 
+def issue_exclusions(value, name):
+    if (not isinstance(value, list) or not 1 <= len(value) <= 100
+            or any(type(v) is not int or not 1 <= v <= 2147483647 for v in value)
+            or len(set(value)) != len(value)):
+        raise invalid(f"{name} must list 1 to 100 distinct issue numbers")
+    return value
+
+
 def op_issue(ex, request, given):
     operation = request["operation"].split(".", 1)[1]
     required = {"issue": integer(1, 2147483647)}
     optional = {}
+    if operation == "claim":
+        optional["issue"] = required.pop("issue")
+        optional["excludeIssues"] = issue_exclusions
     if operation in ("renew", "release", "submit"):
         required["fence"] = integer(1, 2147483647)
     if operation in ("claim", "renew"):
@@ -4572,11 +4583,14 @@ def op_issue(ex, request, given):
         base=ex.main_ref.removeprefix("refs/heads/"))
     if operation == "status":
         return ledger.status(p["issue"]), {}
-    result = ledger.transition(operation, p["issue"], request["sessionId"], request["requestId"],
+    if "excludeIssues" in p and "issue" in p:
+        raise invalid("excludeIssues is only available for automatic issue allocation")
+    result = ledger.transition(operation, p.get("issue"), request["sessionId"], request["requestId"],
                                sha256(dumps(request)), fence=p.get("fence"), ttl=p.get("ttl", 3600),
                                pull_request=p.get("pullRequest"), head_sha=p.get("headSha"),
                                resolution=p.get("resolution", "COMPLETE"),
-                               previous_head_sha=p.get("previousHeadSha"))
+                               previous_head_sha=p.get("previousHeadSha"),
+                               exclude_issues=p.get("excludeIssues", ()))
     if operation == "submit" and ledger.base == "main":
         issueadmission.after_submit(result["claim"], ledger.backend.read)
     return result, {}

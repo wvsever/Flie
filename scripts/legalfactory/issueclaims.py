@@ -194,8 +194,10 @@ class IssueLedger:
         raise claims.ConflictError("partial PR commit inventory unavailable")
 
     def transition(self, operation, issue, session, rid, digest, *, fence=None, ttl=3600,
-                   pull_request=None, head_sha=None, resolution="COMPLETE", previous_head_sha=None):
+                   pull_request=None, head_sha=None, resolution="COMPLETE", previous_head_sha=None,
+                   exclude_issues=()):
         answer = None
+        requested_issue = issue
 
         def apply(data):
             nonlocal answer
@@ -205,6 +207,7 @@ class IssueLedger:
                 if previous["digest"] != digest:
                     raise claims.ConflictError("issue request ID reused with different content")
                 answer = copy.deepcopy(previous["result"])
+                issue = answer["claim"]["issue"]
                 current = data.get("issues", {}).get(str(issue))
                 answer["leaseUsable"] = bool(current and answer["claim"]["fence"] == current["fence"]
                                               and current["session"] == session and live(current, self.now()))
@@ -213,9 +216,13 @@ class IssueLedger:
                 return False, None
 
             rows = data.setdefault("issues", {})
+            now = self.now()
+            issue = requested_issue
+            if operation == "claim" and issue is None:
+                from . import issueallocation
+                issue = issueallocation.select(self, data, now, session, exclude_issues)
             key = str(issue)
             row = rows.get(key)
-            now = self.now()
             if operation == "claim":
                 self.open_issue(issue)
                 if row and live(row, now):
