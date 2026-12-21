@@ -222,7 +222,7 @@ jobs:
       cancel-in-progress: false
     permissions:
       contents: write
-      issues: read
+      issues: write # guarded exact-head admission after durable issue submission
       pull-requests: read
     steps:
       - name: Check out trusted main
@@ -234,6 +234,7 @@ jobs:
       - name: Sweep issue requests without legal corpus or claim ledger
         env:
           GH_TOKEN: ${{ github.token }}
+          QUEUE_ENABLED: ${{ vars.FLIE_MERGE_QUEUE_ENABLED }}
           MAIN_BRANCH: ${{ github.event.repository.default_branch }}
           REQUEST_BRANCH: ${{ github.ref_name }}
         run: python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane issue sweep --adaptive --first "$REQUEST_BRANCH" --drain-passes 3
