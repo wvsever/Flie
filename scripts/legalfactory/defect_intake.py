@@ -105,8 +105,17 @@ def observation_text(p, evidence, marker):
              "Reproduction: " + safe_text(p["reproduction"]),
              "Impact: " + safe_text(p["impact"]), "", "Factory evidence:"]
     for row in evidence:
-        lines.append("- " + row["requestId"] + " — " + row["operation"] + " — "
-                     + row["status"] + " — executor " + (row.get("executorCommit") or "unknown"))
+        link = row["requestId"]
+        if row.get("requestCommit"):
+            link = f"[{link}](https://github.com/{REPOSITORY}/blob/{row['requestCommit']}/factory-requests/{row['requestId']}.json)"
+        line = "- " + link + " — " + row["operation"] + " — " + row["status"]
+        if row["status"] != "RESPONSE_NOT_OBSERVED":
+            line += f" — [response](https://github.com/{REPOSITORY}/blob/legal-factory/responses/responses/{row['requestId']}.json)"
+        if row.get("executorCommit"):
+            line += " — executor " + row["executorCommit"]
+        if row.get("runId"):
+            line += f" — [Actions run](https://github.com/{REPOSITORY}/actions/runs/{row['runId']})"
+        lines.append(line)
     return "\n".join(lines)
 
 
@@ -117,7 +126,10 @@ def intake(api, p, evidence):
     before every mutation. Possible semantic matches require an explicit choice.
     """
     key = fingerprint(p["component"], p["defectKey"])
-    observation = digest(key + "\n" + "\n".join(sorted(row["requestId"] for row in evidence)))
+    # A previously unanswered request may later obtain a response; that is
+    # new evidence, unlike replaying the same report on a later branch tip.
+    identities = sorted((row["requestId"], row["status"], row.get("executorCommit") or "") for row in evidence)
+    observation = digest(key + "\n" + json.dumps(identities, separators=(",", ":")))
     marker = "<!-- " + OBSERVATION + observation + " -->"
     exact, possible = [], []
     for row in api.pages("/issues", {"state": "all", "sort": "created", "direction": "desc"}):
