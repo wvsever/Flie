@@ -463,6 +463,65 @@ class FindingLedgerTests(unittest.TestCase):
         self.assertEqual(m["currentlyRejected"]["materialObservations"], 0)
         self.assertEqual(m["reconciliationCohort"]["materialObservations"], 1)
 
+    def test_unresolved_successor_transition_leads_preserve_origin_and_never_close(self):
+        import copy
+        p, rows, history = self.make()
+        pid = "lk-test"
+        origin = history[pid][0]
+        origin["resultSha256"] = "1" * 64
+        origin["item"]["inputSha256"] = "a" * 64
+        p["records"][0]["propositionDigest"] = "b" * 64
+        p["asOf"] = "2026-12-15"
+        successor = copy.deepcopy(p["records"][0])
+        successor.update(propositionId="lk-successor", propositionDigest="c" * 64,
+                         lifecycle="ACTIVE", assessments=[], evidenceValidation="PASS", graphValidation="PASS")
+        p["records"].append(successor)
+        transition = {"reference":"review/transition.json","resultSha256":"2" * 64,
+                      "actor":{"role":"IMPROVER","sessionId":"improver-a"},
+                      "phase":"IMPROVEMENT","completedAt":"2026-12-14T10:00:00Z",
+                      "item":{"inputSha256":"a" * 64,"outputSha256":"b" * 64,
+                              "disposition":"SUPERSEDE","changeKind":"SUBSTANTIVE",
+                              "successorIds":["lk-successor"],"findings":[]}}
+        history[pid].append(transition)
+
+        def report():
+            return mod.finding_ledger.build(p, rows, history)
+
+        for disposition in ("SPLIT", "MERGE", "SUPERSEDE"):
+            with self.subTest(disposition=disposition):
+                transition["item"]["disposition"] = disposition
+                result = report()
+                obs = result["observations"][0]
+                self.assertFalse(obs["closureVerified"])
+                self.assertEqual(result["summary"]["verifiedClosures"], 0)
+                lead, = obs["lifecycleFollowups"]
+                self.assertEqual(lead["observationId"], obs["observationId"])
+                self.assertEqual(lead["originFindingSha256"], mod.finding_ledger.queue.sha(origin["item"]["findings"][0]))
+                self.assertEqual(lead["originResultSha256"], "1" * 64)
+                self.assertEqual(lead["transitionResultSha256"], "2" * 64)
+                self.assertEqual(lead["disposition"], disposition)
+                self.assertEqual(lead["successors"][0]["currentDigest"], "c" * 64)
+                self.assertEqual(lead["state"], "INDEPENDENT_SUCCESSOR_RECONCILIATION_REQUIRED")
+                self.assertEqual(result["summary"]["lifecycleFollowupCounts"], {lead["state"]:1})
+        transition["item"]["successorIds"].append("lk-missing")
+        lead, = report()["observations"][0]["lifecycleFollowups"]
+        self.assertEqual(lead["state"], "TRANSITION_BINDING_INCOMPLETE")
+        self.assertEqual(lead["successors"][0]["state"], "CURRENT_RECORD_MISSING")
+        transition["item"]["successorIds"].remove("lk-missing")
+        transition["resultSha256"] = None
+        self.assertEqual(report()["observations"][0]["lifecycleFollowups"][0]["state"],
+                         "TRANSITION_BINDING_INCOMPLETE")
+        transition["resultSha256"] = "2" * 64
+        history[pid].append(copy.deepcopy(transition))
+        self.assertTrue(all(x["state"] == "TRANSITION_BINDING_INCOMPLETE"
+                            for x in report()["observations"][0]["lifecycleFollowups"]))
+        history[pid].pop()
+        transition["item"]["inputSha256"] = "d" * 64
+        self.assertEqual(report()["observations"][0]["lifecycleFollowups"], [])
+        transition["item"]["inputSha256"] = "a" * 64
+        transition["completedAt"] = "2026-12-16T10:00:00Z"
+        self.assertEqual(report()["observations"][0]["lifecycleFollowups"], [])
+
     def test_findings_preserved_across_date_and_digest_change(self):
         p, rows, history = self.make()
         first = mod.finding_ledger.build(p, rows, history)
