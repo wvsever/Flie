@@ -1,0 +1,2215 @@
+{
+  "actualResourceUtilization": null,
+  "claimConflictInterpretation": "Semantic claim refusals; not CAS retries or measured contention time.",
+  "claimConflictResponsesInSample": 0,
+  "claimQueueDelayTail": [],
+  "currentAnsweredIds": 6232,
+  "currentRequestIds": 6235,
+  "currentUnansweredIds": 3,
+  "duplicateRequestIds": [],
+  "duplicateResponseObservationsInWindows": 0,
+  "executionSeconds": {
+    "max": 275.0,
+    "mean": 36.62,
+    "min": 0.0,
+    "p50": 3.0,
+    "p90": 167.0,
+    "p95": 194.0,
+    "p99": 265.0,
+    "samples": 200
+  },
+  "executionSecondsByOperation": {
+    "bundle.context": {
+      "max": 32.0,
+      "mean": 14.71,
+      "min": 4.0,
+      "p50": 6.0,
+      "p90": 32.0,
+      "p95": 32.0,
+      "p99": 32.0,
+      "samples": 7
+    },
+    "defects.report": {
+      "max": 20.0,
+      "mean": 12.64,
+      "min": 0.0,
+      "p50": 17.0,
+      "p90": 18.0,
+      "p95": 20.0,
+      "p99": 20.0,
+      "samples": 11
+    },
+    "executor.report": {
+      "max": 7.0,
+      "mean": 2.33,
+      "min": 0.0,
+      "p50": 0.0,
+      "p90": 7.0,
+      "p95": 7.0,
+      "p99": 7.0,
+      "samples": 3
+    },
+    "improvement.plan": {
+      "max": 0.0,
+      "mean": 0.0,
+      "min": 0.0,
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "samples": 1
+    },
+    "issues.claim": {
+      "max": 6.0,
+      "mean": 2.52,
+      "min": 0.0,
+      "p50": 2.0,
+      "p90": 3.0,
+      "p95": 6.0,
+      "p99": 6.0,
+      "samples": 33
+    },
+    "issues.release": {
+      "max": 2.0,
+      "mean": 2.0,
+      "min": 2.0,
+      "p50": 2.0,
+      "p90": 2.0,
+      "p95": 2.0,
+      "p99": 2.0,
+      "samples": 3
+    },
+    "issues.status": {
+      "max": 2.0,
+      "mean": 0.86,
+      "min": 0.0,
+      "p50": 1.0,
+      "p90": 1.0,
+      "p95": 2.0,
+      "p99": 2.0,
+      "samples": 49
+    },
+    "issues.submit": {
+      "max": 8.0,
+      "mean": 5.75,
+      "min": 1.0,
+      "p50": 6.0,
+      "p90": 7.0,
+      "p95": 8.0,
+      "p99": 8.0,
+      "samples": 28
+    },
+    "publish.prepare": {
+      "max": 55.0,
+      "mean": 55.0,
+      "min": 55.0,
+      "p50": 55.0,
+      "p90": 55.0,
+      "p95": 55.0,
+      "p99": 55.0,
+      "samples": 1
+    },
+    "publish.sync": {
+      "max": 80.0,
+      "mean": 63.0,
+      "min": 35.0,
+      "p50": 62.0,
+      "p90": 80.0,
+      "p95": 80.0,
+      "p99": 80.0,
+      "samples": 6
+    },
+    "queue.preparePool": {
+      "max": 275.0,
+      "mean": 167.46,
+      "min": 20.0,
+      "p50": 169.0,
+      "p90": 255.0,
+      "p95": 265.0,
+      "p99": 275.0,
+      "samples": 37
+    },
+    "remediation.discover": {
+      "max": 59.0,
+      "mean": 59.0,
+      "min": 59.0,
+      "p50": 59.0,
+      "p90": 59.0,
+      "p95": 59.0,
+      "p99": 59.0,
+      "samples": 1
+    },
+    "remediation.plan": {
+      "max": 33.0,
+      "mean": 33.0,
+      "min": 33.0,
+      "p50": 33.0,
+      "p90": 33.0,
+      "p95": 33.0,
+      "p99": 33.0,
+      "samples": 1
+    },
+    "source.context": {
+      "max": 10.0,
+      "mean": 8.0,
+      "min": 6.0,
+      "p50": 6.0,
+      "p90": 10.0,
+      "p95": 10.0,
+      "p99": 10.0,
+      "samples": 2
+    },
+    "source.dependencies": {
+      "max": 7.0,
+      "mean": 6.0,
+      "min": 5.0,
+      "p50": 5.0,
+      "p90": 7.0,
+      "p95": 7.0,
+      "p99": 7.0,
+      "samples": 2
+    },
+    "source.passages": {
+      "max": 7.0,
+      "mean": 2.7,
+      "min": 1.0,
+      "p50": 2.0,
+      "p90": 5.0,
+      "p95": 7.0,
+      "p99": 7.0,
+      "samples": 10
+    },
+    "source.search": {
+      "max": 2.0,
+      "mean": 1.6,
+      "min": 1.0,
+      "p50": 2.0,
+      "p90": 2.0,
+      "p95": 2.0,
+      "p99": 2.0,
+      "samples": 5
+    }
+  },
+  "executorErrorRate": 0.004717,
+  "latencySampleLimit": 200,
+  "latencySampleSize": 200,
+  "latencyUnavailable": 3,
+  "legalOutcomeSnapshots": {},
+  "legislativeContextAcrossBothSampledWindows": {
+    "acceptedReviewSubmissionsObserved": 2,
+    "acceptedReviewedItems": 9,
+    "actualReviewSecondsLost": null,
+    "allocationStates": {
+      "CONTEXT_INCOMPLETE": 17,
+      "INDEPENDENCE_BLOCKED": 17
+    },
+    "allocationsWithContextWarnings": 17,
+    "contextBlockedItemFraction": 0.05,
+    "contextBlockedMemberDigestsWithLaterAcceptedReview": 0,
+    "contextBlockedMemberDigestsWithoutLaterObservedReview": 1,
+    "coverage": "Bounded digest-bound accepted receipt sample; counts are not fleet totals. A package warning can affect only some members. Unclassified legacy reasons remain unknown. Later accepted review is recovery of observed review work, not legal approval. No heartbeat or measured agent idle time is available.",
+    "currentlyStoppedAgents": null,
+    "distinctContextBlockedMemberDigests": 1,
+    "distinctMemberDigestsInWarningPackages": 170,
+    "distinctSessionsAllocatedWithContextWarnings": 17,
+    "distinctSessionsReportingContextBlockers": 1,
+    "memberDigestSetsWithLaterReadyPreparation": 0,
+    "otherOrUnclassifiedBlockedItems": 10,
+    "preparedReviewerAllocationsObserved": 17,
+    "reportedContextBlockedItems": 1,
+    "reportedContextBlockedItemsWithoutDigest": 0
+  },
+  "legislativeContextTelemetry": {
+    "acceptedReviewSubmissionsObserved": 0,
+    "acceptedReviewedItems": 0,
+    "actualReviewSecondsLost": null,
+    "allocationStates": {},
+    "allocationsWithContextWarnings": 0,
+    "contextBlockedItemFraction": null,
+    "contextBlockedMemberDigestsWithLaterAcceptedReview": 0,
+    "contextBlockedMemberDigestsWithoutLaterObservedReview": 0,
+    "coverage": "Bounded digest-bound accepted receipt sample; counts are not fleet totals. A package warning can affect only some members. Unclassified legacy reasons remain unknown. Later accepted review is recovery of observed review work, not legal approval. No heartbeat or measured agent idle time is available.",
+    "currentlyStoppedAgents": null,
+    "distinctContextBlockedMemberDigests": 0,
+    "distinctMemberDigestsInWarningPackages": 0,
+    "distinctSessionsAllocatedWithContextWarnings": 0,
+    "distinctSessionsReportingContextBlockers": 0,
+    "memberDigestSetsWithLaterReadyPreparation": 0,
+    "otherOrUnclassifiedBlockedItems": 0,
+    "preparedReviewerAllocationsObserved": 0,
+    "reportedContextBlockedItems": 0,
+    "reportedContextBlockedItemsWithoutDigest": 0
+  },
+  "liveLegislativeContextExposure": {
+    "available": true,
+    "coverage": "Pinned ledger, exclusive LR7-C reviewer leases only. Preparation flags are historical at allocation; lease activity is acquisition or renewal, not a model heartbeat. No inference of agent inactivity or legal completeness.",
+    "currentlyStoppedAgents": null,
+    "distinctLiveReviewerSessions": 2,
+    "expiredButNotTransitionedReviewerClaims": 2,
+    "leaseActivityAgeSamples": 2,
+    "ledgerCommit": "a538c38b39e656c5a186d0dc41a97c9dbdb8e76e",
+    "ledgerRevision": 1083,
+    "liveAssignedMemberCount": 20,
+    "liveClaimsWithIndependenceWarnings": 2,
+    "liveClaimsWithPreparationContextWarnings": 2,
+    "liveClaimsWithUnknownPreparationState": 0,
+    "liveClaimsWithoutLeaseActivityFor30Minutes": 2,
+    "liveExclusiveLR7CReviewerClaims": 2,
+    "liveWarningClaimsWithoutLeaseActivityFor30Minutes": 2,
+    "liveWarningMemberCount": 20,
+    "oldestLeaseActivityAgeSeconds": 14337.67
+  },
+  "nonOkResponseRate": 0.075472,
+  "oldestUnanswered": [
+    {
+      "ageSeconds": 186.67,
+      "branch": "legal-factory/requests/gpt62-annex-reconcile-20261221-2058",
+      "lane": "issue",
+      "requestId": "fr-3bff1745-b938-4ba7-8cb6-264e5ca70b56"
+    },
+    {
+      "ageSeconds": 138.67,
+      "branch": "legal-factory/requests/gpt62-regression-audit-20261221",
+      "lane": "read-only",
+      "requestId": "fr-f3d151b5-bbc3-4f4d-bb7e-21c69aa9d582"
+    },
+    {
+      "ageSeconds": 129.67,
+      "branch": "legal-factory/requests/flie-prepared-review-pool",
+      "lane": "read-only",
+      "requestId": "fr-640d8eed-3d37-49ad-bbd8-28d6a6fab080"
+    }
+  ],
+  "previousWindow": {
+    "claimConflictInterpretation": "Semantic claim refusals; not CAS retries or measured contention time.",
+    "claimConflictResponsesInSample": 3,
+    "claimQueueDelayTail": [
+      {
+        "completedAt": "2026-12-21T09:37:11+00:00",
+        "createdAt": "2026-12-21T09:23:00+00:00",
+        "executionSeconds": 1.0,
+        "executorCommit": "386e6cfbd7d488d9e667db32e19089bf75201b00",
+        "operation": "claims.claim",
+        "persistenceSeconds": 1.0,
+        "publishedAt": "2026-12-21T09:37:12+00:00",
+        "queueSeconds": 850.0,
+        "requestCommit": "9fd6f6b41afd44e351a0de4e93f0e6f0a7aab6c8",
+        "requestId": "fr-718f8b23-2ce6-4ad0-9c57-51658cfd7e93",
+        "runAttempt": "1",
+        "runId": "50771506132",
+        "startedAt": "2026-12-21T09:37:10+00:00",
+        "status": "CONFLICT"
+      },
+      {
+        "completedAt": "2026-12-21T09:37:08+00:00",
+        "createdAt": "2026-12-21T09:36:02+00:00",
+        "executionSeconds": 7.0,
+        "executorCommit": "386e6cfbd7d488d9e667db32e19089bf75201b00",
+        "operation": "claims.claim",
+        "persistenceSeconds": 1.0,
+        "publishedAt": "2026-12-21T09:37:09+00:00",
+        "queueSeconds": 59.0,
+        "requestCommit": "c0cdc579698bf22140ac380cc61ff43209d6ce3b",
+        "requestId": "fr-95aab22f-c270-48a5-98a5-ef6257c83f0c",
+        "runAttempt": "1",
+        "runId": "50771506132",
+        "startedAt": "2026-12-21T09:37:01+00:00",
+        "status": "CONFLICT"
+      },
+      {
+        "completedAt": "2026-12-21T14:58:50+00:00",
+        "createdAt": "2026-12-21T14:58:12+00:00",
+        "executionSeconds": 10.0,
+        "executorCommit": "106446e5dd04e117df2608a1028e576f55cc1e81",
+        "operation": "claims.claim",
+        "persistenceSeconds": 0.0,
+        "publishedAt": "2026-12-21T14:58:50+00:00",
+        "queueSeconds": 28.0,
+        "requestCommit": "04622145ddba1288df9e45b8b2f866b36bf4efd4",
+        "requestId": "fr-8c12d9a5-07e6-4e31-bd8a-f9827c0e4b66",
+        "runAttempt": "1",
+        "runId": "50828037664",
+        "startedAt": "2026-12-21T14:58:40+00:00",
+        "status": "CONFLICT"
+      }
+    ],
+    "endInclusive": "2026-12-21T15:34:18.671343+00:00",
+    "executionSeconds": {
+      "max": 377.0,
+      "mean": 43.17,
+      "min": 0.0,
+      "p50": 4.0,
+      "p90": 148.0,
+      "p95": 251.0,
+      "p99": 363.0,
+      "samples": 166
+    },
+    "executionSecondsByOperation": {
+      "bundle.review": {
+        "max": 91.0,
+        "mean": 47.58,
+        "min": 0.0,
+        "p50": 50.0,
+        "p90": 85.0,
+        "p95": 91.0,
+        "p99": 91.0,
+        "samples": 12
+      },
+      "claims.claim": {
+        "max": 10.0,
+        "mean": 6.0,
+        "min": 1.0,
+        "p50": 7.0,
+        "p90": 10.0,
+        "p95": 10.0,
+        "p99": 10.0,
+        "samples": 3
+      },
+      "claims.complete": {
+        "max": 3.0,
+        "mean": 3.0,
+        "min": 3.0,
+        "p50": 3.0,
+        "p90": 3.0,
+        "p95": 3.0,
+        "p99": 3.0,
+        "samples": 1
+      },
+      "claims.nextPrepared": {
+        "max": 9.0,
+        "mean": 4.78,
+        "min": 0.0,
+        "p50": 4.0,
+        "p90": 9.0,
+        "p95": 9.0,
+        "p99": 9.0,
+        "samples": 18
+      },
+      "claims.renew": {
+        "max": 3.0,
+        "mean": 3.0,
+        "min": 3.0,
+        "p50": 3.0,
+        "p90": 3.0,
+        "p95": 3.0,
+        "p99": 3.0,
+        "samples": 4
+      },
+      "claims.status": {
+        "max": 1.0,
+        "mean": 0.5,
+        "min": 0.0,
+        "p50": 0.0,
+        "p90": 1.0,
+        "p95": 1.0,
+        "p99": 1.0,
+        "samples": 2
+      },
+      "defects.report": {
+        "max": 18.0,
+        "mean": 8.21,
+        "min": 0.0,
+        "p50": 1.0,
+        "p90": 17.0,
+        "p95": 18.0,
+        "p99": 18.0,
+        "samples": 19
+      },
+      "issues.claim": {
+        "max": 3.0,
+        "mean": 1.67,
+        "min": 0.0,
+        "p50": 2.0,
+        "p90": 3.0,
+        "p95": 3.0,
+        "p99": 3.0,
+        "samples": 9
+      },
+      "issues.release": {
+        "max": 2.0,
+        "mean": 2.0,
+        "min": 2.0,
+        "p50": 2.0,
+        "p90": 2.0,
+        "p95": 2.0,
+        "p99": 2.0,
+        "samples": 2
+      },
+      "issues.status": {
+        "max": 2.0,
+        "mean": 1.25,
+        "min": 1.0,
+        "p50": 1.0,
+        "p90": 2.0,
+        "p95": 2.0,
+        "p99": 2.0,
+        "samples": 4
+      },
+      "issues.submit": {
+        "max": 4.0,
+        "mean": 3.67,
+        "min": 3.0,
+        "p50": 4.0,
+        "p90": 4.0,
+        "p95": 4.0,
+        "p99": 4.0,
+        "samples": 3
+      },
+      "publish.prepare": {
+        "max": 43.0,
+        "mean": 43.0,
+        "min": 43.0,
+        "p50": 43.0,
+        "p90": 43.0,
+        "p95": 43.0,
+        "p99": 43.0,
+        "samples": 1
+      },
+      "queue.build": {
+        "max": 88.0,
+        "mean": 73.75,
+        "min": 65.0,
+        "p50": 70.0,
+        "p90": 84.0,
+        "p95": 88.0,
+        "p99": 88.0,
+        "samples": 12
+      },
+      "queue.preparePool": {
+        "max": 377.0,
+        "mean": 228.36,
+        "min": 98.0,
+        "p50": 204.0,
+        "p90": 361.0,
+        "p95": 363.0,
+        "p99": 377.0,
+        "samples": 22
+      },
+      "source.context": {
+        "max": 39.0,
+        "mean": 34.0,
+        "min": 29.0,
+        "p50": 29.0,
+        "p90": 39.0,
+        "p95": 39.0,
+        "p99": 39.0,
+        "samples": 2
+      },
+      "source.dependencies": {
+        "max": 13.0,
+        "mean": 13.0,
+        "min": 13.0,
+        "p50": 13.0,
+        "p90": 13.0,
+        "p95": 13.0,
+        "p99": 13.0,
+        "samples": 1
+      },
+      "source.passages": {
+        "max": 15.0,
+        "mean": 5.94,
+        "min": 1.0,
+        "p50": 6.0,
+        "p90": 8.0,
+        "p95": 15.0,
+        "p99": 15.0,
+        "samples": 17
+      },
+      "source.search": {
+        "max": 42.0,
+        "mean": 5.68,
+        "min": 1.0,
+        "p50": 2.0,
+        "p90": 21.0,
+        "p95": 33.0,
+        "p99": 42.0,
+        "samples": 25
+      },
+      "submit.result": {
+        "max": 7.0,
+        "mean": 4.0,
+        "min": 1.0,
+        "p50": 1.0,
+        "p90": 7.0,
+        "p95": 7.0,
+        "p99": 7.0,
+        "samples": 2
+      },
+      "validate.digests": {
+        "max": 0.0,
+        "mean": 0.0,
+        "min": 0.0,
+        "p50": 0.0,
+        "p90": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "samples": 7
+      }
+    },
+    "latencySampleLimit": 200,
+    "latencySampleSize": 166,
+    "latencyUnavailable": 0,
+    "legalOutcomeSnapshots": {},
+    "legislativeContextTelemetry": {
+      "acceptedReviewSubmissionsObserved": 2,
+      "acceptedReviewedItems": 9,
+      "actualReviewSecondsLost": null,
+      "allocationStates": {
+        "CONTEXT_INCOMPLETE": 17,
+        "INDEPENDENCE_BLOCKED": 17
+      },
+      "allocationsWithContextWarnings": 17,
+      "contextBlockedItemFraction": 0.05,
+      "contextBlockedMemberDigestsWithLaterAcceptedReview": 0,
+      "contextBlockedMemberDigestsWithoutLaterObservedReview": 1,
+      "coverage": "Bounded digest-bound accepted receipt sample; counts are not fleet totals. A package warning can affect only some members. Unclassified legacy reasons remain unknown. Later accepted review is recovery of observed review work, not legal approval. No heartbeat or measured agent idle time is available.",
+      "currentlyStoppedAgents": null,
+      "distinctContextBlockedMemberDigests": 1,
+      "distinctMemberDigestsInWarningPackages": 170,
+      "distinctSessionsAllocatedWithContextWarnings": 17,
+      "distinctSessionsReportingContextBlockers": 1,
+      "memberDigestSetsWithLaterReadyPreparation": 0,
+      "otherOrUnclassifiedBlockedItems": 10,
+      "preparedReviewerAllocationsObserved": 17,
+      "reportedContextBlockedItems": 1,
+      "reportedContextBlockedItemsWithoutDigest": 0
+    },
+    "queueDelaySeconds": {
+      "max": 1874.0,
+      "mean": 377.05,
+      "min": 1.0,
+      "p50": 108.0,
+      "p90": 933.0,
+      "p95": 988.0,
+      "p99": 1729.0,
+      "samples": 166
+    },
+    "queueDelaySecondsByOperation": {
+      "bundle.review": {
+        "max": 1874.0,
+        "mean": 687.07,
+        "min": 49.84,
+        "p50": 117.0,
+        "p90": 1714.0,
+        "p95": 1874.0,
+        "p99": 1874.0,
+        "samples": 12
+      },
+      "claims.claim": {
+        "max": 850.0,
+        "mean": 312.33,
+        "min": 28.0,
+        "p50": 59.0,
+        "p90": 850.0,
+        "p95": 850.0,
+        "p99": 850.0,
+        "samples": 3
+      },
+      "claims.complete": {
+        "max": 323.0,
+        "mean": 323.0,
+        "min": 323.0,
+        "p50": 323.0,
+        "p90": 323.0,
+        "p95": 323.0,
+        "p99": 323.0,
+        "samples": 1
+      },
+      "claims.nextPrepared": {
+        "max": 182.0,
+        "mean": 105.72,
+        "min": 50.0,
+        "p50": 101.0,
+        "p90": 177.0,
+        "p95": 182.0,
+        "p99": 182.0,
+        "samples": 18
+      },
+      "claims.renew": {
+        "max": 168.0,
+        "mean": 102.96,
+        "min": 64.84,
+        "p50": 84.0,
+        "p90": 168.0,
+        "p95": 168.0,
+        "p99": 168.0,
+        "samples": 4
+      },
+      "claims.status": {
+        "max": 136.0,
+        "mean": 120.0,
+        "min": 104.0,
+        "p50": 104.0,
+        "p90": 136.0,
+        "p95": 136.0,
+        "p99": 136.0,
+        "samples": 2
+      },
+      "defects.report": {
+        "max": 1729.0,
+        "mean": 671.77,
+        "min": 61.55,
+        "p50": 823.0,
+        "p90": 1630.0,
+        "p95": 1729.0,
+        "p99": 1729.0,
+        "samples": 19
+      },
+      "issues.claim": {
+        "max": 1124.0,
+        "mean": 271.33,
+        "min": 38.0,
+        "p50": 132.0,
+        "p90": 1124.0,
+        "p95": 1124.0,
+        "p99": 1124.0,
+        "samples": 9
+      },
+      "issues.release": {
+        "max": 1120.0,
+        "mean": 591.0,
+        "min": 62.0,
+        "p50": 62.0,
+        "p90": 1120.0,
+        "p95": 1120.0,
+        "p99": 1120.0,
+        "samples": 2
+      },
+      "issues.status": {
+        "max": 59.0,
+        "mean": 36.0,
+        "min": 12.0,
+        "p50": 25.0,
+        "p90": 59.0,
+        "p95": 59.0,
+        "p99": 59.0,
+        "samples": 4
+      },
+      "issues.submit": {
+        "max": 46.0,
+        "mean": 34.0,
+        "min": 20.0,
+        "p50": 36.0,
+        "p90": 46.0,
+        "p95": 46.0,
+        "p99": 46.0,
+        "samples": 3
+      },
+      "publish.prepare": {
+        "max": 28.0,
+        "mean": 28.0,
+        "min": 28.0,
+        "p50": 28.0,
+        "p90": 28.0,
+        "p95": 28.0,
+        "p99": 28.0,
+        "samples": 1
+      },
+      "queue.build": {
+        "max": 978.0,
+        "mean": 440.77,
+        "min": 52.43,
+        "p50": 120.0,
+        "p90": 960.0,
+        "p95": 978.0,
+        "p99": 978.0,
+        "samples": 12
+      },
+      "queue.preparePool": {
+        "max": 2.0,
+        "mean": 1.55,
+        "min": 1.0,
+        "p50": 2.0,
+        "p90": 2.0,
+        "p95": 2.0,
+        "p99": 2.0,
+        "samples": 22
+      },
+      "source.context": {
+        "max": 832.0,
+        "mean": 449.65,
+        "min": 67.29,
+        "p50": 67.29,
+        "p90": 832.0,
+        "p95": 832.0,
+        "p99": 832.0,
+        "samples": 2
+      },
+      "source.dependencies": {
+        "max": 881.0,
+        "mean": 881.0,
+        "min": 881.0,
+        "p50": 881.0,
+        "p90": 881.0,
+        "p95": 881.0,
+        "p99": 881.0,
+        "samples": 1
+      },
+      "source.passages": {
+        "max": 1634.0,
+        "mean": 568.68,
+        "min": 69.55,
+        "p50": 818.0,
+        "p90": 974.0,
+        "p95": 1634.0,
+        "p99": 1634.0,
+        "samples": 17
+      },
+      "source.search": {
+        "max": 988.0,
+        "mean": 532.05,
+        "min": 69.0,
+        "p50": 769.0,
+        "p90": 913.0,
+        "p95": 984.0,
+        "p99": 988.0,
+        "samples": 25
+      },
+      "submit.result": {
+        "max": 314.0,
+        "mean": 263.0,
+        "min": 212.0,
+        "p50": 212.0,
+        "p90": 314.0,
+        "p95": 314.0,
+        "p99": 314.0,
+        "samples": 2
+      },
+      "validate.digests": {
+        "max": 933.0,
+        "mean": 467.29,
+        "min": 87.0,
+        "p50": 243.0,
+        "p90": 933.0,
+        "p95": 933.0,
+        "p99": 933.0,
+        "samples": 7
+      }
+    },
+    "queueDelayTail": [
+      {
+        "completedAt": "2026-12-21T09:54:24+00:00",
+        "createdAt": "2026-12-21T09:23:00+00:00",
+        "executionSeconds": 10.0,
+        "executorCommit": "b948a48220fe8e73b37719af6b5effdb9ad1a3aa",
+        "operation": "bundle.review",
+        "persistenceSeconds": 3.0,
+        "publishedAt": "2026-12-21T09:54:27+00:00",
+        "queueSeconds": 1874.0,
+        "requestCommit": "19691158a08029308e6c540cee96ac3cdf39384b",
+        "requestId": "fr-028a50f4-7296-463f-9f35-82350a2b9c68",
+        "runAttempt": "1",
+        "runId": "50774408815",
+        "startedAt": "2026-12-21T09:54:14+00:00",
+        "status": "NOT_FOUND"
+      },
+      {
+        "completedAt": "2026-12-21T15:16:07+00:00",
+        "createdAt": "2026-12-21T14:47:00+00:00",
+        "executionSeconds": 18.0,
+        "executorCommit": "04fa9727227dff0b8ca0c85ae6cd1044bb7bcdd0",
+        "operation": "defects.report",
+        "persistenceSeconds": 1.0,
+        "publishedAt": "2026-12-21T15:16:08+00:00",
+        "queueSeconds": 1729.0,
+        "requestCommit": "aba646a143bfeb0b6813a17a27533dbe7d15da04",
+        "requestId": "fr-9dc64e12-18b5-48a0-81d7-d8d36da721f4",
+        "runAttempt": "1",
+        "runId": "50831242371",
+        "startedAt": "2026-12-21T15:15:49+00:00",
+        "status": "OK"
+      },
+      {
+        "completedAt": "2026-12-21T15:16:40+00:00",
+        "createdAt": "2026-12-21T14:47:01+00:00",
+        "executionSeconds": 65.0,
+        "executorCommit": "04fa9727227dff0b8ca0c85ae6cd1044bb7bcdd0",
+        "operation": "bundle.review",
+        "persistenceSeconds": 0.0,
+        "publishedAt": "2026-12-21T15:16:40+00:00",
+        "queueSeconds": 1714.0,
+        "requestCommit": "aba646a143bfeb0b6813a17a27533dbe7d15da04",
+        "requestId": "fr-68aa1220-60af-4f4a-a81c-66baf470557b",
+        "runAttempt": "1",
+        "runId": "50831493083",
+        "startedAt": "2026-12-21T15:15:35+00:00",
+        "status": "OK"
+      },
+      {
+        "completedAt": "2026-12-21T15:17:37+00:00",
+        "createdAt": "2026-12-21T14:49:00+00:00",
+        "executionSeconds": 76.0,
+        "executorCommit": "04fa9727227dff0b8ca0c85ae6cd1044bb7bcdd0",
+        "operation": "bundle.review",
+        "persistenceSeconds": 2.0,
+        "publishedAt": "2026-12-21T15:17:39+00:00",
+        "queueSeconds": 1641.0,
+        "requestCommit": "42748b0fb615d2879bda0520200bf9001b0ea6d6",
+        "requestId": "fr-2202f17c-698b-4ee9-819d-a3e0ea026bf5",
+        "runAttempt": "1",
+        "runId": "50831609204",
+        "startedAt": "2026-12-21T15:16:21+00:00",
+        "status": "OK"
+      },
+      {
+        "completedAt": "2026-12-21T15:16:18+00:00",
+        "createdAt": "2026-12-21T14:49:00+00:00",
+        "executionSeconds": 4.0,
+        "executorCommit": "04fa9727227dff0b8ca0c85ae6cd1044bb7bcdd0",
+        "operation": "source.passages",
+        "persistenceSeconds": 1.0,
+        "publishedAt": "2026-12-21T15:16:19+00:00",
+        "queueSeconds": 1634.0,
+        "requestCommit": "42748b0fb615d2879bda0520200bf9001b0ea6d6",
+        "requestId": "fr-20520e03-3d8e-4e35-a02a-cac0659ec6e0",
+        "runAttempt": "1",
+        "runId": "50831609204",
+        "startedAt": "2026-12-21T15:16:14+00:00",
+        "status": "OK"
+      },
+      {
+        "completedAt": "2026-12-21T15:16:26+00:00",
+        "createdAt": "2026-12-21T14:49:00+00:00",
+        "executionSeconds": 16.0,
+        "executorCommit": "04fa9727227dff0b8ca0c85ae6cd1044bb7bcdd0",
+        "operation": "defects.report",
+        "persistenceSeconds": 3.0,
+        "publishedAt": "2026-12-21T15:16:29+00:00",
+        "queueSeconds": 1630.0,
+        "requestCommit": "42748b0fb615d2879bda0520200bf9001b0ea6d6",
+        "requestId": "fr-739e880d-2f91-4da9-b6eb-5c8704d1f6b2",
+        "runAttempt": "1",
+        "runId": "50831242371",
+        "startedAt": "2026-12-21T15:16:10+00:00",
+        "status": "OK"
+      },
+      {
+        "completedAt": "2026-12-21T14:56:45+00:00",
+        "createdAt": "2026-12-21T14:38:00+00:00",
+        "executionSeconds": 1.0,
+        "executorCommit": "106446e5dd04e117df2608a1028e576f55cc1e81",
+        "operation": "issues.claim",
+        "persistenceSeconds": 0.0,
+        "publishedAt": "2026-12-21T14:56:45+00:00",
+        "queueSeconds": 1124.0,
+        "requestCommit": "7f8d059b81047da04a42b0956aef5497475cdb75",
+        "requestId": "fr-d6814041-f3cd-49ea-b442-7cd784ca7435",
+        "runAttempt": "1",
+        "runId": "50827670802",
+        "startedAt": "2026-12-21T14:56:44+00:00",
+        "status": "CONFLICT"
+      },
+      {
+        "completedAt": "2026-12-21T14:56:42+00:00",
+        "createdAt": "2026-12-21T14:38:00+00:00",
+        "executionSeconds": 2.0,
+        "executorCommit": "106446e5dd04e117df2608a1028e576f55cc1e81",
+        "operation": "issues.release",
+        "persistenceSeconds": 1.0,
+        "publishedAt": "2026-12-21T14:56:43+00:00",
+        "queueSeconds": 1120.0,
+        "requestCommit": "7f8d059b81047da04a42b0956aef5497475cdb75",
+        "requestId": "fr-0f65ee3c-6e39-49c7-a203-24c182f5169e",
+        "runAttempt": "1",
+        "runId": "50827670802",
+        "startedAt": "2026-12-21T14:56:40+00:00",
+        "status": "OK"
+      },
+      {
+        "completedAt": "2026-12-21T15:02:29+00:00",
+        "createdAt": "2026-12-21T14:46:00+00:00",
+        "executionSeconds": 1.0,
+        "executorCommit": "d0b65b1d25498089b9670a1a98c29195162573c5",
+        "operation": "source.search",
+        "persistenceSeconds": 1.0,
+        "publishedAt": "2026-12-21T15:02:30+00:00",
+        "queueSeconds": 988.0,
+        "requestCommit": "19bcac6466dbc9474e1bc3a2f073b951af863bf4",
+        "requestId": "fr-d81ed5c6-2049-4ad2-88d5-14502fe720b9",
+        "runAttempt": "1",
+        "runId": "50828759105",
+        "startedAt": "2026-12-21T15:02:28+00:00",
+        "status": "OK"
+      },
+      {
+        "completedAt": "2026-12-21T15:02:26+00:00",
+        "createdAt": "2026-12-21T14:46:00+00:00",
+        "executionSeconds": 2.0,
+        "executorCommit": "d0b65b1d25498089b9670a1a98c29195162573c5",
+        "operation": "source.search",
+        "persistenceSeconds": 0.0,
+        "publishedAt": "2026-12-21T15:02:26+00:00",
+        "queueSeconds": 984.0,
+        "requestCommit": "19bcac6466dbc9474e1bc3a2f073b951af863bf4",
+        "requestId": "fr-aea97f0b-9f8b-4cbb-b8c9-41e75ac72578",
+        "runAttempt": "1",
+        "runId": "50828759105",
+        "startedAt": "2026-12-21T15:02:24+00:00",
+        "status": "OK"
+      },
+      {
+        "completedAt": "2026-12-21T09:35:55+00:00",
+        "createdAt": "2026-12-21T09:18:30+00:00",
+        "executionSeconds": 67.0,
+        "executorCommit": "386e6cfbd7d488d9e667db32e19089bf75201b00",
+        "operation": "queue.build",
+        "persistenceSeconds": 0.0,
+        "publishedAt": "2026-12-21T09:35:55+00:00",
+        "queueSeconds": 978.0,
+        "requestCommit": "761112160096b50a2ab99640f0cf588404406e07",
+        "requestId": "fr-3b7c1d9a-583d-44f8-84cf-c18baf9109e2",
+        "runAttempt": "1",
+        "runId": "50771075364",
+        "startedAt": "2026-12-21T09:34:48+00:00",
+        "status": "OK"
+      },
+      {
+        "completedAt": "2026-12-21T15:02:21+00:00",
+        "createdAt": "2026-12-21T14:46:00+00:00",
+        "executionSeconds": 7.0,
+        "executorCommit": "d0b65b1d25498089b9670a1a98c29195162573c5",
+        "operation": "source.passages",
+        "persistenceSeconds": 1.0,
+        "publishedAt": "2026-12-21T15:02:22+00:00",
+        "queueSeconds": 974.0,
+        "requestCommit": "19bcac6466dbc9474e1bc3a2f073b951af863bf4",
+        "requestId": "fr-a587e86d-caf7-4e22-a624-eac5f6890f64",
+        "runAttempt": "1",
+        "runId": "50828759105",
+        "startedAt": "2026-12-21T15:02:14+00:00",
+        "status": "OK"
+      },
+      {
+        "completedAt": "2026-12-21T15:02:12+00:00",
+        "createdAt": "2026-12-21T14:46:00+00:00",
+        "executionSeconds": 1.0,
+        "executorCommit": "d0b65b1d25498089b9670a1a98c29195162573c5",
+        "operation": "defects.report",
+        "persistenceSeconds": 1.0,
+        "publishedAt": "2026-12-21T15:02:13+00:00",
+        "queueSeconds": 971.0,
+        "requestCommit": "19bcac6466dbc9474e1bc3a2f073b951af863bf4",
+        "requestId": "fr-4262c8a9-c23d-4c12-9ef7-41e353aa9bb2",
+        "runAttempt": "1",
+        "runId": "50828394881",
+        "startedAt": "2026-12-21T15:02:11+00:00",
+        "status": "INVALID"
+      },
+      {
+        "completedAt": "2026-12-21T09:35:58+00:00",
+        "createdAt": "2026-12-21T09:18:30+00:00",
+        "executionSeconds": 88.0,
+        "executorCommit": "386e6cfbd7d488d9e667db32e19089bf75201b00",
+        "operation": "queue.build",
+        "persistenceSeconds": 9.0,
+        "publishedAt": "2026-12-21T09:36:07+00:00",
+        "queueSeconds": 960.0,
+        "requestCommit": "67f388a18e24a843448a492d8fa09a618ffd954b",
+        "requestId": "fr-9f3a5b84-b012-4b6c-9c31-28d87e5c4b90",
+        "runAttempt": "1",
+        "runId": "50771042860",
+        "startedAt": "2026-12-21T09:34:30+00:00",
+        "status": "OK"
+      },
+      {
+        "completedAt": "2026-12-21T15:01:45+00:00",
+        "createdAt": "2026-12-21T14:46:00+00:00",
+        "executionSeconds": 8.0,
+        "executorCommit": "d0b65b1d25498089b9670a1a98c29195162573c5",
+        "operation": "source.passages",
+        "persistenceSeconds": 13.0,
+        "publishedAt": "2026-12-21T15:01:58+00:00",
+        "queueSeconds": 937.0,
+        "requestCommit": "127424d1a7c9413ef4a7ef7767a3787fad92cb31",
+        "requestId": "fr-9b2d8af1-f76e-4d99-a10e-819217d183ae",
+        "runAttempt": "1",
+        "runId": "50828545424",
+        "startedAt": "2026-12-21T15:01:37+00:00",
+        "status": "OK"
+      },
+      {
+        "completedAt": "2026-12-21T15:17:50+00:00",
+        "createdAt": "2026-12-21T15:02:00+00:00",
+        "executionSeconds": 16.0,
+        "executorCommit": "4e227d1364426773ead7d021b10d462eb86d1bd1",
+        "operation": "defects.report",
+        "persistenceSeconds": 3.0,
+        "publishedAt": "2026-12-21T15:17:53+00:00",
+        "queueSeconds": 934.0,
+        "requestCommit": "cfd7f45c6825d7dfba626fe5d0c5d7fc0701a4c1",
+        "requestId": "fr-c6c805f8-41cd-4ac7-a759-6d842a919c17",
+        "runAttempt": "1",
+        "runId": "50831799557",
+        "startedAt": "2026-12-21T15:17:34+00:00",
+        "status": "OK"
+      },
+      {
+        "completedAt": "2026-12-21T15:01:33+00:00",
+        "createdAt": "2026-12-21T14:46:00+00:00",
+        "executionSeconds": 0.0,
+        "executorCommit": "d0b65b1d25498089b9670a1a98c29195162573c5",
+        "operation": "validate.digests",
+        "persistenceSeconds": 2.0,
+        "publishedAt": "2026-12-21T15:01:35+00:00",
+        "queueSeconds": 933.0,
+        "requestCommit": "127424d1a7c9413ef4a7ef7767a3787fad92cb31",
+        "requestId": "fr-3ce3d6bc-1ddf-41b8-8ff0-38d990a8878f",
+        "runAttempt": "1",
+        "runId": "50828545424",
+        "startedAt": "2026-12-21T15:01:33+00:00",
+        "status": "OK"
+      },
+      {
+        "completedAt": "2026-12-21T09:35:09+00:00",
+        "createdAt": "2026-12-21T09:18:30+00:00",
+        "executionSeconds": 68.0,
+        "executorCommit": "386e6cfbd7d488d9e667db32e19089bf75201b00",
+        "operation": "queue.build",
+        "persistenceSeconds": 0.0,
+        "publishedAt": "2026-12-21T09:35:09+00:00",
+        "queueSeconds": 931.0,
+        "requestCommit": "41fd537f208d679c963d84b65f65baff766058de",
+        "requestId": "fr-9f4d2a32-76c8-4a51-b7e2-0d8c65f31ab9",
+        "runAttempt": "1",
+        "runId": "50770934952",
+        "startedAt": "2026-12-21T09:34:01+00:00",
+        "status": "OK"
+      },
+      {
+        "completedAt": "2026-12-21T15:01:55+00:00",
+        "createdAt": "2026-12-21T14:46:30+00:00",
+        "executionSeconds": 0.0,
+        "executorCommit": "d0b65b1d25498089b9670a1a98c29195162573c5",
+        "operation": "validate.digests",
+        "persistenceSeconds": 1.0,
+        "publishedAt": "2026-12-21T15:01:56+00:00",
+        "queueSeconds": 925.0,
+        "requestCommit": "f44ee86bd59b2039b4fb197c5b0b68f2b22df1f8",
+        "requestId": "fr-7b901c5e-2af0-42e6-913d-3e6c47b85ad2",
+        "runAttempt": "1",
+        "runId": "50828632732",
+        "startedAt": "2026-12-21T15:01:55+00:00",
+        "status": "OK"
+      },
+      {
+        "completedAt": "2026-12-21T15:01:51+00:00",
+        "createdAt": "2026-12-21T14:46:30+00:00",
+        "executionSeconds": 1.0,
+        "executorCommit": "d0b65b1d25498089b9670a1a98c29195162573c5",
+        "operation": "source.passages",
+        "persistenceSeconds": 3.0,
+        "publishedAt": "2026-12-21T15:01:54+00:00",
+        "queueSeconds": 920.0,
+        "requestCommit": "f44ee86bd59b2039b4fb197c5b0b68f2b22df1f8",
+        "requestId": "fr-6ca0e215-4b8d-4ed1-8c9a-29f0e5b7d413",
+        "runAttempt": "1",
+        "runId": "50828632732",
+        "startedAt": "2026-12-21T15:01:50+00:00",
+        "status": "OK"
+      }
+    ],
+    "queueDelayTailBasis": "digest-bound agent createdAt to executor start; correlate runId and requestCommit with Actions; not isolated runner wait",
+    "recentResponses": 166,
+    "responsePersistenceDelaySecondsByOperation": {
+      "bundle.review": {
+        "max": 4.0,
+        "mean": 1.75,
+        "min": 0.0,
+        "p50": 2.0,
+        "p90": 3.0,
+        "p95": 4.0,
+        "p99": 4.0,
+        "samples": 12
+      },
+      "claims.claim": {
+        "max": 1.0,
+        "mean": 0.67,
+        "min": 0.0,
+        "p50": 1.0,
+        "p90": 1.0,
+        "p95": 1.0,
+        "p99": 1.0,
+        "samples": 3
+      },
+      "claims.complete": {
+        "max": 0.0,
+        "mean": 0.0,
+        "min": 0.0,
+        "p50": 0.0,
+        "p90": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "samples": 1
+      },
+      "claims.nextPrepared": {
+        "max": 3.0,
+        "mean": 0.78,
+        "min": 0.0,
+        "p50": 1.0,
+        "p90": 1.0,
+        "p95": 3.0,
+        "p99": 3.0,
+        "samples": 18
+      },
+      "claims.renew": {
+        "max": 1.0,
+        "mean": 0.5,
+        "min": 0.0,
+        "p50": 0.0,
+        "p90": 1.0,
+        "p95": 1.0,
+        "p99": 1.0,
+        "samples": 4
+      },
+      "claims.status": {
+        "max": 1.0,
+        "mean": 0.5,
+        "min": 0.0,
+        "p50": 0.0,
+        "p90": 1.0,
+        "p95": 1.0,
+        "p99": 1.0,
+        "samples": 2
+      },
+      "defects.report": {
+        "max": 17.0,
+        "mean": 2.53,
+        "min": 0.0,
+        "p50": 1.0,
+        "p90": 7.0,
+        "p95": 17.0,
+        "p99": 17.0,
+        "samples": 19
+      },
+      "issues.claim": {
+        "max": 1.0,
+        "mean": 0.44,
+        "min": 0.0,
+        "p50": 0.0,
+        "p90": 1.0,
+        "p95": 1.0,
+        "p99": 1.0,
+        "samples": 9
+      },
+      "issues.release": {
+        "max": 1.0,
+        "mean": 0.5,
+        "min": 0.0,
+        "p50": 0.0,
+        "p90": 1.0,
+        "p95": 1.0,
+        "p99": 1.0,
+        "samples": 2
+      },
+      "issues.status": {
+        "max": 1.0,
+        "mean": 0.75,
+        "min": 0.0,
+        "p50": 1.0,
+        "p90": 1.0,
+        "p95": 1.0,
+        "p99": 1.0,
+        "samples": 4
+      },
+      "issues.submit": {
+        "max": 3.0,
+        "mean": 1.33,
+        "min": 0.0,
+        "p50": 1.0,
+        "p90": 3.0,
+        "p95": 3.0,
+        "p99": 3.0,
+        "samples": 3
+      },
+      "publish.prepare": {
+        "max": 7.0,
+        "mean": 7.0,
+        "min": 7.0,
+        "p50": 7.0,
+        "p90": 7.0,
+        "p95": 7.0,
+        "p99": 7.0,
+        "samples": 1
+      },
+      "queue.build": {
+        "max": 9.0,
+        "mean": 1.75,
+        "min": 0.0,
+        "p50": 1.0,
+        "p90": 4.0,
+        "p95": 9.0,
+        "p99": 9.0,
+        "samples": 12
+      },
+      "queue.preparePool": {
+        "max": 3.0,
+        "mean": 1.05,
+        "min": 0.0,
+        "p50": 1.0,
+        "p90": 1.0,
+        "p95": 2.0,
+        "p99": 3.0,
+        "samples": 22
+      },
+      "source.context": {
+        "max": 4.0,
+        "mean": 2.5,
+        "min": 1.0,
+        "p50": 1.0,
+        "p90": 4.0,
+        "p95": 4.0,
+        "p99": 4.0,
+        "samples": 2
+      },
+      "source.dependencies": {
+        "max": 1.0,
+        "mean": 1.0,
+        "min": 1.0,
+        "p50": 1.0,
+        "p90": 1.0,
+        "p95": 1.0,
+        "p99": 1.0,
+        "samples": 1
+      },
+      "source.passages": {
+        "max": 13.0,
+        "mean": 1.47,
+        "min": 0.0,
+        "p50": 1.0,
+        "p90": 3.0,
+        "p95": 13.0,
+        "p99": 13.0,
+        "samples": 17
+      },
+      "source.search": {
+        "max": 4.0,
+        "mean": 1.08,
+        "min": 0.0,
+        "p50": 1.0,
+        "p90": 3.0,
+        "p95": 3.0,
+        "p99": 4.0,
+        "samples": 25
+      },
+      "submit.result": {
+        "max": 1.0,
+        "mean": 0.5,
+        "min": 0.0,
+        "p50": 0.0,
+        "p90": 1.0,
+        "p95": 1.0,
+        "p99": 1.0,
+        "samples": 2
+      },
+      "validate.digests": {
+        "max": 3.0,
+        "mean": 1.0,
+        "min": 0.0,
+        "p50": 1.0,
+        "p90": 3.0,
+        "p95": 3.0,
+        "p99": 3.0,
+        "samples": 7
+      }
+    },
+    "responseSeconds": {
+      "max": 1887.0,
+      "mean": 421.53,
+      "min": 14.0,
+      "p50": 166.0,
+      "p90": 953.0,
+      "p95": 1057.0,
+      "p99": 1779.0,
+      "samples": 166
+    },
+    "responseStatuses": {
+      "CONFLICT": 7,
+      "ERROR": 0,
+      "FAILED": 0,
+      "INVALID": 10,
+      "NOT_FOUND": 4,
+      "OK": 145,
+      "STALE": 0
+    },
+    "responsesPerHour": 27.67,
+    "sampleBindingMismatches": 0,
+    "sampleResponseStatusesByOperation": {
+      "bundle.review": {
+        "NOT_FOUND": 4,
+        "OK": 8
+      },
+      "claims.claim": {
+        "CONFLICT": 3
+      },
+      "claims.complete": {
+        "OK": 1
+      },
+      "claims.nextPrepared": {
+        "OK": 18
+      },
+      "claims.renew": {
+        "OK": 4
+      },
+      "claims.status": {
+        "OK": 2
+      },
+      "defects.report": {
+        "INVALID": 10,
+        "OK": 9
+      },
+      "issues.claim": {
+        "CONFLICT": 4,
+        "OK": 5
+      },
+      "issues.release": {
+        "OK": 2
+      },
+      "issues.status": {
+        "OK": 4
+      },
+      "issues.submit": {
+        "OK": 3
+      },
+      "publish.prepare": {
+        "OK": 1
+      },
+      "queue.build": {
+        "OK": 12
+      },
+      "queue.preparePool": {
+        "OK": 22
+      },
+      "source.context": {
+        "OK": 2
+      },
+      "source.dependencies": {
+        "OK": 1
+      },
+      "source.passages": {
+        "OK": 17
+      },
+      "source.search": {
+        "OK": 25
+      },
+      "submit.result": {
+        "OK": 2
+      },
+      "validate.digests": {
+        "OK": 7
+      }
+    },
+    "startExclusive": "2026-12-21T09:34:18.671343+00:00",
+    "workerOccupancyProxy": {
+      "distinctRunAttempts": 76,
+      "measurement": "SUM_OF_SAMPLED_HANDLER_WALL_SECONDS_NOT_CPU_OR_RUNNER_UTILIZATION",
+      "sampledExecutionSeconds": 7166.0
+    }
+  },
+  "provenance": {
+    "coverage": "retained durable response history; request latency uses equally bounded most-recent samples from each publication window",
+    "latencyTimestampSource": "executor timestamps and digest-bound agent createdAt",
+    "nonAtomicSnapshot": true,
+    "repositoryCommit": "f6d308454bb049da116b899616b9b5877e82670c",
+    "requestBranchCount": 300,
+    "responseCommit": "a0e260e8b1c44e5971d0335dee2afc632c0f58a6",
+    "timestampSource": "response Git committer timestamp"
+  },
+  "queueDelaySeconds": {
+    "max": 671.0,
+    "mean": 133.54,
+    "min": 1.0,
+    "p50": 83.0,
+    "p90": 374.0,
+    "p95": 425.0,
+    "p99": 663.0,
+    "samples": 197
+  },
+  "queueDelaySecondsByOperation": {
+    "bundle.context": {
+      "max": 436.0,
+      "mean": 303.43,
+      "min": 144.0,
+      "p50": 377.0,
+      "p90": 436.0,
+      "p95": 436.0,
+      "p99": 436.0,
+      "samples": 7
+    },
+    "defects.report": {
+      "max": 478.0,
+      "mean": 186.25,
+      "min": 54.71,
+      "p50": 133.0,
+      "p90": 380.0,
+      "p95": 478.0,
+      "p99": 478.0,
+      "samples": 11
+    },
+    "executor.report": {
+      "max": 200.0,
+      "mean": 133.67,
+      "min": 44.0,
+      "p50": 157.0,
+      "p90": 200.0,
+      "p95": 200.0,
+      "p99": 200.0,
+      "samples": 3
+    },
+    "improvement.plan": {
+      "max": 100.0,
+      "mean": 100.0,
+      "min": 100.0,
+      "p50": 100.0,
+      "p90": 100.0,
+      "p95": 100.0,
+      "p99": 100.0,
+      "samples": 1
+    },
+    "issues.claim": {
+      "max": 541.0,
+      "mean": 189.88,
+      "min": 4.0,
+      "p50": 109.0,
+      "p90": 408.0,
+      "p95": 494.0,
+      "p99": 541.0,
+      "samples": 32
+    },
+    "issues.release": {
+      "max": 56.0,
+      "mean": 56.0,
+      "min": 56.0,
+      "p50": 56.0,
+      "p90": 56.0,
+      "p95": 56.0,
+      "p99": 56.0,
+      "samples": 1
+    },
+    "issues.status": {
+      "max": 406.0,
+      "mean": 139.9,
+      "min": 23.0,
+      "p50": 115.0,
+      "p90": 333.0,
+      "p95": 338.0,
+      "p99": 406.0,
+      "samples": 49
+    },
+    "issues.submit": {
+      "max": 663.0,
+      "mean": 123.75,
+      "min": 21.0,
+      "p50": 42.0,
+      "p90": 652.0,
+      "p95": 655.0,
+      "p99": 663.0,
+      "samples": 28
+    },
+    "publish.prepare": {
+      "max": 59.0,
+      "mean": 59.0,
+      "min": 59.0,
+      "p50": 59.0,
+      "p90": 59.0,
+      "p95": 59.0,
+      "p99": 59.0,
+      "samples": 1
+    },
+    "publish.sync": {
+      "max": 90.0,
+      "mean": 55.83,
+      "min": 39.0,
+      "p50": 40.0,
+      "p90": 90.0,
+      "p95": 90.0,
+      "p99": 90.0,
+      "samples": 6
+    },
+    "queue.preparePool": {
+      "max": 3.0,
+      "mean": 1.54,
+      "min": 1.0,
+      "p50": 2.0,
+      "p90": 2.0,
+      "p95": 2.0,
+      "p99": 3.0,
+      "samples": 37
+    },
+    "remediation.discover": {
+      "max": 145.0,
+      "mean": 145.0,
+      "min": 145.0,
+      "p50": 145.0,
+      "p90": 145.0,
+      "p95": 145.0,
+      "p99": 145.0,
+      "samples": 1
+    },
+    "remediation.plan": {
+      "max": 64.0,
+      "mean": 64.0,
+      "min": 64.0,
+      "p50": 64.0,
+      "p90": 64.0,
+      "p95": 64.0,
+      "p99": 64.0,
+      "samples": 1
+    },
+    "source.context": {
+      "max": 365.0,
+      "mean": 220.0,
+      "min": 75.0,
+      "p50": 75.0,
+      "p90": 365.0,
+      "p95": 365.0,
+      "p99": 365.0,
+      "samples": 2
+    },
+    "source.dependencies": {
+      "max": 422.0,
+      "mean": 268.0,
+      "min": 114.0,
+      "p50": 114.0,
+      "p90": 422.0,
+      "p95": 422.0,
+      "p99": 422.0,
+      "samples": 2
+    },
+    "source.passages": {
+      "max": 671.0,
+      "mean": 230.7,
+      "min": 61.0,
+      "p50": 145.0,
+      "p90": 374.0,
+      "p95": 671.0,
+      "p99": 671.0,
+      "samples": 10
+    },
+    "source.search": {
+      "max": 425.0,
+      "mean": 247.6,
+      "min": 70.0,
+      "p50": 174.0,
+      "p90": 425.0,
+      "p95": 425.0,
+      "p99": 425.0,
+      "samples": 5
+    }
+  },
+  "queueDelayTail": [
+    {
+      "completedAt": "2026-12-21T20:43:59+00:00",
+      "createdAt": "2026-12-21T20:32:46+00:00",
+      "executionSeconds": 2.0,
+      "executorCommit": "e2311a3636f13a9f3aea1f2a1e438c762f1ff46e",
+      "operation": "source.passages",
+      "persistenceSeconds": 0.0,
+      "publishedAt": "2026-12-21T20:43:59+00:00",
+      "queueSeconds": 671.0,
+      "requestCommit": "c41d2cebc19281421549452493b39f049d9eace1",
+      "requestId": "fr-3bff1745-b938-4ba7-8cb6-264e5ca70b20",
+      "runAttempt": "1",
+      "runId": "50894628597",
+      "startedAt": "2026-12-21T20:43:57+00:00",
+      "status": "OK"
+    },
+    {
+      "completedAt": "2026-12-21T20:43:54+00:00",
+      "createdAt": "2026-12-21T20:32:46+00:00",
+      "executionSeconds": 5.0,
+      "executorCommit": "e2311a3636f13a9f3aea1f2a1e438c762f1ff46e",
+      "operation": "issues.submit",
+      "persistenceSeconds": 0.0,
+      "publishedAt": "2026-12-21T20:43:54+00:00",
+      "queueSeconds": 663.0,
+      "requestCommit": "c41d2cebc19281421549452493b39f049d9eace1",
+      "requestId": "fr-3bff1745-b938-4ba7-8cb6-264e5ca70b23",
+      "runAttempt": "1",
+      "runId": "50894628597",
+      "startedAt": "2026-12-21T20:43:49+00:00",
+      "status": "OK"
+    },
+    {
+      "completedAt": "2026-12-21T20:43:47+00:00",
+      "createdAt": "2026-12-21T20:32:46+00:00",
+      "executionSeconds": 6.0,
+      "executorCommit": "e2311a3636f13a9f3aea1f2a1e438c762f1ff46e",
+      "operation": "issues.submit",
+      "persistenceSeconds": 0.0,
+      "publishedAt": "2026-12-21T20:43:47+00:00",
+      "queueSeconds": 655.0,
+      "requestCommit": "c41d2cebc19281421549452493b39f049d9eace1",
+      "requestId": "fr-3bff1745-b938-4ba7-8cb6-264e5ca70b22",
+      "runAttempt": "1",
+      "runId": "50894628597",
+      "startedAt": "2026-12-21T20:43:41+00:00",
+      "status": "OK"
+    },
+    {
+      "completedAt": "2026-12-21T20:43:39+00:00",
+      "createdAt": "2026-12-21T20:32:46+00:00",
+      "executionSeconds": 1.0,
+      "executorCommit": "e2311a3636f13a9f3aea1f2a1e438c762f1ff46e",
+      "operation": "issues.submit",
+      "persistenceSeconds": 1.0,
+      "publishedAt": "2026-12-21T20:43:40+00:00",
+      "queueSeconds": 652.0,
+      "requestCommit": "c41d2cebc19281421549452493b39f049d9eace1",
+      "requestId": "fr-3bff1745-b938-4ba7-8cb6-264e5ca70b21",
+      "runAttempt": "1",
+      "runId": "50894628597",
+      "startedAt": "2026-12-21T20:43:38+00:00",
+      "status": "CONFLICT"
+    },
+    {
+      "completedAt": "2026-12-21T21:22:33+00:00",
+      "createdAt": "2026-12-21T21:13:29+00:00",
+      "executionSeconds": 3.0,
+      "executorCommit": "ef740a6cfca595c9d41c96bebf98c8a2e4039c1a",
+      "operation": "issues.claim",
+      "persistenceSeconds": 0.0,
+      "publishedAt": "2026-12-21T21:22:33+00:00",
+      "queueSeconds": 541.0,
+      "requestCommit": "3ca94f2e0019c30a19c042dcc32a56035ff9844b",
+      "requestId": "fr-3bff1745-b938-4ba7-8cb6-264e5ca70b48",
+      "runAttempt": "1",
+      "runId": "50902148802",
+      "startedAt": "2026-12-21T21:22:30+00:00",
+      "status": "OK"
+    },
+    {
+      "completedAt": "2026-12-21T21:11:16+00:00",
+      "createdAt": "2026-12-21T21:03:00+00:00",
+      "executionSeconds": 2.0,
+      "executorCommit": "e852f169e489b248a8df7d515560eb01b773a7c3",
+      "operation": "issues.claim",
+      "persistenceSeconds": 0.0,
+      "publishedAt": "2026-12-21T21:11:16+00:00",
+      "queueSeconds": 494.0,
+      "requestCommit": "44b7f268c61a08769ce54ccd589356a773d8c4c5",
+      "requestId": "fr-49e188eb-fd8f-41d9-98d2-92093e66cdee",
+      "runAttempt": "1",
+      "runId": "50899950001",
+      "startedAt": "2026-12-21T21:11:14+00:00",
+      "status": "OK"
+    },
+    {
+      "completedAt": "2026-12-21T21:21:41+00:00",
+      "createdAt": "2026-12-21T21:13:29+00:00",
+      "executionSeconds": 14.0,
+      "executorCommit": "1736d8f55c5c04102ee8cd46d563d03bdf9a167c",
+      "operation": "defects.report",
+      "persistenceSeconds": 0.0,
+      "publishedAt": "2026-12-21T21:21:41+00:00",
+      "queueSeconds": 478.0,
+      "requestCommit": "cc4576144913c9ad82d9d497f31a6fc012995dbe",
+      "requestId": "fr-3bff1745-b938-4ba7-8cb6-264e5ca70b47",
+      "runAttempt": "1",
+      "runId": "50901856344",
+      "startedAt": "2026-12-21T21:21:27+00:00",
+      "status": "OK"
+    },
+    {
+      "completedAt": "2026-12-21T19:38:39+00:00",
+      "createdAt": "2026-12-21T19:31:00+00:00",
+      "executionSeconds": 23.0,
+      "executorCommit": "e68985e4cb1fdda2c1705742b4c87ac311dfda14",
+      "operation": "bundle.context",
+      "persistenceSeconds": 0.0,
+      "publishedAt": "2026-12-21T19:38:39+00:00",
+      "queueSeconds": 436.0,
+      "requestCommit": "4af2c68c391238c9a739b3769dc6eb6de5d6dc65",
+      "requestId": "fr-0f8b8d5a-45e8-47fc-918a-4cfd2bf4e50f",
+      "runAttempt": "1",
+      "runId": "50882364362",
+      "startedAt": "2026-12-21T19:38:16+00:00",
+      "status": "OK"
+    },
+    {
+      "completedAt": "2026-12-21T20:40:02+00:00",
+      "createdAt": "2026-12-21T20:32:46+00:00",
+      "executionSeconds": 4.0,
+      "executorCommit": "e2311a3636f13a9f3aea1f2a1e438c762f1ff46e",
+      "operation": "bundle.context",
+      "persistenceSeconds": 0.0,
+      "publishedAt": "2026-12-21T20:40:02+00:00",
+      "queueSeconds": 432.0,
+      "requestCommit": "ad08b9a91d4f8cbea0e6bf1b2a7777699424a6c6",
+      "requestId": "fr-3bff1745-b938-4ba7-8cb6-264e5ca70b19",
+      "runAttempt": "1",
+      "runId": "50893664003",
+      "startedAt": "2026-12-21T20:39:58+00:00",
+      "status": "OK"
+    },
+    {
+      "completedAt": "2026-12-21T20:39:53+00:00",
+      "createdAt": "2026-12-21T20:32:46+00:00",
+      "executionSeconds": 2.0,
+      "executorCommit": "e2311a3636f13a9f3aea1f2a1e438c762f1ff46e",
+      "operation": "source.search",
+      "persistenceSeconds": 2.0,
+      "publishedAt": "2026-12-21T20:39:55+00:00",
+      "queueSeconds": 425.0,
+      "requestCommit": "9d348c3e98b6b7e4de3e4073746cef08358ffab6",
+      "requestId": "fr-3bff1745-b938-4ba7-8cb6-264e5ca70b14",
+      "runAttempt": "1",
+      "runId": "50893664003",
+      "startedAt": "2026-12-21T20:39:51+00:00",
+      "status": "OK"
+    },
+    {
+      "completedAt": "2026-12-21T19:37:07+00:00",
+      "createdAt": "2026-12-21T19:30:00+00:00",
+      "executionSeconds": 3.0,
+      "executorCommit": "e68985e4cb1fdda2c1705742b4c87ac311dfda14",
+      "operation": "issues.claim",
+      "persistenceSeconds": 1.0,
+      "publishedAt": "2026-12-21T19:37:08+00:00",
+      "queueSeconds": 424.0,
+      "requestCommit": "eff3efc6536ae64ebececb9d6100d46d50e30b9c",
+      "requestId": "fr-3b4e17ac-1766-4fc7-b522-a5213e8f91a0",
+      "runAttempt": "1",
+      "runId": "50882274495",
+      "startedAt": "2026-12-21T19:37:04+00:00",
+      "status": "OK"
+    },
+    {
+      "completedAt": "2026-12-21T20:40:09+00:00",
+      "createdAt": "2026-12-21T20:33:00+00:00",
+      "executionSeconds": 7.0,
+      "executorCommit": "e2311a3636f13a9f3aea1f2a1e438c762f1ff46e",
+      "operation": "source.dependencies",
+      "persistenceSeconds": 0.0,
+      "publishedAt": "2026-12-21T20:40:09+00:00",
+      "queueSeconds": 422.0,
+      "requestCommit": "571c9f4106ff335e4fcf5a345314ea0711cf940a",
+      "requestId": "fr-1413e7ad-6074-47a2-966c-f7a6ed9c33c2",
+      "runAttempt": "1",
+      "runId": "50893964334",
+      "startedAt": "2026-12-21T20:40:02+00:00",
+      "status": "OK"
+    },
+    {
+      "completedAt": "2026-12-21T20:39:44+00:00",
+      "createdAt": "2026-12-21T20:32:46+00:00",
+      "executionSeconds": 1.0,
+      "executorCommit": "e2311a3636f13a9f3aea1f2a1e438c762f1ff46e",
+      "operation": "source.search",
+      "persistenceSeconds": 5.0,
+      "publishedAt": "2026-12-21T20:39:49+00:00",
+      "queueSeconds": 417.0,
+      "requestCommit": "9d348c3e98b6b7e4de3e4073746cef08358ffab6",
+      "requestId": "fr-3bff1745-b938-4ba7-8cb6-264e5ca70b13",
+      "runAttempt": "1",
+      "runId": "50893664003",
+      "startedAt": "2026-12-21T20:39:43+00:00",
+      "status": "OK"
+    },
+    {
+      "completedAt": "2026-12-21T20:39:41+00:00",
+      "createdAt": "2026-12-21T20:32:46+00:00",
+      "executionSeconds": 5.0,
+      "executorCommit": "e2311a3636f13a9f3aea1f2a1e438c762f1ff46e",
+      "operation": "bundle.context",
+      "persistenceSeconds": 0.0,
+      "publishedAt": "2026-12-21T20:39:41+00:00",
+      "queueSeconds": 410.0,
+      "requestCommit": "9d348c3e98b6b7e4de3e4073746cef08358ffab6",
+      "requestId": "fr-3bff1745-b938-4ba7-8cb6-264e5ca70b12",
+      "runAttempt": "1",
+      "runId": "50893664003",
+      "startedAt": "2026-12-21T20:39:36+00:00",
+      "status": "OK"
+    },
+    {
+      "completedAt": "2026-12-21T20:39:51+00:00",
+      "createdAt": "2026-12-21T20:33:00+00:00",
+      "executionSeconds": 3.0,
+      "executorCommit": "e2311a3636f13a9f3aea1f2a1e438c762f1ff46e",
+      "operation": "issues.claim",
+      "persistenceSeconds": 1.0,
+      "publishedAt": "2026-12-21T20:39:52+00:00",
+      "queueSeconds": 408.0,
+      "requestCommit": "571c9f4106ff335e4fcf5a345314ea0711cf940a",
+      "requestId": "fr-f420f36f-6e32-4731-83f4-596f875251b6",
+      "runAttempt": "1",
+      "runId": "50893964334",
+      "startedAt": "2026-12-21T20:39:48+00:00",
+      "status": "OK"
+    },
+    {
+      "completedAt": "2026-12-21T20:39:46+00:00",
+      "createdAt": "2026-12-21T20:33:00+00:00",
+      "executionSeconds": 0.0,
+      "executorCommit": "e2311a3636f13a9f3aea1f2a1e438c762f1ff46e",
+      "operation": "issues.status",
+      "persistenceSeconds": 1.0,
+      "publishedAt": "2026-12-21T20:39:47+00:00",
+      "queueSeconds": 406.0,
+      "requestCommit": "571c9f4106ff335e4fcf5a345314ea0711cf940a",
+      "requestId": "fr-93d6cdb5-bfd8-4fe9-8e51-a718752fe48c",
+      "runAttempt": "1",
+      "runId": "50893964334",
+      "startedAt": "2026-12-21T20:39:46+00:00",
+      "status": "OK"
+    },
+    {
+      "completedAt": "2026-12-21T20:39:41+00:00",
+      "createdAt": "2026-12-21T20:33:00+00:00",
+      "executionSeconds": 2.0,
+      "executorCommit": "e2311a3636f13a9f3aea1f2a1e438c762f1ff46e",
+      "operation": "issues.claim",
+      "persistenceSeconds": 3.0,
+      "publishedAt": "2026-12-21T20:39:44+00:00",
+      "queueSeconds": 399.0,
+      "requestCommit": "571c9f4106ff335e4fcf5a345314ea0711cf940a",
+      "requestId": "fr-7561d279-2192-4c8b-96eb-c013ada288b0",
+      "runAttempt": "1",
+      "runId": "50893964334",
+      "startedAt": "2026-12-21T20:39:39+00:00",
+      "status": "OK"
+    },
+    {
+      "completedAt": "2026-12-21T21:02:40+00:00",
+      "createdAt": "2026-12-21T20:56:00+00:00",
+      "executionSeconds": 20.0,
+      "executorCommit": "52aa866af1da79817708f31cf87575f079099d92",
+      "operation": "defects.report",
+      "persistenceSeconds": 0.0,
+      "publishedAt": "2026-12-21T21:02:40+00:00",
+      "queueSeconds": 380.0,
+      "requestCommit": "cf3a43d9e3541f1bd077f66d7ac8c72daaf83934",
+      "requestId": "fr-a34bdf6c-8869-44f2-8c82-23ec486fd401",
+      "runAttempt": "1",
+      "runId": "50898097080",
+      "startedAt": "2026-12-21T21:02:20+00:00",
+      "status": "OK"
+    },
+    {
+      "completedAt": "2026-12-21T20:39:35+00:00",
+      "createdAt": "2026-12-21T20:32:46+00:00",
+      "executionSeconds": 32.0,
+      "executorCommit": "e2311a3636f13a9f3aea1f2a1e438c762f1ff46e",
+      "operation": "bundle.context",
+      "persistenceSeconds": 0.0,
+      "publishedAt": "2026-12-21T20:39:35+00:00",
+      "queueSeconds": 377.0,
+      "requestCommit": "9d348c3e98b6b7e4de3e4073746cef08358ffab6",
+      "requestId": "fr-3bff1745-b938-4ba7-8cb6-264e5ca70b11",
+      "runAttempt": "1",
+      "runId": "50893664003",
+      "startedAt": "2026-12-21T20:39:03+00:00",
+      "status": "OK"
+    },
+    {
+      "completedAt": "2026-12-21T20:39:01+00:00",
+      "createdAt": "2026-12-21T20:32:46+00:00",
+      "executionSeconds": 1.0,
+      "executorCommit": "e2311a3636f13a9f3aea1f2a1e438c762f1ff46e",
+      "operation": "source.passages",
+      "persistenceSeconds": 1.0,
+      "publishedAt": "2026-12-21T20:39:02+00:00",
+      "queueSeconds": 374.0,
+      "requestCommit": "9d348c3e98b6b7e4de3e4073746cef08358ffab6",
+      "requestId": "fr-3bff1745-b938-4ba7-8cb6-264e5ca70b10",
+      "runAttempt": "1",
+      "runId": "50893664003",
+      "startedAt": "2026-12-21T20:39:00+00:00",
+      "status": "OK"
+    }
+  ],
+  "queueDelayTailBasis": "digest-bound agent createdAt to executor start; correlate runId and requestCommit with Actions; not isolated runner wait",
+  "recentResponses": 424,
+  "recoverySuccess": null,
+  "reportingSchemaVersion": "1.6.0",
+  "requestBranches": 300,
+  "responseCountDelta": 258,
+  "responsePersistenceDelaySecondsByOperation": {
+    "bundle.context": {
+      "max": 1.0,
+      "mean": 0.14,
+      "min": 0.0,
+      "p50": 0.0,
+      "p90": 1.0,
+      "p95": 1.0,
+      "p99": 1.0,
+      "samples": 7
+    },
+    "defects.report": {
+      "max": 1.0,
+      "mean": 0.45,
+      "min": 0.0,
+      "p50": 0.0,
+      "p90": 1.0,
+      "p95": 1.0,
+      "p99": 1.0,
+      "samples": 11
+    },
+    "executor.report": {
+      "max": 0.0,
+      "mean": 0.0,
+      "min": 0.0,
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "samples": 3
+    },
+    "improvement.plan": {
+      "max": 0.0,
+      "mean": 0.0,
+      "min": 0.0,
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "samples": 1
+    },
+    "issues.claim": {
+      "max": 3.0,
+      "mean": 0.47,
+      "min": 0.0,
+      "p50": 0.0,
+      "p90": 1.0,
+      "p95": 2.0,
+      "p99": 3.0,
+      "samples": 32
+    },
+    "issues.release": {
+      "max": 0.0,
+      "mean": 0.0,
+      "min": 0.0,
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "samples": 1
+    },
+    "issues.status": {
+      "max": 1.0,
+      "mean": 0.24,
+      "min": 0.0,
+      "p50": 0.0,
+      "p90": 1.0,
+      "p95": 1.0,
+      "p99": 1.0,
+      "samples": 49
+    },
+    "issues.submit": {
+      "max": 1.0,
+      "mean": 0.46,
+      "min": 0.0,
+      "p50": 0.0,
+      "p90": 1.0,
+      "p95": 1.0,
+      "p99": 1.0,
+      "samples": 28
+    },
+    "publish.prepare": {
+      "max": 13.0,
+      "mean": 13.0,
+      "min": 13.0,
+      "p50": 13.0,
+      "p90": 13.0,
+      "p95": 13.0,
+      "p99": 13.0,
+      "samples": 1
+    },
+    "publish.sync": {
+      "max": 18.0,
+      "mean": 9.5,
+      "min": 1.0,
+      "p50": 8.0,
+      "p90": 18.0,
+      "p95": 18.0,
+      "p99": 18.0,
+      "samples": 6
+    },
+    "queue.preparePool": {
+      "max": 12.0,
+      "mean": 1.32,
+      "min": 0.0,
+      "p50": 1.0,
+      "p90": 1.0,
+      "p95": 5.0,
+      "p99": 12.0,
+      "samples": 37
+    },
+    "remediation.discover": {
+      "max": 0.0,
+      "mean": 0.0,
+      "min": 0.0,
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "samples": 1
+    },
+    "remediation.plan": {
+      "max": 1.0,
+      "mean": 1.0,
+      "min": 1.0,
+      "p50": 1.0,
+      "p90": 1.0,
+      "p95": 1.0,
+      "p99": 1.0,
+      "samples": 1
+    },
+    "source.context": {
+      "max": 1.0,
+      "mean": 0.5,
+      "min": 0.0,
+      "p50": 0.0,
+      "p90": 1.0,
+      "p95": 1.0,
+      "p99": 1.0,
+      "samples": 2
+    },
+    "source.dependencies": {
+      "max": 1.0,
+      "mean": 0.5,
+      "min": 0.0,
+      "p50": 0.0,
+      "p90": 1.0,
+      "p95": 1.0,
+      "p99": 1.0,
+      "samples": 2
+    },
+    "source.passages": {
+      "max": 1.0,
+      "mean": 0.4,
+      "min": 0.0,
+      "p50": 0.0,
+      "p90": 1.0,
+      "p95": 1.0,
+      "p99": 1.0,
+      "samples": 10
+    },
+    "source.search": {
+      "max": 5.0,
+      "mean": 1.8,
+      "min": 0.0,
+      "p50": 1.0,
+      "p90": 5.0,
+      "p95": 5.0,
+      "p99": 5.0,
+      "samples": 5
+    }
+  },
+  "responseSeconds": {
+    "max": 673.0,
+    "mean": 171.6,
+    "min": 6.0,
+    "p50": 133.0,
+    "p90": 376.0,
+    "p95": 429.0,
+    "p99": 668.0,
+    "samples": 197
+  },
+  "responseStatuses": {
+    "CONFLICT": 23,
+    "ERROR": 2,
+    "FAILED": 1,
+    "INVALID": 5,
+    "NOT_FOUND": 0,
+    "OK": 392,
+    "STALE": 1
+  },
+  "responsesPerHour": 70.67,
+  "responsesPerMinute": 1.178,
+  "runnerSchedulingDelaySeconds": null,
+  "sampleBindingMismatches": 0,
+  "sampleResponseStatusesByOperation": {
+    "bundle.context": {
+      "OK": 7
+    },
+    "defects.report": {
+      "FAILED": 1,
+      "INVALID": 3,
+      "OK": 7
+    },
+    "executor.report": {
+      "ERROR": 2,
+      "OK": 1
+    },
+    "improvement.plan": {
+      "OK": 1
+    },
+    "issues.claim": {
+      "CONFLICT": 2,
+      "OK": 31
+    },
+    "issues.release": {
+      "OK": 3
+    },
+    "issues.status": {
+      "OK": 49
+    },
+    "issues.submit": {
+      "CONFLICT": 3,
+      "OK": 25
+    },
+    "publish.prepare": {
+      "OK": 1
+    },
+    "publish.sync": {
+      "OK": 6
+    },
+    "queue.preparePool": {
+      "OK": 37
+    },
+    "remediation.discover": {
+      "OK": 1
+    },
+    "remediation.plan": {
+      "OK": 1
+    },
+    "source.context": {
+      "OK": 2
+    },
+    "source.dependencies": {
+      "OK": 2
+    },
+    "source.passages": {
+      "OK": 10
+    },
+    "source.search": {
+      "OK": 5
+    }
+  },
+  "snapshotAt": "2026-12-21T21:34:18.671343+00:00",
+  "unansweredAgeSeconds": {
+    "max": 186.67,
+    "mean": 151.67,
+    "min": 129.67,
+    "p50": 138.67,
+    "p90": 186.67,
+    "p95": 186.67,
+    "p99": 186.67,
+    "samples": 3
+  },
+  "unansweredByLane": {
+    "issue": 1,
+    "publication": 0,
+    "read-only": 2,
+    "serialized": 0
+  },
+  "unansweredOver15Minutes": 0,
+  "unansweredUnknownAge": 0,
+  "unavailableMetricReason": "No runner/job resource or recovery-attempt identity in durable response records.",
+  "verifiedMaterialFindingClosure": {
+    "count": null,
+    "perHour": null,
+    "reason": "NOT_MEASURED_BY_EXECUTOR_REPORT"
+  },
+  "window": {
+    "endInclusive": "2026-12-21T21:34:18.671343+00:00",
+    "startExclusive": "2026-12-21T15:34:18.671343+00:00"
+  },
+  "windowHours": 6,
+  "workerOccupancyProxy": {
+    "distinctRunAttempts": 91,
+    "measurement": "SUM_OF_SAMPLED_HANDLER_WALL_SECONDS_NOT_CPU_OR_RUNNER_UTILIZATION",
+    "sampledExecutionSeconds": 7325.0
+  }
+}
