@@ -1,0 +1,1687 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-22T10:28:15Z",
+  "executorCommit": "18c7bd4ebb63063b5308df53d258c041892800ff",
+  "requestCommit": "d0237934a646a506daa94802f0adc3fd6f299022",
+  "resourceUsage": {
+   "processCpuNanoseconds": 70787704,
+   "processPeakRssBytes": 684085248,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 70786902,
+   "waitedChildCpuNanoseconds": 1745000,
+   "waitedChildPeakRssBytes": 684085248
+  },
+  "runAttempt": "1",
+  "runId": "51033840168",
+  "startedAt": "2026-12-22T10:28:15Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "packages.find",
+ "requestId": "fr-b9c461a2-731d-4c75-9e31-2d802b8a0016",
+ "requestSha256": "11a470ac07c7d0e9804e2e94de603908c52413d77b0a8ec0d42f25f64636730d",
+ "result": {
+  "hint": "a record that is not queued (for example factory-ready) can be re-examined in a package made with packages.define",
+  "matchedPropositions": 128,
+  "notQueued": [
+   {
+    "factoryReady": false,
+    "formalStatus": "PROPOSED",
+    "id": "lk-000628d5-763d-41a7-a4ab-a026d4e5f6a7",
+    "lifecycle": "SPLIT",
+    "openFindings": [],
+    "reasons": [
+     "lifecycle SPLIT",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent audit PASS from Opus on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent audit PASS from Opus on this digest [policy 2.0.0, honoured]"
+    ]
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-00c8c986-1e5c-49fa-ad48-8979d4e5f6a7",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "TIME",
+      "finding": "f1",
+      "result": "lp-7cad411529ee9c584b768d46-FINAL_REVIEW-run-lr5-opus-w22-790f-fa.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "GRAPH",
+      "finding": "f2",
+      "result": "lp-7cad411529ee9c584b768d46-FINAL_REVIEW-run-lr5-opus-w22-790f-fa.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-04af815b-567f-45e4-ae48-a01bc3d4e5f6",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "CURRENCY",
+      "finding": "f1",
+      "result": "lp-7cad411529ee9c584b768d46-FINAL_REVIEW-run-lr5-opus-w22-790f-fa.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-12f7db6c-74dc-4a18-8e39-d1a703b5c62f",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-12fb75b5-2b7f-4dde-a3e7-a335d4e5f6a7",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-14721de0-42f6-46df-8648-e89a8f7516fc",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "EVIDENCE",
+      "finding": "f1",
+      "result": "lp-2761d2f47d5b0ead363dc3cb-FINAL_REVIEW-run-lr5-opus-w22-ae41-fb.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-170fe315-6cdd-4cfb-acc5-177bc3d4e5f6",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "SCOPE",
+      "finding": "f1",
+      "result": "lp-193adb06422d2548eb5797a6-FINAL_REVIEW-run-lr5-opus-w22-c0bb-fa.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-19bc6de3-d1f6-4f82-a4b3-e7c2d5a91b60",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": false,
+    "formalStatus": "PROPOSED",
+    "id": "lk-1a917db3-e2b4-407e-a3e6-fafdd4e5f6a7",
+    "lifecycle": "SPLIT",
+    "openFindings": [],
+    "reasons": [
+     "lifecycle SPLIT",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]"
+    ]
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-2304299d-d8d3-4d72-84bc-181d532a0d58",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-2daf60f0-6ffb-4234-abdc-767ac3d4e5f6",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-2df7698c-0dd5-43da-acfc-6c6ac3d4e5f6",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "CURRENCY",
+      "finding": "f1",
+      "result": "lp-cc74610547a8a1c1621c555d-FINAL_REVIEW-run-lr5-opus-w22-0833-fa.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-2e6d23f4-e92e-45f6-aab8-467fc3d4e5f6",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-306f98a9-b89c-489a-af38-de43d4e5f6a7",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-3342228a-84ff-4cff-afd8-5784d4e5f6a7",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "GRAPH",
+      "finding": "f1",
+      "result": "lp-cc74610547a8a1c1621c555d-FINAL_REVIEW-run-lr5-opus-w22-0833-fa.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-33d7b91e-ab30-4c67-bd9a-86fe102c457b",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-359dd7ea-5c94-4291-9e06-8a886c9f6b20",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-3accb803-2c25-4585-9613-93754518e593",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-3c6d9e12-92c1-4e7a-b6d8-0fe352c9a817",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-3c831183-ca5d-4ef4-ab54-a881c3d4e5f6",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": false,
+    "formalStatus": "PROPOSED",
+    "id": "lk-3d4a9b70-b5f7-4a82-9d10-ce6f183b52a7",
+    "lifecycle": "SPLIT",
+    "openFindings": [],
+    "reasons": [
+     "lifecycle SPLIT",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]"
+    ]
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-3d9c82d5-46a3-4dd8-a3ae-acccc3d4e5f6",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": false,
+    "formalStatus": "PROPOSED",
+    "id": "lk-4137d318-3785-4678-a1c5-6bf4c3d4e5f6",
+    "lifecycle": "SPLIT",
+    "openFindings": [],
+    "reasons": [
+     "lifecycle SPLIT",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]"
+    ]
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-42232b72-8cac-4a4b-a0f8-6d76d4e5f6a7",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "ACTOR",
+      "finding": "f1",
+      "result": "lp-ae41e0ca4d9bca07ea85c058-INITIAL_REVIEW-run-lr5-opus-w22-ae41-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-423535d3-5efd-4618-af7b-01ccc3d4e5f6",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "EXCEPTIONS",
+      "finding": "f1",
+      "result": "lp-ae41e0ca4d9bca07ea85c058-INITIAL_REVIEW-run-lr5-opus-w22-ae41-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "EXCEPTIONS",
+      "finding": "f1",
+      "result": "lp-ae41e0ca4d9bca07ea85c058-INITIAL_REVIEW-run-lr5-opus-w22-ae41-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-457de112-1298-4c75-a50d-a413d4e5f6a7",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "ATOMICITY",
+      "finding": "f1",
+      "result": "lp-ae41e0ca4d9bca07ea85c058-INITIAL_REVIEW-run-lr5-opus-w22-ae41-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "LOGIC",
+      "finding": "f1",
+      "result": "lp-ae41e0ca4d9bca07ea85c058-INITIAL_REVIEW-run-lr5-opus-w22-ae41-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": false,
+    "formalStatus": "PROPOSED",
+    "id": "lk-465c017f-1980-4e1d-a92b-e997d4e5f6a7",
+    "lifecycle": "SPLIT",
+    "openFindings": [],
+    "reasons": [
+     "lifecycle SPLIT",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent audit PASS from Opus on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent audit PASS from Opus on this digest [policy 2.0.0, honoured]"
+    ]
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-46bd2fb9-cc2f-499e-8288-ba324f5a0594",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-4acaed40-dd20-4b4e-b353-854d99667f26",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "GRAPH",
+      "finding": "f1",
+      "result": "lp-47539b7cefc5a48cec817544-FINAL_REVIEW-run-lr5-opus-w23-g4-fa.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-4de5c193-5ae7-4b93-8d21-1b4c7f6a0e29",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "GRAPH",
+      "finding": "f1",
+      "result": "lp-9de90fb9f22b37816cf4abcd-INITIAL_REVIEW-run-lr5-opus-w22-9de9-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "GRAPH",
+      "finding": "f1",
+      "result": "lp-9de90fb9f22b37816cf4abcd-INITIAL_REVIEW-run-lr5-opus-w22-9de9-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-51506d46-fece-4f3c-9ec8-78c3a4c5107e",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": false,
+    "formalStatus": "PROPOSED",
+    "id": "lk-56c43397-b365-491b-a799-eb0ed4e5f6a7",
+    "lifecycle": "SPLIT",
+    "openFindings": [],
+    "reasons": [
+     "lifecycle SPLIT",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]"
+    ]
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-570153cb-6230-44ab-94e7-357d9dad9bc7",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-5b46f680bc1135b919b2bdbb-FINAL_REVIEW-run-lr5-opus-w22-9de9-fa.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "EXCEPTIONS",
+      "finding": "f1",
+      "result": "lp-5b46f680bc1135b919b2bdbb-FINAL_REVIEW-run-lr5-opus-w22-9de9-fb.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-577e1d42-8386-4f6b-a1f4-876bc3d4e5f6",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-57e31edb-805d-4240-a555-3524c3d4e5f6",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-58c5a28a-9e04-4462-aa7a-cd8fd4e5f6a7",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-59a17a7d-5a42-47c1-a152-b150c669aa3e",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-5b0ecf22-0fce-4f2e-a239-0380d4e5f6a7",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": false,
+    "formalStatus": "PROPOSED",
+    "id": "lk-5c0d8e29-ba62-4d01-a8e3-7d5b9e2f30c4",
+    "lifecycle": "SPLIT",
+    "openFindings": [],
+    "reasons": [
+     "lifecycle SPLIT",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]"
+    ]
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-5dc1476a-cc7d-48c5-b9f1-672a7428f16e",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-5f2a0d97-e39c-4a18-a572-06df9b4ce381",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "CONDITIONS",
+      "finding": "f1",
+      "result": "lp-31cb4a0890a9a05b0d207ec5-FINAL_REVIEW-run-lr5-opus-w23-g1-fa.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-5fcf86c3-c5be-4791-a56a-d052a669b111",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-0e76120632e67262427c2673-FINAL_REVIEW-run-lr5-opus-w23-g5-fa.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "GRAPH",
+      "finding": "f1",
+      "result": "lp-0e76120632e67262427c2673-FINAL_REVIEW-run-lr5-opus-w23-g5-fb.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-62c5a615-7383-47d2-af43-4c40c3d4e5f6",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-19cd9b616c2d819dd50ca1bd-INITIAL_REVIEW-run-lr5-opus-w23-19cd-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-19cd9b616c2d819dd50ca1bd-INITIAL_REVIEW-run-lr5-opus-w23-19cd-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-6736e5fa-1fde-43b7-a248-6739ef072f6c",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "CURRENCY",
+      "finding": "f1",
+      "result": "lp-2761d2f47d5b0ead363dc3cb-FINAL_REVIEW-run-lr5-opus-w22-ae41-fb.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-69297d33-c7b2-4397-a554-7641c3d4e5f6",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "CURRENCY",
+      "finding": "f1",
+      "result": "lp-19cd9b616c2d819dd50ca1bd-INITIAL_REVIEW-run-lr5-opus-w23-19cd-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "ACTOR",
+      "finding": "f1",
+      "result": "lp-19cd9b616c2d819dd50ca1bd-INITIAL_REVIEW-run-lr5-opus-w23-19cd-b.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "CURRENCY",
+      "finding": "f2",
+      "result": "lp-19cd9b616c2d819dd50ca1bd-INITIAL_REVIEW-run-lr5-opus-w23-19cd-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-6a3d7de6-f644-4952-a6f4-b80029b43e8e",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-6a731ce5-2e51-4b9a-97fc-ec6a18d073b5",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-19cd9b616c2d819dd50ca1bd-INITIAL_REVIEW-run-lr5-opus-w23-19cd-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-6bf812a0-6a51-4e09-bd32-8f72e5a301c6",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "SCOPE",
+      "finding": "f1",
+      "result": "lp-19cd9b616c2d819dd50ca1bd-INITIAL_REVIEW-run-lr5-opus-w23-19cd-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "CURRENCY",
+      "finding": "f1",
+      "result": "lp-19cd9b616c2d819dd50ca1bd-INITIAL_REVIEW-run-lr5-opus-w23-19cd-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-6c913af8-41d8-4e6f-826b-94f135a7cd20",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-6d5535df-a42e-497f-8559-106cac0ef413",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "GRAPH",
+      "finding": "f1",
+      "result": "lp-47539b7cefc5a48cec817544-FINAL_REVIEW-run-lr5-opus-w23-g4-fa.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-6f1b1d60-3a11-4b09-ad02-823dd4e5f6a7",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-6ff34a47-6346-4a85-a4d5-6843a94ec165",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-73c9c4ea-8fe3-4f3c-a440-fe5dc3d4e5f6",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "EXCEPTIONS",
+      "finding": "f1",
+      "result": "lp-31cb4a0890a9a05b0d207ec5-FINAL_REVIEW-run-lr5-opus-w23-g1-fb.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-744ef2be-cb57-4b79-85b0-dc53ee26afa6",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-75bef8f9-134e-4dc6-9bf8-8c72f549d393",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "GRAPH",
+      "finding": "f1",
+      "result": "lp-0e76120632e67262427c2673-FINAL_REVIEW-run-lr5-opus-w23-g5-fa.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-76ef5d20-c985-4594-aa15-292dd4e5f6a7",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-779ec0b8-e3d6-4e95-ad65-4909d4e5f6a7",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-796c6e3b-a826-48a0-b39c-d79d26eb6bb1",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "CURRENCY",
+      "finding": "f1",
+      "result": "lp-956b0f775ee2407ac043cc52-FINAL_REVIEW-run-lr5-opus-w23-g2-fa.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "ATOMICITY",
+      "finding": "f1",
+      "result": "lp-956b0f775ee2407ac043cc52-FINAL_REVIEW-run-lr5-opus-w23-g2-fb.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-7ae91b6f-61b2-4c8a-8e9d-03f5a6c712be",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "SCOPE",
+      "finding": "f1",
+      "result": "lp-f65c673498c75165d3e5b062-INITIAL_REVIEW-run-lr5-opus-w23-f65c-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "SCOPE",
+      "finding": "f1",
+      "result": "lp-f65c673498c75165d3e5b062-INITIAL_REVIEW-run-lr5-opus-w23-f65c-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-7f59a4c3-1b3a-4d90-8c72-f69e4a3b51d2",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-880ccecb-036c-4116-9827-fd5dc3435be2",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-886f278a-b436-49d1-9fff-245841989d20",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": false,
+    "formalStatus": "PROPOSED",
+    "id": "lk-891ed3ed-c4e3-4b3c-afc4-2768c3d4e5f6",
+    "lifecycle": "SPLIT",
+    "openFindings": [],
+    "reasons": [
+     "lifecycle SPLIT",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]"
+    ]
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-8b23f3c7-97d6-4ab8-920e-be9453c45ddc",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-8c36bf70-d50a-4c91-b7e3-2a6f8c13d954",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "GRAPH",
+      "finding": "f1",
+      "result": "lp-780484206e126f8302d89d40-INITIAL_REVIEW-run-lr5-opus-w23-7804-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "GRAPH",
+      "finding": "f1",
+      "result": "lp-780484206e126f8302d89d40-INITIAL_REVIEW-run-lr5-opus-w23-7804-b.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "SCOPE",
+      "finding": "f2",
+      "result": "lp-780484206e126f8302d89d40-INITIAL_REVIEW-run-lr5-opus-w23-7804-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-8c478bf9-9bc3-43ea-b4e3-752bd0f339a9",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-8f427eb9-57b8-4aa5-ba15-71db5fa8c2fa",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-8f44c72b-17dd-4575-945c-42a44da4e7d6",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-8f4c20e9-9d37-4f15-a0e6-5a32c7b9d814",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-780484206e126f8302d89d40-INITIAL_REVIEW-run-lr5-opus-w23-7804-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "MODALITY",
+      "finding": "f1",
+      "result": "lp-780484206e126f8302d89d40-INITIAL_REVIEW-run-lr5-opus-w23-7804-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-91d2e16d-fe3d-4eea-891a-aad66cc9c8a7",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-92db15a6-c9e6-4ad2-8b10-a3f976e41d25",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "MODALITY",
+      "finding": "f1",
+      "result": "lp-780484206e126f8302d89d40-INITIAL_REVIEW-run-lr5-opus-w23-7804-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-945cff76-ad4f-4420-ac16-2a2dd4e5f6a7",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-780484206e126f8302d89d40-INITIAL_REVIEW-run-lr5-opus-w23-7804-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-780484206e126f8302d89d40-INITIAL_REVIEW-run-lr5-opus-w23-7804-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": false,
+    "formalStatus": "PROPOSED",
+    "id": "lk-96bb1ee3-9739-4871-ab1f-0210d4e5f6a7",
+    "lifecycle": "SPLIT",
+    "openFindings": [],
+    "reasons": [
+     "lifecycle SPLIT",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent audit PASS from Opus on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent audit PASS from Opus on this digest [policy 2.0.0, honoured]"
+    ]
+   },
+   {
+    "factoryReady": false,
+    "formalStatus": "PROPOSED",
+    "id": "lk-979efdf8-ebc0-419e-a15b-d0f7d4e5f6a7",
+    "lifecycle": "SPLIT",
+    "openFindings": [],
+    "reasons": [
+     "lifecycle SPLIT",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]"
+    ]
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-98b4b963-e73a-4fdb-a07f-3194d4e5f6a7",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "SCOPE",
+      "finding": "f1",
+      "result": "lp-780484206e126f8302d89d40-INITIAL_REVIEW-run-lr5-opus-w23-7804-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "SCOPE",
+      "finding": "f1",
+      "result": "lp-780484206e126f8302d89d40-INITIAL_REVIEW-run-lr5-opus-w23-7804-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-9b1b1971-4719-4f67-be53-4a6bc81729b9",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-9f4b032e-e63a-4b79-bc31-5a8d62fe41c9",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "ACTOR",
+      "finding": "f1",
+      "result": "lp-1b65025d4d4b5c09c97f4087-INITIAL_REVIEW-run-lr5-opus-w23-1b65-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "CONDITIONS",
+      "finding": "f2",
+      "result": "lp-1b65025d4d4b5c09c97f4087-INITIAL_REVIEW-run-lr5-opus-w23-1b65-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "SCOPE",
+      "finding": "f1",
+      "result": "lp-1b65025d4d4b5c09c97f4087-INITIAL_REVIEW-run-lr5-opus-w23-1b65-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-a0a594df-6652-4414-b536-60632d790f15",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": false,
+    "formalStatus": "PROPOSED",
+    "id": "lk-a102b195-5775-4d71-a702-e491c3d4e5f6",
+    "lifecycle": "SPLIT",
+    "openFindings": [],
+    "reasons": [
+     "lifecycle SPLIT",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]"
+    ]
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-a13d95ef-c1ae-4d38-8f07-52d6b1a39e84",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-a41a8213-268c-483a-ac13-ffbdd4e5f6a7",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "ACTOR",
+      "finding": "f1",
+      "result": "lp-1b65025d4d4b5c09c97f4087-INITIAL_REVIEW-run-lr5-opus-w23-1b65-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "ACTOR",
+      "finding": "f1",
+      "result": "lp-1b65025d4d4b5c09c97f4087-INITIAL_REVIEW-run-lr5-opus-w23-1b65-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-a548ce3b-d3c8-4f52-8a09-e4d216b7c39f",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "SCOPE",
+      "finding": "f1",
+      "result": "lp-1b65025d4d4b5c09c97f4087-INITIAL_REVIEW-run-lr5-opus-w23-1b65-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-a5b52e29-9645-446b-a7c9-e6e6c3d4e5f6",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "MODALITY",
+      "finding": "f1",
+      "result": "lp-1b65025d4d4b5c09c97f4087-INITIAL_REVIEW-run-lr5-opus-w23-1b65-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-a630c5e1-d1a6-4e09-a7c3-0529b8e4f61d",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-a690eb3d-f06d-43e8-841a-7b6c293ed1af",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "EXCEPTIONS",
+      "finding": "f1",
+      "result": "lp-47539b7cefc5a48cec817544-FINAL_REVIEW-run-lr5-opus-w23-g4-fa.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "EXCEPTIONS",
+      "finding": "f1",
+      "result": "lp-47539b7cefc5a48cec817544-FINAL_REVIEW-run-lr5-opus-w23-g4-fb.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "GRAPH",
+      "finding": "f2",
+      "result": "lp-47539b7cefc5a48cec817544-FINAL_REVIEW-run-lr5-opus-w23-g4-fb.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-a7ce2f19-3b1a-4a7c-8d52-9f2c6c2b7541",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "ATOMICITY",
+      "finding": "f1",
+      "result": "lp-5a0b26824af4b6f718af2bd5-INITIAL_REVIEW-run-lr5-opus-w23-5a0b-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-a908c15e-76da-4c3b-82a9-1f5e07d8b632",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "ATOMICITY",
+      "finding": "f1",
+      "result": "lp-47539b7cefc5a48cec817544-FINAL_REVIEW-run-lr5-opus-w23-g4-fa.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "ATOMICITY",
+      "finding": "f1",
+      "result": "lp-47539b7cefc5a48cec817544-FINAL_REVIEW-run-lr5-opus-w23-g4-fb.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-ad4fad34-af90-46f0-ae74-c08aea3c8d10",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-af13785c-c028-4896-b307-5bc96185b526",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-afed83d9-3278-40ef-8ee9-103813d51abc",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-b18da5a6-5344-4612-a7f8-ac69c3d4e5f6",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "SCOPE",
+      "finding": "f1",
+      "result": "lp-47539b7cefc5a48cec817544-FINAL_REVIEW-run-lr5-opus-w23-g4-fa.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "SCOPE",
+      "finding": "f1",
+      "result": "lp-47539b7cefc5a48cec817544-FINAL_REVIEW-run-lr5-opus-w23-g4-fb.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-b2150ef6-095a-490c-b026-99323e94eda0",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-b2ea670d-8a72-4d3e-9b01-fc6475a18e32",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "GRAPH",
+      "finding": "f1",
+      "result": "lp-423ce44592287ba463740add-FINAL_REVIEW-run-lr5-opus-w23-fin2-fb.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-b7c03a9f-a09c-4c82-9e7b-17ad85c69f34",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "CURRENCY",
+      "finding": "f1",
+      "result": "lp-ed812bd072f084b2bd0155b4-INITIAL_REVIEW-run-lr5-opus-w23-ed81-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "CURRENCY",
+      "finding": "f1",
+      "result": "lp-ed812bd072f084b2bd0155b4-INITIAL_REVIEW-run-lr5-opus-w23-ed81-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-b86ba39b-ec76-47f1-a17f-483dc3d4e5f6",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "ACTOR",
+      "finding": "f1",
+      "result": "lp-ed812bd072f084b2bd0155b4-INITIAL_REVIEW-run-lr5-opus-w23-ed81-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "QUANTITY",
+      "finding": "f2",
+      "result": "lp-ed812bd072f084b2bd0155b4-INITIAL_REVIEW-run-lr5-opus-w23-ed81-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "LOGIC",
+      "finding": "f1",
+      "result": "lp-ed812bd072f084b2bd0155b4-INITIAL_REVIEW-run-lr5-opus-w23-ed81-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-bb1975b0-1d99-4c64-a964-52a9d4e5f6a7",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "SCOPE",
+      "finding": "f1",
+      "result": "lp-31cb4a0890a9a05b0d207ec5-FINAL_REVIEW-run-lr5-opus-w23-g1-fa.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "SCOPE",
+      "finding": "f1",
+      "result": "lp-31cb4a0890a9a05b0d207ec5-FINAL_REVIEW-run-lr5-opus-w23-g1-fb.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-bc7d68d9-1146-4f47-aa24-18e6d4e5f6a7",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "CONDITIONS",
+      "finding": "f1",
+      "result": "lp-ed812bd072f084b2bd0155b4-INITIAL_REVIEW-run-lr5-opus-w23-ed81-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "TIME",
+      "finding": "f2",
+      "result": "lp-ed812bd072f084b2bd0155b4-INITIAL_REVIEW-run-lr5-opus-w23-ed81-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "CONDITIONS",
+      "finding": "f1",
+      "result": "lp-ed812bd072f084b2bd0155b4-INITIAL_REVIEW-run-lr5-opus-w23-ed81-b.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "ATOMICITY",
+      "finding": "f2",
+      "result": "lp-ed812bd072f084b2bd0155b4-INITIAL_REVIEW-run-lr5-opus-w23-ed81-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-bcf7a134-31b6-4497-aa53-163fd4e5f6a7",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "SCOPE",
+      "finding": "f1",
+      "result": "lp-ed812bd072f084b2bd0155b4-INITIAL_REVIEW-run-lr5-opus-w23-ed81-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "CURRENCY",
+      "finding": "f1",
+      "result": "lp-ed812bd072f084b2bd0155b4-INITIAL_REVIEW-run-lr5-opus-w23-ed81-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-bd72e6f4-2c31-4d7b-b9f0-56a8e1c4d302",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "GRAPH",
+      "finding": "f1",
+      "result": "lp-ed812bd072f084b2bd0155b4-INITIAL_REVIEW-run-lr5-opus-w23-ed81-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f2",
+      "result": "lp-ed812bd072f084b2bd0155b4-INITIAL_REVIEW-run-lr5-opus-w23-ed81-a.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-bf0c2469-e3ed-47f8-8b0f-f49212ba6687",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-bfa71f14-8266-4315-a5a1-b570c3d4e5f6",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "GRAPH",
+      "finding": "f1",
+      "result": "lp-ed812bd072f084b2bd0155b4-INITIAL_REVIEW-run-lr5-opus-w23-ed81-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "CONDITIONS",
+      "finding": "f1",
+      "result": "lp-ed812bd072f084b2bd0155b4-INITIAL_REVIEW-run-lr5-opus-w23-ed81-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-bff377a4-0ae5-4798-9a7c-9e555bd2a778",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": false,
+    "formalStatus": "PROPOSED",
+    "id": "lk-c2e6d9a1-c4a0-4b9d-a1e6-17f28c5bd693",
+    "lifecycle": "SPLIT",
+    "openFindings": [],
+    "reasons": [
+     "lifecycle SPLIT",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]"
+    ]
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-c674af13-3d8e-4ab2-916f-c5a4d703b812",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-c6f3a082-67e0-4a83-bf10-cd26a419e5b3",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "ATOMICITY",
+      "finding": "f1",
+      "result": "lp-423ce44592287ba463740add-FINAL_REVIEW-run-lr5-opus-w23-fin2-fa.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "ATOMICITY",
+      "finding": "f1",
+      "result": "lp-423ce44592287ba463740add-FINAL_REVIEW-run-lr5-opus-w23-fin2-fb.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-c875d9ce-e42d-4eaf-8675-a7fc297d5937",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-c8c22825-c590-4228-a000-13bbc3d4e5f6",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-cb76970b-21dc-4f76-a1a4-48bec3d4e5f6",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "SCOPE",
+      "finding": "f1",
+      "result": "lp-90256547ccfa302618f03d4d-INITIAL_REVIEW-run-lr5-opus-w23-9025-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "SCOPE",
+      "finding": "f1",
+      "result": "lp-90256547ccfa302618f03d4d-INITIAL_REVIEW-run-lr5-opus-w23-9025-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-cd885e88-7e34-4557-afa9-24fb41057008",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-d1b8049e-b80e-4a65-a17c-92f3d54e6b18",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-d33d491d-5d84-4b7d-b8f6-a04470e36413",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "GRAPH",
+      "finding": "f1",
+      "result": "lp-956b0f775ee2407ac043cc52-FINAL_REVIEW-run-lr5-opus-w23-g2-fa.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-d3b6a51c-72e1-4ad0-9d83-a126c5f8e974",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-d431ee80-9e41-4c32-ad9e-abb6d4e5f6a7",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-d471f3d7-69c3-4996-a09e-68abc3d4e5f6",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-d77ad20e-4cca-4e2a-aca1-bf2bc3d4e5f6",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-dcd8987b-16a1-490b-a28e-8b33c3d4e5f6",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-f8ea7060c4260e45087b4658-INITIAL_REVIEW-run-lr5-opus-w23-f8ea-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-f8ea7060c4260e45087b4658-INITIAL_REVIEW-run-lr5-opus-w23-f8ea-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": false,
+    "formalStatus": "PROPOSED",
+    "id": "lk-dda0a144-6e55-4240-a1bd-ce2dd4e5f6a7",
+    "lifecycle": "SPLIT",
+    "openFindings": [],
+    "reasons": [
+     "lifecycle SPLIT",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]"
+    ]
+   },
+   {
+    "factoryReady": false,
+    "formalStatus": "PROPOSED",
+    "id": "lk-de5a8c21-6ef2-40c1-b3a5-62c0a935ed71",
+    "lifecycle": "SPLIT",
+    "openFindings": [],
+    "reasons": [
+     "lifecycle SPLIT",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]"
+    ]
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-de92a416-31a8-4f62-89dc-b7e5a0613c2d",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "GRAPH",
+      "finding": "f1",
+      "result": "lp-f8ea7060c4260e45087b4658-INITIAL_REVIEW-run-lr5-opus-w23-f8ea-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-e4a95c32-2f9e-4b31-9c70-4ea6b823fd15",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "ATOMICITY",
+      "finding": "f1",
+      "result": "lp-0e76120632e67262427c2673-FINAL_REVIEW-run-lr5-opus-w23-g5-fb.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-f112daa3-6960-4f39-b9fb-e7633de6eef8",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-f8341874-3137-4373-92da-ac55e889f9dc",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   }
+  ],
+  "notQueuedTotal": 122,
+  "packages": [
+   {
+    "matchingMembers": [
+     "lk-e8d354b7-09b3-4f8e-b5a1-726e3c9df04a"
+    ],
+    "openFindings": 3,
+    "packageId": "lp-5b18ed6ad41866850394ec51",
+    "priority": "P2",
+    "size": 20
+   },
+   {
+    "matchingMembers": [
+     "lk-f2b89e3c-a8fe-4b16-8a27-dc5e371f209b",
+     "lk-f7e21c94-7c2b-4e19-9a3f-5e86d02bc174",
+     "lk-f9cec5b0-5ad8-4681-aaee-022bd4e5f6a7",
+     "lk-fd82c7a6-9b32-4e6a-a19c-df7258a0b461",
+     "lk-fe8a217b-4f6c-4e21-b7d9-08ac35e1f692"
+    ],
+    "openFindings": 21,
+    "packageId": "lp-c3748f5b793ef44436e600b0",
+    "priority": "P2",
+    "size": 20
+   }
+  ],
+  "packagesTruncated": false
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "chatgpt-20261222-historical-reconcile-a",
+ "status": "OK"
+}
