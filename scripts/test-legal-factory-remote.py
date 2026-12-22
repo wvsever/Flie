@@ -1143,6 +1143,76 @@ class RequestHealthTest(Fixture):
             git(self.seed, "push", "origin", "--delete", remote.REQUEST_PREFIX + SESSION_B)
             self.assertEqual(len(cli.request_heads(args)), 1)
 
+    def test_report_sample_batches_cold_blobs_without_changing_digest_diagnostics(self):
+        spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
+        cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
+        git(self.origin, "config", "uploadpack.allowFilter", "true")
+        git(self.origin, "config", "uploadpack.allowAnySHA1InWant", "true")
+        branch = remote.REQUEST_PREFIX + SESSION_A
+        git(self.seed, "checkout", "-b", branch, "main")
+        now = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0)
+        created = (now - datetime.timedelta(seconds=30)).isoformat()
+        started = (now - datetime.timedelta(seconds=20)).isoformat()
+        completed = (now - datetime.timedelta(seconds=10)).isoformat()
+        bodies = [self.request("executor.report", {}, createdAt=created) for _ in range(5)]
+        # The fourth sampled request has no file at the referenced commit.
+        for i, body in enumerate(bodies):
+            if i != 3:
+                write_json(self.seed / remote.REQUEST_DIR / (body["requestId"] + ".json"), body)
+        git(self.seed, "add", "-A")
+        git(self.seed, "commit", "-m", "report sample")
+        commit = git(self.seed, "rev-parse", "HEAD")
+        git(self.seed, "push", "origin", branch)
+        ex = self.runner()
+        observations = {}
+        for i, body in enumerate(bodies):
+            rid = body["requestId"]
+            raw = (self.seed / remote.REQUEST_DIR / (rid + ".json")).read_bytes() if i != 3 else b"missing"
+            digest = "0" * 64 if i == 2 else remote.sha256(raw)
+            response = {"requestId": rid, "status": "OK", "operation": "executor.report",
+                        "execution": {"requestCommit": commit, "startedAt": started,
+                                      "completedAt": completed},
+                        "requestSha256": digest, "result": {}}
+            ex.store.write({remote.response_path(rid): json.dumps(response).encode()},
+                           f"respond {rid} OK")
+            observations[rid] = (int(now.timestamp()) - i, "OK")
+        args = argparse.Namespace(sample_limit=4)
+        before = git(self.origin, "show-ref")
+        with mock.patch.object(cli, "ROOT", ex.root), \
+                mock.patch.object(cli, "prefetch_report_sample"):
+            baseline = cli.sample_response_window(args, ex.store, observations)
+        self.assertEqual(baseline["latencySampleSize"], 4)
+        self.assertEqual(baseline["responseSeconds"]["samples"], 2)
+        self.assertEqual(baseline["sampleBindingMismatches"], 1)
+        self.assertEqual(baseline["latencyUnavailable"], 1)
+
+        cold = self.base / "report-cold"
+        git(self.base, "clone", "--filter=blob:none", "--no-checkout",
+            self.origin.as_uri(), str(cold))
+        store = Store(cold, "origin", remote.RESPONSE_BRANCH)
+        hydrated = []
+        real_prefetch = store.prefetch_blobs
+
+        def observe(identities, *, purpose):
+            identities = set(identities)
+            fetched = real_prefetch(identities, purpose=purpose)
+            hydrated.append((purpose, len(identities), fetched))
+            return fetched
+
+        with mock.patch.object(cli, "ROOT", cold), \
+                mock.patch.object(store, "prefetch_blobs", side_effect=observe):
+            report = cli.sample_response_window(args, store, observations)
+        self.assertEqual(report, baseline)
+        self.assertEqual(hydrated, [("executor-report-responses", 4, 4),
+                                    ("executor-report-requests", 3, 3)])
+        with mock.patch.object(cli, "ROOT", cold), \
+                mock.patch.object(store, "prefetch_blobs",
+                                  side_effect=claims.LedgerError("isolated transport failure")):
+            fallback = cli.sample_response_window(args, store, observations)
+        self.assertEqual(fallback, baseline)
+        self.assertEqual(git(self.origin, "show-ref"), before)
+
     def test_executor_report_real_subprocess_on_git_only_fixture(self):
         # Exercise the actual allowlisted CLI rather than mocking subprocess
         # output. The report must not need the legal corpus or mutate any refs.
