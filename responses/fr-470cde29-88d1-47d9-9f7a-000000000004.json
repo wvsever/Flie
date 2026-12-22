@@ -1,0 +1,78 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-22T10:30:33Z",
+  "executorCommit": "18c7bd4ebb63063b5308df53d258c041892800ff",
+  "requestCommit": "3d4e3e0d8e77d60f586ed9f8265213f45904ef56",
+  "resourceUsage": {
+   "processCpuNanoseconds": 15849051,
+   "processPeakRssBytes": 799395840,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 15848730,
+   "waitedChildCpuNanoseconds": 123409000,
+   "waitedChildPeakRssBytes": 799395840
+  },
+  "runAttempt": "1",
+  "runId": "51034148656",
+  "startedAt": "2026-12-22T10:30:33Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "claims.status",
+ "requestId": "fr-470cde29-88d1-47d9-9f7a-000000000004",
+ "requestSha256": "7c0797e2c6e522952f4926f944066aa0b55d0c5b083e182d5545ca9ab0479987",
+ "result": {
+  "ownClaims": [],
+  "status": {
+   "expired": [],
+   "live": [],
+   "stale": []
+  },
+  "summary": {
+   "attemptProjection": {
+    "distinctSessionPackageRoleDigestBindings": 597,
+    "earlierAttemptStates": {
+     "AWAITING_REVIEW": 0,
+     "BLOCKED": 0,
+     "CLAIMED": 0,
+     "COMPLETE": 0,
+     "IMPROVING": 0,
+     "QUEUED": 116,
+     "READY": 0,
+     "REVIEWING": 0,
+     "STALE": 0
+    },
+    "latestAttemptStates": {
+     "AWAITING_REVIEW": 0,
+     "BLOCKED": 1,
+     "CLAIMED": 0,
+     "COMPLETE": 253,
+     "IMPROVING": 0,
+     "QUEUED": 343,
+     "READY": 0,
+     "REVIEWING": 0,
+     "STALE": 0
+    },
+    "notice": "Latest attempt states are diagnostic, not eligible work, live leases, unique accepted propositions or legal acceptance. Use claims.status and current-digest planning for operational eligibility.",
+    "totalAttempts": 713
+   },
+   "membersBlocked": 66,
+   "membersCompleted": 2513,
+   "revision": 1084,
+   "states": {
+    "AWAITING_REVIEW": 0,
+    "BLOCKED": 1,
+    "CLAIMED": 0,
+    "COMPLETE": 253,
+    "IMPROVING": 0,
+    "QUEUED": 459,
+    "READY": 0,
+    "REVIEWING": 0,
+    "STALE": 0
+   }
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "gpt62-lr7c-279-365-20261222",
+ "status": "OK"
+}
