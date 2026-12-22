@@ -178,7 +178,17 @@ def new_sync_store(remote, token):
     spec = importlib.util.spec_from_file_location("factory_issue_sync_git", path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
-    return module.GitStore(remote, token, max_files=MAX_SYNC_PATHS, timeout=20)
+    # GitHub's authenticated object API is independent of the partial-clone
+    # promisor transport. Only the trusted production closure store uses it.
+    def read_pinned_blob(sha):
+        try:
+            return issueclaims.github_get("git/blobs/" + sha)
+        except (claims.LedgerError, claims.ConflictError) as error:
+            raise ValueError("pinned blob read unavailable") from error
+
+    return module.GitStore(remote, token, max_files=MAX_SYNC_PATHS, timeout=20,
+                           pinned_blob_reader=read_pinned_blob
+                           if remote == "https://github.com/wvsever/Flie.git" else None)
 
 
 class SyncReplayUnavailable(ValueError):
@@ -193,6 +203,9 @@ def sync_step(phase, operation, *args):
     try:
         return operation(*args)
     except ValueError as error:
+        detail = getattr(error, "phase", None)
+        if phase == "BLOBS" and detail in ("API_BOUND", "API_READ", "API_IDENTITY", "API_WRITE"):
+            phase += ":" + detail
         raise SyncReplayUnavailable(phase) from error
 
 
