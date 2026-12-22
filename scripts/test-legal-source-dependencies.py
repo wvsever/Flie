@@ -270,6 +270,75 @@ class Discovery(unittest.TestCase):
             source["extraction"] = "EXTRACTED_WITH_GAPS"
             self.assertIsNone(d.provision_catalog(root, source))
 
+    def test_sector_cao_dates_and_registered_deposits(self):
+        titles = {
+            "old": "PC 124 CAO of 12 May 2022 on synthetic safety (deposit 174204)",
+            "new": "PC 124 CAO of 19 March 2026 amending the CAO of 12 May 2022 (deposit 199090)",
+            "same-day": "PC 124 CAO of 19 March 2026 (199672/CO/124) amending synthetic statutes",
+            "other-sector": "PC 200 collective agreement of 19 March 2026 (199090/CO/200)",
+            "subsector": "PSC 106.02 collective agreement of 19 March 2026 (199090/CO/106.02)",
+            "ambiguous-title": "PC 124 agreement of 25 September 2025 extending the agreement of 12 May 2022 (174204/CO/124) (195667/CO/124)",
+            "notice": "Gazette notice on the PC 124 CAO of 12 May 2022 (174204/CO/124)",
+        }
+        sources = {sid: {"id": sid, "authority": "CAO", "title": title,
+                         "file": sid, "sha256": sid} for sid, title in titles.items()}
+        sources["binding"] = {"id": "binding", "authority": "LEGISLATION",
+                              "title": "Royal decree of 3 September 2026 making binding the PC 124 CAO of 19 March 2026 (199090/CO/124)",
+                              "file": "binding"}
+        aliases = d.alias_index(sources.values())
+        self.assertEqual(aliases["cao:2022-05-12"], {"old"})
+        self.assertEqual(aliases["cao:2026-03-19:sector:124"], {"new", "same-day"})
+        self.assertEqual(aliases["cao-registration:199090/co/124"], {"new"})
+        self.assertEqual(aliases["cao-registration:174204/co/124"], {"old"})
+        self.assertNotIn("cao-registration:195667/co/124", aliases)
+
+        def targets(text):
+            return [d.resolve(e, aliases, sources) for e in d.scan_passage(ROW, text)]
+
+        for text, expected in [
+            ("Collectieve arbeidsovereenkomst van 12 mei 2022", "old"),
+            ("PC 200 CAO of 19 March 2026", "other-sector"),
+            ("CP 124 CCT du 19 mars 2026 (199090/CO/124)", "new"),
+            ("CAO of 19 March 2026 (199672/CO/124)", "same-day"),
+            ("199090 / co / 106.02", "subsector"),
+            ("CAO 199090/CO/124", "new"),
+        ]:
+            with self.subTest(text=text):
+                edges = targets(text)
+                self.assertEqual(len(edges), 1)
+                self.assertEqual(edges[0]["target"]["sourceId"], expected)
+                self.assertEqual(edges[0]["target"]["resolution"], "RESOLVED_SOURCE")
+
+        for text in ["CAO of 19 March 2026", "PC 124 CAO of 19 March 2026"]:
+            edge = targets(text)[0]
+            self.assertEqual(edge["target"]["resolution"], "UNRESOLVED_SOURCE_IDENTITY")
+            self.assertIsNone(edge["target"]["sourceId"])
+
+        for text in ["PC 999 CAO of 19 March 2026", "PC 200 CAO of 19 March 2026 (199090/CO/124)",
+                     "CAO of 12 May 2022 (199090/CO/124)", "199090/CO/999"]:
+            edges = targets(text)
+            self.assertEqual(len(edges), 1)
+            self.assertIsNone(edges[0]["target"]["sourceId"])
+            self.assertEqual(edges[0]["target"]["resolution"], "TARGET_NOT_IN_REGISTRY")
+
+        # A deposit appearing later in the amendment heading must not be
+        # attached to the date of the agreement being amended.
+        edges = targets("Wijziging van de collectieve arbeidsovereenkomst van 12 mei 2022 "
+                        "over synthetic safety (Overeenkomst geregistreerd op 7 april 2026 "
+                        "onder het nummer 199090/CO/124)")
+        by_key = {e["targetKey"]: e for e in edges}
+        self.assertEqual(by_key["cao:2022-05-12"]["target"]["sourceId"], "old")
+        self.assertEqual(by_key["cao-registration:199090/co/124"]["target"]["sourceId"], "new")
+        self.assertEqual(by_key["cao-registration:199090/co/124"]["relationship"], "SOURCE_REFERENCE")
+        self.assertEqual(by_key["cao:2022-05-12"]["relationship"], "AMENDS")
+
+        # Alternate archived copies do not grant an arbitrary version choice.
+        copy = dict(sources["new"], id="new-copy", file="new-copy")
+        duplicates = dict(sources, **{"new-copy": copy})
+        edge = d.scan_passage(ROW, "199090/CO/124")[0]
+        self.assertEqual(d.resolve(edge, d.alias_index(duplicates.values()), duplicates)
+                         ["target"]["resolution"], "UNRESOLVED_SOURCE_IDENTITY")
+
     def test_explicit_identifiers_and_supported_eli(self):
         for citation, key in [
             ("NUMAC : 2013a11134", "numac:2013A11134"),
