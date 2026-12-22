@@ -952,6 +952,31 @@ class LegalContextTests(unittest.TestCase):
         for unit in omitted:
             self.assertEqual(unit["passages"], candidates[unit["article"]]["passages"])
 
+    def test_plural_annex_context_renders_both_original_locators(self):
+        sid = "flemish-vlarem-ii-1995"
+        source = {"id": sid, "title": "Synthetic VLAREM consolidation", "authority": "LEGISLATION"}
+        rows, units = unit_rows(sid, [
+            ("Art. 4.5.2.1", "Zie de bijlagen 4.5.4 en 4.5.5 bij dit besluit aangegeven waarden."),
+            ("Bijlage 4.5.4 · vanaf 2014-10-04 tot unspecified", "Synthetic first noise annex"),
+            ("Bijlage 4.5.5 · vanaf unknown tot unspecified", "Synthetic undated noise annex"),
+        ])
+        bundle = context.gather({sid: units[0].passages}, {sid: source},
+                                lambda _: (rows, units), {}, limits={"neighbours": 0})
+        full = context.render(bundle, {}, "test")
+        outbound = full.split("## Same instrument: articles the target cites", 1)[1]
+        self.assertEqual(len(bundle["outbound"]), 2)
+        for unit in units[1:]:
+            self.assertIn(unit.article, outbound)
+            self.assertIn(unit.text, outbound)
+            for passage in unit.passages:
+                self.assertIn(passage, outbound)
+        limited = context.render(bundle, {}, "test", budget=1)
+        self.assertIn("Not shown: budget reached", limited)
+        for unit in units[1:]:
+            for passage in unit.passages:
+                self.assertIn(passage, limited)
+        self.assertIn("retrieve all listed passages with source.passages", limited)
+
     def test_body_only_context_renders_cited_annex_and_budget_locators(self):
         sid = "flemish-vlarem-ii-1995"
         source = {"id": sid, "title": "Synthetic VLAREM consolidation", "authority": "LEGISLATION"}
