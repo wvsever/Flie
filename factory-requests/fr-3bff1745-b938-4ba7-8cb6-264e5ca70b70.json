@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-3bff1745-b938-4ba7-8cb6-264e5ca70b70",
+  "sessionId": "gpt62-annex-reconcile-20261221-2058",
+  "operation": "defects.report",
+  "parameters": {
+    "component": "source.context",
+    "defectKey": "self-qualified-plural-annex-enumeration-omitted",
+    "title": "Explicit plural annex enumerations omitted from prepared context",
+    "expected": "Resolve each explicitly enumerated annex of the same instrument as a separate mechanical context candidate, preserving version identity and collection limits.",
+    "actual": "The original article-only source.context request for VLAREM II Art. 4.5.2.1 contains the literal self-qualified plural list of annexes 4.5.4 and 4.5.5, but neither annex appears in outbound context, omitted locators or unresolved references. ANNEX_REFERENCE recognizes singular tokens only, and the self qualifier follows the entire enumeration.",
+    "reproduction": "Read the canonical source.context receipt and artifact for passage p-1d3c8932a1e1099cb7495877, source flemish-vlarem-ii-1995. Compare the plural list in the assigned article with its empty outbound section. Both annexes were found by the successful prior replay of Art. 4.5.4.1 (request suffix b54). This is a plural/list grammar defect, distinct from the fixed body-only discovery guard in issue 1129.",
+    "impact": "Prepared legal reading context silently omits both explicitly cited archived annexes. Preserve conservative instrument identity, exact passage IDs, and version metadata; do not infer legal applicability.",
+    "evidenceRequestIds": [
+      "fr-3bff1745-b938-4ba7-8cb6-264e5ca70b66",
+      "fr-3bff1745-b938-4ba7-8cb6-264e5ca70b68",
+      "fr-3bff1745-b938-4ba7-8cb6-264e5ca70b54"
+    ]
+  },
+  "baseCommit": "eca09628d93e99c768bde41ce67f360eaf8fdf09",
+  "createdAt": "2026-12-22T05:29:42Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
