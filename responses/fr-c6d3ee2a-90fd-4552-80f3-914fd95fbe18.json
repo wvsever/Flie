@@ -1,0 +1,44 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-22T10:17:42Z",
+  "executorCommit": "18c7bd4ebb63063b5308df53d258c041892800ff",
+  "requestCommit": "a6744b4b3877fb2c0fdc76332b81cc59ffbc9042",
+  "resourceUsage": {
+   "processCpuNanoseconds": 35232052,
+   "processPeakRssBytes": 50384896,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 35231411,
+   "waitedChildCpuNanoseconds": 164863000,
+   "waitedChildPeakRssBytes": 50384896
+  },
+  "runAttempt": "1",
+  "runId": "51031983602",
+  "startedAt": "2026-12-22T10:17:39Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "issues.claim",
+ "requestId": "fr-c6d3ee2a-90fd-4552-80f3-914fd95fbe18",
+ "requestSha256": "28ad93ac0ff267ae45387833796c5dc6b43345ae2b528b95db5326756adf158c",
+ "result": {
+  "claim": {
+   "branch": "legal-factory/fix/issue-1170-3",
+   "claimedAt": "2026-12-22T10:17:40Z",
+   "expiresAt": "2026-12-22T11:17:40Z",
+   "fence": 3,
+   "issue": 1170,
+   "session": "chatgpt-20261221-2057-crossrefs",
+   "state": "CLAIMED"
+  },
+  "leaseUsable": true,
+  "pullRequestDirectives": {
+   "COMPLETE": "Closes #1170",
+   "PARTIAL": "Refs #1170"
+  },
+  "replayed": false
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "chatgpt-20261221-2057-crossrefs",
+ "status": "OK"
+}
