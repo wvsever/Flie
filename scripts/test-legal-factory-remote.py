@@ -427,6 +427,39 @@ class Fixture(unittest.TestCase):
     def tearDown(self):
         self.dir.cleanup()
 
+    def test_ledger_transaction_refuses_rewind_or_deletion_of_observed_parent(self):
+        # Use only a temporary bare repository, never a live Factory ref.
+        # Both production ledgers share this backend.
+        for change in ("rewind", "delete"):
+            with self.subTest(change=change):
+                branch = f"synthetic-ledger-{change}"
+                ref = f"refs/heads/{branch}"
+                backend = claims.GitBackend(self.seed, "origin", branch)
+
+                def append(data):
+                    data["revision"] += 1
+                    return True, None
+
+                backend.transaction(append, "initial synthetic ledger")
+                earlier = git(self.origin, "rev-parse", ref)
+                backend.transaction(append, "advance synthetic ledger")
+                observed = git(self.origin, "rev-parse", ref)
+
+                def disrupted(data):
+                    self.assertEqual(data["revision"], 2)
+                    if change == "rewind":
+                        git(self.origin, "update-ref", ref, earlier, observed)
+                    else:
+                        git(self.origin, "update-ref", "-d", ref, observed)
+                    return append(data)
+
+                with self.assertRaises((claims.LedgerError, claims.PushRejected)):
+                    backend.transaction(disrupted, "stale synthetic transaction")
+                if change == "rewind":
+                    self.assertEqual(git(self.origin, "rev-parse", ref), earlier)
+                else:
+                    self.assertEqual(git(self.seed, "ls-remote", "--heads", "origin", ref), "")
+
     def runner(self):
         """A fresh Actions runner: a new clone of main and a new executor (one workflow run)."""
         self.runners += 1
