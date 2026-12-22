@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-04b3828b-5694-4a46-86fb-dc449128759c",
+  "sessionId": "gpt62-20261222-executor-audit",
+  "operation": "defects.report",
+  "parameters": {
+    "component": "executor.report",
+    "defectKey": "report-sampled-blob-lazy-fetch-amplification",
+    "title": "Maximum-sample executor reporting takes minutes despite lightweight setup",
+    "expected": "Bounded operational reporting should hydrate sampled immutable blobs in batches, preserving exact request digest verification, missing-data diagnostics and read-only semantics.",
+    "actual": "Hosted run 50976574801 returned OK but spent 213 seconds executing and 228.674 seconds answering one maximum-sample report. The current health_report reads sampled response blobs individually and invokes cat-file -s and cat-file blob for each historical request; sparse blobless runners may fetch separately. This is a suspected cause, not a measured fetch count.",
+    "reproduction": "Submit executor.report with hours=24 and sampleLimit=200. Inspect canonical response and hosted job 157374522799. Compare with sample_response_window in scripts/legal-factory-remote.py; it samples up to 200 responses in each adjacent window. Instrument isolated partial-clone fixtures to count fetches and compare batch hydration with existing verified output.",
+    "impact": "Read-only diagnostic requests occupy hosted workers for minutes and delay operational feedback; PDF and cache setup was already skipped.",
+    "evidenceRequestIds": [
+      "fr-273ca96d-0492-4f4a-9fd5-d96cb245a071"
+    ]
+  },
+  "baseCommit": "eca09628d93e99c768bde41ce67f360eaf8fdf09",
+  "createdAt": "2026-12-22T06:07:00Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
