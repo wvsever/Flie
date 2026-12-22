@@ -5951,6 +5951,102 @@ class ReadOperationsTest(Fixture):
 
 
 class BatchedPersistenceTest(Fixture):
+    def test_all_response_write_modes_refuse_destructive_parent_change(self):
+        for mode in ("cold", "guarded", "publication", "full-index", "warm"):
+            for change in ("rewind", "delete", "replace"):
+                with self.subTest(mode=mode, change=change):
+                    branch = f"synthetic-response-{mode}-{change}"
+                    ref = f"refs/heads/{branch}"
+                    seed = Store(self.seed, "origin", branch, sleep=lambda _: None)
+                    earlier = seed.write({"responses/first.json": b"first"}, "first")
+                    observed = seed.write({"responses/second.json": b"second"}, "second")
+                    store = seed if mode == "warm" else Store(self.seed, "origin", branch, sleep=lambda _: None)
+                    publication = f"synthetic-publication-{mode}-{change}"
+                    publication_ref = f"refs/heads/{publication}"
+                    published_head = git(self.seed, "rev-parse", "HEAD")
+                    real_git = store.git
+                    changed = False
+
+                    def disrupt(*args, **kwargs):
+                        nonlocal changed
+                        if args[0] == "push" and not changed:
+                            changed = True
+                            if change == "rewind":
+                                git(self.origin, "update-ref", ref, earlier, observed)
+                            elif change == "delete":
+                                git(self.origin, "update-ref", "-d", ref, observed)
+                            else:
+                                git(self.origin, "update-ref", ref, published_head, observed)
+                        return real_git(*args, **kwargs)
+
+                    options = {}
+                    if mode == "guarded":
+                        options["before_push"] = lambda: None
+                    if mode == "publication":
+                        options["publication"] = (publication, published_head)
+                        options["before_push"] = lambda: None
+                    payload = {"responses/third.json": b"third"}
+                    if mode == "full-index":
+                        payload.update({f"responses/large-{i}/child": b"extra" for i in range(34)})
+                    with mock.patch.object(store, "git", side_effect=disrupt):
+                        with self.assertRaisesRegex(claims.LedgerError, "response history changed"):
+                            store.write(payload, "disrupted", **options)
+                    # Even a new write on this instance must not accept reset history.
+                    with self.assertRaisesRegex(claims.LedgerError, "response history changed"):
+                        store.write({"responses/fourth.json": b"fourth"}, "retry after reset")
+                    self.assertTrue(changed)
+                    self.assertEqual(store.tip, observed)
+                    if change == "rewind":
+                        self.assertEqual(git(self.origin, "rev-parse", ref), earlier)
+                    elif change == "delete":
+                        self.assertEqual(git(self.seed, "ls-remote", "--heads", "origin", ref), "")
+                    else:
+                        self.assertEqual(git(self.origin, "rev-parse", ref), published_head)
+                    self.assertEqual(git(self.seed, "ls-remote", "--heads", "origin", publication_ref), "")
+
+    def test_response_exact_cas_retries_forward_contention_with_atomic_publication(self):
+        for initial in (True, False):
+            with self.subTest(initial=initial):
+                branch = f"synthetic-response-race-{initial}"
+                ref = f"refs/heads/{branch}"
+                store = Store(self.seed, "origin", branch, sleep=lambda _: None)
+                winner = Store(self.seed, "origin", branch, sleep=lambda _: None)
+                publication = f"synthetic-publication-race-{initial}"
+                head = git(self.seed, "rev-parse", "HEAD")
+                if not initial:
+                    store.write({"responses/seed.json": b"seed"}, "seed")
+                real_git = store.git
+                winning_tip = None
+
+                def contend(*args, **kwargs):
+                    nonlocal winning_tip
+                    if args[0] == "push" and winning_tip is None:
+                        winning_tip = winner.write({"responses/winner.json": b"winner"}, "winner")
+                        result = real_git(*args, **kwargs)
+                        self.assertNotEqual(result.returncode, 0)
+                        self.assertEqual(git(self.origin, "rev-parse", ref), winning_tip)
+                        self.assertEqual(git(self.seed, "ls-remote", "--heads", "origin",
+                                             f"refs/heads/{publication}"), "")
+                        return result
+                    return real_git(*args, **kwargs)
+
+                guard = mock.Mock()
+                with mock.patch.object(store, "git", side_effect=contend):
+                    committed = store.write({"responses/publication.json": b"receipt",
+                                             "publications/synthetic": b"marker"},
+                                            "atomic publication",
+                                            publication=(publication, head), before_push=guard)
+                self.assertIsNotNone(winning_tip)
+                self.assertEqual(guard.call_count, 2)
+                self.assertEqual(git(self.origin, "rev-parse", f"{committed}^"), winning_tip)
+                self.assertEqual(git(self.origin, "rev-parse", publication), head)
+                fresh = Store(self.seed, "origin", branch)
+                self.assertEqual(fresh.read("responses/winner.json"), b"winner")
+                self.assertEqual(fresh.read("responses/publication.json"), b"receipt")
+                self.assertEqual(fresh.read("publications/synthetic"), b"marker")
+                if not initial:
+                    self.assertEqual(fresh.read("responses/seed.json"), b"seed")
+
     def test_single_receipt_subtree_matches_full_index_tree(self):
         store = self.runner().store
         initial = {"responses/old.json": b"old", "responses/nested/keep.bin": b"\x00\xff",
