@@ -24,7 +24,7 @@ import threading
 import time
 
 from . import acquisition, claims, contextview, guard, history_reconciliation, improvement, pilot, protocol, queue, results as results_mod, temporal_attestation
-from . import defect_intake, issueadmission, issueclaims, repair_publication, review_preparation
+from . import defect_intake, issueadmission, issueclaims, repair_publication, resource_telemetry, review_preparation
 from .remotestore import AlreadyExists, git_env
 
 SCHEMA_VERSION = "1.0.0"
@@ -349,7 +349,8 @@ class Executor:
 
     def __init__(self, root, ledger_factory, store, *, snapshot=None, validator=None, digest_fn=None, tools=None,
                  now=utc_now, run_info=None, remote="origin", main_ref="main", publish_checks=None, formatter=None,
-                 repository=None):
+                 repository=None, measure_resources=False):
+        self.measure_resources = measure_resources
         self.root = pathlib.Path(root)
         self.ledger_factory, self.store = ledger_factory, store
         self._snapshot_fn = snapshot
@@ -428,6 +429,7 @@ class Executor:
         """Answer one request. Returns (response, files {store path: bytes}). Never raises for a bad request."""
         self.pending_publication = None
         started = self.now()
+        resource_start = resource_telemetry.snapshot() if self.measure_resources else None
         request_id = file_name[:-5] if file_name.endswith(".json") else file_name
         response = {"schemaVersion": SCHEMA_VERSION, "requestId": request_id, "sessionId": branch_session,
                     "operation": None, "requestSha256": sha256(raw), "status": "OK", "errors": [], "result": {},
@@ -477,6 +479,9 @@ class Executor:
         response["execution"] = {
             "executorCommit": self.head(), "requestCommit": request_commit, "startedAt": stamp(started),
             "completedAt": stamp(self.now()), **{k: v for k, v in self.run_info.items() if v}}
+        resource_usage = resource_telemetry.finish(resource_start)
+        if resource_usage is not None:
+            response["execution"]["resourceUsage"] = resource_usage
         return response, files
 
     def answer(self, raw, file_name, branch_session, request_commit=None, branch_problem=None, lane="all"):

@@ -30,7 +30,7 @@ import time
 import uuid
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from legalfactory import claims, context_telemetry, remote, scheduling  # noqa: E402
+from legalfactory import claims, context_telemetry, remote, resource_telemetry, scheduling  # noqa: E402
 from legalfactory.remotestore import Store, git_env  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -61,6 +61,7 @@ def executor(args):
         Store(ROOT, remote_name, remote.RESPONSE_BRANCH),
         remote=remote_name, main_ref=args.main, formatter=formatter_from_env(),
         repository=os.environ.get("GITHUB_REPOSITORY"),
+        measure_resources=os.environ.get("GITHUB_ACTIONS") == "true",
         run_info={"runId": os.environ.get("GITHUB_RUN_ID"), "runAttempt": os.environ.get("GITHUB_RUN_ATTEMPT"),
                   "workflow": os.environ.get("GITHUB_WORKFLOW")})
 
@@ -1275,6 +1276,8 @@ def sample_response_window(args, store, responses, combined_context=None):
     verified_outcomes = {}
     context = context_telemetry.ContextTelemetry()
     run_intervals = collections.defaultdict(list)
+    resource_values = collections.defaultdict(lambda: collections.defaultdict(list))
+    resource_observed = 0
     unavailable = 0
     mismatches = 0
     sample = sorted(responses.items(), key=lambda row: (-row[1][0], row[0]))[:args.sample_limit]
@@ -1329,6 +1332,15 @@ def sample_response_window(args, store, responses, combined_context=None):
                             "responsePublishedAtEpoch": published, "counts": {k: values.get(k) for k in
                             ("authenticatedCurrentRepairRecords", "authenticatedNotFreshnessChecked", "affectedCurrentAssessments")}}
             request = json.loads(done.stdout)
+            # Resource observations require the same immutable request binding.
+            measurements = resource_telemetry.observed_metrics(execution.get("resourceUsage"))
+            if measurements:
+                resource_observed += 1
+                for metric, value in measurements.items():
+                    # Milliseconds preserve short CPU samples with the report's
+                    # existing two-decimal quantile rounding; RSS stays in bytes.
+                    resource_values[operation][metric].append(
+                        value / 1_000_000 if metric.endswith("Nanoseconds") else value)
             context.observe(request, response, published)
             if combined_context is not None:
                 combined_context.observe(request, response, published)
@@ -1370,6 +1382,18 @@ def sample_response_window(args, store, responses, combined_context=None):
             "sampleResponseStatusesByOperation": {op: dict(sorted(counts.items())) for op, counts in sorted(operation_statuses.items())},
             "claimConflictResponsesInSample": operation_statuses.get("claims.claim", {}).get("CONFLICT", 0),
             "claimConflictInterpretation": "Semantic claim refusals; not CAS retries or measured contention time.",
+            "processResourceObservations": {
+                "scope": resource_telemetry.SCOPE,
+                "sampledResponses": len(sample),
+                "responsesWithMeasurements": resource_observed,
+                "responsesWithoutMeasurements": len(sample) - resource_observed,
+                "measurement": resource_telemetry.MEASUREMENT,
+                "aggregation": "DISTRIBUTIONS_ONLY; overlapping process/child windows and lifetime peaks are not additive",
+                "byOperation": {op: {
+                    metric.replace("Nanoseconds", "Milliseconds"): percentiles(values)
+                    for metric, values in sorted(metrics.items())}
+                    for op, metrics in sorted(resource_values.items())},
+            },
             "workerOccupancyProxy": {"sampledExecutionSeconds": round(sum(sum(b - a for a, b in spans)
                 for spans in run_intervals.values()), 2), "distinctRunAttempts": len(run_intervals),
                 "measurement": "SUM_OF_SAMPLED_HANDLER_WALL_SECONDS_NOT_CPU_OR_RUNNER_UTILIZATION"},
@@ -1435,7 +1459,7 @@ def health_report(args, now=None):
     def utc(epoch):
         return datetime.datetime.fromtimestamp(epoch, datetime.timezone.utc).isoformat()
 
-    return {"snapshotAt": utc(now), "reportingSchemaVersion": "1.6.0",
+    return {"snapshotAt": utc(now), "reportingSchemaVersion": "1.7.0",
             "liveLegislativeContextExposure": live_context,
             "window": {"startExclusive": utc(since), "endInclusive": utc(now)},
             "previousWindow": {"startExclusive": utc(previous_start), "endInclusive": utc(since),
@@ -1471,7 +1495,7 @@ def health_report(args, now=None):
             "runnerSchedulingDelaySeconds": None,
             "actualResourceUtilization": None,
             "recoverySuccess": None,
-            "unavailableMetricReason": "No runner/job resource or recovery-attempt identity in durable response records.",
+            "unavailableMetricReason": "No whole-runner/job resource or recovery-attempt identity in durable response records; scoped process observations are reported separately.",
             **current_sample}
 
 

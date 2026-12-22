@@ -24,7 +24,7 @@ from unittest import mock
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from legalfactory import claims, contextview, guard, protocol, quality, queue, remote, scheduling  # noqa: E402
+from legalfactory import claims, contextview, guard, protocol, quality, queue, remote, resource_telemetry, scheduling  # noqa: E402
 from legalfactory.remotestore import Store  # noqa: E402
 
 REG0 = "REG-2c4bad74-a7af-4510-89b3-81d0c6065a48"  # P0
@@ -1022,6 +1022,30 @@ class QualityReportReuseTest(Fixture):
                 self.assertIsNone(ex._quality_report_receipt)
 
 
+class ResourceTelemetryTest(unittest.TestCase):
+    def test_scoped_cpu_delta_and_lifetime_rss(self):
+        before = dict(zip(resource_telemetry.METRICS, (100, 200, 300, 4096, 0)))
+        after = dict(zip(resource_telemetry.METRICS, (120, 250, 300, 8192, 1024)))
+        with mock.patch.object(resource_telemetry, "snapshot", return_value=after):
+            usage = resource_telemetry.finish(before)
+        self.assertEqual(usage, {"scope": resource_telemetry.SCOPE,
+                                "threadCpuNanoseconds": 20, "processCpuNanoseconds": 50,
+                                "waitedChildCpuNanoseconds": 0, "processPeakRssBytes": 8192,
+                                "waitedChildPeakRssBytes": 1024})
+        self.assertEqual(resource_telemetry.observed_metrics(usage)["waitedChildCpuNanoseconds"], 0)
+        self.assertEqual(resource_telemetry.observed_metrics({"scope": "unknown", "threadCpuNanoseconds": 1}), {})
+        self.assertEqual(resource_telemetry.observed_metrics({"scope": resource_telemetry.SCOPE,
+                         "threadCpuNanoseconds": True, "processCpuNanoseconds": -1,
+                         "processPeakRssBytes": 0, "waitedChildPeakRssBytes": 1 << 64}), {})
+        with mock.patch.object(resource_telemetry, "snapshot", return_value=None):
+            self.assertIsNone(resource_telemetry.finish(before))
+        self.assertIsNone(resource_telemetry.finish(None))
+
+    def test_unsupported_platform_is_unmeasured(self):
+        with mock.patch.object(resource_telemetry.sys, "platform", "darwin"):
+            self.assertIsNone(resource_telemetry.snapshot())
+
+
 class RequestHealthTest(Fixture):
     def test_answer_timing_keeps_status_and_propagates_errors(self):
         import contextlib
@@ -1109,7 +1133,13 @@ class RequestHealthTest(Fixture):
             commit = heads[remote.REQUEST_PREFIX + SESSION_A]
             raw = subprocess.check_output(["git", "show", f"{commit}:{remote.REQUEST_DIR}/{first['requestId']}.json"],
                                           cwd=ex.root)
-            ex.answer(raw, first["requestId"] + ".json", SESSION_A, commit)
+            ex.measure_resources = True
+            before = dict(zip(resource_telemetry.METRICS, (100, 200, 300, 4096, 0)))
+            after = dict(zip(resource_telemetry.METRICS, (1000100, 2000200, 300, 8192, 0)))
+            with mock.patch.object(resource_telemetry, "snapshot", side_effect=[before, after]):
+                ex.answer(raw, first["requestId"] + ".json", SESSION_A, commit)
+            stored = ex.stored_response(first["requestId"])
+            self.assertEqual(stored["execution"]["resourceUsage"]["processPeakRssBytes"], 8192)
             report = cli.health_report(args, now=now.timestamp() + 30)
             self.assertEqual(report["currentRequestIds"], 2)
             self.assertEqual(report["currentAnsweredIds"], 1)
@@ -1136,6 +1166,13 @@ class RequestHealthTest(Fixture):
             self.assertEqual(report["queueDelaySeconds"]["p99"], report["queueDelaySeconds"]["max"])
             self.assertEqual(report["sampleResponseStatusesByOperation"]["unknown"]["INVALID"], 1)
             self.assertIsNone(report["actualResourceUtilization"])
+            usage = report["processResourceObservations"]
+            self.assertEqual(usage["responsesWithMeasurements"], 1)
+            self.assertEqual(usage["responsesWithoutMeasurements"], 0)
+            self.assertEqual(usage["byOperation"]["unknown"]["threadCpuMilliseconds"]["max"], 1)
+            self.assertEqual(usage["byOperation"]["unknown"]["processCpuMilliseconds"]["max"], 2)
+            self.assertEqual(usage["byOperation"]["unknown"]["processPeakRssBytes"]["max"], 8192)
+            self.assertEqual(report["previousWindow"]["processResourceObservations"]["byOperation"], {})
             self.assertEqual(report["legalOutcomeSnapshots"], {})
             self.assertEqual(report["responseCountDelta"], 1)
             self.assertIsNone(report["verifiedMaterialFindingClosure"]["count"])
@@ -1174,6 +1211,10 @@ class RequestHealthTest(Fixture):
                         "execution": {"requestCommit": commit, "startedAt": started,
                                       "completedAt": completed},
                         "requestSha256": digest, "result": {}}
+            if i in (0, 2, 3):
+                response["execution"]["resourceUsage"] = {
+                    "scope": resource_telemetry.SCOPE, "threadCpuNanoseconds": 3_000_000,
+                    "processPeakRssBytes": 4096}
             ex.store.write({remote.response_path(rid): json.dumps(response).encode()},
                            f"respond {rid} OK")
             observations[rid] = (int(now.timestamp()) - i, "OK")
@@ -1186,6 +1227,10 @@ class RequestHealthTest(Fixture):
         self.assertEqual(baseline["responseSeconds"]["samples"], 2)
         self.assertEqual(baseline["sampleBindingMismatches"], 1)
         self.assertEqual(baseline["latencyUnavailable"], 1)
+        usage = baseline["processResourceObservations"]
+        self.assertEqual(usage["responsesWithMeasurements"], 1)
+        self.assertEqual(usage["responsesWithoutMeasurements"], 3)
+        self.assertEqual(usage["byOperation"]["executor.report"]["threadCpuMilliseconds"]["samples"], 1)
 
         cold = self.base / "report-cold"
         git(self.base, "clone", "--filter=blob:none", "--no-checkout",
