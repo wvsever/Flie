@@ -1,0 +1,569 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-5645b55d932b55c21ea47d2f",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w24-5645-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "f4c30c27e7301d6e6cb4bbac2ea8e9334198e7e6",
+  "startedAt": "2026-12-17T01:20:00Z",
+  "completedAt": "2026-12-17T01:22:41Z",
+  "assigned": [
+    "lk-37ec7331-aac5-499d-ab99-462f926bdc99",
+    "lk-45f735c6-af76-4a60-a176-79aa2fbbd574",
+    "lk-546f4fe4-b448-45c3-ada6-41668862b60f",
+    "lk-72c24059-7615-4b25-bf23-d6aafedfb9d7",
+    "lk-851009b9-9a36-4878-bf2f-1eefddcf8097",
+    "lk-92ef3d3d-ea53-4dc9-89df-c923224c7a00",
+    "lk-bd9ab673-f35a-4d9b-8c72-15862cc4ad9f",
+    "lk-bdd45df2-ea08-4526-b7cf-d81c1f85b14e",
+    "lk-d1fb5818-d502-4872-a729-d0bbbb8e375d",
+    "lk-e2d3f586-9f82-42cc-b9fc-51af705c78ac"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-37ec7331-aac5-499d-ab99-462f926bdc99",
+      "inputSha256": "bfecf1784db29eebeccf320813e940c67be8a8d76cb31a6468d41d0a7258f61d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-fa0ae0fafc468d2499bd6c48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-06f83c8ee913496b1538646d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a2b0b16fbbbc1179e8356b10",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29a04919abea69b89f1778e9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce8f9b9236a6225b330dcae6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7ea911ef6c876803c389bd2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ba41ae5ca58bcb867915458",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-220effd103562ed007ae41cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ecd975e8673189c934d48e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d887c9cd3ff24e849571945",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "bfecf1784db29eebeccf320813e940c67be8a8d76cb31a6468d41d0a7258f61d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company carrying out or commissioning road works or earthworks on the Flemish public road is an initiator or designee under the GIPOD decree.",
+        "blind": true
+      },
+      "notes": "Checked against art. 16 (version from 10 May 2021, only and current version in the archive) and implementing decree arts. 5 and 9 (in force 1 January 2017). Quotes, cumulative conditions, EUR 100-10,000 range, one-year limit, notification and 30-day payment correct. Administrative fine, not a criminal fine: Criminal Code art. 78 surcharge reading does not apply and is not stated. Implementing arts. 3/1, 3/4 and 3/6 no-fine clauses correctly flagged in limitations. No ACTIVE duplicate found."
+    },
+    {
+      "propositionId": "lk-45f735c6-af76-4a60-a176-79aa2fbbd574",
+      "inputSha256": "d26f4d64427dc82a0e3c61faa1f7c72cc703d8724faf934eba4079ec5ea24c48",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Implementing decree art. 3 (version from 13 November 2022) sets a limitative list of earthworks exempt from GIPOD registration under decree art. 8, § 1, second subparagraph (preparatory borings, piezometers, soundings, survey trenches and demolition-follow-up trenches without hindrance or signalisation permit, re-paving after a registered earthwork, street furniture). It is mentioned only in limitations although it removes the deadline obligation altogether for those works.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add an exception citing implementing decree art. 3 (p-ffbc8ce116323716dfd7c969), including the condition that items 4° and 5° apply only without hindrance under decree art. 9/1, § 1, 1° and without a signalisation permit.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ffbc8ce116323716dfd7c969",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9124e3d03ffe1aaa5b927841",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f45ac8d16b95d36e5603d47f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-637e88b80fe6509ef83608e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6bdefe5c205b6cb1332d6ee7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a0088b205c73ffa4369029c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c07249f3d02846aeb6bb196c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-775847e36d4e8cef08f5f9f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53d6113cb56f9f3b074c4b48",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d26f4d64427dc82a0e3c61faa1f7c72cc703d8724faf934eba4079ec5ea24c48",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company carrying out or commissioning road works or earthworks on the Flemish public road is an initiator or designee under the GIPOD decree.",
+        "blind": true
+      },
+      "notes": "Art. 3/1 (only archived version, from 13 November 2022) matches decree art. 8, § 2 and art. 11, § 1 as in force from 23 July 2026; category thresholds and boundaries (>3 m2, >10 m; <= for category 3) correct. 'Uiterlijk twee maanden voor' rendered as 'at least two months before' is correct. No ACTIVE duplicate found."
+    },
+    {
+      "propositionId": "lk-546f4fe4-b448-45c3-ada6-41668862b60f",
+      "inputSha256": "087e96df1aa3dcea3b70f85337afc202063460a50428b9b1020e777d3cf67b56",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The record joins two independent obligations of art. 9 with different triggers and regimes: § 1 (works causing listed hindrance AND lasting more than one day AND needing a signalisation permit; deadline set by the government; extension by government possible) and § 1/1 (any work on physical infrastructure under art. 2(4) of Regulation (EU) 2024/1309 larger than 50 m2; government list of exceptions). They are alternatives, but the conditions array lists them side by side so that they read as cumulative, and the exception list applies only to § 1/1. This misstates the Boolean logic and the scope of each obligation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e5", "e6"],
+          "proposedCorrection": "Split into (a) art. 9, § 1 works with hindrance, more than one day and a signalisation permit, with the four-week deadline of implementing decree art. 3/4 (version from 13 November 2022: at the latest four weeks before the planned start; no fine if permits allow a faster start; local or sector rules unaffected), and (b) art. 9, § 1/1 works on physical infrastructure (Regulation (EU) 2024/1309, art. 2(4)) larger than 50 m2, with the possible government exception list and no deadline found in the archived implementing decree. Name the instrument as Regulation (EU) 2024/1309, not 'Gigabit Infrastructure Act'.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The timing says only that the government sets the periods, but implementing decree art. 3/4 (in force, version from 13 November 2022) already sets four weeks before the planned start for art. 9, § 1 works, with a no-fine clause where permits allow a faster start. Art. 3/4 refers only to art. 9, § 1, first subparagraph, so no deadline is set for § 1/1 in the archive.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "State the art. 3/4 deadline for the § 1 record and leave the § 1/1 deadline unknown.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1c8c431b2d38c28b946ed7bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1dcd9118e5e22edf62c2ff7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6121509de0c8de09fc835661",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "087e96df1aa3dcea3b70f85337afc202063460a50428b9b1020e777d3cf67b56",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company carrying out or commissioning road works or earthworks on the Flemish public road is an initiator or designee under the GIPOD decree.",
+        "blind": true
+      },
+      "notes": "Art. 9 version from 23 July 2026 (only archived version) quoted correctly; 'meer dan een dag' (not working day as in art. 9/1) correct."
+    },
+    {
+      "propositionId": "lk-72c24059-7615-4b25-bf23-d6aafedfb9d7",
+      "inputSha256": "35759300a8dec1c5f32da562f2b1ad2e6a79f3d7e1c94829029e9b45953a0950",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-76e0ae58501d3e2733aef2a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c8c431b2d38c28b946ed7bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1dcd9118e5e22edf62c2ff7a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6121509de0c8de09fc835661",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b6a6fbde827c082f9551d25",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e54a3660b3c021ee70e5cc25",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c07249f3d02846aeb6bb196c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-775847e36d4e8cef08f5f9f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53d6113cb56f9f3b074c4b48",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "35759300a8dec1c5f32da562f2b1ad2e6a79f3d7e1c94829029e9b45953a0950",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company carrying out or commissioning road works or earthworks on the Flemish public road is an initiator or designee under the GIPOD decree.",
+        "blind": true
+      },
+      "notes": "Twin provisions art. 8, § 5 and art. 9, § 3 (both version from 23 July 2026) checked together; the record correctly limits the forwarding and automatic-registration sentences to art. 9, § 3 and states the motorway exclusion. Implementing arts. 3/3, § 3 and 3/5, § 3 (two working days for forwarding e-desk data) noted as context. No ACTIVE duplicate found."
+    },
+    {
+      "propositionId": "lk-851009b9-9a36-4878-bf2f-1eefddcf8097",
+      "inputSha256": "91c14db9b22615dc5e2c21bd263ff427c4f763502d5f5098bffa71191a81d6f1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-355488767dbf9b59078e6cfc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-76e0ae58501d3e2733aef2a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c8c431b2d38c28b946ed7bd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "91c14db9b22615dc5e2c21bd263ff427c4f763502d5f5098bffa71191a81d6f1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company carrying out or commissioning road works or earthworks on the Flemish public road is an initiator or designee under the GIPOD decree.",
+        "blind": true
+      },
+      "notes": "Art. 8, § 4 (version from 23 July 2026) quoted correctly; actor, trigger (permission, annual earthworks permit or notification) and road-manager answer via GIPOD correct. Implementing art. 3/2 (two-working-day transfer) correctly placed outside scope. No ACTIVE duplicate found."
+    },
+    {
+      "propositionId": "lk-92ef3d3d-ea53-4dc9-89df-c923224c7a00",
+      "inputSha256": "f481eb27ac14af93eb00355a24693caa0a02541dfe99a8f52cd2719d296ffaa7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-508e044db9705bea92bc08aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d579b744db4614b87bbfe93",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88e9e00094e7dfd85d4a4eb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45121a5109f35855d9d13502",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79e408298b51b6f511c1ecc7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d21383a276a182f1536792c4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f481eb27ac14af93eb00355a24693caa0a02541dfe99a8f52cd2719d296ffaa7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company carrying out or commissioning road works or earthworks on the Flemish public road is an initiator or designee under the GIPOD decree.",
+        "blind": true
+      },
+      "notes": "Art. 11, § 4 (version from 23 July 2026) and implementing art. 3/8 (version from 13 November 2022) checked; art. 3/8 refers to the seventh subparagraph, which in the 2026 version is still the government start-date clause, so 1 June 2023 still applies. Coordination-meeting exemption, 20- and 55-day minimum periods correct. Critical-infrastructure clause of § 5 concerns only § 3 and is rightly not applied. No ACTIVE duplicate found."
+    },
+    {
+      "propositionId": "lk-bd9ab673-f35a-4d9b-8c72-15862cc4ad9f",
+      "inputSha256": "3760f70a77e94e7d23e79e3e67a7376334bb4b32498b9cf79788e20ec699f958",
+      "digestVersion": "2",
+      "disposition": "MERGE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "True duplicate: ACTIVE records lk-7a6c53e0-32c7-4f47-a6c9-2d3a6fb88336 (art. 11/1, § 1, first and second subparagraphs: project request at least sixty days before the start for works over 50 m2, coordination-meeting exemption and invitees) and lk-f4329111-8e63-4892-b9fe-26cd7cb1cd40 (art. 11/1, § 1, third to fifth subparagraphs and § 2: 20- and 55-day periods, silence as refusal, critical-infrastructure exception) state the same rules of the same article, cite the inserting decree of 3 July 2026 and the Justel text, and are atomically split. This record adds nothing they lack.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e4", "e5"],
+          "proposedCorrection": "Merge into lk-7a6c53e0-32c7-4f47-a6c9-2d3a6fb88336 (keep it, with lk-f4329111-8e63-4892-b9fe-26cd7cb1cd40 for the response and linking periods) and retire this record with a successor edge."
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitation that it is unverified whether art. 11/1 project requests need a government start date can be resolved from the text: art. 11/1 (version from 23 July 2026) contains no clause like art. 11, § 4, seventh subparagraph, so it applies from its version start.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "If retained in any form, replace the limitation by the statement that art. 11/1 contains no delegated start date.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-88e9e00094e7dfd85d4a4eb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c6e08ff955c74c8fffb07a2",
+          "outcome": "DUPLICATE"
+        },
+        {
+          "passageId": "p-13b9fe3b0d9c112a2507b9a2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3760f70a77e94e7d23e79e3e67a7376334bb4b32498b9cf79788e20ec699f958",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company carrying out or commissioning road works or earthworks on the Flemish public road is an initiator or designee under the GIPOD decree.",
+        "blind": true
+      },
+      "notes": "Content of art. 11/1, § 1 (version from 23 July 2026) is quoted correctly; the issue is duplication only."
+    },
+    {
+      "propositionId": "lk-bdd45df2-ea08-4526-b7cf-d81c1f85b14e",
+      "inputSha256": "fec0646e656114c6fd73576ca07d1dd94305e504c00d5ce4cd2309339dcb7c4d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4ff74b44b45e4c0915ce7a94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99f3481021252dffe47169d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6db8908ee5b05f887ebb5b51",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c07249f3d02846aeb6bb196c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "fec0646e656114c6fd73576ca07d1dd94305e504c00d5ce4cd2309339dcb7c4d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company carrying out or commissioning road works or earthworks on the Flemish public road is an initiator or designee under the GIPOD decree.",
+        "blind": true
+      },
+      "notes": "Art. 3 (version from 23 July 2026) definitions quoted correctly (grondwerk planned and breaking open the public road; dringend grondwerk unplanned regardless of size; werk excludes earthworks and events; initiatiefnemer carries out or has carried out). A grouped definition record of one article is a justified non-split: the terms are interdependent and none imposes a separate consequence. No ACTIVE duplicate found."
+    },
+    {
+      "propositionId": "lk-d1fb5818-d502-4872-a729-d0bbbb8e375d",
+      "inputSha256": "082951a4779bbbe4b23fc4ac024d5219b66de679e96641774658b4546e11e338",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "Art. 11, § 3, first subparagraph requires a trench-synergy request only where no relevant trench synergy 'or trench-synergy request' (sleufsynergieaanvraag) exists in the zone; the title and condition mention only an existing trench synergy, slightly overstating the obligation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Read: 'intention to lay utilities in a common trench and no relevant trench synergy or trench-synergy request yet exists in the zone'.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-637e88b80fe6509ef83608e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6bdefe5c205b6cb1332d6ee7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a0088b205c73ffa4369029c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-508e044db9705bea92bc08aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d579b744db4614b87bbfe93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88e9e00094e7dfd85d4a4eb2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c6e08ff955c74c8fffb07a2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "082951a4779bbbe4b23fc4ac024d5219b66de679e96641774658b4546e11e338",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company carrying out or commissioning road works or earthworks on the Flemish public road is an initiator or designee under the GIPOD decree.",
+        "blind": true
+      },
+      "notes": "Art. 11, §§ 1-3 and 5 (version from 23 July 2026) checked; thresholds, 15- and 45-day periods, silence as refusal and exemption for an earthwork entered in answer to another request correct. Recipient duties are part of the same request procedure; non-split acceptable. No ACTIVE duplicate found."
+    },
+    {
+      "propositionId": "lk-e2d3f586-9f82-42cc-b9fc-51af705c78ac",
+      "inputSha256": "dacd64abd2850d98d44508f579f993f1f14526556420e64f60bc0d483c51ebf4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title does not name the article or version and the limitations call the text a draft interpretation. Art. 13 has a single archived version from 1 July 2016 with no later amendment in the Codex data, and its reference to arts. 8 to 12 now also covers arts. 9/2, 9/3, 11/1 as inserted. Breaches are sanctionable under art. 16 (arts. 8 to 13).",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Retitle: 'GIPOD decree of 4 April 2014, art. 13 (version from 1 July 2016): the responsible person updates changed GIPOD information as soon as possible and at the latest within three working days after learning of the change'; note the art. 16 sanction link.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4f3c8da72c4bc8b20e8464df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f665f22f236c0893616f7b7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db8fec3208386eec5d2b4907",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "dacd64abd2850d98d44508f579f993f1f14526556420e64f60bc0d483c51ebf4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company carrying out or commissioning road works or earthworks on the Flemish public road is an initiator or designee under the GIPOD decree.",
+        "blind": true
+      },
+      "notes": "Quote and three-working-day deadline correct; actor 'responsible persons' faithful to the text. No ACTIVE duplicate found."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 15.6,
+      "detail": "run once by the orchestrator at f4c30c27e7301d6e6cb4bbac2ea8e9334198e7e6 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.6,
+      "detail": "run once by the orchestrator at f4c30c27e7301d6e6cb4bbac2ea8e9334198e7e6 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 27
+  }
+}
