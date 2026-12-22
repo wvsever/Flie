@@ -1142,6 +1142,39 @@ class RequestHealthTest(Fixture):
             git(self.seed, "push", "origin", "--delete", remote.REQUEST_PREFIX + SESSION_B)
             self.assertEqual(len(cli.request_heads(args)), 1)
 
+    def test_executor_report_real_subprocess_on_git_only_fixture(self):
+        # Exercise the actual allowlisted CLI rather than mocking subprocess
+        # output. The report must not need the legal corpus or mutate any refs.
+        branch = remote.REQUEST_PREFIX + SESSION_A
+        git(self.seed, "checkout", "-b", branch, "main")
+        now = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0)
+        body = self.request("executor.report", {"hours": 8, "sampleLimit": 200},
+                            createdAt=now.isoformat())
+        write_json(self.seed / remote.REQUEST_DIR / (body["requestId"] + ".json"), body)
+        git(self.seed, "add", "-A")
+        git(self.seed, "commit", "-m", "report request")
+        git(self.seed, "push", "origin", branch)
+        ex = self.runner()
+        scripts = ex.root / "scripts"
+        scripts.mkdir()
+        shutil.copy2(HERE / "legal-factory-remote.py", scripts)
+        shutil.copytree(HERE / "legalfactory", scripts / "legalfactory",
+                        ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+        shutil.rmtree(ex.root / "docs")
+        ex.tools = remote.Tools(ex.root)
+        before = git(self.origin, "show-ref")
+        with mock.patch.dict(os.environ, {"GITHUB_STEP_SUMMARY": ""}):
+            report, files = remote.op_executor_report(ex, body, body["parameters"])
+        self.assertEqual(report["windowHours"], 8)
+        self.assertEqual(report["latencySampleLimit"], 200)
+        self.assertEqual(report["currentRequestIds"], 1)
+        self.assertEqual(report["currentAnsweredIds"], 0)
+        self.assertEqual(report["currentUnansweredIds"], 1)
+        self.assertEqual(report["unansweredByLane"]["read-only"], 1)
+        self.assertEqual(report["oldestUnanswered"][0]["requestId"], body["requestId"])
+        self.assertEqual(json.loads(files["executor-report.json"]), report)
+        self.assertEqual(git(self.origin, "show-ref"), before)
+
     def test_request_workflow_refresh_preserves_exact_requests_and_concurrent_appends(self):
         spec = importlib.util.spec_from_file_location("request_refresh", HERE / "legal-factory-refresh-requests.py")
         refresh = importlib.util.module_from_spec(spec)
