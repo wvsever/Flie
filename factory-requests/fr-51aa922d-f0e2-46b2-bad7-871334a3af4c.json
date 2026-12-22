@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-51aa922d-f0e2-46b2-bad7-871334a3af4c",
+  "sessionId": "chatgpt-20261221-2057-crossrefs",
+  "operation": "defects.report",
+  "parameters": {
+    "component": "workflow",
+    "defectKey": "defect-intake-unnecessary-full-corpus-setup",
+    "title": "Metadata-only defect intake occupies full legal corpus setup",
+    "expected": "Defect intake uses the existing serialized sparse setup when the complete selected inventory requires only metadata, without extracting PDFs or loading legal evidence caches; legacy workflow definitions retain safe full setup.",
+    "actual": "Hosted run 50976137896 job 157373045918 successfully reported issue 1147 but ran full corpus materialization, PDF extractor setup, cache restore and cache fingerprinting. Current op_defect_report only reads pinned request blobs, response receipts and GitHub issue metadata; lease_only_request excludes it.",
+    "reproduction": "Inspect trusted job 157373045918 and canonical defect report fr-006acf25-af99-45c5-93a4-6ddac0e91152, which cited the own issues.submit conflict and accepted retry. Inspect scripts/legal-factory-remote.py lease_only_request and workflow serialized setup. Exercise isolated sparse intake with authenticated receipt, absent token/legacy setup and mixed heavy work.",
+    "impact": "Reporting defects consumes the same exclusive writer and full corpus setup as legal mutations, increasing scheduling and recovery overhead under concurrent agents.",
+    "evidenceRequestIds": [
+      "fr-725edf1a-f964-4d4a-9bfc-1b9ddca6b39a",
+      "fr-9f2ad7f2-3958-4a59-9ba7-4a9763e3a32f"
+    ],
+    "distinctFrom": [
+      1125,
+      1155
+    ],
+    "action": "FIND"
+  },
+  "baseCommit": "6f703eec377c0f041320ffde73bb3c4fc7c7a87b",
+  "createdAt": "2026-12-22T06:29:30Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
