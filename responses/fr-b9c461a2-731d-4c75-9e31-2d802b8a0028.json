@@ -1,0 +1,87 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-22T20:26:51Z",
+  "executorCommit": "dd9d5687cc7986aad06b7c4e4e35f79e5f522c63",
+  "requestCommit": "d2e8de7a3c2aed917cd69d8b2609d17eb812cb58",
+  "resourceUsage": {
+   "processCpuNanoseconds": 19060652,
+   "processPeakRssBytes": 684326912,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 19060334,
+   "waitedChildCpuNanoseconds": 127560000,
+   "waitedChildPeakRssBytes": 684326912
+  },
+  "runAttempt": "1",
+  "runId": "51161359558",
+  "startedAt": "2026-12-22T20:26:51Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "claims.status",
+ "requestId": "fr-b9c461a2-731d-4c75-9e31-2d802b8a0028",
+ "requestSha256": "3608fa243e30fc72fca07dab9d7333b0ad0209353cab8b7e2f7cd80313c67c8e",
+ "result": {
+  "ownClaims": [],
+  "status": {
+   "expired": [],
+   "live": [
+    {
+     "expiresAt": "2026-12-22T21:13:07Z",
+     "fence": 715,
+     "packageId": "lp-866b83c019133a6dfe844fbd",
+     "role": "REVIEWER",
+     "session": "gpt62-lr7c-279-365-20261222",
+     "state": "CLAIMED"
+    }
+   ],
+   "stale": []
+  },
+  "summary": {
+   "attemptProjection": {
+    "distinctSessionPackageRoleDigestBindings": 599,
+    "earlierAttemptStates": {
+     "AWAITING_REVIEW": 0,
+     "BLOCKED": 0,
+     "CLAIMED": 0,
+     "COMPLETE": 0,
+     "IMPROVING": 0,
+     "QUEUED": 116,
+     "READY": 0,
+     "REVIEWING": 0,
+     "STALE": 0
+    },
+    "latestAttemptStates": {
+     "AWAITING_REVIEW": 0,
+     "BLOCKED": 1,
+     "CLAIMED": 1,
+     "COMPLETE": 253,
+     "IMPROVING": 0,
+     "QUEUED": 344,
+     "READY": 0,
+     "REVIEWING": 0,
+     "STALE": 0
+    },
+    "notice": "Latest attempt states are diagnostic, not eligible work, live leases, unique accepted propositions or legal acceptance. Use claims.status and current-digest planning for operational eligibility.",
+    "totalAttempts": 715
+   },
+   "membersBlocked": 66,
+   "membersCompleted": 2513,
+   "revision": 1087,
+   "states": {
+    "AWAITING_REVIEW": 0,
+    "BLOCKED": 1,
+    "CLAIMED": 1,
+    "COMPLETE": 253,
+    "IMPROVING": 0,
+    "QUEUED": 460,
+    "READY": 0,
+    "REVIEWING": 0,
+    "STALE": 0
+   }
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "chatgpt-20261222-historical-reconcile-a",
+ "status": "OK"
+}
