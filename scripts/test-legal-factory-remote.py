@@ -5,6 +5,7 @@ A bare repository stands for GitHub; clones of it stand for the Actions runners 
 claim ledger, the response branch and publication branches are real git branches of that bare repository. Synthetic
 propositions only; no network, no model, no corpus reads."""
 import argparse
+import base64
 import copy
 import datetime
 import hashlib
@@ -1142,6 +1143,109 @@ class RequestHealthTest(Fixture):
             git(self.seed, "push", "origin", "--delete", remote.REQUEST_PREFIX + SESSION_B)
             self.assertEqual(len(cli.request_heads(args)), 1)
 
+    def test_report_sample_batches_cold_blobs_without_changing_digest_diagnostics(self):
+        spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
+        cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
+        git(self.origin, "config", "uploadpack.allowFilter", "true")
+        git(self.origin, "config", "uploadpack.allowAnySHA1InWant", "true")
+        branch = remote.REQUEST_PREFIX + SESSION_A
+        git(self.seed, "checkout", "-b", branch, "main")
+        now = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0)
+        created = (now - datetime.timedelta(seconds=30)).isoformat()
+        started = (now - datetime.timedelta(seconds=20)).isoformat()
+        completed = (now - datetime.timedelta(seconds=10)).isoformat()
+        bodies = [self.request("executor.report", {}, createdAt=created) for _ in range(5)]
+        # The fourth sampled request has no file at the referenced commit.
+        for i, body in enumerate(bodies):
+            if i != 3:
+                write_json(self.seed / remote.REQUEST_DIR / (body["requestId"] + ".json"), body)
+        git(self.seed, "add", "-A")
+        git(self.seed, "commit", "-m", "report sample")
+        commit = git(self.seed, "rev-parse", "HEAD")
+        git(self.seed, "push", "origin", branch)
+        ex = self.runner()
+        observations = {}
+        for i, body in enumerate(bodies):
+            rid = body["requestId"]
+            raw = (self.seed / remote.REQUEST_DIR / (rid + ".json")).read_bytes() if i != 3 else b"missing"
+            digest = "0" * 64 if i == 2 else remote.sha256(raw)
+            response = {"requestId": rid, "status": "OK", "operation": "executor.report",
+                        "execution": {"requestCommit": commit, "startedAt": started,
+                                      "completedAt": completed},
+                        "requestSha256": digest, "result": {}}
+            ex.store.write({remote.response_path(rid): json.dumps(response).encode()},
+                           f"respond {rid} OK")
+            observations[rid] = (int(now.timestamp()) - i, "OK")
+        args = argparse.Namespace(sample_limit=4)
+        before = git(self.origin, "show-ref")
+        with mock.patch.object(cli, "ROOT", ex.root), \
+                mock.patch.object(cli, "prefetch_report_sample"):
+            baseline = cli.sample_response_window(args, ex.store, observations)
+        self.assertEqual(baseline["latencySampleSize"], 4)
+        self.assertEqual(baseline["responseSeconds"]["samples"], 2)
+        self.assertEqual(baseline["sampleBindingMismatches"], 1)
+        self.assertEqual(baseline["latencyUnavailable"], 1)
+
+        cold = self.base / "report-cold"
+        git(self.base, "clone", "--filter=blob:none", "--no-checkout",
+            self.origin.as_uri(), str(cold))
+        store = Store(cold, "origin", remote.RESPONSE_BRANCH)
+        hydrated = []
+        real_prefetch = store.prefetch_blobs
+
+        def observe(identities, *, purpose):
+            identities = set(identities)
+            fetched = real_prefetch(identities, purpose=purpose)
+            hydrated.append((purpose, len(identities), fetched))
+            return fetched
+
+        with mock.patch.object(cli, "ROOT", cold), \
+                mock.patch.object(store, "prefetch_blobs", side_effect=observe):
+            report = cli.sample_response_window(args, store, observations)
+        self.assertEqual(report, baseline)
+        self.assertEqual(hydrated, [("executor-report-responses", 4, 4),
+                                    ("executor-report-requests", 3, 3)])
+        with mock.patch.object(cli, "ROOT", cold), \
+                mock.patch.object(store, "prefetch_blobs",
+                                  side_effect=claims.LedgerError("isolated transport failure")):
+            fallback = cli.sample_response_window(args, store, observations)
+        self.assertEqual(fallback, baseline)
+        self.assertEqual(git(self.origin, "show-ref"), before)
+
+    def test_executor_report_real_subprocess_on_git_only_fixture(self):
+        # Exercise the actual allowlisted CLI rather than mocking subprocess
+        # output. The report must not need the legal corpus or mutate any refs.
+        branch = remote.REQUEST_PREFIX + SESSION_A
+        git(self.seed, "checkout", "-b", branch, "main")
+        now = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0)
+        body = self.request("executor.report", {"hours": 8, "sampleLimit": 200},
+                            createdAt=now.isoformat())
+        write_json(self.seed / remote.REQUEST_DIR / (body["requestId"] + ".json"), body)
+        git(self.seed, "add", "-A")
+        git(self.seed, "commit", "-m", "report request")
+        git(self.seed, "push", "origin", branch)
+        ex = self.runner()
+        scripts = ex.root / "scripts"
+        scripts.mkdir()
+        shutil.copy2(HERE / "legal-factory-remote.py", scripts)
+        shutil.copytree(HERE / "legalfactory", scripts / "legalfactory",
+                        ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+        shutil.rmtree(ex.root / "docs")
+        ex.tools = remote.Tools(ex.root)
+        before = git(self.origin, "show-ref")
+        with mock.patch.dict(os.environ, {"GITHUB_STEP_SUMMARY": ""}):
+            report, files = remote.op_executor_report(ex, body, body["parameters"])
+        self.assertEqual(report["windowHours"], 8)
+        self.assertEqual(report["latencySampleLimit"], 200)
+        self.assertEqual(report["currentRequestIds"], 1)
+        self.assertEqual(report["currentAnsweredIds"], 0)
+        self.assertEqual(report["currentUnansweredIds"], 1)
+        self.assertEqual(report["unansweredByLane"]["read-only"], 1)
+        self.assertEqual(report["oldestUnanswered"][0]["requestId"], body["requestId"])
+        self.assertEqual(json.loads(files["executor-report.json"]), report)
+        self.assertEqual(git(self.origin, "show-ref"), before)
+
     def test_request_workflow_refresh_preserves_exact_requests_and_concurrent_appends(self):
         spec = importlib.util.spec_from_file_location("request_refresh", HERE / "legal-factory-refresh-requests.py")
         refresh = importlib.util.module_from_spec(spec)
@@ -1973,6 +2077,59 @@ class LeaseOnlySchedulingTest(Fixture):
             self.assertEqual(response["status"], "OK")
             self.assertIsNone(ex.store.read(remote.response_path(legal_request["requestId"])))
 
+    def test_remote_issue_correction_persists_exact_new_head_across_fresh_workers(self):
+        # Exercise the actual request parser, remote executor, dedicated issue
+        # operation and Git-backed ledger/response store, not just transition().
+        from legalfactory import issueclaims, issueclosure
+        old, new = "a" * 40, "b" * 40
+        pr = {"number": 99, "state": "open", "head": {
+            "ref": "legal-factory/fix/issue-12-1", "repo": {"full_name": "example/flie"}, "sha": old},
+            "base": {"ref": "main", "repo": {"full_name": "example/flie"}}, "body": "Refs #12"}
+
+        def get(path, query=None):
+            if path == "issues/12":
+                return {"number": 12, "state": "open"}
+            if path == "pulls/99":
+                return copy.deepcopy(pr)
+            if path == "pulls/99/commits":
+                return [{"commit": {"message": "Improve verified regression"}}]
+            if path == f"compare/{old}...{new}":
+                return {"status": "ahead", "behind_by": 0, "merge_base_commit": {"sha": old}}
+            self.fail(path)
+
+        real_ledger = issueclaims.IssueLedger
+        def ledger_factory(backend, now, base):
+            return real_ledger(backend, now, get, "example/flie", base)
+
+        with mock.patch.object(issueclaims, "IssueLedger", side_effect=ledger_factory), \
+                mock.patch.object(remote.issueadmission, "after_submit") as admission:
+            claim = self.ok(self.runner(), "issues.claim", {"issue": 12, "ttl": 60})
+            self.assertTrue(claim["result"]["leaseUsable"])
+            initial = {"issue": 12, "fence": 1, "pullRequest": 99,
+                       "headSha": old, "resolution": "PARTIAL"}
+            first = self.ok(self.runner(), "issues.submit", initial)
+            self.clock.advance(61)
+            pr["head"]["sha"] = new
+            correction = dict(initial, headSha=new, previousHeadSha=old)
+            second = self.ok(self.runner(), "issues.submit", correction)
+            current = self.ok(self.runner(), "issues.status", {"issue": 12})
+            self.assertEqual(second["result"]["claim"], current["result"]["claim"])
+            self.assertEqual(current["result"]["claim"]["headSha"], new)
+            self.assertEqual(current["result"]["claim"]["previousHeadSha"], old)
+            self.assertEqual(current["result"]["github"]["closureStatus"], "AWAITING_MERGE")
+            self.assertFalse(current["result"]["leaseUsable"])
+            # A distinct request carrying the superseded previous head must
+            # not overwrite the receipt or trigger admission a second time.
+            stale = self.send(self.runner(), self.request("issues.submit", correction))
+            self.assertEqual(stale["status"], "CONFLICT")
+            latest = self.ok(self.runner(), "issues.status", {"issue": 12})
+            self.assertEqual(latest["result"]["claim"], second["result"]["claim"])
+            self.assertEqual(admission.call_count, 2)
+            accepted = admission.call_args.args[1]()
+            self.assertEqual(list(issueclosure.submitted_rows(accepted)), [second["result"]["claim"]])
+            self.assertEqual(accepted["issueReceipts"][first["requestId"]]["result"]["claim"]["headSha"], old)
+            self.assertEqual(accepted["issueReceipts"][second["requestId"]]["result"]["claim"]["headSha"], new)
+
     def test_dedicated_issue_lane_classification_is_exact_and_legacy_safe(self):
         for flag, lane in (("true", "issue"), ("", "serialized")):
             with mock.patch.dict(os.environ, {"FACTORY_DEDICATED_ISSUE_LANE": flag}):
@@ -2003,6 +2160,70 @@ class LeaseOnlySchedulingTest(Fixture):
             self.assertEqual(output.read_text(), "full_setup_required=0\n")
         response = json.loads(ex.store.read(remote.response_path(renew["requestId"])))
         self.assertEqual(response["status"], "OK")
+
+    def test_metadata_defect_intake_uses_sparse_writer_and_preserves_legacy_fallback(self):
+        ex = self.runner()
+        branch = remote.REQUEST_PREFIX + SESSION_A
+        prior = self.request("claims.expire", {})
+        self.push(prior, branch, create=True)
+        cli = self.cli()
+        output = self.base / "output"
+        git(ex.root, "sparse-checkout", "set", "scripts")
+        with mock.patch.object(cli, "ROOT", ex.root), mock.patch.object(cli, "executor", return_value=ex), \
+                mock.patch.object(ex, "snapshot", side_effect=AssertionError("corpus not available")), \
+                mock.patch.dict(os.environ, {"GITHUB_ACTIONS": "true", "FACTORY_ISSUE_TOKEN": "",
+                                             "GITHUB_OUTPUT": str(output)}), \
+                mock.patch.object(remote.defect_intake, "GitHub"), \
+                mock.patch.object(remote.defect_intake, "intake", return_value={"outcome": "CREATED"}) as intake:
+            sweep = ["--lane", "serialized", "sweep", "--lease-only"]
+            pending = ["--lane", "serialized", "pending", "--any", "--lease-candidate", "--first", branch]
+            self.assertEqual(cli.main(sweep), 0)
+            self.assertEqual(json.loads(ex.store.read(remote.response_path(prior["requestId"])))["status"], "OK")
+            report = self.request("defects.report", {
+                "component": "workflow", "defectKey": "synthetic-setup-overhead",
+                "title": "Synthetic setup overhead", "expected": "Sparse worker", "actual": "Full setup",
+                "reproduction": "Inspect isolated worker", "impact": "Delayed response",
+                "evidenceRequestIds": [prior["requestId"]]})
+            self.push(report, branch)
+            raw = json.dumps(report).encode()
+            self.assertEqual(remote.lane_of(raw), "serialized")
+            self.assertFalse(cli.lease_only_request(raw))
+            output.write_text("")
+            with mock.patch.object(cli, "legacy_setup_gate", return_value=False):
+                self.assertEqual(cli.main(pending), 0)
+            self.assertEqual(output.read_text(), "pending=1\nlease_candidate=0\n")
+            output.write_text("")
+            self.assertEqual(cli.main(sweep), 0)
+            self.assertEqual(output.read_text(), "full_setup_required=1\n")
+            self.assertFalse(ex.store.exists(remote.response_path(report["requestId"])))
+            intake.assert_not_called()
+            # New definitions expose the already-authorized issue token in
+            # both preflight and the serialized sparse step, not a new lane.
+            with mock.patch.dict(os.environ, {"FACTORY_ISSUE_TOKEN": "synthetic"}):
+                self.assertTrue(cli.lease_only_request(raw))
+                output.write_text("")
+                self.assertEqual(cli.main(pending), 0)
+                self.assertEqual(output.read_text(), "pending=1\nlease_candidate=1\n")
+                output.write_text("")
+                self.assertEqual(cli.main(sweep), 0)
+                self.assertEqual(output.read_text(), "full_setup_required=0\n")
+                receipt = json.loads(ex.store.read(remote.response_path(report["requestId"])))
+                self.assertEqual(receipt["status"], "OK", receipt["errors"])
+                intake.assert_called_once()
+                self.assertEqual(intake.call_args.args[2][0]["status"], "OK")
+                # Mixed work still falls back before executing any request.
+                another = self.request("defects.report", report["parameters"])
+                self.push(another, branch)
+                heavy = self.request("claims.claim", {}, SESSION_B)
+                self.push(heavy, remote.REQUEST_PREFIX + SESSION_B, create=True)
+                output.write_text("")
+                self.assertEqual(cli.main(sweep), 0)
+                self.assertEqual(output.read_text(), "full_setup_required=1\n")
+                self.assertFalse(ex.store.exists(remote.response_path(another["requestId"])))
+                self.assertFalse(ex.store.exists(remote.response_path(heavy["requestId"])))
+                intake.assert_called_once()
+            with mock.patch.dict(os.environ, {"GITHUB_ACTIONS": "false", "FACTORY_ISSUE_TOKEN": "synthetic"}):
+                self.assertFalse(cli.lease_only_request(raw))
 
     def test_legacy_setup_gate_recognizes_exact_historical_workflow(self):
         cli = self.cli()
@@ -3508,6 +3729,77 @@ class RequestValidationTest(Fixture):
 
 
 class ClaimTest(Fixture):
+    def test_ledger_transaction_refuses_rewind_or_deletion_of_observed_parent(self):
+        # Both production ledgers share this backend. Disrupt only the fixture.
+        for change in ("rewind", "delete"):
+            with self.subTest(change=change):
+                branch = f"synthetic-ledger-{change}"
+                ref = f"refs/heads/{branch}"
+                backend = claims.GitBackend(self.seed, "origin", branch)
+
+                def append(data):
+                    data["revision"] += 1
+                    return True, None
+
+                backend.transaction(append, "initial synthetic ledger")
+                earlier = git(self.origin, "rev-parse", ref)
+                backend.transaction(append, "advance synthetic ledger")
+                observed = git(self.origin, "rev-parse", ref)
+
+                def disrupted(data):
+                    self.assertEqual(data["revision"], 2)
+                    if change == "rewind":
+                        git(self.origin, "update-ref", ref, earlier, observed)
+                    else:
+                        git(self.origin, "update-ref", "-d", ref, observed)
+                    return append(data)
+
+                # A destructive change is a storage failure, not retryable CAS
+                # contention: replay from a reset ledger could reuse fences.
+                with self.assertRaises(claims.LedgerError):
+                    backend.transaction(disrupted, "stale synthetic transaction")
+                with self.assertRaises(claims.LedgerError):
+                    backend.transaction(append, "attempt after history loss")
+                if change == "rewind":
+                    self.assertEqual(git(self.origin, "rev-parse", ref), earlier)
+                else:
+                    self.assertEqual(git(self.seed, "ls-remote", "--heads", "origin", ref), "")
+
+    def test_ledger_exact_cas_preserves_concurrent_winner_and_retries_forward(self):
+        for initialize in (True, False):
+            with self.subTest(initialize=initialize):
+                branch = f"synthetic-ledger-race-{initialize}"
+                ref = f"refs/heads/{branch}"
+                backend = claims.GitBackend(self.seed, "origin", branch)
+                winner = claims.GitBackend(self.seed, "origin", branch)
+
+                def append(label):
+                    def apply(data):
+                        data.setdefault("syntheticReceipts", []).append(label)
+                        data["revision"] += 1
+                        return True, None
+                    return apply
+
+                expected = []
+                if not initialize:
+                    backend.transaction(append("initial"), "initial ledger")
+                    expected.append("initial")
+
+                def race(data):
+                    winner.transaction(append("winner"), "concurrent winner")
+                    return append("loser")(data)
+
+                with self.assertRaises(claims.PushRejected):
+                    backend.transaction(race, "concurrent loser")
+                expected.append("winner")
+                winning_tip = git(self.origin, "rev-parse", ref)
+                self.assertEqual(backend.read()["syntheticReceipts"], expected)
+                self.assertEqual(git(self.origin, "rev-parse", ref), winning_tip)
+                backend.transaction(append("retried"), "retry on winning history")
+                self.assertEqual(backend.read()["syntheticReceipts"], expected + ["retried"])
+                self.assertEqual(backend.read()["revision"], len(expected) + 1)
+                self.assertEqual(git(self.origin, "rev-parse", f"{ref}^"), winning_tip)
+
     def test_lr7c_queue_excludes_live_claims_and_enforces_exclusivity_on_old_queue(self):
         ex = self.runner()
         parameters = {"scope": "all", "size": 1, "maxSize": 10, "includeRejected": True}
@@ -5723,6 +6015,102 @@ class ReadOperationsTest(Fixture):
 
 
 class BatchedPersistenceTest(Fixture):
+    def test_all_response_write_modes_refuse_destructive_parent_change(self):
+        for mode in ("cold", "guarded", "publication", "full-index", "warm"):
+            for change in ("rewind", "delete", "replace"):
+                with self.subTest(mode=mode, change=change):
+                    branch = f"synthetic-response-{mode}-{change}"
+                    ref = f"refs/heads/{branch}"
+                    seed = Store(self.seed, "origin", branch, sleep=lambda _: None)
+                    earlier = seed.write({"responses/first.json": b"first"}, "first")
+                    observed = seed.write({"responses/second.json": b"second"}, "second")
+                    store = seed if mode == "warm" else Store(self.seed, "origin", branch, sleep=lambda _: None)
+                    publication = f"synthetic-publication-{mode}-{change}"
+                    publication_ref = f"refs/heads/{publication}"
+                    published_head = git(self.seed, "rev-parse", "HEAD")
+                    real_git = store.git
+                    changed = False
+
+                    def disrupt(*args, **kwargs):
+                        nonlocal changed
+                        if args[0] == "push" and not changed:
+                            changed = True
+                            if change == "rewind":
+                                git(self.origin, "update-ref", ref, earlier, observed)
+                            elif change == "delete":
+                                git(self.origin, "update-ref", "-d", ref, observed)
+                            else:
+                                git(self.origin, "update-ref", ref, published_head, observed)
+                        return real_git(*args, **kwargs)
+
+                    options = {}
+                    if mode == "guarded":
+                        options["before_push"] = lambda: None
+                    if mode == "publication":
+                        options["publication"] = (publication, published_head)
+                        options["before_push"] = lambda: None
+                    payload = {"responses/third.json": b"third"}
+                    if mode == "full-index":
+                        payload.update({f"responses/large-{i}/child": b"extra" for i in range(34)})
+                    with mock.patch.object(store, "git", side_effect=disrupt):
+                        with self.assertRaisesRegex(claims.LedgerError, "response history changed"):
+                            store.write(payload, "disrupted", **options)
+                    # Even a new write on this instance must not accept reset history.
+                    with self.assertRaisesRegex(claims.LedgerError, "response history changed"):
+                        store.write({"responses/fourth.json": b"fourth"}, "retry after reset")
+                    self.assertTrue(changed)
+                    self.assertEqual(store.tip, observed)
+                    if change == "rewind":
+                        self.assertEqual(git(self.origin, "rev-parse", ref), earlier)
+                    elif change == "delete":
+                        self.assertEqual(git(self.seed, "ls-remote", "--heads", "origin", ref), "")
+                    else:
+                        self.assertEqual(git(self.origin, "rev-parse", ref), published_head)
+                    self.assertEqual(git(self.seed, "ls-remote", "--heads", "origin", publication_ref), "")
+
+    def test_response_exact_cas_retries_forward_contention_with_atomic_publication(self):
+        for initial in (True, False):
+            with self.subTest(initial=initial):
+                branch = f"synthetic-response-race-{initial}"
+                ref = f"refs/heads/{branch}"
+                store = Store(self.seed, "origin", branch, sleep=lambda _: None)
+                winner = Store(self.seed, "origin", branch, sleep=lambda _: None)
+                publication = f"synthetic-publication-race-{initial}"
+                head = git(self.seed, "rev-parse", "HEAD")
+                if not initial:
+                    store.write({"responses/seed.json": b"seed"}, "seed")
+                real_git = store.git
+                winning_tip = None
+
+                def contend(*args, **kwargs):
+                    nonlocal winning_tip
+                    if args[0] == "push" and winning_tip is None:
+                        winning_tip = winner.write({"responses/winner.json": b"winner"}, "winner")
+                        result = real_git(*args, **kwargs)
+                        self.assertNotEqual(result.returncode, 0)
+                        self.assertEqual(git(self.origin, "rev-parse", ref), winning_tip)
+                        self.assertEqual(git(self.seed, "ls-remote", "--heads", "origin",
+                                             f"refs/heads/{publication}"), "")
+                        return result
+                    return real_git(*args, **kwargs)
+
+                guard = mock.Mock()
+                with mock.patch.object(store, "git", side_effect=contend):
+                    committed = store.write({"responses/publication.json": b"receipt",
+                                             "publications/synthetic": b"marker"},
+                                            "atomic publication",
+                                            publication=(publication, head), before_push=guard)
+                self.assertIsNotNone(winning_tip)
+                self.assertEqual(guard.call_count, 2)
+                self.assertEqual(git(self.origin, "rev-parse", f"{committed}^"), winning_tip)
+                self.assertEqual(git(self.origin, "rev-parse", publication), head)
+                fresh = Store(self.seed, "origin", branch)
+                self.assertEqual(fresh.read("responses/winner.json"), b"winner")
+                self.assertEqual(fresh.read("responses/publication.json"), b"receipt")
+                self.assertEqual(fresh.read("publications/synthetic"), b"marker")
+                if not initial:
+                    self.assertEqual(fresh.read("responses/seed.json"), b"seed")
+
     def test_single_receipt_subtree_matches_full_index_tree(self):
         store = self.runner().store
         initial = {"responses/old.json": b"old", "responses/nested/keep.bin": b"\x00\xff",
@@ -6655,6 +7043,76 @@ class IndependentIssueClaimTests(unittest.TestCase):
             issue["state"] = "closed"
             self.assertEqual(ledger.status(12)["github"]["closureStatus"], "ISSUE_CLOSED")
 
+    def test_submission_ignores_volatile_metadata_but_rejects_changed_authority(self):
+        from legalfactory import issueclaims, issueclosure
+        now = datetime.datetime(2026, 12, 21, tzinfo=datetime.timezone.utc)
+        old, new = "a" * 40, "b" * 40
+        pr = {"number": 99, "state": "open", "draft": False, "merged": False,
+              "title": "Fix issue", "body": "Refs #12", "labels": [],
+              "head": {"ref": "legal-factory/fix/issue-12-1", "sha": old,
+                       "repo": {"full_name": "owner/repo", "id": 1}},
+              "base": {"ref": "main", "sha": "c" * 40,
+                       "repo": {"full_name": "owner/repo", "id": 1}}}
+        reads = [0]
+        mutation = [None]
+
+        def get(path, query=None):
+            if path == "issues/12":
+                return {"number": 12, "state": "open"}
+            if path == "pulls/99":
+                reads[0] += 1
+                value = copy.deepcopy(pr)
+                # Independent GitHub calculations can change during the
+                # commit inventory/ancestry read without changing the PR.
+                value.update(mergeable=reads[0] % 2 == 0, mergeable_state="unknown",
+                             comments=reads[0], updated_at=str(reads[0]))
+                if reads[0] % 2 == 0 and mutation[0]:
+                    mutation[0](value)
+                return value
+            if path == "pulls/99/commits":
+                return [{"commit": {"message": "Improve regression"}}]
+            if path == f"compare/{old}...{new}":
+                return {"status": "ahead", "behind_by": 0, "merge_base_commit": {"sha": old}}
+            self.fail(path)
+
+        with tempfile.TemporaryDirectory() as temp:
+            ledger = issueclaims.IssueLedger(claims.FileBackend(pathlib.Path(temp) / "claims.json"),
+                                             lambda: now, get, "owner/repo")
+            def run(op, rid, **kwargs):
+                return ledger.transition(op, 12, "agent-a", rid, rid, **kwargs)
+            run("claim", "claim")
+            initial = dict(fence=1, pull_request=99, head_sha=old, resolution="PARTIAL")
+            changes = [
+                lambda p: p.update(number=100),
+                lambda p: p.update(state="closed"),
+                lambda p: p.update(draft=True),
+                lambda p: p.update(title="Closes #12"),
+                lambda p: p.update(body="Refs #13"),
+                lambda p: p.update(labels=[{"name": "queue:blocked"}]),
+                lambda p: p["head"].update(sha=new),
+                lambda p: p["head"].update(ref="another-branch"),
+                lambda p: p["head"]["repo"].update(id=2),
+                lambda p: p["base"].update(ref="other"),
+                lambda p: p["base"].update(sha=new),
+            ]
+            for index, change in enumerate(changes):
+                mutation[0] = change
+                with self.subTest(index=index), self.assertRaises(claims.ConflictError):
+                    run("submit", f"changed-{index}", **initial)
+            mutation[0] = None
+            first = run("submit", "initial", **initial)
+            self.assertEqual(first["claim"]["headSha"], old)
+            pr["head"]["sha"] = new
+            correction = dict(initial, head_sha=new, previous_head_sha=old)
+            mutation[0] = lambda p: p.update(body="Closes #12")
+            with self.assertRaises(claims.ConflictError):
+                run("submit", "changed-correction", **correction)
+            self.assertEqual(list(issueclosure.submitted_rows(ledger.backend.read())), [first["claim"]])
+            mutation[0] = None
+            corrected = run("submit", "corrected", **correction)
+            self.assertEqual(corrected["claim"]["headSha"], new)
+            self.assertEqual(list(issueclosure.submitted_rows(ledger.backend.read())), [corrected["claim"]])
+
     def test_corrected_submission_requires_same_fenced_owner_and_forward_head(self):
         from legalfactory import issueclaims, issueclosure
         now = [datetime.datetime(2026, 12, 21, tzinfo=datetime.timezone.utc)]
@@ -7098,6 +7556,141 @@ class IssueClosureReconciliationTests(unittest.TestCase):
         self.assertEqual(self.writes, [12])
         self.assertIn("CLOSED", self.reports[-1])
 
+    def group_fixture(self):
+        sync, _, original_get = self.synchronized_fixture()
+        base, head, group, other, integrated = "d" * 40, "c" * 40, "b" * 40, "e" * 40, "f" * 40
+        manifest = {"base": base, "members": [[99, head], [100, other]]}
+        body = self.closure.GROUP_MARKER + json.dumps(manifest, sort_keys=True, separators=(",", ":"))
+        tree = "1" * 40
+
+        def signed(sha, parents, actor, message, date):
+            return {"sha": sha, "parents": [{"sha": p} for p in parents],
+                    "author": {"login": actor[0], "id": actor[1]}, "committer": {"login": "web-flow"},
+                    "commit": {"message": message, "committer": {"date": date},
+                               "tree": {"sha": tree}, "verification": {"verified": True, "reason": "valid"}}}
+
+        group_commit = signed(group, [base, head, other], self.closure.ACTIONS_BOT,
+                              "Flie merge group: #99, #100", "2026-12-21T12:00:40Z")
+        final = signed(integrated, [base, group], self.closure.QUEUE_MERGER,
+                       "Merge pull request #101", "2026-12-21T12:00:59Z")
+        group_pr = {"number": 101, "state": "closed", "merged": True, "merged_at": "2026-12-21T12:00:59Z",
+                    "merge_commit_sha": integrated, "body": body,
+                    "user": {"login": self.closure.ACTIONS_BOT[0], "id": self.closure.ACTIONS_BOT[1]},
+                    "merged_by": {"login": self.closure.QUEUE_MERGER[0], "id": self.closure.QUEUE_MERGER[1]},
+                    "head": {"sha": group, "repo": {"full_name": self.repo},
+                             "ref": self.closure.GROUP_PREFIX + hashlib.sha256(body.encode()).hexdigest()[:32]},
+                    "base": {"sha": base, "ref": "main", "repo": {"full_name": self.repo}}}
+        associated = [group_pr]
+        integration_ancestry = {"status": "ahead", "behind_by": 0, "merge_base_commit": {"sha": integrated}}
+
+        def get(path, query=None):
+            if path == f"commits/{group}":
+                return copy.deepcopy(group_commit)
+            if path == f"commits/{integrated}":
+                return copy.deepcopy(final)
+            if path == f"commits/{group}/pulls":
+                return copy.deepcopy(associated)
+            if path == "pulls/101":
+                return copy.deepcopy(group_pr)
+            if path == f"compare/{integrated}...main":
+                return copy.deepcopy(integration_ancestry)
+            return original_get(path, query)
+
+        return sync, group_commit, final, group_pr, associated, integration_ancestry, get
+
+    def test_synchronized_constituent_closes_after_group_and_sync_replay(self):
+        _, _, _, _, _, _, get = self.group_fixture()
+        replay = mock.Mock(return_value=True)
+        replay_group = mock.Mock(return_value=True)
+        self.assertEqual(self.closure.reconcile(self.data(), get, self.close, self.repo, replay=replay,
+                                               replay_group=replay_group, report=self.reports.append), 0)
+        replay.assert_called_once_with("a" * 40, "d" * 40, "c" * 40)
+        replay_group.assert_called_once_with("d" * 40, ["c" * 40, "e" * 40], "b" * 40, "f" * 40)
+        self.assertEqual(self.writes, [12])
+
+    def test_synchronized_group_refuses_unverified_integration_and_content(self):
+        for case in ("unsigned-group", "wrong-ordered-parents", "ambiguous-association", "unmerged-group",
+                     "wrong-merger", "wrong-group-branch", "wrong-manifest", "wrong-integration-parent",
+                     "wrong-integration-tree", "unreachable-integration", "unsigned-sync",
+                     "wrong-sync-tree", "wrong-group-tree"):
+            with self.subTest(case=case):
+                sync, group, final, pr, associated, ancestry, get = self.group_fixture()
+                if case == "unsigned-group":
+                    group["commit"]["verification"]["verified"] = False
+                elif case == "wrong-ordered-parents":
+                    group["parents"][1:] = reversed(group["parents"][1:])
+                elif case == "ambiguous-association":
+                    associated.append(copy.deepcopy(pr))
+                elif case == "unmerged-group":
+                    pr["merged"] = False
+                elif case == "wrong-merger":
+                    pr["merged_by"]["id"] = 1
+                elif case == "wrong-group-branch":
+                    pr["head"]["ref"] = self.closure.GROUP_PREFIX + "0" * 32
+                elif case == "wrong-manifest":
+                    pr["body"] = pr["body"].replace("[99,", "[98,")
+                elif case == "wrong-integration-parent":
+                    final["parents"][1]["sha"] = "e" * 40
+                elif case == "wrong-integration-tree":
+                    final["commit"]["tree"]["sha"] = "2" * 40
+                elif case == "unreachable-integration":
+                    ancestry["behind_by"] = 1
+                elif case == "unsigned-sync":
+                    sync["commit"]["verification"]["verified"] = False
+                replay = mock.Mock(return_value=case != "wrong-sync-tree")
+                replay_group = mock.Mock(return_value=case != "wrong-group-tree")
+                self.assertEqual(self.closure.reconcile(self.data(), get, self.close, self.repo,
+                                                        replay=replay, replay_group=replay_group,
+                                                        report=self.reports.append), 0)
+                self.assertIn("MERGED_PR_BINDING_CHANGED", self.reports[-1])
+                self.assertEqual(self.writes, [])
+                if case != "wrong-group-tree":
+                    replay_group.assert_not_called()
+
+    def test_exact_group_replay_with_disjoint_stale_and_synchronized_heads(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = pathlib.Path(directory)
+            git(root, "init", "--initial-branch=main")
+            git(root, "config", "uploadpack.allowFilter", "true")
+            git(root, "config", "uploadpack.allowAnySHA1InWant", "true")
+            for name in ("left.txt", "right.txt", "main.txt"):
+                (root / name).write_text("original\n")
+            git(root, "add", ".")
+            git(root, "commit", "-m", "original")
+            original = git(root, "rev-parse", "HEAD")
+            git(root, "checkout", "-b", "right")
+            (root / "right.txt").write_text("right\n")
+            git(root, "commit", "-am", "right change")
+            right = git(root, "rev-parse", "HEAD")
+            git(root, "checkout", "main")
+            (root / "main.txt").write_text("main advanced\n")
+            git(root, "commit", "-am", "main advanced")
+            base = git(root, "rev-parse", "HEAD")
+            git(root, "checkout", "-b", "left", original)
+            (root / "left.txt").write_text("left\n")
+            git(root, "commit", "-am", "left change")
+            registered = git(root, "rev-parse", "HEAD")
+            git(root, "merge", "--no-ff", base, "-m", "sync")
+            left = git(root, "rev-parse", "HEAD")
+            git(root, "checkout", "main")
+            git(root, "checkout", "-b", "group")
+            git(root, "merge", "--no-ff", left, right, "-m", "group")
+            group = git(root, "rev-parse", "HEAD")
+            git(root, "checkout", "main")
+            git(root, "merge", "--no-ff", group, "-m", "integration")
+            integration = git(root, "rev-parse", "HEAD")
+            wrong = git(root, "commit-tree", git(root, "rev-parse", left + "^{tree}"),
+                        "-p", base, "-p", left, "-p", right, "-m", "dropped change")
+            store = self.closure.new_sync_store(root.as_uri(), "")
+            try:
+                self.assertTrue(self.closure.replay_clean_sync(store, registered, base, left))
+                self.assertTrue(self.closure.replay_exact_group(store, base, [left, right], group, integration))
+                self.assertFalse(self.closure.replay_exact_group(store, base, [left, right], wrong, wrong))
+                self.assertFalse(self.closure.replay_exact_group(store, base, [left, left], group, integration))
+                self.assertFalse(self.closure.replay_exact_group(store, base, [left, right], group, wrong))
+            finally:
+                store.close()
+
     def test_synchronized_head_refuses_untrusted_shape_and_wrong_tree(self):
         for case in ("unsigned", "non-bot", "wrong-message", "one-parent",
                      "wrong-final-parent", "before-registration", "wrong-tree"):
@@ -7194,6 +7787,52 @@ class IssueClosureReconciliationTests(unittest.TestCase):
                     self.assertNotIn("private diagnostic", str(failure.exception))
             finally:
                 store.close()
+
+            # Exercise the actual production adapter as well as the local
+            # promisor path. Redirect Git fetches to this isolated repository
+            # before replay, and serve immutable synthetic blobs via a fake API.
+            base = git(root, "merge-base", left, right)
+            expected_blobs = attributes | {
+                git(root, "rev-parse", revision + ":nested/example.txt")
+                for revision in (base, left, right)
+            }
+
+            def pinned_blob(endpoint):
+                prefix = "git/blobs/"
+                self.assertTrue(endpoint.startswith(prefix))
+                sha = endpoint[len(prefix):]
+                self.assertIn(sha, expected_blobs)
+                content = subprocess.check_output(["git", "-C", str(root), "cat-file", "blob", sha])
+                return {"sha": sha, "encoding": "base64", "size": len(content),
+                        "content": base64.b64encode(content).decode("ascii")}
+
+            with mock.patch.object(self.closure.issueclaims, "github_get", side_effect=pinned_blob) as api:
+                store = self.closure.new_sync_store("https://github.com/wvsever/Flie.git", "")
+                try:
+                    store.run("config", "remote.origin.url", root.as_uri())
+                    with mock.patch.object(store, "run", wraps=store.run) as run:
+                        self.assertTrue(self.closure.replay_clean_sync(store, left, right, merged))
+                        self.assertFalse(any(call.args[0] == "fetch" and "--stdin" in call.args
+                                             for call in run.call_args_list))
+                    self.assertEqual({call.args[0] for call in api.call_args_list},
+                                     {"git/blobs/" + sha for sha in expected_blobs})
+                    self.assertEqual(api.call_count, len(expected_blobs))
+                    self.assertFalse(self.closure.replay_clean_sync(store, left, right, tampered))
+                    self.assertEqual(api.call_count, len(expected_blobs))
+                finally:
+                    store.close()
+
+            with mock.patch.object(self.closure.issueclaims, "github_get",
+                                   return_value={"sha": "0" * 40, "encoding": "base64",
+                                                 "size": 0, "content": ""}):
+                store = self.closure.new_sync_store("https://github.com/wvsever/Flie.git", "")
+                try:
+                    store.run("config", "remote.origin.url", root.as_uri())
+                    with self.assertRaises(self.closure.SyncReplayUnavailable) as failure:
+                        self.closure.replay_clean_sync(store, left, right, merged)
+                    self.assertEqual(failure.exception.phase, "BLOBS:API_IDENTITY")
+                finally:
+                    store.close()
 
     def test_reopened_issue_and_incomplete_event_history_never_close(self):
         self.events = [{"event": "reopened", "created_at": "2026-12-21T12:02:00Z"}]
