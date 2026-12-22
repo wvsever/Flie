@@ -730,6 +730,22 @@ jobs:
       - name: Test legal source extraction
         run: python3 scripts/test-legal-index.py
 
+      - name: Inventory HTML encoding migration candidates
+        if: needs.scope.outputs.mode == 'full' || needs.scope.outputs.mode == 'legal-tooling'
+        run: |
+          python3 scripts/legal-index.py --audit-html-encodings > "$RUNNER_TEMP/html-encoding-inventory.json"
+          python3 -c 'import json,sys; r=json.load(open(sys.argv[1])); print(json.dumps({"sources":r["sources"],"counts":r["counts"],"rows":[x for x in r["rows"] if x["status"]!="UNCHANGED_DECODING"]},sort_keys=True))' "$RUNNER_TEMP/html-encoding-inventory.json"
+
+      - name: Preserve HTML encoding inventory
+        if: success() && (needs.scope.outputs.mode == 'full' || needs.scope.outputs.mode == 'legal-tooling')
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: html-encoding-inventory
+          path: ${{ runner.temp }}/html-encoding-inventory.json
+          if-no-files-found: error
+          retention-days: 7
+
+
       - name: Test structured legal document export
         run: python3 scripts/test-legal-json.py
 
