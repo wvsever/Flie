@@ -1,0 +1,809 @@
+# Blind review bundle
+
+Other reviewers' conclusions (`review`, `secondOpinions`) are removed. Do not open `docs/legal-knowledge/review/results/` or `docs/legal-knowledge/research-results/` for these IDs before your own assessment is written. Digest-bearing claims and limitations remain intact and may contain prior reviewer commentary; never attest blindness after seeing such conclusions.
+
+## Checks run by the orchestrator
+
+The orchestrator ran these corpus checks at the base commit. Copy the entries unchanged into the result's `checks` array and do not run the two checks yourself.
+
+```json
+[
+ {
+  "command": "python3 scripts/legal-review.py check --blind",
+  "result": "PASS",
+  "kind": "EVIDENCE",
+  "seconds": 12.1,
+  "detail": "run by the remote factory executor at 2c6581dc20e698db1972d0fe885fa608cd98a5fc"
+ },
+ {
+  "command": "python3 scripts/legal-factory.py graph",
+  "result": "PASS",
+  "kind": "GRAPH",
+  "seconds": 5.2,
+  "detail": "run by the remote factory executor at 2c6581dc20e698db1972d0fe885fa608cd98a5fc"
+ }
+]
+```
+
+## lk-0ef33276-41d0-40ab-91b7-fd31debe5504
+
+- inputSha256: `a19aec49ea2b8c36c92d66ecb504286e656fbce07e1b42b0ab4af0ed27f4ba31`
+- dependencyDigests: `{}`
+- passages: flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01/p-1e784e4c92e42ce37f2befa9 (context), flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01/p-8e4e9c2364a21f1ef45e9a50 (cited), flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01/p-851fce94a7bf3246faa99108 (context), flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01/p-c90ed5593e03d4c2b486bac3 (context), flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01/p-045547985e3d7e305a6b281d (cited), flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01/p-7639db3215d3d9d6563feb16 (context)
+
+```json
+{"schemaVersion":"1.1.0","id":"lk-0ef33276-41d0-40ab-91b7-fd31debe5504","kind":"amendment","title":"Environmental enforcement decree of 23 May 2025 (Omgevingshandhavingsbesluit, annex 3, art. 1, 1°, as amended by art. 41 of the decree of 1 October 2026, from 11 December 2026): 'titel IX' of the decree of 5 April 1995 on general provisions of environmental policy (DABM) is inserted next to title III, so that the new air-quality title of the DABM is added to the regulation that provision lists","jurisdiction":"BE-VLG","regulatoryIds":["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],"evidence":[{"id":"e1","sourceId":"flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01","passageId":"p-8e4e9c2364a21f1ef45e9a50","versionStart":"2026-12-11","quote":"ART 41. (vanaf 2026-12-11)"},{"id":"e2","sourceId":"flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01","passageId":"p-8e4e9c2364a21f1ef45e9a50","versionStart":"2026-12-11","quote":"In artikel 1, 1° van Bijlage 3 bij het besluit van de Vlaamse Regering van 23 mei 2025 over de omgevingshandhaving wordt tussen de zinsnede “titel III” en de zinsnede “van het decreet van 5 april 1995 houdende algemene bepalingen inzake milieubeleid” de zinsnede “titel IX” ingevoegd."},{"id":"e3","sourceId":"flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01","passageId":"p-045547985e3d7e305a6b281d","versionStart":"2026-12-11","quote":"Dit besluit treedt in werking op 11 december 2026."}],"actor":{"text":"The Flemish Government, amending annex 3 to its decree of 23 May 2025 on environmental enforcement.","evidenceIds":["e2"]},"action":{"text":"Inserts 'titel IX' between 'titel III' and 'van het decreet van 5 april 1995 houdende algemene bepalingen inzake milieubeleid' in art. 1, 1° of annex 3.","evidenceIds":["e2"]},"timing":[{"text":"The insertion applies from 11 December 2026 (arts. 41 and 42).","evidenceIds":["e1","e3"]}],"limitations":["The Omgevingshandhavingsbesluit of 23 May 2025 is not archived in the repository: what annex 3 regulates (for example which regulations, supervisors or sanctions it covers) and the full wording of its art. 1, 1° were not read, so the practical effect on a construction or field-service company (for example which breaches of air-quality rules can be enforced or fined, and by whom) is not established. The report to the Government (explanatory text, passage p-c3af29cf6dc2c24a108e7783, not law) says annex 3 entered into force on 1 April 2026.","Title IX of the DABM (inserted, according to the legal-basis section, by a decree of 13 May 2026) was not archived or read.","Source: Flemish Government decree of 1 October 2026 (Belgian Official Gazette 1 December 2026, numac 2026008291) as archived from Codex Vlaanderen open data (SHA-256 2e85b545…6594c), plain text without version IDs. On the archive date (9 December 2026) Codex lists the operative articles under 'TOEKOMSTIGE ARTIKELVERSIES' with '(vanaf 2026-12-11)'; the authentic Gazette text and any correction or later amendment were not verified.","Research proposition rejected by Fable, not legal advice and not an executable rule; it does not establish that a company, site, installation or person is covered, nor that anyone complies. Empty arrays do not establish the absence of conditions or exceptions.","The Omgevingshandhavingsbesluit is now archived (flemish-environmental-enforcement-government-decree-2025-05-23; proposition lk-a2bb7b4e): annex 3, art. 1 lists the rules for which municipal restoration authorities (municipal and intermunicipal staff, the mayor) are competent for class 2 and 3 installations, non-classified installations and offences in the open field; the Codex version from 11 December 2026 reads '1° titel III titel IX van het decreet van 5 april 1995', so title IX is added to that list.","Update, 9 December 2026: the DABM, including title IX, is now archived (`flemish-dabm-decree-1995`); the limitation above saying title IX was not archived or read is out of date. See lk-e9081024-305b-422d-8f49-63dfcd29dfc4 and the report flemish-dabm-decree-1995.md."]}
+```
+
+## lk-2093728b-4fda-4890-ab1b-9cd21e9f635c
+
+- inputSha256: `78a2aeef1d953cc5f7cc6981d5a103c31619a794e16b835e4d0c13f0667acca8`
+- dependencyDigests: `{}`
+- passages: flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01/p-0c383e4e4dfe263fd1f0aae3 (context), flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01/p-3188d8af2700ae4c754c7990 (cited), flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01/p-be648d51382738f745eb011e (cited), flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01/p-05137fec9946590a6bb4d997 (cited), flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01/p-2a3e94a84b605a7d2f53a362 (context), flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01/p-d0e2b0b9b57aa6e33b475125 (context), flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01/p-39540b031a1c8e32448c9ada (cited), flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01/p-b5b63e003a4acc957615ee34 (context), flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01/p-cbe3e41d64ed0c33404d98da (context), flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01/p-ab77e3acc6ab7d98fb1a54c2 (cited), flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01/p-856a70c54385dbc6e5cdc06f (context), flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01/p-c90ed5593e03d4c2b486bac3 (context), flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01/p-045547985e3d7e305a6b281d (cited), flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01/p-7639db3215d3d9d6563feb16 (context)
+
+```json
+{"schemaVersion":"1.1.0","id":"lk-2093728b-4fda-4890-ab1b-9cd21e9f635c","kind":"amendment","title":"Short-term action plans for air-quality alert thresholds (VLAREM II art. 2.5.2.4.2 and annex 2.5.3.9, as replaced by art. 22 and annex 9 of the decree of 1 October 2026, from 11 December 2026): where alert thresholds (now including PM2.5 50 µg/m3 and PM10 90 µg/m3 as daily averages) risk being exceeded in a zone, short-term action plans are adopted with emergency measures; they may control and, where necessary, temporarily suspend contributing activities, measures concerning construction works are to be considered, and the annex lists suspension of construction works among the emergency measures to consider","jurisdiction":"BE-VLG","regulatoryIds":["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],"evidence":[{"id":"e1","sourceId":"flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01","passageId":"p-3188d8af2700ae4c754c7990","versionStart":"2026-12-11","quote":"Artikel 2.5.2.4.2 van hetzelfde besluit, ingevoegd bij het besluit van de Vlaamse Regering van 14 januari 2011, wordt vervangen door wat volgt:"},{"id":"e2","sourceId":"flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01","passageId":"p-be648d51382738f745eb011e","versionStart":"2026-12-11","quote":"§1. Als in een bepaalde zone het risico bestaat dat de niveaus van verontreinigende stoffen een of meer van de alarmdrempels, vermeld in afdeling 4 van bijlage 2.5.3.1, die bij dit besluit is gevoegd, zullen overschrijden, worden er kortetermijnactieplannen vastgesteld, die op korte termijn de noodmaatregelen aanwijzen die genomen moeten worden om het risico van overschrijding of de duur van een dergelijke overschrijding te beperken."},{"id":"e3","sourceId":"flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01","passageId":"p-05137fec9946590a6bb4d997","versionStart":"2026-12-11","quote":"kan er, naargelang van het geval, worden voorzien in effectieve maatregelen om activiteiten die bijdragen tot het risico op overschrijding van de respectieve grenswaarden, streefwaarden of alarmdrempels, te beheersen, en, als dat nodig is, tijdelijk te schorsen."},{"id":"e4","sourceId":"flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01","passageId":"p-05137fec9946590a6bb4d997","versionStart":"2026-12-11","quote":"wordt de opname van maatregelen in die kortetermijnactieplannen ten aanzien van activiteiten als vervoer, bouwwerkzaamheden, industriële installaties, landbouw en het gebruik van producten en de verwarming van woningen, overwogen als dat geschikt is."},{"id":"e5","sourceId":"flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01","passageId":"p-39540b031a1c8e32448c9ada","versionStart":"2026-12-11","quote":"De volgende maatregelen worden op korte termijn overwogen om de bronnen aan te pakken die bijdragen tot het risico dat de alarmdrempel wordt overschreden, afhankelijk van de plaatselijke omstandigheden en van de betrokken verontreinigende stof:"},{"id":"e6","sourceId":"flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01","passageId":"p-39540b031a1c8e32448c9ada","versionStart":"2026-12-11","quote":"3° een schorsing van de uitvoering van bouwwerkzaamheden;"},{"id":"e7","sourceId":"flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01","passageId":"p-ab77e3acc6ab7d98fb1a54c2","versionStart":"2026-12-11","quote":"als dagelijks gemiddelde gedurende drie opeenvolgende dagen of minder voor PM10 en PM2,5, op plaatsen die representatief zijn voor de luchtkwaliteit in een gebied van minimaal 100 km² of in een volledige zone als die een kleinere oppervlakte beslaat."},{"id":"e8","sourceId":"flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01","passageId":"p-ab77e3acc6ab7d98fb1a54c2","versionStart":"2026-12-11","quote":"PM2,5 | 1 dag | 50 μg/m3\nPM10 | 1 dag | 90 μg/m3"},{"id":"e9","sourceId":"flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01","passageId":"p-be648d51382738f745eb011e","versionStart":"2026-12-11","quote":"Als de mogelijkheden om het risico van een dergelijke overschrijding voor zwevende deeltjes (PM10 en PM2,5) te verminderen, zeer beperkt zijn door plaatselijke geografische en meteorologische omstandigheden en de specifieke kenmerken van huishoudelijke verwarmingssystemen, kan er een kortetermijnactieplan vastgesteld worden"},{"id":"e10","sourceId":"flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01","passageId":"p-3188d8af2700ae4c754c7990","versionStart":"2026-12-11","quote":"Art. 2.5.2.4.2."},{"id":"e11","sourceId":"flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01","passageId":"p-045547985e3d7e305a6b281d","versionStart":"2026-12-11","quote":"Dit besluit treedt in werking op 11 december 2026."}],"actor":{"text":"The Flemish authorities that adopt short-term action plans; a construction company is affected only as operator of an activity that such a plan may control or suspend.","evidenceIds":["e1","e2"]},"action":{"text":"Short-term action plans are adopted when a zone risks exceeding an alert threshold; they may provide measures to control and, where necessary, temporarily suspend contributing activities; measures concerning activities such as transport and construction works are considered where appropriate, and the emergency measures to consider include suspending the execution of construction works.","evidenceIds":["e2","e3","e4","e5","e6"]},"conditions":[{"text":"Triggered by a risk that the alert thresholds of annex 2.5.3.1, section 4 will be exceeded in a zone; for PM10 and PM2.5 measured as a daily average over three consecutive days or less at places representative of at least 100 km2 or a whole smaller zone.","evidenceIds":["e2","e7"]}],"exceptions":[{"text":"Where the possibilities to reduce a PM10 or PM2.5 exceedance risk are very limited by local geography, meteorology and household heating systems, a plan limited to protecting the public and sensitive groups and to information on recommended behaviour may be adopted instead.","evidenceIds":["e9"]}],"timing":[{"text":"Article 2.5.2.4.2 is replaced from 11 December 2026 (arts. 22 and 42).","evidenceIds":["e1","e10","e11"]}],"quantities":[{"text":"Alert thresholds for particulate matter: PM2.5 50 µg/m3 and PM10 90 µg/m3, averaging period one day.","evidenceIds":["e7","e8"]}],"limitations":["Under the new art. 2.5.2.1.3 (passage p-110626bfcf463d37c64188e0, read, not cited) the VMM proposes and the Flemish Government adopts short-term action plans. The provision binds the authorities, not companies: it does not itself suspend any works. Whether a short-term action plan has been adopted, which zone it covers, and whether and how a suspension of construction works would be ordered and enforced (by whom, with what notice) were not researched; no such plan is archived.","The previous text (VLAREM II art. 2.5.2.4.2 § 2, archived `flemish-vlarem-ii-1995`, version 24 February 2011 to 10 December 2026) already allowed action plans to cover construction works; the new text adds that such measures are to be considered and lists suspension of construction works in annex 2.5.3.9. Alert thresholds for PM10 and PM2.5 are new according to the report to the Government (explanatory text, passage p-8c54767d4a5e6cfeefeeaa06, not law).","The extracted annex table is flattened; the information thresholds (afdeling 4, B) list the same PM values (passage p-856a70c54385dbc6e5cdc06f) and were not separately proposed. Read the official annex before using a value.","Source: Flemish Government decree of 1 October 2026 (Belgian Official Gazette 1 December 2026, numac 2026008291) as archived from Codex Vlaanderen open data (SHA-256 2e85b545…6594c), plain text without version IDs. On the archive date (9 December 2026) Codex lists the operative articles under 'TOEKOMSTIGE ARTIKELVERSIES' with '(vanaf 2026-12-11)'; the authentic Gazette text and any correction or later amendment were not verified.","Research proposition reviewed by Fable against the saved texts, not validated, not legal advice and not an executable rule; it does not establish that a company, site, installation or person is covered, nor that anyone complies. Empty arrays do not establish the absence of conditions or exceptions."]}
+```
+
+## lk-40607c35-6cd6-4774-9450-860dff434c8e
+
+- inputSha256: `de231ec776f3e74df4a283fd1711929a830ab9ec675a8d39a8f7b6d5d50337b0`
+- dependencyDigests: `{}`
+- passages: flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01/p-567b2133b12a2204ce04e989 (context), flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01/p-b6421ecf9b4749c9fd9549ba (cited), flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01/p-320cfcfa2d92a60e752a3688 (context), flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01/p-1e784e4c92e42ce37f2befa9 (context), flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01/p-8e4e9c2364a21f1ef45e9a50 (cited), flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01/p-851fce94a7bf3246faa99108 (cited), flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01/p-34ff4f1999c948f908f13343 (cited), flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01/p-cbe3e41d64ed0c33404d98da (context), flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01/p-c90ed5593e03d4c2b486bac3 (context), flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01/p-045547985e3d7e305a6b281d (cited), flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01/p-7639db3215d3d9d6563feb16 (context)
+
+```json
+{"schemaVersion":"1.1.0","id":"lk-40607c35-6cd6-4774-9450-860dff434c8e","kind":"threshold","title":"Ambient air limit values for particulate matter (VLAREM II annex 2.5.3.1, as replaced by art. 28 and annex 1 of the decree of 1 October 2026, from 11 December 2026): to be attained by 11 December 2026, PM10 50 µg/m3 daily (at most 35 exceedances a calendar year) and 40 µg/m3 annual, PM2.5 25 µg/m3 annual; to be attained by 1 January 2030, PM10 45 µg/m3 daily (at most 18 exceedances) and 20 µg/m3 annual, PM2.5 25 µg/m3 daily (at most 18 exceedances) and 10 µg/m3 annual; these are ambient standards for zones, not emission or site limits","jurisdiction":"BE-VLG","regulatoryIds":["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],"evidence":[{"id":"e1","sourceId":"flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01","passageId":"p-b6421ecf9b4749c9fd9549ba","versionStart":"2026-12-11","quote":"Bijlage 2.5.3.1 van het besluit van de Vlaamse regering van 1 juni 1995 houdende algemene en sectorale bepalingen inzake milieuhygiëne, ingevoegd bij het besluit van de Vlaamse Regering van 14 januari 2011 en gewijzigd bij het besluit van de Vlaamse Regering van 16 december 2016, wordt vervangen door de bijlage die als bijlage 1 bij dit besluit is gevoegd."},{"id":"e2","sourceId":"flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01","passageId":"p-8e4e9c2364a21f1ef45e9a50","versionStart":"2026-12-11","quote":"Tabel 1. Grenswaarden voor de bescherming van de gezondheid van de mens die uiterlijk op 1 januari 2030 moeten zijn bereikt"},{"id":"e3","sourceId":"flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01","passageId":"p-8e4e9c2364a21f1ef45e9a50","versionStart":"2026-12-11","quote":"PM2,5\n1 dag | mag niet vaker dan 18 keer per kalenderjaar worden 25 μg/m3 overschreden\nkalenderjaar | 10 µg/m³\nPM10\n1 dag | mag niet vaker dan 18 keer per kalenderjaar worden 45 μg/m3 overschreden\nkalenderjaar | 20 μg/m3"},{"id":"e4","sourceId":"flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01","passageId":"p-851fce94a7bf3246faa99108","versionStart":"2026-12-11","quote":"Tabel 2. Grenswaarden voor de bescherming van de gezondheid van de mens die uiterlijk op 11 december 2026 moeten zijn bereikt"},{"id":"e5","sourceId":"flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01","passageId":"p-34ff4f1999c948f908f13343","versionStart":"2026-12-11","quote":"PM2,5\nkalenderjaar | 25 µg/m³\nPM10\n1 dag | 50 μg/m3 | mag niet vaker dan 35 keer per kalenderjaar worden overschreden\nkalenderjaar | 40 μg/m3"},{"id":"e6","sourceId":"flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01","passageId":"p-b6421ecf9b4749c9fd9549ba","versionStart":"2026-12-11","quote":"ART 28. (vanaf 2026-12-11)"},{"id":"e7","sourceId":"flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01","passageId":"p-045547985e3d7e305a6b281d","versionStart":"2026-12-11","quote":"Dit besluit treedt in werking op 11 december 2026."}],"actor":{"text":"Environmental quality standard for ambient air in the Flemish Region; addressed to the environment and the authorities that assess and manage air quality, not directly to a company.","evidenceIds":["e1"]},"action":{"text":"Sets limit values for the protection of human health for PM10 and PM2.5, in two tables with attainment dates of 11 December 2026 and 1 January 2030.","evidenceIds":["e1","e2","e4"]},"timing":[{"text":"Annex 2.5.3.1 is replaced from 11 December 2026 (arts. 28 and 42).","evidenceIds":["e6","e7"]},{"text":"Table 2 values are to be attained by 11 December 2026; table 1 values by 1 January 2030.","evidenceIds":["e2","e4"]}],"quantities":[{"text":"By 1 January 2030: PM2.5 25 µg/m3 as a daily value not to be exceeded more than 18 times a calendar year and 10 µg/m3 as calendar-year value; PM10 45 µg/m3 daily (at most 18 exceedances) and 20 µg/m3 calendar-year.","evidenceIds":["e2","e3"]},{"text":"By 11 December 2026: PM2.5 25 µg/m3 calendar-year; PM10 50 µg/m3 daily (at most 35 exceedances a calendar year) and 40 µg/m3 calendar-year.","evidenceIds":["e4","e5"]}],"limitations":["These are ambient-air limit values assessed by the Flemish Environment Agency (VMM) at sampling points representative of zones; they are not emission limits for a construction site, yard or crusher and not workplace exposure limits (see the definition of air in lk-ac5fdc0b-8ca4-4187-83f3-e5e1487a326e). Flie must not compare a site's own dust measurement with them or claim compliance.","The extracted table is flattened (the 2030 daily rows read 'mag niet vaker dan 18 keer per kalenderjaar worden 25 μg/m3 overschreden'); the reading above follows the obvious order of the table. Read the official annex before using any value. Other pollutants in the tables (NO2, SO2, benzene, CO, lead, arsenic, cadmium, nickel, benzo(a)pyrene) and the ozone, critical-level and average-exposure sections were read but not proposed.","The dust-deposition standards of annex 2.5.2 (lk-95df0a2e-0e40-435f-a276-1c1d9bb3726c) and the asbestos standard of annex 2.5.1 (lk-b6d9ee0b-f63f-439e-898a-57c7c49076de) are not replaced by this decree.","Source: Flemish Government decree of 1 October 2026 (Belgian Official Gazette 1 December 2026, numac 2026008291) as archived from Codex Vlaanderen open data (SHA-256 2e85b545…6594c), plain text without version IDs. On the archive date (9 December 2026) Codex lists the operative articles under 'TOEKOMSTIGE ARTIKELVERSIES' with '(vanaf 2026-12-11)'; the authentic Gazette text and any correction or later amendment were not verified.","Research proposition rejected by Fable, not legal advice and not an executable rule; it does not establish that a company, site, installation or person is covered, nor that anyone complies. Empty arrays do not establish the absence of conditions or exceptions."]}
+```
+
+## lk-ac5fdc0b-8ca4-4187-83f3-e5e1487a326e
+
+- inputSha256: `bbca5dcb00d2f3d2dc7b95db8df696a3f6712214993f72150b094adf9b5e173d`
+- dependencyDigests: `{}`
+- passages: flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01/p-7639db3215d3d9d6563feb16 (context), flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01/p-d94155f88de956bb924113cc (cited), flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01/p-7ee85cd1a6cdf5056db532c5 (cited), flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01/p-abe61b33f1ef1f0216e24513 (context), flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01/p-c90ed5593e03d4c2b486bac3 (context), flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01/p-045547985e3d7e305a6b281d (cited)
+
+```json
+{"schemaVersion":"1.1.0","id":"lk-ac5fdc0b-8ca4-4187-83f3-e5e1487a326e","kind":"definition","title":"Definition of air for the air-quality standards and policy tasks of VLAREM II part 2 (art. 1.1.2, definition 21°, as replaced by art. 1 of the decree of 1 October 2026, from 11 December 2026): 'lucht' is outdoor air in the troposphere, excluding places defined in 'artikel III.1-1.2, eerste lid' of the Codex on well-being at work where health and safety provisions at the workplace apply and to which members of the public normally have no access","jurisdiction":"BE-VLG","regulatoryIds":["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],"evidence":[{"id":"e1","sourceId":"flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01","passageId":"p-d94155f88de956bb924113cc","versionStart":"2026-12-11","quote":"worden de definities “LUCHTVERONTREINIGING: MILIEUKWALITEITSNORMEN EN BELEIDSTAKEN (DEEL 2)” vervangen door wat volgt:"},{"id":"e2","sourceId":"flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01","passageId":"p-7ee85cd1a6cdf5056db532c5","versionStart":"2026-12-11","quote":"21° lucht: de buitenlucht in de troposfeer, met uitsluiting van plaatsen als gedefinieerd in artikel III.1-1.2, eerste lid van de Codex over het welzijn op het werk van 28 april 2017, waarop bepalingen over gezondheid en veiligheid op de arbeidsplaats van toepassing zijn en waartoe leden van het publiek gewoonlijk geen toegang hebben;"},{"id":"e3","sourceId":"flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01","passageId":"p-d94155f88de956bb924113cc","versionStart":"2026-12-11","quote":"ART 1. (vanaf 2026-12-11)"},{"id":"e4","sourceId":"flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01","passageId":"p-045547985e3d7e305a6b281d","versionStart":"2026-12-11","quote":"Dit besluit treedt in werking op 11 december 2026."}],"actor":{"text":"Definition in VLAREM II art. 1.1.2 for part 2 (environmental quality standards and policy tasks for air); it addresses no one directly and governs where the air-quality standards are assessed.","evidenceIds":["e1","e2"]},"action":{"text":"Defines 'lucht' (air) as outdoor air in the troposphere.","evidenceIds":["e2"]},"exceptions":[{"text":"Excluded are places defined in 'artikel III.1-1.2, eerste lid' of the Codex on well-being at work of 28 April 2017 where workplace health and safety provisions apply and to which members of the public normally have no access.","evidenceIds":["e2"]}],"timing":[{"text":"The new definitions block replaces the previous one from 11 December 2026 (arts. 1 and 42).","evidenceIds":["e3","e4"]}],"limitations":["The cited provision 'artikel III.1-1.2, eerste lid' does not appear in the archived Codex on well-being at work (`wellbeing-at-work-code-2017`); the workplace definition is in art. III.1-1, first paragraph, whose second paragraph excludes, among others, temporary or mobile construction sites from title III.1. Whether the exclusion in definition 21° covers a construction site, a yard or a depot therefore cannot be settled from the text; a human must check the reference and the authentic Gazette text.","The previous definition (VLAREM II art. 1.1.2, archived `flemish-vlarem-ii-1995`, definition 22°) already excluded workplaces in buildings of the undertaking or establishment and other places on its premises to which workers have access and the public normally has none; the change is mainly a new formulation by reference to the Codex.","The exclusion means the ambient-air standards of annex 2.5.3.1 are not assessed at such workplaces; it says nothing about occupational exposure limits for dust, asbestos or exhaust fumes, which follow the Codex on well-being at work. Flie must not present ambient-air values as workplace or worker-exposure limits.","Source: Flemish Government decree of 1 October 2026 (Belgian Official Gazette 1 December 2026, numac 2026008291) as archived from Codex Vlaanderen open data (SHA-256 2e85b545…6594c), plain text without version IDs. On the archive date (9 December 2026) Codex lists the operative articles under 'TOEKOMSTIGE ARTIKELVERSIES' with '(vanaf 2026-12-11)'; the authentic Gazette text and any correction or later amendment were not verified.","Research proposition rejected by Fable, not legal advice and not an executable rule; it does not establish that a company, site, installation or person is covered, nor that anyone complies. Empty arrays do not establish the absence of conditions or exceptions."]}
+```
+
+## lk-ec132c39-59c2-410e-bc3a-f689f38f26f4
+
+- inputSha256: `bbc8ca8e0c588148fd333cb838d7cc2e56fb8628ecc61517cef381eff2c4f7df`
+- dependencyDigests: `{}`
+- passages: flemish-vlarem-ii-1995/p-a14a06e2f2dd6edf31598620 (context), flemish-vlarem-ii-1995/p-0777bafc431cc718d757a47e (cited), flemish-vlarem-ii-1995/p-1f0b655cddf63b78c517007b (cited), flemish-vlarem-ii-1995/p-67783ff8494ce5fe1851413a (context)
+
+```json
+{"schemaVersion":"1.1.0","id":"lk-ec132c39-59c2-410e-bc3a-f689f38f26f4","kind":"obligation","title":"Register of stored dangerous products in class 1 installations (VLAREM II art. 5.17.1.2, wording from 26 November 2022): the operator of a class 1 installation keeps a register or alternative information carrier stating, per hazard pictogram, at least the nature or hazard category and the quantities of dangerous products stored, so that the quantities present can be determined at any moment, and keeps it on site available to the inspector for at least one month","jurisdiction":"BE-VLG","regulatoryIds":["REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8","REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],"evidence":[{"id":"e1","sourceId":"flemish-vlarem-ii-1995","passageId":"p-0777bafc431cc718d757a47e","versionStart":"2022-11-26","quote":"De exploitant van een inrichting die in klasse 1 is ingedeeld, houdt een register of een alternatieve informatiedrager bij waarin, per gevarenpictogram, ten minste de aard of gevarencategorie en hoeveelheden van de opgeslagen gevaarlijke producten worden vermeld.\nDeze gegevens worden zo opgeslagen dat het mogelijk is om op elk ogenblik de hoeveelheden gevaarlijke producten, die in het bedrijf aanwezig zijn, te bepalen."},{"id":"e2","sourceId":"flemish-vlarem-ii-1995","passageId":"p-1f0b655cddf63b78c517007b","versionStart":"2022-11-26","quote":"Het register, vermeld in paragraaf 1, of de alternatieve informatiedrager wordt ter plaatse ter beschikking gehouden van de toezichthouder en dit gedurende een periode van ten minste 1 maand."}],"actor":{"text":"The operator of an installation classified in class 1 under chapter 5.17 (storage of dangerous products).","evidenceIds":["e1"]},"action":{"text":"Keep a register or alternative information carrier listing per hazard pictogram at least the nature or hazard category and quantities of stored dangerous products, and keep it on site available to the inspector.","evidenceIds":["e1","e2"]},"conditions":[{"text":"The installation is classified in class 1.","evidenceIds":["e1"]},{"text":"The data must allow the quantities present in the company to be determined at any moment.","evidenceIds":["e1"]}],"timing":[{"text":"Kept available on site for a period of at least one month.","evidenceIds":["e2"]}],"limitations":["Paragraph 1 is a context passage outside the assigned batch (p-0777bafc431cc718d757a47e). The 'at least 1 month' period in § 2 is ambiguous (retention of entries or availability period) and must be read in the official text.","A construction company's fuel or product store is usually class 2 or 3 or not classified; the classification was not checked.","Archived Codex Vlaanderen consolidation of VLAREM II (SHA-256 1acee144…), plain text without version IDs; the article heading gives the start date of the archived wording. Whether this wording is still in force on the date of use, and later amendments, were not verified against the Belgian Official Gazette.","Research proposition reviewed by Fable against the saved texts, not validated, not legal advice and not an executable rule; empty arrays do not establish the absence of conditions or exceptions, and applicability to a given company, site or installation (classification in the VLAREM I list, permit conditions) was not checked."]}
+```
+
+## lk-ed48f3df-2489-4fbc-9cb6-2043bab37615
+
+- inputSha256: `0dc2913ddbbcb38efdd7a8c06f2e47511ab037af21f4a05afd9ba13ca14f1b52`
+- dependencyDigests: `{}`
+- passages: flemish-vlarem-ii-1995/p-3345515c47d45ce2666b30a7 (context), flemish-vlarem-ii-1995/p-4a670db8708e3fb17d08efb8 (cited), flemish-vlarem-ii-1995/p-2a81824dcea2fa57d8d5fe02 (context)
+
+```json
+{"schemaVersion":"1.1.0","id":"lk-ed48f3df-2489-4fbc-9cb6-2043bab37615","kind":"obligation","title":"VLAREM II art. 4.4.7.2.1: dusty substances are classed SC1 (dust-sensitive, cannot be wetted), SC2 (dust-sensitive, can be wetted) or SC3 (hardly dust-sensitive) in annex 4.4.7.1; from 1 January 2014 the operator itself determines and records the category, with its reasons, for a substance not listed or one whose properties on site differ, before the goods are received, and acts at once to minimise dust if a delivery turns out to belong to another category","jurisdiction":"BE-VLG","regulatoryIds":["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],"evidence":[{"id":"e1","sourceId":"flemish-vlarem-ii-1995","passageId":"p-4a670db8708e3fb17d08efb8","versionStart":"2019-10-01","quote":"Stuivende stoffen worden in bijlage 4.4.7.1 in stuifcategorieën ingedeeld op basis van de stuifgevoeligheid van de stof en de mogelijkheid om de verstuiving al dan niet door bevochtiging tegen te gaan. De verschillende stuifcategorieën zijn :\n1° SC1 : stuifgevoelig, niet bevochtigbaar;\n2° SC2 : stuifgevoelig, wel bevochtigbaar;\n3° SC3 : nauwelijks stuifgevoelig;"},{"id":"e2","sourceId":"flemish-vlarem-ii-1995","passageId":"p-4a670db8708e3fb17d08efb8","versionStart":"2019-10-01","quote":"Vanaf 1 januari 2014 bepaalt de exploitant zelf de stuifcategorie op basis van de indeling van vergelijkbare stoffen in bijlage 4.4.7.1 wat betreft de stuifgevoeligheid of op basis van een specifiek daarvoor ontwikkelde test als :"},{"id":"e3","sourceId":"flemish-vlarem-ii-1995","passageId":"p-4a670db8708e3fb17d08efb8","versionStart":"2019-10-01","quote":"2° de stof niet in de tabel van bijlage 4.4.7.1 is ingedeeld.De exploitant legt de stuifcategorie en de motivatie ervan vast en houdt de informatie ter beschikking van de toezichthouder. Bij ontvangst van goederen moet de stuifcategorie en de motivatie ervan vastgelegd zijn voor die goederen op het terrein worden ontvangen."},{"id":"e4","sourceId":"flemish-vlarem-ii-1995","passageId":"p-4a670db8708e3fb17d08efb8","versionStart":"2019-10-01","quote":"Als bij de ontvangst van de goederen blijkt dat ze tot een andere stuifcategorie behoren dan wat was verwacht, neemt de exploitant onmiddellijk de nodige maatregelen om de stofemissie tot een minimum te beperken."},{"id":"e5","sourceId":"flemish-vlarem-ii-1995","passageId":"p-4a670db8708e3fb17d08efb8","versionStart":"2019-10-01","quote":"1° een stof ingedeeld is in de tabel van bijlage 4.4.7.1, maar de fysicochemische eigenschappen gedurende haar verblijftijd op het bedrijfsterrein voortdurend van die aard zijn dat ze in een andere stuifcategorie thuishoort. De exploitant houdt de stuifcategorie en de motivatie ervan ter beschikking van de toezichthoudende overheid;"}],"actor":{"text":"Operator of a classified installation that stores, transports or handles dusty substances (section 4.4.7 on non-ducted dust emissions).","evidenceIds":["e1","e2"]},"action":{"text":"Determine the dust category (SC1, SC2 or SC3) of a substance by comparison with annex 4.4.7.1 or by a specific test, record the category and its reasons and keep them available for the supervising authority.","evidenceIds":["e2","e3","e5"]},"conditions":[{"text":"The substance is not listed in annex 4.4.7.1, or it is listed but its physico-chemical properties on the site constantly place it in another category.","evidenceIds":["e3","e5"]},{"text":"For goods received on the site, the category and reasons are recorded before the goods arrive.","evidenceIds":["e3"]}],"timing":[{"text":"Applies from 1 January 2014.","evidenceIds":["e2"]},{"text":"When a delivery turns out to belong to another category than expected, measures to minimise dust are taken immediately.","evidenceIds":["e4"]}],"quantities":[{"text":"Three dust categories: SC1 dust-sensitive and not wettable, SC2 dust-sensitive and wettable, SC3 hardly dust-sensitive.","evidenceIds":["e1"]}],"limitations":["Archived Codex Vlaanderen plain-text VLAREM II (Flemish government decree of 1 June 1995), article version marked '(vanaf 2019-10-01)' with an open end in the archive's table of contents; whether this wording is still in force on 9 December 2026, later amendments and the authentic Belgian Official Gazette text were not verified.","Annex 4.4.7.1 (the list of substances and their categories) and the measures per category in the rest of section 4.4.7 were not read; which construction materials (sand, gravel, rubble, cement) fall into which category is not established here.","Section 4.4.7 applies to classified installations; whether a contractor's yard or a temporary site installation is classified, and under which rubric, was not checked.","Research proposition reviewed by Fable against the saved texts, not validated, not legal advice and not an executable rule; empty arrays do not establish the absence of conditions, exceptions or deadlines."]}
+```
+
+## lk-f07b7ae9-ea5e-4081-af38-57023baa9704
+
+- inputSha256: `065fddcbc33e7697660cfe935984318f1320b0eac5479aade9c9cbb09d801ef1`
+- dependencyDigests: `{}`
+- passages: flemish-vlarem-ii-1995/p-375f99e3241d22a107c49115 (context), flemish-vlarem-ii-1995/p-529b6aa4abc469f1e8bb6584 (cited), flemish-vlarem-ii-1995/p-dee5b1d0e8aca36fd2252012 (context), flemish-vlarem-ii-1995/p-0e9d7bc21b66e92bc2bce96d (context), flemish-vlarem-ii-1995/p-daba1ad11a1c421daa62aa5a (cited), flemish-vlarem-ii-1995/p-f5d820cbdf247c4823fea65f (context)
+
+```json
+{"schemaVersion":"1.1.0","id":"lk-f07b7ae9-ea5e-4081-af38-57023baa9704","kind":"obligation","title":"VLAREM II art. 4.1.6.1 (version from 23 February 2017): without prejudice to the rules for storing hazardous substances, waste is stored temporarily in suitable packaging or waste containers (not required for inert waste and non-tar asphalt); unless VLAREM II or the permit says otherwise, it is removed regularly from the installation for processing under art. 4.1.6.2, in a way that no waste can spread outside the installation","jurisdiction":"BE-VLG","regulatoryIds":["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],"evidence":[{"id":"e1","sourceId":"flemish-vlarem-ii-1995","passageId":"p-529b6aa4abc469f1e8bb6584","versionStart":"2017-02-23","quote":"Onverminderd de bepalingen die gelden voor de opslag van gevaarlijke stoffen, gebeurt de tijdelijke opslag van afvalstoffen, in aangepaste verpakkingen en/of afvalcontainers."},{"id":"e2","sourceId":"flemish-vlarem-ii-1995","passageId":"p-529b6aa4abc469f1e8bb6584","versionStart":"2017-02-23","quote":"Deze bepaling is niet van toepassing op inerte afvalstoffen en niet-teerhoudend asfalt."},{"id":"e3","sourceId":"flemish-vlarem-ii-1995","passageId":"p-529b6aa4abc469f1e8bb6584","versionStart":"2017-02-23","quote":"Behoudens afwijkende bepaling in dit besluit of in de omgevingsvergunning voor de exploitatie van de ingedeelde inrichting of activiteit, moeten deze afvalstoffen regelmatig uit de inrichting worden afgevoerd voor verwerking overeenkomstig art. 4.1.6.2.."},{"id":"e4","sourceId":"flemish-vlarem-ii-1995","passageId":"p-529b6aa4abc469f1e8bb6584","versionStart":"2017-02-23","quote":"Het afvoeren van de afvalstoffen moet zodanig geschieden dat zich geen afval buiten de inrichting kan verspreiden."},{"id":"e5","sourceId":"flemish-vlarem-ii-1995","passageId":"p-daba1ad11a1c421daa62aa5a","versionStart":"2017-02-23","quote":"Ze zijn van toepassing alle ingedeelde inrichtingen of activiteiten, vermeld in artikel 5.1.1, 8°"}],"actor":{"text":"The operator of a classified installation or activity that stores waste temporarily.","evidenceIds":["e1","e5"]},"action":{"text":"Stores waste temporarily in suitable packaging or waste containers and removes it regularly for processing, without letting waste spread outside the installation.","evidenceIds":["e1","e3","e4"]},"conditions":[{"text":"The rules for storing hazardous substances apply in addition.","evidenceIds":["e1"]}],"exceptions":[{"text":"Inert waste and non-tar-containing asphalt need not be stored in packaging or containers.","evidenceIds":["e2"]},{"text":"VLAREM II or the environmental permit may provide otherwise on regular removal.","evidenceIds":["e3"]}],"limitations":["Research package rq-8f4beda718ca93cf4f8ba0a754dc463a (flemish-vlarem-ii-1995). Assigned passages p-529b6aa4abc469f1e8bb6584; context passages p-daba1ad11a1c421daa62aa5a.","Source: Codex Vlaanderen open-data consolidation of VLAREM II (decree of the Flemish Government of 1 June 1995), archived as plain text; the file mixes historical and current versions and the passages carry no version ID. The archived table of contents lists the version of art. 4.1.6.1 quoted here as applying from 23 February 2017 with no end date. Force: the Codex Vlaanderen consolidation, compared on 9 December 2026 (phase 2 follow-up), shows the versions quoted here of art. 4.1.6.1 and art. 3.1.1 (both from 23 February 2017) as current, with no later or future version; force rests on the Codex consolidation. Amending decrees (round 3 follow-up, 10 December 2026): the three VLAREM II amending decrees saved in December 2026 were read in full (Codex copies of the decrees as published): the industrial-emissions decree of 1 October 2026 (flemish-vlarem-ii-industrial-emissions-amendment-decree-2026-10-01, Gazette 20 November 2026, in force 3 November 2026 under its art. 76, except arts. 51 to 56, 58 to 60 and 64, which amend VLAREL from 1 January 2027), the air-quality decree of 1 October 2026 (flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01, in force 11 December 2026) and the chemical waste-gas decree of 12 September 2025 (flemish-vlarem-ii-chemical-waste-gas-bat-amendment-decree-2025-09-12, Gazette 25 November 2025; its VLAREM II amendments apply from 5 December 2025 or, under its art. 100, from 12 December 2026). None of them amends art. 4.1.6.1 or art. 3.1.1. The version from 23 February 2017 of art. 4.1.6.1 comes from the Flemish government decree of 27 November 2015 implementing the environmental permit decree, which is archived (flemish-permit-government-decree-2015, in force 23 February 2017 under its art. 798): its art. 199 (p-77d7fe6d916d1a66173fe26c) only replaces 'milieuvergunning' by 'omgevingsvergunning voor de exploitatie van de ingedeelde inrichting of activiteit'; its art. 188 (p-3f9d82c13f468e2ab004e4d9) rewrites the references in art. 3.1.1 § 1. The decrees that wrote the rest of the wording were not traced in the archive, so that wording still rests on Codex.","'Regularly' is not quantified. Phase 2 (9 December 2026): the sorting duties of VLAREMA art. 4.3.2 (lk-d746e7e0-b03e-4b82-9678-7737b85b8ef0) and the rubric 2 title exceptions for temporary storage and sorting at the place of production or operating seat (lk-d6c12e1c-9674-46c8-829e-599379e9cec3) were read; the definitions of inert and hazardous waste in the Materials Decree and VLAREMA were not.","Scope: applies to classified installations (art. 3.1.1 § 1), such as a company's yard or depot if classified; a construction site is not as such a classified installation, so this article is not the source of on-site sorting duties.","For Flie: a yard could record waste containers and pick-ups as the office enters them; Flie must not judge whether removal is 'regular'.","Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."]}
+```
+
+## lk-f765182f-6f7b-4930-b588-161199192f4a
+
+- inputSha256: `c0b8884c3caa118b423ed00d0eeb8554ff3a4b8c6e81b89fef7d4653a1781305`
+- dependencyDigests: `{}`
+- passages: flemish-vlarem-ii-1995/p-331b2274535fbb4520fc2a3f (context), flemish-vlarem-ii-1995/p-42346bc451cc6d84066dafe1 (cited), flemish-vlarem-ii-1995/p-8b8d94daf02c3fa770fadd97 (cited), flemish-vlarem-ii-1995/p-fe7223c8d77071559d2b125a (cited), flemish-vlarem-ii-1995/p-604229024e4224915f19692b (cited), flemish-vlarem-ii-1995/p-a732b6a0e8dee6ec7d6c2189 (cited), flemish-vlarem-ii-1995/p-8a9c05863872fd03c8cd9894 (context), flemish-vlarem-ii-1995/p-98f4cfe41fe103718b5d4037 (context), flemish-vlarem-ii-1995/p-e34df77c3fc8ae915b09fe24 (cited), flemish-vlarem-ii-1995/p-ddf0de2f9790279597933031 (context), flemish-vlarem-ii-1995/p-fee501086fc19440841a13c0 (cited), flemish-vlarem-ii-1995/p-b0f51fcce82edca127be4d14 (context)
+
+```json
+{"schemaVersion":"1.1.0","id":"lk-f765182f-6f7b-4930-b588-161199192f4a","kind":"obligation","title":"Electrical installations at gas installations and stores (VLAREM II art. 5.16.1.5 §§ 1-3 and 5.17.3.1.5 § 2): electrical installations, appliances and lighting meet the Code of Well-being at Work and the AREI, in particular the articles on spaces where an explosive atmosphere can form; the installation meets the royal decree of 26 March 2003 on workers exposed to explosive atmospheres; with GHS02 gases, tanks, metal supports, flanged pipe sections and all metal parts are kept at the same electrical potential by effective conductors or an equivalent system accepted by an environmental expert; the operator keeps each electrical inspection certificate and any zoning plan until the certificate of the second following inspection is available","jurisdiction":"BE-VLG","regulatoryIds":["REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46","REG-36746b90-b0ee-4a77-aa2a-efbe3ec886d7","REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],"evidence":[{"id":"e1","sourceId":"flemish-vlarem-ii-1995","passageId":"p-42346bc451cc6d84066dafe1","versionStart":"2015-06-01","quote":"ART. 5.16.1.5. (vanaf 2015-06-01)"},{"id":"e2","sourceId":"flemish-vlarem-ii-1995","passageId":"p-8b8d94daf02c3fa770fadd97","versionStart":"2015-06-01","quote":"§ 1. De elektrische installaties, toestellen en verlichtingstoestellen moeten beantwoorden aan de voorschriften van de Codex voor het Welzijn op het Werk en van het AREI (Algemeen Reglement op de Elektrische Installaties), in het bijzonder de artikelen die handelen over ruimten waarin een ontplofbare atmosfeer kan ontstaan."},{"id":"e3","sourceId":"flemish-vlarem-ii-1995","passageId":"p-fe7223c8d77071559d2b125a","versionStart":"2015-06-01","quote":"§2. De installatie moet beantwoorden aan de voorschriften vermeld in het koninklijk besluit van 26 maart 2003 betreffende het welzijn van de werknemers die door explosieve atmosferen gevaar kunnen lopen."},{"id":"e4","sourceId":"flemish-vlarem-ii-1995","passageId":"p-604229024e4224915f19692b","versionStart":"2015-06-01","quote":"§ 3. Bij installaties met gassen gekenmerkt door gevarenpictogram GHS02 volgens de CLP-verordening moeten de reservoirs, de metalen steunen, de verschillende met flenzen verbonden gedeelten van buisleidingen en alle metalen onderdelen zich voortdurend onder hetzelfde elektrische potentiaal bevinden."},{"id":"e5","sourceId":"flemish-vlarem-ii-1995","passageId":"p-604229024e4224915f19692b","versionStart":"2015-06-01","quote":"Andere systemen die een gelijkwaardige beveiliging bieden, kunnen toegelaten worden door een milieudeskundige in de discipline houders voor gassen of gevaarlijke stoffen."},{"id":"e6","sourceId":"flemish-vlarem-ii-1995","passageId":"p-a732b6a0e8dee6ec7d6c2189","versionStart":"2015-06-01","quote":"§ 4. De exploitant houdt elk keuringsattest van de elektrische installatie en, indien van toepassing, het zoneringsplan ter inzage van de milieudeskundige in de discipline houders voor gassen of gevaarlijke stoffen en van de toezichthouder en dit ten minste tot het attest van het tweede navolgende gelijkaardige onderzoek beschikbaar is."},{"id":"e7","sourceId":"flemish-vlarem-ii-1995","passageId":"p-e34df77c3fc8ae915b09fe24","versionStart":"2015-06-01","quote":"ART. 5.17.3.1.5. (vanaf 2015-06-01)"},{"id":"e8","sourceId":"flemish-vlarem-ii-1995","passageId":"p-fee501086fc19440841a13c0","versionStart":"2015-06-01","quote":"§2. De installatie moet beantwoorden aan de voorschriften vermeld in het koninklijk besluit van 26 maart 2003 betreffende het welzijn van de werknemers die door explosieve atmosferen gevaar kunnen lopen."}],"actor":{"text":"The operator of a gas-handling installation (chapter 5.16) or a store of dangerous gases (section 5.17.3).","evidenceIds":["e1","e7"]},"action":{"text":"Makes electrical installations, appliances and lighting meet the Code of Well-being at Work and the AREI (in particular the rules on explosive atmospheres), and the installation meet the royal decree of 26 March 2003 on explosive atmospheres.","evidenceIds":["e2","e3","e8"]},"conditions":[{"text":"With gases marked GHS02: tanks, metal supports, flanged pipe sections and all metal parts are permanently at the same electrical potential, connected by effective conductors.","evidenceIds":["e4"]},{"text":"The operator keeps every inspection certificate of the electrical installation and, where applicable, the zoning plan available to the environmental expert and the inspector.","evidenceIds":["e6"]}],"exceptions":[{"text":"Other systems giving equivalent protection may be allowed by an environmental expert in the discipline of containers for gases or dangerous substances.","evidenceIds":["e5"]}],"timing":[{"text":"Certificates and the zoning plan are kept at least until the certificate of the second following similar inspection is available.","evidenceIds":["e6"]},{"text":"Article versions recorded as in force from 1 June 2015.","evidenceIds":["e1","e7"]}],"limitations":["Research packages rq-524b49bd205ec486db0d371458ea444f, rq-11ba9efd1e2caf6fe4afb1700dad08a3, rq-79be8929fe8c0dcc36e3318e1e4949e9 (flemish-vlarem-ii-1995). Assigned passages p-42346bc451cc6d84066dafe1, p-604229024e4224915f19692b, p-8b8d94daf02c3fa770fadd97, p-e34df77c3fc8ae915b09fe24, p-fe7223c8d77071559d2b125a, p-fee501086fc19440841a13c0; context passages p-a732b6a0e8dee6ec7d6c2189.","Source: VLAREM II (Flemish government decree of 1 June 1995), Codex Vlaanderen open data converted to plain text. Force (phase-2 follow-up of 2026-12-09): the Codex Vlaanderen consolidation on 9 December 2026 shows the cited versions of art. 5.16.1.5 and 5.17.3.1.5 (from 1 June 2015) as current, with no later or future version; the Official Gazette amending decrees were not read.","Art. 5.17.3.1.5 §§ 1, 3 and 4 (same wording as art. 5.16.1.5) were read but only § 2 is an assigned passage of this batch; § 4 is cited from art. 5.16.1.5 (context passage p-a732b6a0e8dee6ec7d6c2189). The AREI and the royal decree of 26 March 2003 themselves were not read here.","For Flie: the electrical inspection certificate and zoning plan could be stored as dated documents of the depot with a reminder before the next inspection; Flie must not judge AREI conformity.","Research proposition reviewed by Opus against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."]}
+```
+
+## lk-fae62dbf-0ee3-4556-a1cb-a2930af3ecc3
+
+- inputSha256: `5e351f26e1379841a98e0d3ae73c277393b79a96c4eef87bc85626084633e04e`
+- dependencyDigests: `{}`
+- passages: flemish-vlarem-ii-1995/p-0b061f507b0a41faca9eaf0c (cited), flemish-vlarem-ii-1995/p-6d9444f521eefa692a5278f7 (cited), flemish-vlarem-ii-1995/p-45297ed4abecc1046b30513c (context), flemish-vlarem-ii-1995/p-22a96af34aa7779253a26a02 (context)
+
+```json
+{"schemaVersion":"1.1.0","id":"lk-fae62dbf-0ee3-4556-a1cb-a2930af3ecc3","kind":"exception","title":"Noise rules and construction works (VLAREM II art. 4.5.1.1, wording from 26 November 2022): unless other provisions apply to certain categories of installations, the noise provisions of sections 4.5.2 to 4.5.5 apply except during the actual building, demolition or road works; the general duty of § 1 to limit noise at the source and its transmission remains","jurisdiction":"BE-VLG","regulatoryIds":["REG-bc1cc87f-bd32-45b6-8923-1029dd054ccc","REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],"evidence":[{"id":"e1","sourceId":"flemish-vlarem-ii-1995","passageId":"p-6d9444f521eefa692a5278f7","versionStart":"2022-11-26","quote":"§ 2. Tenzij voor bepaalde categorieën van inrichtingen in dit besluit andere bepalingen zijn opgenomen, zijn de bepalingen, vermeld in afdeling 4.5.2, 4.5.3, 4.5.4 en 4.5.5 van dit besluit van toepassing, uitgezonderd tijdens de eigenlijke bouw-, sloop- of wegenwerken."},{"id":"e2","sourceId":"flemish-vlarem-ii-1995","passageId":"p-0b061f507b0a41faca9eaf0c","versionStart":"2022-11-26","quote":"De exploitant treft ter naleving van de bepalingen van dit hoofdstuk, de nodige maatre-gelen om de geluidsproductie aan de bron en de geluidsoverdracht naar de omgeving te beperken."}],"actor":{"text":"Operators of classified installations subject to chapter 4.5 (noise).","evidenceIds":["e1","e2"]},"action":{"text":"Take the necessary measures to limit noise production at the source and noise transmission to the surroundings, in compliance with chapter 4.5.","evidenceIds":["e2"]},"conditions":[{"text":"Sections 4.5.2, 4.5.3, 4.5.4 and 4.5.5 apply unless this decree contains other provisions for certain categories of installations.","evidenceIds":["e1"]}],"exceptions":[{"text":"Sections 4.5.2 to 4.5.5 do not apply during the actual building, demolition or road works ('eigenlijke bouw-, sloop- of wegenwerken').","evidenceIds":["e1"]}],"limitations":["The exception covers only sections 4.5.2-4.5.5 of chapter 4.5; noise from construction sites may be governed by other rules (mobile machinery, municipal police regulations, permit conditions, chapter 6.7 on music) that were not read here.","'Actual' building, demolition or road works is not defined in the passage; whether site installations such as a crusher, a concrete plant or a site transformer fall under it was not verified (art. 6.13.1.4 refers site transformers to section 4.5.5).","Archived Codex Vlaanderen consolidation of VLAREM II (SHA-256 1acee144…), plain text without version IDs; the article heading gives the start date of the archived wording. Whether this wording is still in force on the date of use, and later amendments, were not verified against the Belgian Official Gazette.","Research proposition reviewed by Fable against the saved texts, not validated, not legal advice and not an executable rule; empty arrays do not establish the absence of conditions or exceptions, and applicability to a given company, site or installation (classification in the VLAREM I list, permit conditions) was not checked."]}
+```
+
+## lk-fd397969-82c9-488f-bb4d-cd337b32dc7b
+
+- inputSha256: `b991f1135fc8644251592e6d8f6d67560394df4d1f676b7ac6461425d29cccdc`
+- dependencyDigests: `{}`
+- passages: flemish-vlarem-ii-1995/p-9e6f5f0d0737485fcb5bdd6c (context), flemish-vlarem-ii-1995/p-ab5c9999bcfb83604d2c17bd (cited), flemish-vlarem-ii-1995/p-475c7bf15ca2c448428309a1 (context)
+
+```json
+{"schemaVersion":"1.1.0","id":"lk-fd397969-82c9-488f-bb4d-cd337b32dc7b","kind":"exception","title":"VLAREM II annex 1, classification list, rubric 4.3 (mechanical, pneumatic or electrostatic application of coatings; version from 3 November 2026): application of coatings with a roller, spray can, brush, applying coatings to a building or other fixed construction, and applying road markings are excepted from the rubric","jurisdiction":"BE-VLG","regulatoryIds":["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],"evidence":[{"id":"e1","sourceId":"flemish-vlarem-ii-1995","passageId":"p-ab5c9999bcfb83604d2c17bd","versionStart":"2026-11-03","quote":"Art. Rubriek 4 tot 7.14. (vanaf 2026-11-03)"},{"id":"e2","sourceId":"flemish-vlarem-ii-1995","passageId":"p-ab5c9999bcfb83604d2c17bd","versionStart":"2026-11-03","quote":"4. | Bedekkingsmiddelen (verven, vernissen, inkten, emails, metaalpoeders en analoge producten, afbijt- en beitsmiddelen, oppervlaktebehandeling)"},{"id":"e3","sourceId":"flemish-vlarem-ii-1995","passageId":"p-ab5c9999bcfb83604d2c17bd","versionStart":"2026-11-03","quote":"4.3. | inrichtingen voor het mechanisch, pneumatisch of elektrostatisch aanbrengen van bedekkingsmiddelen Uitzondering (uitgezonderd het aanbrengen van bedekkingsmiddelen met behulp van rol, spuitbus, kwast of borstel, het aanbrengen van bedekkingsmiddelen aan een gebouw of een andere vaste constructie, en het aanbrengen van wegmarkeringen en de activiteiten, vermeld in rubriek 11 (drukken))"}],"actor":{"text":"A painting, coating or road-marking contractor that applies paints, varnishes or similar coatings.","evidenceIds":["e2","e3"]},"action":{"text":"Does not classify under rubric 4.3 the application of coatings with a roller, spray can, brush or similar brush, coating of a building or other fixed construction, or the application of road markings.","evidenceIds":["e3"]},"conditions":[{"text":"Rubric 4.3 otherwise covers installations for mechanical, pneumatic or electrostatic application of coatings (paints, varnishes, inks, enamels, metal powders and similar, strippers and stains, surface treatment), with thresholds by installed driving power and area.","evidenceIds":["e2","e3"]}],"exceptions":[{"text":"Excepted: roller, spray can, brush; coatings applied to a building or other fixed construction; road markings; printing activities of rubric 11.","evidenceIds":["e3"]}],"timing":[{"text":"Rubric block in its version from 3 November 2026.","evidenceIds":["e1"]}],"limitations":["Archived Codex Vlaanderen consolidation of VLAREM II (SHA-256 1acee144…); the rubric block is headed 'Art. Rubriek 4 tot 7.14. (vanaf 2026-11-03)'. Whether that version is still in force on 9 December 2026, and any later amendment, was not verified.","The classification list (annex 1 to VLAREM II, 'BIJLAGE 1. INDELINGSLIJST') is extracted as table rows separated by '|' (rubric | description | class | remarks | coordinator | environmental management system | VLAREBO); the passage index mechanically labels these rows 'Art. 5.59.1.2 §3', which is an extraction artefact and not the legal locator. Empty cells and row breaks were read from the extraction and must be checked in the authentic annex.","The class thresholds of rubric 4.3 (by kW of installed driving power and industrial or other area, and VOS content) continue in the next passage and were not claimed; a contractor's own spray booth at its workshop can still be classified. Solvent-emission rules for coatings (VOS) elsewhere in VLAREM II were not read.","Whether a classified installation of class 1 or 2 needs an environmental permit and one of class 3 a notification follows from the decree of 25 April 2014 and DABM, not from this passage; the class shown here is not by itself proof of permit status, and an existing permit may set other conditions.","Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."]}
+```
+
+## Passages
+
+Each passage once. Evidence source hashes and empty fields are left out of the records above; `legal-review.py check` verifies the hashes.
+
+### flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01 p-1e784e4c92e42ce37f2befa9 (context by lk-0ef33276-41d0-40ab-91b7-fd31debe5504, lk-40607c35-6cd6-4774-9450-860dff434c8e)
+
+```text
+ART 40. (vanaf 2026-12-11)
+In artikel 6, punt 5°, b) van het besluit van de Vlaamse Regering van 19 november 2010 tot vaststelling van het Vlaams reglement inzake erkenningen met betrekking tot het leefmilieu, gewijzigd bij de besluiten van de Vlaamse Regering van 1 maart 2013, 18 maart 2016 en 3 mei 2019, wordt de zinsnede “de wet van 28 december 1964 betreffende de bestrijding van de luchtverontreiniging” vervangen door “titel V, hoofdstuk 6 en titel IX van het decreet van 5 april 1995 houdende algemene bepalingen inzake milieubeleid”.
+```
+
+### flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01 p-8e4e9c2364a21f1ef45e9a50 (cited by lk-0ef33276-41d0-40ab-91b7-fd31debe5504, lk-40607c35-6cd6-4774-9450-860dff434c8e)
+
+```text
+ART 41. (vanaf 2026-12-11)
+In artikel 1, 1° van Bijlage 3 bij het besluit van de Vlaamse Regering van 23 mei 2025 over de omgevingshandhaving wordt tussen de zinsnede “titel III” en de zinsnede “van het decreet van 5 april 1995 houdende algemene bepalingen inzake milieubeleid” de zinsnede “titel IX” ingevoegd.
+BIJLAGE 1 (vanaf 2026-12-11)
+Vervanging van bijlage 2.5.3.1 bij het besluit van de Vlaamse Regering tot wijziging van het besluit van de Vlaamse regering van 1 juni 1995 houdende algemene en sectorale bepalingen inzake milieuhygiëne
+Bijlage 2.5.3.1. Luchtkwaliteitsnormen
+Afdeling 1. Grenswaarden voor de bescherming van de gezondheid van de mens
+Tabel 1. Grenswaarden voor de bescherming van de gezondheid van de mens die uiterlijk op 1 januari 2030 moeten zijn bereikt
+middelingstijd | grenswaarde
+PM2,5
+1 dag | mag niet vaker dan 18 keer per kalenderjaar worden 25 μg/m3 overschreden
+kalenderjaar | 10 µg/m³
+PM10
+1 dag | mag niet vaker dan 18 keer per kalenderjaar worden 45 μg/m3 overschreden
+kalenderjaar | 20 μg/m3
+stikstofdioxide (NO2)
+1 uur | mag niet vaker dan 3 keer per kalenderjaar worden 200 μg/m3 overschreden
+1 dag | mag niet vaker dan 18 keer per kalenderjaar worden 50 µg/m3 overschreden
+kalenderjaar | 20 μg/m3
+zwaveldioxide (SO2)
+1 uur | mag niet vaker dan 3 keer per kalenderjaar worden 350 μg/m3 overschreden
+```
+
+### flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01 p-851fce94a7bf3246faa99108 (cited by lk-0ef33276-41d0-40ab-91b7-fd31debe5504, lk-40607c35-6cd6-4774-9450-860dff434c8e)
+
+```text
+1 dag | mag niet vaker dan 18 keer per kalenderjaar worden 50 μg/m3 overschreden
+kalenderjaar | 20 μg/m3
+benzeen
+kalenderjaar | 3,4 μg/m3
+koolmonoxide (CO)
+hoogste 8uurgemiddelde van een dag (1) | 10 mg/m3
+1 dag | mag niet vaker dan 18 keer per kalenderjaar worden 4 mg/m3 overschreden
+lood (Pb)
+kalenderjaar | 0,5 μg/m3
+arseen (As)
+kalenderjaar | 6,0 ng/m³
+cadmium (Cd)
+kalenderjaar | 5,0 ng/m³
+nikkel (Ni)
+kalenderjaar | 20 ng/m³
+benzo(a)pyreen
+kalenderjaar | 1,0 ng/m³
+(1) De hoogste 8-uurgemiddelde concentratie per dag wordt bepaald door analyse van de voortschrijdende gemiddelden over perioden van 8 uur, die ieder uur worden berekend op basis van de uurwaarden. Elk gemiddelde over 8 uur dat zo wordt berekend, telt voor de dag waarop de periode van 8 uur eindigt. Dat wil zeggen dat de eerste berekeningsperiode voor een bepaalde dag loopt van 17 uur op de dag daarvoor tot 1 uur op die dag. De laatste berekeningsperiode loopt van 16 uur tot 24 uur op die dag.
+Tabel 2. Grenswaarden voor de bescherming van de gezondheid van de mens die uiterlijk op 11 december 2026 moeten zijn bereikt
+middelingstijd | grenswaarde
+```
+
+### flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01 p-c90ed5593e03d4c2b486bac3 (context by lk-0ef33276-41d0-40ab-91b7-fd31debe5504, lk-2093728b-4fda-4890-ab1b-9cd21e9f635c, lk-40607c35-6cd6-4774-9450-860dff434c8e, lk-ac5fdc0b-8ca4-4187-83f3-e5e1487a326e)
+
+```text
+Artikel 10
+10. Artikel 10, lid 1, tweede alinea, van richtlijn (EU) 2024/2881 schrijft voor dat lidstaten waarvan het grondgebied groter is dan 10.000 km² maar niet groter dan 100.000 km², ten minste één monitoringsupersite op een ruraleachtergrondlocatie instellen. Deze verplichting wordt niet hernomen in het ontworpen besluit.
+In omzetting van artikel 10, lid 4, van richtlijn (EU) 2024/2881, bepaalt het ontworpen artikel 2.5.2.2.4, § 1, tweede lid, van titel II van het VLAREM:
+“De Vlaamse Milieumaatschappij mag met de andere gewesten en/of met een of meer aangrenzende lidstaten van de Europese Unie samenwerken om een of meer bijkomende, gezamenlijke monitoringsupersites op stedelijkeachtergrondlocaties of rurale achtergrondlocaties in te stellen.”
+Teneinde in een correcte omzetting van richtlijn (EU) 2024/2881 te voorzien, dient er daarbij over te worden gewaakt dat op het grondgebied van het Koninkrijk België minstens één monitoringsupersite op een ruraleachtergrondlocatie wordt ingesteld, al dan niet in samenwerking met andere bevoegde overheden.
+Artikelen 43 tot 46
+11. De artikelen 43 tot 46 dienen te worden vernummerd tot de artikelen 40 tot 43.
+Bijlage 6
+12. Verscheidene bepalingen van richtlijn (EU) 2024/2881 bevatten machtigingen aan de Europese Commissie. Dergelijke bepalingen behoeven, omwille van hun aard zelf, geen omzetting in de interne rechtsorde. Bovendien kan het omzetten van dergelijke bepalingen ten onrechte de indruk wekken dat de bevoegdheden van de Commissie worden ingeperkt door de ontworpen bepalingen, wat de rechtszekerheid niet ten goede komt.
+In dit verband dient te worden gewezen op de hiernavolgende passage onder punt B van de ontworpen bijlage 2.5.3.6 bij titel II van het VLAREM (bijlage 6 bij het ontwerp):
+“De Europese Commissie kan vereisen dat er een verslag wordt opgesteld en wordt ingediend dat de gelijkwaardigheid van de methode, overeenkomstig het eerste lid van dit punt aantoont.
+Bij de beoordeling van de aanvaardbaarheid van het in het tweede lid van dit punt bedoelde verslag, verwijst de Europese Commissie naar haar richtsnoeren inzake het aantonen van gelijkwaardigheid. Als de Vlaamse Milieumaatschappij tussentijdse factoren heeft gebruikt om bij benadering tot gelijkwaardigheid te komen, wordt het feit dat er bij benadering sprake is van gelijkwaardigheid bevestigd of gewijzigd aan de hand van die richtsnoeren.”
+Het verdient aanbeveling deze passage om te werken, zodat ze wordt benaderd vanuit het perspectief van de Vlaamse Milieumaatschappij.
+TOEKOMSTIGE ARTIKELVERSIES
+```
+
+### flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01 p-045547985e3d7e305a6b281d (cited by lk-0ef33276-41d0-40ab-91b7-fd31debe5504, lk-2093728b-4fda-4890-ab1b-9cd21e9f635c, lk-40607c35-6cd6-4774-9450-860dff434c8e, lk-ac5fdc0b-8ca4-4187-83f3-e5e1487a326e)
+
+```text
+ART 42. (vanaf 2026-12-11)
+Dit besluit treedt in werking op 11 december 2026.
+```
+
+### flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01 p-7639db3215d3d9d6563feb16 (context by lk-0ef33276-41d0-40ab-91b7-fd31debe5504, lk-2093728b-4fda-4890-ab1b-9cd21e9f635c, lk-40607c35-6cd6-4774-9450-860dff434c8e, lk-ac5fdc0b-8ca4-4187-83f3-e5e1487a326e)
+
+```text
+ART 43. (vanaf 2026-12-11)
+De Vlaamse minister, bevoegd voor de omgeving en de natuur, is belast met de uitvoering van dit besluit.
+```
+
+### flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01 p-0c383e4e4dfe263fd1f0aae3 (context by lk-2093728b-4fda-4890-ab1b-9cd21e9f635c)
+
+```text
+ART 22. (vanaf 2026-12-11)
+```
+
+### flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01 p-3188d8af2700ae4c754c7990 (cited by lk-2093728b-4fda-4890-ab1b-9cd21e9f635c)
+
+```text
+Artikel 2.5.2.4.2 van hetzelfde besluit, ingevoegd bij het besluit van de Vlaamse Regering van 14 januari 2011, wordt vervangen door wat volgt:
+“Art. 2.5.2.4.2.
+```
+
+### flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01 p-be648d51382738f745eb011e (cited by lk-2093728b-4fda-4890-ab1b-9cd21e9f635c)
+
+```text
+§1. Als in een bepaalde zone het risico bestaat dat de niveaus van verontreinigende stoffen een of meer van de alarmdrempels, vermeld in afdeling 4 van bijlage 2.5.3.1, die bij dit besluit is gevoegd, zullen overschrijden, worden er kortetermijnactieplannen vastgesteld, die op korte termijn de noodmaatregelen aanwijzen die genomen moeten worden om het risico van overschrijding of de duur van een dergelijke overschrijding te beperken.
+Als er een risico bestaat dat de alarmdrempel voor ozon wordt overschreden, mag er worden beslist om geen kortetermijnactieplannen vast te stellen als er, rekening houdend met de geografische, meteorologische en economische omstandigheden, geen significant potentieel is om het risico, de duur of de ernst van een dergelijke overschrijding te verminderen.
+Als de mogelijkheden om het risico van een dergelijke overschrijding voor zwevende deeltjes (PM10 en PM2,5) te verminderen, zeer beperkt zijn door plaatselijke geografische en meteorologische omstandigheden en de specifieke kenmerken van huishoudelijke verwarmingssystemen, kan er een kortetermijnactieplan vastgesteld worden dat voldoet aan al de volgende voorwaarden:
+1° het is uitsluitend gericht op specifieke acties ter bescherming van zowel het grote publiek als gevoelige bevolkingsgroepen en kwetsbare groepen;
+2° het bevat gemakkelijk te begrijpen informatie over aanbevolen gedrag om de blootstelling aan de gemeten of voorspelde overschrijding te verminderen.
+```
+
+### flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01 p-05137fec9946590a6bb4d997 (cited by lk-2093728b-4fda-4890-ab1b-9cd21e9f635c)
+
+```text
+§2. Als kortetermijnactieplannen als vermeld in paragraaf 1, worden vastgesteld, kan er, naargelang van het geval, worden voorzien in effectieve maatregelen om activiteiten die bijdragen tot het risico op overschrijding van de respectieve grenswaarden, streefwaarden of alarmdrempels, te beheersen, en, als dat nodig is, tijdelijk te schorsen. Er wordt bij de kortetermijnactieplannen ook rekening gehouden met de lijst van maatregelen, vermeld in bijlage 2.5.3.9, die bij dit besluit is gevoegd, en, afhankelijk van het aandeel van de belangrijkste bronnen van verontreiniging in de aan te pakken overschrijdingen, wordt de opname van maatregelen in die kortetermijnactieplannen ten aanzien van activiteiten als vervoer, bouwwerkzaamheden, industriële installaties, landbouw en het gebruik van producten en de verwarming van woningen, overwogen als dat geschikt is. In het kader van die kortetermijnactieplannen worden ook specifieke acties voor de bescherming van gevoelige bevolkingsgroepen en kwetsbare groepen, in overweging genomen.
+```
+
+### flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01 p-2a3e94a84b605a7d2f53a362 (context by lk-2093728b-4fda-4890-ab1b-9cd21e9f635c)
+
+```text
+§3. De volgende actoren worden geraadpleegd over ontwerpkortetermijnactieplannen en alle belangrijke actualiseringen daarvan voordat die worden afgerond:
+1° het publiek conform artikel 2.5.2.4.3, 2°;
+2° de bevoegde autoriteiten die op grond van hun verantwoordelijkheden op het gebied van luchtverontreiniging en luchtkwaliteit waarschijnlijk bij de uitvoering van de kortetermijnactieplannen betrokken zullen zijn.
+```
+
+### flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01 p-d0e2b0b9b57aa6e33b475125 (context by lk-2093728b-4fda-4890-ab1b-9cd21e9f635c)
+
+```text
+a) het verminderen van emissies uit stationaire bronnen door ervoor te zorgen dat verontreinigende kleine en middelgrote stationaire stookinstallaties (ook voor biomassa) worden voorzien van emissiebeperkende apparatuur of worden vervangen en dat de energieefficiëntie van gebouwen wordt verbeterd;
+b) het verminderen van de emissies van voertuigen door die achteraf te voorzien van emissievrije aandrijftechnologie en emissiebeperkende apparatuur; het gebruik van economische prikkels om de uitvoering van dergelijke aanpassingen te versnellen, moet worden overwogen;
+c) de aankoop door overheidsinstanties, overeenkomstig het handboek inzake groene overheidsopdrachten, van brandstoffen, stookapparatuur om emissies te verminderen, en emissievrije voertuigen, zoals gedefinieerd in artikel 3, lid 1, punt m), van Verordening (EU) 2019/631 van het Europees Parlement en de Raad (Verordening (EU) 2019/631 van het Europees Parlement en de Raad van 17 april 2019 tot vaststelling van CO2-emissienormen voor nieuwe personenauto’s en nieuwe lichte bedrijfsvoertuigen, en tot intrekking van Verordeningen (EG) nr. 443/2009 en (EU) nr. 510/2011 (PB L 111 van 25.4.2019, blz. 13);
+d) emissievermindering door de invoering van emissievrije en emissiearme voertuigen voor collectief en openbaar vervoer of voertuigen die zijn uitgerust met moderne digitale oplossingen die van invloed zijn op de emissievermindering;
+e) maatregelen ter verbetering van de kwaliteit, efficiëntie, betaalbaarheid en connectiviteit van collectief en openbaar vervoer;
+f) maatregelen inzake de uitrol en ingebruikname van infrastructuur voor alternatieve brandstoffen;
+g) maatregelen om emissies die door het vervoer veroorzaakt zijn, te beperken door middel van stadsplanning en verkeersmanagement, waaronder:
+i. rekeningrijden, bijvoorbeeld in de vorm van wegbeprijzing en op afstand gebaseerde gebruiksvergoedingen;
+ii. materiaalkeuze voor wegenbouw;
+iii. parkeertarieven op openbare terreinen of andere economische prikkels, en gedifferentieerde tarieven voor vervuilende en emissievrije voertuigen;
+iv. invoering van regelingen voor de beperking van de toegang van voertuigen tot steden, met inbegrip van lage-emissiezones en emissievrije zones;
+v. aanleg van verkeersarme en autoloze wijken en superblokken;
+vi. invoering van autovrije straten;
+vii. oplossingen voor de verwezenlijking van nuluitstoot (uitlaatgassen) op het laatste stuk van het traject (“last mile”);
+viii. bevordering van autodelen en carpoolen;
+ix. uitrol van intelligente vervoerssystemen;
+x. oprichting van multimodale knooppunten die meerdere duurzame vervoersoplossingen en parkeerfaciliteiten met elkaar verbinden;
+xi. het stimuleren van fietsen en lopen, bijvoorbeeld door fietsers en voetgangers meer ruimte te geven, het prioriteren van fietsen en lopen in infrastructuurplanning, de uitbreiding van het netwerk van fietsroutes;
+xii. planning voor compacte steden;
+h) maatregelen ter bevordering van een verschuiving van vervoerswijzen naar actieve mobiliteit en minder vervuilende vormen van vervoer (bijvoorbeeld lopen, fietsen, openbaar vervoer of vervoer per spoor), waaronder:
+```
+
+### flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01 p-39540b031a1c8e32448c9ada (cited by lk-2093728b-4fda-4890-ab1b-9cd21e9f635c)
+
+```text
+i. elektrificatie van het openbaar vervoer, versterking van het openbaarvervoernetwerk en vereenvoudiging van de toegang tot en het gebruik van openbaar vervoer, bijvoorbeeld door middel van digitale en onderling verbonden boekingen en realtimetransitinformatie;
+ii. waarborging van een vlotte intermodaliteit voor woon-werkverkeer tussen stad en platteland, bijvoorbeeld tussen trein en fiets, en tussen auto’s en openbaar vervoer (zoals park-and-rideregelingen);
+iii. heroriëntering van fiscale en economische stimulansen naar actieve en gedeelde mobiliteit, met inbegrip van stimulansen voor fietsen en lopen naar het werk;
+iv. sloopregelingen voor de meest vervuilende voertuigen;
+i) maatregelen om een verschuiving naar emissievrije voertuigen en niet voor de weg bestemde machines voor zowel particuliere als commerciële toepassingen aan te moedigen;
+j) maatregelen om ervoor te zorgen dat in kleine, middelgrote en grote stationaire bronnen en in mobiele bronnen bij voorkeur brandstoffen met een lage emissie worden gebruikt;
+k) maatregelen ter vermindering van de luchtverontreiniging door industriële bronnen in het kader van Richtlijn 2010/75/EU, en door middel van het gebruik van economische instrumenten, zoals belastingen, heffingen of emissiehandel, rekening houdend met de specifieke kenmerken van kleine en middelgrote ondernemingen;
+l) vermindering van de emissies van het zee- en luchtvervoer door het gebruik van alternatieve brandstoffen en de uitrol van infrastructuur voor alternatieve brandstoffen, alsook het gebruik van economische stimulansen om het gebruik ervan te versnellen, en vaststelling van specifieke eisen voor aangemeerde schepen en boten en voor havenverkeer, en tegelijkertijd versnelling van het gebruik van walstroom en elektrificatie van schepen en havenwerkmachines;
+m) maatregelen om emissies die afkomstig zijn van landbouw, te verminderen;
+n) maatregelen ter bescherming van de gezondheid van kinderen of andere gevoelige bevolkingsgroepen en kwetsbare groepen;
+o) maatregelen om gedragsveranderingen te bevorderen.
+BIJLAGE 9 (vanaf 2026-12-11)
+Vervanging van bijlage 2.5.3.9 bij het besluit van de Vlaamse regering van 1 juni 1995 houdende algemene en sectorale bepalingen inzake milieuhygiëne
+Bijlage 2.5.3.9 Noodmaatregelen voor opname in de kortetermijnactieplannen, vermeld in artikel 2.5.2.4.2
+De volgende maatregelen worden op korte termijn overwogen om de bronnen aan te pakken die bijdragen tot het risico dat de alarmdrempel wordt overschreden, afhankelijk van de plaatselijke omstandigheden en van de betrokken verontreinigende stof:
+1° een beperking van het verkeer van voertuigen, met name rond locaties die worden bezocht door gevoelige bevolkingsgroepen en kwetsbare groepen;
+2° goedkoop of gratis openbaar vervoer;
+3° een schorsing van de uitvoering van bouwwerkzaamheden;
+4° een straatreiniging;
+5° het aanmoedigen van flexibele arbeidsregelingen, zoals thuiswerk.
+```
+
+### flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01 p-b5b63e003a4acc957615ee34 (context by lk-2093728b-4fda-4890-ab1b-9cd21e9f635c)
+
+```text
+BIJLAGE 10 (vanaf 2026-12-11)
+Vervanging van bijlage 2.5.3.10 bij het besluit van de Vlaamse regering van 1 juni 1995 houdende algemene en sectorale bepalingen inzake milieuhygiëne
+Bijlage 2.5.3.10 Mededeling van gegevens aan de bevolking
+De Vlaamse Milieumaatschappij verstrekt de volgende informatie aan de bevolking:
+1° uurlijks geactualiseerde gegevens per bemonsteringspunt voor zwaveldioxide, stikstofdioxide, zwevende deeltjes (PM10 en PM2,5), koolmonoxide en ozon. De Vlaamse Milieumaatschappij verstrekt die informatie voor alle bemonsteringspunten waarvan actuele informatie beschikbaar is, en ten minste de informatie van het minimumaantal bemonsteringspunten dat op grond van bijlage 2.5.3.3 vereist is, als de meetmethode geschikt is voor actuele gegevens. De Vlaamse Milieumaatschappij verstrekt het publiek zo veel mogelijk actuele gegevens en past haar meetmethoden daarvoor geleidelijk aan. De Vlaamse Milieumaatschappij verstrekt ook actuele gegevens die verkregen zijn door modelleringstoepassingen, als die beschikbaar zijn;
+2° gemeten concentraties van alle verontreinigende stoffen en, indien mogelijk, de wijze waarop die zich verhouden tot de meest recente richtwaarden die door de WHO aanbevolen zijn en die verstrekt zijn conform de vastgestelde passende perioden, vermeld in bijlage 2.5.3.1;
+3° informatie over waargenomen overschrijdingen van grenswaarden, streefwaarden en de verplichting om de gemiddelde blootstelling te verminderen, met inbegrip van ten minste:
+a) de plaats of het gebied van overschrijding;
+b) het tijdstip van aanvang en de duur van de overschrijding;
+c) de gemeten concentratie in vergelijking met de toepasselijke luchtkwaliteitsnormen, of de gemiddelde-blootstellingsindex in geval van overschrijding van de verplichting om de gemiddelde blootstelling te verminderen;
+4° informatie over de gevolgen voor de gezondheid, met inbegrip van ten minste:
+a) de gezondheidseffecten van luchtverontreiniging en, als dat mogelijk is, van elke verontreinigende stof die onder deze richtlijn valt, op de algemene bevolking;
+b) de gezondheidseffecten van luchtverontreiniging en, als dat mogelijk is, van elke verontreinigende stof die onder deze richtlijn valt, op gevoelige bevolkingsgroepen en kwetsbare groepen;
+c) een beschrijving van de te verwachten symptomen;
+d) aanbevolen voorzorgsmaatregelen, uitgesplitst in voorzorgsmaatregelen die moeten worden genomen door de algemene bevolking en door gevoelige bevolkingsgroepen en kwetsbare groepen;
+e) de plaatsen waar verdere informatie te vinden is;
+5° informatie over de gevolgen voor de vegetatie;
+6° informatie over preventieve acties ter vermindering van de verontreiniging en de blootstelling daaraan;
+7° informatie over de belangrijkste bronsectoren;
+8° aanbevelingen voor acties om de uitstoot te verminderen;
+```
+
+### flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01 p-cbe3e41d64ed0c33404d98da (context by lk-2093728b-4fda-4890-ab1b-9cd21e9f635c, lk-40607c35-6cd6-4774-9450-860dff434c8e)
+
+```text
+kalenderjaar | 6,0 ng/m³
+cadmium (Cd)
+kalenderjaar | 5,0 ng/m³
+nikkel (Ni)
+kalenderjaar | 20 ng/m³
+benzo(a)pyreen
+kalenderjaar | 1,0 ng/m³
+Afdeling 2. Streefwaarden en langetermijndoelstellingen voor ozon
+A. Definities en criteria
+De geaccumuleerde blootstelling aan ozon boven een drempel van 40 deeltjes per miljard (AOT40), uitgedrukt in (μg/m3) × uur, staat voor het gesommeerde verschil tussen de uurconcentraties boven 80 μg/m³ (= 40 deeltjes per miljard) en 80 μg/m³ over een bepaalde periode, waarbij uitsluitend de uurwaarden worden gebruikt die elke dag tussen 8 uur en 20 uur Midden-Europese tijd worden gemeten.
+B. Streefwaarden voor ozon
+doelstelling | middelingstijd | streefwaarde
+bescherming van de gezondheid van de mens | hoogste 8uurgemiddelde van een dag(1) | mag, gemiddeld over drie jaar, niet vaker dan 18 dagen per 120 μg/m3 kalenderjaar worden overschreden(2) (3)
+bescherming van de vegetatie | mei tot en met juli | AOT40 (berekend op 18 000 μg/m3 × u gemiddeld over basis van 5 jaar(2) uurwaarden)
+(1) De hoogste 8-uurgemiddelde concentratie per dag wordt bepaald door analyse van de voortschrijdende gemiddelden over perioden van 8 uur, die ieder uur worden berekend op basis van de uurwaarden. Elk gemiddelde over 8 uur dat zo wordt berekend, telt voor de dag waarop de periode van 8 uur eindigt. Dat wil zeggen dat de eerste berekeningsperiode voor een bepaalde dag loopt van 17 uur op de dag daarvoor tot 1 uur op die dag. De laatste berekeningsperiode loopt van 16 uur tot 24 uur op die dag. (2) Als de 3- of 5-jaargemiddelden niet op basis van een volledige en ononderbroken reeks jaargegevens kunnen worden vastgesteld, is het vereiste minimumaantal jaargegevens voor de controle op de naleving van de streefwaarden voor ozon als volgt: - voor de streefwaarde voor de bescherming van de gezondheid van de mens: geldige gegevens over één jaar; - voor de streefwaarde voor bescherming van de vegetatie: geldige gegevens over drie jaar. (3) Tot en met 1 januari 2030 mag 120 μg/m3, gemiddeld over drie jaar, niet vaker dan 25 dagen per kalenderjaar worden overschreden.
+C. Langetermijndoelstellingen voor ozon (O3) die uiterlijk op 1 januari 2050 moeten zijn bereikt
+doelstelling | middelingstijd | langetermijndoelstelling
+bescherming van de gezondheid van de mens | hoogste 8-uurgemiddelde van een dag gedurende een kalenderjaar | 100 μg/m3, mag niet vaker dan op 3 dagen per kalenderjaar worden overschreden (99e percentiel)
+bescherming van de vegetatie | mei tot en met juli | AOT40 (berekend op basis van uurwaarden)
+Afdeling 3. Kritieke niveaus voor de bescherming van de vegetatie en de natuurlijke ecosystemen
+```
+
+### flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01 p-ab77e3acc6ab7d98fb1a54c2 (cited by lk-2093728b-4fda-4890-ab1b-9cd21e9f635c)
+
+```text
+middelingstijd | kritiek niveau
+zwaveldioxide (SO2)
+kalenderjaar en winterseizoen (1 oktober tot en met 31 maart) | 20 μg/m3
+stikstofoxiden (NOx)
+Kalenderjaar | 30 μg/m3
+Afdeling 4. Alarmdrempels en informatiedrempels
+A. Alarmdrempels
+Meting als uurgemiddelde gedurende drie opeenvolgende uren voor zwaveldioxide en stikstofdioxide en als dagelijks gemiddelde gedurende drie opeenvolgende dagen of minder voor PM10 en PM2,5, op plaatsen die representatief zijn voor de luchtkwaliteit in een gebied van minimaal 100 km² of in een volledige zone als die een kleinere oppervlakte beslaat.
+Meting gedurende 1 uur voor ozon. Voor de toepassing van artikel 2.5.2.4.2 wordt gedurende drie opeenvolgende uren een overschrijding van de drempelwaarde gemeten of voorspeld.
+verontreinigende stof | middelingstijd | alarmdrempel
+zwaveldioxide (SO2) | 1 uur | 350 μg/m3
+stikstofdioxide (NO2) | 1 uur | 200 μg/m3
+PM2,5 | 1 dag | 50 μg/m3
+PM10 | 1 dag | 90 μg/m3
+ozon | 1 uur | 240 μg/m3
+B. Informatiedrempels
+Meting gedurende 1 uur voor zwaveldioxide en stikstofdioxide en gedurende 1 dag voor PM10 en PM2,5, op plaatsen die representatief zijn voor de luchtkwaliteit in een gebied van minimaal 100 km² of in een volledige zone als die een kleinere oppervlakte beslaat.
+Meting gedurende 1 uur voor ozon
+verontreinigende stof | middelingstijd | informatiedrempel
+zwaveldioxide (SO2) | 1 uur | 275 μg/m3
+```
+
+### flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01 p-856a70c54385dbc6e5cdc06f (context by lk-2093728b-4fda-4890-ab1b-9cd21e9f635c)
+
+```text
+stikstofdioxide (NO2) | 1 uur | 150 μg/m3
+PM2,5 | 1 dag | 50 μg/m3
+PM10 | 1 dag | 90 μg/m3
+Ozon | 1 uur | 180 μg/m3
+Afdeling 5. Verplichting om de gemiddelde blootstelling aan PM2.5 en NO2 te verminderen
+A. Gemiddelde-blootstellingsindex
+De gemiddelde-blootstellingsindex, afgekort GBI, die in μg/m³ uitgedrukt wordt, is gebaseerd op metingen op alle bemonsteringspunten op stedelijkeachtergrondlocaties in territoriale eenheden voor gemiddelde blootstelling die over het hele grondgebied van het Vlaamse Gewest zijn verspreid. De GBI wordt uitgedrukt als het voortschrijdend gemiddelde dat over drie kalenderjaren berekend is, van de jaargemiddelden van de concentraties die op alle bemonsteringspunten die op grond van punt B van bijlage 2.5.3.3 in elke territoriale eenheid voor gemiddelde blootstelling zijn ingericht, voor de verontreinigende stof in kwestie zijn gemeten. De GBI voor een bepaald jaar is de gemiddelde concentratie over dat jaar en de twee voorgaande jaren.
+Als er overschrijdingen worden vastgesteld die aan natuurlijke bronnen toe te schrijven zijn, worden de bijdragen van natuurlijke bronnen afgetrokken voordat de GBI wordt berekend.
+De GBI wordt gebruikt om na te gaan of aan de verplichting om de gemiddelde blootstelling te verminderen, is voldaan.
+B. Verplichting om de gemiddelde blootstelling te verminderen
+Vanaf 2030 overschijdt de GBI geen niveau dat:
+1° voor PM2,5:
+a) als de GBI tien jaar eerder < 10,0 μg/m³ was: 10% lager ligt dan de GBI tien jaar eerder of 8,5 µg/m³, als dat lager is, tenzij de GBI al niet hoger ligt dan de concentratiedoelstelling voor gemiddelde blootstelling aan PM2,5 die in punt C is opgenomen;
+b) als de GBI tien jaar eerder < 12,0 µg/m³ en ≥ 10,0 µg/m³ was: 15% lager ligt dan de GBI tien jaar eerder of 9,0 µg/m³, als dat lager is;
+c) als de GBI tien jaar eerder ≥ 12,0 µg/m³ was: 25% lager ligt dan de GBI tien jaar eerder;
+2° voor NO2:
+a) als de GBI tien jaar eerder < 20,0 µg/m³ was: 15% lager ligt dan de GBI tien jaar eerder, of 15,0 µg/m³ als dat lager is, tenzij de GBI al niet hoger ligt dan de concentratiedoelstelling voor gemiddelde blootstelling aan NO2, vermeld in punt 3°;
+b) als de GBI tien jaar eerder ≥ 20,0 µg/m³ was: 25 % lager ligt dan de GBI tien jaar eerder.
+Bij de berekening van de niveaus voor de jaren 2030, 2031 en 2032 kan het jaar 2020 buiten de berekening van de GBI voor het referentiejaar worden gehouden.
+C. Concentratiedoelstellingen voor gemiddelde blootstelling
+```
+
+### flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01 p-567b2133b12a2204ce04e989 (context by lk-40607c35-6cd6-4774-9450-860dff434c8e)
+
+```text
+ART 27. (vanaf 2026-12-11)
+In hetzelfde besluit, het laatst gewijzigd bij het ministerieel besluit van 29 april 2025, wordt afdeling 2.5.7, die bestaat uit artikel 2.5.7.1 tot en met 2.5.7.4, opgeheven.
+```
+
+### flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01 p-b6421ecf9b4749c9fd9549ba (cited by lk-40607c35-6cd6-4774-9450-860dff434c8e)
+
+```text
+ART 28. (vanaf 2026-12-11)
+Bijlage 2.5.3.1 van het besluit van de Vlaamse regering van 1 juni 1995 houdende algemene en sectorale bepalingen inzake milieuhygiëne, ingevoegd bij het besluit van de Vlaamse Regering van 14 januari 2011 en gewijzigd bij het besluit van de Vlaamse Regering van 16 december 2016, wordt vervangen door de bijlage die als bijlage 1 bij dit besluit is gevoegd.
+```
+
+### flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01 p-320cfcfa2d92a60e752a3688 (context by lk-40607c35-6cd6-4774-9450-860dff434c8e)
+
+```text
+ART 29. (vanaf 2026-12-11)
+Bijlage 2.5.3.2 bij hetzelfde besluit, ingevoegd bij het besluit van de Vlaamse Regering van 14 januari 2011, wordt vervangen door de bijlage die als bijlage 2 bij dit besluit is gevoegd.
+```
+
+### flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01 p-34ff4f1999c948f908f13343 (cited by lk-40607c35-6cd6-4774-9450-860dff434c8e)
+
+```text
+PM2,5
+kalenderjaar | 25 µg/m³
+PM10
+1 dag | 50 μg/m3 | mag niet vaker dan 35 keer per kalenderjaar worden overschreden
+kalenderjaar | 40 μg/m3
+stikstofdioxide (NO2)
+1 uur | 200 μg/m3 | mag niet vaker dan 18 keer per kalenderjaar worden overschreden
+kalenderjaar | 40 μg/m3
+zwaveldioxide (SO2)
+1 uur | 350 μg/m3 | mag niet vaker dan 24 keer per kalenderjaar worden overschreden
+1 dag | 125 μg/m3 | mag niet vaker dan 3 keer per kalenderjaar worden overschreden
+benzeen
+kalenderjaar | 5 μg/m3
+koolmonoxide (CO)
+hoogste 8uurgemiddelde van een dag (1) | 10 mg/m3
+lood (Pb)
+kalenderjaar | 0,5 μg/m3
+(1) De hoogste 8-uurgemiddelde concentratie per dag wordt bepaald door analyse van de voortschrijdende gemiddelden over perioden van 8 uur, die ieder uur worden berekend op basis van de uurwaarden. Elk gemiddelde over 8 uur dat zo wordt berekend, telt voor de dag waarop de periode van 8 uur eindigt. Dat wil zeggen dat de eerste berekeningsperiode voor een bepaalde dag loopt van 17 uur op de dag daarvoor tot 1 uur op die dag. De laatste berekeningsperiode loopt van 16 uur tot 24 uur op die dag.
+Tabel 3. Streefwaarden voor de bescherming van de gezondheid van de mens die uiterlijk op 11 december 2026 moeten zijn bereikt
+arseen (As)
+```
+
+### flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01 p-d94155f88de956bb924113cc (cited by lk-ac5fdc0b-8ca4-4187-83f3-e5e1487a326e)
+
+```text
+ART 1. (vanaf 2026-12-11)
+In artikel 1.1.2 van het besluit van de Vlaamse Regering van 1 juni 1995 houdende algemene en sectorale bepalingen inzake milieuhygiëne, het laatst gewijzigd bij het besluit van de Vlaamse Regering van 12 september 2025, worden de definities “LUCHTVERONTREINIGING: MILIEUKWALITEITSNORMEN EN BELEIDSTAKEN (DEEL 2)” vervangen door wat volgt:
+“DEFINITIES LUCHTVERONTREINIGING: MILIEUKWALITEITSNORMEN EN BELEIDSTAKEN (DEEL 2)
+1° agglomeratie: een verstedelijkte zone met een bevolking van meer dan 250.000 inwoners of, in geval van een bevolking van 250.000 inwoners of minder, met een door de Vlaamse Milieumaatschappij vast te stellen bevolkingsdichtheid per km²;
+2° alarmdrempel: een niveau waarboven een kortstondige blootstelling risico’s inhoudt voor de gezondheid van de bevolking als geheel;
+3° antropogene emissie: emissie in de atmosfeer van verontreinigende stoffen door menselijke activiteiten;
+4° AOT40: het gesommeerde verschil, uitgedrukt in (μg/m3).uur, tussen de uurconcentraties boven 80 μg/m3 (= 40 deeltjes per miljard) en 80 μg/m3 over een bepaalde periode. Alleen de uurwaarden worden gebruikt die elke dag tussen 8 en 20 uur Midden-Europese tijd worden gemeten;
+5° arseen, cadmium, lood, nikkel en benzo(a)pyreen: het totale gehalte aan die elementen en verbindingen in de PM10-fractie;
+6° beoordeling: een methode die wordt gebruikt om een niveau te meten, te berekenen, te voorspellen of te ramen;
+7° beoordelingsdrempel: het niveau dat bepaalt welk beoordelingsregime moet worden gebruikt voor de beoordeling van de luchtkwaliteit;
+8° bijdragen van natuurlijke bronnen: emissies van verontreinigende stoffen die niet direct of indirect zijn veroorzaakt door menselijke activiteiten, met inbegrip van natuurverschijnselen, zoals vulkanische uitbarstingen, seismische activiteiten, geothermische activiteiten, bosbranden, stormen, zeezout als gevolg van verstuivend zeewater of de atmosferische opwerveling of verplaatsing van natuurlijke deeltjes uit droge regio’s;
+9° concentratiedoelstelling voor gemiddelde blootstelling: een niveau van de gemiddelde-blootstellingsindex dat moet worden bereikt met het doel de schadelijke gevolgen voor de gezondheid van de mens te verminderen;
+10° gemiddelde-blootstellingsindex (GBI): een gemiddeld niveau dat wordt bepaald op basis van metingen op stedelijkeachtergrondlocaties, verspreid over de territoriale eenheid voor gemiddelde blootstelling, of, als die territoriale eenheid geen stedelijk gebied omvat, op ruraleachtergrondlocaties, en dat de blootstelling van de bevolking weergeeft en wordt gebruikt om te controleren of aan de verplichting om de gemiddelde blootstelling te verminderen en aan de concentratiedoelstelling voor de gemiddelde blootstelling voor die territoriale eenheid is voldaan;
+11° grenswaarde: een niveau dat op basis van wetenschappelijke kennis wordt vastgesteld met als doel schadelijke gevolgen voor de gezondheid van de mens of het milieu te vermijden, te voorkomen of te verminderen, en dat binnen een bepaalde termijn moet worden bereikt en, als het eenmaal is bereikt, niet meer mag worden overschreden;
+12° immissieniveau of immissieconcentratie: de concentratie van een bepaalde stof in de omgevingslucht op een bepaalde plaats, als resultante van verschillende bronnen, inclusief natuurlijke en meteorologische verspreidingskarakteristieken;
+13° inadembaar stof: de inadembare fractie van stof, namelijk de deeltjes die tot in de alveolen van de longen doordringen. Die fractie wordt gedefinieerd als de cumulatieve lognormale verdeling met een aerodynamische mediane diameter van 4,25 μm en een geometrische standaardafwijking van 1,5;
+14° indicatieve metingen: metingen die hetzij met regelmatige tussenpozen gedurende een kalenderjaar, hetzij door middel van aselecte bemonstering worden gedaan om de niveaus vast te stellen overeenkomstig gegevenskwaliteitsdoelstellingen die minder strikt zijn dan die waaraan vaste metingen moeten voldoen;
+15° informatiedrempel: een niveau waarboven kortstondige blootstelling een gezondheidsrisico inhoudt voor bijzonder gevoelige bevolkingsgroepen en kwetsbare groepen en waarbij een onmiddellijke en toereikende informatievoorziening noodzakelijk is;
+16° internationale zeevaart: reizen over zee en in de kustwateren door vaartuigen van alle vlaggen, uitgezonderd vissersvaartuigen, die vertrekken van het grondgebied van het ene land en aankomen op het grondgebied van een ander land;
+17° kritiek niveau: een niveau waarboven directe ongunstige gevolgen kunnen optreden voor sommige receptoren, zoals bomen, andere planten of natuurlijke ecosystemen, maar niet voor de mens;
+```
+
+### flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01 p-7ee85cd1a6cdf5056db532c5 (cited by lk-ac5fdc0b-8ca4-4187-83f3-e5e1487a326e)
+
+```text
+18° landings- en startcyclus: de cyclus die het taxiën na landing en voor vertrek, starten, opstijgen, aanvliegen en landen en alle andere manoeuvres van het vliegtuig die plaatsvinden onder een hoogte van 3000 voet, omvat;
+19° langetermijndoelstelling: een niveau dat op lange termijn moet worden bereikt, behalve als dat door proportionele maatregelen niet kan worden bereikt, met het doel de gezondheid van de mens en het milieu een doeltreffende bescherming te bieden;
+20° LRTAP-verdrag: het verdrag betreffende grensoverschrijdende luchtverontreiniging over lange afstand, gedaan te Genève op 13 november 1979;
+21° lucht: de buitenlucht in de troposfeer, met uitsluiting van plaatsen als gedefinieerd in artikel III.1-1.2, eerste lid van de Codex over het welzijn op het werk van 28 april 2017, waarop bepalingen over gezondheid en veiligheid op de arbeidsplaats van toepassing zijn en waartoe leden van het publiek gewoonlijk geen toegang hebben;
+22° luchtverontreinigingshotspots: locaties binnen een zone met de hoogste concentraties waaraan de bevolking waarschijnlijk direct of indirect wordt blootgesteld gedurende een periode die significant is in verhouding tot de middelingstijd van de grenswaarden of de streefwaarden, ook als het verontreinigingsniveau sterk wordt beïnvloed door de emissies uit bronnen van zware verontreiniging, zoals nabijgelegen drukke en overbelaste wegen, één industriële bron of een industriegebied met veel bronnen, havens, luchthavens, intensieve verwarming van woningen, of een combinatie daarvan;
+23° modelleringstoepassing: toepassing van een modelleringssysteem, opgevat als een keten van modellen en submodellen, met inbegrip van alle noodzakelijke inputgegevens, en de eventuele naverwerking;
+24° monitoringsupersite: een meetstation op een stedelijkeachtergrondlocatie of ruraleachtergrondlocatie dat meerdere bemonsteringspunten combineert om langetermijngegevens over verschillende verontreinigende stoffen te verzamelen;
+25° niveau: de concentratie van een verontreinigende stof in de lucht of de depositie daarvan op oppervlakken binnen een bepaalde tijd;
+26° objectieve raming: informatie over het concentratie- of depositieniveau van een specifieke verontreinigende stof die door een analyse van deskundigen is verkregen en die het gebruik van statistische instrumenten kan omvatten;
+27° oxidatief potentieel van zwevende deeltjes: een maat voor het vermogen van zwevende deeltjes om potentiële doelmoleculen te oxideren;
+28° ozonprecursoren: stoffen die bijdragen tot de vorming van ozon in de onderste luchtlagen;
+29° percentielwaarde Xq: de waarde die op de volgende wijze wordt berekend uit de waarden die over het hele jaar worden gemeten: alle werkelijk gemeten waarden, afgerond op de eenheid van 1 μg/m³, behalve voor de parameters waarvoor een grenswaarde < 5 μg/m³ is voorgeschreven, in welk geval er wordt afgerond op 0,01 μg/m³, worden op een rij gezet en voor elk meetpunt in de volgorde van grootte: X1 ≤ X2 ≤ X3 ≤ .....≤ Xk ≤ ..... ≤ Xn-1 ≤ Xn. Het q-percentiel is de waarde van het element met volgnummer k, waarbij k berekend wordt met de volgende formule: k = q x n, waarbij:
+a) q = 0,98 voor het 98ste percentiel, 0,50 voor het 50ste percentiel, enzovoort;
+b) n = het aantal werkelijk gemeten waarden.
+De berekende waarde van k wordt afgerond op het meest nabijgelegen gehele getal. De percentielwaarde wordt maar als geldig beschouwd als ten minste 75% van de mogelijke waarden beschikbaar zijn en voor het bewuste meetpunt zo veel mogelijk gelijk over de hele referentieperiode zijn verdeeld;
+30° PM2,5: zwevende deeltjes die een op grootte selecterende inlaat, zoals gedefinieerd in de referentiemethode voor bemonsteren en meten van PM2,5 NBN EN 12341 passeren met een efficiëntiegrens van 50% bij een aerodynamische diameter van 2,5 μm;
+31° PM10: zwevende deeltjes die een op grootte selecterende inlaat, zoals gedefinieerd in de referentiemethode voor bemonsteren en meten van PM10 NBN EN 12341, passeren met een efficiëntiegrens van 50% bij een aerodynamische diameter van 10 µm;
+32° polycyclische aromatische koolwaterstoffen: organische verbindingen die bestaan uit ten minste twee versmolten aromatische ringen die volledig uit koolstof en waterstof bestaan;
+33° ruimtelijke representativiteit: een beoordelingsbenadering waarbij de meetgegevens over de luchtkwaliteit die op een bemonsteringspunt waargenomen zijn, representatief zijn voor een duidelijk afgebakend geografisch gebied, voor zover het verschil tussen de meetgegevens binnen dat gebied en de meetgegevens die op het bemonsteringspunt waargenomen zijn, een vooraf bepaald tolerantieniveau niet overschrijdt;
+34° ruraleachtergrondlocaties: plaatsen in landelijke gebieden met een lage bevolkingsdichtheid waar de niveaus representatief zijn voor de blootstelling van de rurale bevolking in het algemeen, de vegetatie en de natuurlijke ecosystemen;
+```
+
+### flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01 p-abe61b33f1ef1f0216e24513 (context by lk-ac5fdc0b-8ca4-4187-83f3-e5e1487a326e)
+
+```text
+35° stedelijkeachtergrondlocaties: plaatsen in stedelijke en voorstedelijke gebieden waar de niveaus representatief zijn voor de blootstelling van de stedelijke bevolking in het algemeen;
+36° stikstofoxiden: de som van het totale aantal volumedelen per miljard (ppbv) van stikstofmonoxide (NO) en stikstofdioxide (NO2), uitgedrukt in massaconcentratie-eenheden van stikstofdioxide (µg/m³);
+37° stof: deeltjes van om het even welke vorm, structuur of dichtheid die in de gasfase onder bemonsteringscondities verstrooid zijn en die kunnen worden opgevangen door filtering onder specifiek omschreven omstandigheden na representatieve bemonstering van het gas dat moet worden geanalyseerd, en die vóór de filter en op de filter achterblijven;
+38° streefwaarde: een niveau dat op basis van wetenschappelijke kennis is vastgesteld met het doel schadelijke gevolgen voor de gezondheid van de mens of het milieu te vermijden, te voorkomen of te verminderen en dat voor zover mogelijk binnen een bepaalde termijn moet worden bereikt;
+39° territoriale eenheid voor gemiddelde blootstelling: een deel van het grondgebied van het Vlaams Gewest dat door de Vlaamse Milieumaatschappij is aangewezen om de gemiddelde-blootstellingsindex te bepalen, en dat overeenkomt met een NUTS 1- of NUTS 2-regio als vermeld in Verordening (EG) nr. 1059/2003 van het Europees Parlement en de Raad of een combinatie van twee of meer aangrenzende NUTS 1- of NUTS 2-regio’s, op voorwaarde dat hun totale gecombineerde omvang kleiner is dan het gehele grondgebied van die lidstaat en niet groter dan 85.000 km²;
+40° totaal gasvormig kwik: elementaire kwikdamp (HG°) en reactief gasvormig kwik, namelijk in water oplosbare kwikverbindingen met een voldoende hoge dampdruk om in de gasfase te bestaan;
+41° totale depositie: de totale massa aan verontreinigende stoffen die binnen een gegeven gebied en gegeven tijdspanne van de atmosfeer wordt overgebracht naar oppervlakten zoals bodem, vegetatie, water of gebouwen;
+42° ultrafijne deeltjes: deeltjes met een diameter van minder dan of gelijk aan 100 nm, waarbij ultrafijne deeltjes worden gemeten als deeltjesaantalconcentratie per kubieke centimeter voor een groottebereik met een ondergrens van 10 nm en voor een groottebereik zonder beperking voor de bovengrens;
+43° vaste metingen: metingen die gedurende ten minste één kalenderjaar op vaste locaties worden uitgevoerd op bemonsteringspunten, hetzij continu, hetzij door aselecte bemonstering, om de niveaus te bepalen overeenkomstig de desbetreffende gegevenskwaliteitsdoelstellingen;
+44° verplichtingen om de gemiddelde blootstelling te verminderen: een procentuele vermindering van de gemiddelde blootstelling van de bevolking, uitgedrukt als een gemiddelde-blootstellingsindex, van een territoriale eenheid voor gemiddelde blootstelling, die wordt vastgesteld met het doel de schadelijke gevolgen voor de gezondheid van de mens te verminderen, die binnen een bepaalde termijn moet worden bereikt en die niet meer mag worden overschreden als die eenmaal bereikt is;
+45° vluchtige organische stoffen, afgekort VOS: organische stoffen van antropogene en biogene bronnen, uitgezonderd methaan, die onder invloed van zonlicht door reactie met stikstofoxiden fotochemische oxidanten kunnen produceren;
+46° zone: een door de Vlaamse Milieumaatschappij afgebakend gedeelte van het grondgebied van het Vlaams Gewest met het oog op de beoordeling en het beheer van de luchtkwaliteit;
+47° zwarte koolstof: koolstofhoudende aerosolen die door lichtabsorptie worden gemeten;
+48° zwaveloxiden (SOX): alle zwavelverbindingen die worden uitgedrukt als zwaveldioxide, waaronder zwaveldioxide (SO2), zwaveltrioxide (SO3), zwavelzuur (H2SO4) en gereduceerde zwavelverbindingen, zoals waterstofsulfide (H2S), mercaptanen en dimethylsulfiden.”.
+```
+
+### flemish-vlarem-ii-1995 p-a14a06e2f2dd6edf31598620 (context by lk-ec132c39-59c2-410e-bc3a-f689f38f26f4)
+
+```text
+ART. 5.17.1.2. (vanaf 2022-11-26)
+```
+
+### flemish-vlarem-ii-1995 p-0777bafc431cc718d757a47e (cited by lk-ec132c39-59c2-410e-bc3a-f689f38f26f4)
+
+```text
+§1. De exploitant van een inrichting die in klasse 1 is ingedeeld, houdt een register of een alternatieve informatiedrager bij waarin, per gevarenpictogram, ten minste de aard of gevarencategorie en hoeveelheden van de opgeslagen gevaarlijke producten worden vermeld.
+Deze gegevens worden zo opgeslagen dat het mogelijk is om op elk ogenblik de hoeveelheden gevaarlijke producten, die in het bedrijf aanwezig zijn, te bepalen.
+```
+
+### flemish-vlarem-ii-1995 p-1f0b655cddf63b78c517007b (cited by lk-ec132c39-59c2-410e-bc3a-f689f38f26f4)
+
+```text
+§2. Het register, vermeld in paragraaf 1, of de alternatieve informatiedrager wordt ter plaatse ter beschikking gehouden van de toezichthouder en dit gedurende een periode van ten minste 1 maand.
+```
+
+### flemish-vlarem-ii-1995 p-67783ff8494ce5fe1851413a (context by lk-ec132c39-59c2-410e-bc3a-f689f38f26f4)
+
+```text
+ART. 5.17.4.1.10. (vanaf 2022-11-26)
+...
+```
+
+### flemish-vlarem-ii-1995 p-3345515c47d45ce2666b30a7 (context by lk-ed48f3df-2489-4fbc-9cb6-2043bab37615)
+
+```text
+ART. 4.4.6.2.5. (vanaf 2019-10-01 tot 2026-12-11)
+Jaarlijks en uiterlijk op 14 maart wordt voor de volledige inrichting het rapporteringsdocument, vermeld in hoofdstuk VI van bijlage 4.4.6, over het vorige kalenderjaar ingevuld. Als het meet- en beheersprogramma wordt toegepast per individuele productie-eenheid, wordt het rapporteringsdocument ingevuld per productie-eenheid.
+Als conform afdeling 4.1.8 een integraal emissiejaarverslag opgemaakt moet worden, wordt dat document als bijlage bij het milieujaarverslag gevoegd.
+Per productie-eenheid wordt een overzichtslijst ter beschikking gehouden van alle apparaten die nog te herstellen zijn, met daarin ten minste de volgende gegevens:
+1° de identificatie van het apparaat;
+2° de datum van de identificatie van het lek;
+3° de geplande hersteltermijn, zijnde één, drie of meer dan drie maanden);
+4° de oorzaak dat het apparaat niet hersteld kan worden binnen een termijn van één of drie maanden en de emissie per jaar (in kg/jaar) die daarmee gepaard gaat, als dat van toepassing is.
+De video-opnames van alle lekkende apparaten die nog te herstellen zijn, en de controle-opnames na herstelling, worden ter beschikking gehouden van de toezichthouder.
+```
+
+### flemish-vlarem-ii-1995 p-4a670db8708e3fb17d08efb8 (cited by lk-ed48f3df-2489-4fbc-9cb6-2043bab37615)
+
+```text
+ART. 4.4.7.2.1. (vanaf 2019-10-01)
+Stuivende stoffen worden in bijlage 4.4.7.1 in stuifcategorieën ingedeeld op basis van de stuifgevoeligheid van de stof en de mogelijkheid om de verstuiving al dan niet door bevochtiging tegen te gaan. De verschillende stuifcategorieën zijn :
+1° SC1 : stuifgevoelig, niet bevochtigbaar;
+2° SC2 : stuifgevoelig, wel bevochtigbaar;
+3° SC3 : nauwelijks stuifgevoelig;
+De minister kan bijlage 4.4.7.1 aanvullen of wijzigen.
+Vanaf 1 januari 2014 bepaalt de exploitant zelf de stuifcategorie op basis van de indeling van vergelijkbare stoffen in bijlage 4.4.7.1 wat betreft de stuifgevoeligheid of op basis van een specifiek daarvoor ontwikkelde test als :
+1° een stof ingedeeld is in de tabel van bijlage 4.4.7.1, maar de fysicochemische eigenschappen gedurende haar verblijftijd op het bedrijfsterrein voortdurend van die aard zijn dat ze in een andere stuifcategorie thuishoort. De exploitant houdt de stuifcategorie en de motivatie ervan ter beschikking van de toezichthoudende overheid;
+2° de stof niet in de tabel van bijlage 4.4.7.1 is ingedeeld.De exploitant legt de stuifcategorie en de motivatie ervan vast en houdt de informatie ter beschikking van de toezichthouder. Bij ontvangst van goederen moet de stuifcategorie en de motivatie ervan vastgelegd zijn voor die goederen op het terrein worden ontvangen. Als bij de ontvangst van de goederen blijkt dat ze tot een andere stuifcategorie behoren dan wat was verwacht, neemt de exploitant onmiddellijk de nodige maatregelen om de stofemissie tot een minimum te beperken.
+```
+
+### flemish-vlarem-ii-1995 p-2a81824dcea2fa57d8d5fe02 (context by lk-ed48f3df-2489-4fbc-9cb6-2043bab37615)
+
+```text
+ART. 4.4.7.2.4. (vanaf 2019-10-01)
+Informatie over onderhoudsbeurten voor de technische installaties, vermeld in artikel 4.4.7.1.1, § 2, wordt bijgehouden en wordt ter inzage gehouden van de toezichthouder.
+```
+
+### flemish-vlarem-ii-1995 p-375f99e3241d22a107c49115 (context by lk-f07b7ae9-ea5e-4081-af38-57023baa9704)
+
+```text
+ART. 4.1.5.5. (vanaf 2017-02-23)
+De exploitant bezorgt op verzoek van de instanties die belast zijn met het uitvoeren van een evaluatie, vermeld in artikel 1.4.4.1, alle gegevens die met toepassing van artikel 1.4.5.1.1, § 1, tweede lid, worden gevraagd.
+```
+
+### flemish-vlarem-ii-1995 p-529b6aa4abc469f1e8bb6584 (cited by lk-f07b7ae9-ea5e-4081-af38-57023baa9704)
+
+```text
+ART. 4.1.6.1. (vanaf 2017-02-23)
+Onverminderd de bepalingen die gelden voor de opslag van gevaarlijke stoffen, gebeurt de tijdelijke opslag van afvalstoffen, in aangepaste verpakkingen en/of afvalcontainers. Deze bepaling is niet van toepassing op inerte afvalstoffen en niet-teerhoudend asfalt. Behoudens afwijkende bepaling in dit besluit of in de omgevingsvergunning voor de exploitatie van de ingedeelde inrichting of activiteit, moeten deze afvalstoffen regelmatig uit de inrichting worden afgevoerd voor verwerking overeenkomstig art. 4.1.6.2.. Het afvoeren van de afvalstoffen moet zodanig geschieden dat zich geen afval buiten de inrichting kan verspreiden.
+```
+
+### flemish-vlarem-ii-1995 p-dee5b1d0e8aca36fd2252012 (context by lk-f07b7ae9-ea5e-4081-af38-57023baa9704)
+
+```text
+ART. 4.1.6.2. (vanaf 2017-02-23)
+```
+
+### flemish-vlarem-ii-1995 p-0e9d7bc21b66e92bc2bce96d (context by lk-f07b7ae9-ea5e-4081-af38-57023baa9704)
+
+```text
+ART. 3.1.1. (vanaf 2017-02-23)
+```
+
+### flemish-vlarem-ii-1995 p-daba1ad11a1c421daa62aa5a (cited by lk-f07b7ae9-ea5e-4081-af38-57023baa9704)
+
+```text
+§ 1. De bepalingen van de delen 3, 4 en 5 van dit besluit zijn getroffen ter uitvoering van het decreet van 28 juni 1985 betreffende de milieuvergunning, titel III of titel V van het decreet van 5 april 1995 houdende algemene bepalingen inzake milieubeleid. Ze zijn van toepassing alle ingedeelde inrichtingen of activiteiten, vermeld in artikel 5.1.1, 8°, van het decreet van 5 april 1995 houdende algemene bepalingen inzake milieubeleid.
+```
+
+### flemish-vlarem-ii-1995 p-f5d820cbdf247c4823fea65f (context by lk-f07b7ae9-ea5e-4081-af38-57023baa9704)
+
+```text
+§ 2. Voor nieuwe inrichtingen gelden ze onmiddellijk. Ze gelden eveneens onmiddellijk voor:
+- inrichtingen of onderdelen ervan waarvan de exploitatie niet meer vergund is en waarvoor voor het verstrijken van de vergunningstermijn geen aanvraag tot hervergunning is ingediend of melding is gebeurd,
+- inrichtingen of onderdelen ervan waarvan de exploitatie na uitputting van de beroepsmiddelen definitief geweigerd werd.
+```
+
+### flemish-vlarem-ii-1995 p-331b2274535fbb4520fc2a3f (context by lk-f765182f-6f7b-4930-b588-161199192f4a)
+
+```text
+§ 3. Wanneer gassen gekenmerkt door gevarenpictogram GHS02 volgens de CLP-verordening van een veiligheidsklep naar de openlucht geëvacueerd worden zijn onderstaande regels op de uitmonding van toepassing :
+1° indien er zich binnen een straal van 5 m van de uitmonding een ventilatie- en/of luchttoevoeropening bevindt van een gebouw of een ruimte waarin zich gas kan ophopen, dan moet de evacuatieleiding uitmonden op een hoogte van ten minste 3 m boven het maaiveld, en ten minste 1 m hoger zijn dan dit gebouw;
+2° de uitmonding gebeurt op een veilige plaats, ten minste 1 m verwijderd van ontstekingsbronnen (waaronder niet-explosieveilig elektrisch materieel);
+3° de uitmonding moet ten minste 1 m zijn verwijderd van het verharde gedeelte van een voor publiek vrij toegankelijk terrein;
+4° de uitmonding moet zich bevinden op een voldoende verluchte plaats waar geen gasophoping kan plaatsvinden.
+Een andere configuratie, die volgens een milieudeskundige in de discipline houders voor gassen of gevaarlijke stoffen minstens even veilig is voor de omgeving, gelet op de aard van het gas en de omgeving, is eveneens toegestaan.
+```
+
+### flemish-vlarem-ii-1995 p-42346bc451cc6d84066dafe1 (cited by lk-f765182f-6f7b-4930-b588-161199192f4a)
+
+```text
+ART. 5.16.1.5. (vanaf 2015-06-01)
+```
+
+### flemish-vlarem-ii-1995 p-8b8d94daf02c3fa770fadd97 (cited by lk-f765182f-6f7b-4930-b588-161199192f4a)
+
+```text
+§ 1. De elektrische installaties, toestellen en verlichtingstoestellen moeten beantwoorden aan de voorschriften van de Codex voor het Welzijn op het Werk en van het AREI (Algemeen Reglement op de Elektrische Installaties), in het bijzonder de artikelen die handelen over ruimten waarin een ontplofbare atmosfeer kan ontstaan.
+```
+
+### flemish-vlarem-ii-1995 p-fe7223c8d77071559d2b125a (cited by lk-f765182f-6f7b-4930-b588-161199192f4a)
+
+```text
+§2. De installatie moet beantwoorden aan de voorschriften vermeld in het koninklijk besluit van 26 maart 2003 betreffende het welzijn van de werknemers die door explosieve atmosferen gevaar kunnen lopen.
+```
+
+### flemish-vlarem-ii-1995 p-604229024e4224915f19692b (cited by lk-f765182f-6f7b-4930-b588-161199192f4a)
+
+```text
+§ 3. Bij installaties met gassen gekenmerkt door gevarenpictogram GHS02 volgens de CLP-verordening moeten de reservoirs, de metalen steunen, de verschillende met flenzen verbonden gedeelten van buisleidingen en alle metalen onderdelen zich voortdurend onder hetzelfde elektrische potentiaal bevinden. Daartoe zijn deze verschillende elementen met elkaar verbonden door een systeem van doelmatige geleiders. Andere systemen die een gelijkwaardige beveiliging bieden, kunnen toegelaten worden door een milieudeskundige in de discipline houders voor gassen of gevaarlijke stoffen.
+```
+
+### flemish-vlarem-ii-1995 p-a732b6a0e8dee6ec7d6c2189 (cited by lk-f765182f-6f7b-4930-b588-161199192f4a)
+
+```text
+§ 4. De exploitant houdt elk keuringsattest van de elektrische installatie en, indien van toepassing, het zoneringsplan ter inzage van de milieudeskundige in de discipline houders voor gassen of gevaarlijke stoffen en van de toezichthouder en dit ten minste tot het attest van het tweede navolgende gelijkaardige onderzoek beschikbaar is.
+```
+
+### flemish-vlarem-ii-1995 p-8a9c05863872fd03c8cd9894 (context by lk-f765182f-6f7b-4930-b588-161199192f4a)
+
+```text
+ART. 5.16.1.6. (vanaf 2014-10-04)
+```
+
+### flemish-vlarem-ii-1995 p-98f4cfe41fe103718b5d4037 (context by lk-f765182f-6f7b-4930-b588-161199192f4a)
+
+```text
+§3. Als gassen gekenmerkt door gevarenpictogram GHS02 (groep 1) van een veiligheidsklep naar de openlucht geëvacueerd worden, zijn onderstaande regels op de uitmonding van toepassing:
+1° als er zich binnen een straal van 5 m van de uitmonding een ventilatie- of luchttoevoeropening bevindt van een gebouw of een ruimte waarin zich gas kan ophopen, dan moet de evacuatieleiding uitmonden op een hoogte van ten minste 3 m boven het maaiveld, en ten minste 1 m hoger zijn dan dit gebouw;
+2° de uitmonding gebeurt op een veilige plaats, ten minste 1 m verwijderd van ontstekingsbronnen (waaronder niet-explosieveilig elektrisch materieel);
+3° de uitmonding is ten minste 1 m verwijderd van het verharde gedeelte van een voor publiek vrij toegankelijk terrein;
+4° de uitmonding bevindt zich op een voldoende verluchte plaats waar geen gasophoping kan plaatsvinden.
+Een andere configuratie, die volgens een milieudeskundige in de discipline houders voor gassen of gevaarlijke stoffen minstens even veilig is voor de omgeving, gelet op de aard van het gas en de omgeving, is eveneens toegestaan.
+```
+
+### flemish-vlarem-ii-1995 p-e34df77c3fc8ae915b09fe24 (cited by lk-f765182f-6f7b-4930-b588-161199192f4a)
+
+```text
+ART. 5.17.3.1.5. (vanaf 2015-06-01)
+```
+
+### flemish-vlarem-ii-1995 p-ddf0de2f9790279597933031 (context by lk-f765182f-6f7b-4930-b588-161199192f4a)
+
+```text
+§1. De elektrische installaties, toestellen en verlichtingstoestellen beantwoorden aan de voorschriften van de Codex voor het Welzijn op het Werk en van het Algemeen Reglement op de Elektrische Installaties, in het bijzonder de artikelen die handelen over ruimten waarin een ontplofbare atmosfeer kan ontstaan.<?xml:namespace prefix = o ns = "urn:schemas-microsoft-com:office:office" />
+```
+
+### flemish-vlarem-ii-1995 p-fee501086fc19440841a13c0 (cited by lk-f765182f-6f7b-4930-b588-161199192f4a)
+
+```text
+§2. De installatie moet beantwoorden aan de voorschriften vermeld in het koninklijk besluit van 26 maart 2003 betreffende het welzijn van de werknemers die door explosieve atmosferen gevaar kunnen lopen.
+```
+
+### flemish-vlarem-ii-1995 p-b0f51fcce82edca127be4d14 (context by lk-f765182f-6f7b-4930-b588-161199192f4a)
+
+```text
+§3. Bij installaties met gassen gekenmerkt door gevarenpictogram GHS02 (groep 1) bevinden de reservoirs, de metalen steunen, de verschillende met flenzen verbonden gedeelten van buisleidingen en alle metalen onderdelen zich voortdurend onder hetzelfde elektrische potentiaal. Daartoe zijn deze verschillende elementen met elkaar verbonden door een systeem van doelmatige geleiders. Andere systemen die een gelijkwaardige beveiliging bieden, kunnen toegelaten worden door een milieudeskundige in de discipline houders voor gassen of gevaarlijke stoffen.
+```
+
+### flemish-vlarem-ii-1995 p-0b061f507b0a41faca9eaf0c (cited by lk-fae62dbf-0ee3-4556-a1cb-a2930af3ecc3)
+
+```text
+§ 1. De exploitant treft ter naleving van de bepalingen van dit hoofdstuk, de nodige maatre-gelen om de geluidsproductie aan de bron en de geluidsoverdracht naar de omgeving te beperken. Naargelang van de omstandigheden en op basis van de technologisch verantwoorde mogelijkheden volgens de beste beschikbare tech-nieken wordt hierbij gebruikgemaakt van een oordeelkundige (her)schikking van de geluidsbronnen, geluidsarme installaties en toestellen, geluidsisolatie en/of -absorptie en/of -afscherming.
+```
+
+### flemish-vlarem-ii-1995 p-6d9444f521eefa692a5278f7 (cited by lk-fae62dbf-0ee3-4556-a1cb-a2930af3ecc3)
+
+```text
+§ 2. Tenzij voor bepaalde categorieën van inrichtingen in dit besluit andere bepalingen zijn opgenomen, zijn de bepalingen, vermeld in afdeling 4.5.2, 4.5.3, 4.5.4 en 4.5.5 van dit besluit van toepassing, uitgezonderd tijdens de eigenlijke bouw-, sloop- of wegenwerken.
+```
+
+### flemish-vlarem-ii-1995 p-45297ed4abecc1046b30513c (context by lk-fae62dbf-0ee3-4556-a1cb-a2930af3ecc3)
+
+```text
+ART 4.5.7.0.1. (vanaf 2022-11-26)
+Deze afdeling is van toepassing op de laad- en losverrichtingen met vrachtwagens bij inrichtingen die cumulatief aan de volgende voorwaarden voldoen :
+1° de inrichting valt onder categorie 47.11 van het referentiekader voor de productie en de verspreiding van statistieken met betrekking tot economische activiteiten in Europa (NACE 2008). Deze categorie wordt omschreven als detailhandel in niet-gespecialiseerde winkels waarbij voedings- en genotsmiddelen overheersen;
+2° de inrichting omvat een activiteit als vermeld in rubriek 16.3.2 van de indelingslijst;
+3° de inrichting is uitgerust met een bedrijfseigen laad- en losplaats. Een bedrijfseigen laad- en losplaats is een specifieke plaats binnen de perceelsgrenzen van de inrichting die ingericht is voor het laden en lossen van goederen.
+```
+
+### flemish-vlarem-ii-1995 p-22a96af34aa7779253a26a02 (context by lk-fae62dbf-0ee3-4556-a1cb-a2930af3ecc3)
+
+```text
+ART. 4.5.1.1. (vanaf 2022-11-26)
+```
+
+### flemish-vlarem-ii-1995 p-9e6f5f0d0737485fcb5bdd6c (context by lk-fd397969-82c9-488f-bb4d-cd337b32dc7b)
+
+```text
+2° | van meer dan 2 m3/h tot en met 100 m3/h | 2 | M,T
+3° | van meer dan 100 m3/h | 1 | M,T | B | M2
+3.6. | afvalwaterzuiveringsinstallaties, met inbegrip van het lozen van het effluentwater en het ontwateren van de bijbehorende slibproductie:
+1. | voor de behandeling van ander huishoudelijk afvalwater dan huishoudelijk afvalwater dat afkomstig is van woongelegenheden, met een debiet van meer dan 600 m³/jaar | 3
+2. | […]
+3. | voor de behandeling van bedrijfsafvalwater dat al of niet een of meer van de gevaarlijke stoffen, vermeld in bijlage 2C, bevat in hogere concentraties dan de indelingscriteria, vermeld in de kolom “indelingscriterium GS (gevaarlijke stoffen)” van artikel 3 van bijlage 2.3.1 van dit besluit, met uitzondering van de inrichtingen die in rubriek 3.6.5 ingedeeld zijn, met een effluent: Opmerking: Als het indelingscriterium GS voor een lozingsparameter lager ligt dan de rapportagegrens, vermeld in artikel 4 van bijlage 4.2.5.2 bij dit besluit, wordt voor deze parameter de rapportagegrens gehanteerd.
+1° | tot en met 5 m3/h:
+a) | als het effluentwater geen hogere concentratie van gevaarlijke stoffen dan de voormelde concentraties bevat | 3
+b) | als het effluentwater een of meer gevaarlijke stoffen in een hogere concentratie dan de voormelde concentraties bevat | 2 | M,T
+2° | van meer dan 5 m3/h tot en met 50 m3/h | 2 | M,T | | | A
+3° | van meer dan 50 m3/h | 1 | M | A | M2 | B
+4. | voor de behandeling van afvalwater, aangevoerd via openbare riolen of collectoren met een zuiveringscapaciteit:
+1° | […]
+2° | van meer dan 20 tot 500 inwonerequivalenten | 2 | M,T
+3° | met een capaciteit van 500 tot 100.000 inwonerequivalenten | 1 | M | A | M2 | O
+4° | met een capaciteit van 100.000 inwonerequivalenten of meer | 1 | M | A | M1 | A
+5. | voor de behandeling van kwikhoudend afvalwater, afkomstig van tandartspraktijken (amalgaamafscheiders) | 3
+6. | [...]
+| 7. | een zelfstandige geëxploiteerde behandeling, met uitzondering van de behandelingen inzake stedelijk afvalwater, van afvalwater ten dienste van een of meer activiteiten, aangeduid met een “X” in de vierde kolom van deze lijst | 1 | M,X | A | M1 | A,S
+3.7. | Het lozen van bedrijfsafvalwater afkomstig van het gebruik van oppervlaktewater uitsluitend voor thermische energieopslag en teruglozing in hetzelfde oppervlaktewater met een debiet:
+```
+
+### flemish-vlarem-ii-1995 p-ab5c9999bcfb83604d2c17bd (cited by lk-fd397969-82c9-488f-bb4d-cd337b32dc7b)
+
+```text
+1° | tot en met 2 m3/h | 3
+2° | van meer dan 2 m3/h tot 100 m3/h | 2 | M
+3° | van meer dan 100 m3/h | 1 | M
+3.8 | | Het lozen van bemalingswater, afkomstig van een bemaling, ingedeeld in rubriek 53.1, 1°, 53.2 of 53.5. Opmerkingen: Het toepassen van een afvalwaterzuiveringsinstallatie is inbegrepen in deze rubriek. De volgende inrichtingen zijn niet ingedeeld in deze rubriek: a) het, al dan niet via een afvalwaterzuiveringsinstallatie, lozen van bemalingswater dat geen gevaarlijke stoffen bevat als vermeld in bijlage 2C, die bij dit besluit is gevoegd, in concentraties die hoger zijn dan de toetsingswaarden, vermeld in artikel 4.2.9.1, §3, 4°, van dit besluit; b) het, al dan niet via een afvalwaterzuiveringsinstallatie, lozen van bemalingswater dat geen gevaarlijke stoffen bevat als vermeld in bijlage 2C, die bij dit besluit is gevoegd, in concentraties die hoger zijn dan tien keer de toetsingswaarden, vermeld in artikel 4.2.9.1, §3, 4°, van dit besluit, met een maximaal debiet van 1000 m³ per dag bij een bemaling met een duur van maximaal zes maanden; c) het, al dan niet via een afvalwaterzuiveringsinstallatie, lozen van ander bemalingswater dan potentieel verontreinigd bemalingswater van maximaal 1000m³ per dag bij een bemaling van maximaal zes maanden; d) het, al dan niet via een afvalwaterzuiveringsinstallatie, lozen van ander bemalingswater dan potentieel verontreinigd bemalingswater van maximaal 1000m³ per dag bij een bemaling voor de aanleg van lijninfrastructuur met openbaar karakter voor de duur van de werken.
+| 1° | met een geloosd debiet van maximaal 2500 m³ per dag
+| | a) afkomstig van een bemaling met een duur van maximaal twaalf maanden, en de concentraties aan gevaarlijke stoffen als vermeld in bijlage 2C, die bij dit besluit is gevoegd, zijn lager of gelijk aan 1) voor de prioritair gevaarlijke stoffen: de toetsingswaarden, vermeld in artikel 4.2.9.1, §3, 4°, van dit besluit , en 2) voor de overige gevaarlijke stoffen tien keer de toetsingswaarden, vermeld in artikel 4.2.9.1, §3, 4°, van dit besluit | 3
+| | b) afkomstig van een andere bemaling dan de bemaling, vermeld in 1°, a) | 2 | M, T
+| 2° | met een geloosd debiet van meer dan 2500 m³ per dag | 1 | M, T
+Art. Rubriek 4 tot 7.14. (vanaf 2026-11-03)
+4. | Bedekkingsmiddelen (verven, vernissen, inkten, emails, metaalpoeders en analoge producten, afbijt- en beitsmiddelen, oppervlaktebehandeling)
+| Opmerking: onder afbijtmiddelen vallen hier niet de beitsmiddelen, die vallen onder rubriek 29.5.7, die gebruikt worden voor het verwijderen van anorganische verontreinigingen van een metallisch substraat.
+4.1. | inrichtingen voor de productie van lak, verf, drukinkten of pigmenten, alsook voor het bereiden van bedekkingsmiddelen, met een geïnstalleerde totale drijfkracht van:
+1° | 5 kW tot en met 10 kW | 3
+2° | meer dan 10 kW tot en met 200 kW | 2 | T | | | B
+3° | meer dan 200 kW | 1 | M,T | A | M2 | B
+4.2. | inrichtingen voor het aanbrengen van bedekkingsmiddelen door indompeling | 2 | | | | B
+4.3. | inrichtingen voor het mechanisch, pneumatisch of elektrostatisch aanbrengen van bedekkingsmiddelen Uitzondering (uitgezonderd het aanbrengen van bedekkingsmiddelen met behulp van rol, spuitbus, kwast of borstel, het aanbrengen van bedekkingsmiddelen aan een gebouw of een andere vaste constructie, en het aanbrengen van wegmarkeringen en de activiteiten, vermeld in rubriek 11 (drukken)) Opmerking
+a) | inrichtingen, voorzien van een filterinstallatie met gebruik van actieve kool voor de adsorptie van de afvalgassen of een gelijkwaardige installatie, alsook inrichtingen waar uitsluitend bedekkingsmiddelen met minder dan 150 g VOS/l worden aangebracht, met een geïnstalleerde totale drijfkracht van:
+1° | i) | 5 kW tot en met 60 kW, als de inrichting volledig is gelegen in een industriegebied | 3 | | | | A
+ii) | 5 kW tot en met 25 kW, als de inrichting volledig of gedeeltelijk is gelegen in een ander gebied ander dan het industriegebied, vermeld in i) | 3 | | | | A
+```
+
+### flemish-vlarem-ii-1995 p-475c7bf15ca2c448428309a1 (context by lk-fd397969-82c9-488f-bb4d-cd337b32dc7b)
+
+```text
+2° | i) | meer dan 60 kW tot en met 200 kW, als de inrichting volledig is gelegen in een industriegebied | 2 | T,G | | | A
+ii) | meer dan 25 kW tot en met 200 kW, als de inrichting volledig of gedeeltelijk is gelegen in een ander gebied dan het industriegebied, vermeld in i) | 2 | T,G | | | A
+3° | meer dan 200 kW | 2 | T,G | B | | A
+b) | inrichtingen waarin bedekkingsmiddelen worden aangebracht met een maximaal gehalte aan vluchtige organische stoffen, zoals conform de EG-richtlijn 2004/42/EG, bepaald in bijlage 2A en 2B van het koninklijk besluit van 7 oktober 2005 inzake de reductie van het gehalte aan vluchtige organische stoffen in bepaalde verven en vernissen en in producten voor het overspuiten van voertuigen (voetnoot zie achteraan bijlage 1), met een geïnstalleerde totale drijfkracht van:
+1° | i) | 5 kW tot en met 60 kW, als de inrichting volledig is gelegen in een industriegebied | 3 | | | | A
+ii) | 5 kW tot en met 25 kW, als de inrichting volledig of gedeeltelijk is gelegen in een ander gebied dan het industriegebied, vermeld in i) | 3 | | | | A
+2° | i) | meer dan 60 kW tot en met 200 kW, als de inrichting volledig is gelegen in een industriegebied | 2 | T,G | | | A
+ii) | meer dan 25 kW tot en met 200 kW, als de inrichting volledig of gedeeltelijk is gelegen in een ander gebied dan het industriegebied, vermeld in i) | 2 | T,G | | | A
+3° | | meer dan 200 kW | 2 | T,G | B | | A
+c) | andere inrichtingen voor het mechanisch, pneumatisch of elektrostatisch aanbrengen van bedekkingsmiddelen dan de inrichtingen, vermeld in a) en b), met een geïnstalleerde totale drijfkracht van:
+1° | i) | 5 kW tot en met 25 kW, als de inrichting volledig is gelegen in een industriegebied | 3 | | | | A
+ii) | 5 kW tot en met 10 kW, als de inrichting volledig of gedeeltelijk is gelegen in een ander gebied dan het industriegebied, vermeld in i) | 3 | | | | A
+2° | i) | meer dan 25 kW tot en met 200 kW, als de inrichting volledig is gelegen in een industriegebied | 2 | T | | | A
+ii) | meer dan 10 kW tot en met 200 kW, als de inrichting volledig of gedeeltelijk is gelegen in een ander gebied dan het industriegebied, vermeld in i) | 2 | T | | | A
+3° | | meer dan 200 kW | 2 | T,G | A | | A
+4.4. | inrichtingen voor het thermisch behandelen (bij een temperatuur van 100 °C of meer) van voorwerpen, bedekt met bedekkingsmiddelen, als het inwendige volume van de ovens groter is dan 0,25 m3 | 2 | | | | A
+4.5. | opslagplaatsen voor meer dan 10 ton bedekkingsmiddelen, met uitzondering van de opslagplaatsen, vermeld in rubriek 17 en 48 | 2 | T | | | A
+4.6. | de oppervlaktebehandeling van stoffen, voorwerpen of producten met behulp van organische oplosmiddelen, in het bijzonder voor het appreteren, bedrukken, het aanbrengen van een laag, het ontvetten, het vochtdicht maken, lijmen, verven reinigen of impregneren, met een verbruikscapaciteit van : Er kan overlapping zijn met deelrubrieken van rubriek 29 en 41
+a) meer dan 150 kg organisch oplosmiddel per uur | 1 | G,M,T,X | A | M1 | B,S
+b) meer dan 200 ton per jaar | 1 | G,M,T,X | A | M1 | B,S
+```
+
