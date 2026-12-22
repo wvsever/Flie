@@ -5953,7 +5953,7 @@ class ReadOperationsTest(Fixture):
 class BatchedPersistenceTest(Fixture):
     def test_all_response_write_modes_refuse_destructive_parent_change(self):
         for mode in ("cold", "guarded", "publication", "full-index", "warm"):
-            for change in ("rewind", "delete"):
+            for change in ("rewind", "delete", "replace"):
                 with self.subTest(mode=mode, change=change):
                     branch = f"synthetic-response-{mode}-{change}"
                     ref = f"refs/heads/{branch}"
@@ -5973,8 +5973,10 @@ class BatchedPersistenceTest(Fixture):
                             changed = True
                             if change == "rewind":
                                 git(self.origin, "update-ref", ref, earlier, observed)
-                            else:
+                            elif change == "delete":
                                 git(self.origin, "update-ref", "-d", ref, observed)
+                            else:
+                                git(self.origin, "update-ref", ref, published_head, observed)
                         return real_git(*args, **kwargs)
 
                     options = {}
@@ -5993,12 +5995,14 @@ class BatchedPersistenceTest(Fixture):
                     with self.assertRaisesRegex(claims.LedgerError, "response history changed"):
                         store.write({"responses/fourth.json": b"fourth"}, "retry after reset")
                     self.assertTrue(changed)
+                    self.assertEqual(store.tip, observed)
                     if change == "rewind":
                         self.assertEqual(git(self.origin, "rev-parse", ref), earlier)
-                    else:
+                    elif change == "delete":
                         self.assertEqual(git(self.seed, "ls-remote", "--heads", "origin", ref), "")
+                    else:
+                        self.assertEqual(git(self.origin, "rev-parse", ref), published_head)
                     self.assertEqual(git(self.seed, "ls-remote", "--heads", "origin", publication_ref), "")
-
 
     def test_response_exact_cas_retries_forward_contention_with_atomic_publication(self):
         for initial in (True, False):
