@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-ff31ea81-68f1-46c1-8ed6-405e0d1db740",
+  "sessionId": "gpt-state-integrity-20261221",
+  "operation": "defects.report",
+  "parameters": {
+    "component": "executor",
+    "defectKey": "response-store-cold-write-parent-lease-missing",
+    "title": "Response store cold and atomic writes lack exact-parent ref binding",
+    "expected": "All response-store writes bind the exact response ref parent or initial absence; destructive ref changes fail closed without losing immutable records, including atomic publication writes.",
+    "actual": "Hosted isolated fixture confirmed all six expected-refusal failures: cold, guarded and atomic publication modes each accepted rewind and deletion of the observed response ref.",
+    "reproduction": "Diagnostic PR #1160 at 4bb4a298681fd160a450742ee597858f7adba535; GitHub Actions run 50989340335, job 157416338975, test_all_response_write_modes_refuse_destructive_parent_change. The 307-test remote suite reported exactly six failures, all in this test. Synthetic bare repositories only. Factory receipts are context and claim evidence, not the failing test.",
+    "impact": "Unexpected history changes were accepted in each affected persistence mode. The shared response branch stores immutable receipts, staged payloads and publication markers; no live corruption established. Fix PR #1167 adds exact-ref CAS and atomic forward-contention tests.",
+    "evidenceRequestIds": [
+      "fr-7c8a9b70-21e1-4fd8-a5d1-2be2b8c2cfea",
+      "fr-ae7e2a56-a3cc-4d34-aea1-6825b7f9d1f6"
+    ]
+  },
+  "baseCommit": "3dceae12608c9756cb027fe08fa74c4bfdb479d7",
+  "createdAt": "2026-12-22T06:39:30Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
