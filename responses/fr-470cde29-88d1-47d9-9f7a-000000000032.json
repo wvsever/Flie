@@ -1,0 +1,63 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-22T20:32:58Z",
+  "executorCommit": "048e4c0a4ec3ced86e06f88a4fbf4fda9310141b",
+  "requestCommit": "f439e2bf90de1f45acb8c1abe1bcb4ee9d9655e9",
+  "resourceUsage": {
+   "processCpuNanoseconds": 3127269536,
+   "processPeakRssBytes": 1144320000,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 3127269767,
+   "waitedChildCpuNanoseconds": 3094000,
+   "waitedChildPeakRssBytes": 1144320000
+  },
+  "runAttempt": "1",
+  "runId": "51162429155",
+  "startedAt": "2026-12-22T20:32:55Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 669,
+   "path": "responses/fr-470cde29-88d1-47d9-9f7a-000000000032/package.json",
+   "sha256": "5775cfa90bfa7d23355d23206187c93a2fe8888a6a0da8b446bd3baf260abbb6"
+  },
+  {
+   "bytes": 5518,
+   "path": "responses/fr-470cde29-88d1-47d9-9f7a-000000000032/reconciliation-review.json",
+   "sha256": "cf3fc23d90a9899e8804485d6fe7054d596af94535c75d1fc6eef0229f5953c6"
+  }
+ ],
+ "operation": "reconciliation.define",
+ "requestId": "fr-470cde29-88d1-47d9-9f7a-000000000032",
+ "requestSha256": "4d0d9f2fe57d666b363805104e627d924ecf48ff20904480ebfbcf0bc665f0a2",
+ "result": {
+  "manifestSha256": "0981386357a23245139932d464333775e9266c30db0113f90d9e6a054c8760af",
+  "package": {
+   "baseCommit": "048e4c0a4ec3ced86e06f88a4fbf4fda9310141b",
+   "members": [
+    {
+     "digest": "544fa5eca3cd3d07784bec5b08ebfad3bc7631c9def708c5cd9762fd05f7c980",
+     "id": "lk-0233dfbc-d6b1-4976-99bf-80a6c300e51b"
+    }
+   ],
+   "packageId": "lp-ba79228ab54121077d847fc5",
+   "protocolVersion": "1.1.0",
+   "reconciliationTargetDigests": {
+    "lk-0233dfbc-d6b1-4976-99bf-80a6c300e51b": "dcd104bff96a8a230d04ea1bb9069cf645c3d2e615f14da280d24a7e849021e0"
+   },
+   "scope": "reconciliation:a2436922dc2a4ea3f5ceb2b04e59d9883ec742a1e42ca1e50d0c532f6fc65645",
+   "selectors": [
+    {
+     "phase": "INITIAL_REVIEW",
+     "propositionId": "lk-0233dfbc-d6b1-4976-99bf-80a6c300e51b"
+    }
+   ],
+   "size": 1
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "gpt62-lr7c-279-365-20261222",
+ "status": "OK"
+}
