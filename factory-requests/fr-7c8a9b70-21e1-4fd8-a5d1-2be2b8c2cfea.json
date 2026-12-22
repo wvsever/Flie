@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-7c8a9b70-21e1-4fd8-a5d1-2be2b8c2cfea",
+  "sessionId": "gpt-state-integrity-20261221",
+  "operation": "defects.report",
+  "parameters": {
+    "component": "executor",
+    "defectKey": "response-store-cold-write-parent-lease-missing",
+    "title": "Response store cold and atomic writes lack exact-parent ref binding",
+    "expected": "All response-store writes bind the exact response ref parent or initial absence; destructive ref changes fail closed without losing immutable records, including atomic publication writes.",
+    "actual": "Static inspection of remotestore.Store.write shows only the warm path attaches a response-ref lease; guarded, cold and atomic publication paths use an ordinary push. Refresh also forgets the observed tip outside warm retries. The response ref can move before push without exact-parent refusal. Hosted reproduction pending.",
+    "reproduction": "Use an isolated bare repository with two response commits. With a fresh store, use a test-only hook just before push to rewind or delete its observed response ref. Exercise cold, guarded and atomic publication writes; assert failure, unchanged response ref and no publication ref creation. Distinct from #1146 (claims.GitBackend) and #1136 (file/directory collision). Source pinned at a82cd8e4322848dc73ab1370d1056f43e5199fb3.",
+    "impact": "An unexpected response history change may be masked or later accepted as a fresh baseline, risking loss of immutable receipts, staged payloads and publication markers. No live corruption established.",
+    "evidenceRequestIds": [
+      "fr-9fd37b30-92e4-4d60-a364-0fc95e29dca1",
+      "fr-e92680cf-21d0-41bd-a24c-f0df22579f16"
+    ]
+  },
+  "baseCommit": "a82cd8e4322848dc73ab1370d1056f43e5199fb3",
+  "createdAt": "2026-12-22T06:19:15Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
