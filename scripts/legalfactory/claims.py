@@ -76,7 +76,20 @@ def encode(data):
 
 
 class FileBackend:
-    """One JSON file, exclusive flock, atomic replace."""
+    """One JSON file, exclusive flock, durable atomic replace."""
+
+    @staticmethod
+    def _sync_directory_chain(directory):
+        # Synchronize bottom-up, including newly created ancestor entries.
+        # Do not stop at an existing directory: it may have been created by
+        # a concurrent writer or an earlier interrupted transaction.
+        directory = directory.resolve()
+        for path in (directory, *directory.parents):
+            fd = os.open(path, os.O_RDONLY | os.O_DIRECTORY)
+            try:
+                os.fsync(fd)
+            finally:
+                os.close(fd)
 
     def __init__(self, path):
         self.path = pathlib.Path(path)
@@ -96,11 +109,25 @@ class FileBackend:
             changed, failure = apply(data)
             if changed:
                 temp = self.path.with_name(self.path.name + f".{os.getpid()}.tmp")
-                with open(temp, "wb") as out:
-                    out.write(encode(data))
-                    out.flush()
-                    os.fsync(out.fileno())
-                os.replace(temp, self.path)
+                replaced = False
+                try:
+                    with open(temp, "wb") as out:
+                        out.write(encode(data))
+                        out.flush()
+                        os.fsync(out.fileno())
+                    os.replace(temp, self.path)
+                    replaced = True
+                    self._sync_directory_chain(self.path.parent)
+                except OSError as error:
+                    # A post-replace failure is an ambiguous durability outcome.
+                    # Never roll back visible state or retry the mutation blindly.
+                    if replaced:
+                        raise LedgerError("ledger replaced but directory sync failed; reread before retry") from error
+                    try:
+                        temp.unlink(missing_ok=True)
+                    except OSError:
+                        pass
+                    raise LedgerError("ledger write failed before replacement") from error
             if failure:
                 raise failure
             return data["revision"]
