@@ -228,8 +228,8 @@ class ClaimTests(unittest.TestCase):
                 data["revision"] += 1
                 return True, None
 
-            with mock.patch.object(claims.os, "fsync", side_effect=record_sync), \\
-                    mock.patch.object(claims.os, "replace", side_effect=record_replace):
+            with (mock.patch.object(claims.os, "fsync", side_effect=record_sync),
+                  mock.patch.object(claims.os, "replace", side_effect=record_replace)):
                 self.assertEqual(backend.transaction(apply, "synthetic ledger"), 1)
             renamed = events.index(("replace",))
             self.assertTrue(any(event[0] == "file" for event in events[:renamed]))
