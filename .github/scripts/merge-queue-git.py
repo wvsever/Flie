@@ -19,10 +19,19 @@ import urllib.request
 
 SHA = re.compile(r"[0-9a-f]{40}\Z")
 MAX_OUTPUT = 64 * 1024 * 1024
+MAX_PINNED_BLOB_READS = 256
 
 
 class GitUnavailable(ValueError):
     """The exact local comparison could not be established."""
+
+
+class PinnedBlobUnavailable(GitUnavailable):
+    """Fixed diagnostic phase for the authenticated pinned-object path."""
+
+    def __init__(self, phase):
+        self.phase = phase
+        super().__init__("pinned blob materialization unavailable")
 
 
 def check(condition, reason):
@@ -136,7 +145,8 @@ class ImmutableBytesCache:
 
 
 class GitStore:
-    def __init__(self, remote, token="", *, max_files=None, timeout=None, max_mib=None):
+    def __init__(self, remote, token="", *, max_files=None, timeout=None, max_mib=None,
+                 pinned_blob_reader=None):
         self.temp = tempfile.TemporaryDirectory(prefix="flie-queue-git-")
         self.root = Path(self.temp.name)
         self.gitdir = self.root / "objects.git"
@@ -152,6 +162,8 @@ class GitStore:
         self.blob_bytes = ImmutableBytesCache()
         self.navigation_snapshot = None
         self.fetches = 0
+        self.pinned_blob_reader = pinned_blob_reader
+        self.pinned_blob_reads = 0
         self.timings = {}
         self.cache_hits = {"compare": 0, "combined_tree": 0, "tree_entries": 0, "blob_bytes": 0}
         self.run("init", "--bare", "--template=", str(self.gitdir), init=True)
@@ -279,6 +291,48 @@ class GitStore:
             self.comparisons.popitem(last=False)
         return result
 
+    @profile_git("materialize_pinned_blobs")
+    def materialize_pinned_blobs(self, shas):
+        """Use an injected trusted Git object reader for bounded closure replay.
+
+        Explicitly write verified bytes before Git can attempt a promisor fetch.
+        Never fetch a mutable path, accept a different object, or substitute a
+        full clone. The ordinary queue's Git transport remains unchanged.
+        """
+        if self.pinned_blob_reads + len(shas) > MAX_PINNED_BLOB_READS:
+            raise PinnedBlobUnavailable("API_BOUND")
+        total = 0
+        for sha in shas:
+            oid(sha)
+            self.pinned_blob_reads += 1
+            try:
+                blob = self.pinned_blob_reader(sha)
+            except (ValueError, OSError) as error:
+                raise PinnedBlobUnavailable("API_READ") from error
+            try:
+                check(isinstance(blob, dict) and blob.get("sha") == sha
+                      and blob.get("encoding") == "base64"
+                      and type(blob.get("size")) is int
+                      and 0 <= blob["size"] <= 4 * 1024 * 1024
+                      and isinstance(blob.get("content"), str), "invalid pinned blob response")
+                content = base64.b64decode("".join(blob["content"].split()), validate=True)
+                check(len(content) == blob["size"]
+                      and hashlib.sha1(f"blob {len(content)}\0".encode() + content).hexdigest() == sha,
+                      "pinned blob identity mismatch")
+            except (ValueError, TypeError, KeyError) as error:
+                raise PinnedBlobUnavailable("API_IDENTITY") from error
+            total += len(content) + 64
+            if total > MAX_OUTPUT:
+                raise PinnedBlobUnavailable("API_BOUND")
+            try:
+                check(self.run("hash-object", "-w", "--stdin", data=content).strip() == sha.encode(),
+                      "materialized blob identity mismatch")
+            except GitUnavailable as error:
+                raise PinnedBlobUnavailable("API_WRITE") from error
+        size = sum(p.stat().st_size for p in (self.gitdir / "objects").rglob("*") if p.is_file())
+        if size > self.max_mib * 1024 * 1024:
+            raise PinnedBlobUnavailable("API_BOUND")
+
     @profile_git("read_blobs")
     def read_blobs(self, shas):
         """Read only explicitly named blobs; never checkout source code.
@@ -308,25 +362,28 @@ class GitStore:
             check(response_size(result) <= MAX_OUTPUT, "local Git output exceeds byte bound")
             return result
         request = ("\n".join(uncached) + "\n").encode()
-        inventory = self.run("cat-file", "--batch-check", data=request).decode("ascii").splitlines()
-        check(len(inventory) == len(uncached), "incomplete blob inventory")
-        missing = []
-        for sha, row in zip(uncached, inventory):
-            fields = row.split()
-            check(fields and fields[0] == sha, "unexpected blob inventory identity")
-            if fields == [sha, "missing"]:
-                missing.append(sha)
-            else:
-                check(len(fields) == 3 and fields[1] == "blob" and fields[2].isdigit()
-                      and int(fields[2]) <= 4 * 1024 * 1024, "unsupported blob")
-        if missing:
-            check(self.fetches < 128, "local Git fetch count exceeds worker bound")
-            self.fetches += 1
-            self.run("fetch", "--no-tags", "--no-recurse-submodules", "--no-auto-gc",
-                     "--no-filter", "origin", "--stdin",
-                     data=("\n".join(missing) + "\n").encode(), fetch=True)
-            size = sum(p.stat().st_size for p in (self.gitdir / "objects").rglob("*") if p.is_file())
-            check(size <= self.max_mib * 1024 * 1024, "local Git object store exceeds byte bound")
+        if self.pinned_blob_reader is not None:
+            self.materialize_pinned_blobs(uncached)
+        else:
+            inventory = self.run("cat-file", "--batch-check", data=request).decode("ascii").splitlines()
+            check(len(inventory) == len(uncached), "incomplete blob inventory")
+            missing = []
+            for sha, row in zip(uncached, inventory):
+                fields = row.split()
+                check(fields and fields[0] == sha, "unexpected blob inventory identity")
+                if fields == [sha, "missing"]:
+                    missing.append(sha)
+                else:
+                    check(len(fields) == 3 and fields[1] == "blob" and fields[2].isdigit()
+                          and int(fields[2]) <= 4 * 1024 * 1024, "unsupported blob")
+            if missing:
+                check(self.fetches < 128, "local Git fetch count exceeds worker bound")
+                self.fetches += 1
+                self.run("fetch", "--no-tags", "--no-recurse-submodules", "--no-auto-gc",
+                         "--no-filter", "origin", "--stdin",
+                         data=("\n".join(missing) + "\n").encode(), fetch=True)
+                size = sum(p.stat().st_size for p in (self.gitdir / "objects").rglob("*") if p.is_file())
+                check(size <= self.max_mib * 1024 * 1024, "local Git object store exceeds byte bound")
         raw = self.run("cat-file", "--batch", data=request)
         offset, fresh = 0, {}
         for sha in uncached:

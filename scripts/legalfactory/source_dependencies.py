@@ -68,11 +68,16 @@ CUES = {k: re.compile(r"\b(?:" + v + r")\b", re.I) for k, v in CUES.items()}
 OPERATIVE = re.compile(r"\b(?:overeenkomstig|bedoeld in|conformément à|visé à|prévu à|pursuant to|in accordance with|referred to in|gemäß)\b", re.I)
 # A reference can carry paragraph/ordinal qualifiers before its instrument name.
 # Keep these qualifiers within the citation, not as evidence of a self-reference.
-PROVISION_QUALIFIERS = r"(?:\s*,?\s*(?:§\s*\d+(?:er|bis)?|[a-z]+(?:de|ste)\s+lid|\d+[°º]))*"
+PROVISION_QUALIFIERS = r"(?:\s*,?\s*(?:§\s*\d+(?:er|bis)?|[a-z]+(?:de|ste)\s+lid|lid\s+\d+(?:bis|ter)?|\d+[°º]))*"
 EXTERNAL = re.compile(r"^" + PROVISION_QUALIFIERS +
                       r"\s*,?\s*(?:van (?:de|het)|du|de la|de l['’]|of the|des)\b\s*", re.I)
 COORDINATED = re.compile(PROVISION_QUALIFIERS +
                          r"\s*(?:,\s*(?:(?:en|of|et|ou|and|or)\s+)?|(?:en|of|et|ou|and|or)\s+)\s*", re.I)
+# Instrument-first references use an explicit punctuation boundary, not a
+# nearest-instrument heuristic. An explicit self qualifier takes precedence.
+INSTRUMENT_FIRST = re.compile(r"\s*[,:]\s*")
+SELF_QUALIFIER = re.compile(r"^" + PROVISION_QUALIFIERS +
+                            r"\s*,?\s*(?:van (?:dit|deze)|du présent|de la présente|of this|dieses|dieser)\b", re.I)
 
 
 def digest(raw):
@@ -230,6 +235,30 @@ def scan_passage(row, text):
                     attached.add(p.start())
                     refs_with_locator.append((start, end, key, p.group(0)))
             else:
+                # A dated/numbered instrument followed directly by a locator
+                # also forms an explicit citation (e.g. a preamble). A compound
+                # name such as EXAMPLE-decreet is not a verified date alias.
+                following = [i for i, p in enumerate(provisions) if end <= p.start()
+                             and INSTRUMENT_FIRST.fullmatch(clause[end:p.start()])]
+                if following:
+                    i = following[0]
+                    members = [provisions[i]]
+                    for p in provisions[i + 1:]:
+                        if not COORDINATED.fullmatch(clause[members[-1].end():p.start()]):
+                            break
+                        members.append(p)
+                    # A trailing qualifier may bind the whole list to a different
+                    # instrument (or explicitly to this instrument). Do not
+                    # overwrite that stronger evidence with the preceding name.
+                    suffix = clause[members[-1].end():]
+                    if (not EXTERNAL.match(suffix) and not SELF_QUALIFIER.match(suffix)
+                            and not any(p.start() in attached or p.start() in external_members
+                                        for p in members)):
+                        target_key = None if start and clause[start - 1] in "-‐‑–" else key
+                        for p in members:
+                            attached.add(p.start())
+                            refs_with_locator.append((start, p.end(), target_key, p.group(0)))
+                        continue
                 refs_with_locator.append((start, end, key, None))
         for p in provisions:
             if p.start() in attached:
