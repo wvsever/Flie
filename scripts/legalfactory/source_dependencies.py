@@ -183,7 +183,7 @@ def identities(text):
             registration = direct_registration(text, end)
             if registration:
                 key += ":" + registration_key(*registration.groups())
-                end = registration.end()
+                end = registration.end() + re.match(r"\s*\)", text[registration.end():]).end()
                 qualified_registrations.add(registration.start())
         out.append((start, end, key))
     for m in REGISTRATION.finditer(text):
@@ -196,6 +196,9 @@ def identities(text):
         # Preserve historical numbering order; do not guess a two-digit year.
         out.append((m.start(), m.end(), f"eu-{k}:{a}/{b}"))
     for m in CAO.finditer(text):
+        # A deposit ID following CAO is not a national agreement number.
+        if REGISTRATION.match(text, m.start(1)):
+            continue
         out.append((m.start(), m.end(), "cao-number:" + m[1].lower()))
     return sorted(out)
 
@@ -251,7 +254,7 @@ def alias_index(sources, manifest_rows=()):
             continue
         for start, _, key in identities(title):
             prefix = title[:start].strip().lower()
-            if (not key.startswith(("numac:", "celex:"))
+            if (not key.startswith(("numac:", "celex:", "cao-registration:"))
                     and prefix in {"", "the", "belgian", "federal", "national", "eu", "flemish", "walloon", "brussels"}):
                 aliases[key].add(s["id"])
     return aliases
