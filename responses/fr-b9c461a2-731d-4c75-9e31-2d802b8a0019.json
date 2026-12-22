@@ -1,0 +1,3474 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-22T10:28:23Z",
+  "executorCommit": "18c7bd4ebb63063b5308df53d258c041892800ff",
+  "requestCommit": "d0237934a646a506daa94802f0adc3fd6f299022",
+  "resourceUsage": {
+   "processCpuNanoseconds": 65910714,
+   "processPeakRssBytes": 684085248,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 65910353,
+   "waitedChildCpuNanoseconds": 1743000,
+   "waitedChildPeakRssBytes": 684085248
+  },
+  "runAttempt": "1",
+  "runId": "51033840168",
+  "startedAt": "2026-12-22T10:28:22Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "packages.find",
+ "requestId": "fr-b9c461a2-731d-4c75-9e31-2d802b8a0019",
+ "requestSha256": "1bed16b87aad3737292c528e1d874fceffe323105e8dd2913118dce0b4fc8693",
+ "result": {
+  "hint": "a record that is not queued (for example factory-ready) can be re-examined in a package made with packages.define",
+  "matchedPropositions": 176,
+  "notQueued": [
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-05668929-f86d-4854-8234-3bdf2d8a4b39",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "EVIDENCE",
+      "finding": "f1",
+      "result": "lp-be955f8368537d0c712503b9-INITIAL_REVIEW-run-lr5-opus-w17-be95-a.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-05951928-8912-4e03-9abd-a200d192ebe4",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-061d1d3f-63a3-490b-ba5f-eeaf1045324a",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "CURRENCY",
+      "finding": "f1",
+      "result": "lp-cd18a7f757d81ef196a92cb1-FINAL_REVIEW-run-lr5-opus-w17-g3-fa.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-cd18a7f757d81ef196a92cb1-FINAL_REVIEW-run-lr5-opus-w17-g3-fb.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-068ba272-d054-40fa-905c-6b148e50a814",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-06b860d6-cff6-4f8e-898b-0812d82b5209",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "SCOPE",
+      "finding": "f1",
+      "result": "lp-be955f8368537d0c712503b9-INITIAL_REVIEW-run-lr5-opus-w17-be95-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "SCOPE",
+      "finding": "f1",
+      "result": "lp-be955f8368537d0c712503b9-INITIAL_REVIEW-run-lr5-opus-w17-be95-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-06ce493b-c668-4eec-a8b5-e0ab9e5c2887",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-0718b226-107b-485b-a718-037c97c30338",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": false,
+    "formalStatus": "REJECTED",
+    "id": "lk-07a566ee-9ec6-4792-8f17-f60914ff0e71",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-a77945dd08d97f2d49df447b-INITIAL_REVIEW-gpt62-20261217-vlarebo-a9.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "RELEVANCE",
+      "finding": "f2",
+      "result": "lp-a77945dd08d97f2d49df447b-INITIAL_REVIEW-gpt62-20261217-vlarebo-a9.json",
+      "severity": "INFO"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-d5b4e8094e69a87cda3cc4da-INITIAL_REVIEW-chatgpt-lr7c-bulk-20261220-1723.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "CONDITIONS",
+      "finding": "f1",
+      "result": "lp-f07d4e61badc8d40593211b2-INITIAL_REVIEW-chatgpt-lr7c04-20261214.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "RELEVANCE",
+      "finding": "f2",
+      "result": "lp-f07d4e61badc8d40593211b2-INITIAL_REVIEW-chatgpt-lr7c04-20261214.json",
+      "severity": "INFO"
+     }
+    ],
+    "reasons": [
+     "GPT-6.2 chatgpt-20261220-1724-lr7c-8e26e: INCOMPLETE",
+     "GPT-6.2 gpt62-20261217-vlarebo-a9: INCOMPLETE",
+     "GPT-6.2 chatgpt-lr7c-bulk-20261220-1723: INCOMPLETE with 1 open material finding(s)",
+     "GPT-6.2 chatgpt-lr7c04-20261214: CORRECT with 1 open material finding(s)",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest"
+    ]
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-0b0de976-a97c-404c-9778-39bce6ef86a8",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-be955f8368537d0c712503b9-INITIAL_REVIEW-run-lr5-opus-w17-be95-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": false,
+    "formalStatus": "REJECTED",
+    "id": "lk-0c6611d0-dad0-434c-a8b3-587522e35f11",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-0375240a0eb08360495f0d3a-INITIAL_REVIEW-chatgpt-lr7d-20261215-handoff.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-a77945dd08d97f2d49df447b-INITIAL_REVIEW-gpt62-20261217-vlarebo-a9.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "RELEVANCE",
+      "finding": "f2",
+      "result": "lp-a77945dd08d97f2d49df447b-INITIAL_REVIEW-gpt62-20261217-vlarebo-a9.json",
+      "severity": "INFO"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-d5b4e8094e69a87cda3cc4da-INITIAL_REVIEW-chatgpt-lr7c-bulk-20261220-1723.json",
+      "severity": "MAJOR"
+     }
+    ],
+    "reasons": [
+     "GPT-6.2 chatgpt-lr7d-20261215-handoff: CORRECT with 1 open material finding(s)",
+     "GPT-6.2 chatgpt-20261220-1724-lr7c-8e26e: INCOMPLETE",
+     "GPT-6.2 gpt62-20261217-vlarebo-a9: INCOMPLETE",
+     "GPT-6.2 chatgpt-lr7c-bulk-20261220-1723: INCOMPLETE with 1 open material finding(s)",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest"
+    ]
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-1241ac74-12bd-45b8-9241-925e1d39cefe",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-be955f8368537d0c712503b9-INITIAL_REVIEW-run-lr5-opus-w17-be95-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-1516d83e-492d-4910-a844-fc92dc83624e",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "ACTOR",
+      "finding": "f1",
+      "result": "lp-e8e007ce7121ae8cafe17645-FINAL_REVIEW-run-lr5-opus-w18-g2-fb.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-167a27b0-ee65-499e-b636-75a109b403d8",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "EVIDENCE",
+      "finding": "f1",
+      "result": "lp-c9d456e50124d77b27251366-INITIAL_REVIEW-run-lr5-opus-w17-c9d4-a.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": false,
+    "formalStatus": "REJECTED",
+    "id": "lk-17685048-6e38-4b93-b391-935ea8d267dc",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-a77945dd08d97f2d49df447b-INITIAL_REVIEW-gpt62-20261217-vlarebo-a9.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "RELEVANCE",
+      "finding": "f2",
+      "result": "lp-a77945dd08d97f2d49df447b-INITIAL_REVIEW-gpt62-20261217-vlarebo-a9.json",
+      "severity": "INFO"
+     },
+     {
+      "code": "EVIDENCE",
+      "finding": "f1",
+      "result": "lp-d5b4e8094e69a87cda3cc4da-INITIAL_REVIEW-chatgpt-lr7c-bulk-20261220-1723.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "SCOPE",
+      "finding": "f1",
+      "result": "lp-f07d4e61badc8d40593211b2-INITIAL_REVIEW-chatgpt-lr7c04-20261214.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "RELEVANCE",
+      "finding": "f2",
+      "result": "lp-f07d4e61badc8d40593211b2-INITIAL_REVIEW-chatgpt-lr7c04-20261214.json",
+      "severity": "INFO"
+     }
+    ],
+    "reasons": [
+     "GPT-6.2 chatgpt-20261220-1724-lr7c-8e26e: INCOMPLETE",
+     "GPT-6.2 gpt62-20261217-vlarebo-a9: INCOMPLETE",
+     "GPT-6.2 chatgpt-lr7c-bulk-20261220-1723: INCOMPLETE with 1 open material finding(s)",
+     "GPT-6.2 chatgpt-lr7c04-20261214: CORRECT with 1 open material finding(s)",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest"
+    ]
+   },
+   {
+    "factoryReady": false,
+    "formalStatus": "REJECTED",
+    "id": "lk-17915250-6cd2-41f4-b088-a46d43abdce1",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-7f66139021e6c9827b3aa20f-INITIAL_REVIEW-gpt62-20261217-vlarebo-a9.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "RELEVANCE",
+      "finding": "f2",
+      "result": "lp-7f66139021e6c9827b3aa20f-INITIAL_REVIEW-gpt62-20261217-vlarebo-a9.json",
+      "severity": "INFO"
+     },
+     {
+      "code": "ACTOR",
+      "finding": "f1",
+      "result": "lp-8d217216d4cb2447c96da10a-INITIAL_REVIEW-chatgpt-20261220-1724-lr7c-8e26e.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "ATOMICITY",
+      "finding": "f1",
+      "result": "lp-d5b4e8094e69a87cda3cc4da-INITIAL_REVIEW-chatgpt-lr7c-bulk-20261220-1723.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "CONDITIONS",
+      "finding": "f1",
+      "result": "lp-f07d4e61badc8d40593211b2-INITIAL_REVIEW-chatgpt-lr7c04-20261214.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "RELEVANCE",
+      "finding": "f2",
+      "result": "lp-f07d4e61badc8d40593211b2-INITIAL_REVIEW-chatgpt-lr7c04-20261214.json",
+      "severity": "INFO"
+     }
+    ],
+    "reasons": [
+     "GPT-6.2 gpt62-20261217-vlarebo-a9: INCOMPLETE",
+     "GPT-6.2 chatgpt-20261220-1724-lr7c-8e26e: CORRECT with 1 open material finding(s)",
+     "GPT-6.2 chatgpt-lr7c-bulk-20261220-1723: SPLIT with 1 open material finding(s)",
+     "GPT-6.2 chatgpt-lr7c04-20261214: CORRECT with 1 open material finding(s)",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest"
+    ]
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-18e631d4-791e-4081-9143-7d2a66717cab",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": false,
+    "formalStatus": "REJECTED",
+    "id": "lk-1d4800d5-c6f7-4cec-ad9e-0771e27fefe0",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-7f66139021e6c9827b3aa20f-INITIAL_REVIEW-gpt62-20261217-vlarebo-a9.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "RELEVANCE",
+      "finding": "f2",
+      "result": "lp-7f66139021e6c9827b3aa20f-INITIAL_REVIEW-gpt62-20261217-vlarebo-a9.json",
+      "severity": "INFO"
+     },
+     {
+      "code": "EVIDENCE",
+      "finding": "f1",
+      "result": "lp-d5b4e8094e69a87cda3cc4da-INITIAL_REVIEW-chatgpt-lr7c-bulk-20261220-1723.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-f07d4e61badc8d40593211b2-INITIAL_REVIEW-chatgpt-lr7c04-20261214.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "RELEVANCE",
+      "finding": "f2",
+      "result": "lp-f07d4e61badc8d40593211b2-INITIAL_REVIEW-chatgpt-lr7c04-20261214.json",
+      "severity": "INFO"
+     }
+    ],
+    "reasons": [
+     "GPT-6.2 gpt62-20261217-vlarebo-a9: INCOMPLETE",
+     "GPT-6.2 chatgpt-20261220-1724-lr7c-8e26e: INCOMPLETE",
+     "GPT-6.2 chatgpt-lr7c-bulk-20261220-1723: INCOMPLETE with 1 open material finding(s)",
+     "GPT-6.2 chatgpt-lr7c04-20261214: REJECT",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest"
+    ]
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-1d9c0ff7-a72b-4932-bec8-180533e1f376",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "EVIDENCE",
+      "finding": "f1",
+      "result": "lp-c9d456e50124d77b27251366-INITIAL_REVIEW-run-lr5-opus-w17-c9d4-a.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-1dcff6a0-7e86-43fb-b748-7173bab92ebc",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-1efc675e-3ee1-4f54-b293-d9c977cdf946",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "EVIDENCE",
+      "finding": "f1",
+      "result": "lp-c9d456e50124d77b27251366-INITIAL_REVIEW-run-lr5-opus-w17-c9d4-a.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-22b74778-e2a3-425f-87ce-714a2eecdfad",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "EVIDENCE",
+      "finding": "f1",
+      "result": "lp-c9d456e50124d77b27251366-INITIAL_REVIEW-run-lr5-opus-w17-c9d4-a.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-26249996-b7de-404a-a71f-3aff632d0127",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-27af584e-ac27-4067-a6c5-e80f36b567c4",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "CONDITIONS",
+      "finding": "f1",
+      "result": "lp-c9d456e50124d77b27251366-INITIAL_REVIEW-run-lr5-opus-w17-c9d4-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "CONDITIONS",
+      "finding": "f1",
+      "result": "lp-c9d456e50124d77b27251366-INITIAL_REVIEW-run-lr5-opus-w17-c9d4-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-28bbe1d1-b87c-409f-989a-700eb62a74bf",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "EVIDENCE",
+      "finding": "f1",
+      "result": "lp-c9d456e50124d77b27251366-INITIAL_REVIEW-run-lr5-opus-w17-c9d4-a.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-2b816006-73e9-4802-992d-abeedc16bb2f",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-2b850880-32d2-48ec-812e-0a06536b7ed0",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-94d8c09921bee817b97aabad-INITIAL_REVIEW-run-lr5-opus-w17-94d8-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "ACTOR",
+      "finding": "f2",
+      "result": "lp-94d8c09921bee817b97aabad-INITIAL_REVIEW-run-lr5-opus-w17-94d8-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "MODALITY",
+      "finding": "f1",
+      "result": "lp-94d8c09921bee817b97aabad-INITIAL_REVIEW-run-lr5-opus-w17-94d8-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-2b8764fd-bd38-4ded-9786-74d2a609fc99",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": false,
+    "formalStatus": "PROPOSED",
+    "id": "lk-2ce2101e-6e21-45bc-897a-defa342c4b84",
+    "lifecycle": "MERGED",
+    "openFindings": [],
+    "reasons": [
+     "lifecycle MERGED",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]"
+    ]
+   },
+   {
+    "factoryReady": false,
+    "formalStatus": "PROPOSED",
+    "id": "lk-2d8eff9d-01e9-4013-a9d5-ee188afdd761",
+    "lifecycle": "SPLIT",
+    "openFindings": [],
+    "reasons": [
+     "lifecycle SPLIT",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]"
+    ]
+   },
+   {
+    "factoryReady": false,
+    "formalStatus": "REJECTED",
+    "id": "lk-30ce6cb7-70a0-42d9-9668-a3349544aa41",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-7f66139021e6c9827b3aa20f-INITIAL_REVIEW-gpt62-20261217-vlarebo-a9.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "RELEVANCE",
+      "finding": "f2",
+      "result": "lp-7f66139021e6c9827b3aa20f-INITIAL_REVIEW-gpt62-20261217-vlarebo-a9.json",
+      "severity": "INFO"
+     },
+     {
+      "code": "EVIDENCE",
+      "finding": "f1",
+      "result": "lp-d5b4e8094e69a87cda3cc4da-INITIAL_REVIEW-chatgpt-lr7c-bulk-20261220-1723.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-f07d4e61badc8d40593211b2-INITIAL_REVIEW-chatgpt-lr7c04-20261214.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "RELEVANCE",
+      "finding": "f2",
+      "result": "lp-f07d4e61badc8d40593211b2-INITIAL_REVIEW-chatgpt-lr7c04-20261214.json",
+      "severity": "INFO"
+     }
+    ],
+    "reasons": [
+     "GPT-6.2 gpt62-20261217-vlarebo-a9: INCOMPLETE",
+     "GPT-6.2 chatgpt-20261220-1724-lr7c-8e26e: INCOMPLETE",
+     "GPT-6.2 chatgpt-lr7c-bulk-20261220-1723: INCOMPLETE with 1 open material finding(s)",
+     "GPT-6.2 chatgpt-lr7c04-20261214: REJECT",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest"
+    ]
+   },
+   {
+    "factoryReady": false,
+    "formalStatus": "PROPOSED",
+    "id": "lk-31b5aa34-fcb2-4725-aeaf-83a075bafedd",
+    "lifecycle": "SPLIT",
+    "openFindings": [],
+    "reasons": [
+     "lifecycle SPLIT",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]"
+    ]
+   },
+   {
+    "factoryReady": false,
+    "formalStatus": "PROPOSED",
+    "id": "lk-3554a94a-8df8-419b-a830-d207e5424113",
+    "lifecycle": "SPLIT",
+    "openFindings": [],
+    "reasons": [
+     "lifecycle SPLIT",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]"
+    ]
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-37c6075d-50ed-48a1-aa11-0bcc5251e9b7",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": false,
+    "formalStatus": "REJECTED",
+    "id": "lk-37d22b13-3196-4f1b-878a-125ce7ec41f3",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "ATOMICITY",
+      "finding": "f1",
+      "result": "lp-0375240a0eb08360495f0d3a-INITIAL_REVIEW-chatgpt-lr7d-20261215-handoff.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "RELEVANCE",
+      "finding": "f2",
+      "result": "lp-0375240a0eb08360495f0d3a-INITIAL_REVIEW-chatgpt-lr7d-20261215-handoff.json",
+      "severity": "INFO"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-a77945dd08d97f2d49df447b-INITIAL_REVIEW-gpt62-20261217-vlarebo-a9.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "RELEVANCE",
+      "finding": "f2",
+      "result": "lp-a77945dd08d97f2d49df447b-INITIAL_REVIEW-gpt62-20261217-vlarebo-a9.json",
+      "severity": "INFO"
+     },
+     {
+      "code": "ATOMICITY",
+      "finding": "f1",
+      "result": "lp-d5b4e8094e69a87cda3cc4da-INITIAL_REVIEW-chatgpt-lr7c-bulk-20261220-1723.json",
+      "severity": "MAJOR"
+     }
+    ],
+    "reasons": [
+     "GPT-6.2 chatgpt-lr7d-20261215-handoff: SPLIT with 1 open material finding(s)",
+     "GPT-6.2 chatgpt-20261220-1724-lr7c-8e26e: INCOMPLETE",
+     "GPT-6.2 gpt62-20261217-vlarebo-a9: INCOMPLETE",
+     "GPT-6.2 chatgpt-lr7c-bulk-20261220-1723: SPLIT with 1 open material finding(s)",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest"
+    ]
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-38d20161-d11a-49e7-aadb-b9f1e1b9acc5",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-396e59ee-a0fe-4fce-8e5e-9cb56991db0d",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-3b97731e-7026-40a6-a1c5-6492fec690fe",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "ACTOR",
+      "finding": "f1",
+      "result": "lp-94d8c09921bee817b97aabad-INITIAL_REVIEW-run-lr5-opus-w17-94d8-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-94d8c09921bee817b97aabad-INITIAL_REVIEW-run-lr5-opus-w17-94d8-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-3cdfc78e-9bf1-405a-a841-64f10a902059",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": false,
+    "formalStatus": "REJECTED",
+    "id": "lk-3d855568-a057-4ac9-99a1-a71b9fc143fe",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "RELEVANCE",
+      "finding": "f1",
+      "result": "lp-0375240a0eb08360495f0d3a-INITIAL_REVIEW-chatgpt-lr7d-20261215-handoff.json",
+      "severity": "INFO"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-7f66139021e6c9827b3aa20f-INITIAL_REVIEW-gpt62-20261217-vlarebo-a9.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "RELEVANCE",
+      "finding": "f2",
+      "result": "lp-7f66139021e6c9827b3aa20f-INITIAL_REVIEW-gpt62-20261217-vlarebo-a9.json",
+      "severity": "INFO"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-d5b4e8094e69a87cda3cc4da-INITIAL_REVIEW-chatgpt-lr7c-bulk-20261220-1723.json",
+      "severity": "MAJOR"
+     }
+    ],
+    "reasons": [
+     "GPT-6.2 chatgpt-lr7d-20261215-handoff: REJECT",
+     "GPT-6.2 gpt62-20261217-vlarebo-a9: INCOMPLETE",
+     "GPT-6.2 chatgpt-20261220-1724-lr7c-8e26e: INCOMPLETE",
+     "GPT-6.2 chatgpt-lr7c-bulk-20261220-1723: INCOMPLETE with 1 open material finding(s)",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest"
+    ]
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-3ddbbc43-882d-403f-af80-dec29ca41aa3",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "EVIDENCE",
+      "finding": "f1",
+      "result": "lp-f3dfdbd8c6e5b5590fa1d618-INITIAL_REVIEW-run-lr5-opus-w17-f3df-b.json",
+      "severity": "INFO"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": false,
+    "formalStatus": "PROPOSED",
+    "id": "lk-41a60194-8155-41d2-a18a-cf3f41714895",
+    "lifecycle": "MERGED",
+    "openFindings": [],
+    "reasons": [
+     "lifecycle MERGED",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]"
+    ]
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-42f60bb4-2a9f-426b-a63b-c32ffcde7c90",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "LOGIC",
+      "finding": "f1",
+      "result": "lp-f3dfdbd8c6e5b5590fa1d618-INITIAL_REVIEW-run-lr5-opus-w17-f3df-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": false,
+    "formalStatus": "REJECTED",
+    "id": "lk-442e2fa4-dccb-4440-ac27-6629fd89429c",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-0375240a0eb08360495f0d3a-INITIAL_REVIEW-chatgpt-lr7d-20261215-handoff.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "RELEVANCE",
+      "finding": "f2",
+      "result": "lp-0375240a0eb08360495f0d3a-INITIAL_REVIEW-chatgpt-lr7d-20261215-handoff.json",
+      "severity": "INFO"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-a77945dd08d97f2d49df447b-INITIAL_REVIEW-gpt62-20261217-vlarebo-a9.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "RELEVANCE",
+      "finding": "f2",
+      "result": "lp-a77945dd08d97f2d49df447b-INITIAL_REVIEW-gpt62-20261217-vlarebo-a9.json",
+      "severity": "INFO"
+     },
+     {
+      "code": "EVIDENCE",
+      "finding": "f1",
+      "result": "lp-d5b4e8094e69a87cda3cc4da-INITIAL_REVIEW-chatgpt-lr7c-bulk-20261220-1723.json",
+      "severity": "MAJOR"
+     }
+    ],
+    "reasons": [
+     "GPT-6.2 chatgpt-lr7d-20261215-handoff: REJECT",
+     "GPT-6.2 chatgpt-20261220-1724-lr7c-8e26e: INCOMPLETE",
+     "GPT-6.2 gpt62-20261217-vlarebo-a9: INCOMPLETE",
+     "GPT-6.2 chatgpt-lr7c-bulk-20261220-1723: INCOMPLETE with 1 open material finding(s)",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest"
+    ]
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-45f21869-f95a-4b33-a615-bb9c5b8ea372",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-165632c78584e9bdd924d435-FINAL_REVIEW-run-lr5-opus-w17-g4-fa.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-165632c78584e9bdd924d435-FINAL_REVIEW-run-lr5-opus-w17-g4-fb.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": false,
+    "formalStatus": "REJECTED",
+    "id": "lk-4879bc58-d4e9-4435-8dd7-cfd2b61a326c",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "CURRENCY",
+      "finding": "f1",
+      "result": "lp-0375240a0eb08360495f0d3a-INITIAL_REVIEW-chatgpt-lr7d-20261215-handoff.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "CURRENCY",
+      "finding": "f1",
+      "result": "lp-643434eeb459ca9516a93c19-INITIAL_REVIEW-chatgpt-20261220-1724-c9e8.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "EXCEPTIONS",
+      "finding": "f2",
+      "result": "lp-643434eeb459ca9516a93c19-INITIAL_REVIEW-chatgpt-20261220-1724-c9e8.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "CURRENCY",
+      "finding": "f1",
+      "result": "lp-73013d16ad8174cfc983a180-INITIAL_REVIEW-gpt62-lr7c-20261220-1731-a7c9.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "CURRENCY",
+      "finding": "f1",
+      "result": "lp-a77945dd08d97f2d49df447b-INITIAL_REVIEW-gpt62-20261217-vlarebo-a9.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "RELEVANCE",
+      "finding": "f2",
+      "result": "lp-a77945dd08d97f2d49df447b-INITIAL_REVIEW-gpt62-20261217-vlarebo-a9.json",
+      "severity": "INFO"
+     }
+    ],
+    "reasons": [
+     "GPT-6.2 chatgpt-lr7d-20261215-handoff: SUPERSEDE with 1 open material finding(s)",
+     "GPT-6.2 chatgpt-20261220-1724-c9e8: INCOMPLETE with 2 open material finding(s)",
+     "GPT-6.2 gpt62-lr7c-20261220-1731-a7c9: SUPERSEDE with 1 open material finding(s)",
+     "GPT-6.2 gpt62-20261217-vlarebo-a9: INCOMPLETE with 1 open material finding(s)",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest"
+    ]
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-4b27059c-09d1-4130-a6b4-ee6a28a95d4b",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-4b41fe9f-3be7-4015-b504-0459a592ad75",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "SCOPE",
+      "finding": "f1",
+      "result": "lp-f3dfdbd8c6e5b5590fa1d618-INITIAL_REVIEW-run-lr5-opus-w17-f3df-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-4dbdf39d-610e-42d9-a990-40773b4b8149",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "EXCEPTIONS",
+      "finding": "f1",
+      "result": "lp-f3dfdbd8c6e5b5590fa1d618-INITIAL_REVIEW-run-lr5-opus-w17-f3df-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-4f124c78-b860-4ecd-acbf-83f41ca922fc",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "EXCEPTIONS",
+      "finding": "f1",
+      "result": "lp-f3dfdbd8c6e5b5590fa1d618-INITIAL_REVIEW-run-lr5-opus-w17-f3df-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": false,
+    "formalStatus": "REJECTED",
+    "id": "lk-53d95109-e1f9-47c7-9287-96e750bf046d",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "ACTOR",
+      "finding": "f1",
+      "result": "lp-0375240a0eb08360495f0d3a-INITIAL_REVIEW-chatgpt-lr7d-20261215-handoff.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "ATOMICITY",
+      "finding": "f2",
+      "result": "lp-0375240a0eb08360495f0d3a-INITIAL_REVIEW-chatgpt-lr7d-20261215-handoff.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "TIME",
+      "finding": "f1",
+      "result": "lp-643434eeb459ca9516a93c19-INITIAL_REVIEW-chatgpt-20261220-1724-c9e8.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "ATOMICITY",
+      "finding": "f2",
+      "result": "lp-643434eeb459ca9516a93c19-INITIAL_REVIEW-chatgpt-20261220-1724-c9e8.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "CURRENCY",
+      "finding": "f3",
+      "result": "lp-643434eeb459ca9516a93c19-INITIAL_REVIEW-chatgpt-20261220-1724-c9e8.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "CONDITIONS",
+      "finding": "f1",
+      "result": "lp-73013d16ad8174cfc983a180-INITIAL_REVIEW-gpt62-lr7c-20261220-1731-a7c9.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-7f66139021e6c9827b3aa20f-INITIAL_REVIEW-gpt62-20261217-vlarebo-a9.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "RELEVANCE",
+      "finding": "f2",
+      "result": "lp-7f66139021e6c9827b3aa20f-INITIAL_REVIEW-gpt62-20261217-vlarebo-a9.json",
+      "severity": "INFO"
+     }
+    ],
+    "reasons": [
+     "GPT-6.2 chatgpt-lr7d-20261215-handoff: SPLIT with 2 open material finding(s)",
+     "GPT-6.2 chatgpt-20261220-1724-c9e8: INCOMPLETE with 3 open material finding(s)",
+     "GPT-6.2 gpt62-lr7c-20261220-1731-a7c9: CORRECT with 1 open material finding(s)",
+     "GPT-6.2 gpt62-20261217-vlarebo-a9: INCOMPLETE",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest"
+    ]
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-55a0d7f3-109f-4cfe-9a49-d17a5fd6b53b",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "CONDITIONS",
+      "finding": "f1",
+      "result": "lp-fcbd2e1a28e9323329978e65-INITIAL_REVIEW-run-lr5-opus-w18-fcbd-a.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-5793109a-b0c7-41a3-9193-12d5e1d32e71",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "EXCEPTIONS",
+      "finding": "f1",
+      "result": "lp-fcbd2e1a28e9323329978e65-INITIAL_REVIEW-run-lr5-opus-w18-fcbd-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "SCOPE",
+      "finding": "f1",
+      "result": "lp-fcbd2e1a28e9323329978e65-INITIAL_REVIEW-run-lr5-opus-w18-fcbd-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-5a8da869-cb48-4f10-9a08-0f951241bb4b",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "EXCEPTIONS",
+      "finding": "f1",
+      "result": "lp-fcbd2e1a28e9323329978e65-INITIAL_REVIEW-run-lr5-opus-w18-fcbd-a.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-5ad870ce-8a2c-4fe2-ae17-16438461e650",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "EVIDENCE",
+      "finding": "f1",
+      "result": "lp-fcbd2e1a28e9323329978e65-INITIAL_REVIEW-run-lr5-opus-w18-fcbd-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "ATOMICITY",
+      "finding": "f2",
+      "result": "lp-fcbd2e1a28e9323329978e65-INITIAL_REVIEW-run-lr5-opus-w18-fcbd-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-fcbd2e1a28e9323329978e65-INITIAL_REVIEW-run-lr5-opus-w18-fcbd-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-5c3eb7bc-d2bb-42f8-ba4f-0ec6f216e7a9",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-601b8290-78dd-4edf-91fb-dfe2d60a2214",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-617f13db-769e-4eae-bae7-f9e5df1ca510",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "EXCEPTIONS",
+      "finding": "f1",
+      "result": "lp-fcbd2e1a28e9323329978e65-INITIAL_REVIEW-run-lr5-opus-w18-fcbd-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "SCOPE",
+      "finding": "f1",
+      "result": "lp-fcbd2e1a28e9323329978e65-INITIAL_REVIEW-run-lr5-opus-w18-fcbd-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-65b5430b-4e89-4e46-8d54-4f5f31c3b21e",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "EXCEPTIONS",
+      "finding": "f1",
+      "result": "lp-fcbd2e1a28e9323329978e65-INITIAL_REVIEW-run-lr5-opus-w18-fcbd-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "EVIDENCE",
+      "finding": "f1",
+      "result": "lp-fcbd2e1a28e9323329978e65-INITIAL_REVIEW-run-lr5-opus-w18-fcbd-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-6636e60a-bca3-4f81-85aa-b3cb84769c65",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "EXCEPTIONS",
+      "finding": "f1",
+      "result": "lp-fcbd2e1a28e9323329978e65-INITIAL_REVIEW-run-lr5-opus-w18-fcbd-a.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-66b58ede-028d-4f73-80d3-f6ea49670b96",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "EXCEPTIONS",
+      "finding": "f1",
+      "result": "lp-fcbd2e1a28e9323329978e65-INITIAL_REVIEW-run-lr5-opus-w18-fcbd-a.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-678e7b46-9efc-469b-b386-46c0a45e02f1",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-bc7ced7066d26fd0a629b54e-FINAL_REVIEW-run-lr5-opus-w18-g1-fa.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": false,
+    "formalStatus": "REJECTED",
+    "id": "lk-67e8b248-af6d-44b7-a66d-d4cd3a1a3926",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "LOGIC",
+      "finding": "f1",
+      "result": "lp-0375240a0eb08360495f0d3a-INITIAL_REVIEW-chatgpt-lr7d-20261215-handoff.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f2",
+      "result": "lp-0375240a0eb08360495f0d3a-INITIAL_REVIEW-chatgpt-lr7d-20261215-handoff.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-643434eeb459ca9516a93c19-INITIAL_REVIEW-chatgpt-20261220-1724-c9e8.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "CURRENCY",
+      "finding": "f2",
+      "result": "lp-643434eeb459ca9516a93c19-INITIAL_REVIEW-chatgpt-20261220-1724-c9e8.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-73013d16ad8174cfc983a180-INITIAL_REVIEW-gpt62-lr7c-20261220-1731-a7c9.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-7f66139021e6c9827b3aa20f-INITIAL_REVIEW-gpt62-20261217-vlarebo-a9.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "RELEVANCE",
+      "finding": "f2",
+      "result": "lp-7f66139021e6c9827b3aa20f-INITIAL_REVIEW-gpt62-20261217-vlarebo-a9.json",
+      "severity": "INFO"
+     }
+    ],
+    "reasons": [
+     "GPT-6.2 chatgpt-lr7d-20261215-handoff: INCOMPLETE with 2 open material finding(s)",
+     "GPT-6.2 chatgpt-20261220-1724-c9e8: INCOMPLETE with 2 open material finding(s)",
+     "GPT-6.2 gpt62-lr7c-20261220-1731-a7c9: INCOMPLETE",
+     "GPT-6.2 gpt62-20261217-vlarebo-a9: INCOMPLETE with 1 open material finding(s)",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest"
+    ]
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-69294932-5eaf-4ad2-b546-d8161edcc3d7",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "CONDITIONS",
+      "finding": "f1",
+      "result": "lp-8653bd880ca116a79cc3203c-INITIAL_REVIEW-run-lr5-opus-w17-8653-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "CURRENCY",
+      "finding": "f2",
+      "result": "lp-8653bd880ca116a79cc3203c-INITIAL_REVIEW-run-lr5-opus-w17-8653-a.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-6a0c85df-def4-4206-b8c0-6002e2a80b8b",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "EXCEPTIONS",
+      "finding": "f1",
+      "result": "lp-a51ae6f4aac4340f18a67465-INITIAL_REVIEW-run-lr5-opus-w18-a51a-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "EXCEPTIONS",
+      "finding": "f1",
+      "result": "lp-a51ae6f4aac4340f18a67465-INITIAL_REVIEW-run-lr5-opus-w18-a51a-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-6cd79abb-d0d2-4f2f-9c11-513202d83914",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-7016b71a-2f4a-42a2-af92-000000000003",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "ACTOR",
+      "finding": "f1",
+      "result": "lp-bc7ced7066d26fd0a629b54e-FINAL_REVIEW-run-lr5-opus-w18-g1-fa.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-7016b71a-2f4a-42a2-af92-000000000006",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-7016b71a-2f4a-42a2-af92-000000000094",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-7016b71a-2f4a-42a2-af92-000000000095",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-7016b71a-2f4a-42a2-af92-000000000097",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "EXCEPTIONS",
+      "finding": "f1",
+      "result": "lp-e8e007ce7121ae8cafe17645-FINAL_REVIEW-run-lr5-opus-w18-g2-fa.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-7016b71a-2f4a-42a2-af92-000000000098",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-7016b71a-2f4a-42a2-af92-000000000101",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "EXCEPTIONS",
+      "finding": "f1",
+      "result": "lp-e8e007ce7121ae8cafe17645-FINAL_REVIEW-run-lr5-opus-w18-g2-fa.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "ATOMICITY",
+      "finding": "f2",
+      "result": "lp-e8e007ce7121ae8cafe17645-FINAL_REVIEW-run-lr5-opus-w18-g2-fa.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-7016b71a-2f4a-42a2-af92-000000000103",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-7016b71a-2f4a-42a2-af92-000000000104",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-7016b71a-2f4a-42a2-af92-000000000106",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "SCOPE",
+      "finding": "f1",
+      "result": "lp-4c8fc9bb8fdc4294c3c66e59-FINAL_REVIEW-run-lr5-opus-w18-g3-fa.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "TIME",
+      "finding": "f1",
+      "result": "lp-4c8fc9bb8fdc4294c3c66e59-FINAL_REVIEW-run-lr5-opus-w18-g3-fb.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "SCOPE",
+      "finding": "f2",
+      "result": "lp-4c8fc9bb8fdc4294c3c66e59-FINAL_REVIEW-run-lr5-opus-w18-g3-fb.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-7016b71a-2f4a-42a2-af92-000000000107",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "SCOPE",
+      "finding": "f1",
+      "result": "lp-4c8fc9bb8fdc4294c3c66e59-FINAL_REVIEW-run-lr5-opus-w18-g3-fa.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "TIME",
+      "finding": "f1",
+      "result": "lp-4c8fc9bb8fdc4294c3c66e59-FINAL_REVIEW-run-lr5-opus-w18-g3-fb.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "SCOPE",
+      "finding": "f2",
+      "result": "lp-4c8fc9bb8fdc4294c3c66e59-FINAL_REVIEW-run-lr5-opus-w18-g3-fb.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-7016b71a-2f4a-42a2-af92-000000000108",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "ATOMICITY",
+      "finding": "f1",
+      "result": "lp-9e2eed9b6461dd6a67a3b6d6-FINAL_REVIEW-run-lr5-opus-w19-r1-fb.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-7016b71a-2f4a-42a2-af92-000000000109",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-7016b71a-2f4a-42a2-af92-000000000113",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "SCOPE",
+      "finding": "f1",
+      "result": "lp-4c8fc9bb8fdc4294c3c66e59-FINAL_REVIEW-run-lr5-opus-w18-g3-fa.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "TIME",
+      "finding": "f1",
+      "result": "lp-4c8fc9bb8fdc4294c3c66e59-FINAL_REVIEW-run-lr5-opus-w18-g3-fb.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "SCOPE",
+      "finding": "f2",
+      "result": "lp-4c8fc9bb8fdc4294c3c66e59-FINAL_REVIEW-run-lr5-opus-w18-g3-fb.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-7016b71a-2f4a-42a2-af92-000000000114",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "SCOPE",
+      "finding": "f1",
+      "result": "lp-4c8fc9bb8fdc4294c3c66e59-FINAL_REVIEW-run-lr5-opus-w18-g3-fa.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "TIME",
+      "finding": "f1",
+      "result": "lp-4c8fc9bb8fdc4294c3c66e59-FINAL_REVIEW-run-lr5-opus-w18-g3-fb.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "SCOPE",
+      "finding": "f2",
+      "result": "lp-4c8fc9bb8fdc4294c3c66e59-FINAL_REVIEW-run-lr5-opus-w18-g3-fb.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-7016b71a-2f4a-42a2-af92-000000000115",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "SCOPE",
+      "finding": "f1",
+      "result": "lp-4c8fc9bb8fdc4294c3c66e59-FINAL_REVIEW-run-lr5-opus-w18-g3-fa.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "TIME",
+      "finding": "f1",
+      "result": "lp-4c8fc9bb8fdc4294c3c66e59-FINAL_REVIEW-run-lr5-opus-w18-g3-fb.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "SCOPE",
+      "finding": "f2",
+      "result": "lp-4c8fc9bb8fdc4294c3c66e59-FINAL_REVIEW-run-lr5-opus-w18-g3-fb.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-7016b71a-2f4a-42a2-af92-000000000116",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "SCOPE",
+      "finding": "f1",
+      "result": "lp-4c8fc9bb8fdc4294c3c66e59-FINAL_REVIEW-run-lr5-opus-w18-g3-fa.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "TIME",
+      "finding": "f1",
+      "result": "lp-4c8fc9bb8fdc4294c3c66e59-FINAL_REVIEW-run-lr5-opus-w18-g3-fb.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "SCOPE",
+      "finding": "f2",
+      "result": "lp-4c8fc9bb8fdc4294c3c66e59-FINAL_REVIEW-run-lr5-opus-w18-g3-fb.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-72091937-3ef4-45f1-9fcf-0bc16e583df8",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "GRAPH",
+      "finding": "f1",
+      "result": "lp-8653bd880ca116a79cc3203c-INITIAL_REVIEW-run-lr5-opus-w17-8653-a.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": false,
+    "formalStatus": "REJECTED",
+    "id": "lk-75da83f0-3cbf-4675-bd06-023bd07e1f87",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-0470bac06bfab6a8715bbe71-INITIAL_REVIEW-chatgpt-lr7c-bulk-20261220-1723.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-7f66139021e6c9827b3aa20f-INITIAL_REVIEW-gpt62-20261217-vlarebo-a9.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "RELEVANCE",
+      "finding": "f2",
+      "result": "lp-7f66139021e6c9827b3aa20f-INITIAL_REVIEW-gpt62-20261217-vlarebo-a9.json",
+      "severity": "INFO"
+     },
+     {
+      "code": "SCOPE",
+      "finding": "f1",
+      "result": "lp-ddf942292bd19794647e6d50-INITIAL_REVIEW-chatgpt-lr7d-20261215-handoff.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-ea485c037db481bf7b350c1b-INITIAL_REVIEW-chatgpt-lr7c-20261220-1725-e7b3.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "SCOPE",
+      "finding": "f1",
+      "result": "lp-fefb8a29397431a5173ed3aa-INITIAL_REVIEW-chatgpt-lr7c-environment-20261217-2319.json",
+      "severity": "MAJOR"
+     }
+    ],
+    "reasons": [
+     "GPT-6.2 chatgpt-lr7c-bulk-20261220-1723: INCOMPLETE with 1 open material finding(s)",
+     "GPT-6.2 gpt62-20261217-vlarebo-a9: INCOMPLETE",
+     "GPT-6.2 chatgpt-lr7d-20261215-handoff: CORRECT with 1 open material finding(s)",
+     "GPT-6.2 chatgpt-lr7c-20261220-1725-e7b3: INCOMPLETE with 1 open material finding(s)",
+     "GPT-6.2 chatgpt-lr7c-environment-20261217-2319: INCOMPLETE with 1 open material finding(s)"
+    ]
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-77186fca-910b-4494-8e0f-b7c5d4d79c4e",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-7a945a4e-caac-492a-8705-bd404c149137",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "SCOPE",
+      "finding": "f1",
+      "result": "lp-bc7ced7066d26fd0a629b54e-FINAL_REVIEW-run-lr5-opus-w18-g1-fa.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": false,
+    "formalStatus": "REJECTED",
+    "id": "lk-7b4c5163-d06d-4c69-b6d0-b538b2639faa",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "ATOMICITY",
+      "finding": "f1",
+      "result": "lp-0470bac06bfab6a8715bbe71-INITIAL_REVIEW-chatgpt-lr7c-bulk-20261220-1723.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "EVIDENCE",
+      "finding": "f2",
+      "result": "lp-0470bac06bfab6a8715bbe71-INITIAL_REVIEW-chatgpt-lr7c-bulk-20261220-1723.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "ACTOR",
+      "finding": "f1",
+      "result": "lp-83fd2350041c4a1953c4f5ab-INITIAL_REVIEW-gpt62-20261217-vlarebo-a9.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "RELEVANCE",
+      "finding": "f2",
+      "result": "lp-83fd2350041c4a1953c4f5ab-INITIAL_REVIEW-gpt62-20261217-vlarebo-a9.json",
+      "severity": "INFO"
+     },
+     {
+      "code": "ACTOR",
+      "finding": "f1",
+      "result": "lp-ddf942292bd19794647e6d50-INITIAL_REVIEW-chatgpt-lr7d-20261215-handoff.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f2",
+      "result": "lp-ddf942292bd19794647e6d50-INITIAL_REVIEW-chatgpt-lr7d-20261215-handoff.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "EVIDENCE",
+      "finding": "f1",
+      "result": "lp-ea485c037db481bf7b350c1b-INITIAL_REVIEW-chatgpt-lr7c-20261220-1725-e7b3.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "TIME",
+      "finding": "f1",
+      "result": "lp-fefb8a29397431a5173ed3aa-INITIAL_REVIEW-chatgpt-lr7c-environment-20261217-2319.json",
+      "severity": "MAJOR"
+     }
+    ],
+    "reasons": [
+     "GPT-6.2 chatgpt-lr7c-bulk-20261220-1723: SPLIT with 2 open material finding(s)",
+     "GPT-6.2 gpt62-20261217-vlarebo-a9: INCOMPLETE with 1 open material finding(s)",
+     "GPT-6.2 chatgpt-lr7d-20261215-handoff: INCOMPLETE with 2 open material finding(s)",
+     "GPT-6.2 chatgpt-lr7c-20261220-1725-e7b3: INCOMPLETE with 1 open material finding(s)",
+     "GPT-6.2 chatgpt-lr7c-environment-20261217-2319: REJECT with 1 open material finding(s)"
+    ]
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-7e455415-2102-4648-a6b3-0dc6c10c05fb",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": false,
+    "formalStatus": "REJECTED",
+    "id": "lk-7e985126-a3ba-44d8-96c9-60c5bf945218",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "EVIDENCE",
+      "finding": "f1",
+      "result": "lp-0470bac06bfab6a8715bbe71-INITIAL_REVIEW-chatgpt-lr7c-bulk-20261220-1723.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-7f66139021e6c9827b3aa20f-INITIAL_REVIEW-gpt62-20261217-vlarebo-a9.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "RELEVANCE",
+      "finding": "f2",
+      "result": "lp-7f66139021e6c9827b3aa20f-INITIAL_REVIEW-gpt62-20261217-vlarebo-a9.json",
+      "severity": "INFO"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-ea485c037db481bf7b350c1b-INITIAL_REVIEW-chatgpt-lr7c-20261220-1725-e7b3.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "CONDITIONS",
+      "finding": "f1",
+      "result": "lp-f07d4e61badc8d40593211b2-INITIAL_REVIEW-chatgpt-lr7c04-20261214.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "RELEVANCE",
+      "finding": "f2",
+      "result": "lp-f07d4e61badc8d40593211b2-INITIAL_REVIEW-chatgpt-lr7c04-20261214.json",
+      "severity": "INFO"
+     }
+    ],
+    "reasons": [
+     "GPT-6.2 chatgpt-lr7c-bulk-20261220-1723: INCOMPLETE with 1 open material finding(s)",
+     "GPT-6.2 gpt62-20261217-vlarebo-a9: INCOMPLETE",
+     "GPT-6.2 chatgpt-lr7c-20261220-1725-e7b3: INCOMPLETE with 1 open material finding(s)",
+     "GPT-6.2 chatgpt-lr7c04-20261214: CORRECT with 1 open material finding(s)",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest"
+    ]
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-7f187cb1-0c3c-45c1-84be-444ed249ec66",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "EXCEPTIONS",
+      "finding": "f1",
+      "result": "lp-214263de770f08e73946883d-INITIAL_REVIEW-run-lr5-opus-w18-2142-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "EXCEPTIONS",
+      "finding": "f1",
+      "result": "lp-214263de770f08e73946883d-INITIAL_REVIEW-run-lr5-opus-w18-2142-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-7fdbc851-d4a2-404a-93de-04e67e1184a9",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "SCOPE",
+      "finding": "f1",
+      "result": "lp-0d77897d31fc26dc446cf73b-FINAL_REVIEW-run-lr5-opus-w19-g3-fb.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-81011fb1-884b-4f10-8937-0013f95c5ac8",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "TIME",
+      "finding": "f1",
+      "result": "lp-d99ff6b7d53fa82ef84af0c7-FINAL_REVIEW-run-lr5-opus-w19-g1-fb.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-81b07b52-33ee-41e1-b31c-ad6246415d89",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-86de62e5-1c49-405d-8190-28d436cecfc9",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "ATOMICITY",
+      "finding": "f1",
+      "result": "lp-49833ff08b9a2ee50a2002ea-INITIAL_REVIEW-run-lr5-opus-w19-4983-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "CURRENCY",
+      "finding": "f2",
+      "result": "lp-49833ff08b9a2ee50a2002ea-INITIAL_REVIEW-run-lr5-opus-w19-4983-a.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-8787ca72-6e5b-46a3-928e-f9467b5b474e",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "TIME",
+      "finding": "f1",
+      "result": "lp-d99ff6b7d53fa82ef84af0c7-FINAL_REVIEW-run-lr5-opus-w19-g1-fb.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-87b478c4-8d8a-4821-bb54-b398eaaa42bd",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-88716755-3149-41ac-a093-3d06318d9cfb",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": false,
+    "formalStatus": "REJECTED",
+    "id": "lk-889cc951-4068-4c77-9e38-0c8090998d9d",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-0470bac06bfab6a8715bbe71-INITIAL_REVIEW-chatgpt-lr7c-bulk-20261220-1723.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "EVIDENCE",
+      "finding": "f1",
+      "result": "lp-34bbc4d8e650e79fdad7f36b-INITIAL_REVIEW-chatgpt-lr7c-03-20261214.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "RELEVANCE",
+      "finding": "f2",
+      "result": "lp-34bbc4d8e650e79fdad7f36b-INITIAL_REVIEW-chatgpt-lr7c-03-20261214.json",
+      "severity": "INFO"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-83fd2350041c4a1953c4f5ab-INITIAL_REVIEW-gpt62-20261217-vlarebo-a9.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "RELEVANCE",
+      "finding": "f2",
+      "result": "lp-83fd2350041c4a1953c4f5ab-INITIAL_REVIEW-gpt62-20261217-vlarebo-a9.json",
+      "severity": "INFO"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-ea485c037db481bf7b350c1b-INITIAL_REVIEW-chatgpt-lr7c-20261220-1725-e7b3.json",
+      "severity": "MAJOR"
+     }
+    ],
+    "reasons": [
+     "GPT-6.2 chatgpt-lr7c-bulk-20261220-1723: INCOMPLETE with 1 open material finding(s)",
+     "GPT-6.2 chatgpt-lr7c-03-20261214: REJECT with 1 open material finding(s)",
+     "GPT-6.2 gpt62-20261217-vlarebo-a9: INCOMPLETE with 1 open material finding(s)",
+     "GPT-6.2 chatgpt-lr7c-20261220-1725-e7b3: INCOMPLETE with 1 open material finding(s)",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest"
+    ]
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-8a6c8a5a-cb16-4785-9f09-6dffd86785b8",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "CURRENCY",
+      "finding": "f1",
+      "result": "lp-49833ff08b9a2ee50a2002ea-INITIAL_REVIEW-run-lr5-opus-w19-4983-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "CURRENCY",
+      "finding": "f1",
+      "result": "lp-49833ff08b9a2ee50a2002ea-INITIAL_REVIEW-run-lr5-opus-w19-4983-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-8c41c4a0-424b-4220-8c85-ab9bc01ceb8a",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "SCOPE",
+      "finding": "f1",
+      "result": "lp-49833ff08b9a2ee50a2002ea-INITIAL_REVIEW-run-lr5-opus-w19-4983-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-8c465fd2-5a2c-4ad0-8c29-875b6de23244",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-8c5ae707-74cb-48f1-8681-eab8a2ae8b64",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "CURRENCY",
+      "finding": "f1",
+      "result": "lp-d99ff6b7d53fa82ef84af0c7-FINAL_REVIEW-run-lr5-opus-w19-g1-fa.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "EVIDENCE",
+      "finding": "f2",
+      "result": "lp-d99ff6b7d53fa82ef84af0c7-FINAL_REVIEW-run-lr5-opus-w19-g1-fa.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-8d250fb8-d433-42bb-ad95-fa8e30f17d01",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-6dd2b8d67270db74e42b9ddc-INITIAL_REVIEW-run-lr5-opus-w19-6dd2-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "CONDITIONS",
+      "finding": "f1",
+      "result": "lp-6dd2b8d67270db74e42b9ddc-INITIAL_REVIEW-run-lr5-opus-w19-6dd2-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-8e6e16e6-d1a0-4b73-834f-d776835a5935",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-9e2eed9b6461dd6a67a3b6d6-FINAL_REVIEW-run-lr5-opus-w19-r1-fa.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-90f0dda3-905c-4ef8-b819-af9953f85f5c",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-92d8806c-9040-4ca7-9126-263465fb5fbe",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "LOGIC",
+      "finding": "f1",
+      "result": "lp-6dd2b8d67270db74e42b9ddc-INITIAL_REVIEW-run-lr5-opus-w19-6dd2-a.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-93fe33b2-6e29-4891-b425-b574fc979746",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "ACTOR",
+      "finding": "f1",
+      "result": "lp-7a3a08b2147f756c415d8653-FINAL_REVIEW-run-lr5-opus-w18-g4-fb.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f2",
+      "result": "lp-7a3a08b2147f756c415d8653-FINAL_REVIEW-run-lr5-opus-w18-g4-fb.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": false,
+    "formalStatus": "PROPOSED",
+    "id": "lk-95e03745-0c58-414b-b8a6-e524e0963574",
+    "lifecycle": "SPLIT",
+    "openFindings": [],
+    "reasons": [
+     "lifecycle SPLIT",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]"
+    ]
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-982a98e0-9e67-41e7-97ea-13d5cb518db0",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-986a2687-5281-435e-9de3-05d6d06b08a3",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-99f63570-eacb-4525-9870-9cabffbacdc7",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "SCOPE",
+      "finding": "f1",
+      "result": "lp-6dd2b8d67270db74e42b9ddc-INITIAL_REVIEW-run-lr5-opus-w19-6dd2-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-9d3a4b54-0da0-4748-a17d-8c00f8fb72ad",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-9e899ce8-d7f2-432d-868b-54ae9a513844",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-9ffa8263-0bfb-45b5-aa76-f21f2c1e5133",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "TIME",
+      "finding": "f1",
+      "result": "lp-0c44a0e1f487853a82109136-FINAL_REVIEW-run-lr5-opus-w18-g5-fa.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "EXCEPTIONS",
+      "finding": "f2",
+      "result": "lp-0c44a0e1f487853a82109136-FINAL_REVIEW-run-lr5-opus-w18-g5-fa.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "TIME",
+      "finding": "f1",
+      "result": "lp-0c44a0e1f487853a82109136-FINAL_REVIEW-run-lr5-opus-w18-g5-fb.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "ACTOR",
+      "finding": "f2",
+      "result": "lp-0c44a0e1f487853a82109136-FINAL_REVIEW-run-lr5-opus-w18-g5-fb.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-a1e0bca8-f378-47fe-a9e9-0a519f1cb29f",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "TIME",
+      "finding": "f1",
+      "result": "lp-d99ff6b7d53fa82ef84af0c7-FINAL_REVIEW-run-lr5-opus-w19-g1-fb.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": false,
+    "formalStatus": "PROPOSED",
+    "id": "lk-a204d28f-32f4-4e43-bb2c-32ca19b62b2d",
+    "lifecycle": "SPLIT",
+    "openFindings": [],
+    "reasons": [
+     "lifecycle SPLIT",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]"
+    ]
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-a237e870-c1b3-438f-bcc7-fcafa6620a1f",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "GRAPH",
+      "finding": "f1",
+      "result": "lp-e5a9ed8a765cd551edc98a4a-INITIAL_REVIEW-run-lr5-opus-w19-e5a9-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "CONDITIONS",
+      "finding": "f1",
+      "result": "lp-e5a9ed8a765cd551edc98a4a-INITIAL_REVIEW-run-lr5-opus-w19-e5a9-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-a2badaac-6b16-48dd-bb3f-1155f5c27e1a",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "TIME",
+      "finding": "f1",
+      "result": "lp-e5a9ed8a765cd551edc98a4a-INITIAL_REVIEW-run-lr5-opus-w19-e5a9-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "TIME",
+      "finding": "f1",
+      "result": "lp-e5a9ed8a765cd551edc98a4a-INITIAL_REVIEW-run-lr5-opus-w19-e5a9-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-a50cfbe9-bb05-44e7-a46c-43dd60c8d645",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "TIME",
+      "finding": "f1",
+      "result": "lp-d99ff6b7d53fa82ef84af0c7-FINAL_REVIEW-run-lr5-opus-w19-g1-fb.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-a5a3cc0e-957c-4ba1-8023-a8f83a2c7ad7",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": false,
+    "formalStatus": "REJECTED",
+    "id": "lk-a64b99d2-c1d2-476f-8a81-41e212bc62be",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-0470bac06bfab6a8715bbe71-INITIAL_REVIEW-chatgpt-lr7c-bulk-20261220-1723.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-7f66139021e6c9827b3aa20f-INITIAL_REVIEW-gpt62-20261217-vlarebo-a9.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "RELEVANCE",
+      "finding": "f2",
+      "result": "lp-7f66139021e6c9827b3aa20f-INITIAL_REVIEW-gpt62-20261217-vlarebo-a9.json",
+      "severity": "INFO"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-ea485c037db481bf7b350c1b-INITIAL_REVIEW-chatgpt-lr7c-20261220-1725-e7b3.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-f07d4e61badc8d40593211b2-INITIAL_REVIEW-chatgpt-lr7c04-20261214.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "RELEVANCE",
+      "finding": "f2",
+      "result": "lp-f07d4e61badc8d40593211b2-INITIAL_REVIEW-chatgpt-lr7c04-20261214.json",
+      "severity": "INFO"
+     }
+    ],
+    "reasons": [
+     "GPT-6.2 chatgpt-lr7c-bulk-20261220-1723: INCOMPLETE with 1 open material finding(s)",
+     "GPT-6.2 gpt62-20261217-vlarebo-a9: INCOMPLETE with 1 open material finding(s)",
+     "GPT-6.2 chatgpt-lr7c-20261220-1725-e7b3: INCOMPLETE with 1 open material finding(s)",
+     "GPT-6.2 chatgpt-lr7c04-20261214: CORRECT with 1 open material finding(s)",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest"
+    ]
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-a723e3b8-daff-45b4-983b-a486abe9651b",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-a88fac50-4126-4b3d-8d79-4c5cfdc9c0a4",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "SCOPE",
+      "finding": "f1",
+      "result": "lp-e5a9ed8a765cd551edc98a4a-INITIAL_REVIEW-run-lr5-opus-w19-e5a9-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "SCOPE",
+      "finding": "f1",
+      "result": "lp-e5a9ed8a765cd551edc98a4a-INITIAL_REVIEW-run-lr5-opus-w19-e5a9-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-a8e4c978-72a3-4361-9e6e-0cb7cb1f1a78",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-a9e84f2e-0e0c-433b-9066-99da1fe282f7",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "GRAPH",
+      "finding": "f1",
+      "result": "lp-e5a9ed8a765cd551edc98a4a-INITIAL_REVIEW-run-lr5-opus-w19-e5a9-a.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-ac42b996-1c1b-4223-b5a4-e64be51970d6",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "CONDITIONS",
+      "finding": "f1",
+      "result": "lp-c4c26a36f17ed1d901e77ee0-INITIAL_REVIEW-run-lr5-opus-w19-c4c2-a.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-ac621a39-b97f-40f8-aa69-8ca5ba109d29",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "MODALITY",
+      "finding": "f1",
+      "result": "lp-c4c26a36f17ed1d901e77ee0-INITIAL_REVIEW-run-lr5-opus-w19-c4c2-a.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-ac88b3b7-a466-4243-b583-99b86c65f8e7",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "ATOMICITY",
+      "finding": "f1",
+      "result": "lp-c4c26a36f17ed1d901e77ee0-INITIAL_REVIEW-run-lr5-opus-w19-c4c2-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f2",
+      "result": "lp-c4c26a36f17ed1d901e77ee0-INITIAL_REVIEW-run-lr5-opus-w19-c4c2-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "GRAPH",
+      "finding": "f1",
+      "result": "lp-c4c26a36f17ed1d901e77ee0-INITIAL_REVIEW-run-lr5-opus-w19-c4c2-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": false,
+    "formalStatus": "REJECTED",
+    "id": "lk-b57cc4c3-b328-43ac-93c6-e1d2dc3b5dd2",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-0470bac06bfab6a8715bbe71-INITIAL_REVIEW-chatgpt-lr7c-bulk-20261220-1723.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-7f66139021e6c9827b3aa20f-INITIAL_REVIEW-gpt62-20261217-vlarebo-a9.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "RELEVANCE",
+      "finding": "f2",
+      "result": "lp-7f66139021e6c9827b3aa20f-INITIAL_REVIEW-gpt62-20261217-vlarebo-a9.json",
+      "severity": "INFO"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-ea485c037db481bf7b350c1b-INITIAL_REVIEW-chatgpt-lr7c-20261220-1725-e7b3.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-f07d4e61badc8d40593211b2-INITIAL_REVIEW-chatgpt-lr7c04-20261214.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "RELEVANCE",
+      "finding": "f2",
+      "result": "lp-f07d4e61badc8d40593211b2-INITIAL_REVIEW-chatgpt-lr7c04-20261214.json",
+      "severity": "INFO"
+     }
+    ],
+    "reasons": [
+     "GPT-6.2 chatgpt-lr7c-bulk-20261220-1723: INCOMPLETE with 1 open material finding(s)",
+     "GPT-6.2 gpt62-20261217-vlarebo-a9: INCOMPLETE with 1 open material finding(s)",
+     "GPT-6.2 chatgpt-lr7c-20261220-1725-e7b3: INCOMPLETE with 1 open material finding(s)",
+     "GPT-6.2 chatgpt-lr7c04-20261214: CORRECT with 1 open material finding(s)",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest"
+    ]
+   },
+   {
+    "factoryReady": false,
+    "formalStatus": "PROPOSED",
+    "id": "lk-b67ab916-1801-4bd7-96ef-af0e6af87eb7",
+    "lifecycle": "SPLIT",
+    "openFindings": [],
+    "reasons": [
+     "lifecycle SPLIT",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]"
+    ]
+   },
+   {
+    "factoryReady": false,
+    "formalStatus": "PROPOSED",
+    "id": "lk-b967ae3e-b186-4b95-bbeb-a183b159b1e3",
+    "lifecycle": "SPLIT",
+    "openFindings": [],
+    "reasons": [
+     "lifecycle SPLIT",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]"
+    ]
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-c00bdeb2-ea83-4b1d-90bb-2209bd34d4ae",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "CURRENCY",
+      "finding": "f1",
+      "result": "lp-c4c26a36f17ed1d901e77ee0-INITIAL_REVIEW-run-lr5-opus-w19-c4c2-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "TIME",
+      "finding": "f2",
+      "result": "lp-c4c26a36f17ed1d901e77ee0-INITIAL_REVIEW-run-lr5-opus-w19-c4c2-a.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-c127ceea-166a-42a6-9518-e5dc3d65e106",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "SCOPE",
+      "finding": "f1",
+      "result": "lp-519af05475dbc9339e974389-FINAL_REVIEW-run-lr5-opus-w19-g2-fb.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": false,
+    "formalStatus": "PROPOSED",
+    "id": "lk-c999e9f0-88bc-4cd3-9539-5a1beab968ae",
+    "lifecycle": "MERGED",
+    "openFindings": [],
+    "reasons": [
+     "lifecycle MERGED",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]"
+    ]
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-cb0eb8a2-1c80-42ff-b3c4-f18f7c35c55c",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-cb31ffc5-6c15-4aed-9752-5e14fdc95920",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": false,
+    "formalStatus": "REJECTED",
+    "id": "lk-cc3354e1-195f-4160-a50d-8cbcbf9072e3",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "ATOMICITY",
+      "finding": "f1",
+      "result": "lp-3e7e3df4701dca5fbb4d4a59-INITIAL_REVIEW-gpt-temporal-p2-20261219-b.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "RELEVANCE",
+      "finding": "f2",
+      "result": "lp-3e7e3df4701dca5fbb4d4a59-INITIAL_REVIEW-gpt-temporal-p2-20261219-b.json",
+      "severity": "INFO"
+     },
+     {
+      "code": "ACTOR",
+      "finding": "f1",
+      "result": "lp-6b84c880f70fe54b6aa1eb17-INITIAL_REVIEW-chatgpt-20261220-1731-a7e4.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f2",
+      "result": "lp-6b84c880f70fe54b6aa1eb17-INITIAL_REVIEW-chatgpt-20261220-1731-a7e4.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-7f66139021e6c9827b3aa20f-INITIAL_REVIEW-gpt62-20261217-vlarebo-a9.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "RELEVANCE",
+      "finding": "f2",
+      "result": "lp-7f66139021e6c9827b3aa20f-INITIAL_REVIEW-gpt62-20261217-vlarebo-a9.json",
+      "severity": "INFO"
+     },
+     {
+      "code": "ATOMICITY",
+      "finding": "f1",
+      "result": "lp-ddf942292bd19794647e6d50-INITIAL_REVIEW-chatgpt-lr7d-20261215-handoff.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f2",
+      "result": "lp-ddf942292bd19794647e6d50-INITIAL_REVIEW-chatgpt-lr7d-20261215-handoff.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "ATOMICITY",
+      "finding": "f1",
+      "result": "lp-deecee0c1e5001813e501921-INITIAL_REVIEW-chatgpt-20261220-1725-6d3e.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "ATOMICITY",
+      "finding": "f1",
+      "result": "lp-fefb8a29397431a5173ed3aa-INITIAL_REVIEW-chatgpt-lr7c-environment-20261217-2319.json",
+      "severity": "MAJOR"
+     }
+    ],
+    "reasons": [
+     "GPT-6.2 gpt-temporal-p2-20261219-b: SPLIT with 1 open material finding(s)",
+     "GPT-6.2 chatgpt-20261220-1731-a7e4: SPLIT with 2 open material finding(s)",
+     "GPT-6.2 gpt62-20261217-vlarebo-a9: INCOMPLETE",
+     "GPT-6.2 chatgpt-lr7d-20261215-handoff: SPLIT with 2 open material finding(s)",
+     "GPT-6.2 chatgpt-20261220-1725-6d3e: SPLIT with 1 open material finding(s)"
+    ]
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-cc821e01-60b8-4052-ab29-9a9380ea16b2",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-c4c26a36f17ed1d901e77ee0-INITIAL_REVIEW-run-lr5-opus-w19-c4c2-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "QUANTITY",
+      "finding": "f1",
+      "result": "lp-c4c26a36f17ed1d901e77ee0-INITIAL_REVIEW-run-lr5-opus-w19-c4c2-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": false,
+    "formalStatus": "REJECTED",
+    "id": "lk-cd341b92-185c-4512-a33d-6ec338d6e3e3",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-3e7e3df4701dca5fbb4d4a59-INITIAL_REVIEW-gpt-temporal-p2-20261219-b.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "RELEVANCE",
+      "finding": "f2",
+      "result": "lp-3e7e3df4701dca5fbb4d4a59-INITIAL_REVIEW-gpt-temporal-p2-20261219-b.json",
+      "severity": "INFO"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-6b84c880f70fe54b6aa1eb17-INITIAL_REVIEW-chatgpt-20261220-1731-a7e4.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "ATOMICITY",
+      "finding": "f2",
+      "result": "lp-6b84c880f70fe54b6aa1eb17-INITIAL_REVIEW-chatgpt-20261220-1731-a7e4.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-7f66139021e6c9827b3aa20f-INITIAL_REVIEW-gpt62-20261217-vlarebo-a9.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "RELEVANCE",
+      "finding": "f2",
+      "result": "lp-7f66139021e6c9827b3aa20f-INITIAL_REVIEW-gpt62-20261217-vlarebo-a9.json",
+      "severity": "INFO"
+     },
+     {
+      "code": "CONDITIONS",
+      "finding": "f1",
+      "result": "lp-deecee0c1e5001813e501921-INITIAL_REVIEW-chatgpt-20261220-1725-6d3e.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-f07d4e61badc8d40593211b2-INITIAL_REVIEW-chatgpt-lr7c04-20261214.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "RELEVANCE",
+      "finding": "f2",
+      "result": "lp-f07d4e61badc8d40593211b2-INITIAL_REVIEW-chatgpt-lr7c04-20261214.json",
+      "severity": "INFO"
+     }
+    ],
+    "reasons": [
+     "GPT-6.2 gpt-temporal-p2-20261219-b: INCOMPLETE with 1 open material finding(s)",
+     "GPT-6.2 chatgpt-20261220-1731-a7e4: SPLIT with 2 open material finding(s)",
+     "GPT-6.2 gpt62-20261217-vlarebo-a9: INCOMPLETE with 1 open material finding(s)",
+     "GPT-6.2 chatgpt-20261220-1725-6d3e: SPLIT with 1 open material finding(s)",
+     "GPT-6.2 chatgpt-lr7c04-20261214: CORRECT with 1 open material finding(s)"
+    ]
+   },
+   {
+    "factoryReady": false,
+    "formalStatus": "REJECTED",
+    "id": "lk-cee09ec8-61e1-4e14-8fd8-7fd7776e1080",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-6b84c880f70fe54b6aa1eb17-INITIAL_REVIEW-chatgpt-20261220-1731-a7e4.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-a77945dd08d97f2d49df447b-INITIAL_REVIEW-gpt62-20261217-vlarebo-a9.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "RELEVANCE",
+      "finding": "f2",
+      "result": "lp-a77945dd08d97f2d49df447b-INITIAL_REVIEW-gpt62-20261217-vlarebo-a9.json",
+      "severity": "INFO"
+     },
+     {
+      "code": "CONDITIONS",
+      "finding": "f1",
+      "result": "lp-cf78cae8242a7ca23ccc25c8-INITIAL_REVIEW-chatgpt-lr7c-environment-20261217-2319.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-ddf942292bd19794647e6d50-INITIAL_REVIEW-chatgpt-lr7d-20261215-handoff.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "RELEVANCE",
+      "finding": "f2",
+      "result": "lp-ddf942292bd19794647e6d50-INITIAL_REVIEW-chatgpt-lr7d-20261215-handoff.json",
+      "severity": "INFO"
+     },
+     {
+      "code": "CONDITIONS",
+      "finding": "f1",
+      "result": "lp-deecee0c1e5001813e501921-INITIAL_REVIEW-chatgpt-20261220-1725-6d3e.json",
+      "severity": "MAJOR"
+     }
+    ],
+    "reasons": [
+     "GPT-6.2 chatgpt-20261220-1731-a7e4: INCOMPLETE with 1 open material finding(s)",
+     "GPT-6.2 gpt62-20261217-vlarebo-a9: INCOMPLETE",
+     "GPT-6.2 chatgpt-lr7c-environment-20261217-2319: INCOMPLETE with 1 open material finding(s)",
+     "GPT-6.2 chatgpt-lr7d-20261215-handoff: CORRECT",
+     "GPT-6.2 chatgpt-20261220-1725-6d3e: INCOMPLETE with 1 open material finding(s)"
+    ]
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-d0d3230a-93fc-4d61-af26-68042c0197e9",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": false,
+    "formalStatus": "REJECTED",
+    "id": "lk-d136d973-f3f2-4f76-bb7e-0372a781f679",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "SCOPE",
+      "finding": "f1",
+      "result": "lp-6b84c880f70fe54b6aa1eb17-INITIAL_REVIEW-chatgpt-20261220-1731-a7e4.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "ATOMICITY",
+      "finding": "f2",
+      "result": "lp-6b84c880f70fe54b6aa1eb17-INITIAL_REVIEW-chatgpt-20261220-1731-a7e4.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-7f66139021e6c9827b3aa20f-INITIAL_REVIEW-gpt62-20261217-vlarebo-a9.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "RELEVANCE",
+      "finding": "f2",
+      "result": "lp-7f66139021e6c9827b3aa20f-INITIAL_REVIEW-gpt62-20261217-vlarebo-a9.json",
+      "severity": "INFO"
+     },
+     {
+      "code": "CONDITIONS",
+      "finding": "f1",
+      "result": "lp-ddf942292bd19794647e6d50-INITIAL_REVIEW-chatgpt-lr7d-20261215-handoff.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "ATOMICITY",
+      "finding": "f2",
+      "result": "lp-ddf942292bd19794647e6d50-INITIAL_REVIEW-chatgpt-lr7d-20261215-handoff.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "ATOMICITY",
+      "finding": "f1",
+      "result": "lp-deecee0c1e5001813e501921-INITIAL_REVIEW-chatgpt-20261220-1725-6d3e.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "CONDITIONS",
+      "finding": "f1",
+      "result": "lp-fefb8a29397431a5173ed3aa-INITIAL_REVIEW-chatgpt-lr7c-environment-20261217-2319.json",
+      "severity": "MAJOR"
+     }
+    ],
+    "reasons": [
+     "GPT-6.2 chatgpt-20261220-1731-a7e4: SPLIT with 1 open material finding(s)",
+     "GPT-6.2 gpt62-20261217-vlarebo-a9: INCOMPLETE",
+     "GPT-6.2 chatgpt-lr7d-20261215-handoff: CORRECT with 1 open material finding(s)",
+     "GPT-6.2 chatgpt-20261220-1725-6d3e: SPLIT with 1 open material finding(s)",
+     "GPT-6.2 chatgpt-lr7c-environment-20261217-2319: CORRECT with 1 open material finding(s)"
+    ]
+   },
+   {
+    "factoryReady": false,
+    "formalStatus": "REJECTED",
+    "id": "lk-d178f918-fccf-41f8-b810-e4eb10b6af38",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "EXCEPTIONS",
+      "finding": "f1",
+      "result": "lp-6b84c880f70fe54b6aa1eb17-INITIAL_REVIEW-chatgpt-20261220-1731-a7e4.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "EXCEPTIONS",
+      "finding": "f1",
+      "result": "lp-a77945dd08d97f2d49df447b-INITIAL_REVIEW-gpt62-20261217-vlarebo-a9.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "RELEVANCE",
+      "finding": "f2",
+      "result": "lp-a77945dd08d97f2d49df447b-INITIAL_REVIEW-gpt62-20261217-vlarebo-a9.json",
+      "severity": "INFO"
+     },
+     {
+      "code": "EXCEPTIONS",
+      "finding": "f1",
+      "result": "lp-cf78cae8242a7ca23ccc25c8-INITIAL_REVIEW-chatgpt-lr7c-environment-20261217-2319.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "EXCEPTIONS",
+      "finding": "f1",
+      "result": "lp-ddf942292bd19794647e6d50-INITIAL_REVIEW-chatgpt-lr7d-20261215-handoff.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f2",
+      "result": "lp-ddf942292bd19794647e6d50-INITIAL_REVIEW-chatgpt-lr7d-20261215-handoff.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "EXCEPTIONS",
+      "finding": "f1",
+      "result": "lp-deecee0c1e5001813e501921-INITIAL_REVIEW-chatgpt-20261220-1725-6d3e.json",
+      "severity": "MAJOR"
+     }
+    ],
+    "reasons": [
+     "GPT-6.2 chatgpt-20261220-1731-a7e4: CORRECT with 1 open material finding(s)",
+     "GPT-6.2 gpt62-20261217-vlarebo-a9: INCOMPLETE with 1 open material finding(s)",
+     "GPT-6.2 chatgpt-lr7c-environment-20261217-2319: CORRECT with 1 open material finding(s)",
+     "GPT-6.2 chatgpt-lr7d-20261215-handoff: CORRECT with 2 open material finding(s)",
+     "GPT-6.2 chatgpt-20261220-1725-6d3e: INCOMPLETE with 1 open material finding(s)"
+    ]
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-d51349c2-0acb-4fcc-ab76-850a2ff2b215",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-d834a168-e8cb-4c59-ab7e-915d883c3dc0",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-cd18a7f757d81ef196a92cb1-FINAL_REVIEW-run-lr5-opus-w17-g3-fb.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-dbc794ce-892f-4161-85cc-04ae8c833f57",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-df50f958-d21b-4b53-8ddb-1e20a6504e10",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "EXCEPTIONS",
+      "finding": "f1",
+      "result": "lp-fdaa011a0678c9f8a53412e4-INITIAL_REVIEW-run-lr5-opus-w19-fdaa-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-fdaa011a0678c9f8a53412e4-INITIAL_REVIEW-run-lr5-opus-w19-fdaa-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-dff48a2d-e2f0-494e-9524-62a99f351697",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "EXCEPTIONS",
+      "finding": "f1",
+      "result": "lp-fdaa011a0678c9f8a53412e4-INITIAL_REVIEW-run-lr5-opus-w19-fdaa-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "GRAPH",
+      "finding": "f1",
+      "result": "lp-fdaa011a0678c9f8a53412e4-INITIAL_REVIEW-run-lr5-opus-w19-fdaa-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": false,
+    "formalStatus": "PROPOSED",
+    "id": "lk-e00f8af6-e41e-43e1-9533-45225bc65b26",
+    "lifecycle": "MERGED",
+    "openFindings": [],
+    "reasons": [
+     "lifecycle MERGED",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]"
+    ]
+   },
+   {
+    "factoryReady": false,
+    "formalStatus": "REJECTED",
+    "id": "lk-e15163c6-e1d7-4360-97e0-5d3f26a9aab5",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-6b84c880f70fe54b6aa1eb17-INITIAL_REVIEW-chatgpt-20261220-1731-a7e4.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-7f66139021e6c9827b3aa20f-INITIAL_REVIEW-gpt62-20261217-vlarebo-a9.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "RELEVANCE",
+      "finding": "f2",
+      "result": "lp-7f66139021e6c9827b3aa20f-INITIAL_REVIEW-gpt62-20261217-vlarebo-a9.json",
+      "severity": "INFO"
+     },
+     {
+      "code": "SCOPE",
+      "finding": "f1",
+      "result": "lp-deecee0c1e5001813e501921-INITIAL_REVIEW-chatgpt-20261220-1725-6d3e.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-f07d4e61badc8d40593211b2-INITIAL_REVIEW-chatgpt-lr7c04-20261214.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "RELEVANCE",
+      "finding": "f2",
+      "result": "lp-f07d4e61badc8d40593211b2-INITIAL_REVIEW-chatgpt-lr7c04-20261214.json",
+      "severity": "INFO"
+     }
+    ],
+    "reasons": [
+     "GPT-6.2 chatgpt-20261220-1731-a7e4: INCOMPLETE with 1 open material finding(s)",
+     "GPT-6.2 gpt62-20261217-vlarebo-a9: INCOMPLETE",
+     "GPT-6.2 chatgpt-20261220-1725-6d3e: INCOMPLETE with 1 open material finding(s)",
+     "GPT-6.2 chatgpt-lr7c04-20261214: REJECT",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest"
+    ]
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-e190dba2-f7b8-4b78-8cf2-1c9301b0a385",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "EXCEPTIONS",
+      "finding": "f1",
+      "result": "lp-2643405f9cd56e59f9cb5c47-FINAL_REVIEW-run-lr5-opus-w19-r2-fb.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": false,
+    "formalStatus": "REJECTED",
+    "id": "lk-e6d5c068-3106-4719-9568-c5644b2c97ae",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "ACTOR",
+      "finding": "f1",
+      "result": "lp-6b84c880f70fe54b6aa1eb17-INITIAL_REVIEW-chatgpt-20261220-1731-a7e4.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "ATOMICITY",
+      "finding": "f2",
+      "result": "lp-6b84c880f70fe54b6aa1eb17-INITIAL_REVIEW-chatgpt-20261220-1731-a7e4.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-a77945dd08d97f2d49df447b-INITIAL_REVIEW-gpt62-20261217-vlarebo-a9.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "RELEVANCE",
+      "finding": "f2",
+      "result": "lp-a77945dd08d97f2d49df447b-INITIAL_REVIEW-gpt62-20261217-vlarebo-a9.json",
+      "severity": "INFO"
+     },
+     {
+      "code": "ATOMICITY",
+      "finding": "f1",
+      "result": "lp-cf78cae8242a7ca23ccc25c8-INITIAL_REVIEW-chatgpt-lr7c-environment-20261217-2319.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "ACTOR",
+      "finding": "f1",
+      "result": "lp-ddf942292bd19794647e6d50-INITIAL_REVIEW-chatgpt-lr7d-20261215-handoff.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f2",
+      "result": "lp-ddf942292bd19794647e6d50-INITIAL_REVIEW-chatgpt-lr7d-20261215-handoff.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "ATOMICITY",
+      "finding": "f1",
+      "result": "lp-deecee0c1e5001813e501921-INITIAL_REVIEW-chatgpt-20261220-1725-6d3e.json",
+      "severity": "MAJOR"
+     }
+    ],
+    "reasons": [
+     "GPT-6.2 chatgpt-20261220-1731-a7e4: SPLIT with 2 open material finding(s)",
+     "GPT-6.2 gpt62-20261217-vlarebo-a9: INCOMPLETE with 1 open material finding(s)",
+     "GPT-6.2 chatgpt-lr7c-environment-20261217-2319: SPLIT with 1 open material finding(s)",
+     "GPT-6.2 chatgpt-lr7d-20261215-handoff: SPLIT with 2 open material finding(s)",
+     "GPT-6.2 chatgpt-20261220-1725-6d3e: SPLIT with 1 open material finding(s)"
+    ]
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-ebb0ae00-a425-467a-a9f9-4d3ad9ebd343",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "EXCEPTIONS",
+      "finding": "f1",
+      "result": "lp-fdaa011a0678c9f8a53412e4-INITIAL_REVIEW-run-lr5-opus-w19-fdaa-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-ed9def83-1338-43e6-b900-539fe0271a47",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-ef94152b-f3af-4198-bba0-ca99287bef19",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-f4b8fcc2-7c94-40ed-9143-f6b9864d874c",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "CONDITIONS",
+      "finding": "f1",
+      "result": "lp-fdaa011a0678c9f8a53412e4-INITIAL_REVIEW-run-lr5-opus-w19-fdaa-a.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-f5077104-9c32-4cf3-bad8-4e306dddfa4f",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": false,
+    "formalStatus": "REJECTED",
+    "id": "lk-f5dd9441-ad12-4822-bb2e-a4a05cc4610c",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "CURRENCY",
+      "finding": "f1",
+      "result": "lp-6b84c880f70fe54b6aa1eb17-INITIAL_REVIEW-chatgpt-20261220-1731-a7e4.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "CURRENCY",
+      "finding": "f1",
+      "result": "lp-a77945dd08d97f2d49df447b-INITIAL_REVIEW-gpt62-20261217-vlarebo-a9.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "RELEVANCE",
+      "finding": "f2",
+      "result": "lp-a77945dd08d97f2d49df447b-INITIAL_REVIEW-gpt62-20261217-vlarebo-a9.json",
+      "severity": "INFO"
+     },
+     {
+      "code": "CURRENCY",
+      "finding": "f1",
+      "result": "lp-cf78cae8242a7ca23ccc25c8-INITIAL_REVIEW-chatgpt-lr7c-environment-20261217-2319.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "CURRENCY",
+      "finding": "f1",
+      "result": "lp-ddf942292bd19794647e6d50-INITIAL_REVIEW-chatgpt-lr7d-20261215-handoff.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "TIME",
+      "finding": "f1",
+      "result": "lp-deecee0c1e5001813e501921-INITIAL_REVIEW-chatgpt-20261220-1725-6d3e.json",
+      "severity": "MAJOR"
+     }
+    ],
+    "reasons": [
+     "GPT-6.2 chatgpt-20261220-1731-a7e4: SUPERSEDE with 1 open material finding(s)",
+     "GPT-6.2 gpt62-20261217-vlarebo-a9: INCOMPLETE with 1 open material finding(s)",
+     "GPT-6.2 chatgpt-lr7c-environment-20261217-2319: SUPERSEDE with 1 open material finding(s)",
+     "GPT-6.2 chatgpt-lr7d-20261215-handoff: SUPERSEDE with 1 open material finding(s)",
+     "GPT-6.2 chatgpt-20261220-1725-6d3e: INCOMPLETE with 1 open material finding(s)"
+    ]
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-f62dcc4d-c964-417d-a245-760779bbb859",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": false,
+    "formalStatus": "PROPOSED",
+    "id": "lk-f659e0fc-5a1f-4f17-9d88-3f0869362efb",
+    "lifecycle": "MERGED",
+    "openFindings": [],
+    "reasons": [
+     "lifecycle MERGED",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]"
+    ]
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-f6833558-a77e-4aa5-9831-5d8fafef075c",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-55e7a1b26da442fe97ef25a1-INITIAL_REVIEW-run-lr5-opus-w19-55e7-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "MODALITY",
+      "finding": "f1",
+      "result": "lp-55e7a1b26da442fe97ef25a1-INITIAL_REVIEW-run-lr5-opus-w19-55e7-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-f68e7c65-897a-44e8-bf24-25ed338deaf6",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "ACTOR",
+      "finding": "f1",
+      "result": "lp-9e746280af3d70044647d484-FINAL_REVIEW-run-lr5-opus-w19-g4-fa.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "EVIDENCE",
+      "finding": "f1",
+      "result": "lp-9e746280af3d70044647d484-FINAL_REVIEW-run-lr5-opus-w19-g4-fb.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-f863fcd5-7222-434f-a9fb-a0f54a66c72d",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "LOGIC",
+      "finding": "f1",
+      "result": "lp-55e7a1b26da442fe97ef25a1-INITIAL_REVIEW-run-lr5-opus-w19-55e7-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "ACTOR",
+      "finding": "f2",
+      "result": "lp-55e7a1b26da442fe97ef25a1-INITIAL_REVIEW-run-lr5-opus-w19-55e7-a.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "LOGIC",
+      "finding": "f1",
+      "result": "lp-55e7a1b26da442fe97ef25a1-INITIAL_REVIEW-run-lr5-opus-w19-55e7-b.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "ACTOR",
+      "finding": "f2",
+      "result": "lp-55e7a1b26da442fe97ef25a1-INITIAL_REVIEW-run-lr5-opus-w19-55e7-b.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": false,
+    "formalStatus": "PROPOSED",
+    "id": "lk-f96e99c2-af3c-4b0f-9f93-6bd0df5479a4",
+    "lifecycle": "SPLIT",
+    "openFindings": [],
+    "reasons": [
+     "lifecycle SPLIT",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]"
+    ]
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-fe42950a-a033-4972-a2bf-87fee35d18c0",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-fedc9f3c-ae56-4adf-9b9d-79917a764782",
+    "lifecycle": "ACTIVE",
+    "openFindings": [],
+    "reasons": []
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "PROPOSED",
+    "id": "lk-ff308850-23bc-4b9e-999d-6bcc9922027f",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "ACTOR",
+      "finding": "f1",
+      "result": "lp-55e7a1b26da442fe97ef25a1-INITIAL_REVIEW-run-lr5-opus-w19-55e7-a.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   }
+  ],
+  "notQueuedTotal": 167,
+  "packages": [
+   {
+    "matchingMembers": [
+     "lk-45aa47c3-86de-4877-b4cf-4cc3ce57ad33",
+     "lk-48235cfe-0cfa-4ec2-9f3a-1ff48d43ab1a",
+     "lk-554d663e-8b4d-455a-8365-baf03cd53cee",
+     "lk-706711d3-e828-4e53-9730-a88642876483",
+     "lk-7dd97d76-f1f8-4b9c-a011-489dba4a243c",
+     "lk-8a600daa-36c3-4f97-9be4-e180f6b4565d",
+     "lk-9171b990-599f-4633-b210-92e067e9ce47",
+     "lk-baccbdbd-5446-492c-923a-828d4096c1ec",
+     "lk-dc60ac27-6716-4fae-a0a0-56a4bf749f45"
+    ],
+    "openFindings": 37,
+    "packageId": "lp-5b18ed6ad41866850394ec51",
+    "priority": "P2",
+    "size": 20
+   }
+  ],
+  "packagesTruncated": false
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "chatgpt-20261222-historical-reconcile-a",
+ "status": "OK"
+}
