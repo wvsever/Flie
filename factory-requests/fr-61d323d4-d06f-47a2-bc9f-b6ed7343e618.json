@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-61d323d4-d06f-47a2-bc9f-b6ed7343e618",
+  "sessionId": "gpt62-20261222-executor-audit",
+  "operation": "defects.report",
+  "parameters": {
+    "component": "executor.report",
+    "defectKey": "report-resource-measurement-unavailable",
+    "title": "Executor reports cannot measure CPU or memory consumption",
+    "expected": "Hosted executor reporting supports before/after resource benchmarks by recording bounded, clearly scoped CPU and peak memory observations, without conflating process metrics with whole-runner utilization. Historical missing measurements remain unknown.",
+    "actual": "The successful maximum-sample response fr-273ca96d-0492-4f4a-9fd5-d96cb245a071 reports actualResourceUtilization=null and explains that durable responses contain no runner/job resource measurements. workerOccupancyProxy is explicitly summed elapsed handler time, not CPU utilization. This is an existing instrumentation gap, not a claimed regression or false measurement.",
+    "reproduction": "Submit executor.report with hours=24 and sampleLimit=200. Inspect the canonical response and health_report in scripts/legal-factory-remote.py. Compare executionSeconds and workerOccupancyProxy with the null actualResourceUtilization field. Inspect the hosted answer timing log, which records elapsed seconds only.",
+    "impact": "Performance fixes cannot be evaluated against the requested CPU and memory acceptance criteria; resource regressions may go undetected even if elapsed time improves. Separate from #1155 transport optimization.",
+    "evidenceRequestIds": [
+      "fr-273ca96d-0492-4f4a-9fd5-d96cb245a071"
+    ]
+  },
+  "baseCommit": "372fb428ce886f5899d63f2c6421e2d5c47f4f3e",
+  "createdAt": "2026-12-22T06:26:00Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
