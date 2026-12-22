@@ -1,0 +1,111 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-22T11:27:34Z",
+  "executorCommit": "ada6b3aedaac72305e06c36d95709a554230a92b",
+  "requestCommit": "d3f639058a4c3ed5cafb624976f6dbc1946c5ba4",
+  "resourceUsage": {
+   "processCpuNanoseconds": 8854515844,
+   "processPeakRssBytes": 684072960,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 8854515284,
+   "waitedChildCpuNanoseconds": 1488781000,
+   "waitedChildPeakRssBytes": 684072960
+  },
+  "runAttempt": "1",
+  "runId": "51045454757",
+  "startedAt": "2026-12-22T11:27:24Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "packages.find",
+ "requestId": "fr-e712822a-50c0-4623-b75d-27d7b33d6aa2",
+ "requestSha256": "db44a0f3f95d2c21015f5bacaa07dd2fc9ada82fb18417821a04de7d19448e8b",
+ "result": {
+  "hint": "a record that is not queued (for example factory-ready) can be re-examined in a package made with packages.define",
+  "matchedPropositions": 1,
+  "notQueued": [
+   {
+    "factoryReady": false,
+    "formalStatus": "REJECTED",
+    "id": "lk-4957b17a-810f-436a-8b11-9a31ba667785",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "AUTHORITY",
+      "finding": "f1",
+      "result": "lp-0a2ee3f525f44f9bfb4a102a-INITIAL_REVIEW-chatgpt-20261220-1725-6d3e.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "GRAPH",
+      "finding": "f1",
+      "result": "lp-31eb4e8a6dd468c0f1941b27-INITIAL_REVIEW-chatgpt-lr7c06-20261214.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f2",
+      "result": "lp-31eb4e8a6dd468c0f1941b27-INITIAL_REVIEW-chatgpt-lr7c06-20261214.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-56bb699294b8cce21f7dffec-INITIAL_REVIEW-chatgpt-20261217-agent18-c7fc790f.json",
+      "severity": "INFO"
+     },
+     {
+      "code": "RELEVANCE",
+      "finding": "f2",
+      "result": "lp-56bb699294b8cce21f7dffec-INITIAL_REVIEW-chatgpt-20261217-agent18-c7fc790f.json",
+      "severity": "INFO"
+     },
+     {
+      "code": "COVERAGE",
+      "finding": "f1",
+      "result": "lp-64a6448b758d923e808328dc-INITIAL_REVIEW-chatgpt-20261220-1723-lr7c-c8e2.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "SCOPE",
+      "finding": "f1",
+      "result": "lp-74f5d2581d3ce3854505167b-INITIAL_REVIEW-chatgpt-20261219-p1-temporal.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "TIME",
+      "finding": "f2",
+      "result": "lp-74f5d2581d3ce3854505167b-INITIAL_REVIEW-chatgpt-20261219-p1-temporal.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "CURRENCY",
+      "finding": "f1",
+      "result": "lp-9c9f163f1292122b42173f75-INITIAL_REVIEW-chatgpt-lr7-temporal-scale-20261216.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "SCOPE",
+      "finding": "f2",
+      "result": "lp-9c9f163f1292122b42173f75-INITIAL_REVIEW-chatgpt-lr7-temporal-scale-20261216.json",
+      "severity": "MAJOR"
+     }
+    ],
+    "reasons": [
+     "GPT-6.2 chatgpt-20261220-1725-6d3e: INCOMPLETE with 1 open material finding(s)",
+     "GPT-6.2 chatgpt-lr7c06-20261214: INCOMPLETE with 1 open material finding(s)",
+     "GPT-6.2 chatgpt-20261217-agent18-c7fc790f: REJECT",
+     "GPT-6.2 chatgpt-20261220-1723-lr7c-c8e2: INCOMPLETE with 1 open material finding(s)",
+     "GPT-6.2 chatgpt-20261219-p1-temporal: INCOMPLETE with 2 open material finding(s)"
+    ]
+   }
+  ],
+  "notQueuedTotal": 1,
+  "packages": [],
+  "packagesTruncated": false
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "chatgpt-source-blockers-20261222-1125",
+ "status": "OK"
+}
