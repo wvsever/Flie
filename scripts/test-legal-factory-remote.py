@@ -1142,6 +1142,39 @@ class RequestHealthTest(Fixture):
             git(self.seed, "push", "origin", "--delete", remote.REQUEST_PREFIX + SESSION_B)
             self.assertEqual(len(cli.request_heads(args)), 1)
 
+    def test_executor_report_real_subprocess_on_git_only_fixture(self):
+        # Exercise the actual allowlisted CLI rather than mocking subprocess
+        # output. The report must not need the legal corpus or mutate any refs.
+        branch = remote.REQUEST_PREFIX + SESSION_A
+        git(self.seed, "checkout", "-b", branch, "main")
+        now = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0)
+        body = self.request("executor.report", {"hours": 8, "sampleLimit": 200},
+                            createdAt=now.isoformat())
+        write_json(self.seed / remote.REQUEST_DIR / (body["requestId"] + ".json"), body)
+        git(self.seed, "add", "-A")
+        git(self.seed, "commit", "-m", "report request")
+        git(self.seed, "push", "origin", branch)
+        ex = self.runner()
+        scripts = ex.root / "scripts"
+        scripts.mkdir()
+        shutil.copy2(HERE / "legal-factory-remote.py", scripts)
+        shutil.copytree(HERE / "legalfactory", scripts / "legalfactory",
+                        ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+        shutil.rmtree(ex.root / "docs")
+        ex.tools = remote.Tools(ex.root)
+        before = git(self.origin, "show-ref")
+        with mock.patch.dict(os.environ, {"GITHUB_STEP_SUMMARY": ""}):
+            report, files = remote.op_executor_report(ex, body, body["parameters"])
+        self.assertEqual(report["windowHours"], 8)
+        self.assertEqual(report["latencySampleLimit"], 200)
+        self.assertEqual(report["currentRequestIds"], 1)
+        self.assertEqual(report["currentAnsweredIds"], 0)
+        self.assertEqual(report["currentUnansweredIds"], 1)
+        self.assertEqual(report["unansweredByLane"]["read-only"], 1)
+        self.assertEqual(report["oldestUnanswered"][0]["requestId"], body["requestId"])
+        self.assertEqual(json.loads(files["executor-report.json"]), report)
+        self.assertEqual(git(self.origin, "show-ref"), before)
+
     def test_request_workflow_refresh_preserves_exact_requests_and_concurrent_appends(self):
         spec = importlib.util.spec_from_file_location("request_refresh", HERE / "legal-factory-refresh-requests.py")
         refresh = importlib.util.module_from_spec(spec)
@@ -1972,6 +2005,59 @@ class LeaseOnlySchedulingTest(Fixture):
             response = json.loads(ex.store.read(remote.response_path(issue_request["requestId"])))
             self.assertEqual(response["status"], "OK")
             self.assertIsNone(ex.store.read(remote.response_path(legal_request["requestId"])))
+
+    def test_remote_issue_correction_persists_exact_new_head_across_fresh_workers(self):
+        # Exercise the actual request parser, remote executor, dedicated issue
+        # operation and Git-backed ledger/response store, not just transition().
+        from legalfactory import issueclaims, issueclosure
+        old, new = "a" * 40, "b" * 40
+        pr = {"number": 99, "state": "open", "head": {
+            "ref": "legal-factory/fix/issue-12-1", "repo": {"full_name": "example/flie"}, "sha": old},
+            "base": {"ref": "main", "repo": {"full_name": "example/flie"}}, "body": "Refs #12"}
+
+        def get(path, query=None):
+            if path == "issues/12":
+                return {"number": 12, "state": "open"}
+            if path == "pulls/99":
+                return copy.deepcopy(pr)
+            if path == "pulls/99/commits":
+                return [{"commit": {"message": "Improve verified regression"}}]
+            if path == f"compare/{old}...{new}":
+                return {"status": "ahead", "behind_by": 0, "merge_base_commit": {"sha": old}}
+            self.fail(path)
+
+        real_ledger = issueclaims.IssueLedger
+        def ledger_factory(backend, now, base):
+            return real_ledger(backend, now, get, "example/flie", base)
+
+        with mock.patch.object(issueclaims, "IssueLedger", side_effect=ledger_factory), \
+                mock.patch.object(remote.issueadmission, "after_submit") as admission:
+            claim = self.ok(self.runner(), "issues.claim", {"issue": 12, "ttl": 60})
+            self.assertTrue(claim["result"]["leaseUsable"])
+            initial = {"issue": 12, "fence": 1, "pullRequest": 99,
+                       "headSha": old, "resolution": "PARTIAL"}
+            first = self.ok(self.runner(), "issues.submit", initial)
+            self.clock.advance(61)
+            pr["head"]["sha"] = new
+            correction = dict(initial, headSha=new, previousHeadSha=old)
+            second = self.ok(self.runner(), "issues.submit", correction)
+            current = self.ok(self.runner(), "issues.status", {"issue": 12})
+            self.assertEqual(second["result"]["claim"], current["result"]["claim"])
+            self.assertEqual(current["result"]["claim"]["headSha"], new)
+            self.assertEqual(current["result"]["claim"]["previousHeadSha"], old)
+            self.assertEqual(current["result"]["github"]["closureStatus"], "AWAITING_MERGE")
+            self.assertFalse(current["result"]["leaseUsable"])
+            # A distinct request carrying the superseded previous head must
+            # not overwrite the receipt or trigger admission a second time.
+            stale = self.send(self.runner(), self.request("issues.submit", correction))
+            self.assertEqual(stale["status"], "CONFLICT")
+            latest = self.ok(self.runner(), "issues.status", {"issue": 12})
+            self.assertEqual(latest["result"]["claim"], second["result"]["claim"])
+            self.assertEqual(admission.call_count, 2)
+            accepted = admission.call_args.args[1]()
+            self.assertEqual(list(issueclosure.submitted_rows(accepted)), [second["result"]["claim"]])
+            self.assertEqual(accepted["issueReceipts"][first["requestId"]]["result"]["claim"]["headSha"], old)
+            self.assertEqual(accepted["issueReceipts"][second["requestId"]]["result"]["claim"]["headSha"], new)
 
     def test_dedicated_issue_lane_classification_is_exact_and_legacy_safe(self):
         for flag, lane in (("true", "issue"), ("", "serialized")):
@@ -7167,6 +7253,141 @@ class IssueClosureReconciliationTests(unittest.TestCase):
         replay.assert_called_once_with("a" * 40, "d" * 40, "c" * 40)
         self.assertEqual(self.writes, [12])
         self.assertIn("CLOSED", self.reports[-1])
+
+    def group_fixture(self):
+        sync, _, original_get = self.synchronized_fixture()
+        base, head, group, other, integrated = "d" * 40, "c" * 40, "b" * 40, "e" * 40, "f" * 40
+        manifest = {"base": base, "members": [[99, head], [100, other]]}
+        body = self.closure.GROUP_MARKER + json.dumps(manifest, sort_keys=True, separators=(",", ":"))
+        tree = "1" * 40
+
+        def signed(sha, parents, actor, message, date):
+            return {"sha": sha, "parents": [{"sha": p} for p in parents],
+                    "author": {"login": actor[0], "id": actor[1]}, "committer": {"login": "web-flow"},
+                    "commit": {"message": message, "committer": {"date": date},
+                               "tree": {"sha": tree}, "verification": {"verified": True, "reason": "valid"}}}
+
+        group_commit = signed(group, [base, head, other], self.closure.ACTIONS_BOT,
+                              "Flie merge group: #99, #100", "2026-12-21T12:00:40Z")
+        final = signed(integrated, [base, group], self.closure.QUEUE_MERGER,
+                       "Merge pull request #101", "2026-12-21T12:00:59Z")
+        group_pr = {"number": 101, "state": "closed", "merged": True, "merged_at": "2026-12-21T12:00:59Z",
+                    "merge_commit_sha": integrated, "body": body,
+                    "user": {"login": self.closure.ACTIONS_BOT[0], "id": self.closure.ACTIONS_BOT[1]},
+                    "merged_by": {"login": self.closure.QUEUE_MERGER[0], "id": self.closure.QUEUE_MERGER[1]},
+                    "head": {"sha": group, "repo": {"full_name": self.repo},
+                             "ref": self.closure.GROUP_PREFIX + hashlib.sha256(body.encode()).hexdigest()[:32]},
+                    "base": {"sha": base, "ref": "main", "repo": {"full_name": self.repo}}}
+        associated = [group_pr]
+        integration_ancestry = {"status": "ahead", "behind_by": 0, "merge_base_commit": {"sha": integrated}}
+
+        def get(path, query=None):
+            if path == f"commits/{group}":
+                return copy.deepcopy(group_commit)
+            if path == f"commits/{integrated}":
+                return copy.deepcopy(final)
+            if path == f"commits/{group}/pulls":
+                return copy.deepcopy(associated)
+            if path == "pulls/101":
+                return copy.deepcopy(group_pr)
+            if path == f"compare/{integrated}...main":
+                return copy.deepcopy(integration_ancestry)
+            return original_get(path, query)
+
+        return sync, group_commit, final, group_pr, associated, integration_ancestry, get
+
+    def test_synchronized_constituent_closes_after_group_and_sync_replay(self):
+        _, _, _, _, _, _, get = self.group_fixture()
+        replay = mock.Mock(return_value=True)
+        replay_group = mock.Mock(return_value=True)
+        self.assertEqual(self.closure.reconcile(self.data(), get, self.close, self.repo, replay=replay,
+                                               replay_group=replay_group, report=self.reports.append), 0)
+        replay.assert_called_once_with("a" * 40, "d" * 40, "c" * 40)
+        replay_group.assert_called_once_with("d" * 40, ["c" * 40, "e" * 40], "b" * 40, "f" * 40)
+        self.assertEqual(self.writes, [12])
+
+    def test_synchronized_group_refuses_unverified_integration_and_content(self):
+        for case in ("unsigned-group", "wrong-ordered-parents", "ambiguous-association", "unmerged-group",
+                     "wrong-merger", "wrong-group-branch", "wrong-manifest", "wrong-integration-parent",
+                     "wrong-integration-tree", "unreachable-integration", "unsigned-sync",
+                     "wrong-sync-tree", "wrong-group-tree"):
+            with self.subTest(case=case):
+                sync, group, final, pr, associated, ancestry, get = self.group_fixture()
+                if case == "unsigned-group":
+                    group["commit"]["verification"]["verified"] = False
+                elif case == "wrong-ordered-parents":
+                    group["parents"][1:] = reversed(group["parents"][1:])
+                elif case == "ambiguous-association":
+                    associated.append(copy.deepcopy(pr))
+                elif case == "unmerged-group":
+                    pr["merged"] = False
+                elif case == "wrong-merger":
+                    pr["merged_by"]["id"] = 1
+                elif case == "wrong-group-branch":
+                    pr["head"]["ref"] = self.closure.GROUP_PREFIX + "0" * 32
+                elif case == "wrong-manifest":
+                    pr["body"] = pr["body"].replace("[99,", "[98,")
+                elif case == "wrong-integration-parent":
+                    final["parents"][1]["sha"] = "e" * 40
+                elif case == "wrong-integration-tree":
+                    final["commit"]["tree"]["sha"] = "2" * 40
+                elif case == "unreachable-integration":
+                    ancestry["behind_by"] = 1
+                elif case == "unsigned-sync":
+                    sync["commit"]["verification"]["verified"] = False
+                replay = mock.Mock(return_value=case != "wrong-sync-tree")
+                replay_group = mock.Mock(return_value=case != "wrong-group-tree")
+                self.assertEqual(self.closure.reconcile(self.data(), get, self.close, self.repo,
+                                                        replay=replay, replay_group=replay_group,
+                                                        report=self.reports.append), 0)
+                self.assertIn("MERGED_PR_BINDING_CHANGED", self.reports[-1])
+                self.assertEqual(self.writes, [])
+                if case != "wrong-group-tree":
+                    replay_group.assert_not_called()
+
+    def test_exact_group_replay_with_disjoint_stale_and_synchronized_heads(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = pathlib.Path(directory)
+            git(root, "init", "--initial-branch=main")
+            git(root, "config", "uploadpack.allowFilter", "true")
+            git(root, "config", "uploadpack.allowAnySHA1InWant", "true")
+            for name in ("left.txt", "right.txt", "main.txt"):
+                (root / name).write_text("original\n")
+            git(root, "add", ".")
+            git(root, "commit", "-m", "original")
+            original = git(root, "rev-parse", "HEAD")
+            git(root, "checkout", "-b", "right")
+            (root / "right.txt").write_text("right\n")
+            git(root, "commit", "-am", "right change")
+            right = git(root, "rev-parse", "HEAD")
+            git(root, "checkout", "main")
+            (root / "main.txt").write_text("main advanced\n")
+            git(root, "commit", "-am", "main advanced")
+            base = git(root, "rev-parse", "HEAD")
+            git(root, "checkout", "-b", "left", original)
+            (root / "left.txt").write_text("left\n")
+            git(root, "commit", "-am", "left change")
+            registered = git(root, "rev-parse", "HEAD")
+            git(root, "merge", "--no-ff", base, "-m", "sync")
+            left = git(root, "rev-parse", "HEAD")
+            git(root, "checkout", "main")
+            git(root, "checkout", "-b", "group")
+            git(root, "merge", "--no-ff", left, right, "-m", "group")
+            group = git(root, "rev-parse", "HEAD")
+            git(root, "checkout", "main")
+            git(root, "merge", "--no-ff", group, "-m", "integration")
+            integration = git(root, "rev-parse", "HEAD")
+            wrong = git(root, "commit-tree", git(root, "rev-parse", left + "^{tree}"),
+                        "-p", base, "-p", left, "-p", right, "-m", "dropped change")
+            store = self.closure.new_sync_store(root.as_uri(), "")
+            try:
+                self.assertTrue(self.closure.replay_clean_sync(store, registered, base, left))
+                self.assertTrue(self.closure.replay_exact_group(store, base, [left, right], group, integration))
+                self.assertFalse(self.closure.replay_exact_group(store, base, [left, right], wrong, wrong))
+                self.assertFalse(self.closure.replay_exact_group(store, base, [left, left], group, integration))
+                self.assertFalse(self.closure.replay_exact_group(store, base, [left, right], group, wrong))
+            finally:
+                store.close()
 
     def test_synchronized_head_refuses_untrusted_shape_and_wrong_tree(self):
         for case in ("unsigned", "non-bot", "wrong-message", "one-parent",
