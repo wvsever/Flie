@@ -646,7 +646,14 @@ def lease_only_request(raw):
             return False
         body = json.loads(raw)
         operation = body.get("operation")
-        return (isinstance(operation, str) and operation in LEASE_ONLY_OPERATIONS
+        # Defect intake reads only pinned Git blobs, immutable responses and
+        # GitHub issue metadata. Older request-branch workflow definitions
+        # provide the dedicated token only to the full worker; never let those
+        # definitions answer intake with an immutable missing-token refusal.
+        metadata_intake = (operation == "defects.report"
+                           and os.environ.get("GITHUB_ACTIONS") == "true"
+                           and bool(os.environ.get("FACTORY_ISSUE_TOKEN")))
+        return (isinstance(operation, str) and (operation in LEASE_ONLY_OPERATIONS or metadata_intake)
                 and isinstance(body.get("parameters"), dict) and not request_dependencies(raw))
     except (ValueError, AttributeError, TypeError):
         return False
