@@ -2014,6 +2014,12 @@ class LeaseOnlySchedulingTest(Fixture):
             self.assertEqual(current["result"]["claim"]["previousHeadSha"], old)
             self.assertEqual(current["result"]["github"]["closureStatus"], "AWAITING_MERGE")
             self.assertFalse(current["result"]["leaseUsable"])
+            # A distinct request carrying the superseded previous head must
+            # not overwrite the receipt or trigger admission a second time.
+            stale = self.send(self.runner(), self.request("issues.submit", correction))
+            self.assertEqual(stale["status"], "CONFLICT")
+            latest = self.ok(self.runner(), "issues.status", {"issue": 12})
+            self.assertEqual(latest["result"]["claim"], second["result"]["claim"])
             self.assertEqual(admission.call_count, 2)
             accepted = admission.call_args.args[1]()
             self.assertEqual(list(issueclosure.submitted_rows(accepted)), [second["result"]["claim"]])
