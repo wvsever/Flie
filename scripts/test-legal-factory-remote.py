@@ -5,6 +5,7 @@ A bare repository stands for GitHub; clones of it stand for the Actions runners 
 claim ledger, the response branch and publication branches are real git branches of that bare repository. Synthetic
 propositions only; no network, no model, no corpus reads."""
 import argparse
+import base64
 import copy
 import datetime
 import hashlib
@@ -7626,6 +7627,52 @@ class IssueClosureReconciliationTests(unittest.TestCase):
                     self.assertNotIn("private diagnostic", str(failure.exception))
             finally:
                 store.close()
+
+            # Exercise the actual production adapter as well as the local
+            # promisor path. Redirect Git fetches to this isolated repository
+            # before replay, and serve immutable synthetic blobs via a fake API.
+            base = git(root, "merge-base", left, right)
+            expected_blobs = attributes | {
+                git(root, "rev-parse", revision + ":nested/example.txt")
+                for revision in (base, left, right)
+            }
+
+            def pinned_blob(endpoint):
+                prefix = "git/blobs/"
+                self.assertTrue(endpoint.startswith(prefix))
+                sha = endpoint[len(prefix):]
+                self.assertIn(sha, expected_blobs)
+                content = subprocess.check_output(["git", "-C", str(root), "cat-file", "blob", sha])
+                return {"sha": sha, "encoding": "base64", "size": len(content),
+                        "content": base64.b64encode(content).decode("ascii")}
+
+            with mock.patch.object(self.closure.issueclaims, "github_get", side_effect=pinned_blob) as api:
+                store = self.closure.new_sync_store("https://github.com/wvsever/Flie.git", "")
+                try:
+                    store.run("config", "remote.origin.url", root.as_uri())
+                    with mock.patch.object(store, "run", wraps=store.run) as run:
+                        self.assertTrue(self.closure.replay_clean_sync(store, left, right, merged))
+                        self.assertFalse(any(call.args[0] == "fetch" and "--stdin" in call.args
+                                             for call in run.call_args_list))
+                    self.assertEqual({call.args[0] for call in api.call_args_list},
+                                     {"git/blobs/" + sha for sha in expected_blobs})
+                    self.assertEqual(api.call_count, len(expected_blobs))
+                    self.assertFalse(self.closure.replay_clean_sync(store, left, right, tampered))
+                    self.assertEqual(api.call_count, len(expected_blobs))
+                finally:
+                    store.close()
+
+            with mock.patch.object(self.closure.issueclaims, "github_get",
+                                   return_value={"sha": "0" * 40, "encoding": "base64",
+                                                 "size": 0, "content": ""}):
+                store = self.closure.new_sync_store("https://github.com/wvsever/Flie.git", "")
+                try:
+                    store.run("config", "remote.origin.url", root.as_uri())
+                    with self.assertRaises(self.closure.SyncReplayUnavailable) as failure:
+                        self.closure.replay_clean_sync(store, left, right, merged)
+                    self.assertEqual(failure.exception.phase, "BLOBS:API_IDENTITY")
+                finally:
+                    store.close()
 
     def test_reopened_issue_and_incomplete_event_history_never_close(self):
         self.events = [{"event": "reopened", "created_at": "2026-12-21T12:02:00Z"}]
