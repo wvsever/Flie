@@ -1042,6 +1042,51 @@ class BatchTests(unittest.TestCase):
         q.approve_held_ci.assert_called_once_with(pr, recovered)
         q.ci_approval_state.assert_called_with(pr, BASE, [], "ci.yml")
 
+    def test_confirmed_group_merge_schedules_only_its_source_closure_candidates(self):
+        data = batch.manifest(BASE, [[1, A], [2, B]])
+        members = [source(1, A, "legal-factory/fix/issue-12-3"), source(2, B)]
+        pr = dict(source(99, OLD, batch.branch(data)), body=batch.body(data),
+                  state="open", draft=False, mergeable=True, mergeable_state="clean",
+                  user={"login": batch.BOT})
+        events = []
+        merged = [True]
+
+        def api(method, path, *args, **kwargs):
+            if method == "PUT":
+                events.append("merge")
+                return {"merged": merged[0]}
+            self.assertEqual(method, "GET")
+            return {"/pulls/99": pr, "/pulls/1": members[0], "/pulls/2": members[1]}[path]
+
+        def post_merge(sources, enabled):
+            events.append("closure")
+            self.assertEqual(sources, members)
+            self.assertTrue(enabled)
+
+        q = SimpleNamespace(api=api, main_sha=lambda: BASE, unresolved_threads=lambda n: False,
+                            owner_merge_allowed=lambda *a: True, queue_merge_allowed=lambda *a: True,
+                            pages=lambda path: [], same_repo=lambda p: True, notice=Mock(),
+                            ci_runs=lambda sha: [], ci_approval_state=lambda *a: ("success", [], []),
+                            latest_run=lambda *a: {}, required_check_ready=lambda *a: True,
+                            durable_refusal_exists=lambda *a: False,
+                            post_merge_issue_closures=Mock(side_effect=post_merge))
+        with patch.object(batch, "poll_member_current", return_value=True), \
+                patch.object(batch, "group_needs_lr7", return_value=True), \
+                patch.object(batch, "combined_validation", return_value="success"), \
+                patch.object(batch, "combined_changes", return_value=(BASE, [])), \
+                patch.object(batch, "verified_tree", return_value=OLD), \
+                patch.object(batch, "commit_matches", return_value=True), \
+                patch.object(batch, "eligible", return_value=True), \
+                patch.object(batch, "batch_diagnostic"), \
+                patch.object(batch, "close", return_value="fallback"):
+            self.assertEqual(batch.reconcile_group(q, pr, "owner", "app"), "merged")
+            self.assertEqual(events, ["merge", "closure"])
+            q.post_merge_issue_closures.assert_called_once_with(members, True)
+            q.post_merge_issue_closures.reset_mock()
+            merged[0] = False
+            self.assertEqual(batch.reconcile_group(q, pr, "owner", "app"), "fallback")
+            q.post_merge_issue_closures.assert_not_called()
+
     def test_stale_group_is_closed_without_touching_source_prs(self):
         data = batch.manifest(BASE, [[1, A], [2, B]])
         pr = {"number": 99, "body": batch.body(data), "head": {"ref": batch.branch(data)},
@@ -1509,6 +1554,50 @@ class LocalGitTests(unittest.TestCase):
         with patch.object(batch._git, "MAX_OUTPUT", 1):
             with self.assertRaises(batch._git.GitUnavailable):
                 self.store.read_blobs([sha])
+
+    def test_authenticated_pinned_blob_materialization_without_promisor_fetch(self):
+        sha = self.git("rev-parse", self.base + ":original.md")
+        content = b"original\n"
+        reader = Mock(return_value={"sha": sha, "encoding": "base64", "size": len(content),
+                                    "content": base64.b64encode(content).decode()})
+        store = batch._git.GitStore(self.repo.as_uri(), pinned_blob_reader=reader)
+        self.addCleanup(store.close)
+        store.ensure(self.base)
+        with patch.object(store, "run", wraps=store.run) as run:
+            self.assertEqual(store.read_blobs([sha, sha]), {sha: content})
+            self.assertEqual(store.read_blobs([sha]), {sha: content})
+            self.assertFalse(any(call.args[0] == "fetch" for call in run.call_args_list))
+            self.assertEqual(store.run("cat-file", "blob", sha), content)
+        reader.assert_called_once_with(sha)
+        self.assertEqual(store.pinned_blob_reads, 1)
+
+    def test_pinned_blob_materialization_rejects_bad_identity_and_budget(self):
+        sha = self.git("rev-parse", self.base + ":original.md")
+        content = b"original\n"
+        valid = {"sha": sha, "encoding": "base64", "size": len(content),
+                 "content": base64.b64encode(content).decode()}
+        reader = Mock()
+        store = batch._git.GitStore(self.repo.as_uri(), pinned_blob_reader=reader)
+        self.addCleanup(store.close)
+        for changes in ({"sha": "0" * 40}, {"encoding": "utf-8"}, {"size": True},
+                        {"size": len(content) + 1}, {"content": "!!!"},
+                        {"content": base64.b64encode(b"modified\n").decode()}):
+            with self.subTest(changes=changes):
+                reader.return_value = dict(valid, **changes)
+                with self.assertRaises(batch._git.PinnedBlobUnavailable) as failure:
+                    store.read_blobs([sha])
+                self.assertEqual(failure.exception.phase, "API_IDENTITY")
+                self.assertIsNone(store.blob_bytes.get(sha))
+        reader.side_effect = ValueError("redacted transport failure")
+        with self.assertRaises(batch._git.PinnedBlobUnavailable) as failure:
+            store.read_blobs([sha])
+        self.assertEqual(failure.exception.phase, "API_READ")
+        reader.reset_mock(side_effect=True)
+        with patch.object(batch._git, "MAX_PINNED_BLOB_READS", 0):
+            with self.assertRaises(batch._git.PinnedBlobUnavailable) as failure:
+                store.read_blobs([sha])
+        self.assertEqual(failure.exception.phase, "API_BOUND")
+        reader.assert_not_called()
 
     def test_large_comparison_exact_tree_and_warm_cache(self):
         folder = self.repo / "docs" / "legal-knowledge" / "review" / "results"

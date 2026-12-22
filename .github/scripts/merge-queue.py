@@ -1272,6 +1272,45 @@ def dispatch_ci(ref):
     api("POST", "/actions/workflows/ci.yml/dispatches", {"ref": ref})
 
 
+ISSUE_CLOSURE_TIMEOUT = 30
+MAX_ISSUE_CLOSURE_TARGETS = 8
+
+
+def post_merge_issue_closures(prs, enabled):
+    """Best-effort targeted recovery after a confirmed protected merge.
+
+    A source branch is only a scheduling hint: the trusted reconciler reads
+    fresh receipts and verifies the actual merge before any issue write.
+    Never pass the restricted merge App token to the closure process.
+    """
+    if not enabled or REPO != "wvsever/Flie" or os.environ.get("GITHUB_REF") != "refs/heads/main":
+        return
+    numbers = sorted({pr["number"] for pr in prs
+                      if type(pr.get("number")) is int and pr["number"] > 0
+                      and re.fullmatch(r"legal-factory/fix/issue-[1-9][0-9]*-[1-9][0-9]*",
+                                       (pr.get("head") or {}).get("ref") or "")})
+    if not numbers:
+        return
+    if len(numbers) > MAX_ISSUE_CLOSURE_TARGETS:
+        notice("Immediate issue closure deferred: target bound exceeded")
+        return
+    command = [sys.executable, "-m", "scripts.legalfactory.issueclosure"]
+    for number in numbers:
+        command.extend(("--pull-request", str(number)))
+    env = os.environ.copy()
+    env.pop("OWNER_MERGE_TOKEN", None)
+    root = Path(__file__).resolve().parents[2]
+    try:
+        result = phase_call("issue_closure", subprocess.run, command, cwd=root,
+                            env=env, timeout=ISSUE_CLOSURE_TIMEOUT, check=False)
+        if result.returncode:
+            notice("Immediate issue closure deferred: nonzero exit; recovery remains scheduled")
+    except (OSError, subprocess.SubprocessError) as error:
+        # A timeout may follow a successful issue write. Do not retry blindly;
+        # the ordinary recovery pass will re-read GitHub and the current ledger.
+        notice(f"Immediate issue closure deferred: {type(error).__name__}")
+
+
 def wake_prepared_pool():
     """Best-effort wake only after a confirmed protected merge; never a merge gate."""
     if os.environ.get("FACTORY_PREPARED_POOL_WAKE") != "true":
@@ -1753,6 +1792,7 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None, sync_blocked=
         mark(pr, "queue:blocked", "GitHub did not merge", enabled)
         return "skip"
     trace("source_merged", pr=number, head=head, base=base, mergeSha=result.get("sha"))
+    post_merge_issue_closures([fresh], enabled)
     wake_prepared_pool()
     clear_state(fresh, enabled, QUEUE_LABELS)
     # The review-only App merge triggers main push workflows; reconcile next sweep.
@@ -2264,7 +2304,9 @@ POLICY_PATHS = (".github/scripts/merge-queue.py", ".github/scripts/merge-queue-b
                 ".github/scripts/merge-queue-git.py", ".github/scripts/merge-queue-reviewed-import.py",
                 ".github/workflows/merge-queue.yml",
                 "scripts/legalfactory/__init__.py", "scripts/legalfactory/navindex.py",
-                "scripts/legalfactory/priority.py")
+                "scripts/legalfactory/priority.py", "scripts/legalfactory/issueclosure.py",
+                "scripts/legalfactory/issueclaims.py", "scripts/legalfactory/claims.py",
+                "scripts/legalfactory/protocol.py", "scripts/legalfactory/defect_intake.py")
 
 
 def policy_tree_matches(sha, paths, root, previous, verified, prefix=""):
