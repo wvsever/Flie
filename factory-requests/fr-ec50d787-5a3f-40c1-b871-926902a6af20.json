@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-ec50d787-5a3f-40c1-b871-926902a6af20",
+  "sessionId": "gpt-state-integrity-20261221",
+  "operation": "defects.report",
+  "parameters": {
+    "component": "executor",
+    "defectKey": "file-ledger-directory-durability-missing",
+    "title": "File-backed claim ledger acknowledges replace without directory fsync",
+    "expected": "The supported file-backed ledger durably synchronizes the replacement directory entry before acknowledging a changed revision, including newly created ledger directories; sync failures must not be reported as success.",
+    "actual": "Corrected hosted diagnostic reproduced the missing directory sync: the observed events contained only a file fsync and replace, and the directory inode assertion failed. The 68-test suite had exactly one failure. Earlier diagnostic syntax error was corrected and is not reproduction evidence.",
+    "reproduction": "Diagnostic PR #1172 at 9fc0ef6f0caea99226bce6d69754faf5e1f2045f; GitHub Actions run 51032119584 job 157559432816, test_file_ledger_synchronizes_directory_entries_before_acknowledgment. Temporary synthetic ledger only. The test instruments syscall order, not actual power loss. Factory receipt IDs establish issue registration and ownership context.",
+    "impact": "Acknowledged file-backed ledger writes may not survive a crash on a filesystem requiring directory fsync. No live remote Git-backed state or actual power-loss incident implicated. Fix PR #1177 adds synchronization and explicit handling of ambiguous post-replace errors.",
+    "evidenceRequestIds": [
+      "fr-9dcf9d1c-1524-4356-af9b-dc1642d9dedb",
+      "fr-b74c2d01-f0aa-4ba7-97d9-ae18a84728db"
+    ]
+  },
+  "baseCommit": "18c7bd4ebb63063b5308df53d258c041892800ff",
+  "createdAt": "2026-12-22T10:20:05Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
