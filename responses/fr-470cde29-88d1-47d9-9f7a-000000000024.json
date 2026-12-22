@@ -1,0 +1,87 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-22T20:11:39Z",
+  "executorCommit": "370e6c43487a2834b3c895694aa114e2798fb0a6",
+  "requestCommit": "8b1bc75c7870ba8b7e425084d0392df5fbc865b2",
+  "resourceUsage": {
+   "processCpuNanoseconds": 11779498,
+   "processPeakRssBytes": 1161768960,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 11779656,
+   "waitedChildCpuNanoseconds": 90286000,
+   "waitedChildPeakRssBytes": 1161768960
+  },
+  "runAttempt": "1",
+  "runId": "51157983323",
+  "startedAt": "2026-12-22T20:11:39Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "claims.status",
+ "requestId": "fr-470cde29-88d1-47d9-9f7a-000000000024",
+ "requestSha256": "9a9048c694641a310b1f2840b95572f596e3d60d4302aed1825ffc36624b060a",
+ "result": {
+  "ownClaims": [
+   {
+    "attempt": 1,
+    "expiresAt": null,
+    "fence": 714,
+    "packageId": "lp-38f05bb8179057f30120c227",
+    "role": "REVIEWER",
+    "state": "QUEUED"
+   }
+  ],
+  "status": {
+   "expired": [],
+   "live": [],
+   "stale": []
+  },
+  "summary": {
+   "attemptProjection": {
+    "distinctSessionPackageRoleDigestBindings": 598,
+    "earlierAttemptStates": {
+     "AWAITING_REVIEW": 0,
+     "BLOCKED": 0,
+     "CLAIMED": 0,
+     "COMPLETE": 0,
+     "IMPROVING": 0,
+     "QUEUED": 116,
+     "READY": 0,
+     "REVIEWING": 0,
+     "STALE": 0
+    },
+    "latestAttemptStates": {
+     "AWAITING_REVIEW": 0,
+     "BLOCKED": 1,
+     "CLAIMED": 0,
+     "COMPLETE": 253,
+     "IMPROVING": 0,
+     "QUEUED": 344,
+     "READY": 0,
+     "REVIEWING": 0,
+     "STALE": 0
+    },
+    "notice": "Latest attempt states are diagnostic, not eligible work, live leases, unique accepted propositions or legal acceptance. Use claims.status and current-digest planning for operational eligibility.",
+    "totalAttempts": 714
+   },
+   "membersBlocked": 66,
+   "membersCompleted": 2513,
+   "revision": 1086,
+   "states": {
+    "AWAITING_REVIEW": 0,
+    "BLOCKED": 1,
+    "CLAIMED": 0,
+    "COMPLETE": 253,
+    "IMPROVING": 0,
+    "QUEUED": 460,
+    "READY": 0,
+    "REVIEWING": 0,
+    "STALE": 0
+   }
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "gpt62-lr7c-279-365-20261222",
+ "status": "OK"
+}
