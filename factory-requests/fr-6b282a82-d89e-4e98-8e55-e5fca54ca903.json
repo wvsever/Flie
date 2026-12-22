@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-6b282a82-d89e-4e98-8e55-e5fca54ca903",
+  "sessionId": "gpt62-regression-audit-20261221",
+  "operation": "defects.report",
+  "parameters": {
+    "component": "workflow",
+    "defectKey": "prepared-pool-refill-hint-lost-on-allocation-replay",
+    "title": "Prepared pool allocation replay drops the low-water refill signal",
+    "expected": "Recovery of a committed prepared allocation with a lost response must retain the original usable fence and preparation and conservatively request a refill when the original hint cannot be recovered. The refill worker remains responsible for checking current inventory.",
+    "actual": "At ca8803d7, remote.replayed restores preparedReview and poolStatus but omits poolRefillSuggested. process_branch requires that field to be exactly True to emit pool_refill=1; a recovered low-water allocation thus never wakes the refill job. Source-confirmed; no live interruption induced. The cited executor report is operational context, not a replay reproduction.",
+    "reproduction": "Extend existing test_pool_claim_replays_same_fence_and_bundle_after_lost_response in scripts/test-legal-factory-remote.py: prepare one eligible package, call ex.process without storing its response, assert original result poolRefillSuggested is True, replay exact request via send and assert recovered result has True, same fence and preparedReview, and one ledger claim. Existing code omits the field on replay. Introduced when PR #1038 (69fd6f87) added the refill hint to normal allocation and workflow gating but not replay. Run fixture in hosted CI.",
+    "impact": "Immediate replenishment can be missed after interrupted allocation response persistence; agents may see an empty prepared pool until another wake or scheduled recovery. No claim or evidence integrity violation asserted.",
+    "evidenceRequestIds": [
+      "fr-f3d151b5-bbc3-4f4d-bb7e-21c69aa9d582"
+    ],
+    "action": "FIND"
+  },
+  "baseCommit": "9035991737462f6af89611a4f77e9ba2ef1acb35",
+  "createdAt": "2026-12-22T04:48:00Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
