@@ -1,0 +1,78 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-22T11:28:48Z",
+  "executorCommit": "ada6b3aedaac72305e06c36d95709a554230a92b",
+  "requestCommit": "e9913848915f10da5da9521b811c891011935bd9",
+  "resourceUsage": {
+   "processCpuNanoseconds": 12870217,
+   "processPeakRssBytes": 1178914816,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 12869687,
+   "waitedChildCpuNanoseconds": 48439000,
+   "waitedChildPeakRssBytes": 1178914816
+  },
+  "runAttempt": "1",
+  "runId": "51045647879",
+  "startedAt": "2026-12-22T11:28:47Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "claims.status",
+ "requestId": "fr-845ac30e-611b-4bc4-94e0-027f3a198ec2",
+ "requestSha256": "b06fa1b7835702efa3f9981ed6cda66370053c1e52c054c841d794bdb4191aa3",
+ "result": {
+  "ownClaims": [],
+  "status": {
+   "expired": [],
+   "live": [],
+   "stale": []
+  },
+  "summary": {
+   "attemptProjection": {
+    "distinctSessionPackageRoleDigestBindings": 597,
+    "earlierAttemptStates": {
+     "AWAITING_REVIEW": 0,
+     "BLOCKED": 0,
+     "CLAIMED": 0,
+     "COMPLETE": 0,
+     "IMPROVING": 0,
+     "QUEUED": 116,
+     "READY": 0,
+     "REVIEWING": 0,
+     "STALE": 0
+    },
+    "latestAttemptStates": {
+     "AWAITING_REVIEW": 0,
+     "BLOCKED": 1,
+     "CLAIMED": 0,
+     "COMPLETE": 253,
+     "IMPROVING": 0,
+     "QUEUED": 343,
+     "READY": 0,
+     "REVIEWING": 0,
+     "STALE": 0
+    },
+    "notice": "Latest attempt states are diagnostic, not eligible work, live leases, unique accepted propositions or legal acceptance. Use claims.status and current-digest planning for operational eligibility.",
+    "totalAttempts": 713
+   },
+   "membersBlocked": 66,
+   "membersCompleted": 2513,
+   "revision": 1084,
+   "states": {
+    "AWAITING_REVIEW": 0,
+    "BLOCKED": 1,
+    "CLAIMED": 0,
+    "COMPLETE": 253,
+    "IMPROVING": 0,
+    "QUEUED": 459,
+    "READY": 0,
+    "REVIEWING": 0,
+    "STALE": 0
+   }
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "gpt-temporal-recovery-20261222-a",
+ "status": "OK"
+}
