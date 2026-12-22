@@ -2161,6 +2161,70 @@ class LeaseOnlySchedulingTest(Fixture):
         response = json.loads(ex.store.read(remote.response_path(renew["requestId"])))
         self.assertEqual(response["status"], "OK")
 
+    def test_metadata_defect_intake_uses_sparse_writer_and_preserves_legacy_fallback(self):
+        ex = self.runner()
+        branch = remote.REQUEST_PREFIX + SESSION_A
+        prior = self.request("claims.expire", {})
+        self.push(prior, branch, create=True)
+        cli = self.cli()
+        output = self.base / "output"
+        git(ex.root, "sparse-checkout", "set", "scripts")
+        with mock.patch.object(cli, "ROOT", ex.root), mock.patch.object(cli, "executor", return_value=ex), \
+                mock.patch.object(ex, "snapshot", side_effect=AssertionError("corpus not available")), \
+                mock.patch.dict(os.environ, {"GITHUB_ACTIONS": "true", "FACTORY_ISSUE_TOKEN": "",
+                                             "GITHUB_OUTPUT": str(output)}), \
+                mock.patch.object(remote.defect_intake, "GitHub"), \
+                mock.patch.object(remote.defect_intake, "intake", return_value={"outcome": "CREATED"}) as intake:
+            sweep = ["--lane", "serialized", "sweep", "--lease-only"]
+            pending = ["--lane", "serialized", "pending", "--any", "--lease-candidate", "--first", branch]
+            self.assertEqual(cli.main(sweep), 0)
+            self.assertEqual(json.loads(ex.store.read(remote.response_path(prior["requestId"])))["status"], "OK")
+            report = self.request("defects.report", {
+                "component": "workflow", "defectKey": "synthetic-setup-overhead",
+                "title": "Synthetic setup overhead", "expected": "Sparse worker", "actual": "Full setup",
+                "reproduction": "Inspect isolated worker", "impact": "Delayed response",
+                "evidenceRequestIds": [prior["requestId"]]})
+            self.push(report, branch)
+            raw = json.dumps(report).encode()
+            self.assertEqual(remote.lane_of(raw), "serialized")
+            self.assertFalse(cli.lease_only_request(raw))
+            output.write_text("")
+            with mock.patch.object(cli, "legacy_setup_gate", return_value=False):
+                self.assertEqual(cli.main(pending), 0)
+            self.assertEqual(output.read_text(), "pending=1\nlease_candidate=0\n")
+            output.write_text("")
+            self.assertEqual(cli.main(sweep), 0)
+            self.assertEqual(output.read_text(), "full_setup_required=1\n")
+            self.assertFalse(ex.store.exists(remote.response_path(report["requestId"])))
+            intake.assert_not_called()
+            # New definitions expose the already-authorized issue token in
+            # both preflight and the serialized sparse step, not a new lane.
+            with mock.patch.dict(os.environ, {"FACTORY_ISSUE_TOKEN": "synthetic"}):
+                self.assertTrue(cli.lease_only_request(raw))
+                output.write_text("")
+                self.assertEqual(cli.main(pending), 0)
+                self.assertEqual(output.read_text(), "pending=1\nlease_candidate=1\n")
+                output.write_text("")
+                self.assertEqual(cli.main(sweep), 0)
+                self.assertEqual(output.read_text(), "full_setup_required=0\n")
+                receipt = json.loads(ex.store.read(remote.response_path(report["requestId"])))
+                self.assertEqual(receipt["status"], "OK", receipt["errors"])
+                intake.assert_called_once()
+                self.assertEqual(intake.call_args.args[2][0]["status"], "OK")
+                # Mixed work still falls back before executing any request.
+                another = self.request("defects.report", report["parameters"])
+                self.push(another, branch)
+                heavy = self.request("claims.claim", {}, SESSION_B)
+                self.push(heavy, remote.REQUEST_PREFIX + SESSION_B, create=True)
+                output.write_text("")
+                self.assertEqual(cli.main(sweep), 0)
+                self.assertEqual(output.read_text(), "full_setup_required=1\n")
+                self.assertFalse(ex.store.exists(remote.response_path(another["requestId"])))
+                self.assertFalse(ex.store.exists(remote.response_path(heavy["requestId"])))
+                intake.assert_called_once()
+            with mock.patch.dict(os.environ, {"GITHUB_ACTIONS": "false", "FACTORY_ISSUE_TOKEN": "synthetic"}):
+                self.assertFalse(cli.lease_only_request(raw))
+
     def test_legacy_setup_gate_recognizes_exact_historical_workflow(self):
         cli = self.cli()
         env = {"GITHUB_EVENT_NAME": "push", "GITHUB_WORKFLOW": "Legal factory requests",
