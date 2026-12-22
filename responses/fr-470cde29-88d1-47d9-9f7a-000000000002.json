@@ -1,0 +1,1237 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-22T10:29:59Z",
+  "executorCommit": "18c7bd4ebb63063b5308df53d258c041892800ff",
+  "requestCommit": "3d4e3e0d8e77d60f586ed9f8265213f45904ef56",
+  "resourceUsage": {
+   "processCpuNanoseconds": 21144924661,
+   "processPeakRssBytes": 799027200,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 21144923880,
+   "waitedChildCpuNanoseconds": 1456820000,
+   "waitedChildPeakRssBytes": 799027200
+  },
+  "runAttempt": "1",
+  "runId": "51034148656",
+  "startedAt": "2026-12-22T10:29:37Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 0,
+   "path": "responses/fr-470cde29-88d1-47d9-9f7a-000000000002/results.jsonl",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+ ],
+ "operation": "retrieval.query",
+ "requestId": "fr-470cde29-88d1-47d9-9f7a-000000000002",
+ "requestSha256": "eb6c735a2254f86a327d2b5f06c232d2af238bb576c0de5c20cd1ec9042e6653",
+ "result": {
+  "asOf": "2026-12-22",
+  "baseCommit": "18c7bd4ebb63063b5308df53d258c041892800ff",
+  "committedDomains": [
+   "construction"
+  ],
+  "corpusDigest": "bf9234f7d35edb9af9bd67e03a5484cc5012b1d2eab91c02c2d944bd9e713cf7",
+  "domain": "construction",
+  "domains": {
+   "cleaning": "CANDIDATE",
+   "construction": "CURRENT",
+   "employment-agencies": "CANDIDATE",
+   "logistics": "CANDIDATE",
+   "maintenance": "CANDIDATE",
+   "manufacturing": "CANDIDATE"
+  },
+  "evidenceValidationPerformed": true,
+  "file": "results.jsonl",
+  "modes": {
+   "ACTIONABLE": 0,
+   "CONTEXTUAL": 123,
+   "EXCLUDED": 0,
+   "HISTORICAL": 3,
+   "RESTRICTED": 8376
+  },
+  "modesAsked": [
+   "ACTIONABLE",
+   "CONTEXTUAL",
+   "HISTORICAL"
+  ],
+  "notice": "Research only: no retrieval mode certifies compliance or permits an executable rule (ADR 0025); applicability to a scenario must still be confirmed; RESTRICTED records never support an affirmative answer.",
+  "policyVersion": "2.1.0",
+  "propositions": 8502,
+  "restrictedFirstReason": {
+   "atomicity COMPOUND": 1,
+   "contextCompleteness PARTIAL": 1,
+   "formal status REJECTED": 1186,
+   "historical record without a passed review": 34,
+   "legal force UNKNOWN at 2026-12-22": 4406,
+   "lifecycle MERGED": 25,
+   "lifecycle SPLIT": 556,
+   "lifecycle SUPERSEDED": 10,
+   "not factory-ready": 1582,
+   "review status FAILED": 497,
+   "review status STALE": 78
+  },
+  "restrictionDiagnostics": {
+   "actionableUnknownDimensions": {
+    "applicability": 0,
+    "domainRelevance": 0
+   },
+   "contextualActionableScopeWithheld": {
+    "byPriority": {
+     "P0": 23,
+     "P1": 60,
+     "P2": 29,
+     "P3": 0,
+     "UNKNOWN": 0
+    },
+    "conditions": {
+     "APPLICABILITY_UNKNOWN": 112,
+     "DOMAIN_RELEVANCE_UNKNOWN": 112
+    },
+    "population": 112,
+    "records": [
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "5b39196347341a0825a685aacebaae7f44a115b066258843f30a5dadbd3b5408",
+      "id": "lk-00229757-866c-4d48-a32f-7686e41437c6",
+      "priority": "P0"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "8b8eb458bdb8394606f5b88d36b2b7c37237b58ae0e61a591cec7c3c3d76e556",
+      "id": "lk-09a5383a-cda6-4f87-96c4-98c2b6022850",
+      "priority": "P0"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "70ff408f49f472fd03c24da2ada1cba703df93690a546b05007ec8b2e168c25e",
+      "id": "lk-0ffcc0dc-3590-432a-ba7c-a409b4974031",
+      "priority": "P0"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "3acbd1c20a25fab4e36cc9b8518b772164ff35a029c63bb88b9ccd00f42b8c6c",
+      "id": "lk-15934573-18dc-469b-a8f9-f0729e81531d",
+      "priority": "P0"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "a706fe722c125bb990582088961d1d20213f579cb0bc7a64de5a0fe86be7ac86",
+      "id": "lk-2db04352-87d9-4450-ab73-014b4bb1a78b",
+      "priority": "P0"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "772aa184d080f5987e09ed6941a1ad9ffa815d7c47d4668560abdf933da702b9",
+      "id": "lk-4126323b-c74e-4de9-aa44-f19ca53a404e",
+      "priority": "P0"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "9a26f8fd5cc3d1bd8eaf301212f6be02651e371dbc5f436bb151d2088fef6c63",
+      "id": "lk-43fd402a-6c3b-4aaa-83d6-e8f8a738b490",
+      "priority": "P0"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "292ae0ce71c047f8f8592cce01940b3c3d7a0a6351544e4a25d53f991d6e1b13",
+      "id": "lk-47eacb02-0a9b-47d5-b6bf-b8ae66dcef11",
+      "priority": "P0"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "1b861c22c22afbf5060d1f534c8c7ecea2e57a7fad63b43dff4074301d175717",
+      "id": "lk-6c92090c-6c28-48df-b379-c858c73b7630",
+      "priority": "P0"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "1b363c9aed31c117be5c4c3b1dd55cfc2816086c4b3ae82b33d2fe3a8cb28912",
+      "id": "lk-6ecc6830-a6ed-4548-ba31-5cf46b80c52c",
+      "priority": "P0"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "896509e2d814866519601df57c0dc1fedb75346a5caa533a813dd0d6682243dd",
+      "id": "lk-7617a483-8306-4b02-a0d1-0e82138c4c13",
+      "priority": "P0"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "51594911fcdd33e0b07534655e0f5cdbd8ba55a36780af8feea507b196105718",
+      "id": "lk-a781b8a8-0acb-4a8c-8d11-03890337b73b",
+      "priority": "P0"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "6e8325aedc9bd9c9f33cd93a0768d2de4cabe9852530a78fac01d02f4745d76f",
+      "id": "lk-a82a0bfb-4ea3-432e-b293-e200488e98bd",
+      "priority": "P0"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "851d82d22090457db86653df5cca2996805406a5f12b10aacb13ca2643af111a",
+      "id": "lk-b9fead0b-a2de-416c-b2d2-c74fd023fe64",
+      "priority": "P0"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "23845137d35871f6f27d13679e080b773b46076f8703fd0514a8f83f35f412e3",
+      "id": "lk-c7ee434a-4a0a-4f0a-8112-71b2ab623fb8",
+      "priority": "P0"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "a3a093894a19435ba3e7161ef78f4d44b10b07b974621ec6e415d653d1993c07",
+      "id": "lk-cdffb593-366c-409e-911e-eeb19ccc4d3f",
+      "priority": "P0"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "53eb2ea6fcdc2119134b320e3c4fb1aaee594e8a6714c1b33cff7a90d9aa0f51",
+      "id": "lk-d03882f8-bb29-492e-a7de-9e1d0e1bcd09",
+      "priority": "P0"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "e40725fe91e32a217d05f929874d00e06f4694e7b5a7f95743a9a03bc636e2a7",
+      "id": "lk-d5c2dd93-8b00-4ae4-9c76-e7c907ad545b",
+      "priority": "P0"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "b807ff7923ff5a1e3e7eec1e3ff22afe33871e3db1cb4db24b7af041e151283b",
+      "id": "lk-e0917bbc-aba5-45b6-9ff9-bf6709a21426",
+      "priority": "P0"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "b21fb83b64904b8f69bd1200668c13e941fa2c08480834c20d4473d56219cfb9",
+      "id": "lk-ee114bef-2619-46df-b06d-c72364bead7c",
+      "priority": "P0"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "0c6a52d116186ccec1f3f1e48a786fdcb6530e970f0fbc5a95deaafa0d782ac0",
+      "id": "lk-ee8be655-010c-4ce4-8927-636e8c204e33",
+      "priority": "P0"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "3d53a16a406bc1fda85e32677b185a2c9595c356df54901255ac2b811b4f2586",
+      "id": "lk-f1f5c3b3-13e6-4f5e-943a-8c1eb9e6750f",
+      "priority": "P0"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "da943c87fd0001d192056a5f4bfc819fb5ca6218e1ae61b1b02e6a33241db61d",
+      "id": "lk-ffc468d7-19bc-465f-b79a-4efaba0fa3ae",
+      "priority": "P0"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "5e703c6d182935636805d0f87dada2e15f15f3c8571390950ef3fd7753a1db08",
+      "id": "lk-024b6333-cf77-4f85-96ac-0b493d41357b",
+      "priority": "P1"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "c80aa8b4429165969701fcf21937caaa9e1b9c2a4c14d1352ecee01b6bcf143f",
+      "id": "lk-04fea849-69c9-484e-af2b-d0ed298c3d37",
+      "priority": "P1"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "20cd72cffea661bb1ce9308ec80459890f35d1bd84803223bc41d58e48168f96",
+      "id": "lk-10f4c70a-0fb4-4773-a045-1557132f8982",
+      "priority": "P1"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "0d4bf994126d8c3dcb8312943f111f0c661ec98cdb59a16603420588fdf204d5",
+      "id": "lk-1388f965-a2c3-4245-a279-4168ba1055a2",
+      "priority": "P1"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "cb464647cf15a163fa9ed148bd226c07e099e0e33503ddb4d04e3bf134c23e16",
+      "id": "lk-15f46cb5-db53-45bc-b38f-f2247f6c0d07",
+      "priority": "P1"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "ae688b3a88cdc90e9dd5063fc9f8aef82449b241ce3e91a99c1112eafd11980f",
+      "id": "lk-2143b7bb-998a-40a1-aac4-b8cfecdb0669",
+      "priority": "P1"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "bbf21cbf4bab526622c663c7867285c4b79c66bcd625b29b5b71713875fa6cdb",
+      "id": "lk-225b998b-faf8-4746-9845-7456b7fb23aa",
+      "priority": "P1"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "9bda699c1acabfaa1d41469e3cc630e0d3e5dacc288a35cc604546f11bc4ebd9",
+      "id": "lk-226e218f-272b-4540-9535-1e4324b60b94",
+      "priority": "P1"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "152e06208a1fef9872189566a5e20e01041d94f714736b3d6eb01bf907d3f6ad",
+      "id": "lk-23d34aa9-36c0-4043-b12d-8c297d4f1af7",
+      "priority": "P1"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "d1b8d0dfc70b1671f409121ab63563660d5048b0b1b74fe30ef8416e4a827dac",
+      "id": "lk-26bb5aa7-c354-46c9-8e29-29d9f23e7923",
+      "priority": "P1"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "afa620b62f79c6ad0e5c1509aa25aad70a94456dfa66a4aace20d72a3b8d44de",
+      "id": "lk-2da367f0-4209-49c0-9a4f-238434007620",
+      "priority": "P1"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "476285d5a45138aa087d9477d54a44aac780bd9ae4031eca212188bf4bb6f280",
+      "id": "lk-32a62d3e-813a-4a86-b0ed-78239200cf75",
+      "priority": "P1"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "d62df34223f23ab70682ada1388dbb405ef422d11055788cb003a201dc9c20b8",
+      "id": "lk-364d3c02-e912-4729-9600-7060c87dc037",
+      "priority": "P1"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "cf1561fc68b91635ca42ffd319ed817cb8db6683be2bb36e99cbc04b1ea8dc89",
+      "id": "lk-367d6d64-cae2-4f65-893b-4a07c6a91633",
+      "priority": "P1"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "349d0d9fb476aedf141227156847037ad6228224c6d9ba52c800aee0f932a815",
+      "id": "lk-45c254fc-a039-4a8f-b2b5-39aa9fe4b4f3",
+      "priority": "P1"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "7195abf9046722eb2ea6cc7bb4f63ea36ed4e6a9708a6071e8cfb3954348120e",
+      "id": "lk-5453f950-f852-4b32-a392-3f14beb5f092",
+      "priority": "P1"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "04e8426956c092413e89038ad14b56ad9b1ce2aabbb8625bcd6323cd31ae13e6",
+      "id": "lk-5501903a-ce7d-4e98-b9c2-f965acbb235a",
+      "priority": "P1"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "692d4687fc2692374b5c3d3aa82eaedc04f6b79d3ae12549d4dcf638bbd3ad36",
+      "id": "lk-62e7d777-6a7c-4eff-9d92-6e0e0579800e",
+      "priority": "P1"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "bb8dd65751ce1552ce9c8247b5525c58486ee06242676da062f416baccc9a98b",
+      "id": "lk-6aeab10e-21cb-410a-8e4b-b60cfb86092b",
+      "priority": "P1"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "5b503bc30a30494048251c26bfdd6fa72922a662720ddea780ecbe5053496689",
+      "id": "lk-6d8d1511-e767-4ce1-93fb-74cefa8a9818",
+      "priority": "P1"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "b7c1ec15e0f7e8fb95cb58af7eb76dccb0cd9ca69fe69afb6d4cc456758943fe",
+      "id": "lk-6ef5ab27-9b92-49f9-9e28-e83f100f3d2b",
+      "priority": "P1"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "b5ea43700238dcb74ce50fefba251513a8a1569c12a2387ba5e79fd088f686a0",
+      "id": "lk-72f4d3a8-20c2-4859-b312-12fda5cb000c",
+      "priority": "P1"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "9a6036504086595142c435b29379eb9e78708813889cd7437febf2f53e787a0e",
+      "id": "lk-75a5e74a-1bb0-4637-ba45-345a24c74535",
+      "priority": "P1"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "a38b5330c595eedd8f5f34832dca3d678bb6ec847ea8b15e3fc1fd975d65c911",
+      "id": "lk-75b3a94f-f2d2-4e40-b823-b982a3b68211",
+      "priority": "P1"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "bb3eac5b42354a4ba7469c7c2d05bb414fe1cd6b42fb463d7e84ac689b84e844",
+      "id": "lk-7ed0a3d1-a2df-49e0-93c6-490fbff7e1f9",
+      "priority": "P1"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "3d6c70bf4a31f85c37fe2f294e978d8bf9832316cd4f601290a734e40cf27264",
+      "id": "lk-80460c59-1120-48e5-9fd4-4690604e21ac",
+      "priority": "P1"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "805a8ed9ef20b3647dfd0af45fed7e750d5d04b20a19239a4a33731ecc1deb30",
+      "id": "lk-80b2e4ea-6135-40b0-b164-7d2789df0f87",
+      "priority": "P1"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "6b69e5e41361b658db8dea2c4f6aec5e4190ab1c299c89f0d8e9c9fca53ed7e7",
+      "id": "lk-80dcf7fd-ca07-43ff-bebf-de2257cececa",
+      "priority": "P1"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "952cd06c66715bc646626f4ae07a65137d9a010925b0529e56208b8f674674d7",
+      "id": "lk-877eefb6-9bc1-4632-be70-07e0d3d89283",
+      "priority": "P1"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "6c8eff865a7646e70cee53755a9ee40bc12f4f0d9b293d95d392c83b7cdd0e9d",
+      "id": "lk-8f515fb6-8b86-4de3-8442-93f8ddaaf724",
+      "priority": "P1"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "1840ddd915072f492a861125d0cf3f4df97d1ec93247e4d8b596db37efc316b2",
+      "id": "lk-9329593c-79cb-4aff-a6fc-36ecdd13a87c",
+      "priority": "P1"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "543a44ba7d757ba5d6a2ea76e3516d2c91475f32c3cf18a2f6df362341f3decf",
+      "id": "lk-9635df74-e17c-4400-be42-459e2ef2ebd5",
+      "priority": "P1"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "19bf3c92453cef6cd1f9b9823ca09b486d0eec55bc5c7147e5efb040cff78827",
+      "id": "lk-963b0757-4f1a-448c-a396-7308794eddf4",
+      "priority": "P1"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "f6548e8c96c465b5ed161b48805f85e72bf25874229778d90998ab190cbd0eb0",
+      "id": "lk-9a2b7acb-8f63-4eb1-8631-25f7b4976a55",
+      "priority": "P1"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "f2c29ffc8a74c9d4b032d0fc3033b943e9f1223cb1ead8dfe96f8b1d4a90c953",
+      "id": "lk-9b3ab7e5-f84a-45db-bbc4-5bd031a6e0bc",
+      "priority": "P1"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "ef2dc78ecae9d827c1e1e63b35e4f16977df968b54f69045ae632160764f5419",
+      "id": "lk-9bb7ba6d-8687-46f9-90a3-e76582be2047",
+      "priority": "P1"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "ed2f9d9cc9aa3ae49406400e7a2216a6cc5258efb2c2098c7a9f51e588369ad8",
+      "id": "lk-a6c81333-412b-4b2f-91de-4869819c7df0",
+      "priority": "P1"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "1db4fb33c3bd500213ec49fa8e7a0d6123194ab3472bb8e43b5f982dbb7b4396",
+      "id": "lk-b28fdabd-91ce-4cf5-bf47-0416f11ad32a",
+      "priority": "P1"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "984b88dd71df1797ea22f46b5e014e3ab67191bb9cdde0ff657fb021260b59e0",
+      "id": "lk-b392ccc4-97f5-4973-9882-743153a7aa56",
+      "priority": "P1"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "3d9ea5f12747f7dd50ca10c4517dfb540fc72ff1a6a9965d6a6bc375a632fa4a",
+      "id": "lk-b778b998-0a55-49f5-9969-d45ecfe24597",
+      "priority": "P1"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "4578ba1f0e30d44d01da01d63d69fe1d9efffc394e942b06357e86417ddd8748",
+      "id": "lk-c3bcdf68-198b-465b-a399-0f93ca31518b",
+      "priority": "P1"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "7639428fa3c007e2b4be9c30a397140fb2c2562277556cd1016f2decb4368fed",
+      "id": "lk-ced52a00-a021-468f-8b10-439647b057cf",
+      "priority": "P1"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "bacf4982a20e04f21ce01a2a1f5b964bfeef87fb4d8ddea1ce07ce585df84e8b",
+      "id": "lk-d30a1b50-7558-4de1-9d41-7b0b88db4b76",
+      "priority": "P1"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "d1bb937c49e46bf08152932d691228ca7dd6aa2a519f39897c7d8b85172de480",
+      "id": "lk-dcb66e9f-d22b-458c-90e9-b66d22251d19",
+      "priority": "P1"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "190f5cce1a2215b2162b641dbce932c5e2b7581f930ac8d30a95370900ba932b",
+      "id": "lk-e119f21d-dbe5-43ed-b887-67f5478ca4e3",
+      "priority": "P1"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "32cf23dfc7eb17539c1ded243d63fe4ace5bf4e57fa8415ae70945b28fbe9452",
+      "id": "lk-e75dc471-f4ea-4914-8bb8-41adb237c9a5",
+      "priority": "P1"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "6586d3a823415c77b7f96eb63d57e77c73aa27a929b1fb7c94371354e71f78b8",
+      "id": "lk-e8b88606-af51-4eee-b611-c3b025df127b",
+      "priority": "P1"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "004026e69aa404c9b709fb42b5c2f42d923c8c3294526edf03a48d357ac00854",
+      "id": "lk-eb86857d-558c-4fb4-8c43-9fe9649da95b",
+      "priority": "P1"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "dfe286abb1c86a8ac9972141c05e699a4e4fc6e3544bea7eac0f8f409727237f",
+      "id": "lk-ebbbafff-933a-48b1-b9c5-c769b1c4c07b",
+      "priority": "P1"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "a0679e0c1e42001e893bda0f8f54208fd4f9eee95f19762ef9444b22f0bee14b",
+      "id": "lk-ebbd6d3d-05d2-4194-ba05-6616a825ec4d",
+      "priority": "P1"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "d116c46b02460817715dea7cbb894bf9dc44c9e03355686686b810f6608c7661",
+      "id": "lk-efe7c6af-9cf1-459f-b84a-9e5a4cc2a820",
+      "priority": "P1"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "78c7bac4d1bed8f078bf77de374c440bc9a15d7ff4c9cc307f4f5f30a3be6500",
+      "id": "lk-f02c16d6-1c7b-4e73-8145-64e39878ac98",
+      "priority": "P1"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "1943fd9f5ce9278c1c01fb8a9ea1037b1c70ab335cf19d9bd5ae2fa32ac02fd2",
+      "id": "lk-f3d21807-9795-4704-8d1d-22dfba30e6fc",
+      "priority": "P1"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "2b3030956f3ca7646f0c950485191e8e8945bb6ee8e0345bc8ac6cf2b790d347",
+      "id": "lk-f6a8b0ca-366f-42eb-8f32-9dc1ac822671",
+      "priority": "P1"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "1f2c714f9529748b662c929235aaa243ab5869f24c8d8a96272e7b29d3711311",
+      "id": "lk-fb0d4860-67b1-4b0d-8c59-8c265019d9ea",
+      "priority": "P1"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "cba732a47035543b3aae2a1fd2540c291af950f3db4ad8eef3f5c33b67499da8",
+      "id": "lk-fb207f26-ed9c-4362-8c6b-98ceb060920c",
+      "priority": "P1"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "7c9c046fa5a03f72d0eace26993a8df73ffbc9d622858c2d4bb5358194322783",
+      "id": "lk-fb83e89c-05a5-43c2-9c8f-f19a6bbcc42a",
+      "priority": "P1"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "f551fbb9bd12a1f42cc17c6cefa7ed2d24d6765a2807a4a31ea667f2d1eaec9e",
+      "id": "lk-fd2b7e32-2d96-485a-a525-3f340af587b4",
+      "priority": "P1"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "72fb02502c7780945ce9d384925f2fa60e73ab352e6c1cc464afe22d4cd15d08",
+      "id": "lk-fe3ad145-6163-4562-bb80-b00b095c2617",
+      "priority": "P1"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "32042a08523bf53b28ea3a63445c7273ef09b8804fe0857534802621f1b97c13",
+      "id": "lk-fe42a58a-70a0-4303-acf3-ac3802be037e",
+      "priority": "P1"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "9bfcf8b6771ed7ebb3d6046e85a837f036d9c1e532fbb41d12d13717c4b43bb9",
+      "id": "lk-00647ba3-5785-48c0-afeb-d8597356d843",
+      "priority": "P2"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "7d70b2f8d06b9336aceb2d72e7a0fb80dadfe2185bfda796e0feb40e28d15d18",
+      "id": "lk-01b8228b-841f-4384-867d-a963c8bc0583",
+      "priority": "P2"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "48e39b0b0b839b02f1872d85fa45c47a94d83a066ca58eeed574e5fbd8ffa4f8",
+      "id": "lk-12653fc1-e66c-44b0-b567-26d9ca67626d",
+      "priority": "P2"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "3293dd05c460dd9d614484f621f8870d2fb03423f8fa0602aebd6d5b7c531067",
+      "id": "lk-14b85e41-31ef-49e9-80cd-d3f2529c6d4a",
+      "priority": "P2"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "db948cdfa8b29a7251bd7ff352a4a1373c0c936d054af90a5107aa08928ab6de",
+      "id": "lk-1e3f0146-b431-4c7e-ae36-0cab65a9f39b",
+      "priority": "P2"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "6f5734797ee1a3bbc6a4646880b76547c8f867c02493a3840001ad5c783a07a3",
+      "id": "lk-2aa02e2f-7a49-40ea-85d5-7a9c4be5b3f5",
+      "priority": "P2"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "781d6d79169b94701195aef5d3326db8558142def2973ab58e8663899d03d873",
+      "id": "lk-2bb10196-64b5-4378-b1ee-41bcf5bd7fe4",
+      "priority": "P2"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "7e05a23e60ff3916f08827d925d0456c0dec9b18a64556abb53892c4b53caab0",
+      "id": "lk-2fdddcaf-459f-4035-b0c5-7bdf2fd25a92",
+      "priority": "P2"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "f90149ab606f3f4a3863877f234198eab49c12ccd215453689001608e1907a9e",
+      "id": "lk-4204d7f1-dc71-41d2-862b-9c9bb309cb53",
+      "priority": "P2"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "29dcbe519049cadddf51b303b908e41856232135eef6c8e4290810119bdf9335",
+      "id": "lk-4c72df5d-d5cf-491b-a290-b63056870b41",
+      "priority": "P2"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "27d127db957a7f500549427f18c9980d3e4116f04538eadf04bc741810a3e52d",
+      "id": "lk-4f867cc9-c13e-4e2f-bfd5-03eed83ff760",
+      "priority": "P2"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "74a88c2defb002c212159c5a9f7bc4bce4efe4fc52303823901478f53d86d7fd",
+      "id": "lk-5466248f-1b56-499c-8069-ee0b78c8d10a",
+      "priority": "P2"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "d59e629769b8dd57d48673ebcd7084df09b6510a59ca566a3eef4b83427c2b23",
+      "id": "lk-580b96fb-2f97-4a88-850a-e68bfc75f5ef",
+      "priority": "P2"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "2b5dcb48cbc67e0fe1c942cc334f879f8cf5e0efe952f7ce275f55cde9be36a3",
+      "id": "lk-58fc2411-5c06-495a-9a09-bbb4d6ffea3c",
+      "priority": "P2"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "66e0b042fa4bcd100d26e402f93e3da1359b5c32b1a4ea56497eb92b66a30488",
+      "id": "lk-5c61ee38-baba-4d4e-922d-19f714f020ad",
+      "priority": "P2"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "81f20b990afa79aa428a03de45e74c370f4fb0028f86531072480a2fa7667e6c",
+      "id": "lk-690f254e-cdec-424f-aa1d-c1a61849b3f5",
+      "priority": "P2"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "aa167ad55d6846066f084583a642045adcc4841490a36117d0844b09b7713280",
+      "id": "lk-6e4c87b3-1a88-455a-8d78-4247b5660198",
+      "priority": "P2"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "23b826eee887e7e7dc4864b8b7f27ba2fb101174b871217e92446c6988188384",
+      "id": "lk-944c1352-d9b8-4010-977c-fce0a8ebe086",
+      "priority": "P2"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "3b7b10fc5812b75de4a8d47ec0dff156305a98e80ec93b230d1ca6e88d72728a",
+      "id": "lk-9c60ca75-f568-41ca-be71-61f8707268a5",
+      "priority": "P2"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "fe578dde5ca212be9b377a2e3561f8faad73b1a5952653c8273933509b00dde7",
+      "id": "lk-a984521c-2a0e-4f38-8a5c-03d06d96cf22",
+      "priority": "P2"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "81b4776f85bb9eb7733cc2c51696c56ef8292e616998642cf7c5ee08a8d278ae",
+      "id": "lk-b9dfa284-08be-4121-8099-ad32c9305a56",
+      "priority": "P2"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "c4f5eee5f3b52a7d5cc6b47ff07a1e10805ebb723921135ed89047dddcd6fa29",
+      "id": "lk-c0d2cf72-ceac-424a-a69f-a882869e4179",
+      "priority": "P2"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "64455fcc0ab07b6badb954b6a47e3f44eb0bfdccdeaff88ba438db338c920174",
+      "id": "lk-c13240a5-bc6e-4839-8d61-713637ed4d37",
+      "priority": "P2"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "4f0dc19d5b8a43f45fd81eeba71c89dbeaae8e9928dd770ae510533e5ff8be97",
+      "id": "lk-c20d0686-24cb-421b-9c76-8a520382fdf7",
+      "priority": "P2"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "7a97fd52ab0100058dce7ee4c6412581785c3e853c7234c786f20843eca64f97",
+      "id": "lk-c6fc3fd6-bf1d-4de0-87f9-92a1e50a8f41",
+      "priority": "P2"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "34185f67a24de404986c472b3cc8b1dcdcc9f8232211821f6ceecd3322082eef",
+      "id": "lk-d1c2b08c-c4d8-4a84-9ca5-47a7fd5714a6",
+      "priority": "P2"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "9946b06958f0405c02de99d89014aed7f8666c2d8e16892300e50baefa73fae1",
+      "id": "lk-e45cbba3-ae0a-48b9-a279-6d64cc0c6cd9",
+      "priority": "P2"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "865f06c0013b54fa583190ea7236554761af26c6ce2c0fabb73afcbc905efa11",
+      "id": "lk-f825e0eb-851a-4260-ab9e-e1f2831566f4",
+      "priority": "P2"
+     },
+     {
+      "conditions": [
+       "DOMAIN_RELEVANCE_UNKNOWN",
+       "APPLICABILITY_UNKNOWN"
+      ],
+      "digest": "bb01e43a62d7226380db4cfc441d8334e9221f52c4d67ef0b97ae3f5104362a8",
+      "id": "lk-f94fd352-4af9-4220-8fc2-b226e30a2b37",
+      "priority": "P2"
+     }
+    ],
+    "recordsTruncated": false
+   },
+   "existingGateReadyByMode": {
+    "ACTIONABLE": 0,
+    "CONTEXTUAL": 123,
+    "EXCLUDED": 0,
+    "HISTORICAL": 3,
+    "RESTRICTED": 4406
+   },
+   "modesByPriority": {
+    "P0": {
+     "ACTIONABLE": 0,
+     "CONTEXTUAL": 24,
+     "EXCLUDED": 0,
+     "HISTORICAL": 3,
+     "RESTRICTED": 1321
+    },
+    "P1": {
+     "ACTIONABLE": 0,
+     "CONTEXTUAL": 60,
+     "EXCLUDED": 0,
+     "HISTORICAL": 0,
+     "RESTRICTED": 2764
+    },
+    "P2": {
+     "ACTIONABLE": 0,
+     "CONTEXTUAL": 39,
+     "EXCLUDED": 0,
+     "HISTORICAL": 0,
+     "RESTRICTED": 2672
+    },
+    "P3": {
+     "ACTIONABLE": 0,
+     "CONTEXTUAL": 0,
+     "EXCLUDED": 0,
+     "HISTORICAL": 0,
+     "RESTRICTED": 1424
+    },
+    "UNKNOWN": {
+     "ACTIONABLE": 0,
+     "CONTEXTUAL": 0,
+     "EXCLUDED": 0,
+     "HISTORICAL": 0,
+     "RESTRICTED": 195
+    }
+   },
+   "notice": "Observed conditions overlap and may not independently determine the mode. Unknown relevance/applicability are not established legal defects. Counts do not authorize remediation, confirm scenario applicability or change retrieval gates.",
+   "restrictedFormalRejections": 1187,
+   "restrictedGateReadyWithUnknownLegalForce": 4406,
+   "restrictedObservedConditions": {
+    "ADVERSE_ASSESSMENT": 1379,
+    "APPLICABILITY_UNKNOWN": 8376,
+    "DOMAIN_RELEVANCE_UNKNOWN": 8376,
+    "EXISTING_GATE_NOT_READY": 3970,
+    "FORMAL_REJECTION": 1187,
+    "LEGAL_FORCE_UNKNOWN": 8308,
+    "REVIEW_BLOCKED": 117,
+    "REVIEW_FAILED": 1684,
+    "REVIEW_PENDING": 1549,
+    "REVIEW_STALE": 620,
+    "SUCCESSOR_LIFECYCLE": 591
+   },
+   "restrictedObservedConditionsByPriority": {
+    "P0": {
+     "ADVERSE_ASSESSMENT": 50,
+     "APPLICABILITY_UNKNOWN": 1321,
+     "DOMAIN_RELEVANCE_UNKNOWN": 1321,
+     "EXISTING_GATE_NOT_READY": 101,
+     "FORMAL_REJECTION": 48,
+     "LEGAL_FORCE_UNKNOWN": 1310,
+     "REVIEW_BLOCKED": 21,
+     "REVIEW_FAILED": 49,
+     "REVIEW_STALE": 31,
+     "SUCCESSOR_LIFECYCLE": 42
+    },
+    "P1": {
+     "ADVERSE_ASSESSMENT": 54,
+     "APPLICABILITY_UNKNOWN": 2764,
+     "DOMAIN_RELEVANCE_UNKNOWN": 2764,
+     "EXISTING_GATE_NOT_READY": 479,
+     "FORMAL_REJECTION": 48,
+     "LEGAL_FORCE_UNKNOWN": 2757,
+     "REVIEW_BLOCKED": 46,
+     "REVIEW_FAILED": 53,
+     "REVIEW_STALE": 380,
+     "SUCCESSOR_LIFECYCLE": 411
+    },
+    "P2": {
+     "ADVERSE_ASSESSMENT": 660,
+     "APPLICABILITY_UNKNOWN": 2672,
+     "DOMAIN_RELEVANCE_UNKNOWN": 2672,
+     "EXISTING_GATE_NOT_READY": 1801,
+     "FORMAL_REJECTION": 489,
+     "LEGAL_FORCE_UNKNOWN": 2622,
+     "REVIEW_BLOCKED": 45,
+     "REVIEW_FAILED": 766,
+     "REVIEW_PENDING": 802,
+     "REVIEW_STALE": 188,
+     "SUCCESSOR_LIFECYCLE": 137
+    },
+    "P3": {
+     "ADVERSE_ASSESSMENT": 615,
+     "APPLICABILITY_UNKNOWN": 1424,
+     "DOMAIN_RELEVANCE_UNKNOWN": 1424,
+     "EXISTING_GATE_NOT_READY": 1398,
+     "FORMAL_REJECTION": 602,
+     "LEGAL_FORCE_UNKNOWN": 1424,
+     "REVIEW_BLOCKED": 5,
+     "REVIEW_FAILED": 816,
+     "REVIEW_PENDING": 557,
+     "REVIEW_STALE": 20
+    },
+    "UNKNOWN": {
+     "APPLICABILITY_UNKNOWN": 195,
+     "DOMAIN_RELEVANCE_UNKNOWN": 195,
+     "EXISTING_GATE_NOT_READY": 191,
+     "LEGAL_FORCE_UNKNOWN": 195,
+     "REVIEW_PENDING": 190,
+     "REVIEW_STALE": 1,
+     "SUCCESSOR_LIFECYCLE": 1
+    }
+   },
+   "restrictedPopulation": 8376,
+   "schemaVersion": "1.0.0"
+  },
+  "results": 0,
+  "retrievalVersion": "1.1.0",
+  "schemaVersion": "1.0.0",
+  "sourceRegistryDigest": "7e9339053350e5fab72dd9dfccd23dfb8ff8e473efe01bf3f35acd8dc9cba1b5"
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "gpt62-lr7c-279-365-20261222",
+ "status": "OK"
+}
