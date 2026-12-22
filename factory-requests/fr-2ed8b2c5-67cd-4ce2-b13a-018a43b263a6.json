@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-2ed8b2c5-67cd-4ce2-b13a-018a43b263a6",
+  "sessionId": "chatgpt-source-blockers-20261222-1125",
+  "operation": "defects.report",
+  "parameters": {
+    "component": "source.dependencies",
+    "defectKey": "registered-cao-date-identity-unresolved",
+    "title": "Dependency resolver misses registered collective agreements cited by date and registration",
+    "expected": "Resolve an unambiguous registered CAO using its sector, date and registration number; retain ambiguity when not uniquely identified.",
+    "actual": "PC124 binding decree citations for CAO 19 March 2026 and CAO 12 May 2022 yield TARGET_NOT_IN_REGISTRY although the exact registered agreements are in generated/sources.jsonl.",
+    "reproduction": "Run source.dependencies for pc124-safety-cao-binding-2026-09-03 and inspect edges sd-02c0b2b4da32ec4400aec752 and sd-4b871578607f5fd821ef90e7. Compare registered pc124-cao-2026-03-19-safety-refresher and pc124-cao-2022-05-12-basic-safety on main.",
+    "impact": "Material amendment and binding-decree chains may remain unresolved despite authoritative sources being present; avoid false source matches across sectors.",
+    "evidenceRequestIds": [
+      "fr-9edfd64a-c1f2-4c94-8d16-0b14583e27a9"
+    ]
+  },
+  "baseCommit": "ada6b3aedaac72305e06c36d95709a554230a92b",
+  "createdAt": "2026-12-22T10:32:00Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
