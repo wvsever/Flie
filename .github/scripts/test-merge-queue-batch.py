@@ -1555,6 +1555,50 @@ class LocalGitTests(unittest.TestCase):
             with self.assertRaises(batch._git.GitUnavailable):
                 self.store.read_blobs([sha])
 
+    def test_authenticated_pinned_blob_materialization_without_promisor_fetch(self):
+        sha = self.git("rev-parse", self.base + ":original.md")
+        content = b"original\n"
+        reader = Mock(return_value={"sha": sha, "encoding": "base64", "size": len(content),
+                                    "content": base64.b64encode(content).decode()})
+        store = batch._git.GitStore(self.repo.as_uri(), pinned_blob_reader=reader)
+        self.addCleanup(store.close)
+        store.ensure(self.base)
+        with patch.object(store, "run", wraps=store.run) as run:
+            self.assertEqual(store.read_blobs([sha, sha]), {sha: content})
+            self.assertEqual(store.read_blobs([sha]), {sha: content})
+            self.assertFalse(any(call.args[0] == "fetch" for call in run.call_args_list))
+            self.assertEqual(store.run("cat-file", "blob", sha), content)
+        reader.assert_called_once_with(sha)
+        self.assertEqual(store.pinned_blob_reads, 1)
+
+    def test_pinned_blob_materialization_rejects_bad_identity_and_budget(self):
+        sha = self.git("rev-parse", self.base + ":original.md")
+        content = b"original\n"
+        valid = {"sha": sha, "encoding": "base64", "size": len(content),
+                 "content": base64.b64encode(content).decode()}
+        reader = Mock()
+        store = batch._git.GitStore(self.repo.as_uri(), pinned_blob_reader=reader)
+        self.addCleanup(store.close)
+        for changes in ({"sha": "0" * 40}, {"encoding": "utf-8"}, {"size": True},
+                        {"size": len(content) + 1}, {"content": "!!!"},
+                        {"content": base64.b64encode(b"modified\n").decode()}):
+            with self.subTest(changes=changes):
+                reader.return_value = dict(valid, **changes)
+                with self.assertRaises(batch._git.PinnedBlobUnavailable) as failure:
+                    store.read_blobs([sha])
+                self.assertEqual(failure.exception.phase, "API_IDENTITY")
+                self.assertIsNone(store.blob_bytes.get(sha))
+        reader.side_effect = ValueError("redacted transport failure")
+        with self.assertRaises(batch._git.PinnedBlobUnavailable) as failure:
+            store.read_blobs([sha])
+        self.assertEqual(failure.exception.phase, "API_READ")
+        reader.reset_mock(side_effect=True)
+        with patch.object(batch._git, "MAX_PINNED_BLOB_READS", 0):
+            with self.assertRaises(batch._git.PinnedBlobUnavailable) as failure:
+                store.read_blobs([sha])
+        self.assertEqual(failure.exception.phase, "API_BOUND")
+        reader.assert_not_called()
+
     def test_large_comparison_exact_tree_and_warm_cache(self):
         folder = self.repo / "docs" / "legal-knowledge" / "review" / "results"
         folder.mkdir(parents=True)
