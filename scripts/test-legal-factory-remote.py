@@ -6655,6 +6655,76 @@ class IndependentIssueClaimTests(unittest.TestCase):
             issue["state"] = "closed"
             self.assertEqual(ledger.status(12)["github"]["closureStatus"], "ISSUE_CLOSED")
 
+    def test_submission_ignores_volatile_metadata_but_rejects_changed_authority(self):
+        from legalfactory import issueclaims, issueclosure
+        now = datetime.datetime(2026, 12, 21, tzinfo=datetime.timezone.utc)
+        old, new = "a" * 40, "b" * 40
+        pr = {"number": 99, "state": "open", "draft": False, "merged": False,
+              "title": "Fix issue", "body": "Refs #12", "labels": [],
+              "head": {"ref": "legal-factory/fix/issue-12-1", "sha": old,
+                       "repo": {"full_name": "owner/repo", "id": 1}},
+              "base": {"ref": "main", "sha": "c" * 40,
+                       "repo": {"full_name": "owner/repo", "id": 1}}}
+        reads = [0]
+        mutation = [None]
+
+        def get(path, query=None):
+            if path == "issues/12":
+                return {"number": 12, "state": "open"}
+            if path == "pulls/99":
+                reads[0] += 1
+                value = copy.deepcopy(pr)
+                # Independent GitHub calculations can change during the
+                # commit inventory/ancestry read without changing the PR.
+                value.update(mergeable=reads[0] % 2 == 0, mergeable_state="unknown",
+                             comments=reads[0], updated_at=str(reads[0]))
+                if reads[0] % 2 == 0 and mutation[0]:
+                    mutation[0](value)
+                return value
+            if path == "pulls/99/commits":
+                return [{"commit": {"message": "Improve regression"}}]
+            if path == f"compare/{old}...{new}":
+                return {"status": "ahead", "behind_by": 0, "merge_base_commit": {"sha": old}}
+            self.fail(path)
+
+        with tempfile.TemporaryDirectory() as temp:
+            ledger = issueclaims.IssueLedger(claims.FileBackend(pathlib.Path(temp) / "claims.json"),
+                                             lambda: now, get, "owner/repo")
+            def run(op, rid, **kwargs):
+                return ledger.transition(op, 12, "agent-a", rid, rid, **kwargs)
+            run("claim", "claim")
+            initial = dict(fence=1, pull_request=99, head_sha=old, resolution="PARTIAL")
+            changes = [
+                lambda p: p.update(number=100),
+                lambda p: p.update(state="closed"),
+                lambda p: p.update(draft=True),
+                lambda p: p.update(title="Closes #12"),
+                lambda p: p.update(body="Refs #13"),
+                lambda p: p.update(labels=[{"name": "queue:blocked"}]),
+                lambda p: p["head"].update(sha=new),
+                lambda p: p["head"].update(ref="another-branch"),
+                lambda p: p["head"]["repo"].update(id=2),
+                lambda p: p["base"].update(ref="other"),
+                lambda p: p["base"].update(sha=new),
+            ]
+            for index, change in enumerate(changes):
+                mutation[0] = change
+                with self.subTest(index=index), self.assertRaises(claims.ConflictError):
+                    run("submit", f"changed-{index}", **initial)
+            mutation[0] = None
+            first = run("submit", "initial", **initial)
+            self.assertEqual(first["claim"]["headSha"], old)
+            pr["head"]["sha"] = new
+            correction = dict(initial, head_sha=new, previous_head_sha=old)
+            mutation[0] = lambda p: p.update(body="Closes #12")
+            with self.assertRaises(claims.ConflictError):
+                run("submit", "changed-correction", **correction)
+            self.assertEqual(list(issueclosure.submitted_rows(ledger.backend.read())), [first["claim"]])
+            mutation[0] = None
+            corrected = run("submit", "corrected", **correction)
+            self.assertEqual(corrected["claim"]["headSha"], new)
+            self.assertEqual(list(issueclosure.submitted_rows(ledger.backend.read())), [corrected["claim"]])
+
     def test_corrected_submission_requires_same_fenced_owner_and_forward_head(self):
         from legalfactory import issueclaims, issueclosure
         now = [datetime.datetime(2026, 12, 21, tzinfo=datetime.timezone.utc)]
