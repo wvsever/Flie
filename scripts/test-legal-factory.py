@@ -245,6 +245,77 @@ class ClaimTests(unittest.TestCase):
             self.assertEqual(recovered.transaction(apply, "reconciled write"), 3)
             self.assertEqual(recovered.read()["revision"], 3)
 
+    def test_file_ledger_noop_expiry_retry_requires_directory_sync(self):
+        import errno
+        import os
+        import stat
+        from unittest import mock
+
+        root = pathlib.Path(self.dir.name)
+        path = root / "new" / "nested" / "claims.json"
+        ledger = claims.Ledger(path, self.clock)
+        self.assertEqual(ledger.claim(self.pkg, "reviewer-1", "REVIEWER", 60), 1)
+        fence = ledger.last_fence
+        self.clock.advance(61)
+        real_sync = os.fsync
+
+        # Fail at a newly created ancestor, after syncing the ledger directory.
+        failed_dir = path.parent.parent.stat()
+
+        def fail_ancestor(fd):
+            info = os.fstat(fd)
+            if (info.st_dev, info.st_ino) == (failed_dir.st_dev, failed_dir.st_ino):
+                raise OSError(errno.EIO, "synthetic ancestor sync failure")
+            return real_sync(fd)
+
+        with mock.patch.object(claims.os, "fsync", side_effect=fail_ancestor):
+            with self.assertRaisesRegex(claims.LedgerError, "reread before retry"):
+                ledger.expire_stale()
+            visible_bytes = path.read_bytes()
+            visible = ledger.load()
+            self.assertEqual(visible["revision"], 2)
+            self.assertEqual(visible["claims"][0]["state"], "QUEUED")
+            self.assertEqual(visible["claims"][0]["fence"], fence)
+            # A fresh process has no in-memory indication of the earlier
+            # failure. Repeated no-op retries must still fail closed.
+            for _ in range(2):
+                recovered = claims.Ledger(path, self.clock)
+                with mock.patch.object(claims.os, "replace", wraps=os.replace) as replace:
+                    with self.assertRaisesRegex(claims.LedgerError, "reread before retry"):
+                        recovered.expire_stale()
+                    replace.assert_not_called()
+                self.assertEqual(path.read_bytes(), visible_bytes)
+                self.assertEqual(recovered.last_expired, [])
+
+        directories = []
+
+        def observe(fd):
+            info = os.fstat(fd)
+            if stat.S_ISDIR(info.st_mode):
+                directories.append((info.st_dev, info.st_ino))
+            return real_sync(fd)
+
+        recovered = claims.Ledger(path, self.clock)
+        with (mock.patch.object(claims.os, "fsync", side_effect=observe),
+              mock.patch.object(claims.os, "replace", wraps=os.replace) as replace):
+            self.assertEqual(recovered.expire_stale(), 2)
+            replace.assert_not_called()
+        expected = []
+        for directory in (path.parent, path.parent.parent, root):
+            info = directory.stat()
+            expected.append((info.st_dev, info.st_ino))
+        self.assertEqual(directories[:3], expected)
+        self.assertEqual(path.read_bytes(), visible_bytes)
+        self.assertEqual(recovered.load(), visible)
+        self.assertEqual(recovered.last_expired, [])
+
+    def test_file_ledger_empty_noop_does_not_create_revision(self):
+        path = pathlib.Path(self.dir.name) / "empty" / "claims.json"
+        ledger = claims.Ledger(path, self.clock)
+        self.assertEqual(ledger.expire_stale(), 0)
+        self.assertFalse(path.exists())
+        self.assertEqual(ledger.load(), claims.empty_ledger())
+
     def test_file_ledger_existing_nested_path_is_synced_after_interruption(self):
         import os
         import stat

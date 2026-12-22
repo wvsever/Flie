@@ -128,6 +128,16 @@ class FileBackend:
                     except OSError:
                         pass
                     raise LedgerError("ledger write failed before replacement") from error
+            elif self.path.is_file():
+                # A previous process may have replaced this ledger but failed
+                # to sync its directory entries. A successful no-op must not
+                # acknowledge that visible revision without making it durable.
+                # The existing file was synced before replacement; no rewrite
+                # or revision increment is needed. Keep the flock throughout.
+                try:
+                    self._sync_directory_chain(self.path.parent)
+                except OSError as error:
+                    raise LedgerError("ledger directory sync failed; reread before retry") from error
             if failure:
                 raise failure
             return data["revision"]
