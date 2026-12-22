@@ -1,0 +1,81 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-22T11:28:43Z",
+  "executorCommit": "ada6b3aedaac72305e06c36d95709a554230a92b",
+  "requestCommit": "e9913848915f10da5da9521b811c891011935bd9",
+  "resourceUsage": {
+   "processCpuNanoseconds": 2068258737,
+   "processPeakRssBytes": 1178914816,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 2068258066,
+   "waitedChildCpuNanoseconds": 2993000,
+   "waitedChildPeakRssBytes": 1178914816
+  },
+  "runAttempt": "1",
+  "runId": "51045647879",
+  "startedAt": "2026-12-22T11:28:41Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 11253,
+   "path": "responses/fr-3c54e786-9e21-4c57-a145-b1968de23f70/repair-proposals.json",
+   "sha256": "7f4ddf24457acaf6cf6d33dfbe0076537b3746d3811bdea83dc31a4e839639c0"
+  }
+ ],
+ "operation": "repair.prepare",
+ "requestId": "fr-3c54e786-9e21-4c57-a145-b1968de23f70",
+ "requestSha256": "739ec2bf519d5bf1507d0f7f7299cebaa1500e321ff05c77295032086f6c0817",
+ "result": {
+  "baseCommit": "ada6b3aedaac72305e06c36d95709a554230a92b",
+  "counts": {
+   "INVALID_ASSESSMENT": 0,
+   "NO_REPAIR_NEEDED": 0,
+   "REASSESSMENT_REQUIRED": 2,
+   "TECHNICAL_CANDIDATE": 1
+  },
+  "items": [
+   {
+    "assessmentId": "qa-181f50205b9d1dd22ac56aaf040c00c8e5e6e2a96c20a979c32c793e67c89cc0",
+    "evidenceBlockers": [],
+    "proposalId": "ebr-58f8f25ef143c1baada2ce465f03bf6b0bea85cf5d57f5388667d2c30e1b42c5",
+    "propositionId": "lk-ac5fdc0b-8ca4-4187-83f3-e5e1487a326e",
+    "status": "TECHNICAL_CANDIDATE",
+    "technicalDefects": [
+     "REVIEW_SOURCE_SNAPSHOT_MISSING:flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01"
+    ]
+   },
+   {
+    "assessmentId": "qa-1a64931c3630223c8e3c51a84bc3321708c73c6ce4e4fff91667d3b38b2291e8",
+    "evidenceBlockers": [
+     "ORIGINAL_REVIEW_EVIDENCE_INCOMPLETE_OR_CONTRADICTORY"
+    ],
+    "proposalId": "ebr-b26b27093749123cf630448e509c90a6b7b55ac7a5463805d70fca1c64b72423",
+    "propositionId": "lk-0ef33276-41d0-40ab-91b7-fd31debe5504",
+    "status": "REASSESSMENT_REQUIRED",
+    "technicalDefects": [
+     "REVIEW_SOURCE_SNAPSHOT_MISSING:flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01"
+    ]
+   },
+   {
+    "assessmentId": "qa-ca6ea6970532802a4c77d1e693a0c90b782a43a0a05dd490d4ec1352f32e0058",
+    "evidenceBlockers": [
+     "ORIGINAL_FINDING:EVIDENCE",
+     "ORIGINAL_REVIEW_EVIDENCE_INCOMPLETE_OR_CONTRADICTORY"
+    ],
+    "proposalId": "ebr-6f2886c3a03366384e0df3f827366fdf9bf0cb2f4e5cfcbec60c6e8b5edc8a57",
+    "propositionId": "lk-40607c35-6cd6-4774-9450-860dff434c8e",
+    "status": "REASSESSMENT_REQUIRED",
+    "technicalDefects": [
+     "REVIEW_SOURCE_SNAPSHOT_MISSING:flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01"
+    ]
+   }
+  ],
+  "requestedAssessments": 3,
+  "semanticApproval": false
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "gpt-temporal-recovery-20261222-a",
+ "status": "OK"
+}
