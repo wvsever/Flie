@@ -310,7 +310,8 @@ def validate_request(raw, file_name, branch_session):
 class Tools:
     """Runs the repository's own Python scripts with a checked argument list; never a shell."""
 
-    SCRIPTS = {"legal-context.py", "legal-review-package.py", "legal-index.py", "legal-review.py", "legal-factory.py"}
+    SCRIPTS = {"legal-context.py", "legal-review-package.py", "legal-index.py", "legal-review.py", "legal-factory.py",
+               "legal-factory-remote.py"}
 
     def __init__(self, root, timeout=1500):
         self.root, self.timeout = pathlib.Path(root), timeout
@@ -318,6 +319,12 @@ class Tools:
     def run(self, script, *args, cwd=None):
         if script not in self.SCRIPTS or any(not isinstance(a, str) or "\0" in a for a in args):
             raise ValueError("tool or argument not allowed")
+        # The remote CLI also exposes mutation commands. Only its fixed,
+        # read-only report invocation belongs in the executor tool runner.
+        if script == "legal-factory-remote.py" and (len(args) != 9 or
+                args[0] != "--remote" or args[2] != "--main" or args[4] != "report" or
+                args[5] != "--hours" or args[7] != "--sample-limit"):
+            raise ValueError("remote tool invocation must be a read-only report")
         base = pathlib.Path(cwd or self.root)
         started = time.monotonic()
         done = subprocess.run([sys.executable, str(base / "scripts" / script), *args], cwd=base, capture_output=True,
@@ -348,6 +355,7 @@ class Executor:
         self._snapshot_fn = snapshot
         self._snapshots = {}
         self._member_digests = {}
+        self._active_rejected_members = set()
         self._prepared_review_checks = None
         self._remediation_reports = improvement.RunReports()
         self._staged_cache = {}
@@ -573,7 +581,20 @@ class Executor:
             if record["id"] != pid:
                 raise claims.LedgerError(f"misnamed proposition file for {pid}; cannot bind its digest")
             self._member_digests[pid] = review.proposition_digest(record)
+            if ((record.get("review") or {}).get("decision") == "REJECTED"
+                    and (record.get("lifecycle") or {}).get("state", "ACTIVE") == "ACTIVE"):
+                self._active_rejected_members.add(pid)
         return {i: self._member_digests[i] for i in ids}
+
+    def active_rejected_members(self, ids):
+        """Read formal decisions on this pinned checkout, independently of semantic digests."""
+        ids = list(ids)
+        if self._snapshot_fn is not None or False in self._snapshots:
+            records = self.snapshot(False)["records"]
+            return sorted(i for i in ids if records.get(i, {}).get("status") == "REJECTED"
+                          and records[i]["lifecycle"] == "ACTIVE")
+        self.member_digests(ids)
+        return sorted(set(ids) & self._active_rejected_members)
 
     def member_base_commit(self):
         if self._snapshot_fn is not None or False in self._snapshots:
@@ -1557,6 +1578,12 @@ def op_claim(ex, request, given):
     if changed:
         raise Refusal("STALE", "PACKAGE_STALE", f"{len(changed)} member digest(s) changed since the package was built; "
                                                 f"rebuild the queue", {"changed": changed})
+    if p["role"] == "IMPROVER" and not package.get("scope", "").startswith("remediation:"):
+        rejected = ex.active_rejected_members(m["id"] for m in package["members"])
+        if rejected:
+            raise Refusal("CONFLICT", "REMEDIATION_CLAIM_REQUIRED",
+                          "active rejected records require a finding-bound remediation.plan package",
+                          {"propositionIds": rejected})
     if package.get("scope", "").startswith("adversarial:"):
         if p["role"] != "REVIEWER":
             raise invalid("adversarial packages require independent REVIEWER claims")
@@ -2659,6 +2686,15 @@ def op_submit_result(ex, request, given):
     if stale:
         raise Refusal("STALE", "DIGEST_CHANGED", f"{len(stale)} record(s) were read at a digest that is not current",
                       {"stale": stale})
+    # The formal decision is not part of the semantic digest. A legacy or
+    # previously valid ordinary claim cannot edit a record now formally rejected.
+    # Preserve the claim/history; the holder can release it or report blocked work.
+    if phase == "IMPROVEMENT" and not claim.get("findingTargets"):
+        rejected = ex.active_rejected_members(i["propositionId"] for i in result["items"])
+        if rejected:
+            raise Refusal("CONFLICT", "REMEDIATION_CLAIM_REQUIRED",
+                          "active rejected records require a finding-bound remediation claim",
+                          {"propositionIds": rejected})
     if result["protocolVersion"] != "1.0.0" or result.get("sourceSnapshot"):
         from . import quality
         passages = (ex.assessment_context(snap)[3] if p.get("assessments")
@@ -4524,10 +4560,21 @@ def op_defect_report(ex, request, given, *, request_commit=None):
     return result, {}
 
 
+def issue_exclusions(value, name):
+    if (not isinstance(value, list) or not 1 <= len(value) <= 100
+            or any(type(v) is not int or not 1 <= v <= 2147483647 for v in value)
+            or len(set(value)) != len(value)):
+        raise invalid(f"{name} must list 1 to 100 distinct issue numbers")
+    return value
+
+
 def op_issue(ex, request, given):
     operation = request["operation"].split(".", 1)[1]
     required = {"issue": integer(1, 2147483647)}
     optional = {}
+    if operation == "claim":
+        optional["issue"] = required.pop("issue")
+        optional["excludeIssues"] = issue_exclusions
     if operation in ("renew", "release", "submit"):
         required["fence"] = integer(1, 2147483647)
     if operation in ("claim", "renew"):
@@ -4536,16 +4583,21 @@ def op_issue(ex, request, given):
         required.update(pullRequest=integer(1, 2147483647),
                         headSha=pattern(re.compile(r"[0-9a-f]{40}"), "a commit SHA"))
         optional["resolution"] = pattern(re.compile(r"(?:COMPLETE|PARTIAL)"), "COMPLETE or PARTIAL")
+        optional["previousHeadSha"] = pattern(re.compile(r"[0-9a-f]{40}"), "a commit SHA")
     p = params(given, required, optional)
     ledger = issueclaims.IssueLedger(
         claims.GitBackend(ex.root, ex.remote, branch="legal-factory/issue-claims"), ex.now,
         base=ex.main_ref.removeprefix("refs/heads/"))
     if operation == "status":
         return ledger.status(p["issue"]), {}
-    result = ledger.transition(operation, p["issue"], request["sessionId"], request["requestId"],
+    if "excludeIssues" in p and "issue" in p:
+        raise invalid("excludeIssues is only available for automatic issue allocation")
+    result = ledger.transition(operation, p.get("issue"), request["sessionId"], request["requestId"],
                                sha256(dumps(request)), fence=p.get("fence"), ttl=p.get("ttl", 3600),
                                pull_request=p.get("pullRequest"), head_sha=p.get("headSha"),
-                               resolution=p.get("resolution", "COMPLETE"))
+                               resolution=p.get("resolution", "COMPLETE"),
+                               previous_head_sha=p.get("previousHeadSha"),
+                               exclude_issues=p.get("excludeIssues", ()))
     if operation == "submit" and ledger.base == "main":
         issueadmission.after_submit(result["claim"], ledger.backend.read)
     return result, {}
@@ -4638,8 +4690,10 @@ def dedicated_issue_lane():
 # Only explicitly audited handlers that never need PDF extraction or evidence caches.
 # Package definition performs advisory source/passage binding checks, so it
 # requires the checked-out generated source registry and passage shards.
+# executor.report reads Git metadata, immutable request/response blobs and the
+# claim ledger; it never extracts archives or validates evidence.
 LIGHTWEIGHT_READ_ONLY = frozenset({"claims.status", "validate.digests",
-                                   "source.acquire.status", "source.candidate.read"})
+                                   "source.acquire.status", "source.candidate.read", "executor.report"})
 
 
 def lightweight_read_only(raw):

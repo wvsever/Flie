@@ -44,7 +44,7 @@ SPEC.loader.exec_module(legal_index)
 CACHE = ROOT / ".cache/legal-context"
 PROPOSITIONS = ROOT / "docs/legal-knowledge/propositions"
 RESEARCH = ROOT / "docs/legal-knowledge/research"
-CACHE_VERSION = "5-annex-subsections"
+CACHE_VERSION = "6-annex-explanation-layout"
 
 MONTHS = {
     # Dutch, French, German, English month names → month number
@@ -182,11 +182,34 @@ def annex_number(label):
     return match[1] if match else ""
 
 
-ANNEX_REFERENCE = re.compile(r"\b(?:bijlage|annexe)\s+(\d+(?:\.\d+)*)(?:[.,]?\s+(\d+°))?", re.I)
+ANNEX_REFERENCE = re.compile(
+    r"\b(?:bijlage|annexe)\s+(\d+(?:\.\d+)*)(?:[.,]?\s+(\d+°?)(?![\d°]|\.\d)|\.?\s*\(deel\s+(\d+)\))?", re.I)
+
+
+# Ordinary articles may cite annexes of a different instrument. Only a
+# literal self-instrument qualifier establishes the narrow new navigation path.
+OWN_ANNEX_REFERENCE = re.compile(
+    r"\s*\.?\s+(?:(?:bij|van)\s+(?:dit|deze)\s+(?:besluit|reglement|decreet|wet|ordonnantie|titel)"
+    r"|(?:du\s+présent|de\s+la\s+présente)\s+(?:arrêté|décret|loi|ordonnance|règlement))\b", re.I)
+
+
+# A plural enumeration shares one instrument qualifier at the end. Match
+# the whole literal list rather than treating the first number as singular
+# or assigning a qualifier to only its last member. Qualified subsections
+# retain the separate singular grammar above.
+ANNEX_ENUMERATION = re.compile(
+    r"\b(?:bijlagen|annexes)\s+(\d+(?:\.\d+)*(?:(?:\s*,\s*(?:(?:en|et)\s+)?"
+    r"|\s+(?:en|et)\s+)\d+(?:\.\d+)*)+)", re.I)
+
+
+def own_enumerated_annex_numbers(text):
+    for match in ANNEX_ENUMERATION.finditer(text):
+        if OWN_ANNEX_REFERENCE.match(text, match.end()):
+            yield from re.findall(r"\d+(?:\.\d+)*", match[1])
 
 
 def annex_reference_number(match):
-    return match[1] + (f" {match[2]}" if match[2] else "")
+    return legal_index.annex_qualified_number(match)
 
 
 def rubric_number(label):
@@ -450,7 +473,10 @@ def _extract(source):
 
 
 def cache_dir(sources):
-    digest = hashlib.sha256((CACHE_VERSION + json.dumps(
+    # Navigation is projected by legal-index.py; changing that implementation
+    # must invalidate extracted units even if the context version is unchanged.
+    index_digest = hashlib.sha256(pathlib.Path(legal_index.__file__).read_bytes()).hexdigest()
+    digest = hashlib.sha256((CACHE_VERSION + index_digest + json.dumps(
         [(s["id"], s.get("sha256")) for s in sources])).encode()).hexdigest()[:16]
     return CACHE / digest
 
@@ -593,14 +619,20 @@ def gather(targets, sources, load, mentions, limits=None):
                     add_limited("versions", candidate, "another archived occurrence of the rubric; verify version",
                                 target_source=sid)
         annex_targets = {annex_number(u.article) for u in wanted} - {""}
-        if annex_targets:
+        # A body-only assignment must not suppress a clearly self-instrument
+        # annex reference. Preserve the existing candidate discovery for annex
+        # assignments; do not broaden body-only discovery to foreign or
+        # identity-ambiguous references.
+        explicit = {annex_reference_number(m) for u in wanted
+                    for m in ANNEX_REFERENCE.finditer(u.text)
+                    if annex_targets or OWN_ANNEX_REFERENCE.match(u.text, m.end())}
+        explicit.update(number for u in wanted for number in own_enumerated_annex_numbers(u.text))
+        if annex_targets or explicit:
             annex_units = collections.defaultdict(list)
             for unit in units:
                 number = annex_number(unit.article)
                 if number:
                     annex_units[number].append(unit)
-            explicit = {annex_reference_number(m) for u in wanted
-                        for m in ANNEX_REFERENCE.finditer(u.text)}
             for number in sorted(explicit - annex_targets):
                 # An unqualified annex reference may identify a collection of
                 # numbered subsections, not interchangeable archived versions.
