@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-fdf047de-d842-4f20-89cb-af114da55468",
   "kind": "financial",
-  "title": "Flemish Energiebesluit: Renovation loan invoice date baseline",
+  "title": "Energiebesluit art. 7.9.2/0/16, second and third paragraphs (version from 1 January 2026): the energy house pays out a renovation loan (verbouwlening) on the basis of invoices dated from the loan application, except loans for works on the common parts of a building (art. 7.9.2/0/8, first paragraph, 2° and 5°), which are paid out only on proof of specific calls for funds by the association of co-owners where such an association exists",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
   "evidence": [
@@ -15,28 +15,76 @@
       "versionStart": "2026-01-01",
       "versionEnd": "",
       "quote": "De verbouwlening wordt uitbetaald op basis van facturen die dateren vanaf het moment van de aanvraag van de verbouwlening."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-e12647bdc7177f90a6d9ee10",
+      "versionId": "1535847",
+      "versionStart": "2026-01-01",
+      "versionEnd": "",
+      "quote": "In afwijking van het tweede lid kan in de gevallen beschreven in artikel 7.9.2/0/8, 2° en 5°, de verbouwlening pas worden uitbetaald als er bewijs wordt voorgelegd van specifieke opvragingen van financiering door de vereniging van mede-eigenaars. Als er geen vereniging van mede-eigenaars is, wordt de verbouwlening uitbetaald op basis van facturen die dateren vanaf het moment van de aanvraag van de verbouwlening."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-e9e1025af070038fe3c98c2c",
+      "versionId": "1535837",
+      "versionStart": "2026-01-01",
+      "versionEnd": "",
+      "quote": "Het energiehuis verstrekt leningen aan:"
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-e9e1025af070038fe3c98c2c",
+      "versionId": "1535837",
+      "versionStart": "2026-01-01",
+      "versionEnd": "",
+      "quote": "2° particulieren die voldoen aan de inkomensgrenzen, vermeld in artikel 5.187, tweede lid, 2°, van het Besluit Vlaamse Codex Wonen van 2021, voor de financiering van werken aan de gemene delen van het gebouw waartoe hun woning, waarvan ze eigenaar zijn, behoort;"
+    },
+    {
+      "id": "e5",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-e9e1025af070038fe3c98c2c",
+      "versionId": "1535837",
+      "versionStart": "2026-01-01",
+      "versionEnd": "",
+      "quote": "5° particulieren, niet commerciële instellingen en coöperatieve vennootschappen voor de financiering van werken aan de gemene delen van het gebouw waartoe de verhuurde woning, vermeld in punt 3° en 4°, waarvan ze eigenaar zijn, behoort;"
     }
   ],
   "actor": {
-    "text": "Renovation loan borrower",
-    "evidenceIds": ["e1"]
+    "text": "The energy house (energiehuis) that grants and pays out the renovation loan; the borrower is the affected party.",
+    "evidenceIds": ["e1", "e3"]
   },
   "action": {
-    "text": "Drawdowns are paid on the basis of invoices dated from the loan application, subject to derogations",
+    "text": "Pays out the renovation loan on the basis of invoices dated from the moment of the loan application.",
     "evidenceIds": ["e1"]
   },
   "conditions": [],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "For loans to private persons for works on the common parts of the building in which their own dwelling lies (art. 7.9.2/0/8, first paragraph, 2°) or in which their let dwelling of 3° or 4° lies (5°), the loan is paid out only on proof of specific calls for funds by the association of co-owners; where there is no association of co-owners, the invoice rule applies.",
+      "evidenceIds": ["e2", "e4", "e5"]
+    }
+  ],
   "timing": [
     {
-      "text": "Invoices dated from application",
+      "text": "Only invoices dated from the moment of the loan application are paid out.",
       "evidenceIds": ["e1"]
     }
   ],
   "quantities": [],
   "limitations": [
     "Archived article 7.9.2/0/16., publisher version 1535847, recorded start 2026-01-01T00:00:00, recorded end unknown; these are metadata, not verified legal applicability.",
-    "Only the narrow cited claim is proposed; surrounding exceptions, related enactments, later amendments and current applicability must be independently checked. No executable rule or entitlement."
+    "Only the narrow cited claim is proposed; surrounding exceptions, related enactments, later amendments and current applicability must be independently checked. No executable rule or entitlement.",
+    "Art. 7.9.2/0/16 (version 1535847 from 1 January 2026) is the only archived version; the Government decree of 29 May 2026 amending various energy and climate provisions (flemish-energy-climate-amending-decree-2026-05-29) does not mention it (text search). Its first paragraph (latest drawdown date thirty-six months after signing) is recorded in lk-0fa615ac-b931-41b9-b05d-739c8d964992; its fourth and fifth paragraphs (premiums used as early repayment and their recovery) were read and not restated. Loans to associations of co-owners themselves (art. 7.9.2/0/8, first paragraph, 8°) are not named in the third paragraph and follow the invoice rule on the text as archived.",
+    "For a construction company: invoices dated before the client's loan application are not paid out of the renovation loan; for common-parts works financed through an association of co-owners, payment follows the association's calls for funds. Whether a client's loan is granted is outside the company's knowledge and is not asserted here.",
+    "LR5 improvement 2026-12-17: title made self-contained; the energy house named as paying party; the third-paragraph derogation for common-parts loans added as an exception with its quotation, after two blind Opus initial reviews (run-lr5-opus-w24-85c2-a and -b)."
   ],
   "review": null
 }
