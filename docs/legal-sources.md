@@ -3020,3 +3020,29 @@ Original acquisition: [Actions run 50529905156](https://github.com/wvsever/Flie/
 | File id | Source | How | Authority | Status | Bytes | SHA-256 |
 |---|---|---|---|---|---|---|
 | `be-2007022691-gazette-article` | [Royal decree of 30 April 2007 amending the Dimona decree of 5 November 2002, NUMAC 2007022691, Gazette 5 June 2007](https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=fr&caller=summary&pub_date=07-06-05&numac=2007022691) | browser | LEGISLATION | VERIFIED | 69001 | `7ef48f31e353b84be9b0171d62dcca89b20927be777a311bfc132cbf9a56b160` |
+
+## Reviewed acquisition batch 2026-12-16 (run 49734368797)
+
+Original acquisition: [Actions run 49734368797](https://github.com/wvsever/Flie/actions/runs/49734368797). Source archive review only; legal force remains independently unverified.
+
+| File id | Source | How | Authority | Status | Bytes | SHA-256 |
+|---|---|---|---|---|---|---|
+| `eu-32009l0148-nl-original` | [Directive 2009/148/EC of 30 November 2009 on protection of workers from exposure to asbestos at work, Dutch original Official Journal L 330, 16 December 2009, pp.28–36](https://publications.europa.eu/resource/celex/32009L0148?language=nld) | browser | LEGISLATION | VERIFIED | 128391 | `08605d8ed99a6d43320c50d11ae9c300ed84424e1c64e7dc0bd14944512c968e` |
+
+## Reviewed acquisition batch 2026-12-19 (run 50516995515)
+
+Original acquisition: [Actions run 50516995515](https://github.com/wvsever/Flie/actions/runs/50516995515). Source archive review only; legal force remains independently unverified.
+
+| File id | Source | How | Authority | Status | Bytes | SHA-256 |
+|---|---|---|---|---|---|---|
+| `constructiv-statutes-cao-2026-binding-royal-decree-2026-12-03` | [Royal decree of 3 December 2026 making generally binding the PC 124 collective agreement of 19 March 2026 amending the Constructiv statutes (199672/CO/124), Belgian Official Gazette 18 December 2026, NUMAC 2026202652](https://www.ejustice.just.fgov.be/cgi/article.pl?language=nl&lg_txt=n&numac_search=2026202652&sum_date=2026-12-18) | browser | LEGISLATION | VERIFIED | 13328 | `908578207747c5c6f319d72b400ad36bfa5c6dc7cecd9ea692d1daa94d5f9719` |
+
+## Reviewed acquisition batch 2026-12-19 (run 50524271294)
+
+Original acquisition: [Actions run 50524271294](https://github.com/wvsever/Flie/actions/runs/50524271294). Source archive review only; legal force remains independently unverified.
+
+| File id | Source | How | Authority | Status | Bytes | SHA-256 |
+|---|---|---|---|---|---|---|
+| `paid-sportsperson-employment-act-1978-02-24` | [Act of 24 February 1978 on employment contracts for paid sportspersons, NUMAC 1978022402](https://www.ejustice.just.fgov.be/eli/wet/1978/02/24/1978022402/justel) | browser | LEGISLATION | VERIFIED | 31557 | `f2cec07fe5d1f21e9d08e8c976f133281b7ab91ef02d0565d096cfc45614e995` |
+| `paid-sportsperson-minimum-age-royal-decree-2001-07-18` | [Royal decree of 18 July 2001 setting minimum age for paid sportsperson contracts in specified disciplines, NUMAC 2001012658](https://www.ejustice.just.fgov.be/eli/besluit/2001/07/18/2001012658/justel) | browser | LEGISLATION | VERIFIED | 16243 | `6e9fc6eae27ef79955c840c74da335263543900787b80429f1e16acba0c86b5a` |
+| `paid-sportsperson-minimum-age-amendment-royal-decree-2018-05-25` | [Royal decree of 25 May 2018 amending the minimum-age decree of 18 July 2001, NUMAC 2018202713](https://www.ejustice.just.fgov.be/eli/besluit/2018/05/25/2018202713/justel) | browser | LEGISLATION | VERIFIED | 13100 | `eaca4daaee715a09144472b4145b3db8357d821a22d0d479f2ff26204ab87e48` |

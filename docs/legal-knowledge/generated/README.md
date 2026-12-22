@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 1369. Passage ranges: 166205.
+Sources: 1374. Passage ranges: 166404.
 
 ## Extraction status
 
-- EXTRACTED: 1339
+- EXTRACTED: 1344
 - EXTRACTED_WITH_GAPS: 16
 - MANUAL_REVIEW: 8
 - NO_COPY: 6
@@ -566,6 +566,7 @@ Sources: 1369. Passage ranges: 166205.
 | [Act of 6 April 1960 on the execution of construction works, consolidated](sources/construction-works-act-1960.md) | VERIFIED | EXTRACTED | 22 |
 | [Royal decree of 30 May 1960 implementing the Act of 6 April 1960 on the execution of construction works, consolidated](sources/construction-works-royal-decree-1960-05-30.md) | VERIFIED | EXTRACTED | 15 |
 | [Royal decree of 11 August 2017 making the PC 124 agreement of 30 June 2016 on the Constructiv statutes (134501/CO/124) generally binding, Gazette of 7 September 2017 (numac 2017200915, excerpt: PDF pages 39 to 41)](sources/constructiv-statutes-cao-2016-binding-royal-decree-2017-08-11.md) | VERIFIED | EXTRACTED | 22 |
+| [Royal decree of 3 December 2026 making generally binding the PC 124 collective agreement of 19 March 2026 amending the Constructiv statutes (199672/CO/124), Belgian Official Gazette 18 December 2026, NUMAC 2026202652](sources/constructiv-statutes-cao-2026-binding-royal-decree-2026-12-03.md) | VERIFIED | EXTRACTED | 10 |
 | [Royal decree of 11 March 1926 on contractors' securities, joint and several guarantee, Justel page (repealed from 29 March 2002 by the royal decree of 14 March 2002; title and amendment list only)](sources/contractor-joint-security-royal-decree-1926-03-11.md) | SUPERSEDED | EXTRACTED | 7 |
 | [Royal decree of 14 March 2002 on joint securities for public works, supply and service contracts, Justel text](sources/contractor-joint-security-royal-decree-2002-03-14.md) | VERIFIED | EXTRACTED | 20 |
 | [Act of 20 March 1991 on the recognition of contractors of works, Justel consolidated text](sources/contractor-recognition-act-1991.md) | VERIFIED | EXTRACTED | 46 |
@@ -617,6 +618,7 @@ Sources: 1369. Passage ranges: 166205.
 | [Royal decree of 24 June 2003 on the composition, assignment and transfer of enterprise and establishment-unit numbers, consolidated](sources/enterprise-number-royal-decree-2003-06-24.md) | VERIFIED | EXTRACTED | 20 |
 | [Act of 14 August 2021 on administrative police measures during an epidemic emergency (Pandemic Act), Justel consolidated text](sources/epidemic-emergency-police-measures-act-2021-08-14.md) | VERIFIED | EXTRACTED | 33 |
 | [Directive 2009/104/EC of 16 September 2009 on minimum safety and health requirements for the use of work equipment by workers at work](sources/eu-32009l0104-nl-original.md) | VERIFIED | EXTRACTED | 76 |
+| [Directive 2009/148/EC of 30 November 2009 on protection of workers from exposure to asbestos at work, Dutch original Official Journal L 330, 16 December 2009, pp.28–36](sources/eu-32009l0148-nl-original.md) | VERIFIED | EXTRACTED | 139 |
 | [Regulation (EU) 2016/425 of 9 March 2016 on personal protective equipment and repealing Directive 89/686/EEC](sources/eu-32016r0425-nl-original.md) | VERIFIED | EXTRACTED | 131 |
 | [Commission Implementing Decision (EU) 2019/451 of 19 March 2019 on harmonised standards for construction products under Regulation (EU) No 305/2011](sources/eu-32019d0451-nl-original.md) | VERIFIED | EXTRACTED | 8 |
 | [Commission Implementing Decision (EU) 2026/284 of 6 February 2026 amending Implementing Decision (EU) 2019/451 on harmonised construction product standards](sources/eu-32026d0284-nl-original.md) | VERIFIED | EXTRACTED | 7 |
@@ -962,6 +964,9 @@ Sources: 1369. Passage ranges: 166205.
 | [Royal decree of 18 August 2025 amending annex III of the RD/CIT 92 on overtime](sources/overtime-annex-iii-royal-decree-2025-08-18.md) | VERIFIED | EXTRACTED | 12 |
 | [Royal decree of 3 June 2007 implementing arts. 154bis, third paragraph, and 275^1, fourth paragraph, of the Income Tax Code 1992 (overtime relief), Justel consolidated text](sources/overtime-relief-royal-decree-2007-06-03.md) | VERIFIED | EXTRACTED | 13 |
 | [Royal decree of 22 July 2026 amending the RD/CIT 92 on the withholding exemption for overtime and seasonal fruit and vegetable workers (art. 275^13 CIT 92)](sources/overtime-withholding-royal-decree-2026-07-22.md) | VERIFIED | EXTRACTED | 22 |
+| [Act of 24 February 1978 on employment contracts for paid sportspersons, NUMAC 1978022402](sources/paid-sportsperson-employment-act-1978-02-24.md) | VERIFIED | EXTRACTED | 25 |
+| [Royal decree of 25 May 2018 amending the minimum-age decree of 18 July 2001, NUMAC 2018202713](sources/paid-sportsperson-minimum-age-amendment-royal-decree-2018-05-25.md) | VERIFIED | EXTRACTED | 11 |
+| [Royal decree of 18 July 2001 setting minimum age for paid sportsperson contracts in specified disciplines, NUMAC 2001012658](sources/paid-sportsperson-minimum-age-royal-decree-2001-07-18.md) | VERIFIED | EXTRACTED | 14 |
 | [Royal decree of 8 March 1990 implementing the Programme Act of 22 December 1989 on the control of deviations from the normal schedule of part-time workers, consolidated](sources/part-time-deviation-control-royal-decree-1990-03-08.md) | VERIFIED | EXTRACTED | 15 |
 | [Royal decree of 20 September 2009 setting certain data the pay statement must contain at each final wage payment, Justel text](sources/pay-statement-data-royal-decree-2009-09-20.md) | VERIFIED | EXTRACTED | 13 |
 | [Royal decree of 12 February 2023 making the PSC 106.02 transport costs agreement of 25 March 2022 (174156/CO/106.02) generally binding, Gazette of 3 April 2023 (numac 2023040005, excerpt: PDF pages 66 to 69)](sources/pc10602-cao-2022-03-25-transport-costs-binding-royal-decree-2023-02-12.md) | VERIFIED | EXTRACTED | 20 |
