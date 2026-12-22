@@ -202,6 +202,80 @@ class QueueTests(unittest.TestCase):
 
 
 class ClaimTests(unittest.TestCase):
+    def test_file_ledger_sync_failure_distinguishes_pre_and_post_replace(self):
+        import errno
+        import os
+        import stat
+        from unittest import mock
+
+        with tempfile.TemporaryDirectory() as temp:
+            path = pathlib.Path(temp) / "claims.json"
+            backend = claims.FileBackend(path)
+
+            def apply(data):
+                data["revision"] += 1
+                return True, None
+
+            self.assertEqual(backend.transaction(apply, "baseline"), 1)
+            real_sync = os.fsync
+
+            def fail_file(fd):
+                if not stat.S_ISDIR(os.fstat(fd).st_mode):
+                    raise OSError(errno.EIO, "synthetic file sync failure")
+                return real_sync(fd)
+
+            with mock.patch.object(claims.os, "fsync", side_effect=fail_file):
+                with self.assertRaisesRegex(claims.LedgerError, "before replacement"):
+                    backend.transaction(apply, "interrupted file write")
+            self.assertEqual(backend.read()["revision"], 1)
+            self.assertEqual(list(path.parent.glob("claims.json.*.tmp")), [])
+
+            def fail_directory(fd):
+                if stat.S_ISDIR(os.fstat(fd).st_mode):
+                    raise OSError(errno.EIO, "synthetic directory sync failure")
+                return real_sync(fd)
+
+            with mock.patch.object(claims.os, "fsync", side_effect=fail_directory):
+                with self.assertRaisesRegex(claims.LedgerError, "reread before retry"):
+                    backend.transaction(apply, "ambiguous directory write")
+            # Visible replacement must not be rolled back, even though its
+            # crash durability is unknown. A fresh reader reconciles revision.
+            recovered = claims.FileBackend(path)
+            self.assertEqual(recovered.read()["revision"], 2)
+            self.assertEqual(recovered.transaction(apply, "reconciled write"), 3)
+            self.assertEqual(recovered.read()["revision"], 3)
+
+    def test_file_ledger_existing_nested_path_is_synced_after_interruption(self):
+        import os
+        import stat
+        from unittest import mock
+
+        with tempfile.TemporaryDirectory() as temp:
+            root = pathlib.Path(temp)
+            nested = root / "existing" / "nested"
+            nested.mkdir(parents=True)
+            backend = claims.FileBackend(nested / "claims.json")
+            directories = []
+            real_sync = os.fsync
+
+            def observe(fd):
+                info = os.fstat(fd)
+                if stat.S_ISDIR(info.st_mode):
+                    directories.append((info.st_dev, info.st_ino))
+                return real_sync(fd)
+
+            def apply(data):
+                data["revision"] += 1
+                return True, None
+
+            with mock.patch.object(claims.os, "fsync", side_effect=observe):
+                self.assertEqual(backend.transaction(apply, "recover directory chain"), 1)
+            expected = []
+            for directory in (nested, nested.parent, root):
+                info = directory.stat()
+                expected.append((info.st_dev, info.st_ino))
+            self.assertEqual(directories[:3], expected)
+
     def test_file_ledger_synchronizes_directory_entries_before_acknowledgment(self):
         import os
         import stat
