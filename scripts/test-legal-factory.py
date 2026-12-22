@@ -309,6 +309,45 @@ class ClaimTests(unittest.TestCase):
         self.assertEqual(recovered.load(), visible)
         self.assertEqual(recovered.last_expired, [])
 
+    def test_file_ledger_rejects_non_regular_storage_paths(self):
+        import os
+        from unittest import mock
+
+        root = pathlib.Path(self.dir.name)
+        directory = root / "directory"
+        directory.mkdir()
+        fifo = root / "fifo"
+        os.mkfifo(fifo)
+        target = root / "regular.json"
+        target.write_bytes(claims.encode(claims.empty_ledger()))
+        symlink = root / "symlink"
+        symlink.symlink_to(target)
+        dangling = root / "dangling"
+        dangling.symlink_to(root / "absent-target")
+
+        for path in (directory, fifo, symlink, dangling):
+            with self.subTest(path=path.name):
+                before = path.lstat()
+                backend = claims.FileBackend(path)
+                ledger = claims.Ledger(path, self.clock)
+                with self.assertRaisesRegex(claims.LedgerError, "not a regular file"):
+                    backend.read()
+                with self.assertRaisesRegex(claims.LedgerError, "not a regular file"):
+                    ledger.load()
+                with mock.patch.object(claims.os, "replace", wraps=os.replace) as replace:
+                    with self.assertRaisesRegex(claims.LedgerError, "not a regular file"):
+                        ledger.expire_stale()
+                    with self.assertRaisesRegex(claims.LedgerError, "not a regular file"):
+                        ledger.claim(self.pkg, "reviewer-1", "REVIEWER", 60)
+                    replace.assert_not_called()
+                after = path.lstat()
+                self.assertEqual((after.st_dev, after.st_ino, after.st_mode),
+                                 (before.st_dev, before.st_ino, before.st_mode))
+        self.assertEqual(target.read_bytes(), claims.encode(claims.empty_ledger()))
+        self.assertFalse((root / "absent-target").exists())
+        self.assertEqual(claims.FileBackend(root / "missing.json").read(), claims.empty_ledger())
+        self.assertEqual(claims.FileBackend(target).read(), claims.empty_ledger())
+
     def test_file_ledger_empty_noop_does_not_create_revision(self):
         path = pathlib.Path(self.dir.name) / "empty" / "claims.json"
         ledger = claims.Ledger(path, self.clock)
