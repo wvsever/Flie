@@ -419,12 +419,21 @@ def project(edges, propositions):
     results = []
     for p in propositions:
         found = {}
-        for evidence in p.get("evidence", []):
+        cited_ranks = {}
+        # Prefer literal citation evidence to other evidence from the same
+        # passage; retain a stable evidence ID when candidates are equally strong.
+        for evidence in sorted(p.get("evidence", []), key=lambda item: item.get("id") or ""):
             sid = evidence.get("sourceId")
             key = (sid, evidence.get("sourceSha256"), evidence.get("passageId"))
             for e in by_passage.get(key, []):
                 quote = evidence.get("quote", "")
-                direct = bool(quote and e["evidence"]["citation"] in quote and e["materiality"] == "POTENTIALLY_MATERIAL")
+                citation = e["evidence"]["citation"]
+                matches = bool(quote and citation and citation in quote)
+                rank = 2 if matches else 1
+                if rank <= cited_ranks.get(e["id"], 0):
+                    continue
+                cited_ranks[e["id"]] = rank
+                direct = matches and e["materiality"] == "POTENTIALLY_MATERIAL"
                 found[e["id"]] = {"edgeId": e["id"], "evidenceId": evidence.get("id"),
                                   "materiality": "REVIEW_MATERIAL_CANDIDATE" if direct else "UNKNOWN",
                                   "basis": "CITED_PASSAGE"}

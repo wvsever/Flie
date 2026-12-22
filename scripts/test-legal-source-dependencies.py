@@ -37,6 +37,44 @@ class Discovery(unittest.TestCase):
         p["evidence"][0]["sourceSha256"] = "b"*64
         self.assertEqual(d.project([e], [p])[0]["candidates"], [])
 
+    def test_projection_preserves_matching_evidence_independently_of_order(self):
+        edge = d.resolve(d.scan_passage(ROW, "Overeenkomstig artikel 4.")[0],
+                         {}, {"a": {"file": "a"}})
+        self.assertEqual(edge["materiality"], "POTENTIALLY_MATERIAL")
+        bound = {"sourceId": "a", "sourceSha256": "a"*64, "passageId": ROW["id"]}
+        matching = dict(bound, id="e2", quote="Overeenkomstig artikel 4.")
+        unrelated = dict(bound, id="e3", quote="Another provision.")
+        tied = dict(matching, id="e4")
+        stale = dict(matching, id="e1", sourceSha256="b"*64)
+        for materiality, expected in [("POTENTIALLY_MATERIAL", "REVIEW_MATERIAL_CANDIDATE"),
+                                      ("UNKNOWN", "UNKNOWN")]:
+            edge["materiality"] = materiality
+            evidence = [matching, unrelated, tied, stale]
+            for ordered in (evidence, list(reversed(evidence))):
+                with self.subTest(materiality=materiality, order=[e["id"] for e in ordered]):
+                    p = {"id": "lk-test", "evidence": ordered}
+                    self.assertEqual(d.project([edge], [p])[0]["candidates"], [
+                        {"edgeId": edge["id"], "evidenceId": "e2",
+                         "materiality": expected, "basis": "CITED_PASSAGE"}])
+
+    def test_projection_cited_passage_precedes_inbound_hint(self):
+        edge = d.resolve(d.scan_passage(ROW, "Artikel 4 van de wet van 5 december 1968 wordt vervangen.")[0],
+                         {"act:1968-12-05": {"b"}}, {"a": {"file": "a"}, "b": {"file": "b"}})
+        self.assertEqual(edge["relationship"], "REPLACES")
+        bound = {"sourceId": "a", "sourceSha256": "a"*64, "passageId": ROW["id"]}
+        cited = dict(bound, id="e3", quote="Other text.")
+        inbound = dict(bound, id="e1", sourceId="b")
+        p = {"id": "lk-test", "evidence": [inbound, cited]}
+        self.assertEqual(d.project([edge], [p])[0]["candidates"], [
+            {"edgeId": edge["id"], "evidenceId": "e3",
+             "materiality": "UNKNOWN", "basis": "CITED_PASSAGE"}])
+        p["evidence"].reverse()
+        self.assertEqual(d.project([edge], [p])[0]["candidates"][0]["evidenceId"], "e3")
+        p["evidence"] = [inbound]
+        self.assertEqual(d.project([edge], [p])[0]["candidates"], [
+            {"edgeId": edge["id"], "evidenceId": "e1",
+             "materiality": "UNKNOWN", "basis": "INBOUND_INSTRUMENT_REFERENCE"}])
+
     def test_dates_and_transition(self):
         self.assertEqual(d.scan_passage(ROW, "Deze wet treedt in werking op 1 januari 2027.")[0]["relationship"],
                          "COMMENCEMENT")
