@@ -1,0 +1,78 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-22T10:28:29Z",
+  "executorCommit": "18c7bd4ebb63063b5308df53d258c041892800ff",
+  "requestCommit": "d0237934a646a506daa94802f0adc3fd6f299022",
+  "resourceUsage": {
+   "processCpuNanoseconds": 20713699,
+   "processPeakRssBytes": 684085248,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 20713309,
+   "waitedChildCpuNanoseconds": 147510000,
+   "waitedChildPeakRssBytes": 684085248
+  },
+  "runAttempt": "1",
+  "runId": "51033840168",
+  "startedAt": "2026-12-22T10:28:28Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "claims.status",
+ "requestId": "fr-b9c461a2-731d-4c75-9e31-2d802b8a0021",
+ "requestSha256": "400913cab8b98571dd9839abaf63a85e06afcae27bb400b861db69ea6c8f05d3",
+ "result": {
+  "ownClaims": [],
+  "status": {
+   "expired": [],
+   "live": [],
+   "stale": []
+  },
+  "summary": {
+   "attemptProjection": {
+    "distinctSessionPackageRoleDigestBindings": 597,
+    "earlierAttemptStates": {
+     "AWAITING_REVIEW": 0,
+     "BLOCKED": 0,
+     "CLAIMED": 0,
+     "COMPLETE": 0,
+     "IMPROVING": 0,
+     "QUEUED": 116,
+     "READY": 0,
+     "REVIEWING": 0,
+     "STALE": 0
+    },
+    "latestAttemptStates": {
+     "AWAITING_REVIEW": 0,
+     "BLOCKED": 1,
+     "CLAIMED": 0,
+     "COMPLETE": 253,
+     "IMPROVING": 0,
+     "QUEUED": 343,
+     "READY": 0,
+     "REVIEWING": 0,
+     "STALE": 0
+    },
+    "notice": "Latest attempt states are diagnostic, not eligible work, live leases, unique accepted propositions or legal acceptance. Use claims.status and current-digest planning for operational eligibility.",
+    "totalAttempts": 713
+   },
+   "membersBlocked": 66,
+   "membersCompleted": 2513,
+   "revision": 1084,
+   "states": {
+    "AWAITING_REVIEW": 0,
+    "BLOCKED": 1,
+    "CLAIMED": 0,
+    "COMPLETE": 253,
+    "IMPROVING": 0,
+    "QUEUED": 459,
+    "READY": 0,
+    "REVIEWING": 0,
+    "STALE": 0
+   }
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "chatgpt-20261222-historical-reconcile-a",
+ "status": "OK"
+}
