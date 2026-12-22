@@ -1148,6 +1148,62 @@ class RejectedRemediationRoutingTests(unittest.TestCase):
         self.assertFalse(eligible["recheckPackages"])
         self.assertEqual(old["items"][0]["unreadSources"], [source])
 
+    def test_stale_rejected_assessment_keeps_source_recheck_but_never_edit(self):
+        # Reproduce the stale-but-digest-matching LR7-D handoff boundary:
+        # newly indexed source evidence is a review target, not a correction.
+        import copy
+        from legalfactory import improvement, quality, queue
+        args = self.make()
+        snap, package, selected, projection, inv, read, ledger, now = args
+        q = projection["records"][0]
+        assessment = q["assessments"][0]
+        files = read.__self__
+        old = files.pop(quality.ASSESSMENTS + "/" + assessment["id"] + ".json")
+        result = files[assessment["resultReference"]]
+        source = "act-2025"
+        result["items"][0]["unreadSources"] = [source]
+        old["resultSha256"] = queue.sha(result)
+        assessment["id"] = quality.assessment_id(old)
+        files[quality.ASSESSMENTS + "/" + assessment["id"] + ".json"] = old
+        assessment["staleReasons"] = ["TEMPORAL_VERIFICATION_UNKNOWN"]
+        projection["asOf"] = "2026-12-21"
+        q["productRelevance"]["construction"] = "UNKNOWN"
+        snap["sources"] = {source: {"sha256": "b" * 64}}
+        snap["records"][selected[0]]["reasons"] = ["restricted rejected record"]
+        snap["results"].append(("review/incomplete.json", {
+            "phase": "INITIAL_REVIEW", "blocked": [],
+            "items": [{"propositionId": selected[0], "inputSha256": "a" * 64,
+                       "disposition": "INCOMPLETE", "findings": []}],
+        }))
+        indexed = {source: "c" * 64}
+        before = copy.deepcopy((snap, projection, files, ledger))
+        ordinary = improvement.plan(snap, package, selected)
+        plan = improvement.remediation_plan(*args, indexed_sources=indexed)
+        self.assertEqual(ordinary["counts"]["EXCLUDED"], 1)
+        self.assertEqual(ordinary["packages"], [])
+        self.assertEqual(plan["counts"], {"IMPROVE": 0, "RECHECK": 1})
+        self.assertEqual(plan["packages"], [])
+        row = plan["items"][0]
+        self.assertIn("NO_CURRENT_ASSESSMENT", row["reasons"])
+        self.assertIn("UNRESOLVED_REVIEW_DISPOSITION", row["reasons"])
+        self.assertEqual(row["findings"], [])
+        self.assertFalse(row["retrievalPromotionAuthorized"])
+        self.assertEqual(len(plan["recheckPackages"]), 1)
+        recheck = plan["recheckPackages"][0]
+        self.assertEqual(recheck["members"], package["members"])
+        self.assertEqual(recheck["assessmentAsOf"], projection["asOf"])
+        self.assertEqual(row["recheckTargets"][0]["resultSha256"], old["resultSha256"])
+        self.assertEqual(row["recheckTargets"][0]["sources"], [{
+            "sourceId": source, "sourceSha256": "b" * 64, "indexSha256": "c" * 64}])
+        self.assertEqual((snap, projection, files, ledger), before)
+        # A conflicting live lease prevents even the otherwise eligible recheck.
+        ledger["claims"] = [{"state": "CLAIMED", "expiresAt": "2026-12-22T00:00:00Z",
+                             "members": package["members"]}]
+        blocked = improvement.remediation_plan(*args, indexed_sources=indexed)
+        self.assertIn("LIVE_OR_BLOCKED_CLAIM", blocked["items"][0]["reasons"])
+        self.assertEqual(blocked["packages"], [])
+        self.assertEqual(blocked["recheckPackages"], [])
+
     def test_discovery_empty_cohort_and_partial_arguments(self):
         from legalfactory import improvement
         args = list(self.make())
