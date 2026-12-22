@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-3b7cdb76-aac9-44f8-b9c3-217b962a4db1",
+  "sessionId": "gpt-state-integrity-20261221",
+  "operation": "defects.report",
+  "parameters": {
+    "component": "executor",
+    "defectKey": "ledger-exact-parent-cas-missing",
+    "title": "Ledger transaction lacks exact-parent compare-and-set",
+    "expected": "A ledger transaction commits only if the remote ref still equals its observed parent (or is absent for initialization). A history rewind or deletion must not be silently treated as an ordinary concurrent append.",
+    "actual": "Static inspection of scripts/legalfactory/claims.py GitBackend.transaction shows a normal fast-forward push without an explicit expected-parent lease. A candidate descended from the observed parent can also fast-forward a ref that has moved to an ancestor or recreate a deleted ref. Hosted reproduction pending.",
+    "reproduction": "In an isolated temporary bare Git repository, initialize a ledger, advance it, then arrange a transaction callback that moves the test remote ref back to its earlier ancestor before returning a changed ledger. The candidate commit remains a descendant of the rewound ref. Repeat with deletion and with an absent-ref initialization race. Assert refusal and unchanged remote ref. Source pinned at 9035991737462f6af89611a4f77e9ba2ef1acb35. The diagnostic receipt is context only, not a failing test.",
+    "impact": "Unexpected ref changes can be masked and recovery can acknowledge a write against a different observed state. Applies to legal and issue ledgers; no live corruption established.",
+    "evidenceRequestIds": [
+      "fr-9fd37b30-92e4-4d60-a364-0fc95e29dca1"
+    ]
+  },
+  "baseCommit": "9035991737462f6af89611a4f77e9ba2ef1acb35",
+  "createdAt": "2026-12-22T04:53:00Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
