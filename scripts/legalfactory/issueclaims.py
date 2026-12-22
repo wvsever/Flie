@@ -171,6 +171,13 @@ class IssueLedger:
             if pr.get("merged_at") and row.get("resolution", "COMPLETE") != "PARTIAL":
                 raise claims.ConflictError("complete fix PR is merged; investigate issue closure separately")
 
+    def check_claimable(self, issue, row, now):
+        self.open_issue(issue)
+        if row and live(row, now):
+            raise claims.ConflictError("issue already has a live exclusive claim")
+        if row:
+            self.prior_pr(row)
+
     def verify_partial_commits(self, pull_request):
         # A GitHub closing keyword in a commit message can close the issue
         # even when the PR description says Refs. Fail closed if the bounded
@@ -194,8 +201,10 @@ class IssueLedger:
         raise claims.ConflictError("partial PR commit inventory unavailable")
 
     def transition(self, operation, issue, session, rid, digest, *, fence=None, ttl=3600,
-                   pull_request=None, head_sha=None, resolution="COMPLETE"):
+                   pull_request=None, head_sha=None, resolution="COMPLETE", previous_head_sha=None,
+                   exclude_issues=()):
         answer = None
+        requested_issue = issue
 
         def apply(data):
             nonlocal answer
@@ -205,6 +214,7 @@ class IssueLedger:
                 if previous["digest"] != digest:
                     raise claims.ConflictError("issue request ID reused with different content")
                 answer = copy.deepcopy(previous["result"])
+                issue = answer["claim"]["issue"]
                 current = data.get("issues", {}).get(str(issue))
                 answer["leaseUsable"] = bool(current and answer["claim"]["fence"] == current["fence"]
                                               and current["session"] == session and live(current, self.now()))
@@ -213,15 +223,19 @@ class IssueLedger:
                 return False, None
 
             rows = data.setdefault("issues", {})
+            now = self.now()
+            issue = requested_issue
+            if operation == "claim" and issue is None:
+                from . import issueallocation
+                issue = issueallocation.select(self, data, now, session, exclude_issues)
             key = str(issue)
             row = rows.get(key)
-            now = self.now()
             if operation == "claim":
-                self.open_issue(issue)
-                if row and live(row, now):
-                    raise claims.ConflictError("issue already has a live exclusive claim")
-                if row:
-                    self.prior_pr(row)
+                # Automatic selection already ran the same checks inside
+                # this transaction; a rejected CAS reruns the whole selection.
+                if requested_issue is not None:
+                    self.check_claimable(issue, row, now)
+                now = self.now()
                 generation = 1 if row is None else row["fence"] + 1
                 row = {"issue": issue, "session": session, "fence": generation,
                        "state": "CLAIMED", "branch": f"legal-factory/fix/issue-{issue}-{generation}",
@@ -229,8 +243,22 @@ class IssueLedger:
                        "expiresAt": claims._stamp(now + datetime.timedelta(seconds=ttl))}
                 rows[key] = row
             else:
-                if not row or row["session"] != session or row["fence"] != fence or not live(row, now):
-                    raise claims.ConflictError("no live issue claim at this session/fence")
+                if not row or row["session"] != session or row["fence"] != fence:
+                    raise claims.ConflictError("no issue claim at this session/fence")
+                # A submitted open PR reserves the issue independently of the
+                # lease TTL. Only its original fenced owner may explicitly
+                # replace the registered head; it is not a new general lease.
+                correction = operation == "submit" and row["state"] == "SUBMITTED"
+                if correction:
+                    if (previous_head_sha is None or previous_head_sha != row.get("headSha")
+                            or head_sha == previous_head_sha
+                            or pull_request != row.get("pullRequest")
+                            or resolution != row.get("resolution", "COMPLETE")):
+                        raise claims.ConflictError("correction requires the same PR, resolution and previous registered head")
+                    if not any(entry.get("result", {}).get("claim") == row for entry in receipts.values()):
+                        raise claims.ConflictError("current submission receipt missing")
+                elif not live(row, now) or previous_head_sha is not None:
+                    raise claims.ConflictError("no live issue claim at this session/fence or unexpected previous head")
                 if operation == "renew":
                     self.open_issue(issue)
                     row["expiresAt"] = claims._stamp(now + datetime.timedelta(seconds=ttl))
@@ -247,12 +275,22 @@ class IssueLedger:
                             or pr.get("head", {}).get("sha") != head_sha):
                         raise claims.ConflictError("PR must be open on the claimed branch and expected head/base")
                     validate_resolution(pr, issue, resolution, self.repo)
+                    if correction:
+                        # Bind the replacement to a forward-only Git history
+                        # anchored at the exact previously accepted head.
+                        comparison = self.get(f"compare/{previous_head_sha}...{head_sha}", {"per_page": 1})
+                        if (comparison.get("status") != "ahead" or comparison.get("behind_by") != 0
+                                or (comparison.get("merge_base_commit") or {}).get("sha") != previous_head_sha):
+                            raise claims.ConflictError("corrected PR head must descend from the registered head")
                     if resolution == "PARTIAL":
                         self.verify_partial_commits(pull_request)
-                        # Confirm the head and body did not change during the inventory read.
+                    if correction or resolution == "PARTIAL":
+                        # Confirm the head and body did not change during the inventory/ancestry read.
                         latest = self.get(f"pulls/{pull_request}")
                         if latest != pr:
-                            raise claims.ConflictError("partial PR changed during submission; retry with current head")
+                            raise claims.ConflictError("PR changed during submission; retry with current head")
+                    if correction:
+                        row["previousHeadSha"] = previous_head_sha
                     row.update(state="SUBMITTED", pullRequest=pull_request, headSha=head_sha,
                                resolution=resolution, closureDirective=directives(issue)[resolution],
                                submittedAt=claims._stamp(now))
