@@ -911,6 +911,47 @@ class LegalContextTests(unittest.TestCase):
             self.assertEqual(unit["passages"], candidates[unit["article"]]["passages"])
         self.assertTrue(all(u["passages"] for u in omitted))
 
+    def test_body_only_context_discovers_self_qualified_plural_annex_enumerations(self):
+        sid = "flemish-vlarem-ii-1995"
+        source = {"id": sid, "title": "Synthetic VLAREM consolidation", "authority": "LEGISLATION"}
+        rows, units = unit_rows(sid, [
+            ("Art. 4.5.2.1", "Zie de bijlagen 4.5.4 en 4.5.5 bij dit besluit aangegeven waarden. "
+             "Zie bijlagen 4.5.5, 6, en 99 van dit besluit. "
+             "Voir les annexes 10 et 11 du présent arrêté. "
+             "Zie bijlagen 7 en 8 van de wet van 1 januari 1980. "
+             "Zie bijlagen 12 en 13 zonder nadere aanduiding."),
+            ("Bijlage 4.5.4 · vanaf 2014-10-04 tot unspecified", "Synthetic first annex"),
+            ("Bijlage 4.5.4 · vanaf 2026-01-01 tot unspecified", "Synthetic later annex"),
+            ("Bijlage 4.5.5 · vanaf 2014-10-04 tot unspecified", "Synthetic second annex"),
+            ("Bijlage 6 · vanaf unknown tot unspecified", "Synthetic comma-list annex"),
+            ("Bijlage 10 · vanaf unknown tot unspecified", "Synthetic French-list annex"),
+            ("Bijlage 11 · vanaf unknown tot unspecified", "Synthetic second French-list annex"),
+            ("Bijlage 7 · vanaf unknown tot unspecified", "Foreign same-number annex"),
+            ("Bijlage 8 · vanaf unknown tot unspecified", "Foreign same-number annex"),
+            ("Bijlage 12 · vanaf unknown tot unspecified", "Ambiguous same-number annex"),
+            ("Bijlage 13 · vanaf unknown tot unspecified", "Ambiguous same-number annex"),
+        ])
+        args = ({sid: units[0].passages}, {sid: source}, lambda _: (rows, units), {})
+        bundle = context.gather(*args, limits={"neighbours": 0})
+        self.assertEqual([u["article"] for u in bundle["target"]], ["Art. 4.5.2.1"])
+        candidates = {u["article"]: u for u in bundle["outbound"]}
+        self.assertEqual(set(candidates), {u.article for u in units[1:7]})
+        for unit in units[1:7]:
+            self.assertEqual(candidates[unit.article]["passages"], unit.passages)
+            self.assertEqual(candidates[unit.article]["text"], unit.text)
+            self.assertIn("verify instrument and version", candidates[unit.article]["why"])
+        self.assertIn(f"{sid}: cited annex 99 not resolved in the extracted text", bundle["missing"])
+        self.assertFalse(any(f"cited annex {n} " in entry for n in (7, 8, 12, 13)
+                             for entry in bundle["missing"]))
+        self.assertFalse(bundle["versions"])
+        limited = context.gather(*args, limits={"neighbours": 0, "outbound": 1})
+        omitted = [u for u in limited["omitted"] if u["section"] == "outbound"]
+        self.assertEqual(len(omitted), len(candidates) - 1)
+        self.assertEqual({u["article"] for u in omitted} |
+                         {u["article"] for u in limited["outbound"]}, set(candidates))
+        for unit in omitted:
+            self.assertEqual(unit["passages"], candidates[unit["article"]]["passages"])
+
     def test_body_only_context_renders_cited_annex_and_budget_locators(self):
         sid = "flemish-vlarem-ii-1995"
         source = {"id": sid, "title": "Synthetic VLAREM consolidation", "authority": "LEGISLATION"}
