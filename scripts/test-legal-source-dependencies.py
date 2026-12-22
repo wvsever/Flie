@@ -214,6 +214,33 @@ class Discovery(unittest.TestCase):
             self.assertFalse(hit)
             self.assertNotEqual(first, third)
 
+    def test_declared_html_dependency_evidence_is_lossless_and_identity_bound(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            archive = root / "legal-sources"
+            archive.mkdir()
+            path = archive / "a.html"
+            raw = b'<meta charset="iso-8859-1"><p>Art. 7.</p><p>Overeenkomstig artikel 4, comit\xe9.</p>'
+            path.write_bytes(raw)
+            source = {"id": "a", "file": "a.html", "authority": "LEGISLATION",
+                      "status": "VERIFIED", "sha256": d.digest(raw)}
+            cache = root / "cache"
+            edges, state, hit = d.scan_source(root, source, cache)
+            self.assertEqual(state, "EXTRACTED")
+            self.assertFalse(hit)
+            edge = next(e for e in edges if e["targetProvision"] == "artikel 4")
+            self.assertIn("comité", edge["evidence"]["quote"])
+            self.assertNotIn("\ufffd", edge["evidence"]["quote"])
+            old = d.idx.passages(source, d.idx.html_blocks(raw.decode("utf-8", errors="replace")))
+            self.assertIn(edge["from"]["passageId"], [row["id"] for row in old])
+            self.assertEqual(path.read_bytes(), raw)
+            self.assertEqual(d.scan_source(root, source, cache), (edges, state, True))
+            bad = b'<meta charset="unknown"><p>Overeenkomstig artikel 4.</p>'
+            path.write_bytes(bad)
+            source["sha256"] = d.digest(bad)
+            with self.assertRaisesRegex(ValueError, "unsupported HTML charset"):
+                d.scan_source(root, source, cache)
+
     def test_provision_and_jurisdiction(self):
         sources = {
             "a": {"title": "Flemish government decree of 1 January 2020", "file": "a"},
