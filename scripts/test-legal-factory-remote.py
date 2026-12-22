@@ -5880,6 +5880,47 @@ class ReadOperationsTest(Fixture):
 
 
 class BatchedPersistenceTest(Fixture):
+    def test_all_response_write_modes_refuse_destructive_parent_change(self):
+        for mode in ("cold", "guarded", "publication"):
+            for change in ("rewind", "delete"):
+                with self.subTest(mode=mode, change=change):
+                    branch = f"synthetic-response-{mode}-{change}"
+                    ref = f"refs/heads/{branch}"
+                    seed = Store(self.seed, "origin", branch, sleep=lambda _: None)
+                    earlier = seed.write({"responses/first.json": b"first"}, "first")
+                    observed = seed.write({"responses/second.json": b"second"}, "second")
+                    store = Store(self.seed, "origin", branch, sleep=lambda _: None)
+                    publication = f"synthetic-publication-{mode}-{change}"
+                    publication_ref = f"refs/heads/{publication}"
+                    published_head = git(self.seed, "rev-parse", "HEAD")
+                    real_git = store.git
+                    changed = False
+
+                    def disrupt(*args, **kwargs):
+                        nonlocal changed
+                        if args[0] == "push" and not changed:
+                            changed = True
+                            if change == "rewind":
+                                git(self.origin, "update-ref", ref, earlier, observed)
+                            else:
+                                git(self.origin, "update-ref", "-d", ref, observed)
+                        return real_git(*args, **kwargs)
+
+                    options = {}
+                    if mode == "guarded":
+                        options["before_push"] = lambda: None
+                    if mode == "publication":
+                        options["publication"] = (publication, published_head)
+                    with mock.patch.object(store, "git", side_effect=disrupt):
+                        with self.assertRaises(claims.LedgerError):
+                            store.write({"responses/third.json": b"third"}, "disrupted", **options)
+                    self.assertTrue(changed)
+                    if change == "rewind":
+                        self.assertEqual(git(self.origin, "rev-parse", ref), earlier)
+                    else:
+                        self.assertEqual(git(self.seed, "ls-remote", "--heads", "origin", ref), "")
+                    self.assertEqual(git(self.seed, "ls-remote", "--heads", "origin", publication_ref), "")
+
     def test_single_receipt_subtree_matches_full_index_tree(self):
         store = self.runner().store
         initial = {"responses/old.json": b"old", "responses/nested/keep.bin": b"\x00\xff",
