@@ -1557,7 +1557,7 @@ class LocalGitTests(unittest.TestCase):
 
     def test_authenticated_pinned_blob_materialization_without_promisor_fetch(self):
         sha = self.git("rev-parse", self.base + ":original.md")
-        content = b"original\\n"
+        content = b"original\n"
         reader = Mock(return_value={"sha": sha, "encoding": "base64", "size": len(content),
                                     "content": base64.b64encode(content).decode()})
         store = batch._git.GitStore(self.repo.as_uri(), pinned_blob_reader=reader)
@@ -1573,7 +1573,7 @@ class LocalGitTests(unittest.TestCase):
 
     def test_pinned_blob_materialization_rejects_bad_identity_and_budget(self):
         sha = self.git("rev-parse", self.base + ":original.md")
-        content = b"original\\n"
+        content = b"original\n"
         valid = {"sha": sha, "encoding": "base64", "size": len(content),
                  "content": base64.b64encode(content).decode()}
         reader = Mock()
@@ -1581,7 +1581,7 @@ class LocalGitTests(unittest.TestCase):
         self.addCleanup(store.close)
         for changes in ({"sha": "0" * 40}, {"encoding": "utf-8"}, {"size": True},
                         {"size": len(content) + 1}, {"content": "!!!"},
-                        {"content": base64.b64encode(b"modified\\n").decode()}):
+                        {"content": base64.b64encode(b"modified\n").decode()}):
             with self.subTest(changes=changes):
                 reader.return_value = dict(valid, **changes)
                 with self.assertRaises(batch._git.PinnedBlobUnavailable) as failure:

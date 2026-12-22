@@ -317,7 +317,7 @@ class GitStore:
                       and isinstance(blob.get("content"), str), "invalid pinned blob response")
                 content = base64.b64decode("".join(blob["content"].split()), validate=True)
                 check(len(content) == blob["size"]
-                      and hashlib.sha1(f"blob {len(content)}\\0".encode() + content).hexdigest() == sha,
+                      and hashlib.sha1(f"blob {len(content)}\0".encode() + content).hexdigest() == sha,
                       "pinned blob identity mismatch")
             except (ValueError, TypeError, KeyError) as error:
                 raise PinnedBlobUnavailable("API_IDENTITY") from error
