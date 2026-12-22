@@ -117,6 +117,31 @@ def validate_resolution(pr, issue, resolution, repo):
         raise ValueError("unknown issue resolution")
 
 
+def submission_binding(pr):
+    """Project the PR fields relevant to a fenced registration.
+
+    GitHub independently refreshes mergeability, counters and timestamps.
+    These are not head, resolution or admission authority. Retain the exact
+    repository/branch/commit identities, state, directives and queue labels.
+    """
+    def ref_binding(name):
+        ref = pr.get(name) or {}
+        repository = ref.get("repo") or {}
+        return (ref.get("ref"), ref.get("sha"), repository.get("full_name"), repository.get("id"))
+
+    labels = pr.get("labels")
+    if labels is not None:
+        if not isinstance(labels, list) or any(
+                not isinstance(label, dict) or not isinstance(label.get("name"), str)
+                for label in labels):
+            raise claims.ConflictError("invalid PR label inventory")
+        labels = tuple(sorted(label["name"] for label in labels))
+    user = pr.get("user") or {}
+    return (pr.get("number"), pr.get("state"), pr.get("draft"), pr.get("merged"),
+            pr.get("merged_at"), pr.get("locked"), user.get("login"), user.get("id"),
+            pr.get("title"), pr.get("body"), ref_binding("head"), ref_binding("base"), labels)
+
+
 class IssueLedger:
     def __init__(self, backend, now, get=github_get, repo=None, base="main"):
         self.backend, self.now, self.get = backend, now, get
@@ -287,8 +312,8 @@ class IssueLedger:
                     if correction or resolution == "PARTIAL":
                         # Confirm the head and body did not change during the inventory/ancestry read.
                         latest = self.get(f"pulls/{pull_request}")
-                        if latest != pr:
-                            raise claims.ConflictError("PR changed during submission; retry with current head")
+                        if submission_binding(latest) != submission_binding(pr):
+                            raise claims.ConflictError("PR binding changed during submission; retry with current head")
                     if correction:
                         row["previousHeadSha"] = previous_head_sha
                     row.update(state="SUBMITTED", pullRequest=pull_request, headSha=head_sha,

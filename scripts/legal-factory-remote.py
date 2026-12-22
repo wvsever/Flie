@@ -645,7 +645,14 @@ def lease_only_request(raw):
             return False
         body = json.loads(raw)
         operation = body.get("operation")
-        return (isinstance(operation, str) and operation in LEASE_ONLY_OPERATIONS
+        # Defect intake reads only pinned Git blobs, immutable responses and
+        # GitHub issue metadata. Older request-branch workflow definitions
+        # provide the dedicated token only to the full worker; never let those
+        # definitions answer intake with an immutable missing-token refusal.
+        metadata_intake = (operation == "defects.report"
+                           and os.environ.get("GITHUB_ACTIONS") == "true"
+                           and bool(os.environ.get("FACTORY_ISSUE_TOKEN")))
+        return (isinstance(operation, str) and (operation in LEASE_ONLY_OPERATIONS or metadata_intake)
                 and isinstance(body.get("parameters"), dict) and not request_dependencies(raw))
     except (ValueError, AttributeError, TypeError):
         return False
@@ -1216,6 +1223,48 @@ def response_windows(log, answered, now, hours, statuses):
     return current, previous, duplicates
 
 
+def prefetch_report_sample(store, sample):
+    """Hydrate only sampled receipts and their tree-bound request blobs.
+
+    The report still reads and verifies the exact original bytes, including
+    request size and SHA-256. A batch transport failure falls back to the
+    existing individual reads so historical missing-data diagnostics retain
+    their meaning. Do not retain all decoded response payloads in memory.
+    """
+    try:
+        store.prefetch_paths([remote.response_path(rid) for rid, _ in sample],
+                             purpose="executor-report-responses")
+    except claims.LedgerError:
+        pass
+    identities = set()
+    for request_id, (_, status) in sample:
+        try:
+            response = json.loads(store.read(remote.response_path(request_id)) or b"null")
+            if response["requestId"] != request_id or response["status"] != status:
+                continue
+            commit = response["execution"].get("requestCommit")
+            if not isinstance(commit, str) or not re.fullmatch(r"[a-f0-9]{40}", commit):
+                continue
+            path = f"{remote.REQUEST_DIR}/{request_id}.json"
+            # ls-tree resolves the immutable identity without lazily reading
+            # blob contents or sizes. Missing historical commits/paths remain
+            # unavailable in the original sampling pass below.
+            entries = git("--literal-pathspecs", "ls-tree", "-z", commit,
+                          "--", path, check=False)
+            for entry in entries.split("\0"):
+                metadata, sep, name = entry.partition("\t")
+                fields = metadata.split()
+                if (sep and name == path and len(fields) == 3 and fields[1] == "blob"
+                        and re.fullmatch(r"[a-f0-9]{40}", fields[2])):
+                    identities.add(fields[2])
+        except (ValueError, TypeError, KeyError, AttributeError):
+            continue
+    try:
+        store.prefetch_blobs(identities, purpose="executor-report-requests")
+    except claims.LedgerError:
+        pass
+
+
 def sample_response_window(args, store, responses, combined_context=None):
     """Apply identical bounded sampling to each response publication cohort."""
     durations, delays, queue_delays = [], [], []
@@ -1236,6 +1285,7 @@ def sample_response_window(args, store, responses, combined_context=None):
     unavailable = 0
     mismatches = 0
     sample = sorted(responses.items(), key=lambda row: (-row[1][0], row[0]))[:args.sample_limit]
+    prefetch_report_sample(store, sample)
     for request_id, (published, status) in sample:
         try:
             response = json.loads(store.read(remote.response_path(request_id)) or b"null")
