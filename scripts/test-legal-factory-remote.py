@@ -605,6 +605,9 @@ class PreparedPoolTest(Fixture):
         replay = self.send(self.runner(), request)
         self.assertEqual(replay["status"], "OK", replay["errors"])
         self.assertTrue(replay["result"]["replayed"])
+        self.assertTrue(response["result"]["poolRefillSuggested"])
+        self.assertIs(replay["result"].get("poolRefillSuggested"), True,
+                      "Recovered low-water allocation must wake prepared pool refill")
         self.assertEqual(replay["result"]["fence"], response["result"]["fence"])
         self.assertEqual(replay["result"]["preparedReview"], response["result"]["preparedReview"])
         self.assertEqual(len(self.runner().ledger_factory().load()["claims"]), 1)
