@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-21d40e5d-6733-4f82-adc3-8eb2ba43b25a",
+  "sessionId": "gpt-20261222-1173-durability",
+  "operation": "defects.report",
+  "parameters": {
+    "component": "executor",
+    "defectKey": "file-ledger-nonregular-path-treated-as-empty",
+    "title": "File ledger treats non-regular storage paths as empty revision zero",
+    "expected": "Only a genuinely absent ledger path should initialize an empty ledger. An existing non-regular ledger path must fail closed with LedgerError; no status or expiry success and no replacement of the existing object.",
+    "actual": "Static inspection of current FileBackend.read shows that not path.is_file() returns empty_ledger(). Existing directory and FIFO paths therefore appear as revision zero; unbound expiry returns success without reading any ledger. A changed transaction can replace a FIFO with a JSON file. Hosted isolated reproduction pending.",
+    "reproduction": "In a synthetic temporary directory on GitHub Actions, create a directory at claims.json and separately a FIFO at another ledger path. Invoke FileBackend.read and Ledger.expire_stale for each; require LedgerError rather than empty revision zero. For the FIFO, invoke a claim mutation and assert refusal, unchanged inode/type and no replacement. Verify genuinely missing and regular file paths retain existing behavior. Do not use any live ledger.",
+    "impact": "A misconfigured local file-backed ledger can incorrectly report no claims or overwrite an unexpected filesystem object instead of failing closed. Distinct from directory durability issues #1173/#1184; remote Git ledger unaffected.",
+    "evidenceRequestIds": [
+      "fr-e2e4c40e-3c94-4670-aa50-a28f75a56d65"
+    ]
+  },
+  "baseCommit": "370e6c43487a2834b3c895694aa114e2798fb0a6",
+  "createdAt": "2026-12-22T20:08:00Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
