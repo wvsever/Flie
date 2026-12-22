@@ -86,6 +86,71 @@ class Discovery(unittest.TestCase):
         external = next(e for e in edges if e["targetProvision"] == "artikel 4")
         self.assertIsNone(external["targetKey"])
 
+    def test_instrument_first_named_reference_is_not_self(self):
+        citation = ("Gelet op het EXAMPLE-decreet van 14 maart 2008, artikel 5, § 1, "
+                    "tweede lid, en § 2, gewijzigd bij het decreet van 17 januari 2014.")
+        edges = [e for e in d.scan_passage(ROW, citation) if e["targetProvision"]]
+        self.assertEqual(len(edges), 1)
+        self.assertEqual(edges[0]["targetProvision"], "artikel 5, § 1")
+        self.assertIsNone(edges[0]["targetKey"])
+        target = d.resolve(edges[0], {"decree:2008-03-14": {"b"}},
+                           {"a": {"file": "a"}, "b": {"file": "b"}})["target"]
+        self.assertEqual(target["resolution"], "UNRESOLVED_SOURCE_IDENTITY")
+        self.assertIsNone(target["sourceId"])
+        self.assertEqual(target["candidatePassageIds"], [])
+
+    def test_instrument_first_literal_and_coordinated_locators(self):
+        citation = ("Gelet op de wet van 5 december 1968, artikel 4, eerste lid, "
+                    "en artikel 5, § 2.")
+        edges = d.scan_passage(ROW, citation)
+        self.assertEqual({e["targetProvision"]: e["targetKey"] for e in edges},
+                         {"artikel 4": "act:1968-12-05", "artikel 5, § 2": "act:1968-12-05"})
+        for edge in edges:
+            target = d.resolve(edge, {"act:1968-12-05": {"b"}},
+                               {"a": {"file": "a"}, "b": {"file": "b"}})["target"]
+            self.assertEqual(target["sourceId"], "b")
+
+    def test_numbered_lid_before_external_instrument(self):
+        edges = d.scan_passage(ROW, "Zie artikel 1, lid 1, van de verordening (EU) 2024/1309.")
+        edge = next(e for e in edges if e["targetProvision"])
+        self.assertEqual(edge["targetKey"], "eu-regulation:2024/1309")
+        target = d.resolve(edge, {"eu-regulation:2024/1309": {"b"}},
+                           {"a": {"file": "a"}, "b": {"file": "b"}})["target"]
+        self.assertEqual(target["sourceId"], "b")
+
+    def test_instrument_first_does_not_override_explicit_scope(self):
+        cases = [
+            ("De wet van 5 december 1968, artikel 4 van dit besluit.", "self"),
+            ("De wet van 5 december 1968, artikel 4 van de wet van 1 januari 2020.",
+             "act:2020-01-01"),
+            ("De wet van 5 december 1968 wordt uitgevoerd volgens artikel 4.", "self"),
+        ]
+        for citation, expected in cases:
+            with self.subTest(citation=citation):
+                edges = [e for e in d.scan_passage(ROW, citation) if e["targetProvision"]]
+                self.assertEqual({e["targetKey"] for e in edges}, {expected})
+
+    def test_mixed_qualified_external_and_explicit_internal_reference(self):
+        # The original fee-decree reproduction mixes the external qualified
+        # article with a genuinely internal article list in the same clause.
+        citation = ("De bedragen, vermeld in artikel 5, §1, eerste lid, van het "
+                    "EXAMPLE-decreet van 14 maart 2008 en artikel 1, 2 en 3 "
+                    "van dit besluit, worden geïndexeerd.")
+        edges = [e for e in d.scan_passage(ROW, citation) if e["targetProvision"]]
+        self.assertEqual(len(edges), 2)
+        by_locator = {e["targetProvision"]: e for e in edges}
+        external = by_locator["artikel 5, §1"]
+        internal = by_locator["artikel 1"]
+        self.assertIsNone(external["targetKey"])
+        self.assertEqual(internal["targetKey"], "self")
+        sources = {"a": {"file": "a"}, "b": {"file": "b"}}
+        aliases = {"decree:2008-03-14": {"b"}}
+        external_target = d.resolve(external, aliases, sources)["target"]
+        self.assertEqual(external_target["resolution"], "UNRESOLVED_SOURCE_IDENTITY")
+        self.assertIsNone(external_target["sourceId"])
+        self.assertEqual(external_target["candidatePassageIds"], [])
+        self.assertEqual(d.resolve(internal, aliases, sources)["target"]["sourceId"], "a")
+
     def test_digest_cache_and_change(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = pathlib.Path(tmp)

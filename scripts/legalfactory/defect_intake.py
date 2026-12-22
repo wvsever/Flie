@@ -1,5 +1,7 @@
 """Bounded GitHub defect intake. Reports are operational observations, not legal findings."""
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
+import html
 import json
 import re
 import urllib.error
@@ -8,14 +10,22 @@ import urllib.request
 
 MAX_PAGES = 20
 PAGE_SIZE = 100
+MAX_ALIAS_THREADS = 100
+MAX_ALIAS_COMMENTS = 5000
+ALIAS_READ_WORKERS = 6
 REPOSITORY = "wvsever/Flie"
 MARKER = re.compile(r"<!-- flie-factory-defect:v1:([a-f0-9]{64}) -->")
+ALIAS = re.compile(r"<!-- flie-factory-defect-alias:v1:([a-f0-9]{64}) -->")
 OBSERVATION = "flie-factory-observation:v1:"
 STOP = {"legal", "factory", "bug", "issue", "the", "a", "an", "in", "on", "of", "to", "and", "for"}
 
 
 class IntakeError(Exception):
     """Fixed diagnostic only; never expose tokens or upstream response bodies."""
+
+    def __init__(self, code, *, http_status=None):
+        super().__init__(code)
+        self.http_status = http_status if type(http_status) is int and 100 <= http_status <= 599 else None
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -43,6 +53,11 @@ class GitHub:
                 if len(raw) > 12 * 1024 * 1024:
                     raise IntakeError("ISSUE_RESPONSE_TOO_LARGE")
                 return json.loads(raw)
+        except urllib.error.HTTPError as error:
+            # Keep the fixed diagnostic contract; HTTP status is safe metadata.
+            # A POST error is still reconciled, never blindly retried.
+            raise IntakeError("ISSUE_WRITE_OUTCOME_UNKNOWN" if payload is not None
+                              else "ISSUE_INVENTORY_UNAVAILABLE", http_status=error.code) from None
         except (urllib.error.URLError, TimeoutError, OSError, ValueError):
             # A POST may already have succeeded. Never retry a write here.
             raise IntakeError("ISSUE_WRITE_OUTCOME_UNKNOWN" if payload is not None
@@ -68,15 +83,104 @@ def fingerprint(component, defect_key):
     return digest(component + "\n" + defect_key)
 
 
+# Deliberately small vocabulary of equivalent technical terms. Matching
+# produces triage candidates only, never automatic semantic equivalence.
+NORMALIZE = {
+    "admit": "admission", "admitted": "admission", "admitting": "admission",
+    "decree": "instrument", "decrees": "instrument", "instruments": "instrument",
+    "copies": "version", "copy": "version", "versions": "version",
+    "archived": "archive", "archives": "archive",
+    "distinct": "different", "unrelated": "different", "separate": "different",
+    "groups": "group", "grouped": "group", "grouping": "group",
+    "submissions": "submission", "prs": "pr", "requests": "request",
+    "lane": "worker", "job": "worker", "dedicated": "independent",
+    "passages": "passage", "locators": "locator", "articles": "article",
+    "inherits": "inherit", "inherited": "inherit", "inheriting": "inherit",
+}
+COMMON = STOP | {"as", "is", "are", "does", "not", "cannot", "one", "from",
+                 "with", "by", "be", "its", "this", "that", "incorrectly"}
+
+
 def words(value):
-    return set(re.findall(r"[a-z0-9]+", value.lower())) - STOP
+    return {NORMALIZE.get(w, w) for w in re.findall(r"[a-z0-9]+", html.unescape(value).lower())
+            if w not in COMMON and not w.isdigit()}
 
 
-def related(title, defect_key, candidate):
-    wanted, actual = words(title), words(candidate)
-    key = words(defect_key)
-    return (len(wanted & actual) >= 2 and len(wanted & actual) / len(wanted | actual) >= .6
-            or len(key) >= 2 and key <= actual)
+def similarity(a, b):
+    common = len(a & b)
+    if not a or not b:
+        return 0.0, 0.0, common
+    return common / len(a | b), common / min(len(a), len(b)), common
+
+
+def field(body, name):
+    match = re.search(r"^" + re.escape(name) + r": (.+)$", body, re.MULTILINE)
+    return html.unescape(match[1]) if match else ""
+
+
+def related(p, row):
+    body = row.get("body") or ""
+    wanted = words(p["title"])
+    actual = words(str(row.get("title", "")))
+    key = words(p["defectKey"])
+    jaccard, containment, shared = similarity(wanted, actual)
+    if shared >= 2 and jaccard >= .6 or len(key) >= 2 and key <= actual:
+        return True
+    # Similar titles with different wording or a short title embedded in a
+    # longer one. Require more anchors for cross-component matches.
+    if shared >= 4 and jaccard >= .40 and containment >= .65:
+        return True
+    if not MARKER.search(body) or field(body, "Affected component") != p["component"]:
+        return False
+    if shared >= 3 and jaccard >= .35 and containment >= .60:
+        return True
+    # Distinct symptoms from the same implementation can name different
+    # instances. Only propose a match if BOTH expected and actual overlap.
+    expected = similarity(words(p["expected"]), words(field(body, "Expected")))
+    observed = similarity(words(p["actual"]), words(field(body, "Actual")))
+    return (expected[2] >= 4 and expected[0] >= .30 and expected[1] >= .50
+            and observed[2] >= 5 and observed[0] >= .25 and observed[1] >= .45)
+
+
+def alias_inventory(api, rows):
+    """Read comment markers for renamed/legacy issues when no primary match exists.
+
+    A human/agent explicitly selecting a possible duplicate records an alias
+    in the same append-only comment as evidence. Scan commented issues, not
+    PRs; a missing/oversized inventory blocks a new write. The bounded parallel
+    reads keep this path separate from automatic mutation.
+    """
+    targets = []
+    total = 0
+    for row in rows:
+        number = issue_summary(row)["number"]
+        count = row.get("comments")
+        if count is not None and (type(count) is not int or count < 0):
+            raise IntakeError("ISSUE_INVENTORY_UNAVAILABLE")
+        if count == 0:
+            continue
+        total += count or 0
+        targets.append(number)
+    if len(targets) > MAX_ALIAS_THREADS or total > MAX_ALIAS_COMMENTS:
+        raise IntakeError("ISSUE_ALIAS_INVENTORY_LIMIT")
+
+    def read(number):
+        comments = list(api.pages(f"/issues/{number}/comments", {}))
+        return number, comments
+
+    with ThreadPoolExecutor(max_workers=ALIAS_READ_WORKERS) as pool:
+        result = dict(pool.map(read, targets))
+    if sum(map(len, result.values())) > MAX_ALIAS_COMMENTS:
+        raise IntakeError("ISSUE_ALIAS_INVENTORY_LIMIT")
+    return result
+
+
+def trusted_alias(comment, key):
+    # A public commenter cannot make an arbitrary issue authoritative merely
+    # by copying the marker. GitHub supplies the immutable author identity.
+    user = comment.get("user") or {}
+    return (user.get("id") == 41898282 and user.get("login") == "github-actions[bot]"
+            and key in ALIAS.findall(comment.get("body") or ""))
 
 
 def issue_summary(row):
@@ -131,15 +235,20 @@ def intake(api, p, evidence):
     identities = sorted((row["requestId"], row["status"], row.get("executorCommit") or "") for row in evidence)
     observation = digest(key + "\n" + json.dumps(identities, separators=(",", ":")))
     marker = "<!-- " + OBSERVATION + observation + " -->"
-    exact, possible = [], []
-    for row in api.pages("/issues", {"state": "all", "sort": "created", "direction": "desc"}):
-        if "pull_request" in row:
-            continue
-        body = row.get("body") or ""
-        if key in MARKER.findall(body):
-            exact.append(row)
-        elif related(p["title"], p["defectKey"], str(row.get("title", ""))):
-            possible.append(row)
+    rows = [row for row in api.pages("/issues", {"state": "all", "sort": "created", "direction": "desc"})
+            if "pull_request" not in row]
+    numbers = [issue_summary(row)["number"] for row in rows]
+    if len(set(numbers)) != len(numbers):
+        raise IntakeError("ISSUE_INVENTORY_UNAVAILABLE")
+    exact = [row for row in rows if key in MARKER.findall(row.get("body") or "")]
+    comments_by_number = {}
+    if not exact:
+        comments_by_number = alias_inventory(api, rows)
+        exact = [row for row in rows if any(
+            trusted_alias(comment, key)
+            for comment in comments_by_number.get(row["number"], []))]
+    exact_numbers = {row["number"] for row in exact}
+    possible = [row for row in rows if row["number"] not in exact_numbers and related(p, row)]
     summaries = [issue_summary(row) for row in exact + possible]
     result = {"fingerprint": key, "exactMatches": [issue_summary(row) for row in exact],
               "possibleMatches": [issue_summary(row) for row in possible[:20]],
@@ -163,15 +272,23 @@ def intake(api, p, evidence):
         row = None
     if row is not None:
         issue = issue_summary(row)
-        if marker in (row.get("body") or ""):
+        # Only an explicit selection of a candidate can establish a new
+        # alias. Persist it atomically with the observation in a comment;
+        # never rewrite an issue body or automatically close/reopen an issue.
+        record_alias = not exact and selected is not None
+        comments = comments_by_number.get(issue["number"])
+        if comments is None:
+            comments = list(api.pages(f"/issues/{issue['number']}/comments", {}))
+        observed = marker in (row.get("body") or "") or any(
+            marker in (comment.get("body") or "") for comment in comments)
+        if observed and not record_alias:
             return dict(result, outcome="ALREADY_REPORTED", issue=issue)
-        # Closed issues are not silently reopened. A new observation can still
-        # document a regression for maintainer triage.
-        for comment in api.pages(f"/issues/{issue['number']}/comments", {}):
-            if marker in (comment.get("body") or ""):
-                return dict(result, outcome="ALREADY_REPORTED", issue=issue)
-        api.call(f"/issues/{issue['number']}/comments", {"body": observation_text(p, evidence, observation)})
-        return dict(result, outcome="EVIDENCE_ADDED", issue=issue)
+        content = observation_text(p, evidence, observation) if not observed else (
+            "**Explicit duplicate association recorded; existing observation retained.**")
+        if record_alias:
+            content = "<!-- flie-factory-defect-alias:v1:" + key + " -->\n" + content
+        api.call(f"/issues/{issue['number']}/comments", {"body": content})
+        return dict(result, outcome="EVIDENCE_ADDED", issue=issue, aliasRecorded=record_alias)
     created = api.call("/issues", {"title": "[Legal Factory] " + safe_text(p["title"]),
                                   "body": "<!-- flie-factory-defect:v1:" + key + " -->\n"
                                           + observation_text(p, evidence, observation),

@@ -92,9 +92,19 @@ class WakeRouting(unittest.TestCase):
         stub = """
 gh() {
   case "$*" in
+    *"/contents/claims.json"*)
+      [[ "$TEST_FAIL_LEDGER" != true ]] || return 1
+      printf '%s\\n' "$TEST_LEDGER" ;;
+    *"/issues/"*"/events?"*)
+      [[ "$TEST_FAIL_EVENTS" != true ]] || return 1
+      jq -r "${@: -1}" <<<"$TEST_EVENTS" ;;
     *"pulls?state=open"*)
       [[ "$TEST_FAIL_MEMBERS" != true ]] || return 1
-      printf '%s\\n' "$TEST_MEMBERS" ;;
+      if [[ "$*" == *"legal-factory/fix/issue-"* ]]; then
+        jq -r "${@: -1}" <<<"$TEST_FACTORY_PRS"
+      else
+        printf '%s\\n' "$TEST_MEMBERS"
+      fi ;;
     *"/dispatches"*) echo TEST_DISPATCH ;;
     *"runs?per_page=100"*) printf '%s\\n' "$TEST_RUNS" ;;
     *) return 1 ;;
@@ -104,7 +114,9 @@ gh() {
         env = dict(os.environ, GITHUB_REPOSITORY="test/Flie", EVENT="workflow_run",
                    CI_BRANCH="research/a", CI_HEAD="a" * 40,
                    TEST_MEMBERS="research/a\t" + "a" * 40,
-                   TEST_RUNS='{"workflow_runs":[]}', TEST_FAIL_MEMBERS="false")
+                   TEST_RUNS='{"workflow_runs":[]}', TEST_FAIL_MEMBERS="false",
+                   TEST_LEDGER='{"issues":{},"issueReceipts":{}}', TEST_FACTORY_PRS="[]",
+                   TEST_EVENTS="[]", TEST_FAIL_LEDGER="false", TEST_FAIL_EVENTS="false")
         def dispatched(**changes):
             result = subprocess.run(["bash", "-c", stub + script], env=dict(env, **changes),
                                     capture_output=True, text=True, timeout=10)
@@ -141,6 +153,50 @@ gh() {
         self.assertFalse(dispatched(**import_event, TEST_MEMBERS=import_member,
                                     TEST_RUNS='{"workflow_runs":[{"status":"queued"}]}'))
         self.assertTrue(dispatched(**import_event, TEST_FAIL_MEMBERS="true"))
+        # Native fix submission: CI may complete before or after a durable
+        # receipt, and an automatic ready-label write emits no PR wake event.
+        branch = "legal-factory/fix/issue-42-2"
+        head = "c" * 40
+        row = {"issue": 42, "fence": 2, "state": "SUBMITTED", "resolution": "COMPLETE",
+               "closureDirective": "Closes #42", "branch": branch, "headSha": head,
+               "pullRequest": 99, "session": "agent"}
+        ledger = {"issues": {"42": row}, "issueReceipts": {
+            "request": {"digest": "a" * 64, "result": {"claim": row}}}}
+        fix = {"number": 99, "draft": False, "labels": [],
+               "head": {"ref": branch, "sha": head, "repo": {"full_name": "test/Flie"}},
+               "base": {"ref": "main", "repo": {"full_name": "test/Flie"}}}
+        candidate = {"TEST_MEMBERS": "", "TEST_FACTORY_PRS": json.dumps([fix]),
+                     "TEST_LEDGER": json.dumps(ledger)}
+        factory_event = {"COMPLETED_WORKFLOW": "Legal factory requests", "CI_BRANCH": "legal-factory/requests/session",
+                         "CI_HEAD": "d" * 40, "CI_CONCLUSION": "success"}
+        self.assertTrue(dispatched(**candidate, **factory_event))
+        self.assertTrue(dispatched(**candidate, **dict(factory_event, CI_CONCLUSION="failure")))
+        self.assertTrue(dispatched(**candidate, CI_BRANCH=branch, CI_HEAD=head))
+        self.assertFalse(dispatched(**candidate, CI_BRANCH=branch, CI_HEAD="e" * 40))
+        self.assertFalse(dispatched(**candidate, CI_BRANCH="unrelated"))
+        self.assertFalse(dispatched(**dict(candidate, TEST_LEDGER='{"issues":{},"issueReceipts":{}}'),
+                                    **factory_event))
+        self.assertFalse(dispatched(**dict(candidate, TEST_LEDGER=json.dumps(dict(ledger, issueReceipts={}))),
+                                    **factory_event))
+        stale = dict(row, headSha="e" * 40)
+        self.assertFalse(dispatched(**dict(candidate, TEST_LEDGER=json.dumps(dict(
+            ledger, issues={"42": stale}))), **factory_event))
+        for excluded in (dict(fix, draft=True), dict(fix, labels=[{"name": "queue:blocked"}]),
+                         dict(fix, head=dict(fix["head"], repo={"full_name": "other/Flie"}))):
+            self.assertFalse(dispatched(**dict(candidate, TEST_FACTORY_PRS=json.dumps([excluded])),
+                                        **factory_event))
+        # Never wake an otherwise empty queue to restore an intentional withdrawal.
+        withdrawn = json.dumps([{"id": 1, "event": "unlabeled", "label": {"name": "queue:ready"}}])
+        self.assertFalse(dispatched(**candidate, **factory_event, TEST_EVENTS=withdrawn))
+        ready = dict(fix, labels=[{"name": "queue:ready"}])
+        self.assertTrue(dispatched(**dict(candidate, TEST_FACTORY_PRS=json.dumps([ready])),
+                                   **factory_event, TEST_EVENTS=withdrawn))
+        self.assertFalse(dispatched(**candidate, **factory_event,
+                                    TEST_RUNS='{"workflow_runs":[{"status":"queued"}]}'))
+        self.assertTrue(dispatched(**candidate, **factory_event, TEST_FAIL_LEDGER="true"))
+        self.assertTrue(dispatched(**candidate, **factory_event, TEST_FAIL_EVENTS="true"))
+        self.assertTrue(dispatched(**candidate, CI_BRANCH=branch, CI_HEAD=head, TEST_FAIL_LEDGER="true"))
+
 
 
 class PolicyReload(unittest.TestCase):
@@ -834,6 +890,56 @@ class QueueSimulation(unittest.TestCase):
         self.assertFalse(q.required_check_refusal(405, json.dumps(
             {"message": json.loads(detail)["message"] + "Review required."})))
         self.assertFalse(q.required_check_refusal(403, detail))
+
+    def test_successful_issue_merge_reconciles_immediately_before_next_sweep(self):
+        self.gh.add(1, branch="legal-factory/fix/issue-12-3")
+        with patch.object(q, "post_merge_issue_closures") as closure:
+            self.sweep()
+            closure.assert_called_once()
+            sources, enabled = closure.call_args.args
+            self.assertTrue(enabled)
+            self.assertEqual([source["number"] for source in sources], [1])
+            self.assertEqual(self.gh.merges(), [("/pulls/1/merge", "app")])
+
+    def test_failed_or_dry_run_merge_does_not_schedule_closure(self):
+        self.gh.add(1, branch="legal-factory/fix/issue-12-3", ci="failure")
+        with patch.object(q, "post_merge_issue_closures") as closure:
+            self.sweep()
+            closure.assert_not_called()
+        self.gh.add(2, branch="legal-factory/fix/issue-13-3")
+        with patch.dict(os.environ, {"QUEUE_ENABLED": "false"}), \
+                patch.object(q, "post_merge_issue_closures") as closure:
+            self.sweep()
+            closure.assert_not_called()
+
+    def test_immediate_closure_is_targeted_bounded_and_uses_only_workflow_token(self):
+        sources = [
+            {"number": 99, "head": {"ref": "legal-factory/fix/issue-12-3"}},
+            {"number": 100, "head": {"ref": "ordinary/branch"}},
+            {"number": 101, "head": {"ref": "legal-factory/fix/issue-14-1"}},
+        ]
+        with patch.object(q, "REPO", "wvsever/Flie"), \
+                patch.dict(os.environ, {"GITHUB_REF": "refs/heads/main", "GH_TOKEN": "workflow",
+                                        "OWNER_MERGE_TOKEN": "app"}), \
+                patch.object(q.subprocess, "run", return_value=Mock(returncode=0)) as run:
+            q.post_merge_issue_closures(sources, True)
+            run.assert_called_once()
+            args, kwargs = run.call_args
+            self.assertEqual(args[0][1:], ["-m", "scripts.legalfactory.issueclosure",
+                             "--pull-request", "99", "--pull-request", "101"])
+            self.assertEqual(kwargs["timeout"], q.ISSUE_CLOSURE_TIMEOUT)
+            self.assertEqual(kwargs["env"]["GH_TOKEN"], "workflow")
+            self.assertNotIn("OWNER_MERGE_TOKEN", kwargs["env"])
+            run.reset_mock()
+            q.post_merge_issue_closures(sources, False)
+            q.post_merge_issue_closures(sources[1:2], True)
+            run.assert_not_called()
+            with patch.dict(os.environ, {"GITHUB_REF": "refs/heads/untrusted"}):
+                q.post_merge_issue_closures(sources, True)
+            run.assert_not_called()
+            run.side_effect = subprocess.TimeoutExpired("closure", q.ISSUE_CLOSURE_TIMEOUT)
+            q.post_merge_issue_closures(sources, True)
+            self.assertTrue(any("Immediate issue closure deferred" in line for line in self.notices))
 
     def test_owner_pr_merges_without_approval_with_app_token(self):
         self.gh.add(1)
