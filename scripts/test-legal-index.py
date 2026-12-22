@@ -92,6 +92,46 @@ class LegalIndexTests(unittest.TestCase):
         self.assertEqual(rows, index.passages(self.source(), blocks))
         self.assertNotEqual(rows[0]["id"], rows[1]["id"])
 
+    def test_strict_html_dependency_decoding(self):
+        for label, encoding in [("ISO-8859-1", "iso-8859-1"),
+                                ("windows-1252", "cp1252"),
+                                ("utf-8", "utf-8")]:
+            with self.subTest(label=label):
+                raw = (f'<meta charset="{label}"><p>Art. 7. Texte.</p>'
+                       '<p>Overeenkomstig artikel 4, comité.</p>').encode(encoding)
+                source = self.source()
+                corrected = index.dependency_html_blocks(raw, source)
+                self.assertIn("comité", corrected[-1].text)
+                self.assertNotIn("\ufffd", corrected[-1].text)
+                legacy = index.html_blocks(raw.decode("utf-8-sig", errors="replace"))
+                self.assertEqual([row["id"] for row in index.passages(source, corrected)],
+                                 [row["id"] for row in index.passages(source, legacy)])
+        raw = (b'<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">'
+               b'<p>caf\xe9</p>')
+        self.assertIn("café", index.decode_archived_html(raw))
+        self.assertEqual(index.decode_archived_html(b"<p>ASCII</p>"), "<p>ASCII</p>")
+        self.assertIn("café", index.decode_archived_html(b"\xef\xbb\xbf<p>caf\xc3\xa9</p>"))
+        self.assertIn("café", index.decode_archived_html(
+            b'<!-- <meta charset="unknown"> --><p>caf\xc3\xa9</p>'))
+
+    def test_strict_html_dependency_refuses_uncertain_text_or_changed_ranges(self):
+        cases = [
+            (b'<meta charset="unknown"><p>example</p>', "unsupported"),
+            (b'<meta charset="utf-8"><meta charset="latin1"><p>example</p>', "conflicting"),
+            (b'\xef\xbb\xbf<meta charset="latin1"><p>example</p>', "conflicts"),
+            (b'\xff\xfe<p>example</p>', "unsupported"),
+            (b'<meta charset="latin1"><p>caf\xc3\xa9</p>', "ambiguous"),
+            (b'<meta charset="latin1"><p>abc\x81</p>', "ambiguous"),
+            (b'<p>caf\xe9</p>', "utf-8"),
+            (b'<meta charset="utf-8"><p>caf\xe9</p>', "utf-8"),
+            (b'<p>&#65533;</p>', "replacement"),
+            (b'<meta charset="latin1"><p>Art. 7. Intro.</p><p>\xa7 2. Text.</p>', "migration"),
+        ]
+        for raw, expected in cases:
+            with self.subTest(raw=raw):
+                with self.assertRaisesRegex(ValueError, expected):
+                    index.dependency_html_blocks(raw, self.source())
+
     def test_multilingual_article_candidates(self):
         for text, expected in [("Article premier. Le texte", "Art. premier"),
                                ("Artikel 4.2.1. Tekst", "Art. 4.2.1"),

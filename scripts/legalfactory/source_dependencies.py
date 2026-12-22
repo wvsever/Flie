@@ -386,7 +386,8 @@ def scan_passage(row, text):
 def scan_source(root, source, cache):
     path = root / "legal-sources" / source["file"]
     # Verify archive bytes even on cache hits, rather than trusting stale registry metadata.
-    actual = digest(path.read_bytes())
+    raw = path.read_bytes()
+    actual = digest(raw)
     if actual != source["sha256"]:
         raise ValueError("archive digest mismatch")
     fingerprint = digest(pathlib.Path(__file__).read_bytes() + idx.extractor_digest().encode()
@@ -399,7 +400,14 @@ def scan_source(root, source, cache):
             return stored["edges"], stored["state"], True
     except (OSError, ValueError, KeyError, TypeError):
         pass
-    blocks, _, state = idx.load_source(root, source)
+    if path.suffix.lower() == ".html":
+        # Strictly decoded evidence may only reuse existing passage ranges
+        # when the correction does not change their structural identity.
+        # Fail explicitly rather than present corrupt text or new locators.
+        blocks = idx.dependency_html_blocks(raw, source)
+        state = "EXTRACTED" if blocks else "MANUAL_REVIEW"
+    else:
+        blocks, _, state = idx.load_source(root, source)
     edges = []
     for row in idx.passages(source, blocks):
         for block in blocks[row["firstBlock"] - 1:row["lastBlock"]]:

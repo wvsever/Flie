@@ -269,6 +269,101 @@ def codex_tables(value):
     return "".join(out)
 
 
+class HtmlCharset(HTMLParser):
+    """Read actual pre-body meta declarations, not text in comments or scripts."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.declarations = []
+        self.finished = False
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "body":
+            self.finished = True
+        if self.finished or tag != "meta":
+            return
+        self.declarations.extend(value for key, value in attrs if key == "charset")
+        if any(key == "http-equiv" and (value or "").strip().lower() == "content-type"
+               for key, value in attrs):
+            for key, value in attrs:
+                if key == "content":
+                    self.declarations.extend(re.findall(
+                        r"\bcharset\s*=\s*['\"]?([a-zA-Z0-9._-]+)", value or "", re.I))
+
+    def handle_endtag(self, tag):
+        if tag == "head":
+            self.finished = True
+
+
+HTML_CHARSETS = {
+    "utf-8": "utf-8", "utf8": "utf-8",
+    "iso-8859-1": "iso-8859-1", "iso8859-1": "iso-8859-1",
+    "latin1": "iso-8859-1", "latin-1": "iso-8859-1",
+    "windows-1252": "cp1252", "cp1252": "cp1252",
+    "us-ascii": "ascii", "ascii": "ascii",
+}
+
+
+def decode_archived_html(raw):
+    """Strict, bounded declaration-based decoding of original archive bytes.
+
+    Do not guess encodings from text, silently replace bytes or treat a
+    contradictory legacy declaration as authority for valid non-ASCII UTF-8.
+    Unsupported and conflicting declarations require manual inspection.
+    """
+    if raw.startswith((b"\xff\xfe", b"\xfe\xff", b"\x00\x00\xfe\xff")):
+        raise ValueError("unsupported HTML byte order mark")
+    parser = HtmlCharset()
+    parser.feed(raw[:65536].decode("iso-8859-1"))
+    declared = set()
+    for name in parser.declarations:
+        encoding = HTML_CHARSETS.get((name or "").strip().lower())
+        if encoding is None:
+            raise ValueError("unsupported HTML charset declaration")
+        declared.add(encoding)
+    if len(declared) > 1:
+        raise ValueError("conflicting HTML charset declarations")
+    encoding = next(iter(declared), "utf-8")
+    if raw.startswith(b"\xef\xbb\xbf") and encoding != "utf-8":
+        raise ValueError("HTML byte order mark conflicts with charset")
+    if encoding == "utf-8":
+        decoded = raw.decode("utf-8-sig")
+    else:
+        decoded = raw.decode(encoding)
+        try:
+            utf8 = raw.decode("utf-8")
+        except UnicodeDecodeError:
+            pass
+        else:
+            if utf8 != decoded:
+                raise ValueError("ambiguous HTML bytes and legacy charset declaration")
+    if "\ufffd" in decoded or any("\x80" <= char <= "\x9f" for char in decoded):
+        raise ValueError("HTML text contains replacement or ambiguous control characters")
+    return decoded
+
+
+def dependency_html_blocks(raw, source):
+    """Correct dependency text only when existing passage identities survive.
+
+    The canonical generated index is still built with the historical
+    extractor until its full-corpus migration is independently reconciled.
+    A corrected text projection must not silently shift an archived locator.
+    """
+    decoded = decode_archived_html(raw)
+    blocks = html_blocks(decoded)
+    if any("\ufffd" in block.text for block in blocks):
+        raise ValueError("HTML dependency text contains replacement characters")
+    legacy_text = raw.decode("utf-8-sig", errors="replace")
+    if decoded != legacy_text:
+        legacy = html_blocks(legacy_text)
+        structure = lambda values: [dataclasses.replace(block, text="") for block in values]
+        if (structure(blocks) != structure(legacy)
+                or [row["id"] for row in passages(source, blocks)]
+                != [row["id"] for row in passages(source, legacy)]):
+            raise ValueError("HTML passage identity changed; index migration required")
+    return blocks
+
+
 def extract(path, raw):
     notes = []
     ext = path.suffix.lower()

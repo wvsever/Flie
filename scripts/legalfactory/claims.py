@@ -8,6 +8,7 @@ import json
 import os
 import pathlib
 import random
+import stat
 import subprocess
 import time
 import uuid
@@ -95,9 +96,27 @@ class FileBackend:
         self.path = pathlib.Path(path)
 
     def read(self):
-        if not self.path.is_file():
+        # Only an absent directory entry represents an uninitialized ledger.
+        # lstat also distinguishes dangling symlinks from missing paths.
+        try:
+            expected = self.path.lstat()
+        except FileNotFoundError:
             return empty_ledger()
-        return json.loads(self.path.read_bytes())
+        except OSError as error:
+            raise LedgerError("cannot inspect file ledger path") from error
+        if not stat.S_ISREG(expected.st_mode):
+            raise LedgerError("file ledger path is not a regular file")
+        try:
+            # Do not follow a substituted symlink or block on a substituted FIFO.
+            fd = os.open(self.path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+            with os.fdopen(fd, "rb") as source:
+                actual = os.fstat(source.fileno())
+                if (not stat.S_ISREG(actual.st_mode)
+                        or (actual.st_dev, actual.st_ino) != (expected.st_dev, expected.st_ino)):
+                    raise LedgerError("file ledger path changed during read")
+                return json.loads(source.read())
+        except OSError as error:
+            raise LedgerError("cannot read file ledger path") from error
 
     def transaction(self, apply, message):
         """apply(data) -> bool changed; runs under the lock. A failure raised by apply after a change is re-raised
