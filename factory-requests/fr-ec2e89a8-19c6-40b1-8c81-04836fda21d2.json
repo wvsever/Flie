@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-ec2e89a8-19c6-40b1-8c81-04836fda21d2",
+  "sessionId": "chatgpt-20261222-1165-7d83",
+  "operation": "defects.report",
+  "parameters": {
+    "component": "source.acquire",
+    "defectKey": "acquisition-intent-unnecessary-full-corpus-setup",
+    "title": "Metadata-only source acquisition intent forces full legal corpus and evidence setup",
+    "expected": "An isolated source.acquire intent should materialize only the trusted code and approved dated acquisition manifests, preserving identical admission, immutable intent binding and recovery behavior. It should not need PDF extraction or evidence caches.",
+    "actual": "op_source_acquire only calls acquisition.approved_bindings (docs/legal-acquisition-*.json) and constructs a durable intent. It is absent from LIGHTWEIGHT_READ_ONLY and the source-only setup class, so the branch preflight classifies an isolated acquisition request as full corpus/evidence setup. The current report records one source.acquire handler at 3.87 ms process CPU with lifetime peak RSS 1178771456 bytes; the high-water mark cannot establish per-request allocation.",
+    "reproduction": "Inspect scripts/legalfactory/remote.py op_source_acquire and LIGHTWEIGHT_READ_ONLY, acquisition.py approved_bindings, scripts/legal-factory-remote.py cmd_pending and .github/workflows/legal-factory-requests.yml read-only materialization gate on main. For an isolated valid acquisition intent, preflight sets read_only_needs_evidence=1 and read_only_source_only=0. Verify with a synthetic fixture/hosted CI without creating a live acquisition intent.",
+    "impact": "Unnecessary full checkout, PDF setup and evidence cache handling can consume runner resources and delay acquisition admission. This is a separate read-only lane issue from #1170 serialized defect intake. No isolated before/after overhead has yet been measured.",
+    "evidenceRequestIds": [
+      "fr-6d3bc226-f9ec-4db4-b459-908eb0ca8401"
+    ]
+  },
+  "baseCommit": "ada6b3aedaac72305e06c36d95709a554230a92b",
+  "createdAt": "2026-12-22T11:28:37Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
