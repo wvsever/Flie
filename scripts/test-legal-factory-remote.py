@@ -7184,6 +7184,141 @@ class IssueClosureReconciliationTests(unittest.TestCase):
         self.assertEqual(self.writes, [12])
         self.assertIn("CLOSED", self.reports[-1])
 
+    def group_fixture(self):
+        sync, _, original_get = self.synchronized_fixture()
+        base, head, group, other, integrated = "d" * 40, "c" * 40, "b" * 40, "e" * 40, "f" * 40
+        manifest = {"base": base, "members": [[99, head], [100, other]]}
+        body = self.closure.GROUP_MARKER + json.dumps(manifest, sort_keys=True, separators=(",", ":"))
+        tree = "1" * 40
+
+        def signed(sha, parents, actor, message, date):
+            return {"sha": sha, "parents": [{"sha": p} for p in parents],
+                    "author": {"login": actor[0], "id": actor[1]}, "committer": {"login": "web-flow"},
+                    "commit": {"message": message, "committer": {"date": date},
+                               "tree": {"sha": tree}, "verification": {"verified": True, "reason": "valid"}}}
+
+        group_commit = signed(group, [base, head, other], self.closure.ACTIONS_BOT,
+                              "Flie merge group: #99, #100", "2026-12-21T12:00:40Z")
+        final = signed(integrated, [base, group], self.closure.QUEUE_MERGER,
+                       "Merge pull request #101", "2026-12-21T12:00:59Z")
+        group_pr = {"number": 101, "state": "closed", "merged": True, "merged_at": "2026-12-21T12:00:59Z",
+                    "merge_commit_sha": integrated, "body": body,
+                    "user": {"login": self.closure.ACTIONS_BOT[0], "id": self.closure.ACTIONS_BOT[1]},
+                    "merged_by": {"login": self.closure.QUEUE_MERGER[0], "id": self.closure.QUEUE_MERGER[1]},
+                    "head": {"sha": group, "repo": {"full_name": self.repo},
+                             "ref": self.closure.GROUP_PREFIX + hashlib.sha256(body.encode()).hexdigest()[:32]},
+                    "base": {"sha": base, "ref": "main", "repo": {"full_name": self.repo}}}
+        associated = [group_pr]
+        integration_ancestry = {"status": "ahead", "behind_by": 0, "merge_base_commit": {"sha": integrated}}
+
+        def get(path, query=None):
+            if path == f"commits/{group}":
+                return copy.deepcopy(group_commit)
+            if path == f"commits/{integrated}":
+                return copy.deepcopy(final)
+            if path == f"commits/{group}/pulls":
+                return copy.deepcopy(associated)
+            if path == "pulls/101":
+                return copy.deepcopy(group_pr)
+            if path == f"compare/{integrated}...main":
+                return copy.deepcopy(integration_ancestry)
+            return original_get(path, query)
+
+        return sync, group_commit, final, group_pr, associated, integration_ancestry, get
+
+    def test_synchronized_constituent_closes_after_group_and_sync_replay(self):
+        _, _, _, _, _, _, get = self.group_fixture()
+        replay = mock.Mock(return_value=True)
+        replay_group = mock.Mock(return_value=True)
+        self.assertEqual(self.closure.reconcile(self.data(), get, self.close, self.repo, replay=replay,
+                                               replay_group=replay_group, report=self.reports.append), 0)
+        replay.assert_called_once_with("a" * 40, "d" * 40, "c" * 40)
+        replay_group.assert_called_once_with("d" * 40, ["c" * 40, "e" * 40], "b" * 40, "f" * 40)
+        self.assertEqual(self.writes, [12])
+
+    def test_synchronized_group_refuses_unverified_integration_and_content(self):
+        for case in ("unsigned-group", "wrong-ordered-parents", "ambiguous-association", "unmerged-group",
+                     "wrong-merger", "wrong-group-branch", "wrong-manifest", "wrong-integration-parent",
+                     "wrong-integration-tree", "unreachable-integration", "unsigned-sync",
+                     "wrong-sync-tree", "wrong-group-tree"):
+            with self.subTest(case=case):
+                sync, group, final, pr, associated, ancestry, get = self.group_fixture()
+                if case == "unsigned-group":
+                    group["commit"]["verification"]["verified"] = False
+                elif case == "wrong-ordered-parents":
+                    group["parents"][1:] = reversed(group["parents"][1:])
+                elif case == "ambiguous-association":
+                    associated.append(copy.deepcopy(pr))
+                elif case == "unmerged-group":
+                    pr["merged"] = False
+                elif case == "wrong-merger":
+                    pr["merged_by"]["id"] = 1
+                elif case == "wrong-group-branch":
+                    pr["head"]["ref"] = self.closure.GROUP_PREFIX + "0" * 32
+                elif case == "wrong-manifest":
+                    pr["body"] = pr["body"].replace("[99,", "[98,")
+                elif case == "wrong-integration-parent":
+                    final["parents"][1]["sha"] = "e" * 40
+                elif case == "wrong-integration-tree":
+                    final["commit"]["tree"]["sha"] = "2" * 40
+                elif case == "unreachable-integration":
+                    ancestry["behind_by"] = 1
+                elif case == "unsigned-sync":
+                    sync["commit"]["verification"]["verified"] = False
+                replay = mock.Mock(return_value=case != "wrong-sync-tree")
+                replay_group = mock.Mock(return_value=case != "wrong-group-tree")
+                self.assertEqual(self.closure.reconcile(self.data(), get, self.close, self.repo,
+                                                        replay=replay, replay_group=replay_group,
+                                                        report=self.reports.append), 0)
+                self.assertIn("MERGED_PR_BINDING_CHANGED", self.reports[-1])
+                self.assertEqual(self.writes, [])
+                if case != "wrong-group-tree":
+                    replay_group.assert_not_called()
+
+    def test_exact_group_replay_with_disjoint_stale_and_synchronized_heads(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = pathlib.Path(directory)
+            git(root, "init", "--initial-branch=main")
+            git(root, "config", "uploadpack.allowFilter", "true")
+            git(root, "config", "uploadpack.allowAnySHA1InWant", "true")
+            for name in ("left.txt", "right.txt", "main.txt"):
+                (root / name).write_text("original\n")
+            git(root, "add", ".")
+            git(root, "commit", "-m", "original")
+            original = git(root, "rev-parse", "HEAD")
+            git(root, "checkout", "-b", "right")
+            (root / "right.txt").write_text("right\n")
+            git(root, "commit", "-am", "right change")
+            right = git(root, "rev-parse", "HEAD")
+            git(root, "checkout", "main")
+            (root / "main.txt").write_text("main advanced\n")
+            git(root, "commit", "-am", "main advanced")
+            base = git(root, "rev-parse", "HEAD")
+            git(root, "checkout", "-b", "left", original)
+            (root / "left.txt").write_text("left\n")
+            git(root, "commit", "-am", "left change")
+            registered = git(root, "rev-parse", "HEAD")
+            git(root, "merge", "--no-ff", base, "-m", "sync")
+            left = git(root, "rev-parse", "HEAD")
+            git(root, "checkout", "main")
+            git(root, "checkout", "-b", "group")
+            git(root, "merge", "--no-ff", left, right, "-m", "group")
+            group = git(root, "rev-parse", "HEAD")
+            git(root, "checkout", "main")
+            git(root, "merge", "--no-ff", group, "-m", "integration")
+            integration = git(root, "rev-parse", "HEAD")
+            wrong = git(root, "commit-tree", git(root, "rev-parse", left + "^{tree}"),
+                        "-p", base, "-p", left, "-p", right, "-m", "dropped change")
+            store = self.closure.new_sync_store(root.as_uri(), "")
+            try:
+                self.assertTrue(self.closure.replay_clean_sync(store, registered, base, left))
+                self.assertTrue(self.closure.replay_exact_group(store, base, [left, right], group, integration))
+                self.assertFalse(self.closure.replay_exact_group(store, base, [left, right], wrong, wrong))
+                self.assertFalse(self.closure.replay_exact_group(store, base, [left, left], group, integration))
+                self.assertFalse(self.closure.replay_exact_group(store, base, [left, right], group, wrong))
+            finally:
+                store.close()
+
     def test_synchronized_head_refuses_untrusted_shape_and_wrong_tree(self):
         for case in ("unsigned", "non-bot", "wrong-message", "one-parent",
                      "wrong-final-parent", "before-registration", "wrong-tree"):
