@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-13b4c8ee-2a56-479d-9f31-1ab40697c2ed",
+  "sessionId": "gpt-state-integrity-20261221",
+  "operation": "defects.report",
+  "parameters": {
+    "component": "executor",
+    "defectKey": "ledger-exact-parent-cas-missing",
+    "title": "Ledger transaction lacks exact-parent compare-and-set",
+    "expected": "A ledger transaction commits only if the remote ref still equals its observed parent (or is absent for initialization). A history rewind or deletion must not be silently treated as an ordinary concurrent append.",
+    "actual": "Hosted isolated fixture confirmed both destructive changes were silently accepted: the expected LedgerError or PushRejected was not raised for change=rewind and change=delete. No live corruption established.",
+    "reproduction": "Diagnostic draft PR #1148 at b3cd98c7a6946d6a146c48c8c947a81e9c04aaa0; GitHub Actions run 50976363334, job 157374084207, test_ledger_transaction_refuses_rewind_or_deletion_of_observed_parent. Both subtests failed the expected-refusal assertion. All refs were isolated in temporary bare repositories. The Factory receipts are context and ownership evidence only, not the failing test.",
+    "impact": "The shared backend can acknowledge a write following unexpected ledger history changes. Affects both legal and issue ledgers. Fix PR #1152 adds exact-parent CAS, destructive-history refusal and forward contention regressions.",
+    "evidenceRequestIds": [
+      "fr-9fd37b30-92e4-4d60-a364-0fc95e29dca1",
+      "fr-52aaf8dd-1a76-47ae-b73f-b8ef43848068"
+    ]
+  },
+  "baseCommit": "7014b629857646256ab5322c6061d2718f49118d",
+  "createdAt": "2026-12-22T05:00:45Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
