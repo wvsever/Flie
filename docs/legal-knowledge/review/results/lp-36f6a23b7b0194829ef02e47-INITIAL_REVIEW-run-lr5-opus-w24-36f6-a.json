@@ -1,0 +1,682 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-36f6a23b7b0194829ef02e47",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w24-36f6-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "f4c30c27e7301d6e6cb4bbac2ea8e9334198e7e6",
+  "startedAt": "2026-12-17T01:20:03Z",
+  "completedAt": "2026-12-17T01:24:42Z",
+  "assigned": [
+    "lk-03a2dea2-e1d6-402f-b749-d5a4366d9eac",
+    "lk-17ea4bdd-3d3f-4dcf-9f14-8f021772583b",
+    "lk-9236a9be-0aee-4a11-bfcf-5517816ea5ce",
+    "lk-acc31cd1-b002-48c8-a606-c44544434ae8",
+    "lk-b35272e3-2f28-42e6-9992-e1d41796d4b3",
+    "lk-b7de45d7-d612-4009-83f2-b0aff18de0cd",
+    "lk-c38afa0f-03cd-494e-a4ce-f407756e9d99",
+    "lk-d59ca806-784f-4312-a1fe-bf89256118b7",
+    "lk-dfa51f10-9bd5-43f2-bc4b-2f1434426565",
+    "lk-f95167f1-f79e-4de7-a345-614f90e0836c"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-03a2dea2-e1d6-402f-b749-d5a4366d9eac",
+      "inputSha256": "f059172688224a8ab40b50f6727517146acdd07140edb8413845bf587370eb5f",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "Art. 9/3 holds two independently amendable duties with different actors and triggers: the municipality (or its designee) enters the hindrance of a planned occupation in GIPOD (first and second paragraphs), and the initiator (or its designee) applies for the signalisation permit with the data of arts. 8, § 5 and 9, § 3 (fourth paragraph). The record joins them under one title, actor and action without explaining the non-split; the initiator part is the one that concerns a contractor, and its substance largely overlaps lk-72c24059 (arts. 8, § 5 and 9, § 3, version from 23 July 2026).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Retain this record as SPLIT and create (a) a municipality-only record for the hindrance entry of art. 9/3, first to third paragraphs, with the five triggering situations and the hinderzone definition, and (b) either a separate initiator record for art. 9/3, fourth paragraph, or a relationship to lk-72c24059 noting that art. 9/3 repeats the signalisation-permit application duty for occupations that cause hindrance.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation says later amendments were not checked, but the archived Codex JSON already contains the versions from 23 July 2026 of arts. 2, 3, 8, 9 and 11; art. 9/3 has no later version than 1 January 2022 and no future version is listed, so the 2022 text is current at the archive date.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that art. 9/3 version 1440060 (from 1 January 2022) is the current version in the archived consolidated text, which includes the 23 July 2026 amendments of other articles.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1f5ea6647be7806e4b7bd2a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c1b6cdf958fe2ecf13fcf13",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d424b20f8ea420e5675c2cf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f059172688224a8ab40b50f6727517146acdd07140edb8413845bf587370eb5f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The signalisation-permit part binds a construction company acting as initiator of works on the public road in Flanders; the hindrance entry is the municipality's duty.",
+        "blind": true
+      },
+      "notes": "Art. 9/3 text and version verified against the archived GIPOD decree JSON (art. 3 definitions and arts. 8-9 versions from 23 July 2026 read). No duplicate of art. 9/3 found; the initiator sentence overlaps lk-72c24059."
+    },
+    {
+      "propositionId": "lk-17ea4bdd-3d3f-4dcf-9f14-8f021772583b",
+      "inputSha256": "1bb59d589e1a9000fbd2c30165d0465251572ac5c0a2dfe3b12e9bff163e2bd6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title 'GIPOD user registration timing' names neither the instrument, the article (art. 7) nor the version, unlike the other GIPOD records; the limitations still ask to verify the current text although art. 7 version 1243454 (from 1 July 2016) is the current version in the archived consolidated text that already includes the 23 July 2026 amendments.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Retitle: 'GIPOD decree of 4 April 2014, art. 7 (version from 1 July 2016): every person using GIPOD under arts. 8 to 12 registers in GIPOD at least five working days before the final deadline for entering the information expires', and update the limitation on currency.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4f3c8da72c4bc8b20e8464df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e3fd153c2108021d1ce7701",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f665f22f236c0893616f7b7c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1bb59d589e1a9000fbd2c30165d0465251572ac5c0a2dfe3b12e9bff163e2bd6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that enters earthworks or works in GIPOD as initiator or designee uses GIPOD under arts. 8 to 12 and must be registered in time.",
+        "blind": true
+      },
+      "notes": "Art. 7 verified; no later or future version in the archive; actor, trigger and five-working-day timing correct. No duplicate found."
+    },
+    {
+      "propositionId": "lk-9236a9be-0aee-4a11-bfcf-5517816ea5ce",
+      "inputSha256": "cb37965a1a19d99f260a31716eafe82aa7b05d79e21ee018e380f1b77e0328a4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The decree's own transitional articles linked to the repeal are not mentioned: art. 21 (the High Council for Enforcement exercises the powers of the Flemish restoration council until it is composed, at most until 1 April 2027), art. 22 (the 2022 enforcement programme continues) and art. 23 (institutions recognised and training followed under the repealed decree of 12 December 2008 are assimilated, recognition until 31 December 2027).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Add a limitation naming arts. 21-23 as the decree's transitional provisions accompanying the repeal.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action also brings chapters of the decree of 26 April 2024 into force (art. 25, 1°), which the title does not mention; it is a commencement of another instrument rather than of this decree.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Mention art. 25, 1° in the title or move it to a limitation.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4c9897f575ba170c8670cff4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12346bfad00a80e84e5d5947",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9821ac0879adc3b2676e99bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-719608b09d9c15d0d8e33506",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-76aea3365bdd8ad7183fccf9",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-2a64b06cce5c7f02009f9a9b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "cb37965a1a19d99f260a31716eafe82aa7b05d79e21ee018e380f1b77e0328a4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The repealed decrees governed fines for ignoring stop orders and environmental and spatial-planning enforcement that applies to construction sites.",
+        "blind": true
+      },
+      "notes": "Arts. 20, 25 and 18 read in the archived text; arts. 20 and 25 have one version (from 1 April 2026); Gazette 28 July 2025 makes art. 18 apply from 29 July 2025. No duplicate found."
+    },
+    {
+      "propositionId": "lk-acc31cd1-b002-48c8-a606-c44544434ae8",
+      "inputSha256": "0f2a838855251e83dbcc4758bc9eff4a827afe8571636555dd0c6b2226c8bac2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "Annex 4, art. 1, § 2, second paragraph also excludes from the calculation basis the physical part of the construction that is actually restored by building or adaptation works; the record omits it. The title's 'parts lawfully built, placed or used' paraphrases the three exclusions loosely (they are: parts not converted or extended, parts within the permitted or deemed-permitted siting, parts lawfully used).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e11", "e12"],
+          "proposedCorrection": "Add the exclusion of the part actually restored by works (annex 4, art. 1, § 2, second paragraph) and word the title's exclusions as in the annex.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9d6bac7e968f55fcce40a0da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-beae06e0b2c8840d32a6603b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-023c9b13a0e46aac34dd58ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a075ca19f779188ef35bd7cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5086fa5552281050bb9fa48",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-af43e2efc8e3cf33a0983372",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e97b177bb27d1bfd3d492c44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b782b6f8c60eb00038a84ba7",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [
+        "Annex 4 table of flat amounts (an image in the archived Codex text, not extracted)"
+      ],
+      "attestation": {
+        "propositionSha256": "0f2a838855251e83dbcc4758bc9eff4a827afe8571636555dd0c6b2226c8bac2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that built or altered contrary to a permit may be offered restoration by financial equivalent valued under annex 4.",
+        "blind": true
+      },
+      "notes": "Art. 15 and annex 4 (only version, from 1 April 2026) verified; no annex for environmental damage exists in the archive. The amount table is an image and is correctly stated as unknown; the index-base inconsistency is correctly flagged."
+    },
+    {
+      "propositionId": "lk-b35272e3-2f28-42e6-9992-e1d41796d4b3",
+      "inputSha256": "edf9c67ea18786702ea1045f7ef44d4f7b94ecd63c62c797f9a159fab8e87679",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-03288790f59fac47d915894f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e928c9f19b3a897496966bce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77dfa1b9752c21bcd7357a64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebe74952adfbc4561d38629c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b814a6366796b4627e7fb4f",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-85cf009726543395cffa4a18",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61aac7361927a334ecbfbb49",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e4a4d481b0eb47d8cf9f8d15",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fbd49334d5f470d2e608348d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c1992596fd3afdf4ef136c4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-719608b09d9c15d0d8e33506",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c9897f575ba170c8670cff4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "edf9c67ea18786702ea1045f7ef44d4f7b94ecd63c62c797f9a159fab8e87679",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies operating classified installations or handling soil and waste can commit listed environmental infringements.",
+        "blind": true
+      },
+      "notes": "DABM art. 16.6.6 (version from 1 April 2026) and art. 16.6.1, § 1, second paragraph, 1° read; the administrative fine EUR 50-400,000 is an administrative, not criminal, fine, so no Criminal Code multiplier applies. The DABM amendment decree of 10 July 2026 does not touch art. 16.6.6. Not a duplicate of lk-97ada61c (SPLIT) or its successors."
+    },
+    {
+      "propositionId": "lk-b7de45d7-d612-4009-83f2-b0aff18de0cd",
+      "inputSha256": "1a882c489f7c6d8ee144e9307a33e0b56430fc21ab2146513d349f7bb016c66c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/limitations/1",
+          "explanation": "VLAREM II art. 6.5.1.1 (version from 1 January 2025, archived) limits chapter 6.5 to private storage installations with a heating-oil tank below 5,000 kg serving the heating of a building used mainly as a dwelling. The record says the scope was not re-read and states that the rows are relevant 'to companies with their own heating-oil tank', which overstates applicability: a company tank heating offices, a depot or a workshop is not a chapter 6.5 installation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State the chapter 6.5 scope from VLAREM II art. 6.5.1.1 (private installations below 5,000 kg for heating a building used mainly as a dwelling) and limit relevance to heating installers and recognised technicians working on such domestic installations; remove the claim about companies' own tanks.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "The record joins duties of two different actors with different triggers: the installer/recognised technician (supervised placement, attest before use, green marking plate within a month) and the owner (ensure the operator has a copy of the installation attest, art. 6.5.4.4, second sentence). The owner duty is independently amendable and is not a construction-company duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Split the owner duty (annex row 6.5.4.4, second sentence) into its own record or drop it; keep the installer duties together, and consider adding the installer's handover row 6.5.4.4, first sentence, and the component row 6.5.4.2, which are also listed in annex 1, art. 12.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "explanation": "The annex row quotes 'certificaat', while VLAREM II arts. 6.5.4.1 and 6.5.4.4 in force since 1 January 2025 speak of an 'attest'; the record does not note the wording difference.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e4"],
+          "proposedCorrection": "Add a limitation that the annex row reproduces pre-2025 wording ('certificaat') of a duty that VLAREM II now words as 'attest'.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3ccc12d753f14c7c432aef10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebe74952adfbc4561d38629c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f669aa46c59c63588c9369e",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-ccf1ae2f469cd38fca24fc86",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-fbd49334d5f470d2e608348d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c1992596fd3afdf4ef136c4a",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1a882c489f7c6d8ee144e9307a33e0b56430fc21ab2146513d349f7bb016c66c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant only to installers (recognised technicians) of domestic heating-oil installations, a construction-adjacent trade, under the chapter 6.5 scope.",
+        "blind": true
+      },
+      "notes": "Annex 1, art. 12 is current in the version from 3 November 2026 per the archived table of contents; VLAREM II chapter 6.5 read in flemish-vlarem-ii-1995-codex-2026-12-13. Underlying-duty records lk-d0278d7f, lk-a4721de7 and lk-bd46f66e exist; this infringement-listing record is not a duplicate."
+    },
+    {
+      "propositionId": "lk-c38afa0f-03cd-494e-a4ce-f407756e9d99",
+      "inputSha256": "f0b08e2cae11f8c6eef6a022a978a7541eba0b40f867685c5b8df384357d0a28",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 21 of the same decree (from 1 April 2026) provides that, as long as the Flemish restoration council has not been composed under art. 16, § 4, its powers are exercised by the High Council for Enforcement (art. 6.3.7 VCRO as in force on 31 March 2026), whose members' mandate runs at most until 1 April 2027, with the old procedural rules. Ratification of spatial-planning settlements under art. 12, second paragraph, 1° is therefore currently done by that interim body unless the council has been composed; the record states the restoration council as the ratifying body without this transitional rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add an exception or timing entry citing art. 21: until the Flemish restoration council is composed (at the latest 1 April 2027 for the interim mandates), the High Council for Enforcement exercises its powers, including ratification under art. 12, second paragraph, 1°; whether the council has been composed is UNKNOWN from the archive.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "Art. 12 is a competence and procedure rule (local authorities may conclude settlements; designated bodies ratify), not an obligation of a regulated party; kind 'obligation' overstates it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Use a procedural or definition-type kind, or state in the action that it is a permission and competence rule.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6f8087d30fe7dc6f055357d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50c9c7d58fa6e6e7a3c08380",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e5f7857b0b1c5a93b8674a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-719608b09d9c15d0d8e33506",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c9897f575ba170c8670cff4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Kaderdecreet Vlaamse Handhaving art. 62, § 1 (applied correspondingly; not re-read for this record)"
+      ],
+      "attestation": {
+        "propositionSha256": "f0b08e2cae11f8c6eef6a022a978a7541eba0b40f867685c5b8df384357d0a28",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company in breach of spatial-planning or environmental rules may settle restoration with a local or Flemish restoration authority.",
+        "blind": true
+      },
+      "notes": "Art. 12 text and its single version verified; the EUR 500,000 ministerial override applies to all three cases. Not a duplicate of lk-689dbf5e (Kaderdecreet art. 62)."
+    },
+    {
+      "propositionId": "lk-d59ca806-784f-4312-a1fe-bf89256118b7",
+      "inputSha256": "442c14c9bfb78e59401fb7f692f8b969ceef61356282a1fbb98ce329fd6f369a",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record joins three independently amendable infringement rows with different triggers and scopes: retention of imposed measuring and registration data (VLAREM II 4.1.4.2, every operator with such duties), making documents sent to the authority available to the works council and prevention committee (4.1.5.2), and the annual environmental report duties (4.1.8.x, only for installations listed in art. 4.1.8.1). No justification for the non-split is given.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Retain as SPLIT and create one record per row group: 4.1.4.2 retention; 4.1.5.2 availability to workers' representatives; 4.1.8.2-4.1.8.3 annual report (filing and five-year retention).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title cites 'the annual environmental report duties of arts. 4.1.8.2-4.1.8.3', but the action only states the five-year retention (4.1.8.3, § 4) and omits the listed filing duty (4.1.8.2, § 1); the 4.1.5.2 row also includes the fallback to the trade-union delegation when there is no works council or committee, which is omitted.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e4"],
+          "proposedCorrection": "In the successors, state the listed filing duty of 4.1.8.2, § 1 and the trade-union-delegation fallback of 4.1.5.2.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ebe74952adfbc4561d38629c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fbd49334d5f470d2e608348d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c1992596fd3afdf4ef136c4a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "442c14c9bfb78e59401fb7f692f8b969ceef61356282a1fbb98ce329fd6f369a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company operating classified installations (yard, fuel storage, dewatering) has VLAREM II record-keeping duties whose breach is a listed infringement.",
+        "blind": true
+      },
+      "notes": "Annex 1, art. 12 version from 3 November 2026 is current per the archived table of contents; quotes match. Underlying-duty record lk-ad3e1b94 (4.1.4.2) exists; not a duplicate of this infringement listing."
+    },
+    {
+      "propositionId": "lk-dfa51f10-9bd5-43f2-bc4b-2f1434426565",
+      "inputSha256": "0ce5de07666c9926b1943a5d3718fd59602696af876a542e3fcc4c636d36a025",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says the omitted parts of art. 98 were not read, but the permit implementing decree is archived (flemish-permit-government-decree-2015, art. 98 version from 23 February 2017): the omitted second paragraph only says the authority updates the permit decision, and the third paragraph's 2° requires the addenda designated in the annex 20 form, which the record leaves out.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Replace the limitation with the content of art. 98, second paragraph, and add that the report also uses the addenda designated in the annex 20 form (art. 98, third paragraph, 2°).",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7609550279961aa2042ad3d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-207c26ea3e3e3718f4771a4e",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-05e0f9ad7794dc95c4c05014",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0ce5de07666c9926b1943a5d3718fd59602696af876a542e3fcc4c636d36a025",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company operating a classified installation (for example a yard or crusher) that stops it definitively must report within two months.",
+        "blind": true
+      },
+      "notes": "Annex 1, art. 25 is current in the version from 1 April 2026; underlying art. 98 (2017 version) and art. 99 of the permit decree (version from 20 August 2026) read. No duplicate found."
+    },
+    {
+      "propositionId": "lk-f95167f1-f79e-4de7-a345-614f90e0836c",
+      "inputSha256": "218feea63a3b5a937f67e0490a96cada6272170e34c0f7492ad93c4535a9bf6a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "VLAREM II art. 5.53.4.6 sits in section 5.53.4, which art. 5.53.4.1, § 1 (version from 8 April 2025) limits to first-class activities of rubrics 53.5.2°c), 53.6, 53.7, 53.8 and 53.12 (extractions with a permitted volume above 30,000 m³ a year). The register duty of 5.53.4.6, § 2 therefore does not apply to construction dewatering of subrubric 53.2, which has its own section 5.53.6; the title ('including construction dewatering where VLAREM II rubric 53 applies') and the conditions (which tie only 5.53.4.7 and 5.53.4.8 to the 30,000 m³ threshold) present it as general.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4", "e5"],
+          "proposedCorrection": "Limit the 5.53.4.6, § 2 row to activities within art. 5.53.4.1, § 1; state that construction dewatering (53.2) is outside section 5.53.4; drop the unlisted-scope rows 5.53.4.7 and 5.53.4.8 from conditions or move them to the record for that section.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/evidence/1",
+          "explanation": "The annex row cites VLAREM II art. 5.53.3.3, § 9, but in the current VLAREM II text (art. 5.53.3.3, version from 6 October 2024) the flow-meter reading register duty is in § 8 and § 9 is shown as repealed ('...'). The record states without qualification that the § 9 duty is a listed infringement and quotes the article only from the annex row, without noting that the listed paragraph no longer exists under that number.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Note that the duty now sits in art. 5.53.3.3, § 8 and that the annex still refers to § 9; whether the listing reaches the renumbered duty is UNKNOWN and not to be assumed.",
+          "rootCause": "STALE_VERSION"
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Three independently amendable listed duties with different triggers and scopes are joined (decommissioning report under 4.1.5.4 for every class; flow-meter register under 5.53.3.3; extraction-data register under 5.53.4.6 for large extractions only), which is what produced the scope error.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into one record per row (4.1.5.4; 5.53.3.3; 5.53.4.6, § 2) with the scope of each underlying VLAREM II section.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ebe74952adfbc4561d38629c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffbbea7a86eed6579fcb7ceb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fbd49334d5f470d2e608348d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c1992596fd3afdf4ef136c4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c13743cd9ae8fa4fa550be91",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f669aa46c59c63588c9369e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "218feea63a3b5a937f67e0490a96cada6272170e34c0f7492ad93c4535a9bf6a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction dewatering classified under rubric 53 is common on Flemish sites; the decommissioning report and flow-meter register apply to it, the 5.53.4.6 register does not.",
+        "blind": true
+      },
+      "notes": "VLAREM II arts. 4.1.5.4, 5.53.1.1, 5.53.3.1, 5.53.3.3, 5.53.4.1, 5.53.4.6 and 5.53.6.1.1 read in flemish-vlarem-ii-1995-codex-2026-12-13. Not a duplicate of underlying-duty records lk-aeb558b1 or lk-72421ae1."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 15.6,
+      "detail": "run once by the orchestrator at f4c30c27e7301d6e6cb4bbac2ea8e9334198e7e6 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.6,
+      "detail": "run once by the orchestrator at f4c30c27e7301d6e6cb4bbac2ea8e9334198e7e6 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 52
+  }
+}
