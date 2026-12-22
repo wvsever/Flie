@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-470cde29-88d1-47d9-9f7a-000000000045",
+  "sessionId": "gpt62-lr7c-279-365-20261222",
+  "operation": "defects.report",
+  "parameters": {
+    "component": "ci.dependencies",
+    "defectKey": "domutils-high-severity-audit-blocks-ci",
+    "title": "Resolve high-severity domutils advisories blocking legal publication CI",
+    "expected": "Required CI passes dependency audit on the exact protected publication head without weakening security gates.",
+    "actual": "PR #1198 required CI fails npm audit for domutils <=4.0.2 (GHSA-42h4-gpjh-8xhf, GHSA-qx47-vpjg-465w, GHSA-f3vc-4w2g-4762, GHSA-5pwf-qwq7-cwxj, GHSA-pvqx-4ghw-x6gp). Other static checks and LR7 legal quality pipeline pass.",
+    "reproduction": "Hosted GitHub Actions run 51163102264, job 158014148323, Audit dependencies log group, exact PR #1198 head c986af08691a10bf078bebc7469d9231db05e1bc. Inspect current lockfile dependency chain, update to supported patched version and verify hosted CI. Search existing domutils issues first; no result at report time.",
+    "impact": "Blocks protected publication #1198 and potentially other PRs; security advisories concern excessive CPU and stack exhaustion. Preserve audit and merge safeguards.",
+    "evidenceRequestIds": [
+      "fr-470cde29-88d1-47d9-9f7a-000000000030"
+    ]
+  },
+  "baseCommit": "478b721bb3e391593af9875989e3c7ea532e6c59",
+  "createdAt": "2026-12-22T20:50:24.653Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
