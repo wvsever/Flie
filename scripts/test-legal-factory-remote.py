@@ -427,6 +427,77 @@ class Fixture(unittest.TestCase):
     def tearDown(self):
         self.dir.cleanup()
 
+    def test_ledger_transaction_refuses_rewind_or_deletion_of_observed_parent(self):
+        # Both production ledgers share this backend. Disrupt only the fixture.
+        for change in ("rewind", "delete"):
+            with self.subTest(change=change):
+                branch = f"synthetic-ledger-{change}"
+                ref = f"refs/heads/{branch}"
+                backend = claims.GitBackend(self.seed, "origin", branch)
+
+                def append(data):
+                    data["revision"] += 1
+                    return True, None
+
+                backend.transaction(append, "initial synthetic ledger")
+                earlier = git(self.origin, "rev-parse", ref)
+                backend.transaction(append, "advance synthetic ledger")
+                observed = git(self.origin, "rev-parse", ref)
+
+                def disrupted(data):
+                    self.assertEqual(data["revision"], 2)
+                    if change == "rewind":
+                        git(self.origin, "update-ref", ref, earlier, observed)
+                    else:
+                        git(self.origin, "update-ref", "-d", ref, observed)
+                    return append(data)
+
+                # A destructive change is a storage failure, not retryable CAS
+                # contention: replay from a reset ledger could reuse fences.
+                with self.assertRaises(claims.LedgerError):
+                    backend.transaction(disrupted, "stale synthetic transaction")
+                with self.assertRaises(claims.LedgerError):
+                    backend.transaction(append, "attempt after history loss")
+                if change == "rewind":
+                    self.assertEqual(git(self.origin, "rev-parse", ref), earlier)
+                else:
+                    self.assertEqual(git(self.seed, "ls-remote", "--heads", "origin", ref), "")
+
+    def test_ledger_exact_cas_preserves_concurrent_winner_and_retries_forward(self):
+        for initialize in (True, False):
+            with self.subTest(initialize=initialize):
+                branch = f"synthetic-ledger-race-{initialize}"
+                ref = f"refs/heads/{branch}"
+                backend = claims.GitBackend(self.seed, "origin", branch)
+                winner = claims.GitBackend(self.seed, "origin", branch)
+
+                def append(label):
+                    def apply(data):
+                        data.setdefault("syntheticReceipts", []).append(label)
+                        data["revision"] += 1
+                        return True, None
+                    return apply
+
+                expected = []
+                if not initialize:
+                    backend.transaction(append("initial"), "initial ledger")
+                    expected.append("initial")
+
+                def race(data):
+                    winner.transaction(append("winner"), "concurrent winner")
+                    return append("loser")(data)
+
+                with self.assertRaises(claims.PushRejected):
+                    backend.transaction(race, "concurrent loser")
+                expected.append("winner")
+                winning_tip = git(self.origin, "rev-parse", ref)
+                self.assertEqual(backend.read()["syntheticReceipts"], expected)
+                self.assertEqual(git(self.origin, "rev-parse", ref), winning_tip)
+                backend.transaction(append("retried"), "retry on winning history")
+                self.assertEqual(backend.read()["syntheticReceipts"], expected + ["retried"])
+                self.assertEqual(backend.read()["revision"], len(expected) + 1)
+                self.assertEqual(git(self.origin, "rev-parse", f"{ref}^"), winning_tip)
+
     def runner(self):
         """A fresh Actions runner: a new clone of main and a new executor (one workflow run)."""
         self.runners += 1
