@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-9f68b883-ac5f-45bc-a651-3445bfce228a",
   "kind": "obligation",
   "title": "Besluit Vlaamse Codex Wonen van 2021, art. 2.33/12 §§ 1-2 (planning of social housing projects, version from 1 January 2023): where a project needs housing infrastructure (wooninfrastructuur) to be laid or adapted, the initiator informs the local population and sends the agency their remarks or the report of the information meeting (not needed where no urban study, infrastructure or environment works are required and the operation costs at most €1,000,000 excluding VAT or covers at most eight dwellings or lots), and holds a plenary meeting on the urban studies and preliminary designs after sending a preliminary design to the agency, the municipality, the sewer manager and the other invited parties; the agency may exempt from the meeting where no infrastructure or environment works are included or only utilities or environment works",
@@ -82,7 +82,8 @@
     "Archived Codex Vlaanderen consolidation of the Besluit Vlaamse Codex Wonen van 2021 (SHA-256 01d95548…3d1d32f); art. 2.33/12 is shown in its version from 1 January 2023 with no end date. Whether it applies unchanged on 9 December 2026 was not verified.",
     "The duty rests on the initiator (social housing body or other subsidised initiator), not on the contractor; for a road, sewer or utility contractor it signals that designs are discussed with the sewer manager and municipality before execution. The definition of 'wooninfrastructuur' (Flemish Housing Code 2021) was not read here.",
     "The second condition of § 2, first subparagraph, 2°, and the agency's option in § 2, second subparagraph, 2°, are summarised but not quoted in full.",
-    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist.",
+    "LR5 improvement 2026-12-17: split into lk-af22a372-b594-4dc9-a3f0-3beafd618546 (§ 1 information of the local population and its exemption) and lk-28f4f7a0-634e-451a-b3ad-eadd7604ad72 (§ 2 plenary meeting, both preconditions, the agency exemption and permission) after two blind Opus initial reviews (run-lr5-opus-w24-3c30-a and -b, package lp-3c30c6b96a821c9dae9529c5) found that this record joined two independently amendable duties. This record keeps its text and history and should not be used on its own."
   ],
   "secondOpinions": [
     {
@@ -92,5 +93,13 @@
       "report": "docs/legal-knowledge/research-results/p1-106-110-review.md"
     }
   ],
-  "review": null
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the § 1 information duty and the § 2 plenary meeting duty of art. 2.33/12, each with its own trigger and exemption; two blind Opus initial reviews (run-lr5-opus-w24-3c30-a and -b, 17 December 2026) found them separate. Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-af22a372-b594-4dc9-a3f0-3beafd618546",
+      "lk-28f4f7a0-634e-451a-b3ad-eadd7604ad72"
+    ]
+  }
 }

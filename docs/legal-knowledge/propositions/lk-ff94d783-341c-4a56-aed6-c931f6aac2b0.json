@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-ff94d783-341c-4a56-aed6-c931f6aac2b0",
   "kind": "deadline",
-  "title": "Flemish Energiebesluit: Roof data response deadline under article 6.7.2",
+  "title": "Energiebesluit art. 6.7.2 (version from 5 July 2024): owners, emphyteutic lessees or superficies holders of buildings, or electricity customers of those buildings, connected to the same offtake point with a gross electricity offtake of more than 1 GWh per calendar year from 2021, provide the horizontal roof area and other data that VEKA requests to monitor the obligations of chapter VII (PV obligation for large customers) electronically within sixty days after the day they received the request; public organisations that are sole owner, emphyteutic lessee or superficies holder fall under section III instead (art. 6.7.6)",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
   "evidence": [
@@ -15,23 +15,80 @@
       "versionStart": "2024-07-05",
       "versionEnd": "",
       "quote": "De eigenaars, erfpachters of opstalhouders van de gebouwen of de afnemers bezorgen de gevraagde gegevens, vermeld in het eerste lid, binnen zestig dagen na de dag waarop ze de vraag van het VEKA, vermeld in het eerste lid, hebben ontvangen."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-3e8c750b8a27bbf7adc7bf86",
+      "versionId": "1508299",
+      "versionStart": "2024-07-05",
+      "versionEnd": "",
+      "quote": "Het VEKA kan de horizontale dakoppervlakte en andere gegevens die nodig zijn om de verplichtingen, vermeld in dit hoofdstuk, op te volgen en te controleren, opvragen bij eigenaars, erfpachters of opstalhouders van gebouwen, of bij afnemers van elektriciteit van die gebouwen, aangesloten op hetzelfde afnamepunt, met een afgenomen brutohoeveelheid elektriciteit van meer dan 1 GWh per kalenderjaar vanaf het jaar 2021."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-526ebff5237d81539f6cb1ae",
+      "versionId": "1536382",
+      "versionStart": "2026-01-08",
+      "versionEnd": "",
+      "quote": "Als voor de toepassing van dit hoofdstuk gegevens aan het VEKA worden bezorgd door eigenaars, erfpachters of opstalhouders van gebouwen, afnemers van elektriciteit van die gebouwen, netbeheerders, de beheerder van het transmissienet, de beheerders van een gesloten distributienet, en de beheerders van de netten, vermeld in artikel 2, 41° en 42°, van de federale Elektriciteitswet, worden deze gegevens via elektronische weg bezorgd."
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-a154499f549e6c2870b58841",
+      "versionId": "1471367",
+      "versionStart": "2023-06-24",
+      "versionEnd": "",
+      "quote": "In afwijking van artikel 6.7.2 tot en met 6.7.5 gelden de bepalingen in deze afdeling voor publieke organisaties als vermeld in artikel 7.7.3, §1, derde lid, van het Energiedecreet van 8 mei 2009, die de enige eigenaars, erfpachters of opstalhouders zijn van de gebouwen achter het afnamepunt, vermeld in artikel 6.7.7, eerste lid."
     }
   ],
   "actor": {
-    "text": "Owners, emphyteutic lessees, superficies holders or electricity customers described in article 6.7.2",
-    "evidenceIds": ["e1"]
+    "text": "Owners, emphyteutic lessees or superficies holders of buildings, or electricity customers of those buildings, connected to the same offtake point with a gross electricity offtake of more than 1 GWh per calendar year from 2021, to whom VEKA addressed a request.",
+    "evidenceIds": ["e1", "e2"]
   },
   "action": {
-    "text": "Provide data requested by VEKA within sixty days after receiving the request",
-    "evidenceIds": ["e1"]
+    "text": "Provide the data requested by VEKA (the horizontal roof area and other data needed to monitor and check the obligations of chapter VII), electronically.",
+    "evidenceIds": ["e1", "e2", "e3"]
   },
-  "conditions": [],
-  "exceptions": [],
-  "timing": [],
-  "quantities": [],
+  "conditions": [
+    {
+      "text": "The buildings are connected to the same offtake point with a gross electricity offtake of more than 1 GWh per calendar year from the year 2021.",
+      "evidenceIds": ["e2"]
+    },
+    {
+      "text": "VEKA has requested the horizontal roof area or other data needed to monitor and check the obligations of chapter VII.",
+      "evidenceIds": ["e1", "e2"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "By derogation from arts. 6.7.2 to 6.7.5, section III applies to public organisations under Energy Decree art. 7.7.3, § 1, third paragraph, that are the sole owners, emphyteutic lessees or superficies holders of the buildings behind the offtake point; for them art. 6.7.7 sets the data request.",
+      "evidenceIds": ["e4"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "Within sixty days after the day on which the request of VEKA was received.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "Gross electricity offtake of more than 1 GWh per calendar year from 2021; sixty days.",
+      "evidenceIds": ["e1", "e2"]
+    }
+  ],
   "limitations": [
     "Archived article 6.7.2., publisher version 1508299, recorded start 2024-07-05T00:00:00, recorded end unknown; these are source metadata, not verified legal applicability.",
-    "Only the narrow cited claim is proposed; check surrounding conditions, exceptions, subsequent law and current applicability independently. No executable rule or entitlement."
+    "Only the narrow cited claim is proposed; check surrounding conditions, exceptions, subsequent law and current applicability independently. No executable rule or entitlement.",
+    "Art. 6.7.2 sits in title VI, chapter VII ('PV-verplichting voor grote afnemers'), section II of the Energiebesluit (Codex table of contents); 'dit hoofdstuk' refers to the whole chapter VII. Art. 6.7.2 (version 1508299) and art. 6.7.6 (version 1471367 from 24 June 2023) are the only archived versions; art. 6.7.1 is quoted in the version from 8 January 2026. The Government decree of 29 May 2026 amending various energy and climate provisions does not mention chapter VII articles (text search). The consequence of not answering a VEKA request was not researched.",
+    "Twin rule for public organisations: art. 6.7.7 (threshold of more than 250 MWh per calendar year from 2021, at least 100 MWh from 2026), record lk-fbd8a1e7-756a-47eb-ad45-d496ae2cb260; the art. 6.7.6 scope derogation is recorded in lk-9934b851-0df1-4f09-87f4-30d6aff14bdf, which carries no EXCEPTION_TO edge to this record.",
+    "LR5 improvement 2026-12-17: scope condition (more than 1 GWh per offtake point from 2021) and VEKA request trigger, electronic delivery (art. 6.7.1), the sixty-day timing and the art. 6.7.6 public-organisation derogation added with quotations; title made self-contained, after two blind Opus initial reviews (run-lr5-opus-w24-85c2-a and -b)."
   ],
   "review": null
 }
