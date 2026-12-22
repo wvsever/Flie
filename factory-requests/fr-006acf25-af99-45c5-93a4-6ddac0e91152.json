@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-006acf25-af99-45c5-93a4-6ddac0e91152",
+  "sessionId": "chatgpt-20261221-2057-crossrefs",
+  "operation": "defects.report",
+  "parameters": {
+    "component": "issues.submit",
+    "defectKey": "submission-compares-volatile-github-pr-metadata",
+    "title": "Issue submission can conflict on unrelated volatile GitHub PR metadata",
+    "expected": "Reject changed authoritative PR identity, state, head/base or closing directives without rejecting unrelated metadata changes.",
+    "actual": "Initial PARTIAL registration of PR #1123 returned ConflictError partial PR changed during submission. A fresh request for the identical head and resolution succeeded. Current issueclaims.py compares the entire GitHub PR response before/after commit inventory or ancestry reads, including volatile mergeability and other unrelated metadata. The exact changed fields in the historical response were not retained.",
+    "reproduction": "Read fr-725edf1a-f964-4d4a-9bfc-1b9ddca6b39a (CONFLICT) and fr-9f2ad7f2-3958-4a59-9ba7-4a9763e3a32f (OK same head). Isolated fixture varies only non-authorizing PR metadata between GET reads while head, branch, state and directive are unchanged.",
+    "impact": "False conflicts consume request scheduling capacity and may strand preregistration PRs near lease expiry. Relevant metadata must still be revalidated and actual binding changes refused.",
+    "evidenceRequestIds": [
+      "fr-725edf1a-f964-4d4a-9bfc-1b9ddca6b39a",
+      "fr-9f2ad7f2-3958-4a59-9ba7-4a9763e3a32f"
+    ],
+    "distinctFrom": [
+      1114
+    ]
+  },
+  "baseCommit": "9035991737462f6af89611a4f77e9ba2ef1acb35",
+  "createdAt": "2026-12-22T04:54:20Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
