@@ -108,12 +108,14 @@ class FileBackend:
 
 class GitBackend:
     """The same JSON document on a dedicated branch of a shared remote. Plumbing only: the working tree, the index
-    and the current branch are never touched. A push that is not a fast-forward is a compare-and-set loss."""
+    and the current branch are never touched. Every write is a child of the exact observed parent and uses an
+    explicit ref lease (including absence at initialization). Observed history must not rewind or disappear."""
 
     FILE = "claims.json"
 
     def __init__(self, repo, remote="origin", branch="legal-factory/claims"):
         self.repo, self.remote, self.branch = pathlib.Path(repo), remote, branch
+        self._observed_tip = None
         if not branch or branch.startswith("-") or " " in branch:
             raise ValueError("bad ledger branch")
         if not remote or remote.startswith("-"):
@@ -128,8 +130,16 @@ class GitBackend:
             raise LedgerError(f"git {args[0]} failed: {done.stderr.decode(errors='replace').strip()[:300]}")
         return done
 
+    def _observe_tip(self, tip):
+        """A known ledger cannot be replaced by an older, unrelated or absent history."""
+        previous = self._observed_tip
+        if previous and (not tip or (tip != previous and self.git(
+                "merge-base", "--is-ancestor", previous, tip, check=False).returncode)):
+            raise LedgerError("ledger history changed after observing a previous tip")
+        self._observed_tip = tip
+
     def fetch(self):
-        """(parent commit or None, data). An absent remote branch is an empty ledger."""
+        """(parent commit or None, data). An initially absent remote branch is an empty ledger."""
         # FETCH_HEAD and remote-tracking refs are shared by concurrent workers in a
         # clone. Fetch to a private per-read ref and pin that exact commit.
         private_ref = "refs/legal-factory/ledger/" + uuid.uuid4().hex
@@ -138,12 +148,15 @@ class GitBackend:
         if done.returncode:
             err = done.stderr.decode(errors="replace")
             if "couldn't find remote ref" in err:
+                self._observe_tip(None)
                 return None, empty_ledger()
             raise LedgerError(f"git fetch failed: {err.strip()[:300]}")
         try:
             parent = self.git("rev-parse", private_ref).stdout.decode().strip()
             blob = self.git("show", f"{parent}:{self.FILE}").stdout
-            return parent, json.loads(blob)
+            data = json.loads(blob)
+            self._observe_tip(parent)
+            return parent, data
         finally:
             self.git("update-ref", "-d", private_ref)
 
@@ -158,13 +171,22 @@ class GitBackend:
             tree = self.git("mktree", input=f"100644 blob {blob}\t{self.FILE}\n".encode()).stdout.decode().strip()
             args = ["commit-tree", tree, *(["-p", parent] if parent else []), "-m", message]
             commit = self.git(*args).stdout.decode().strip()
-            done = self.git("push", "--quiet", self.remote, f"{commit}:refs/heads/{self.branch}", check=False)
+            ref = f"refs/heads/{self.branch}"
+            # The candidate is constructed as exactly one child of parent. The
+            # lease is solely a CAS, never permission to rewrite newer history.
+            done = self.git("push", "--quiet", f"--force-with-lease={ref}:{parent or ''}",
+                            self.remote, f"{commit}:{ref}", check=False)
             if done.returncode:
                 err = done.stderr.decode(errors="replace")
                 if any(t in err for t in ("rejected", "non-fast-forward", "fetch first", "cannot lock ref",
                                           "failed to update ref", "stale info")):
+                    # Ordinary forward contention is retryable. A deletion or
+                    # rewind invalidates the observed ledger and must not enter
+                    # callers' automatic reallocation/retry loops.
+                    self.fetch()
                     raise PushRejected("the shared ledger changed while this operation ran")
                 raise LedgerError(f"git push failed: {err.strip()[:300]}")
+            self._observed_tip = commit
         if failure:
             raise failure
         return data["revision"]

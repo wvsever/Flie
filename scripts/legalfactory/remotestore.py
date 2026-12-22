@@ -1,9 +1,9 @@
 """Write-once file store on a dedicated git branch, for remote factory responses (ADR 0060).
 
 The same plumbing as the shared claim ledger (claims.GitBackend): fetch the branch, build a commit on a temporary
-index, push it without force. The working tree, the index and the current branch are never touched. A push that is
-not a fast-forward lost a race with another executor: the whole write is rebuilt on the new tip and tried again. A
-path that already exists is never replaced, so a response, once published, is immutable."""
+index, push with an explicit expected-parent lease. The working tree, the index and the current branch are never
+touched. A forward competing append is retried on the new tip; an observed history reset fails closed. A path
+that already exists is never replaced, so a response, once published, is immutable."""
 import contextlib
 import json
 import os
@@ -51,6 +51,10 @@ def push_failure_kind(done):
     if "[remote rejected]" in text:
         return "REMOTE_REJECTED"
     return "UNKNOWN_PUSH_FAILURE"
+
+
+class ResponseHistoryChanged(LedgerError):
+    """The response ref no longer descends from a previously observed tip."""
 
 
 class AlreadyExists(Exception):
@@ -140,7 +144,8 @@ class Store:
         return done
 
     def refresh(self):
-        """Fetch the branch tip; an absent branch is an empty store."""
+        """Fetch the branch tip without accepting a reset of previously observed history."""
+        previous = self.tip if self._fetched else None
         self._last_stored_tip = None
         depth = ["--depth=1"] if self.shallow_read_only else []
         done = self.git("fetch", "--quiet", "--no-tags", "--no-write-fetch-head", "--refmap=", *depth, self.remote,
@@ -149,9 +154,16 @@ class Store:
             err = done.stderr.decode(errors="replace")
             if "couldn't find remote ref" not in err:
                 raise LedgerError(f"git fetch failed: {err.strip()[:300]}")
-            self.tip = None
+            tip = None
         else:
-            self.tip = self.git("rev-parse", self._fetch_ref).stdout.decode().strip()
+            tip = self.git("rev-parse", self._fetch_ref).stdout.decode().strip()
+        # The depth-one router cannot establish ancestry and is never allowed
+        # to write. Full stores must preserve their observed history across
+        # refreshes, including failed writes and ambiguous acknowledgments.
+        if previous and (not tip or (not self.shallow_read_only and tip != previous and self.git(
+                "merge-base", "--is-ancestor", previous, tip, check=False).returncode)):
+            raise ResponseHistoryChanged("response history changed after observing a previous tip")
+        self.tip = tip
         self._fetched = True
         return self.tip
 
@@ -451,7 +463,11 @@ class Store:
         def refresh():
             nonlocal refreshes
             refreshes += 1
-            return timed("refresh", self.refresh)
+            try:
+                return timed("refresh", self.refresh)
+            except ResponseHistoryChanged:
+                diagnostic("interrupted", "RESPONSE_HISTORY_CHANGED")
+                raise
 
         def collisions():
             return timed("collision", self.existing_paths, files)
@@ -502,8 +518,30 @@ class Store:
                             self.git("read-tree", "--empty", env=env)
                         self.git("update-index", "-z", "--index-info", input=index_entries, env=env)
                         tree = self.git("write-tree", env=env).stdout.decode().strip()
-                return self.git("commit-tree", tree, *(["-p", self.tip] if self.tip else []), "-m",
-                                message).stdout.decode().strip()
+                commit = self.git("commit-tree", tree, *(["-p", self.tip] if self.tip else []), "-m",
+                                  message).stdout.decode().strip()
+                if not local_tree:
+                    # update-index may silently replace a file with a directory,
+                    # replace a directory with a file, or discard a conflicting
+                    # entry from this batch. Verify the actual candidate delta
+                    # against its exact parent before any guard or ref update.
+                    # This tree-only check also covers the initial root commit.
+                    raw = self.git("diff-tree", "--root", "--no-commit-id", "--no-renames",
+                                   "--name-status", "-r", "-z", commit).stdout
+                    fields = raw[:-1].split(b"\0") if raw else []
+                    if (raw and not raw.endswith(b"\0")) or len(fields) % 2:
+                        raise LedgerError("invalid response candidate tree delta")
+                    expected = {path.encode() for path in files}
+                    added = set()
+                    for status, path in zip(fields[::2], fields[1::2]):
+                        if status != b"A":
+                            raise AlreadyExists(path.decode())
+                        if path not in expected or path in added:
+                            raise LedgerError("unexpected response candidate tree addition")
+                        added.add(path)
+                    if expected != added:
+                        raise AlreadyExists(min(expected - added).decode())
+                return commit
 
             for attempt in range(attempts):
                 self.last_attempts = attempt + 1
@@ -512,18 +550,12 @@ class Store:
                     warm_tip_reuses += 1
                 else:
                     refresh()
-                    # A branch deletion or rewind after an acknowledged append
-                    # is not an ordinary competing writer. Preserve history.
-                    if warm_parent and (self.tip is None or self.git(
-                            "merge-base", "--is-ancestor", warm_parent, self.tip,
-                            check=False).returncode):
-                        diagnostic("interrupted", "RESPONSE_HISTORY_CHANGED")
-                        raise LedgerError("response history changed after acknowledged append")
                 existing = collisions()
                 if existing:
                     diagnostic("concurrent_winner" if push_attempts else "already_exists",
                                "CAS_REJECTED" if cas_rejections else "EXISTING_PATH")
                     raise AlreadyExists(min(existing))
+                parent = self.tip
                 commit = timed("tree", build_commit)
                 if before_push:
                     try:
@@ -531,13 +563,12 @@ class Store:
                     except Exception:
                         diagnostic("interrupted", "PRE_PUSH_GUARD")
                         raise
-                push_args = ["push", "--quiet", "--porcelain"]
-                refs = [f"{commit}:refs/heads/{self.branch}"]
-                if warm:
-                    # Explicit compare-and-set: the candidate is exactly one
-                    # commit on warm_parent. The lease cannot authorize any
-                    # non-fast-forward update or replacement of a newer tip.
-                    push_args.append(f"--force-with-lease=refs/heads/{self.branch}:{warm_parent}")
+                # Every candidate is exactly one child of the observed parent
+                # (or a root on initial creation). The explicit lease applies
+                # to cold, guarded, warm and atomic publication writes alike.
+                ref = f"refs/heads/{self.branch}"
+                push_args = ["push", "--quiet", "--porcelain", f"--force-with-lease={ref}:{parent or ''}"]
+                refs = [f"{commit}:{ref}"]
                 if publication:
                     branch, published_commit = publication
                     ref = f"refs/heads/{branch}"

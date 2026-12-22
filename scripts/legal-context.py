@@ -193,6 +193,21 @@ OWN_ANNEX_REFERENCE = re.compile(
     r"|(?:du\s+présent|de\s+la\s+présente)\s+(?:arrêté|décret|loi|ordonnance|règlement))\b", re.I)
 
 
+# A plural enumeration shares one instrument qualifier at the end. Match
+# the whole literal list rather than treating the first number as singular
+# or assigning a qualifier to only its last member. Qualified subsections
+# retain the separate singular grammar above.
+ANNEX_ENUMERATION = re.compile(
+    r"\b(?:bijlagen|annexes)\s+(\d+(?:\.\d+)*(?:(?:\s*,\s*(?:(?:en|et)\s+)?"
+    r"|\s+(?:en|et)\s+)\d+(?:\.\d+)*)+)", re.I)
+
+
+def own_enumerated_annex_numbers(text):
+    for match in ANNEX_ENUMERATION.finditer(text):
+        if OWN_ANNEX_REFERENCE.match(text, match.end()):
+            yield from re.findall(r"\d+(?:\.\d+)*", match[1])
+
+
 def annex_reference_number(match):
     return legal_index.annex_qualified_number(match)
 
@@ -611,6 +626,7 @@ def gather(targets, sources, load, mentions, limits=None):
         explicit = {annex_reference_number(m) for u in wanted
                     for m in ANNEX_REFERENCE.finditer(u.text)
                     if annex_targets or OWN_ANNEX_REFERENCE.match(u.text, m.end())}
+        explicit.update(number for u in wanted for number in own_enumerated_annex_numbers(u.text))
         if annex_targets or explicit:
             annex_units = collections.defaultdict(list)
             for unit in units:
